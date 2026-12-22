@@ -1,55 +1,105 @@
-# Four consecutive prime supports determine the start
+# Erdős–Woods for four consecutive integers
 
-This is a standalone Lean 4.34.1 project for the length-four
-Erdős–Woods upper bound. The main result in `src/FourBound.lean` is
+**The $k=4$ case of the Erdős–Woods conjecture is fully verified in Lean 4.**
+The sets of prime divisors of four consecutive integers, given in order,
+determine the starting integer uniquely.
+
+The proof follows the argument contributed by **justin** in
+[Hexagon 2612.04228v2](https://hexagonmath.org/2612.04228v2)
+(December 19, 2026). This formalization proves the spectral comparison
+needed for the argument and checks the finite cases in Lean.
+
+[Main theorem](src/FourBound.lean) · [Proof guide](Proof.md) · [Independent statements](Reference.lean) · [Verification](#verification) · [Credits](NOTICE.md)
+
+## The theorem
+
+Write $P(n)$ for the set of distinct prime divisors of $n$. For natural
+numbers $x$ and $y$, if $P(x+i)=P(y+i)$ for $i=0,1,2,3$, then $x=y$.
 
 ```lean
 theorem ErdosWoods.four_explicit :
     ∀ x y : ℕ, (∀ i < 4, (x + i).primeFactors = (y + i).primeFactors) → x = y
 ```
 
-The quantifiers include zero. Lean's `Nat.primeFactors 0` is empty.
-In the divisibility formulation every prime divides zero, so
-[Applications.lean](Applications.lean) treats this case separately.
-For every positive integer $y$ the project also proves the stronger inequality
-$y^{1001}<\operatorname{rad}(y(y+1)(y+2)(y+3))^{1000}$
-as `ErdosWoods.four_radical`.
+This proves an **upper bound of four**. Two terms fail because $(2,3)$ and
+$(8,9)$ have the same prime sets in order. [Applications.lean](Applications.lean)
+proves that the minimum sufficient length is either three or four. Whether
+[three terms suffice](https://www.erdosproblems.com/850) remains open here.
 
-## Verify from source
+The theorem includes zero. Lean defines `Nat.primeFactors 0` to be empty.
+The [divisibility formulation](Applications.lean) also covers zero, where
+every prime divides it.
 
-Use Python 3.11 or later and [Elan](https://github.com/leanprover/elan).
-From this directory run
+## Why four terms suffice
+
+The main estimate, [`ErdosWoods.four_radical`](src/FourBound.lean), states
+that for every positive integer $y$,
+
+$$
+y^{1001} < \operatorname{rad}\bigl(y(y+1)(y+2)(y+3)\bigr)^{1000}.
+$$
+
+The radical is the product of the distinct primes dividing its argument.
+Suppose $0<x<y$ and every prime dividing $y+i$ also divides $x+i$ at
+the corresponding position. Then every prime in the radical divides
+$y-x$, so the radical itself divides $y-x$. This is impossible because
+the estimate makes the radical greater than $y$. If $x=0<y$, the entries
+at offset one already distinguish the two blocks.
+
+The [proof guide](Proof.md) explains the six ratios used in the spectral
+argument. [SpectralRows.lean](src/SpectralRows.lean) proves the
+independent-orders comparison for these ratios. The finite calculation
+uses a different subdivision from the paper, with an initial interval,
+33 further bounded intervals, and a final unbounded interval.
+[ThousandReduction.lean](src/Grid/Comparison/ThousandReduction.lean)
+combines them.
+
+## Verification
+
+All 2,610 Lean modules under `src/` compiled with **Lean 4.34.1**.
+The [kernel verifier](VerifyFour.lean) replayed 161,193 declarations
+starting from an empty kernel and checked the following five theorems
+against [independently written statements](Reference.lean).
+
+| Theorem in `ErdosWoods` | Conclusion |
+| --- | --- |
+| `four_explicit` | Four prime sets determine any natural start. |
+| `four_radical` | The radical satisfies the power inequality above. |
+| `four_one_sided` | For $0<x<y$, some prime divides $y+i$ but not $x+i$ for some $i<4$. |
+| `separates_four` | Four prime sets determine any positive start. |
+| `erdos_woods_via_four` | A sufficient length exists, witnessed by four. |
+
+The only axioms used are `propext`, `Classical.choice` and `Quot.sound`.
+The verifier loads the reference statements separately, checks shared
+definitions and the standard axioms, and rejects unsafe or partial
+dependencies. After replay it asks the kernel to accept each proof
+at the corresponding reference type.
+
+### Reproduce the verification
+
+Use Git, Python 3.11 or later and [Elan](https://github.com/leanprover/elan).
+The repository pins the Lean toolchain and Mathlib revision.
 
 ```sh
+git clone https://github.com/troyjlee/erdos-woods.git
+cd erdos-woods
 lake exe cache get
 python3 -I build.py
 ```
 
-Only Mathlib and its pinned dependencies come from the Lake cache.
-The script compiles the proof and its other dependencies from the
-included sources. It runs at most two Lean compilers at once by default.
-Use `-j1` to reduce memory use. Expect a long build. To resume after an
-interruption, repeat the second command. Logs for individual modules are
-under `.lake/four-logs/`.
+The cache supplies Mathlib and its dependencies. [build.py](build.py)
+compiles the included sources, then runs the kernel verifier. Allow
+several hours. The default uses at most two concurrent Lean processes.
+Use `-j1` to reduce memory use. Rerun the build command to resume after
+an interruption. Logs are in `.lake/four-logs/`.
 
-The default build ends by running [VerifyFour.lean](VerifyFour.lean).
-It imports [Reference.lean](Reference.lean) and the proof in separate
-environments. The reference statements use just Mathlib's natural numbers
-and finite sets. The verifier follows the five theorem proofs, rejects
-unsafe or partial dependencies, checks each axiom against the reference
-environment, and replays the dependency closure in an empty Lean kernel.
-It then asks that kernel to accept each theorem at its reference type.
-The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+To repeat the kernel check after a successful build, run
+`python3 -I build.py --verify-only`. To recompile all project modules
+and repeat the check, run `python3 -I build.py --rebuild`.
 
-Run `python3 -I build.py --verify-only` to repeat just this check.
-Use `python3 -I build.py --rebuild` to recompile every module in `src/`
-and repeat the verification. The examples and extensions in the root
-directory can be checked separately with the commands below.
+### Use the theorem
 
-## Use the result
-
-After the build, put the following in `Example.lean` and run
-`lake env lean Example.lean`.
+After the build, save this as `Example.lean` and run `lake env lean Example.lean`.
 
 ```lean
 import FourBound
@@ -61,45 +111,26 @@ example {x y : ℕ} (h : ∀ i < 4, (x+i).primeFactors = (y+i).primeFactors) :
 #print axioms ErdosWoods.four_radical
 ```
 
-Run `lake env lean Applications.lean` to check the
-[corollaries](Applications.lean). These include the statement using
-prime divisibility directly, the version indexed from 1 through 4, and
-the proof that the minimum sufficient length is either 3 or 4.
-Lengths up to 2 fail because $2,3$ and $8,9$ match.
+The following additional files can be checked separately with
+`lake env lean <filename>`.
 
-Run `lake env lean Sharper.lean` for [stronger bounds at large heights](Sharper.lean).
-Writing $R=\operatorname{rad}(y(y+1)(y+2)(y+3))$, the final interval gives
-$\log R > 1.03973425\log y - 27.397653$ for all $y>0$ once combined
-with the main theorem at small heights. In particular $y^{101}<R^{100}$
-for $\log y\ge 922$ and $y^{27}<R^{26}$ for $\log y\ge 21527$.
-The logarithms are natural. These additional results and the corollaries
-above are separate from the five claims checked by the kernel replay.
+* [Applications.lean](Applications.lean) proves the divisibility and
+  one-based versions, the result for all longer blocks, and the bounds
+  on the minimum length.
+* [Sharper.lean](Sharper.lean) gives stronger exponents for large starts.
+* [Robust.lean](Robust.lean) gives conditions under which selected primes
+  can be ignored and derives restrictions on a three-term match.
 
-Run `lake env lean Robust.lean` for [comparisons omitting primes](Robust.lean).
-If a finite set $S$ of primes has $(\prod_{p\in S}p)^{1000}\le \max(x,y)$,
-four positions still determine the start after ignoring all of $S$.
-For matching triples at $0<x<y$, both neighbours $y-1$ and $y+3$ must
-supply new primes absent from the gap $y-x$. The products of these
-primes are coprime and their 1000th powers exceed $y-1$ and $y$,
-respectively.
+## Attribution
 
-## Read the proof
+Troy Lee directed this project. OpenAI Codex developed the Lean
+formalization. The mathematical argument comes from [justin’s paper](https://hexagonmath.org/2612.04228v2),
+published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The project uses [OpenAI’s spectral height work](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex)
+and the corresponding Lean library sources distributed in
+[Mingze Gao’s five-term release](https://github.com/JonahGao786/erdos-woods-lean/releases/tag/v1.0.0).
+The four-term proof is independent of Gao’s five-term theorem.
 
-The [reading guide](Proof.md) explains the six ratios, the local estimates,
-the global comparison and the finite certificates.
-
-* `src/FourTerms.lean` deduces the four-term statements from a spectral
-  comparison. When $0<x<y$, matching prime divisors would force every
-  prime in the block at $y$ to divide $y-x$. The radical would then
-  divide $y-x<y$, contradicting the power inequality.
-* `src/SpectralRows.lean` proves the spectral comparison for six rows.
-  `src/SpectralCalibrated.lean` chooses the parameters and
-  `src/SpectralCalibration.lean` combines the seven estimates for a
-  common family of trials.
-* `src/Grid/Comparison/ThousandReduction.lean` links the row bounds to
-  the radical estimate. The arithmetic covers the initial interval,
-  33 further bounded intervals, and one final unbounded interval.
-
-This establishes the upper bound 4. The question whether three
-positions suffice is separate. See [NOTICE.md](NOTICE.md) for attribution
-and details of the included source excerpts.
+See [NOTICE.md](NOTICE.md) for source revisions, the modification to
+the upstream Wiener file, and further credits. The Lean project is
+distributed under the [Apache License 2.0](LICENSE).
