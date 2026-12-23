@@ -4,7 +4,7 @@ import Three.MeanScale.Mean
 /-! # Choosing levels in a shorter averaging interval
 
 Adapted from P.M70656. The interval and the error have scale
-2Λ / (2^80 Q⁴ √Q). Their product is four times Λ² / (2^160 Q⁹).
+2Λ / (2^96 Q⁴ √Q). Their product is four times Λ² / (2^192 Q⁹).
 -/
 
 set_option autoImplicit false

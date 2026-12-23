@@ -30,7 +30,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ r*2^l := le_trans (by decide +kernel : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ scale) g.enough
+  have hq : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ r*2^l := le_trans (by decide +kernel : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ scale) g.enough
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionAt hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
@@ -44,7 +44,7 @@ theorem heightTight (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ r*2^l := le_trans (by decide +kernel : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ scale) g.enough
+  have hq : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ r*2^l := le_trans (by decide +kernel : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ scale) g.enough
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
@@ -58,11 +58,11 @@ theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ r*2^l := le_trans (by decide +kernel : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ scale) g.enough
+  have hq : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ r*2^l := le_trans (by decide +kernel : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ scale) g.enough
   have q1 : (1:ℝ) ≤ (↑(r*2^l:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ r*2^l by omega)
   have q2 : (512:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
-      (by exact_mod_cast hq : (1684996666696914987166688442938726917102321526408785780068975640576:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)) 2)
+      (by exact_mod_cast hq : (3450873173395281893717377931138512726225554486085193277581262111899648:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)) 2)
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq below
     (by
       have q0 := zero_le_one.trans q1

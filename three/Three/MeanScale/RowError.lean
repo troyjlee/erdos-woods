@@ -2,7 +2,7 @@ import Three.MeanScale.FineChoice
 import Three.MeanScale.Evaluation
 import P.M11911
 
-/-! # Upper and lower slopes in a window of width Λ / (2^80 Q⁴ √Q) -/
+/-! # Upper and lower slopes in a window of width Λ / (2^96 Q⁴ √Q) -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -82,12 +82,12 @@ theorem lower (fine : Accurate V) (h : K.w919035) (hs : w554842 K dep τ)
       fun g => d.act g T₀ w404670.1.1
   have w513829 := h.w705503
   have small : 2 * K.w717789 5 ≤ width K := by
-    have hroot : 2 * (Real.sqrt (K.Q:ℝ) * 1208925819614629174706176) ≤ K.Q := by
-      have hi : 2 * 1208925819614629174706176 ≤ Real.sqrt (K.Q:ℝ) := by
+    have hroot : 2 * (Real.sqrt (K.Q:ℝ) * 79228162514264337593543950336) ≤ K.Q := by
+      have hi : 2 * 79228162514264337593543950336 ≤ Real.sqrt (K.Q:ℝ) := by
         apply Real.le_sqrt_of_sq_le
-        exact_mod_cast (show (2 * 1208925819614629174706176)^2 ≤ K.Q from le_trans (by decide) h.savingQ)
+        exact_mod_cast (show (2 * 79228162514264337593543950336)^2 ≤ K.Q from le_trans (by decide) h.savingQ)
       calc
-        _ = (2 * 1208925819614629174706176) * Real.sqrt (K.Q:ℝ) := by ring
+        _ = (2 * 79228162514264337593543950336) * Real.sqrt (K.Q:ℝ) := by ring
         _ ≤ _ := (mul_le_mul_of_nonneg_right hi (Real.sqrt_nonneg _)).trans_eq
           ((sq _).symm.trans (Real.sq_sqrt h.w955518.le))
     have := h.w955518

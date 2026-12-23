@@ -3,8 +3,8 @@ import P.M93290
 /-!
 # The averaging width from the refined height error
 
-The height error has scale Λ² J / (2^160 Q⁹). Its square root in the level
-variable is Λ / (2^80 Q⁴ √Q), so we use this width for the averaging step.
+The height error has scale Λ² J / (2^192 Q⁹). Its square root in the level
+variable is Λ / (2^96 Q⁴ √Q), so we use this width for the averaging step.
 -/
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ open w439130.G (w036615 w536022)
 open w403962 w403962.w816080
 variable {A : v746865} {d : v622112 A} {n : ℕ} {K : w444176 d n}
 
-def unitError (q : ℕ) : ℝ := 1 / ((q:ℝ)^4 * (Real.sqrt q * 1208925819614629174706176))
+def unitError (q : ℕ) : ℝ := 1 / ((q:ℝ)^4 * (Real.sqrt q * 79228162514264337593543950336))
 def width (K : w444176 d n) : ℝ := K.w014017 * unitError K.Q
 
 theorem square (K : w444176 d n) : width K * width K = K.tight 9 * K.w014017 := by
@@ -25,7 +25,7 @@ theorem square (K : w444176 d n) : width K * width K = K.tight 9 * K.w014017 := 
     w444176.tight,K.w057680,← pow_mul,←mul_assoc ((K.Q:ℝ)^(4*2)),← pow_succ]
   ring
 
-theorem scaled (K : w444176 d n) : width K = K.w717789 4 / (Real.sqrt K.Q * 1208925819614629174706176) := by
+theorem scaled (K : w444176 d n) : width K = K.w717789 4 / (Real.sqrt K.Q * 79228162514264337593543950336) := by
   rw [width,unitError,K.w057680]; ring
 
 variable (h : K.w919035)
@@ -36,16 +36,16 @@ theorem pos : 0 < width K := by
   rw [scaled]
   exact div_pos (h.w978070 _) (by positivity)
 
-theorem sq_big : 1208925819614629174706176 ≤ Real.sqrt (K.Q:ℝ) := by
+theorem sq_big : 79228162514264337593543950336 ≤ Real.sqrt (K.Q:ℝ) := by
   apply Real.le_sqrt_of_sq_le
-  exact_mod_cast (show 1208925819614629174706176^2 ≤ K.Q from le_trans (by decide) h.savingQ)
+  exact_mod_cast (show 79228162514264337593543950336^2 ≤ K.Q from le_trans (by decide) h.savingQ)
 
 theorem smaller : 10 * width K ≤ K.w717789 4 := by
   have z := Real.sqrt_pos.mpr h.w955518
   rw [scaled,← mul_div_assoc, div_le_iff₀ (by positivity),mul_comm]
   exact mul_le_mul_of_nonneg_left (by linarith only [sq_big h]) (h.w978070 _).le
 
-theorem root_upper : Real.sqrt (K.Q:ℝ) * 1208925819614629174706176 ≤ K.Q :=
+theorem root_upper : Real.sqrt (K.Q:ℝ) * 79228162514264337593543950336 ≤ K.Q :=
   (mul_le_mul_of_nonneg_left (sq_big h) (Real.sqrt_nonneg _)).trans_eq
     ((sq (Real.sqrt (K.Q:ℝ))).symm.trans (Real.sq_sqrt h.w955518.le))
 

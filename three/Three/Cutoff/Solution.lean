@@ -49,7 +49,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionExact {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ Q) (upper : Q ≤ 2^960) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+    (hQ : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ Q) (upper : Q ≤ 2^960) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
@@ -59,21 +59,21 @@ theorem solutionExact {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
   exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
 
 theorem solutionSharp {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^34 ≤ t^3) :
+    (hQ : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^34 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   apply solutionExact hc r hQ upper
   refine le_trans ?_ h
   rw [pow_succ' _ 33, ←mul_assoc]
-  have hl : (1684996666696914987166688442938726917102321526408785780068975640576:ℝ) ≤ Q := by exact_mod_cast hQ
+  have hl : (3450873173395281893717377931138512726225554486085193277581262111899648:ℝ) ≤ Q := by exact_mod_cast hQ
   exact mul_le_mul_of_nonneg_right (by linarith only [hl]) (pow_nonneg (Nat.cast_nonneg _) _)
 
 theorem solutionAt {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+    (hQ : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)
   have q2 : (512:ℝ) ≤ (Q:ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
-      (by exact_mod_cast hQ : (1684996666696914987166688442938726917102321526408785780068975640576:ℝ) ≤ Q) 2)
+      (by exact_mod_cast hQ : (3450873173395281893717377931138512726225554486085193277581262111899648:ℝ) ≤ Q) 2)
   apply solutionSharp hc r hQ upper
   calc
     _ ≤ (Q:ℝ)^2 * (Q:ℝ)^34 := by gcongr
@@ -83,7 +83,7 @@ theorem solutionAt {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
         (le_mul_of_one_le_left (by positivity) (by norm_num))
     _ ≤ _ := h
 
-theorem solution (r : Residue.Sizes J t) (hQ : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+theorem solution (r : Residue.Sizes J t) (hQ : 3450873173395281893717377931138512726225554486085193277581262111899648 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J :=
   solutionAt (by decide) r.toAt hQ upper h
 
