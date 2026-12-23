@@ -32,22 +32,34 @@ every prime divides it.
 
 ## Three consecutive integers
 
-[The three-term project](three/README.md) proves a finite upper bound
-for a possible counterexample. For starts $x<y$ with matching prime
-sets at offsets $0,1,2$, the larger middle term $N=y+1$ satisfies
+Suppose $x<y$ and every prime dividing $y+i$ also divides $x+i$ at each
+offset $i=0,1,2$. This includes a pair of different starts with identical
+prime sets. For $N=y+1$, the larger middle term, the Lean proofs give
 
 $$
-\ln N < 2^{362{,}760}.
+2^{56}<y \qquad\text{and}\qquad \ln N<2^{362{,}760}.
 $$
 
-The [published cutoff](three/Three/Cutoff/Main.lean) from
-[justin’s three-term preprint](https://hexagonmath.org/2612.05329v1)
-has exponent $31{,}403{,}743$. The smaller exponent above was derived
-in this project. [The Lean statement](three/Three/MeanScale/Main.lean) also covers one-sided
-inclusion of the larger triple’s prime sets in the smaller triple’s.
-The bound leaves a finite range far beyond direct search.
-The [reproduction instructions](three/README.md#rebuild-and-verify)
-are independent of the four-term build.
+The [lower bound](lower/README.md) uses a finite search certified in Lean.
+The [upper bound](three/README.md) improves the exponent $31{,}403{,}743$
+of [justin’s three-term preprint](https://hexagonmath.org/2612.05329v1).
+The [original cutoff](three/Three/Cutoff/Main.lean) and the
+[improvement](three/Three/MeanScale/Main.lean) are both formalized.
+
+[Interval.lean](Interval.lean) combines the estimates. It also proves that
+three terms suffice exactly when there is no match with
+$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{362{,}761}}$. This finite range is
+far too large for direct search.
+
+The three-term proofs build separately from the four-term proof.
+Follow the [lower](lower/README.md#build) and
+[upper](three/README.md#rebuild-and-verify) instructions. To check the
+combined result after both builds, run this from the repository root.
+
+~~~sh
+cd three
+lake env sh -c 'export LEAN_PATH="../lower/.lake/build/lib/lean:$LEAN_PATH"; lean -j2 -s65536 ../Interval.lean'
+~~~
 
 ## Why four terms suffice
 
