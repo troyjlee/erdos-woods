@@ -20,10 +20,10 @@ open Grouped (Data level weight)
 
 variable {K : Type} [Field K] {p N q : ℕ} [Fact p.Prime] {t : ℤ}
 
-private theorem represented (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
+theorem covered (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
     (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t) :
-    ∃ z : Params, ∀ i, (special a q t i : ZMod (p^2)) =
-      identify (graph (weight a.row)) z i := by
+    ∃ u : Fin 6 → ZMod (p^2), IsUnit (Fibre.S₀ u) ∧ IsUnit (Fibre.base u 2) ∧
+      ∀ i, (special a q t i : ZMod (p^2)) = Fibre.site (weight a.row) u i := by
   let R := ZMod (p^2)
   let y : R := t
   let w := weight a.row
@@ -47,14 +47,17 @@ private theorem represented (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
     (Grouped.positive a.row 2) (Grouped.X a q y) (Grouped.Z a q y) (S q N y) (Y q N y)
     (Grouped.T a q y) (Grouped.V a q y) (a.W q y) (Grouped.primary_eq a hq hn y)
     (Grouped.unit_eq a y he) (Grouped.remove_eq a q y) hs hx
-  let z : Params := fun j => (u j).val
-  have hz : Int.castRingHom R ∘ z = u := by
-    ext j
-    simp [z,R]
-  refine ⟨z,fun i => ?_⟩
-  rw [identify_graph]
-  change _ = Int.castRingHom R (Fibre.site w z i)
-  rw [Fibre.site_map,hz,h]
+  have hs' : Fibre.S₀ u = S q N y := congrFun h .s
+  have h1 : IsUnit (Grouped.X a q y 1) := by
+    rw [Fibre.monomial w (Grouped.valid a.row).1] at hx
+    exact (isUnit_pow_iff (Grouped.positive a.row 1).ne').mp
+      (isUnit_of_mul_isUnit_left (isUnit_of_mul_isUnit_right hx))
+  have ux : Fibre.base u 0 * Fibre.base u 2 = Grouped.X a q y 1 := congrFun h (.x 1)
+  have h2 : IsUnit (Fibre.base u 2) :=
+    isUnit_of_mul_isUnit_right (ux.symm ▸ h1 : IsUnit (Fibre.base u 0 * Fibre.base u 2))
+  refine ⟨u,hs'.symm ▸ hs,h2,fun i => ?_⟩
+  change _ = Fibre.site w u i
+  rw [h]
   cases i with
   | x j =>
     change _ = Grouped.monomial (Grouped.face j) (a.X q y)
@@ -65,6 +68,24 @@ private theorem represented (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
     rw [Grouped.raw_eq]
     simp [special,num,den,R,y]
   | _ => simp [special,num,den,assemble,S,Y,W,Grouped.T,Grouped.V,y,R]
+
+private theorem represented (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
+    (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t) :
+    ∃ z : Params, ∀ i, (special a q t i : ZMod (p^2)) =
+      identify (graph (weight a.row)) z i := by
+  let R := ZMod (p^2)
+  let w := weight a.row
+  obtain ⟨u,_,_,h⟩ := covered a hq hn avoid ht
+  let z : Params := fun j => (u j).val
+  have hz : Int.castRingHom R ∘ z = u := by
+    ext j
+    simp [z,R]
+  refine ⟨z,fun i => ?_⟩
+  rw [identify_graph]
+  change _ = Int.castRingHom R (Fibre.site w z i)
+  rw [Fibre.site_map,hz]
+  exact h i
+
 
 theorem exists_lift [CharP K p] (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
     (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t) :

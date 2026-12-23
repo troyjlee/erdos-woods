@@ -18,7 +18,7 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 
 theorem axis_card : Fintype.card Axis = 11 := by decide +kernel
 
-theorem scale_cast : (scale:ℝ) = 2^280 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
+theorem scale_cast : (scale:ℝ) = 2^252 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem allowance_eq : 1/(scale:ℝ) = allowance := by rw [scale_cast,allowance]
 
