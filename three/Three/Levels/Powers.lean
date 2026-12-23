@@ -78,7 +78,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 138*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 126*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -88,14 +88,6 @@ theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 138*k) :
     (pow_le_pow_left₀ (by positivity) h.ht.height k)
 
 theorem root : t^6 ≤ J^(1/20:ℝ) := by simpa using h.rpow20 (r:=6) (k:=1) (by decide)
-theorem mesh : S.w888671 * (2 * (Q:ℝ)^60) ≤ J^(1/20:ℝ) := by
-  rw [h.coeff]
-  refine le_trans ?_ h.root
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 6)
-  rw [mul_pow, ← pow_mul, ← mul_assoc]
-  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ h.q1 (by decide))
-    (by positivity) (by positivity)
-
 theorem root_twice : 2*t^6 ≤ J^(1/20:ℝ) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -106,40 +98,30 @@ theorem root_twice : 2*t^6 ≤ J^(1/20:ℝ) := by
   rw [← pow_succ']
   exact (pow_le_pow_right₀ h.ht.one (by decide)).trans h.ht.height
 
-theorem rank : t^52 ≤ J^(8/20:ℝ) := by simpa using h.rpow20 (r:=52) (k:=8) (by decide)
-theorem tall : 2*t^60 ≤ J^(9/20:ℝ) := by
+theorem rank : t^52 ≤ J^(9/20:ℝ) := by simpa using h.rpow20 (r:=52) (k:=9) (by decide)
+theorem tall : 12*(t^60)^2 ≤ J := by
   have ht := h.ht.pos
-  apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-      show (9/20:ℝ)*(20:ℕ) = (↑(9:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
-  have h2 : (2:ℝ)^20 ≤ t := (by norm_num : (2:ℝ)^20 ≤ 10^100).trans h.ht.huge
-  refine le_trans (mul_le_mul_of_nonneg_right h2 (by positivity)) ?_
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 9)
-  rw [← pow_succ', ←pow_mul]
-  exact pow_le_pow_right₀ h.ht.one (by decide)
+  refine le_trans (mul_le_mul_of_nonneg_right (le_trans (by norm_num) h.huge : 12 ≤ t)
+      (sq_nonneg (t^60))) ?_
+  rw [←pow_mul, ←pow_succ']
+  exact (pow_le_pow_right₀ h.ht.one (by decide)).trans h.ht.height
 
-theorem capacity : (Q:ℝ)^60 * t^60 ≤ J^(19/40:ℝ) := by
-  have ht := h.ht.pos
-  have bound : ((Q:ℝ)^60)^2 ≤ t^11 := by
-    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) 11)
-    rw [←pow_mul, ←pow_mul]
-    exact pow_le_pow_right₀ h.q1 (by decide)
-  apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-      show (19/40:ℝ)*(40:ℕ) = (↑(19:ℕ):ℝ) by norm_num, Real.rpow_natCast,
-      mul_pow, show ((Q:ℝ)^60)^40 = (((Q:ℝ)^60)^2)^20 by rw [←pow_mul _ 2 20]]
-  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) bound 20) (by positivity)).trans ?_
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 19)
-  rw [← pow_mul, ← pow_mul, ← pow_add, ← pow_mul]
-  exact pow_le_pow_right₀ h.ht.one (by decide)
+theorem capacity : (Q:ℝ)^60 * t^60 ≤ J^(20/40:ℝ) * t^6 := by
+  have he : t ^ 60 ≤ J^(20/40:ℝ) := by
+    norm_num
+    have ha := h.rpow20 (r:=60) (k:=10) (by decide)
+    norm_num at ha
+    exact ha
+  rw [mul_comm]
+  exact mul_le_mul he h.q60 (by positivity) (Real.rpow_nonneg h.ht.Jpos.le _)
 
 theorem pow_root {r : ℕ} (hr : r ≤ 6) : t^r ≤ J^(1/20:ℝ) :=
   (pow_le_pow_right₀ h.ht.one hr).trans h.root
 
-theorem lam_rpow : (S.lam:ℝ) ≤ J^(8/20:ℝ) :=
+theorem lam_rpow : (S.lam:ℝ) ≤ J^(9/20:ℝ) :=
   h.lam_upper.trans h.rank
 
-theorem lam2 : (S.lam:ℝ)^2*(1000*t^2) ≤ J^(16/20:ℝ) := by
+theorem lam2 : (S.lam:ℝ)^2*(1000*t^2) ≤ J^(17/20:ℝ) := by
   have ht := h.ht.pos
   have hl : (S.lam:ℝ) ≤ 2 * t^51 := by
     rw [h.num.lam]
@@ -149,10 +131,10 @@ theorem lam2 : (S.lam:ℝ)^2*(1000*t^2) ≤ J^(16/20:ℝ) := by
     exact le_of_eq (by ring)) ?_
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-      show (16/20:ℝ)*(20:ℕ) = (↑(16:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
+      show (17/20:ℝ)*(20:ℕ) = (↑(17:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
   have h4 : (4000:ℝ)^20 ≤ t := (by norm_num : (4000:ℝ)^20 ≤ 10^100).trans h.ht.huge
   refine le_trans (mul_le_mul_of_nonneg_right h4 (by positivity)) ?_
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 16)
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 17)
   rw [← pow_succ', ←pow_mul]
   exact pow_le_pow_right₀ h.ht.one (by decide)
 

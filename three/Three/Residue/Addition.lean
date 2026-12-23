@@ -123,7 +123,7 @@ theorem roundedAt {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) {y z : A.M.F} {R
     (hB : B ≤ 3 * s.J ^ 2) (hB' : B' ≤ 3 * s.J ^ 2) :
     ∃ w, IsRat d w (R + R' + radius s) (B + B' + fee s W) ∧
       dist w (y ⊞₂ z) ≤ radius s ∧
-      w953472 (s.w109547 7) fun p : w353565 10 s.J =>
+      w953472 (s.w109547 5) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ radius s := by
   have hδ := h.tiny 6
   have w1 : 2 ≤ W := lo
@@ -133,12 +133,12 @@ theorem roundedAt {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) {y z : A.M.F} {R
   have total : B + B' + fee s W ≤ 7 * s.J ^ 2 := by
     linarith only [hB,hB',(h.fee_le hi).trans h.charge_le,le_self_pow₀
       (by linarith only [h.large] : 1 ≤ s.J) two_ne_zero]
-  have outside := h.signed (a := 7) (b := 2) (c := 12) (k := 2)
+  have outside := h.signed (a := 5) (b := 2) (c := 12) (k := 2)
     (by intro n hn; omega) (by decide) (fun p => f p / 7)
       (fun p => div_nonneg (f₀ p) (by norm_num)) (fun T => by
         simp only [div_mul_eq_mul_div, ←Finset.sum_div]
         linarith only [sum T,h.payment lo hi,total])
-  have reduced : w953472 (s.w109547 7) fun p : w353565 10 s.J =>
+  have reduced : w953472 (s.w109547 5) fun p : w353565 10 s.J =>
       dist (A.w420401 p.1 (y' ⊞₂ z')) (A.w420401 p.1 y' ⊞₂ A.w420401 p.1 z') ≤
         s.w109547 6 := by
     refine outside.mono le_rfl fun p hp =>
@@ -170,7 +170,7 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
     (hB : B ≤ 3 * s.J ^ 2) (hB' : B' ≤ 3 * s.J ^ 2) :
     ∃ w, IsRat d w (R + R' + radius s) (B + B' + charge s) ∧
       dist w (y ⊞₂ z) ≤ radius s ∧
-      w953472 (s.w109547 7) fun p : w353565 10 s.J =>
+      w953472 (s.w109547 5) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ radius s := by
   obtain ⟨w,rat,r,g⟩ := h.roundedAt hA (h.scale.trans h.wide) le_rfl hy hz hR hR' hB hB'
   exact ⟨w, rat.mono le_rfl (add_le_add le_rfl (h.fee_le le_rfl)), r, g⟩

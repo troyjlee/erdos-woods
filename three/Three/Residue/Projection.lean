@@ -40,20 +40,20 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B W C : ℝ
   have small := h.trade hm r0 hR
   have fp : 0 ≤ fine μ := by unfold fine; positivity
   obtain ⟨θ, hθ, w948415⟩ := w953472.choice (C₀ := 10) (J := s.J) (ε' := 0)
-    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 24)
-    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 24)
-    (fun _ => by positivity) (fun _ _ => by positivity) (orbit_twentyFour S w961853 hN) h.dust_pos
-    (w953472.v586705 le_rfl fun p => orbit_twentyFour S ((w194888 p.1 v).2.trans_le w961853) hN)
+    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 32)
+    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 32)
+    (fun _ => by positivity) (fun _ _ => by positivity) (orbit_thirtyTwo S w961853 hN) h.dust_pos
+    (w953472.v586705 le_rfl fun p => orbit_thirtyTwo S ((w194888 p.1 v).2.trans_le w961853) hN)
   have rat : ∀ i < N, IsRat d (w341542 θ v i) R B := fun i hi => by
     rw [w341542, dite_eq_left hi]
     exact w573381.g hA _
   obtain ⟨w, hw, w305471, w610937⟩ := h.sample hA lo hi pay _ rat hr hB
   refine ⟨w, hw, ?_, (w610937.v873474 w948415).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (w114542 (w341542 θ v) N) (w123375 S v) ≤ fine μ :=
-      (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 24 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
+      (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 32 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
     linarith [dist_triangle w (w114542 (w341542 θ v) N) (w123375 S v)]
   · simp only [w298275] at h₁
-    have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 24 ≠ 0)).1 (h₂.trans small)
+    have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 32 ≠ 0)).1 (h₂.trans small)
     linarith [dist_triangle (A.w420401 p.1 w) (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v))]
 
 theorem projectAt (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
@@ -80,20 +80,19 @@ theorem projectAt (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
   rw [← w379801.w739804, w379801.w623993] at h₃
   exact (dist_triangle4 _ _ _ _).trans ((add_le_add_three h₁ h₂ h₃).trans (by linarith))
 
-theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
+theorem project {U : ℝ} (hU : 1 ≤ U) (hi : U * stageWidth s ≤ width s) (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
     (Z : w131897 → Γ) {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
     (w512847 : Loc Z) (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hl : μ ≤ s.lam)
-    (hR : μ * R ≤ shortWidth s) (hB : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
+    (hR : μ * R ≤ U * stageWidth s) (hB : B ≤ 2 * s.J ^ 2) :
+    ∃ w, IsRat d w (R + 1) (B + U * credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
       w953472 (loss s.lam) fun p =>
         dist (A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 Z (w170323 p))) ≤
           dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + loss μ := by
-  exact h.projectAt hA 𝒮 Z w170323 (h.scale.trans (le_mul_of_one_le_right h.positive.le
-    (one_le_mul_of_one_le_of_one_le (one_le_pow₀ h.one) h.spread_one) |>.trans_eq
-      (show s.lam * (v594492 s^12 * spread s) = shortWidth s by unfold shortWidth; ring))) h.short_le
-    (by simpa using h.tier_fee (U:=1) zero_le_one)
+  exact h.projectAt hA 𝒮 Z w170323
+    (h.stage_pos.trans (le_mul_of_one_le_left ((by norm_num : (0:ℝ) ≤ 2).trans h.stage_pos) hU))
+    hi (h.tier_fee (zero_le_one.trans hU))
     ((le_mul_of_one_le_left (w573381.range.v827238 (w280452 A)) hm).trans hR)
-    w512847 w573381 hm hl (hR.trans h.short_le) hB
+    w512847 w573381 hm hl (hR.trans hi) hB
 
 theorem centre (𝒮 : w181769.w889322 A 2 10 s)
     {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)

@@ -36,7 +36,7 @@ theorem ordered {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) (u : ℕ → A.M.F
     (hc : N * (B + fee s W) ≤ 3 * s.J ^ 2) :
     ∃ w, IsRat d w (N * (R + radius s)) (N * (B + fee s W)) ∧
       dist w (w080701.w502595 u N) ≤ N * radius s ∧
-      w953472 (N * s.w109547 7) fun p : w353565 10 s.J =>
+      w953472 (N * s.w109547 5) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w080701.w502595 (fun i => A.w420401 p.1 (u i)) N) ≤
           N * radius s := by
   have hrp := h.radius_pos

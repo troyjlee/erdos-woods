@@ -3,7 +3,7 @@ import Three.Residue.Local
 /-!
 # Entropy and residue-place cardinalities
 
-The binomial entropy contribution needs only 768² λ⁸ ≤ J³.
+A tangent bound at J⁻³ reduces the entropy requirement to 1280 λ⁴ ≤ J².
 This gives a simultaneous bound on all the elementary
 distance costs from Project 11, M84917 and M88361.
 -/
@@ -25,33 +25,39 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
   have w513829 : 1 ≤ s.J := by linarith only [h.large]
   have hl := h.positive
   have w632629 : 0 < s.J := by linarith
-  have hi : s.J⁻¹ ≤ 1 := inv_le_one_of_one_le₀ w513829
-  have width : 768^2 * s.lam ^ 8 ≤ s.J ^ 3 := by
-    exact le_trans (mul_le_mul_of_nonneg_right (by linarith only [h.big]) (by positivity)) h.eighth
-  let d := (s.lam ^ 4)⁻¹ / 768
-  have hd : s.J⁻¹ ^ 3 ≤ d ^ 2 := by
-    unfold d
-    field_simp
-    linarith only [width]
-  have hH : Real.binEntropy τ ≤ 2 * d :=
-    (v724198.w882061 h0 (hτ.trans (pow_le_one₀ (by positivity) hi))).trans
-      (by gcongr; exact Real.sqrt_le_iff.2 ⟨by unfold d; positivity, hτ.trans hd⟩)
-  have w747488 : τ * N ≤ d := by
-    calc
-      _ ≤ s.J⁻¹ ^ 3 * s.J := by
-        exact (mul_le_mul_of_nonneg_left hN h0).trans
-          (mul_le_mul_of_nonneg_right hτ w632629.le)
-      _ = s.J⁻¹ ^ 2 := by field_simp
-      _ ≤ d := (pow_le_pow_iff_left₀ (by positivity) (by unfold d; positivity)
-          (by decide : 2 ≠ 0)).mp (by
-        rw [←pow_mul]
-        exact (pow_le_pow_of_le_one (by positivity) hi (by decide)).trans hd)
-  refine Real.sqrt_le_iff.2 ⟨div_nonneg (h.tiny 2).le (by norm_num),
-    le_trans (show _ ≤ 3 * d by linarith only [hH,w747488]) ?_⟩
+  have wJ : 2 ≤ s.J := h.large
+  have md : Real.binEntropy τ ≤ 4 * s.J⁻¹ ^ 2 := by
+    rcases h0.eq_or_lt with h0 | h0
+    · rw [← h0,Real.binEntropy_zero]
+      positivity
+    have hp : 0 < 1 - τ := by
+      have t := pow_lt_one₀ (by positivity : 0 ≤ s.J⁻¹) (inv_lt_one_of_one_lt₀ (by linarith : 1 < s.J))
+        (by decide : (3:ℕ) ≠ 0)
+      linarith
+    have first : τ * Real.log τ⁻¹ ≤ s.J⁻¹^3 - τ + 3 * τ * Real.log s.J := by
+      have e := mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos
+        (by positivity : 0 < s.J⁻¹^3 * τ⁻¹)) h0.le
+      rw [Real.log_mul (by positivity) (by positivity), Real.log_pow,Real.log_inv] at e
+      push_cast at e
+      linarith only [e,show τ * (s.J⁻¹^3 * τ⁻¹) = s.J⁻¹^3 by field_simp]
+    have snd : (1-τ) * Real.log (1-τ)⁻¹ ≤ τ := by
+      refine (mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (inv_pos.mpr hp)) hp.le).trans_eq ?_
+      rw [mul_sub, mul_inv_cancel₀ hp.ne']
+      ring
+    have q := mul_le_mul (Real.log_le_self w632629.le) hτ h0.le w632629.le
+    have e : s.J * s.J⁻¹^3 = s.J⁻¹^2 := by field_simp
+    unfold Real.binEntropy
+    linarith only [first,snd,q,e,le_mul_of_one_le_left (by positivity : 0 ≤ s.J⁻¹^3) w513829]
+  have nxt : τ * N ≤ s.J⁻¹ ^ 2 := by
+    exact ((mul_le_mul_of_nonneg_left hN h0).trans
+      (mul_le_mul_of_nonneg_right hτ w632629.le)).trans_eq (by field_simp)
+  refine Real.sqrt_le_iff.2 ⟨div_nonneg (h.tiny 2).le (by norm_num), ?_⟩
+  refine (show Real.binEntropy τ + τ * N ≤ 5 * s.J⁻¹^2 by linarith only [md,nxt]).trans ?_
   rw [Sc.w109547]
-  unfold d
-  apply le_of_eq
-  ring
+  field_simp
+  have q := pow_le_pow_left₀ (by have := h.pos; positivity) h.parent 2
+  have t : 1280 ≤ (v594492 s) ^ 48 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
+  linarith only [q,mul_le_mul_of_nonneg_left t (pow_nonneg hl.le 4)]
 
 theorem entropy_step {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
     8 * √(Real.binEntropy τ + τ * N) ≤ s.w109547 1 := by

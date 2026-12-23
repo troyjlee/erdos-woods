@@ -37,7 +37,7 @@ offset $i=0,1,2$. This includes a pair of different starts with identical
 prime sets. For $N=y+1$, the larger middle term, the Lean proofs give
 
 $$
-2^{56}<y \qquad\text{and}\qquad \ln N<2^{362{,}760}.
+2^{56}<y \qquad\text{and}\qquad \ln N<2^{331{,}215}.
 $$
 
 The [lower bound](lower/README.md) uses a finite search certified in Lean.
@@ -48,7 +48,7 @@ The [original cutoff](three/Three/Cutoff/Main.lean) and the
 
 [Interval.lean](Interval.lean) combines the estimates. It also proves that
 three terms suffice exactly when there is no match with
-$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{362{,}761}}$. This finite range is
+$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{331{,}216}}$. This finite range is
 far too large for direct search.
 
 The three-term proofs build separately from the four-term proof.

@@ -18,7 +18,7 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 variable {C r l j H : ℕ}
 
 theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
-    (hc : 138 ≤ C) (hu : C ≤ 1141) (wide : 160000*C ≤ 69*H)
+    (hc : 126 ≤ C) (hu : C ≤ 1141) (wide : 160000*C ≤ 69*H)
     (small : (1073741824 * r^33)^C ≤ 2^j) (sum : j+l*33*C = H*3) (ha : 11622 ≤ H) :
     Threshold.Estimate ((2:ℝ)^H) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Refine.smallPaperCharge

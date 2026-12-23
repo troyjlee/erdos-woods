@@ -8,7 +8,7 @@ import P.M81101
 
 This is the second conclusion of P.M81101, adapted from P.M87778.
 The pre-clipping rank is bounded by t^59, the final rank by t^54.
-The rank budget is J^(19/40)
+The rank budget is J^(20/40) t^6
 for the unshifted and shifted rows alike.
 -/
 
@@ -41,38 +41,40 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ = t ^ (b + 8)/2 + 2 * t := by ring
     _ ≤ t ^ (b + 8) := by nlinarith only [h7,ht]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Oratorio J t) :
-    t ^ 59 ≤ J ^ (19 / 40 : ℝ) := by
+theorem rank_bound {J t : ℝ} (h : Residue.Partita J t) :
+    t ^ 59 ≤ J ^ (20 / 40 : ℝ) * t^6 := by
+  refine le_trans ?_ (le_mul_of_one_le_right (Real.rpow_nonneg h.Jpos.le _) (one_le_pow₀ h.one))
   have ht := h.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.Jpos.le, show (19/40:ℝ) * (40:ℕ) = (↑(19:ℕ):ℝ) by norm_num,
+  rw [← Real.rpow_mul_natCast h.Jpos.le, show (20/40:ℝ) * (40:ℕ) = (↑(20:ℕ):ℝ) by norm_num,
     Real.rpow_natCast]
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.height 19)
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.height 20)
   rw [← pow_mul, ← pow_mul]
   exact pow_le_pow_right₀ h.one (by decide)
 
 private lemma row_fee {t L J w967804 s K c R : ℝ} (ht : 20 ≤ t) (hL : t ^ 20 ≤ L) (w513829 : 0 ≤ J)
     (w073567 : w967804 ≤ L ^ 2 * J / t ^ 2) (hs0 : 0 ≤ s) (hK0 : 0 ≤ K)
-    (hK : K ≤ t ^ 7) (hc : c ≤ t ^ 2) (hR : R ^ 2 ≤ J) :
+    (hK : K ≤ t ^ 7) (hc : c ≤ t ^ 2) (hR : R ^ 2 ≤ J * t^12) :
     w967804 * s + K * (2 * c * R ^ 2) ≤ (1+s)*(L ^ 2 * J) / t ^ 2 := by
   have w846707 : 0 < t := by linarith
   have h1 : w967804 * s ≤ L ^ 2 * J / t ^ 2 * s :=
     mul_le_mul_of_nonneg_right w073567 hs0
-  have hcR : c * R ^ 2 ≤ t ^ 2 * J :=
-    (mul_le_mul_of_nonneg_right hc (sq_nonneg R)).trans
-      (mul_le_mul_of_nonneg_left hR (sq_nonneg t))
-  have h2 : K * (2 * c * R ^ 2) ≤ 2 * t ^ 9 * J :=
-    calc K * (2 * c * R ^ 2) ≤ K * (2 * t ^ 2 * J) := mul_le_mul_of_nonneg_left (by linarith) hK0
-      _ ≤ t ^ 7 * (2 * t ^ 2 * J) := mul_le_mul_of_nonneg_right hK (by positivity)
-      _ = 2 * t ^ 9 * J := by ring
-  have h3 : 2 * t ^ 9 * J ≤ L ^ 2 * J / t ^ 2 := by
+  have hcR : c * R ^ 2 ≤ t ^ 14 * J := by
+    refine le_trans ((mul_le_mul_of_nonneg_right hc (sq_nonneg R)).trans
+      (mul_le_mul_of_nonneg_left hR (sq_nonneg t))) ?_
+    exact le_of_eq (by ring)
+  have h2 : K * (2 * c * R ^ 2) ≤ 2 * t ^ 21 * J :=
+    calc K * (2 * c * R ^ 2) ≤ K * (2 * t ^ 14 * J) := mul_le_mul_of_nonneg_left (by linarith) hK0
+      _ ≤ t ^ 7 * (2 * t ^ 14 * J) := mul_le_mul_of_nonneg_right hK (by positivity)
+      _ = 2 * t ^ 21 * J := by ring
+  have h3 : 2 * t ^ 21 * J ≤ L ^ 2 * J / t ^ 2 := by
     rw [le_div_iff₀ (by positivity)]
     calc
-      _ = (2 * t ^ 11) * J := by ring
+      _ = (2 * t ^ 23) * J := by ring
       _ ≤ (t ^ 20) ^ 2 * J := by
         apply mul_le_mul_of_nonneg_right _ w513829
         calc
-          _ ≤ t * t ^ 11 := by gcongr; linarith
+          _ ≤ t * t ^ 23 := by gcongr; linarith
           _ ≤ _ := by
             rw [← pow_succ',←pow_mul]
             exact pow_le_pow_right₀ (by linarith) (by decide)
@@ -110,11 +112,11 @@ private lemma row_height {t L J M h s : ℝ} {b : ℕ} (ht : 20 ≤ t) (hs : s �
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : Budget S 51 J t) (ht : Residue.Oratorio J t)
+    (hN : Budget S 51 J t) (ht : Residue.Partita J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha' : ∑ x, (a x : ℝ) ≤ 106*t ^ 2)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3 / 2) :
-    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 54⌋₊ ∧ (expanded S J).w623600 y ∧
+    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 54⌋₊ ∧ (expanded S J t).w623600 y ∧
       d.D y ≤ (1 + 100 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
             (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ^ 2 ∧
@@ -145,25 +147,28 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hKr := supportRank w579674 hK' ha0 (by
     rw [Fintype.card_prod, Fintype.card_fin]; push_cast; exact hcost) hN.w854715
   have w907243 : Fintype.card (σ × Fin 2) * (⌈w * (S.w854715 : ℝ)⌉₊ + 1) ≤
-      (expanded S J).w128037 :=
+      (expanded S J t).w128037 :=
     (Nat.le_floor (hKr.trans (rank_bound ht))).trans (le_max_right _ _)
   have hJ1 : 1 ≤ J := ht.one.trans ht.tJ
-  have hR : ((expanded S J).w128037 : ℝ) ≤ J ^ (19 / 40 : ℝ) := by
+  have hR : ((expanded S J t).w128037 : ℝ) ≤ J ^ (20 / 40 : ℝ) * t^6 := by
     unfold expanded
     dsimp only
     rw [hN.w128037, max_eq_right]
-    · exact Nat.floor_le (Real.rpow_nonneg w632629.le _)
-    · exact Nat.floor_le_floor (Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num))
-  have w037866 : ((expanded S J).w128037 : ℝ) ^ 2 ≤ J := by
+    · exact Nat.floor_le (by positivity)
+    · exact Nat.floor_le_floor ((Real.rpow_le_rpow_of_exponent_le hJ1
+        (show (1/4:ℝ) ≤ 20/40 by norm_num)).trans
+        (le_mul_of_one_le_right (by positivity) (one_le_pow₀ ht.one)))
+  have w037866 : ((expanded S J t).w128037 : ℝ) ^ 2 ≤ J * t^12 := by
     refine (pow_le_pow_left₀ (Nat.cast_nonneg _) hR 2).trans ?_
-    rw [←Real.rpow_mul_natCast w632629.le]
-    simpa using Real.rpow_le_rpow_of_exponent_le hJ1
-      (show (19/40:ℝ)*(2:ℕ) ≤ 1 by norm_num)
-  have w592256 : (expanded S J).w675907 ≤ 3 := by
+    rw [mul_pow, ←Real.rpow_mul_natCast w632629.le, ←pow_mul,
+      show (20/40:ℝ)*(2:ℕ) = 1 by norm_num,Real.rpow_one]
+  have w592256 : (expanded S J t).w675907 ≤ 3 := by
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
-    change 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ _
-    have hRJ : ((expanded S J).w128037 : ℝ) ≤ J :=
-      hR.trans (by simpa using (Real.rpow_le_rpow_of_exponent_le hJ1 (show (19/40:ℝ) ≤ 1 by norm_num)))
+    change 8 * ((expanded S J t).w128037 : ℝ) * S.η ≤ _
+    have hRJ : ((expanded S J t).w128037 : ℝ) ≤ J := by
+      apply le_of_pow_le_pow_left₀ two_ne_zero w632629.le
+      exact w037866.trans ((mul_le_mul_of_nonneg_left
+        ((w064040 (by decide : 12 ≤ 126)).trans ht.height) w632629.le).trans_eq (sq J).symm)
     rw [hN.η,inv_pow,←div_eq_mul_inv,div_le_iff₀ (by positivity)]
     linarith only [hRJ,le_self_pow₀ hJ1 two_ne_zero,hJ1]
   obtain ⟨w914423, w216166⟩ := w547209 (J := J) (by linarith)
@@ -172,13 +177,13 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     linarith [hN.w954447.1, le_max_right π 0, Real.rpow_nonneg w632629.le (-1 / 3 : ℝ)]
   have w094685 : S.w954447 + max π 0 + J ^ (-1 / 3 : ℝ) ≤ 2 * J ^ (-1 / 3 : ℝ) :=
       by linarith [hN.w954447.2]
-  obtain ⟨y, w674138, w361177, hD, w188411⟩ := w458137 (expanded S J) Z z (max π 0)
+  obtain ⟨y, w674138, w361177, hD, w188411⟩ := w458137 (expanded S J t) Z z (max π 0)
     (J ^ (-1 / 3 : ℝ)) a _
     (fun α => ⟨(hz α).1, (hz α).2.1, (hz α).2.2.trans (le_max_left _ _)⟩) hr w907243 (w094685.trans w216166)
   have hsq : 100 ≤ t := le_trans (by norm_num) ht.huge
-  have hbound : w340560 (expanded S J) z a ≤
+  have hbound : w340560 (expanded S J t) z a ≤
       (1 + 100 / t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + (1+w) * (L ^ 2 * J) / t ^ 2 := by
-    rw [w603958, show (expanded S J).w355152 = 100 / t from hN.w355152, add_assoc]
+    rw [w603958, show (expanded S J t).w355152 = 100 / t from hN.w355152, add_assoc]
     refine add_le_add le_rfl ?_
     exact row_fee w579674 ((w064040 (by decide : 20 ≤ 51)).trans w831488) w632629.le hN.w192396.2 ha0
       (Nat.cast_nonneg _) hK hN.w888671 w037866
@@ -195,23 +200,23 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
             (by linarith)) hzx.2 ((sq_nonneg t).trans hzx.1) (by positivity)
       _ ≤ t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J)) := by
           rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right ha (by positivity)
-  have hbound' : w340560 (expanded S J) z a ≤ J ^ 3 / 2 := by
+  have hbound' : w340560 (expanded S J t) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 51 := by linarith [one_le_pow₀ (n := 51) w038255]
     have w531709 : (t ^ 51) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 138)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 126)).trans ht.height
     exact hbound.trans (row_height w579674 ha (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
-  have htr : 0 ≤ (expanded S J).w675907 := Real.sqrt_nonneg _
+  have htr : 0 ≤ (expanded S J t).w675907 := Real.sqrt_nonneg _
   have hK'' : (Fintype.card (σ × Fin 2) : ℝ) + 1 ≤ t^7 := by
     refine le_trans ?_ (w064040 (by decide : 2 ≤ 7))
     nlinarith only [w579674, hK']
   have hclip := clip_row hN (le_trans (by norm_num) ht.huge) ha' (Z:=Z) w188411
   have hcl := w352097.w755830 w361177 ⌊t^54⌋₊
-  have hcl' : ⌊t^54⌋₊ ≤ (expanded S J).w128037 :=
+  have hcl' : ⌊t^54⌋₊ ≤ (expanded S J t).w128037 :=
     (Nat.floor_le_floor ((w064040 (by decide : 54 ≤ 59)).trans (rank_bound ht))).trans (le_max_right _ _)
   have hdeg := (d.w969329 w674138 ⌊t^54⌋₊).trans hD
   refine ⟨_, w674138.v311397 _, hcl, ⟨w674138.v311397 _, hcl.mono hcl', ?_⟩,
-    hdeg.trans hbound, w260491 (expanded S J) Z _ _ _ _ _ _ _ _ hclip ?_ le_rfl ?_⟩
+    hdeg.trans hbound, w260491 (expanded S J t) Z _ _ _ _ _ _ _ _ hclip ?_ le_rfl ?_⟩
   · refine hdeg.trans (hbound'.trans ?_)
     change J ^ 3 / 2 ≤ S.w710886
     rw [hN.w710886]; linarith [pow_pos w632629 3]
@@ -219,7 +224,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     refine le_trans ?_ (w266498 w579674 ((w064040 (by omega)).trans w831488) ha0
       (by positivity) hK'' hN.w262189 (w472331 _ w190203 w094685) w592256)
     linarith! only [htr]
-  · rw [show (expanded S J).η = (J⁻¹)^2 from hN.η, div_eq_mul_inv, inv_pow, inv_inv]
+  · rw [show (expanded S J t).η = (J⁻¹)^2 from hN.η, div_eq_mul_inv, inv_pow, inv_inv]
     nlinarith [pow_pos w632629 2]
 
 end ErdosWoods.Three.Levels

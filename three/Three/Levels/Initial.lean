@@ -68,7 +68,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ 2 * J * (2 * (2 / 5 * L ^ 2)) * s := by push_cast; gcongr
       _ = 8 / 5 * X * s := by unfold X; ring
       _ ≤ 2 * X * s := by gcongr; norm_num
-  have hy : d.D y ≤ J ^ (36 / 20 : ℝ) :=
+  have hy : d.D y ≤ J ^ (37 / 20 : ℝ) :=
     hD.trans (h.coarse hs (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
   have row (p : ℕ) (err : 4*s/t^3+(1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p)) :
       K.w876224 Z a y (K.rowRadius p) 100 1 := by

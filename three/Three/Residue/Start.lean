@@ -85,9 +85,9 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have w393059 : (ρ : ℝ) * credit s + fund s ≤ 3 * fund s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (hadm.credit_pos.le),
       show 1000 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
-  have hR : 2 * ((ρ : ℝ) * (2 * s.lam * v594492 s ^ 2)) ≤ shortWidth s := by
+  have hR : 2 * ((ρ : ℝ) * (2 * s.lam * v594492 s ^ 2)) ≤ stageWidth s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (show 0 ≤ 2*s.lam*v594492 s^2 by positivity),
-      hadm.short_room,hadm.short_floor]
+      hadm.stage_floor,hadm.product_floor]
   replace hti : s.w109547 1 ≤ slender s := by show s.lam⁻¹ ^ 1 ≤ _; rwa [pow_one]
   let m : ℝ := 2 * s.v115716 2 10 (2 * 2 + 50)
   have w423175 : ∀ k, 2 ≤ w439130.E.w999802.size 2 s k := fun k => Nat.le_add_left 2 _
@@ -139,7 +139,9 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
       refine ⟨?_, hP, hL⟩
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
       exact mul_le_mul_of_nonneg_left hd ρ.2
-  obtain ⟨w211003, hlift⟩ := hadm.correct hA (k := 2 * 2 + 50) 1 le_rfl (one_le_pow₀ hadm.one) (by omega) le_rfl hj
+  obtain ⟨w211003, hlift⟩ := hadm.correct hA (k := 2 * 2 + 50) 1 le_rfl
+    (by rw [mul_one]; exact hadm.big.trans (le_self_pow₀ hadm.one (by decide)))
+    (by rw [one_mul]; exact hadm.width_room) (by omega) le_rfl hj
     (Nat.cast_le.1 (hmono (Nat.sub_le _ _))) (hst.rat.smul hA ρ) (by simpa only [one_mul] using hR)
     ((hadm.funded (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide))))).trans
       (by linarith only [hadm.small_mass,sq_nonneg s.J]))

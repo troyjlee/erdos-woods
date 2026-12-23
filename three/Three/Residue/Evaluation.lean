@@ -74,7 +74,7 @@ theorem avoiding (k Q : ℕ) (hQ : 1 ≤ Q) (hk : (k : ℝ) ≤ s.lam) (w463900 
 include hA
 
 theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152852 (z v))
-    (hz : ∀ v, w904492.w327685 (z v) R) (hQ : 1 ≤ Q) (hk : (k:ℝ) ≤ s.lam) (hR : (R:ℝ) ≤ s.lam ^ 2)
+    (hz : ∀ v, w904492.w327685 (z v) R) (hQ : 1 ≤ Q) (hk : (k:ℝ) ≤ s.lam) (hR' : 16 * (R:ℝ) ≤ s.lam ^ 2)
     (w463900 : Real.log Q ≤ 2 * s.J) (hD : ∑ v, d.D (z v) ≤ s.J ^ 3) :
     w953472 (2 * s.w109547 1) fun p : w353565 10 s.J => ∀ x : Fin k → (A.res p.1).M.F,
       dist (A.w420401 p.1 ((w220366 z R hf hz).v892529 (v385319 (Q, 1))))
@@ -84,12 +84,16 @@ theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152
   have anti := @Window.shrink _ s win
   have hl := win.scale
   have w308795 := win.lJ
+  have hR : (R:ℝ) ≤ s.lam^2 := by linarith only [hR',Nat.cast_nonneg (α := ℝ) R]
   have w492462 : ((w220366 z R hf hz).w492462 : ℝ) ≤ s.lam * s.lam ^ 2 := by
     have : (w220366 z R hf hz).w492462 = k * R := by simp [w904492.v999155.w492462, w220366, w480057]
     rw [this, Nat.cast_mul]
     gcongr
   have w423081 := win.reduction hA
-    (w220366 z R hf hz) (by rw [pow_succ']; exact w492462)
+    (w220366 z R hf hz) (by
+      have : (w220366 z R hf hz).w492462 = k * R := by simp [w904492.v999155.w492462, w220366, w480057]
+      rw [this, Nat.cast_mul]
+      linarith only [mul_le_mul hk hR' (by positivity) win.positive.le])
     (win.log_five (by positivity) ?_) hD
   · refine (w423081.v873474 (hdvd k Q hQ hk w463900)).mono (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_
     have hkp : k ≤ p.1 := by

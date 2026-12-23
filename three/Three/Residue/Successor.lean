@@ -69,6 +69,16 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   have w650868 := hadm.boost_one
   have w160814 := hadm.smul_scale
   have hk := lt_of_le_of_lt hkj hjn
+  have scale_bound {n : ℕ} (ne : n ≤ 2) : 10^6 * boost s ^ n ≤ v594492 s^21 :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ w650868 ne) (by norm_num)).trans hadm.boost_full
+  have box_width : boost s ^ k * stageWidth s ≤ shortWidth s := by
+    unfold stageWidth
+    linarith only [hadm.short_width (show k ≤ 1 by omega)]
+  have exit_width : boost s ^ k * boost s * stageWidth s ≤ width s := by
+    unfold stageWidth
+    have b := hadm.boost_width (show k+1 ≤ 2 from hk)
+    rw [pow_succ] at b
+    linarith only [b]
   obtain ⟨w570428, w074350, w809400, w888237, w539055, w892391⟩ := hadm.step_room hk
   obtain ⟨n1, w533896, w211120, w002111, w282909, w829801, w861260⟩ :=
     step_error (e := boost s ^ k * slender s * s.lam) ht w168213
@@ -98,7 +108,8 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   obtain ⟨u1, w251492, w702955⟩ := hyL (w136914 B.X) (hadm.on_grid _ _ ((hadm.size_bumps le_rfl).trans h1K) hX) (w439130.E.w999802.w144679 B.X)
   obtain ⟨u0, w639214, w140355⟩ := w842990 (w136914 B.Y) (hadm.on_grid _ _ (hadm.size_bumps le_rfl) hY)
     fun ω => (w439130.E.w999802.w144679 B.Y ω).trans (by exact_mod_cast w448083 (by omega))
-  obtain ⟨u, b, hu, w549478, w774095⟩ := hadm.paired hA (𝒮 := 𝒮) (k := 2 * 2 + 50 - k) (j := j) B (θ := θ) (y := y) (y₄ := y₄)
+  obtain ⟨u, b, hu, w549478, w774095⟩ := hadm.paired hA (𝒮 := 𝒮) (k := 2 * 2 + 50 - k) (j := j)
+    (one_le_pow₀ w650868) box_width (scale_bound (by omega)) B (θ := θ) (y := y) (y₄ := y₄)
     (y' := y') (by omega) (by omega) hjn hθ w251492 w639214 w570428 w074350 n1 (fun p => ⟨w716559 p, w229982 p⟩) w962612 w702955 w140355
   have hJ1 : (1 : ℝ) ≤ s.J := w239942.trans ((le_self_pow₀ w239942 (by norm_num)).trans w308795)
   have hj1 : j + 1 ≤ 2 := hjn
@@ -148,8 +159,10 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
       exact mul_le_mul_of_nonneg_left hp.1 (rho s).2, (w688135 p hp.2.2).1⟩
   obtain ⟨w962502, w695579⟩ := hadm.correct hA (𝒮 := 𝒮) (k := 2 * 2 + 49 - k) (j := j + 1) (Q := s.v115716 2 10 (2 * 2 + 50 - k))
-    (Z := B.w864864) (x := id) (v := rho s • u) (b := fun p => rho s • b p) (Y := Y) (v594492 s^10) (one_le_pow₀ hadm.one) le_rfl (by omega) (by omega)
-    hj1 (w448083 (by omega)) (hu.smul hA _) (by rw [show v594492 s^10 * shortWidth s = width s by unfold width shortWidth;ring]; exact w809400) w888237 w109255 w556062 w892596
+    (Z := B.w864864) (x := id) (v := rho s • u) (b := fun p => rho s • b p) (Y := Y)
+    (boost s ^ k * boost s) (one_le_mul_of_one_le_of_one_le (one_le_pow₀ w650868) w650868)
+    (by rw [←pow_succ]; exact scale_bound hk) exit_width (by omega) (by omega)
+    hj1 (w448083 (by omega)) (hu.smul hA _) w809400 w888237 w109255 w556062 w892596
   refine ⟨Y, fun p => (w556062 p).1, ?_, fun V hV w245832 => ?_⟩
   swap
   · rw [show 2 * 2 + 50 - (k + 1) = 2 * 2 + 49 - k by omega] at w245832

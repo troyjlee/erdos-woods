@@ -20,6 +20,8 @@ M21430, M70656 and M79862 save 2^192 in the height losses.
 M72146, M86149, M11911 and M40186 propagate the local comparison and its
 square-root estimate. M70656, M98575 and M99090 use the small rows.
 M42109, M90801 and M74046 use a grid with step J/Q^11.
+M14276 and M93290 keep the logarithmic size bound c R log(2R) directly.
+M96521, M38777 and M86149 apply that bound. M19756 separately uses 2 c R² ≤ D₀.
 No target theorem is supplied as an input.
 """
 from hashlib import sha256
@@ -191,6 +193,10 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         w369767 (fun ω α => E α ω) →
         w560388.GaussianGap (K.level.w530544 P E a) (K.level.w515110 P E a))
 '''),
+        (75, 75, r'''  w194281 : 2 * K.level.w888671 * (K.level.w128037 : ℝ) ^ 2 ≤ K.J / (K.Q : ℝ) ^ 60 ∨
+    (K.level.w888671 * (K.level.w128037 : ℝ) * Real.log (2 * K.level.w128037) ≤ K.J / (K.Q : ℝ)^60 ∧
+      2 * K.level.w888671 * (K.level.w128037 : ℝ) ^ 2 ≤ K.D₀)
+'''),
         (87, 87, r'''    ∀ i : ℕ, i ≤ K.Q ^ 11 + 1 → K.w070873 + i * K.w861225 ∈ K.level.sizes
 '''),
         (99, 99, r'''    (α γ : σ) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (r : ℕ := 33) : Prop where
@@ -255,6 +261,8 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
   generalize 19 * (Nat.log 2 K.Q + 1) = k at hk₁ hk₂ hk₃ hslog
 '''),
         (54, 54, r'''  have w792315 : ((2 * k : ℕ) : ℝ) ≤ 10 * K.Q := by exact_mod_cast hk₃
+'''),
+        (67, 69, r'''    calc _ ≤ K.D₀ := h.rankHeight
 '''),
         (83, 83, r'''    have e₃ : 2 * ((2 * k : ℕ) : ℝ) * K.level.w068945 ≤ 2 * (10 * K.Q) * K.μ := by
 '''),
@@ -323,6 +331,8 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         (116, 115, r'''      largeQ := h.largeQ
       savingQ := h.savingQ
       short := h.short
+'''),
+        (124, 124, r'''      w194281 := Or.inl ?_
 '''),
         (136, 136, r''''''),
         (138, 138, r'''    refine ⟨e0, Or.inl ?_⟩
@@ -425,6 +435,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
     ]),
     "M38777": ("f7cdf08adfa509be1ec72f26a31aaa5ba96d4519cfa1cfacdaa5b592466ec86c", [
+        (26, 32, r''''''),
         (52, 52, r'''      m * (7 / 10 * 16 * K.w014017 + (K.rowRadius 11 + K.rowRadius 11 + 1)) := by
 '''),
         (56, 58, r'''  have hp : (K.Q : ℝ) ^ 12 * (K.π / (K.Q : ℝ) ^ 20) ≤ K.π / 4 := by
@@ -472,6 +483,8 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         ring
 '''),
         (123, 123, r'''      ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q) (K.w717789 22 * K.J) (K.J / (K.Q : ℝ) ^ 60) := by
+'''),
+        (129, 130, r'''    linarith [h.rankEntropy]
 '''),
         (147, 147, r'''      have := h.w473987 (i := 0) (j := 11) (by norm_num)
 '''),
@@ -1036,6 +1049,9 @@ theorem w741171 (h : K.w919035) (hs : w554842 K dep τ) (N : ℕ)
 '''),
         (187, 187, r'''    h.w705503.le (h.tight_pos 10).le hdist (hb y) htop w252782
 '''),
+        (190, 198, r'''    rw [mul_one_div]
+    exact h.rankEntropy
+'''),
     ]),
     "M88351": ("f31adf03efb84246e537ef8478bf5c70f7f5c1898956cb73906bf3d1946afd26", [
         (9, 8, r'''set_option maxHeartbeats 1500000
@@ -1251,6 +1267,23 @@ theorem rowCost (i : ℕ) :
   unfold rowRadius
   rw [← mul_div_assoc, K.w760867]
 '''),
+        (49, 48, r'''theorem rankEntropy :
+    K.level.w888671 * (K.level.w128037 : ℝ) * Real.log (2 * K.level.w128037) ≤ K.J / (K.Q : ℝ)^60 := by
+  refine h.w194281.elim (fun bound => ?_) (fun good => good.1)
+  have c0 := K.level.w872210.nonneg
+  have hr : (1 : ℝ) ≤ K.level.w128037 := by exact_mod_cast K.level.w366885
+  have hl : Real.log (2 * K.level.w128037) ≤ 2 * K.level.w128037 :=
+    (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
+  refine (mul_le_mul_of_nonneg_left hl (mul_nonneg c0 (Nat.cast_nonneg _))).trans ?_
+  convert bound using 1
+  ring
+
+theorem rankHeight :
+    2 * K.level.w888671 * (K.level.w128037 : ℝ)^2 ≤ K.D₀ :=
+  h.w194281.elim (fun bound => bound.trans ((div_le_self h.w705503.le (h.w429866 60)).trans h.low.2.2.1))
+    (fun good => good.2)
+
+'''),
         (75, 77, r'''theorem radius_pos (i : ℕ) : 0 < K.rowRadius i :=
   div_pos (h.w978070 i) (by norm_num)
 
@@ -1300,6 +1333,11 @@ theorem rate_le : K.normRate ≤ (K.Q:ℝ)^6 :=
 theorem w026634 : 0 < K.w861225 := div_pos h.w705503 (h.w108856 11)
 theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
   mul_div_cancel₀ _ (h.w108856 11).ne'
+'''),
+    ]),
+    "M96521": ("f69a58380c8ddb92e51b390ad8520f51d177f0d683757261574f9bd99eb4dfb8", [
+        (60, 68, r'''  rw [div_one]
+  calc _ ≤ K.J / (K.Q : ℝ) ^ 60 := h.rankEntropy
 '''),
     ]),
     "M97351": ("663b1baca266f6569d33359f2f447a2690cb1384501271d891bb94c0ea1e3e00", [

@@ -61,9 +61,10 @@ theorem grid {j Q : ℕ}
   choose hf hz w850081 hy hzy w924030 using w573381
   have w673276 : ∑ v, d.D (z v) ≤ s.J ^ 3 :=
     hDz.trans (by rw [←mul_assoc]; exact win.total w731726 w027689)
-  have hrange : (R:ℝ) ≤ s.lam ^ 2 := (win.range R hR).trans (by
-    rw [sq s.lam]
-    exact mul_le_mul_of_nonneg_left (win.room (by decide)) win.positive.le)
+  have hrange : 16 * (R:ℝ) ≤ s.lam ^ 2 := by
+    refine le_trans (mul_le_mul_of_nonneg_left (win.range R hR) (by norm_num)) ?_
+    linarith only [mul_le_mul_of_nonneg_left
+      (win.absorb (by linarith only [win.big] : 16 ≤ v594492 s) (show 2 < 50 by decide)) win.positive.le]
   have w418967 := win.evaluate hA z R Q hf hz hQ hk hrange w463900 w673276
   obtain ⟨w371883, w775088⟩ := v645675.w976932 hA hf hz hQ w850081
   have hhf := (w482066 hA (w220366 z R hf hz) (R := R) hQ (fun _ => rfl) (fun _ => rfl)).trans

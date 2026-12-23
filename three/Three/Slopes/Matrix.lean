@@ -116,15 +116,8 @@ theorem matrix (h : K.w919035) (hs : w554842 K dep τ) (ω : ι → ℝ≥0)
     h.w705503.le (h.tight_pos 10).le hdist (hb y) htop w252782
   have hC : K.level.w888671 * (K.level.w128037 : ℝ) * Real.log (2 * K.level.w128037) ≤
       K.J * (1 / (K.Q : ℝ) ^ 60) := by
-    have hR : (1 : ℝ) ≤ K.level.w128037 := by exact_mod_cast K.level.w366885
-    have w463900 : Real.log (2 * K.level.w128037) ≤ 2 * K.level.w128037 :=
-      (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
-    calc K.level.w888671 * (K.level.w128037 : ℝ) * Real.log (2 * K.level.w128037)
-        ≤ K.level.w888671 * K.level.w128037 * (2 * K.level.w128037) :=
-          mul_le_mul_of_nonneg_left w463900 (mul_nonneg K.level.w872210.nonneg (by linarith))
-      _ = 2 * K.level.w888671 * (K.level.w128037 : ℝ) ^ 2 := by ring
-      _ ≤ K.J / (K.Q : ℝ) ^ 60 := h.w194281
-      _ = _ := by ring
+    rw [mul_one_div]
+    exact h.rankEntropy
   have hs := mul_le_mul_of_nonneg_left (matrix_sum h k _ _ hk₁ hk₂ hnx
     (w770684 y T k)) h.w705503.le
   have w592256 : √(8 * (K.level.w128037 : ℝ) * K.level.η) = K.level.w675907 := rfl

@@ -22,6 +22,7 @@ structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
+abbrev Partita := SizesAt 126
 abbrev Oratorio := SizesAt 138
 abbrev Minuet := SizesAt 149
 abbrev Lyric := SizesAt 150

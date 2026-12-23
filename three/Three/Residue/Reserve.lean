@@ -103,30 +103,31 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have mp := h.mesh_pos
   have pp := h.pulse_pos
   have hf := h.tariff_pos
-  have b : 4 * pulse s^6 * mesh s^2 ≤ s.lam * v594492 s^11 * tariff s := by
+  have hz := h.cycle_one
+  have hzp : 0 < cycles s := by linarith
+  have b : 4 * pulse s^6 * mesh s^2 * v594492 s ≤ s.lam * tariff s := by
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ ≤ v594492 s^5 * v594492 s^6 * s.lam := by
-        have : 4 ≤ v594492 s^5 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
-        gcongr
-        · exact h.pulse_le
-        · exact h.mesh_small
-      _ = s.lam * v594492 s^11 := by ring
-      _ ≤ _ := le_mul_of_one_le_right (by positivity) h.tariff_one
+      _ = (16*10^54) * cycles s^28 * v594492 s^51 := by
+        unfold mesh slender accuracy pulse
+        field_simp
+        ring
+      _ ≤ (5*10^124) * cycles s^61 * v594492 s^51 := by
+        refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+        exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
+      _ = _ := by unfold tariff spread friction; ring
   unfold chargeRate energyFee credit order
   field_simp
   linarith only [b]
 
 theorem start_cost : chargeRate s * s.lam ^ 2 ≤ countSites s := by
-  have b : 8 ≤ s.lam^2 * v594492 s ^ 11 * tariff s :=
-    le_trans (by linarith only [h.friction_floor,mul_le_mul_of_nonneg_right h.spread_one h.friction_pos.le, show tariff s = spread s * friction s by rfl]) (le_mul_of_one_le_left h.tariff_pos.le
-      (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by linarith only [h.scale])) (one_le_pow₀ h.one)))
-  have lp := h.positive
-  have hp := h.pos
-  have fp := h.tariff_pos
+  have b : 8 * s.lam^2 ≤ credit s :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith only [h.scale] : 1 ≤ s.lam)
+      (show 2 ≤ 3 by decide)) (by norm_num)).trans (h.credit_mul (by linarith only [h.big]))
   have np := h.sites_pos
-  unfold chargeRate credit
-  field_simp
-  linarith only [b]
+  unfold chargeRate
+  rw [div_mul_eq_mul_div,div_le_iff₀ h.credit_pos]
+  linarith only [mul_le_mul_of_nonneg_left b np.le]
 
 theorem rate_bound {a : ℝ} (e : chargeRate s * a ≤ 8*countSites s) : a ≤ credit s := by
   apply le_of_mul_le_mul_left _ h.rate_pos

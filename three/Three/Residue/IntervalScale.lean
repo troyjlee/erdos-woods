@@ -59,7 +59,7 @@ theorem base :
       _ = s.J ^ 80 := by ring
 
 theorem pulse_big : (10:ℝ)^7 ≤ pulse s := by
-  have a := Real.log_le_log (pow_pos h.pos 138) h.size.height
+  have a := Real.log_le_log (pow_pos h.pos 126) h.size.height
   rw [Real.log_pow,Nat.cast_ofNat] at a
   unfold pulse cycles
   linarith only [a,h.size.large]
@@ -109,7 +109,7 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+32) / 4 := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+20) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
@@ -118,8 +118,8 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
     h.poly (by norm_num) (by omega)
   unfold reserve narrow
   calc
-    _ = ((32*10^142)*cycles s^(j+69)) * (s.lam ^ 3 * v594492 s ^ 31) := by rw [pow_add]; ring
-    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 31) := by gcongr
+    _ = ((32*10^142)*cycles s^(j+69)) * (s.lam ^ 3 * v594492 s ^ 19) := by rw [pow_add]; ring
+    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 19) := by gcongr
     _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

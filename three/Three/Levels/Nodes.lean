@@ -5,10 +5,10 @@ import P.M36788
 # Transferring a row of interpolation nodes
 
 A specialization of the proof in Project 11, P.M02979. Write u = J^(1/20).
-The changed dimension allows kρ up to u^9 / 2 and the changed input height
-is u^36. The height of the row stays below u^37 and the height of an
+The changed dimension allows kρ up to u^10 / 2 and the changed input height
+is u^37. The height of the row stays below u^38 and the height of an
 individual node stays below u^40. We use the actual parameter height 3J here,
-instead of raising it to J^(36/20) before charging the node.
+instead of raising it to J^(37/20) before charging the node.
 -/
 
 set_option autoImplicit false
@@ -21,47 +21,42 @@ open w403962 w403962.w466854
 open private w309428 w266498 from P.M02979
 
 private lemma row_bound {k D c P L u : ℝ} (hu : 20 ≤ u) (w532320 : 0 ≤ k) (hk : 2*k ≤ u)
-    (hD : D ≤ u ^ 36) (hc : c ≤ u) (hP0 : 0 ≤ P) (hP : P ≤ u ^ 9) (w262360 : 0 ≤ L)
-    (hL : L ≤ 2 * u * u ^ 9) : k * D + c * P ^ 2 * L ≤ u ^ 37 := by
-  have h1 : 2 * (k * D) ≤ u ^ 37 := calc
+    (hD : D ≤ u ^ 37) (hc : c ≤ u) (hP0 : 0 ≤ P) (hP : P ≤ u ^ 10) (w262360 : 0 ≤ L)
+    (hL : L ≤ 2 * u * u ^ 10) : k * D + c * P ^ 2 * L ≤ u ^ 38 := by
+  have h1 : 2 * (k * D) ≤ u ^ 38 := calc
     _ = 2 * k * D := by ring
-    _ ≤ 2 * k * u ^ 36 := by gcongr
-    _ ≤ u * u ^ 36 := by gcongr
-    _ = u ^ 37 := by ring
-  have h2 : c * P ^ 2 * L ≤ 2 * u ^ 29 := calc
-    c * P ^ 2 * L ≤ u * (u ^ 9) ^ 2 * (2 * u * u ^ 9) := by gcongr
-    _ = 2 * u ^ 29 := by ring
-  have h3 : 4 * u ^ 36 ≤ u ^ 37 := by rw [pow_succ' u 36]; gcongr; linarith
-  have h4 : u ^ 29 ≤ u ^ 36 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    _ ≤ 2 * k * u ^ 37 := by gcongr
+    _ ≤ u * u ^ 37 := by gcongr
+    _ = u ^ 38 := by ring
+  have h2 : c * P ^ 2 * L ≤ 2 * u ^ 32 := calc
+    c * P ^ 2 * L ≤ u * (u ^ 10) ^ 2 * (2 * u * u ^ 10) := by gcongr
+    _ = 2 * u ^ 32 := by ring
+  have h3 : 4 * u ^ 37 ≤ u ^ 38 := by rw [pow_succ' u 37]; gcongr; linarith
+  have h4 : u ^ 32 ≤ u ^ 37 := pow_le_pow_right₀ (by linarith) (by norm_num)
   linarith only [h1,h2,h3,h4]
 
-private lemma node_bound {T P h u : ℝ} (hu : 20 ≤ u) (hT : T ≤ u ^ 37)
-    (hP0 : 0 ≤ P) (hP : 2 * P ≤ u ^ 9) (hh : h ≤ u ^ 22) : T + P ^ 2 * h ≤ u ^ 40 := by
+private lemma node_bound {T P h u : ℝ} (hu : 20 ≤ u) (hT : T ≤ u ^ 38)
+    (h1 : 4 * (P ^ 2 * h) ≤ u ^ 40) : T + P ^ 2 * h ≤ u ^ 40 := by
   have hu0 : 0 ≤ u := by linarith
-  have h1 : 4 * (P ^ 2 * h) ≤ u ^ 40 := calc
-    _ = (2 * P) ^ 2 * h := by ring
-    _ ≤ (2 * P) ^ 2 * u ^ 22 := by gcongr
-    _ ≤ (u ^ 9) ^ 2 * u ^ 22 := by gcongr
-    _ = u ^ 40 := by ring
   have h2 : 2 * u ^ 39 ≤ u ^ 40 := by rw [pow_succ' u 39]; gcongr; linarith
-  have h3 : u ^ 37 ≤ u ^ 39 := pow_le_pow_right₀ (by linarith) (by norm_num)
+  have h3 : u ^ 38 ≤ u ^ 39 := pow_le_pow_right₀ (by linarith) (by norm_num)
   linarith only [hT,h1,h2,h3,pow_nonneg hu0 40]
 
 private lemma cost_bound {k P T η u : ℝ} (hu : 20 ≤ u) (hk : k ≤ u) (hP0 : 0 ≤ P)
-    (hP : P ≤ u ^ 9) (hT : T ≤ u ^ 37) (hη : η = (u ^ 40)⁻¹) :
+    (hP : P ≤ u ^ 10) (hT : T ≤ u ^ 38) (hη : η = (u ^ 40)⁻¹) :
     4 * P * T / η + 2 * (k + 1) * (2 * u ^ 33) ≤ u ^ 100 := by
   have hu0 : 0 ≤ u := by linarith
-  have h1 : 4 * P * T / η ≤ 4 * u ^ 86 := by
+  have h1 : 4 * P * T / η ≤ 4 * u ^ 88 := by
     rw [hη, div_inv_eq_mul]
-    calc 4 * P * T * u ^ 40 ≤ 4 * P * u ^ 37 * u ^ 40 := by gcongr
-      _ ≤ 4 * u ^ 9 * u ^ 37 * u ^ 40 := by gcongr
-      _ = 4 * u ^ 86 := by ring
+    calc 4 * P * T * u ^ 40 ≤ 4 * P * u ^ 38 * u ^ 40 := by gcongr
+      _ ≤ 4 * u ^ 10 * u ^ 38 * u ^ 40 := by gcongr
+      _ = 4 * u ^ 88 := by ring
   have h2 : 2 * (k + 1) * (2 * u ^ 33) ≤ 8 * u ^ 34 := calc
     2 * (k + 1) * (2 * u ^ 33) ≤ (4 * u) * (2 * u ^ 33) :=
       mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     _ = 8 * u ^ 34 := by ring
   have h3 : 12 * u ^ 99 ≤ u ^ 100 := by rw [pow_succ' u 99]; gcongr; linarith
-  have h4 : u ^ 86 ≤ u ^ 99 := pow_le_pow_right₀ (by linarith) (by norm_num)
+  have h4 : u ^ 88 ≤ u ^ 99 := pow_le_pow_right₀ (by linarith) (by norm_num)
   have h5 : u ^ 34 ≤ u ^ 99 := pow_le_pow_right₀ (by linarith) (by norm_num)
   linarith
 
@@ -71,11 +66,11 @@ theorem nodeStep :
     {N : Fin k → ℤ} {π' : ℝ} (F : w954849 Z α γ y ρ k N H π') {d : v622112 A} {n : ℕ}
         (S : w361980 d n) (J t : ℝ) (a : σ × Fin n → ℝ≥0) (e p m : ℝ) (s : ℤ × ℤ),
     Budget S 51 J t → 20 ≤ t → 20 ≤ J → 2 * t ^ 6 ≤ J ^ (1 / 20 : ℝ) →
-    2 * t ^ 60 ≤ J ^ (9 / 20 : ℝ) → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
+    12 * (t ^ 60)^2 ≤ J → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
     ∑ x, (a x : ℝ) ≤ t ^ 3 → w004246 (fun j => a (α, j)) (fun j => a (γ, j)) →
     0 < k ∧ (k : ℝ) ≤ t ^ 6 → (H : ℝ) ≤ t ^ 6 → (ρ : ℝ) ≤ t ^ 54 →
-    d.D y ≤ J ^ (36 / 20 : ℝ) → F.v732368 s → ht s ≤ 3 * J →
-    F.w247197 S ≤ J ^ (37 / 20 : ℝ) ∧ d.D (F.v368323 s) ≤ J ^ 2 ∧
+    d.D y ≤ J ^ (37 / 20 : ℝ) → F.v732368 s → ht s ≤ 3 * J →
+    F.w247197 S ≤ J ^ (38 / 20 : ℝ) ∧ d.D (F.v368323 s) ≤ J ^ 2 ∧
         ((k * ρ : ℕ) : ℝ) ≤ t ^ 60 ∧
       w660772 S (w626543 Z α γ s.2 s.1) a ((k : ℝ≥0)⁻¹ • F.v368323 s) (e + 1 + S.lam *
           √(n / k))
@@ -98,14 +93,15 @@ theorem nodeStep :
   have kp : (k : ℝ) * ρ ≤ t ^ 60 := calc
     _ ≤ t ^ 6 * t ^ 54 := by gcongr
     _ = _ := by rw [← pow_add]
-  have kps : 2 * ((k : ℝ) * ρ) ≤ u ^ 9 := calc
-    _ ≤ 2 * t ^ 60 := mul_le_mul_of_nonneg_left kp (by norm_num)
-    _ ≤ J ^ (9 / 20 : ℝ) := htp
-    _ = u ^ 9 := by rw [← w462571]; norm_num
-  have w615223 : (k : ℝ) * ρ ≤ u ^ 9 :=
+  have kps : 2 * ((k : ℝ) * ρ) ≤ u ^ 10 := by
+    apply le_of_pow_le_pow_left₀ (by decide : (2:ℕ) ≠ 0) (by positivity)
+    rw [mul_pow,←pow_mul u,show 10*2 = (20:ℕ) by decide,←w149917]
+    exact (mul_le_mul (by norm_num) (pow_le_pow_left₀ (by positivity) kp 2)
+      (by positivity) (by norm_num)).trans htp
+  have w615223 : (k : ℝ) * ρ ≤ u ^ 10 :=
     (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 2)).trans kps
-  have h74 : J ^ (37 / 20 : ℝ) = u ^ 37 := by rw [← w462571]; norm_num
-  have h32 : J ^ (36 / 20 : ℝ) = u ^ 36 := by rw [← w462571]; norm_num
+  have h74 : J ^ (38 / 20 : ℝ) = u ^ 38 := by rw [← w462571]; norm_num
+  have h32 : J ^ (37 / 20 : ℝ) = u ^ 37 := by rw [← w462571]; norm_num
   have hts' : ht s ≤ u ^ 22 := calc
     _ ≤ 3 * J := w082701
     _ = 3 * u ^ 20 := by rw [w149917]
@@ -114,7 +110,7 @@ theorem nodeStep :
         (le_self_pow₀ (by linarith) (by decide))) (by positivity)
     _ = _ := by ring
   have hts30 : ht s ≤ u ^ 33 := hts'.trans (pow_le_pow_right₀ (by linarith) (by decide))
-  have w446516 : F.w247197 S ≤ u ^ 37 := by
+  have w446516 : F.w247197 S ≤ u ^ 38 := by
     have h2k : 2 * (k : ℝ) ≤ u := (mul_le_mul_of_nonneg_left w666504 (by norm_num)).trans htu
     refine row_bound w814052 (by positivity) h2k ?_ (hN.w888671.trans (w654578 2 (by norm_num)))
       (by positivity) w615223 (by exact_mod_cast Real.log_natCast_nonneg (2 * H * (k * ρ))) ?_
@@ -123,7 +119,15 @@ theorem nodeStep :
   refine ⟨h74 ▸ w446516, ?_, ?_, ?_⟩
   ·
     rw [show J ^ 2 = u ^ 40 by rw [w149917]; ring]
-    exact (w080960 F S s hy hs).2.2.2.trans (node_bound w814052 w446516 (by positivity) kps hts')
+    exact (w080960 F S s hy hs).2.2.2.trans (node_bound w814052 w446516 (by
+      calc
+        _ ≤ 4 * ((t^60)^2 * (3 * J)) := by
+          refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+          exact (mul_le_mul_of_nonneg_left w082701 (sq_nonneg _)).trans
+            (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) kp 2) (by positivity))
+        _ = (12*(t^60)^2) * J := by ring
+        _ ≤ J * J := by gcongr
+        _ = u ^ 40 := by rw [w149917]; ring))
   · exact_mod_cast kp
   have w269587 : u ^ 200 ≤ S.w475238 :=
       by rw [show u ^ 200 = J ^ 10 by rw [w149917]; ring]; exact hN.w475238
@@ -145,8 +149,8 @@ theorem nodeStep :
   ·
     refine w266498 (Nat.one_le_cast.mpr w532320) ?_ S.lam.coe_nonneg ?_
     · rw [hη, ← div_eq_mul_inv, div_le_one (by positivity)]
-      have : 4 * u ^ 9 ≤ u ^ 10 := by rw [pow_succ' u 9]; gcongr; linarith
-      have : u ^ 10 ≤ u ^ 40 := pow_le_pow_right₀ (by linarith) (by norm_num)
+      have : 4 * u ^ 10 ≤ u ^ 11 := by rw [pow_succ' u 10]; gcongr; linarith
+      have : u ^ 11 ≤ u ^ 40 := pow_le_pow_right₀ (by linarith) (by norm_num)
       linarith
     · have hcb := (hN.w249695 k _ (hku.trans w513829) (by positivity)
         (ha.trans ((w654578 3 (by norm_num)).trans w513829))).2

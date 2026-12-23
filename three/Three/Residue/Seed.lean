@@ -135,7 +135,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
       refine (hw.smul hd ℓ).mono ?_ ?_ <;> push_cast <;> nlinarith [ℓ.2]
     let _ := Fintype.ofFinite (w353565 10 s.J)
     refine ⟨c₁, I₁, ℓ • w, fun p => ℓ • w851296 (𝒮 p).W Z,
-      ⟨startRat.mono le_rfl ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 4 by decide)).trans hadm.credit_floor),
+      ⟨startRat.mono le_rfl ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 3 by decide)).trans hadm.credit_floor),
         mem₁, fun p g hg => ?_, fun p => ?_,1,le_rfl,(by norm_num [cap]),Finset.univ,w953472.v586705 (by simp) (fun p => Finset.mem_univ _),
         fun p _ => ?_, ?_⟩, w340821, ?_⟩
     · rw [smul_comm, (w866599 w512847).mono (w439130.E.w999802.w077078 mem₁) g hg]

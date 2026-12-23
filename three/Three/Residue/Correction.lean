@@ -23,34 +23,33 @@ theorem Window.correct [v080436] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} {Δ : Type} {k j Q : ℕ} [NeZero Q] {Z : w131897 → Δ} {x : Δ → ZMod Q}
   {v : A.M.F} {R B ς e δ : ℝ} {b : ∀ p, (𝒮 p).W.M.F} {Y : ∀ p, w583508 (𝒮 p).W j} :
-  ∀ U : ℝ, 1 ≤ U → U ≤ v594492 s^10 → 1 ≤ k → k ≤ 2 * 2 + 50 → j ≤ 2 → Q ≤ w439130.E.w999802.size 2 s 0 → IsRat d v R B → 2 * R ≤ U * shortWidth s → B ≤ s.J^2/10 →
+  ∀ U : ℝ, 1 ≤ U → 10^6*U ≤ v594492 s^21 → U * stageWidth s ≤ width s → 1 ≤ k → k ≤ 2 * 2 + 50 → j ≤ 2 → Q ≤ w439130.E.w999802.size 2 s 0 → IsRat d v R B → 2 * R ≤ U * stageWidth s → B ≤ s.J^2/10 →
   (∀ p, v214822 Z x (b p) j (2 * s.v115716 2 10 k) s.J) → (∀ p, w462865 Z x (b p) s.w900349 (Y p)) →
   (w953472 ς fun p => dist (A.w420401 p.1 v) ((𝒮 p).v133105 (b p)) ≤ e ∧ w949109 Z x (b p) j (2 * s.v115716 2 10 k) s.J δ) →
   (w953472 (ς + 3 * s.w109547 1) fun p => ∀ E, w369767 E → w225675 (w962033 (Y p E)) ≤ e + δ + 5) ∧
   ∀ V, w323743 s 2 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 k) →
     ∃ u, IsRat d u (R + s.lam * v594492 s ^ 2 + 2) (B + U * fund s) ∧
       w181769.w076961 𝒮 (ς + 2 * s.w109547 1) (e + δ + 4) u (fun p => (Y p).up 2) V := by
-  intro U hlo hhi w578897 _ hj hQ w573381 hR hB hsrc hY hper
+  intro U hlo hhi wc w578897 _ hj hQ w573381 hR hB hsrc hY hper
   have w400991 : w544833 := w200545
   have w523798 : w135819 := w069233 w400991
   have hL := hs.positive
   have hJ2 := hs.height_bound
   have hJ := hs.large
-  have hℓ : shortWidth s ≤ U * shortWidth s := le_mul_of_one_le_left hs.short_pos.le hlo
-  have wm := hs.short_floor.trans hℓ
-  have wl := hs.short_room.trans hℓ
-  have wc := hs.tier_upper hhi
+  have hℓ : stageWidth s ≤ U * stageWidth s :=
+    le_mul_of_one_le_left ((by norm_num : (0:ℝ) ≤ 2).trans hs.stage_pos) hlo
+  have wm : 10^6 ≤ U * stageWidth s := by
+    have m := mul_le_mul_of_nonneg_left (one_le_pow₀ hs.one (n := 2)) hs.positive.le
+    linarith only [hs.stage_floor,hℓ,m,hs.big,hs.tl]
+  have wl := hs.stage_floor.trans hℓ
   have fl : 1000 * (U * fund s) ≤ s.J^2 := by
-    have tt := hs.funded ((mul_le_mul_of_nonneg_left hhi (by norm_num : (0:ℝ) ≤ 10^6)).trans
-      ((mul_le_mul_of_nonneg_right hs.big (pow_nonneg hs.pos.le 10)).trans
-       (show v594492 s * v594492 s^10 ≤ v594492 s^21 by
-        rw [←pow_succ']; exact pow_le_pow_right₀ hs.one (by decide))))
+    have tt := hs.funded hhi
     unfold fund
     linarith only [tt,sq_nonneg s.J]
   have fs : 1000 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
   have fu := le_mul_of_one_le_left hs.credit_pos.le hlo
   have fp : 0 < U * fund s := mul_pos (zero_lt_one.trans_le hlo) hs.fund_pos
-  have h3 : R + s.lam * v594492 s ^ 2 + 2 ≤ U * shortWidth s := by linarith only [hR,wm,wl]
+  have h3 : R + s.lam * v594492 s ^ 2 + 2 ≤ U * stageWidth s := by linarith only [hR,wm,wl]
   have sm := hs.shrink (by decide : 1 ≤ 12)
   have lo := hs.close_loss
   have lr : loss 1 ≤ 1 := by norm_num [loss]

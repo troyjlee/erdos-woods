@@ -107,10 +107,10 @@ theorem positive (hN : (frame S J t Q).w919035) :
         push_cast
         linarith [pow_le_pow_right₀ hJ1 (by norm_num : 5 ≤ 6)]
   · obtain ⟨τ₀, w551961, w441409, w408700⟩ := w878374 F S hfin w053627 fun v => by omega
-    have w446516 : F.w247197 S ≤ J ^ (37 / 20 : ℝ) := (hnum 0 (by simpa using (Real.exp_pos J).le)).1
-    have w892596 := w644084 S τ₀ (J ^ (37 / 20 : ℝ)) 1 w551961 one_pos fun s => (w441409 s).trans w446516
-    have hμ : 2 * J ^ (37 / 20 : ℝ) / 1 ≤ K.μ := by
-      have h1 : J ^ (37 / 20 : ℝ) ≤ J ^ 2 := by
+    have w446516 : F.w247197 S ≤ J ^ (38 / 20 : ℝ) := (hnum 0 (by simpa using (Real.exp_pos J).le)).1
+    have w892596 := w644084 S τ₀ (J ^ (38 / 20 : ℝ)) 1 w551961 one_pos fun s => (w441409 s).trans w446516
+    have hμ : 2 * J ^ (38 / 20 : ℝ) / 1 ≤ K.μ := by
+      have h1 : J ^ (38 / 20 : ℝ) ≤ J ^ 2 := by
         rw [← Real.rpow_natCast]
         exact Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num)
       have h2 : (2 : ℝ) ≤ J ^ 4 :=

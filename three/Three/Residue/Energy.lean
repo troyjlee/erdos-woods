@@ -49,16 +49,16 @@ private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) 
     _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 31 ≤ t^35) (w568345 : 10 ^ 6 ≤ l)
-    (w446294 : l^2 * t^35 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 22 ≤ t^24) (w568345 : 10 ^ 6 ≤ l)
+    (w446294 : l^2 * t^24 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 20) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have w702372 : 0 ≤ l := by linarith
   calc
-    _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 29) * (3 * l * t ^ 2)) :=
+    _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 20) * (3 * l * t ^ 2)) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hH (by norm_num))
         (mul_le_mul hk hR w669257 (w450000.trans hk)) (mul_nonneg w450000 w669257) (by positivity)
-    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 31)) := by ring
-    _ ≤ J ^ 10 * (l ^ 2 * t^35) := by gcongr
+    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 22)) := by ring
+    _ ≤ J ^ 10 * (l ^ 2 * t^24) := by gcongr
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
@@ -135,8 +135,8 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * order s)).le.trans (by linarith only [hmul])
   have hku : (k : ℝ) ≤ 2 * s.lam * mesh s :=
     hko.trans (mul_le_mul_of_nonneg_left hs.order_le (by positivity))
-  have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 29 :=
-    hku.trans (mul_le_mul_of_nonneg_left hs.mesh_high (by positivity))
+  have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 20 :=
+    hko.trans (mul_le_mul_of_nonneg_left (one_le_pow₀ hs.one) (by positivity))
   have hkj : (k : ℝ) ≤ s.J := hku.trans (by
     refine le_trans (mul_le_mul_of_nonneg_left hs.mesh_bound (by positivity)) ?_
     rw [mul_assoc,←sq]
@@ -180,7 +180,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have ht := hs.pos
   have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
     w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
-  have h108 : 108 * v594492 s^31 ≤ v594492 s^35 := by
+  have h108 : 108 * v594492 s^22 ≤ v594492 s^24 := by
     refine (mul_le_mul_of_nonneg_right (by linarith only [hs.big] : 108 ≤ v594492 s) (pow_nonneg ht.le _)).trans ?_
     rw [←pow_succ']
     exact pow_le_pow_right₀ hs.one (by decide)
@@ -194,18 +194,17 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     (fun a => by show (E.z a).v463997 = w.v463997; rw [w081051]; exact (w099116 _ _).2) (by linarith only [w352493]) hL
 
   set y := (k : ℝ≥0)⁻¹ • Z.v892529 (v385319 (0, 1)) with hy
-  have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
+  have w181890 : 16 * (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
-    calc (k : ℝ) * R₀ ≤ (2 * s.lam * v594492 s ^ 29) * (3 * s.lam * v594492 s ^ 2) :=
-          mul_le_mul hkMesh hR0' (Nat.cast_nonneg _) (by positivity)
-      _ = 6 * s.lam ^ 2 * v594492 s ^ 31 := by ring
-      _ = (6 * v594492 s ^ 31) * s.lam ^ 2 := by ring
+    calc 16 * ((k:ℝ) * R₀) ≤ 16 * ((2 * s.lam * v594492 s ^ 20) * (3 * s.lam * v594492 s ^ 2)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul hkMesh hR0' (Nat.cast_nonneg _) (by positivity)) (by norm_num)
+      _ = (96 * v594492 s ^ 22) * s.lam ^ 2 := by ring
       _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right
         (hs.absorb (by linarith only [hs.big]) (by decide)) (sq_nonneg _)
       _ = s.lam ^ 3 := by ring
-  have w700731 : Real.log (2 * Z.H * Z.w492462) ≤ s.lam ^ 2 := by
+  have w700731 : Real.log (2 * Z.H * Z.w492462) ≤ s.lam := by
     rw [w480155]
-    exact w764872.trans (t11.trans (le_self_pow₀ l1 (by norm_num)))
+    exact w764872.trans t11
   have w881833 : ∑ a, d.D (Z.z a) ≤ s.J ^ 3 := by
     have hle : ∀ a, d.D (Z.z a) ≤ B := fun a => by
       show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640

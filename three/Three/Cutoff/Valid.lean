@@ -35,33 +35,33 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
   have w906024 : (20 : ℝ) ≤ J := by linarith only [h.height]
   have w632629 : 0 ≤ J := by linarith
   have hJ1 : 1 ≤ J := by linarith
-  have w573381 : J ^ (8 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 8 := by
+  have w573381 : J ^ (9 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 9 := by
     rw [w029171 w632629]; norm_num
-  have hlev : J ^ (36 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 36 := by
+  have hlev : J ^ (37 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 37 := by
     rw [w029171 w632629]; norm_num
   have hpi : J ^ (-1 / 2 : ℝ) = ((J ^ (1 / 20 : ℝ)) ^ 10)⁻¹ := by
     rw [w029171 w632629, ← Real.rpow_neg w632629]; norm_num
   have w607588 : J = (J ^ (1 / 20 : ℝ)) ^ 20 := by rw [w029171 w632629]; norm_num
   have hw0 : 0 ≤ J ^ (1 / 20 : ℝ) := Real.rpow_nonneg w632629 _
-  have h30 : J ^ (19/40:ℝ) ≤ (J ^ (1 / 20 : ℝ)) ^ 10 := by
-    rw [w029171 w632629]
-    exact Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num)
-  have h31 : (J ^ (19/40:ℝ)) ^ 2 = (J ^ (1 / 20 : ℝ)) ^ 19 := by
-    rw [w029171 w632629, ← Real.rpow_mul_natCast w632629]; norm_num
-  have rank_eq : (expanded S J).w128037 = ⌊J ^ (19/40:ℝ)⌋₊ := by
+  have rank_eq : (expanded S J t).w128037 = ⌊J ^ (20/40:ℝ) * t^6⌋₊ := by
     unfold expanded
     dsimp only
     rw [h.num.w128037, max_eq_right]
-    exact Nat.floor_le_floor (Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num))
-  have w907243 : ((expanded S J).w128037 : ℝ) ≤ J ^ (19/40:ℝ) := by
+    exact Nat.floor_le_floor ((Real.rpow_le_rpow_of_exponent_le hJ1
+      (show (1/4:ℝ) ≤ 20/40 by norm_num)).trans
+      (le_mul_of_one_le_right (by positivity) (one_le_pow₀ h.ht.one)))
+  have w907243 : ((expanded S J t).w128037 : ℝ) ≤ J ^ (20/40:ℝ) * t^6 := by
     rw [rank_eq]
-    exact Nat.floor_le (Real.rpow_nonneg w632629 _)
-  have rank_sq := (pow_le_pow_left₀ (Nat.cast_nonneg _) w907243 2).trans_eq h31
+    exact Nat.floor_le (by positivity)
+  have h30 : J ^ (20/40:ℝ)*t^6 ≤ (J ^ (1 / 20 : ℝ)) ^ 11 := by
+    rw [pow_succ _ 10]
+    exact mul_le_mul (by rw [w029171 w632629];norm_num) h.root (by positivity) (by positivity)
   have rank_hi := w907243.trans h30
+  have rank_sq := pow_le_pow_left₀ (Nat.cast_nonneg _) rank_hi 2
+  rw [←pow_mul,show 11 * 2 = (22:ℕ) by decide] at rank_sq
   rw [w573381] at w825814
-  have mesh := h.mesh
   have tw := h.root
-  generalize J ^ (1 / 20 : ℝ) = w at w573381 h30 hlev hpi w607588 hw0 rank_hi rank_sq w825814 tw mesh
+  generalize J ^ (1 / 20 : ℝ) = w at w573381 h30 hlev hpi w607588 hw0 rank_hi rank_sq w825814 tw
   have hq := h.q100
   have w094685 := h.q1
   have w038255 := h.ht.one
@@ -71,7 +71,7 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
   have hw1 : 1 ≤ w := w038255.trans w895881
   have qw : (Q:ℝ)^60 ≤ w := h.q60.trans (tuck (by decide))
   have w740422 : (0 : ℝ) ≤ S.lam := S.lam.2
-  have w733956 : (S.lam : ℝ) ≤ w ^ 8 :=
+  have w733956 : (S.lam : ℝ) ≤ w ^ 9 :=
     w825814
   have w768266 : (Q : ℝ) ^ 60 ≤ J := w607588.symm ▸ qw.trans (le_self_pow₀ hw1 (by decide : 20 ≠ 0))
   have hc₀ : S.w888671 ≤ t ^ 2 := h.num.w888671
@@ -104,44 +104,64 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
   · obtain ⟨w456038, w475049, -, w824431⟩ := h.num.w001460
     exact ⟨w456038, w475049, w824431⟩
   ·
-    change (expanded S J).w675907 ≤ 1 / (Q : ℝ) ^ 60 ∧ S.η ≤ 1 / (Q : ℝ) ^ 60
+    change (expanded S J t).w675907 ≤ 1 / (Q : ℝ) ^ 60 ∧ S.η ≤ 1 / (Q : ℝ) ^ 60
     refine ⟨?_, ?_⟩
     · unfold w361980.w675907
-      change Real.sqrt (8 * ((expanded S J).w128037 : ℝ) * S.η) ≤ _
+      change Real.sqrt (8 * ((expanded S J t).w128037 : ℝ) * S.η) ≤ _
       refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
 
-      have h120 : 8 * (Q : ℝ) ^ 120 ≤ w ^ 30 := calc
+      have h120 : 8 * (Q : ℝ) ^ 120 ≤ w ^ 29 := calc
         _ ≤ (7*(Q:ℝ)^60)^2 := by
               rw [mul_pow,← pow_mul]
               exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
         _ ≤ (t ^ 6)^2 := pow_le_pow_left₀ (by positivity) h.seven _
-        _ ≤ w^30 := by
+        _ ≤ w^29 := by
               exact (pow_le_pow_left₀ (by positivity) (tuck (by decide : 6 ≤ 6)) 2).trans
                 (pow_le_pow_right₀ hw1 (by decide))
-      calc 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ 8 * w ^ 10 * (J ^ 2)⁻¹ := by rw [hη]; gcongr
-        _ = 8 * w ^ 10 / (w ^ 20) ^ 2 := by rw [w607588, div_eq_mul_inv]
+      calc 8 * ((expanded S J t).w128037 : ℝ) * S.η ≤ 8 * w ^ 11 * (J ^ 2)⁻¹ := by rw [hη]; gcongr
+        _ = 8 * w ^ 11 / (w ^ 20) ^ 2 := by rw [w607588, div_eq_mul_inv]
         _ ≤ (1 / (Q : ℝ) ^ 60) ^ 2 := by
           rw [div_pow, one_pow, div_le_div_iff₀ (by positivity) (by positivity)]
-          calc 8 * w ^ 10 * ((Q : ℝ) ^ 60) ^ 2 = w ^ 10 * (8 * (Q : ℝ) ^ 120) := by ring
-            _ ≤ w ^ 10 * w ^ 30 := by gcongr
+          calc 8 * w ^ 11 * ((Q : ℝ) ^ 60) ^ 2 = w ^ 11 * (8 * (Q : ℝ) ^ 120) := by ring
+            _ ≤ w ^ 11 * w ^ 29 := by gcongr
             _ = 1 * (w ^ 20) ^ 2 := by ring
     · rw [hη, one_div]
       exact inv_anti₀ (by positivity) (w768266.trans (le_self_pow₀ hJ1 two_ne_zero))
   ·
-    change 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ J / (Q : ℝ) ^ 60
-    rw [le_div_iff₀ (by positivity)]
-    calc 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 * (Q : ℝ) ^ 60 =
-          (S.w888671 * (2 * (Q : ℝ) ^ 60)) * ((expanded S J).w128037 : ℝ)^2 := by ring
-      _ ≤ w * w ^ 19 := mul_le_mul
-        mesh
-        rank_sq (by positivity) (by positivity)
-      _ = J := by rw [w607588]; ring
-  · change Q ^ 60 * ⌊t ^ 60⌋₊ ≤ (expanded S J).w128037 ∧
+    right
+    have hR : (1:ℝ) ≤ (expanded S J t).w128037 := by exact_mod_cast (expanded S J t).w366885
+    have he : ((expanded S J t).w128037 : ℝ) ≤ J :=
+      rank_hi.trans (by rw [w607588];exact pow_le_pow_right₀ hw1 (by decide))
+    have hc : S.w888671 ≤ w := hc₀.trans (tuck (by decide))
+    have hl : Real.log (2 * (expanded S J t).w128037) ≤ w^2 := by
+      refine (Real.log_le_log (by positivity) (mul_le_mul_of_nonneg_left he
+        (by norm_num : (0:ℝ) ≤ 2))).trans ?_
+      rw [Real.log_mul (by norm_num) (by positivity)]
+      nlinarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2),
+        h.ht.logJ,w895881,w574991]
+    constructor
+    · change S.w888671 * ((expanded S J t).w128037 : ℝ) * Real.log (2*(expanded S J t).w128037) ≤
+        J / (Q:ℝ)^60
+      rw [le_div_iff₀ (by positivity)]
+      calc
+        _ ≤ w * w^11 * w^2 * w := by
+          have := S.w872210.nonneg
+          exact mul_le_mul (mul_le_mul (mul_le_mul hc rank_hi (by positivity) hw0)
+            hl (Real.log_nonneg (by linarith only [hR])) (by positivity)) qw (by positivity) (by positivity)
+        _ = w^15 := by ring
+        _ ≤ J := by rw [w607588];exact pow_le_pow_right₀ hw1 (by decide)
+    · change 2 * S.w888671 * ((expanded S J t).w128037 : ℝ)^2 ≤ J^2
+      calc
+        _ ≤ w * w * w^22 := mul_le_mul (mul_le_mul (by linarith) hc S.w872210.nonneg hw0)
+          rank_sq (by positivity) (by positivity)
+        _ = w^24 := by ring
+        _ ≤ J^2 := by rw [w607588,←pow_mul];exact pow_le_pow_right₀ hw1 (by decide)
+  · change Q ^ 60 * ⌊t ^ 60⌋₊ ≤ (expanded S J t).w128037 ∧
       (Q : ℝ) ^ 60 * (⌊t ^ 60⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
       (S.lam : ℝ) ≤ (⌊t ^ 60⌋₊ : ℕ)
-    have product : (Q : ℝ) ^ 60 * (⌊t ^ 60⌋₊ : ℝ) ≤ J^(19/40:ℝ) := calc
+    have product : (Q : ℝ) ^ 60 * (⌊t ^ 60⌋₊ : ℝ) ≤ J^(20/40:ℝ) * t^6 := calc
       _ ≤ (Q : ℝ) ^ 60 * t ^ 60 := mul_le_mul_of_nonneg_left (Nat.floor_le (by positivity)) (by positivity)
-      _ ≤ J^(19/40:ℝ) := h.capacity
+      _ ≤ J^(20/40:ℝ) * t^6 := h.capacity
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [rank_eq]
       apply Nat.le_floor
@@ -155,22 +175,22 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
       rw [h.num.lam]
       exact_mod_cast Nat.le_floor hc
   ·
-    change 0 ≤ (expanded S J).w068945 ∧ (expanded S J).w068945 ≤ J ^ 6 ∧ (Q : ℝ) ^ 20 * J ^ 2 ≤ S.η * J ^ 6
-    have hcR : S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ J ^ 3 :=
-      calc S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ t ^ 2 * w^19 :=
+    change 0 ≤ (expanded S J t).w068945 ∧ (expanded S J t).w068945 ≤ J ^ 6 ∧ (Q : ℝ) ^ 20 * J ^ 2 ≤ S.η * J ^ 6
+    have hcR : S.w888671 * ((expanded S J t).w128037 : ℝ) ^ 2 ≤ J ^ 3 :=
+      calc S.w888671 * ((expanded S J t).w128037 : ℝ) ^ 2 ≤ t ^ 2 * w^22 :=
             mul_le_mul hc₀ rank_sq (by positivity) (by positivity)
-        _ ≤ w * w^19 := mul_le_mul_of_nonneg_right (tuck (by decide)) (by positivity)
-        _ = J := by rw [w607588]; ring
-        _ ≤ J ^ 3 := le_self_pow₀ hJ1 (by norm_num)
-    have w275207 : (expanded S J).w068945 = 4 * (J ^ 3 + S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2) / (J ^
+        _ ≤ w * w^22 := mul_le_mul_of_nonneg_right (tuck (by decide)) (by positivity)
+        _ = w^23 := by ring
+        _ ≤ J ^ 3 := by rw [w607588, ← pow_mul];exact pow_le_pow_right₀ hw1 (by decide)
+    have w275207 : (expanded S J t).w068945 = 4 * (J ^ 3 + S.w888671 * ((expanded S J t).w128037 : ℝ) ^ 2) / (J ^
         2)⁻¹ := by
-      change 4 * (S.w710886 + S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2) / S.η = _
+      change 4 * (S.w710886 + S.w888671 * ((expanded S J t).w128037 : ℝ) ^ 2) / S.η = _
       rw [h.num.w710886, hη]
     rw [w275207, hη, w071252]
     have w654677 : 0 ≤ S.w888671 := S.w872210.nonneg
     refine ⟨div_nonneg (by positivity) (by positivity), ?_, ?_⟩
     · rw [div_le_iff₀ (by positivity), mul_comm (J ^ 6), w071252]
-      calc 4 * (J ^ 3 + S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2) ≤ 8 * J ^ 3 := by linarith
+      calc 4 * (J ^ 3 + S.w888671 * ((expanded S J t).w128037 : ℝ) ^ 2) ≤ 8 * J ^ 3 := by linarith
         _ ≤ J * J ^ 3 := by gcongr; linarith
         _ = J ^ 4 := by ring
     · calc (Q : ℝ) ^ 20 * J ^ 2 ≤ J ^ 2 * J ^ 2 := by
@@ -214,7 +234,7 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
       calc (t ^ 2 + 11 * t) * (Q : ℝ) ^ 60 ≤ t ^ 3 * t ^ 6 := by
             gcongr; exact h.q60
         _ = t ^ 9 := by ring
-        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 138)).trans h.ht.height
+        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 126)).trans h.ht.height
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t^2 := by
@@ -245,7 +265,7 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
   · change 2 ≤ 52428800 * Q ^ 66 ∧ 52428800 * Q ^ 66 * ⌊t ^ 54⌋₊ ≤ ⌊t ^ 60⌋₊ ∧
-      ((52428800 * Q ^ 66 : ℕ) : ℝ) * J ^ (36 / 20 : ℝ) ≤ J ^ 2
+      ((52428800 * Q ^ 66 : ℕ) : ℝ) * J ^ (37 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨?_, ?_, ?_⟩
     · have hq : 1 ≤ Q ^ 66 := one_le_pow₀ (by have := h.hQ; omega)
@@ -258,7 +278,7 @@ theorem valid (hlarge : 34508731733952818937173779311385127262255544860851932775
         _ = t ^ 60 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc 52428800 * (Q : ℝ) ^ 66 * w ^ 36 ≤ w ^ 4 * w ^ 36 := by
+      calc 52428800 * (Q : ℝ) ^ 66 * w ^ 37 ≤ w ^ 3 * w ^ 37 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring

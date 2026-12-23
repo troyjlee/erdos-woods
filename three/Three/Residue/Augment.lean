@@ -96,7 +96,7 @@ theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D :
       calc
         _ ≤ s.lam * s.lam ^ 2 := by gcongr
         _ = s.lam ^ 3 := by ring
-        _ ≤ credit s := (pow_le_pow_right₀ (by linarith) (by decide : 3 ≤ 4)).trans h.credit_floor
+        _ ≤ credit s := (pow_le_pow_right₀ (by linarith) (by decide : 3 ≤ 3)).trans h.credit_floor
     linarith only [h.cost_small,b]
   · intro p hp
     have hn : dist (A.w420401 p.1 (s.w900349 • F))

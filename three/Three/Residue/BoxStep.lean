@@ -23,11 +23,13 @@ open w357961.w080701.w849039 w971726
 set_option maxHeartbeats 1800000 in
 theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
-    {𝒮 : w181769.w889322 A 2 10 s} {k j : ℕ} (B : Box (s.v115716 2 10 k) (s.v115716 2 10 1)) {θ : ℝ≥0}
+    {𝒮 : w181769.w889322 A 2 10 s} {k j : ℕ} {U : ℝ}
+    (hlo : 1 ≤ U) (hU : U * stageWidth s ≤ shortWidth s)
+    (lim : 10^6 * U ≤ v594492 s^21) (B : Box (s.v115716 2 10 k) (s.v115716 2 10 1)) {θ : ℝ≥0}
   {v v' : A.M.F} {R D ς e : ℝ} {y y₄ : ∀ p, w583508 (𝒮 p).W (j + 1)} {y' : ∀ p, w583508 (𝒮 p).W j} : 2 ≤ k → k ≤ 2 * 2 + 50 → j < 2 → θ ≤ 2 * s.lam → IsRat d v R D → IsRat d v' R D →
-  16 * R ≤ shortWidth s → 3 * D ≤ s.J^2/10 → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
+  16 * R ≤ U * stageWidth s → 3 * D ≤ s.J^2/10 → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
   w181769.w076961 𝒮 ς e v (fun p => (y p).up 2) (w136914 B.X) → w181769.w076961 𝒮 ς e v' (fun p => (y' p).up 2) (w136914 B.Y) →
-  ∃ (u : A.M.F) (b : ∀ p, (𝒮 p).W.M.F), IsRat d u (6 * R + 4 * s.lam * v594492 s ^ 2) (6 * D + 2 * fund s) ∧
+  ∃ (u : A.M.F) (b : ∀ p, (𝒮 p).W.M.F), IsRat d u (6 * R + 4 * s.lam * v594492 s ^ 2) (6 * D + 2 * (U * fund s)) ∧
     (∀ p, v050344 B.w864864 (b p)) ∧ w953472 (2 * ς + s.w109547 1) fun p => dist (A.w420401 p.1 u) ((𝒮 p).v133105 (b p)) ≤ 7 * e ∧
       (∀ E E₂, w369767 (v908891 E E₂) → w225675 (w962033 (w480704 θ (y p) (y' p) E E₂)) ≤ 19 * e) ∧
       ∀ E : w131897 → ZMod ((p.1 : ℕ) ^ 2), w369767 E → v780494 (fun ω => E ω ≠ w398963 _ (w136914 B.w864864) ω) ≤ s.J⁻¹ ^ 4 / 2 →
@@ -73,23 +75,26 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
   have w001209 : ∀ p, v050344 (v908891 B.X B.Y) (a p ⊞₂ a' p) := fun p =>
     w005887 ((fa p).mono (w181844.w918754 _ _)) ((fa' p).mono (w181844.w240671 _ _))
   have j2 := adm.height_bound
-  have w := adm.short_floor
+  have w : 10^6 ≤ U * stageWidth s := by
+    have b := le_mul_of_one_le_left ((by norm_num : (0:ℝ) ≤ 2).trans adm.stage_pos) hlo
+    linarith only [adm.stage_floor,adm.product_floor,b]
   have cost := adm.cost_small
   have sq : 10 * s.J ≤ s.J ^ 2 := by nlinarith only [show 10 ≤ s.J by linarith only [adm.big,adm.size.tJ]]
   have six := adm.gap (show 3 ≤ v594492 s by linarith only [adm.big,adm.tl]) (show 2 < 3 by decide)
-  have pay : 1000 * credit s ≤ fund s := le_rfl
+  have pay : 1000 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
+  have inc := le_mul_of_one_le_left adm.credit_pos.le hlo
   have room := adm.close_radius
   obtain ⟨z, w813944, -, w216861⟩ := adm.rounded hA w573381 hv'
-    (by linarith only [w,hR,adm.short_le]) (by linarith only [w,hR,adm.short_le]) (by linarith only [hD,j2,w513829])
+    (by linarith only [w,hR,hU,adm.short_le]) (by linarith only [w,hR,hU,adm.short_le]) (by linarith only [hD,j2,w513829])
     (by linarith only [hD,j2,w513829])
-  obtain ⟨y₀, w896664, w798365⟩ := adm.triple_project hA 𝒮 B z (fun p => a p ⊞₂ a' p) θ two w352388
+  obtain ⟨y₀, w896664, w798365⟩ := adm.triple_project hA hlo hU lim 𝒮 B z (fun p => a p ⊞₂ a' p) θ two w352388
     w536605 w813944 (by linarith only [w,hR,room]) (by linarith only [cost,six,hD,sq]) w001209 hθ
   refine ⟨B.g 6 • y₀, fun p => w831599 B.w864864 (w430135 θ B (a p ⊞₂ a' p)),
     (w896664.g hA _).mono (by linarith only [adm.product_floor,room]) ?_, fun p => w348128 _ _,
     (((w216861.v873474 w798365).v873474 hX).v873474 hY).mono ?_ fun p ⟨⟨⟨hz, hw⟩, hx⟩, hy⟩ => ?_⟩
-  · have le : s.lam ^ 2 ≤ credit s := (pow_le_pow_right₀ h1 (by decide : 2 ≤ 4)).trans adm.credit_floor
-    linarith only [cost,pay,le,sq_nonneg s.lam]
-  · linarith only [adm.shrink (show 2 ≤ 7 by decide),adm.first_loss,adm.tiny 1]
+  · have le : s.lam ^ 2 ≤ credit s := (pow_le_pow_right₀ h1 (by decide : 2 ≤ 3)).trans adm.credit_floor
+    linarith only [cost,pay,le,inc,sq_nonneg s.lam]
+  · linarith only [adm.shrink (show 2 ≤ 5 by decide),adm.first_loss,adm.tiny 1]
   have w833574 : dist (A.w420401 p.1 z) ((𝒮 p).v133105 (a p ⊞₂ a' p)) ≤ 2 * e + 1 := by
     rw [w379801.w046540]
     linarith [dist_triangle (A.w420401 p.1 z) (A.w420401 p.1 v ⊞₂ A.w420401 p.1 v') ((𝒮 p).v133105 (a p) ⊞₂ (𝒮 p).v133105 (a' p)),

@@ -31,7 +31,7 @@ theorem first_loss : 100 * s.w109547 2 ≤ s.w109547 1 :=
 theorem product_floor : 10^6 ≤ s.lam * v594492 s ^ 2 :=
   (h.big.trans h.tl).trans (le_mul_of_one_le_right h.positive.le (one_le_pow₀ h.one))
 
-theorem triple_credit : 10 * s.lam ^ 4 ≤ credit s :=
+theorem triple_credit : 10 * s.lam ^ 3 ≤ credit s :=
   h.credit_mul (by linarith only [h.big])
 
 theorem sum_budget {D : ℝ} (hD : D ≤ s.J^2/10) : 3 * D + 3 * credit s ≤ 2 * s.J ^ 2 := by
@@ -50,7 +50,7 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
           θ • w457746 (A.res p.1) I) ≤ ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 15 := by
   have wm := h.short_floor
   have hi := h.scale
-  have cp : s.lam ^ 2 ≤ s.lam ^ 4 := pow_le_pow_right₀ (by linarith only [hi]) (by decide)
+  have cp : s.lam ^ 2 ≤ s.lam ^ 3 := pow_le_pow_right₀ (by linarith only [hi]) (by decide)
   obtain ⟨u, rat, tag⟩ := h.interpolate hA y hy (by linarith only [wm,hR]) hD
   obtain ⟨n₀, hn, nr⟩ := h.negative hA I hI
   have ha : IsRat d (θ • n₀) (2 * s.lam * v594492 s ^ 2) (2 * s.lam ^ 2) := by
@@ -75,7 +75,7 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
     (by linarith only [h.power (show 2 ≤ 2 by decide),h.height_bound,sq_nonneg s.J])
   refine ⟨w, hw.mono (by linarith only [h.close_radius])
     (by linarith only [room,h.cost_small,cp,sq_nonneg s.lam]), (tag.v873474 red).mono ?_ ?_⟩
-  · linarith only [h.shrink (show 5 ≤ 7 by decide), h.step hi 4]
+  · linarith only [h.shrink (show 5 ≤ 5 by decide), h.step hi 4]
   · intro p hp yb
     have h₃ := (w586893 p.1 _ _).trans ne
     rw [v746865.w817772 p.1 θ (w457746 _ I), w292716] at h₃

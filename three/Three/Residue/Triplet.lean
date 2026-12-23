@@ -28,9 +28,9 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * shortWidth s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 3841920 * v594492 s ^ 28 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 40 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
-  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2*v594492 s^11) ≤ credit s by
+  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2/v594492 s) ≤ credit s by
     unfold credit
     rw [←mul_assoc _ _ (tariff s)]
     exact le_mul_of_one_le_right (by positivity) h.tariff_one) (by norm_num))
@@ -90,7 +90,7 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
   have rat := IsRat.w219048 hA (v746865.w893040 E.tov999155 fin (v385319 (6, 1))) range
   refine ⟨_, rat.mono (by push_cast; linarith) (w021880.trans (add_le_add w830506 h.cubic_cost)), ?_⟩
   · have w300822 : 0 ≤ 4 * shortWidth s := by linarith only [ww]
-    have log : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 2 := by
+    have log : Real.log (2 * E.H * E.w492462) ≤ s.lam := by
       refine h.log_five (by positivity) ?_
       rw [w492462, show E.H = 3 from rfl]
       push_cast at w008486 ⊢
