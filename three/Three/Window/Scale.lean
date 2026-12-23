@@ -1,4 +1,4 @@
-import Three.Volume.Profile
+import Three.Simplex.Constant
 import Three.Volume.Budget
 import Three.Window.Numbers
 
@@ -22,7 +22,7 @@ def apertures : ℝ × ℝ := (1/7,7/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
-def D : ℕ := 23115000
+def D : ℕ := 14924000
 def F : ℝ := factor 63 D
 def m : ℕ := size 63 D
 
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def surplus : ℝ := (5/4)^16 * box (2*a) (1/W)/32
+def surplus : ℝ := ((1273/1000)^16 * Simplex.boost) * box (2*a) (1/W)/32
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,8 +73,8 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ surplus := by
   unfold surplus
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^16/4 ≤ (5/4)^16 * (((1:ℝ)/W)^2/8)^16/32 := by
-    norm_num [D,W]
+  have rat : (((1:ℝ)/D)^2/8)^16/4 ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16/32 := by
+    norm_num [D,W,Simplex.boost,Nat.factorial]
   have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
   linarith only [z]
 

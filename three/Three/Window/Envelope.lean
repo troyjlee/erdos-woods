@@ -3,7 +3,7 @@ import Three.Refine.NormalRate
 import Three.Refine.WideMass
 
 /-!
-# Per-coordinate fees in the wider box
+# Per-coordinate fees in the simplex
 
 Only the five depth-one shifts have a nonzero Gaussian loss.
 Each encounters at most four previous shifts of depth one, and
@@ -13,6 +13,7 @@ each of these costs a factor at most exp(0.18144).
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 open MeasureTheory
+open scoped NNReal
 noncomputable section
 namespace ErdosWoods.Three.Window.Broad
 open w439130 w439130.w873140
@@ -22,22 +23,33 @@ open Refine.Box (Labels count upperOnly order_le)
 
 def params (σ : ℝ) : w478944 := parameters (Fintype.card Labels) 2 a e σ apertures
 
-def home (σ : ℝ) : ℝ := Refine.Box.origin (params σ) σ
+def var (σ : ℝ) (β : Labels) : ℝ≥0 := (((w957165 depth β:ℝ)+1)*σ^2).toNNReal
+
+theorem var_eq {σ : ℝ} (β : Labels) :
+    (var σ β:ℝ) = ((w957165 depth β:ℝ)+1)*σ^2 :=
+  Real.coe_toNNReal _ (by positivity)
+
+theorem var_ne {σ : ℝ} (hσ : 0 < σ) (β : Labels) : var σ β ≠ 0 := by
+  have h : 0 < (var σ β:ℝ) := by rw [var_eq]; positivity
+  exact (NNReal.coe_pos.mp h).ne'
+
+def home (σ : ℝ) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 6 0)
 def outlier (σ : ℝ) : ℝ :=
   (w733344 (w957165 depth) (σ^2)).real {ω | ∃ β : Labels, (params σ).R ≤ (ω β).2}
 def shift (σ : ℝ) (I : Finset Labels) (β : Labels) : ℝ :=
   if β ∈ I then (⌈(params σ).N⌉₊:ℝ) else 0
-def moved (σ : ℝ) (I : Finset Labels) : ℝ := Refine.Box.displaced (params σ) σ (shift σ I)
+def moved (σ : ℝ) (I : Finset Labels) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 0 (shift σ I))
 
 open Refine.Normal (surcharge fee fee_prefix)
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
-    4*(params σ).Δ + (params σ).N + 24 ≤ 14287/100000*σ := by
-  norm_num [params,parameters,apertures,radius,W]
+    (3*(Fintype.card Labels:ℝ)+1)*(params σ).Δ + (params σ).N +
+      6*Fintype.card Labels + 24 ≤ 14287/100000*σ := by
+  norm_num [count,params,parameters,apertures,radius,W]
   linarith only [huge σ h]
 
 theorem variance {σ : ℝ} (h : m ≤ σ) (I : Finset Labels) (β : Labels) :
-    2*(params σ).A*((params σ).Δ+6+shift σ I β)+(2*(params σ).Δ)^2 ≤
+    2*(params σ).A*(16*(params σ).Δ+96+shift σ I β)+(17*(params σ).Δ)^2 ≤
       2 * (((w957165 depth β:ℝ)+1)*σ^2) * (fee I β - 1/100000) := by
   have hσ : 0 ≤ σ := by linarith only [huge σ h]
   have h2 := mul_le_mul_of_nonneg_left (huge σ h) hσ
@@ -50,29 +62,47 @@ theorem variance {σ : ℝ} (h : m ≤ σ) (I : Finset Labels) (β : Labels) :
     norm_num [w957165,hj,params,parameters,apertures,radius,shift,Refine.Normal.fee,hb,surcharge,a,W] at hk ⊢ <;>
     linarith only [h2,hσ,hk]
 
+private theorem ranges {σ : ℝ} (h : m ≤ σ) :
+    let P := params σ
+    2400000 ≤ P.Δ ∧ 100000 * P.Δ ≤ σ ∧ 16*P.Δ ≤ P.A ∧ 17*P.Δ ≤ P.R := by
+  have hσ := huge σ h
+  have h₂ := mul_le_mul_of_nonneg_left hσ (by linarith : 0 ≤ σ)
+  norm_num [params,parameters,apertures,radius,W,a]
+  repeat' first | constructor | linarith only [hσ,h₂]
+
 theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels}
     {u : ℝ} (hu : (∏ β, Real.exp (fee I β)) ≤ Real.exp u) :
     moved σ I ≤ Real.exp u * home σ := by
-  let P := params σ
-  have hσ := huge σ h
-  have hd : 2400000 ≤ P.Δ := by
-    norm_num [P,params,parameters,radius,apertures,W]
-    linarith only [hσ]
-  have g := (admissible σ h).geometry
-  change Geometry _ _ _ _ P at g
-  obtain ⟨-,b,_,c,d,_⟩ := g
-  have hr : 2*P.Δ ≤ P.R := by
-    change 2*P.Δ ≤ σ^2
-    nlinarith only [b,c,d,hσ]
-  refine Refine.Box.transported (by linarith) hd b c d hr (shift σ I) (fee I) ?_ (variance h I) hu
+  have hσ : 0 < σ := by linarith only [huge σ h]
+  obtain ⟨hd,_,ha,hr⟩ := ranges h
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right hu (show 0 ≤ home σ from measureReal_nonneg))
+  refine Simplex.transfer (h := shift σ I) count hd ha hr (var_ne hσ) (fee I) ?_
   intro β
-  unfold shift
-  split_ifs
-  · exact (Nat.ceil_lt_add_one (by linarith only [b,hd] : 0 ≤ P.N)).le
-  · linarith only [b,hd]
+  rw [var_eq]
+  exact variance h I β
 
 theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
-    (5/4)^16 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
-  Refine.Wide.origin_bound (admissible σ h)
+    ((1273/1000)^16 * Simplex.boost) * (4 * quarter depth 2 a e apertures) ≤
+      home σ ∧ outlier σ ≤ 1/σ := by
+  refine ⟨?_,(Refine.Wide.origin_bound (admissible σ h)).2⟩
+  have hσ : 0 < σ := by linarith only [huge σ h]
+  obtain ⟨hd,hu,ha,hr⟩ := ranges h
+  refine le_trans ?_ (Simplex.initial count (by linarith only [hd]) ha hr (var_ne hσ))
+  unfold Simplex.amount
+  let f := fun β : Labels => Real.exp (-(((2:ℕ):ℝ)*a)^2/(2*(β.1.2+1))) *
+    radius (Fintype.card Labels) 2 a e apertures ^ 2 / (8*(β.1.2+1))
+  have price : (1273/1000)^16 * (4 * quarter depth 2 a e apertures) =
+      ∏ β, (1273/1000) * f β := by
+    rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,count]
+    unfold quarter f
+    rw [mul_div_cancel₀ _ (by norm_num : (4:ℝ) ≠ 0)]
+  rw [mul_right_comm,price]
+  refine mul_le_mul_of_nonneg_right (Finset.prod_le_prod₀ (fun β _ => by unfold f; positivity)
+    ?_) Simplex.boost_pos.le
+  intro β _
+  refine Simplex.lower_constant hσ (i := (w957165 depth β:ℝ)+1) (by simp)
+    (var_eq β) rfl ?_ hd hu
+  change _ = _ * σ / σ
+  field_simp
 
 end ErdosWoods.Three.Window.Broad

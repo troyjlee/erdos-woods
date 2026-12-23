@@ -1,8 +1,10 @@
 import Three.Window.Envelope
 import Three.Refine.WideRate
 import Three.Refine.Ordered
-import Three.Volume.Tails
-import Three.Volume.Retain
+import Three.Simplex.Tails
+import Three.Simplex.Gross
+import Three.Simplex.Shift
+import Three.Simplex.Lower
 
 /-! # The retained measure for the exact Gaussian profile -/
 
@@ -16,7 +18,7 @@ open w357961.w322504 w357961.v747052
 open Volume Volume.Two Ambient
 open Refine.Box (Labels count upperOnly order_le)
 open Refine.Normal (surcharge fee fee_prefix varying varying_nonneg high_loss rate tail_zero)
-open private w546481 from P.M43350
+open Simplex (lattice offset)
 
 variable {p : ℕ} [Fact p.Prime] {σ : ℝ}
 
@@ -27,14 +29,13 @@ def step (σ : ℝ) (i : ℕ) : ℝ := varying i * home σ
 theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X)
     (I : Finset Labels) (β : Labels) (hβ : β ∉ I) (ho : ∀ γ ∈ I, β.1.2 ≤ γ.1.2) :
     let P := params σ
-    w553964 (S.Z.G.v121055 {t | ∀ β', w614340 p t β' - shift σ I β' ∈
-      Set.Ico (P.Δ + 3) (2 * P.Δ + 3)} ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
+    w553964 (S.Z.G.v121055 (lattice p P (offset P I)) ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
         ≤ price σ β + step σ I.card := by
   intro P
   let τ := Volume.residual β.1.2 (σ^2) (112713/100000*σ)
   have hσ : 0 < σ := by linarith only [huge σ h]
   have j : β.1.2 = 0 ∨ β.1.2 = 1 := by have := order_le β; omega
-  have key := priced_tail bounds w923424 p Axis depth 2 a e σ S I β hβ
+  have key := Simplex.priced_tail bounds w923424 p Axis depth 2 a e σ S I β hβ
     (112713/100000) (14287/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
     (gap h) τ (fun E c => hx β E c (112713/100000*σ))
   unfold price step
@@ -71,30 +72,29 @@ theorem sum_price (h : m ≤ σ) :
 
 theorem removed (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) :
     let P := params σ
-    w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ⊓ S.Z.kernel ⌈P.N⌉₊) ≤
+    w553964 (S.Z.G.v121055 (lattice p P 0) ⊓ S.Z.kernel ⌈P.N⌉₊) ≤
       31/32 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   intro P
-  let V : Finset Labels → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 {t | ∀ β,
-    w614340 p t β - shift σ I β ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)}
+  let V : Finset Labels → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 (lattice p P (offset P I))
   let f := fun β : Labels => S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)
   have hc : ∀ β γ, Commute (f β) (f γ) := fun β γ =>
     (S.Z.commute β γ 0 0).1.pow_pow _ _
   have hcost := Refine.Box.scheduled V f (price σ) (step σ) hc (single_price h S hx)
-    (fun I β hβ => w546481 S.Z.tow404550 _ _ _ I β hβ)
-  have first : S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ≤ V ∅ := by
-    refine S.Z.G.w020777 fun t ht _ β => ?_
-    simpa [shift] using ht β
+    (fun I β hβ => Simplex.carry S.Z.tow404550 P I β hβ)
+  have first : S.Z.G.v121055 (lattice p P 0) ≤ V ∅ := by
+    have eq : offset P (∅ : Finset Labels) = 0 := by funext i; simp [offset]
+    exact le_of_eq (by unfold V; rw [eq])
   exact (w168669 (inf_le_inf_right _ first)).trans (hcost.trans (sum_price h))
 
-theorem retains (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) : S.retains surplus := by
+theorem retains (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) : Simplex.retains S surplus := by
   let P := params σ
-  have income : home σ ≤ w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) := S.gross
+  have income : home σ ≤ w553964 (S.Z.G.v121055 (lattice p P 0)) := Simplex.gross S
   have mass := (mass_bounds h).1
   rw [quarter_price] at mass
   have charge := removed h S hx
   change surplus - 3/2 * (Fintype.card Labels:ℝ)/σ ≤
-    w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) -
-    w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ⊓ S.Z.kernel ⌈P.N⌉₊)
+    w553964 (S.Z.G.v121055 (lattice p P 0)) -
+    w553964 (S.Z.G.v121055 (lattice p P 0) ⊓ S.Z.kernel ⌈P.N⌉₊)
   unfold surplus
   linarith only [mass,income,charge]
 

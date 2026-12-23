@@ -17,8 +17,8 @@ open Arithmetic (Bounded)
 namespace Application
 open Broad
 
-def z : ℕ := 1071590 * 2^99
-def R : ℕ := 1148305128100 * 2^198
+def z : ℕ := 1809390 * 2^96
+def R : ℕ := 3273892172100 * 2^192
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -35,8 +35,8 @@ theorem geometry : Geometry s F m R := by
   exact pays (W:=7) (V:=Volume.factor 63 D) (by decide)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^331215) := by
-  exact height (r:=1148305128100) (l:=198) (C:=126) (H:=331215) (j:=170361) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^324994) := by
+  exact height (r:=3273892172100) (l:=192) (C:=126) (H:=324994) (j:=176646) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate

@@ -2,7 +2,7 @@ import Three.Window.Recovery
 import Three.Volume.Paper
 
 /-!
-# The complete local estimate for the broader box
+# The complete local estimate for the simplex
 
 Only the normalizing factor, not its product with the interpolation
 capacity, is passed to the arithmetic error estimate.
@@ -38,7 +38,7 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
   · intro p _ hp Ω Y hx π E hd Z
     let S : Chart p depth 2 a e σ apertures := ⟨coordinates,hs,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
-    exact ⟨tests.1 p Axis depth 2 a e σ S, tests.2 p Axis depth 2 a e σ S _ (retains hσ S hx)⟩
+    exact ⟨tests.1 p Axis depth 2 a e σ S, Simplex.test p Axis depth 2 a e σ S _ (retains hσ S hx)⟩
 
 theorem inputs : Inputs s F m := by
   have hk : 0 < Bridge.scale := by decide +kernel
