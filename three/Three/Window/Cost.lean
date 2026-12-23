@@ -1,0 +1,57 @@
+import Three.Window.Frames
+
+/-!
+# Counting the total arithmetic error when Q is a square
+
+For Q = z² the normalized width is exactly 1/z⁹. The normalization
+factor and every expression count are integers.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 1800
+set_option exponentiation.threshold 2600
+noncomputable section
+open scoped NNReal
+namespace ErdosWoods.Three.Window
+open w357961 w439130 w439130.E w439130.w873140 w357961.w075803
+open w403962 w403962.w816080
+open Bridge (scale)
+open Arithmetic (Bounded)
+open MeanScale (unitError rate_pos tolerance square_rate)
+open Rule (capacity)
+variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
+
+theorem pays {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
+    (scale_eq : s.base.N = 1/W)
+    (cost : (13*W+6)*230*capacity*V*12*400000^2 ≤ 399999*z^9) :
+    (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(e/12) := by
+  have h : (13*(W:ℝ)+6)*230*capacity*V*12*400000^2 ≤ 399999*(z:ℝ)^9 := by
+    exact_mod_cast cost
+  have w : 0 < (W:ℝ) := Nat.cast_pos.mpr hw
+  have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz
+  rw [Balance.error,square_rate,scale_eq,e]
+  field_simp
+  linarith only [h]
+
+structure Geometry (s : Volume.Scale) (F : ℝ) (m Q : ℕ) : Prop where
+  base : Inputs s F m
+  bounded : Bounded adjusted s.base scale
+  delta : s.δ ≤ 1
+  width : s.base.N ≤ 1
+  enough : scale ≤ Q
+  slack : 2*m ≤ Q^60
+  pay : F * Balance.error s (tolerance Q) ≤ (1-e)*(e/12)
+
+variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
+
+theorem atFrame (g : Geometry s F m K.Q) (h : Cutoff.Solution K) :
+    Required (K.Q^12) K.J := by
+  have big : 0 < K.Q := lt_of_lt_of_le (by decide +kernel : 0 < scale) g.enough
+  have qty : capacity ≤ K.Q := le_trans (by decide +kernel : capacity ≤ scale) g.enough
+  have hε : 0 ≤ 230*unitError K.Q := mul_nonneg (by norm_num) (rate_pos h.num).le
+  exact transfer g.base g.bounded g.delta g.width hε h.num.w705503 g.pay
+    (framesFor g.bounded g.delta h qty g.enough g.slack)
+
+#print axioms atFrame
+end ErdosWoods.Three.Window

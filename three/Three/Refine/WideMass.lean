@@ -4,7 +4,7 @@ import Three.Refine.WideFees
 # Recovering mass at the center of the box
 
 At the present scale the denominator 8 in P.M38660.w029942 can be
-replaced by 32/5. The gain 5/4 is raised to the nineteenth power.
+replaced by 32/5. The gain 5/4 is raised to the sixteenth power.
 -/
 
 set_option autoImplicit false
@@ -59,7 +59,7 @@ private theorem improved {v : ℝ≥0} {A Δ σ m d i : ℝ} (hσ : 0 < σ) (hi 
         rw [div_eq_mul_inv _ (2 * Real.pi * (i * σ ^ 2)), ← w491196]
         ring_nf
 
-theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
+theorem origin_bound {e : ℝ} {σ a : ℝ} {apertures : ℝ × ℝ}
     (h : Admissible (Fintype.card Labels) 2 a e σ True apertures) :
     let P := parameters (Fintype.card Labels) 2 a e σ apertures
     (5/4)^16 * (4 * quarter depth 2 a e apertures) ≤ Box.origin P σ ∧

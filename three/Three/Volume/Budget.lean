@@ -85,6 +85,7 @@ theorem box_inputs {s : Scale} {A d v : ℝ} {D u : ℕ}
         have eq : (size u D:ℝ) = factor u D*(Bridge.scale+1)*80 := by rw [size]; push_cast; rfl
         rw [← eq]
         exact mul_le_mul_of_nonneg_right (by linarith only [e_small]) (Nat.cast_nonneg _)
-  · exact calibrate ⟨.s⟩ coordinates hk e_pos e_small (Nat.cast_nonneg _) vol hm' (price u D) good
+  · exact (calibrate ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _)
+      vol hm' (price u D) good).original e_pos.le e_small
 
 end ErdosWoods.Three.Volume

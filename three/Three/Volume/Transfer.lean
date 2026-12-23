@@ -1,4 +1,5 @@
 import Three.Volume.Scale
+import Three.Volume.Window
 
 /-!
 # From normalized volume to the length comparison
@@ -22,6 +23,23 @@ def Law {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n : ℕ)
     w560388.v307400 ζ (σ ^ 2) → w080701.w369767 (fun ω α => X α ω) → m ≤ σ → σ ^ 3 ≤ p →
     w877795 p dep ((1 - e) * (s.base.N * σ)) e k y fun x x' => F *
       w919496.rel (realize s ζ X σ y (x.map (w300223 e))) (realize s ζ X σ y (x'.map (w300223 e)))
+
+/-- The lower and upper polynomial tests with normalization F. -/
+def StrictLaw {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n : ℕ)
+    (s : Scale) (e : ℝ) (k : ℕ) (F : ℝ) (m : ℕ) : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : w080701.w630197 p) (ζ : w745122 W n) (σ : ℝ)
+      (X : G.w536022 dep → w080701.w131897 → ZMod (p ^ n)) {V : Type} (y : V → ι → ℤ),
+    w560388.v307400 ζ (σ ^ 2) → w080701.w369767 (fun ω α => X α ω) → m ≤ σ → σ ^ 3 ≤ p →
+    Tuned p dep ((1 - e) * (s.base.N * σ)) e k y fun x x' => F *
+      w919496.rel (realize s ζ X σ y (x.map (w300223 e))) (realize s ζ X σ y (x'.map (w300223 e)))
+
+theorem StrictLaw.original {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} {n : ℕ}
+    {s : Scale} {e : ℝ} {k : ℕ} {F : ℝ} {m : ℕ} (law : StrictLaw dep n s e k F m)
+    (he : 0 ≤ e) (small : e ≤ 1/4) : Law dep n s e k F m := by
+  intro p _ _ W ζ σ X V y ex un floor bound
+  exact (law p W ζ σ X y ex un floor bound).original
+    (mul_nonneg (by linarith) (mul_nonneg s.base.w161285.le
+      ((Nat.cast_nonneg _).trans floor))) he
 
 theorem transfer {T : w673368} {start : T.V → ℝ} {s : Scale} {e F : ℝ} {k m J₀ Q : ℕ}
     (tk : T.k = k) (hk : 0<k) (he : 0≤e) (he' : e≤1/4) (hf : 0≤F)

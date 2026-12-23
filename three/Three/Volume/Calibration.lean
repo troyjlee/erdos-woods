@@ -31,10 +31,10 @@ structure Tests (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (e σ v : ℝ) (P : 
       (∀ u ∈ w :: ws, F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) u) (w502878 T) (x*P.N)) →
         ev (w646443 p) dep (w664217 p (w646443 p) z) F = 0) →
     w919496.rel (w185648 X.tow207321 P (.t z T' x'))
-      ((w213154 w ws T (x+x'+e)).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
+      ((w213154 w ws T (x+x'+gap e T T')).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
   lower : ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
     T.Nonempty → e ≤ x → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1-e)*P.N) ≤
-      w451021 p dep P.N ((1-e)*P.N) (K.map (w124723 e) ⊓ .atom (.t z Finset.univ (2*e))) →
+      w451021 p dep P.N ((1-e)*P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2*e))) →
     v - (w756867 K + 1) * (5 * Fintype.card (v973332 dep) / σ) ≤
       w919496.rel (w185648 X.tow207321 P (.t z T x)) (K.eval (w185648 X.tow207321 P))
 
@@ -51,15 +51,15 @@ structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) : Pro
 
 theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
-    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/4) (hF0 : 0≤F)
+    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/300) (hF0 : 0≤F)
     (volume : 2 ≤ F*v) (hm : (5:ℝ) ≤ m)
     (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ (m:ℝ))
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
-    Law dep n s e k F m := by
+    StrictLaw dep n s e k F m := by
   have cells : w714895 := w662427
   have towers : w221881 := w825460 w298438 w150068
   have unit : w895858 := w965133
-  have shift : w553517 := w119621
+  have shift : Shifted := shifted
   intro p _ _ W ζ σ X V y ex uniform hσ hp
   obtain ⟨P,hP⟩ := good σ hσ
   let b := (Fintype.card (v973332 dep):ℝ)
@@ -103,8 +103,8 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     have key := upper (fun l => (((y z l : ZMod (p ^ n))).val : ℤ))
       (fun l => (((y w l : ZMod (p ^ n))).val : ℤ))
       (ws.map fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))
-      T T' ((1 - e) * (c' - a') - e) ((1 - e) * a' - e) hT hTT' (fun Q hQ vanishes => ?_)
-    · rw [show (1 - e) * (c' - a') - e + ((1 - e) * a' - e) + e = (1 - e) * c' - e by ring] at key
+      T T' ((1 - e) * (c' - a') - gap e T T') ((1 - e) * a' - e) hT hTT' (fun Q hQ vanishes => ?_)
+    · rw [show (1 - e) * (c' - a') - gap e T T' + ((1 - e) * a' - e) + gap e T T' = (1 - e) * c' - e by ring] at key
       calc F * w919496.rel _ _ ≤ F * (5 * b / σ) := mul_le_mul_of_nonneg_left key hF0
         _ ≤ 1 / k := by
           rw [mul_div_assoc', div_le_div_iff₀ positive (by positivity)]
@@ -115,9 +115,12 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
         rw [← hPN]
         linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 3 * e)]
       have h0 := hyp Q hQ' fun v hv' => by
-        refine w592518 (θ := ((1 - e) * (c' - a') - e) * P.N) ?_ ?_
+        refine w592518 (θ := ((1 - e) * (c' - a') - gap e T T') * P.N) ?_ ?_
         · rw [← hPN]
-          linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 2 * e)]
+          unfold fee gap
+          split
+          · apply le_of_eq;ring
+          linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 101 * e)]
         · rw [G.w762771.w053617 degrees]
           refine vanishes _ ?_
           rcases List.mem_cons.1 hv' with rfl | h
@@ -128,8 +131,8 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
   · intro z T a' K Q hT ha' hK hwK hQ hA
     rw [readout, readout]
     have hx : e ≤ (1 - e) * a' - e := by
-      linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (by linarith : 0 ≤ a' - 3 * e),
-        mul_nonneg he0.le (by linarith : 0 ≤ 1 - 3 * e)]
+      linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (by linarith : 0 ≤ a' - 201/100 * e),
+        mul_nonneg he0.le (by linarith : 0 ≤ 1 - 201 * e)]
     have key := lower (fun l => (((y z l : ZMod (p ^ n))).val : ℤ)) T
       ((1 - e) * a' - e)
       ((K.map (w300223 e)).map (G.w984794 fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))) hT hx
@@ -154,8 +157,8 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
       obtain ⟨H, hH, hGH⟩ := unit p ι dep _ Q G' (2 * e * P.N) hQ'
       obtain ⟨h, hmem⟩ := hA H (w816255 (by
         rw [← hPN]
-        linarith only [mul_pos (mul_pos he0 posN) (show 0 < 1 - 3 * e by linarith)]) hH)
-      have hFH := shift p ι V dep (s.base.N * σ) e y
+        linarith only [mul_pos (mul_pos he0 posN) (show 0 < 1 - 201 * e by linarith)]) hH)
+      have hFH := shift p ι V dep (s.base.N * σ) e (by rw [←hPN];exact posN.le) y
         (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) K
         (fun v l => (G.w764462.w350706 (depth l).2 _).symm) ⟨Q * H, h⟩ hmem
       change Q * H ∈ w451021 p dep (s.base.N*σ) ((1-e)*(s.base.N*σ)) _ at hFH

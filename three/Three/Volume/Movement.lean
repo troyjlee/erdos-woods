@@ -95,6 +95,11 @@ theorem move : MovementStep := by
       rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at key
       change _ ≤ w404436 p (fun l => (w l : ℝ)) t
       simp only [w404436]
+      have hb : (1:ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
+      have hΔ : 80 ≤ P.Δ := by
+        have h := (scale _ n a e σ _ S.sizes rfl).1
+        linarith
+      change _ ≤ e * P.N at w328243
       nlinarith
     · exact .inr (hO w494166 hg hω)
 

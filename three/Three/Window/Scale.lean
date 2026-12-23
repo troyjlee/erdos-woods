@@ -1,0 +1,85 @@
+import Three.Volume.Profile
+import Three.Volume.Budget
+import Three.Window.Numbers
+
+/-!
+# Parameters for the exact Gaussian comparison
+
+The physical widths are N/σ = 1/7 and Δ/σ = 1/44810000.
+The denominator D used in the final cost is slightly smaller.
+The Gaussian density estimate below will pay for that difference.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace ErdosWoods.Three.Window.Broad
+open w439130 w439130.w873140 w357961
+open Ambient Volume Volume.Two
+
+def a : ℝ := 1270/1000
+def W : ℕ := 44810000
+def apertures : ℝ × ℝ := (1/7,7/W)
+
+def s : Scale :=
+  ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
+def D : ℕ := 42800000
+def F : ℝ := factor 63 D
+def m : ℕ := size 63 D
+
+theorem m_lower : 2^910 ≤ m := by decide +kernel
+theorem m_upper : m < 2^1920 := by decide +kernel
+
+theorem A_upper : s.base.A ≤ Bridge.scale := by
+  exact le_trans (show s.base.A ≤ 100000000 by norm_num [s,a]) Rule.scale_big
+
+theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s,a]
+theorem δ_upper : s.δ ≤ 1 := by norm_num [s,W]
+theorem width : s.base.N = 1/7 := by norm_num [s,a,w560388.w816080.N]
+theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
+theorem N_lower : 1 ≤ (Bridge.scale:ℝ)*s.base.N := by
+  rw [width]
+  linarith only [Rule.scale_big]
+
+theorem F_upper : F < 2^931 := by
+  unfold F
+  exact_mod_cast (show factor 63 D < 2^931 by decide +kernel)
+
+theorem huge (σ : ℝ) (hσ : m ≤ σ) : 1267650600228229401496703205376 ≤ σ := by
+  have h100 : (2:ℝ)^100 ≤ m := by exact_mod_cast (by decide +kernel : 2^100 ≤ m)
+  simpa only [show (2:ℝ)^100 = 1267650600228229401496703205376 by norm_num] using h100.trans hσ
+
+theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
+    Admissible (Fintype.card (G.w036615 depth)) 2 a e σ True apertures := by
+  have h := huge σ hσ
+  rw [coordinate_count]
+  refine ⟨by decide,by decide,⟨e_pos,by norm_num [e]⟩,⟨by norm_num [a],trivial⟩,?_,?_,?_⟩
+  · exact le_trans (by norm_num [e,a]) h
+  · have h1 : 100 ≤ σ := by linarith only [h]
+    have h2 := mul_le_mul_of_nonneg_right h1 (by linarith only [h1] : 0 ≤ σ)
+    have h3 := mul_le_mul_of_nonneg_right h1 (sq_nonneg σ)
+    norm_num [Geometry,parameters,radius,apertures,W,e,a]
+    repeat' first | constructor | linarith only [h,h2,h3]
+  · norm_num [apertures,lengthScale,W,e,a]
+
+def surplus : ℝ := (5/4)^16 * box (2*a) (1/W)/32
+
+theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
+  have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
+    norm_num [radius,apertures,W]
+  unfold quarter
+  rw [d,Nat.cast_ofNat,mul_div_cancel₀ _ (by norm_num : (4:ℝ) ≠ 0)]
+  rfl
+
+theorem mass : box (2*a) (1/D)/4 ≤ surplus := by
+  unfold surplus
+  rw [box_eq,box_eq]
+  have rat : (((1:ℝ)/D)^2/8)^16/4 ≤ (5/4)^16 * (((1:ℝ)/W)^2/8)^16/32 := by
+    norm_num [D,W]
+  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
+  linarith only [z]
+
+theorem gaussian_cost : 27*(2*a)^2/4 ≤ ((63:ℕ):ℝ)*Real.log 2 := by
+  norm_num [a]
+  linarith only [Real.log_two_gt_d9]
+
+end ErdosWoods.Three.Window.Broad

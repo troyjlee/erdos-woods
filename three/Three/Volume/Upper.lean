@@ -39,11 +39,11 @@ theorem upper : UpperStep := by
       w525176 hz
   have hT' : T'.Nonempty := hT.mono hTT'
   have w326665 := w278090 p ι dep n a e σ S
-  have hW := word p ι dep n a e σ S (w213154 w ws T (x + x' + e))
+  have hW := word p ι dep n a e σ S (w213154 w ws T (x + x' + gap e T T'))
     (w837784 _ w ws T _ fun _ => hT)
   have w993545 := w305471 p ι dep n a e σ S z T' x' hT'
-  set w473444 := (w213154 w ws T (x + x' + e)).eval S.Z.v452872
-  have w121828 : ∀ v ∈ w :: ws, S.Z.v452872 (.t v T (x + x' + e)) ≤ w473444 :=
+  set w473444 := (w213154 w ws T (x + x' + gap e T T')).eval S.Z.v452872
+  have w121828 : ∀ v ∈ w :: ws, S.Z.v452872 (.t v T (x + x' + gap e T T')) ≤ w473444 :=
     w520281 S.Z.v452872 w ws T _
   have w985018 : S.Z.L.lift (S.X.v129527 P) ≤ w473444 := le_sup_right.trans (w121828 w List.mem_cons_self)
   set sz : Set (v973332 dep → ℕ) :=
@@ -67,7 +67,7 @@ theorem upper : UpperStep := by
     intro v w573381 φ hφ
     rw [map_mul, Sub.w135733]
     refine (Sub.w316784 _ (w766450 shift S.Z.tow404550 (w502878 T) φ
-      (s' := {t | ∑ β ∈ v834982 dep T, (w614340 p t β - P.Δ + 6) ≤ (x + x' + e) * P.N})
+      (s' := {t | ∑ β ∈ v834982 dep T, (w614340 p t β - P.Δ + 6) ≤ (x + x' + gap e T T') * P.N})
       ?_)).trans
       (le_sup_left.trans (w121828 v w573381))
     intro c hc u t ht hut
@@ -83,6 +83,10 @@ theorem upper : UpperStep := by
       mul_le_mul_of_nonneg_right hcard (by linarith)
     have h2 : 0 ≤ ((v834982 dep T).card : ℝ) * (P.Δ - 6) :=
       mul_nonneg (Nat.cast_nonneg _) (by linarith)
+    unfold gap
+    split
+    · subst T'
+      linarith
     nlinarith
   have w539582 : ∀ χ ∈ w807993 p dep (w646443 p) 1 ((1 + e) * P.N),
       (S.Z.G.v121055 sz).v945542 (S.Z.ϱ χ) ≤ w473444 := by
@@ -106,7 +110,7 @@ theorem upper : UpperStep := by
     obtain ⟨φ, hφ, rfl⟩ := hg
     exact w800715 v w573381 φ hφ
   set w061356 := w185648 S.X.tow207321 P (.t z T' x')
-  set J := (w213154 w ws T (x + x' + e)).eval (w185648 S.X.tow207321 P)
+  set J := (w213154 w ws T (x + x' + gap e T T')).eval (w185648 S.X.tow207321 P)
   have w057256 : w061356 ≤ S.X.M P := sup_le inf_le_left w326665.2.1
   have w392308 : S.X.v436134 P ≤ w061356 := w326665.1.trans le_sup_right
   have hlen := ((len p (v973332 dep) (w957165 dep) S.Ω S.Z.N (σ ^ 2) (1 / (4 * σ)) 3 S.X.tow207321 P S.Z.G

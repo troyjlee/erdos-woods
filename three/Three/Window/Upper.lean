@@ -1,0 +1,80 @@
+import Three.Window.Rule
+import Three.Rule.Length
+
+/-!
+# Applying the refined tests
+
+After a change of length by a factor 100001/100000, the existing
+reciprocal interpolation theorem suffices. The full grid test uses no
+gap and the one-axis flag uses 101ε/100. In the lower test only the
+coefficient cut changes upon recovering the rounding margin.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+noncomputable section
+open scoped NNReal
+namespace ErdosWoods.Three.Window
+open Simultaneous Ambient Bridge
+open ErdosWoods.Three.Grouped (Slot Data weight)
+open w439130 w439130.w873140 w357961.w560388
+open w357961.w560388.w846893
+open w357961.w560388.w779380 (w756867)
+open Rule (Label Expr Atom Measure coeff first others mem_nodes sites filters goal sampled allowance_eq
+  scale_big coeff_ok coeff_le count_list others_length Valid)
+open Threshold (Below Above allowance)
+
+open Rule (Cut piece join_list zero_part)
+variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
+variable {a : Data N} {len : Measure} {F : Cut p L}
+
+abbrev Family (p : ℕ) [Fact p.Prime] (L : ℝ) (a : Data N) (q : ℕ) (t : ℤ) (len : Measure) :=
+  Volume.Tuned p depth L e scale (sites a q t) len
+
+theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
+    (h : Threshold.UpperTest p (100001/100000*L) (11*Threshold.e)
+      (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
+    len source each ≤ allowance := by
+  rw [← allowance_eq]
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (201/100*e) (803/125*e)
+    ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
+  intro F hf ho
+  change ev (Closed p) depth (goal p a q t) F = 0
+  refine (ev_eq (goal p a q t) F).trans (h F ?_ ?_)
+  · have he := e_pos
+    obtain ⟨n,u,lt⟩ := (Bridge.ordinary (by positivity)).mpr hf
+    refine ⟨n,u,lt.trans_le ?_⟩
+    unfold Threshold.e e
+    linarith only [mul_nonneg hl.le (Nat.cast_nonneg (α:=ℝ) p)]
+  have he := Threshold.e_pos
+  apply (grid_vanish (sampled p a) (by positivity)).mpr
+  intro j
+  have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
+  rw [show 803/125*e-201/100*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
+      2207/500*e by simp [Volume.fee];ring] at hj
+  apply w230301.mpr
+  intro u hu
+  apply lt_of_le_of_lt _ (w230301.mp hj u hu)
+  unfold Threshold.e e
+  linarith only [hl]
+
+theorem upper_goal (data : Family p L a q t len) :
+    len source atGoal ≤ allowance := by
+  rw [← allowance_eq]
+  apply data.upper .goal .goal [] flagSet Finset.univ (201/100*e) (151/50*e)
+    ⟨.W,by decide⟩ (Finset.subset_univ _)
+  intro F _ ho
+  have h₀ := ho .goal (by simp)
+  have ne : flagSet ≠ (Finset.univ : Finset Axis) := by
+    intro h
+    have a : Axis.s ∈ flagSet := h.symm ▸ Finset.mem_univ _
+    exact (by decide : Axis.s ∉ flagSet) a
+  rw [show 151/50*e-201/100*e-Volume.fee e flagSet Finset.univ = 0 by
+    simp only [Volume.fee,ne,↓reduceIte];ring] at h₀
+  change ev (Closed p) depth (goal p a q t) F = 0
+  refine (ev_eq (goal p a q t) F).trans (at_target (T:=flagSet) ?_)
+  obtain ⟨n,m,h⟩ := (vanish (P:=F) (goal p a q t) flagSet (L:=0*L) (by simp)).mpr h₀
+  rw [zero_mul,zero_mul] at h
+  exact (translated flagSet (goal p a q t)).mono m (by exact_mod_cast (h : 0 < (n:ℝ)))
+
+end ErdosWoods.Three.Window
