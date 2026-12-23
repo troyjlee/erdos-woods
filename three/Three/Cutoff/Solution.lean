@@ -23,11 +23,12 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 open w439130.E w357961.w075803.w700974
 
 theorem comparison (h : Levels.Parameters S J t Q) :
-    S.w199728 * 704 ≤ (S.lam:ℝ)/(Q:ℝ)^36 := by
-  have bound : 1408 * (Q:ℝ)^36 ≤ t^2 := by
+    S.w199728 * 704 ≤ (S.lam:ℝ)/(Q:ℝ)^33 := by
+  have bound : 1408 * (Q:ℝ)^33 ≤ t^2 := by
     apply le_trans _ (pow_le_pow_left₀ (by positivity) h.precision _)
     rw [mul_pow, ← pow_mul]
-    exact mul_le_mul_of_nonneg_right (by norm_num : (1408:ℝ) ≤ 38^2) (by positivity)
+    rw [show 17 * 2 = 33 + 1 by decide, pow_succ' _ 33, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
@@ -47,7 +48,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionSharp {C : ℕ} (hc : 155 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1099511627776 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
@@ -60,15 +61,15 @@ theorem solutionAt {C : ℕ} (hc : 155 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)
-  have q2 : (54872:ℝ) ≤ (Q:ℝ)^2 := by
+  have q2 : (512:ℝ) ≤ (Q:ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
       (by exact_mod_cast hQ : (1099511627776:ℝ) ≤ Q) 2)
   apply solutionSharp hc r hQ
   calc
-    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^54 := by gcongr
+    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^51 := by gcongr
     _ ≤ 512*(Q:ℝ)^86 := by
       rw [← pow_add]
-      exact (pow_le_pow_right₀ q1 (by decide : 2+54 ≤ 86)).trans
+      exact (pow_le_pow_right₀ q1 (by decide : 2+51 ≤ 86)).trans
         (le_mul_of_one_le_left (by positivity) (by norm_num))
     _ ≤ _ := h
 

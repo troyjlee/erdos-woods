@@ -59,7 +59,7 @@ variable {H : ℝ}
 
 variable {D J₀ : ℕ}
 
-private theorem no_data (law : Law J₀ D) (hd : D ≤ charge)
+private theorem no_data (law : Law J₀ D) (hd : D ≤ Refine.smallCharge)
     (hn : 2 ≤ N) (high : floorHeight ≤ log N) (room : J₀ ≤ 7*log N) (a : Data N) : False := by
   have nz := Blocks.cubic_pos hn
   obtain ⟨q,hq,away,small,choose⟩ := law (7*log N) room (Blocks.cubic N) (by exact_mod_cast nz.ne')
@@ -76,15 +76,15 @@ private theorem no_data (law : Law J₀ D) (hd : D ≤ charge)
   obtain ⟨len,h,r⟩ := compare (sites a q t) (congruences a ht)
   exact impossible (a:=a) hn hq.one_lt big large avoid ht h r
 
-theorem of_arithmetic (law : Law J₀ D) (hd : D ≤ charge)
+theorem of_arithmetic (law : Law J₀ D) (hd : D ≤ Refine.smallCharge)
     (h : floorHeight ≤ H) (room : J₀ ≤ 7*H) : Estimate H := by
   apply estimate_of_exclusion (Refine.large.trans h)
   intro n hn high a
   exact no_data law hd hn (h.trans high) (by linarith only [room,high]) a
 
-theorem sharp {a : ℕ} (law : Law (2^a) D) (hd : D ≤ charge) (ha : 810102 ≤ a) :
+theorem sharp {a : ℕ} (law : Law (2^a) D) (hd : D ≤ Refine.smallCharge) (ha : 11622 ≤ a) :
     Estimate ((2:ℝ)^(a-2)) := by
-  apply of_arithmetic law hd (pow_le_pow_right₀ (by norm_num) (by omega : 810100 ≤ a-2))
+  apply of_arithmetic law hd (pow_le_pow_right₀ (by norm_num) (by omega : 11620 ≤ a-2))
   rw [Nat.cast_pow,Nat.cast_ofNat]
   calc
     (2:ℝ)^a = (2:ℝ)^2 * 2^(a-2) := by rw [←pow_add,Nat.add_sub_of_le (by omega)]

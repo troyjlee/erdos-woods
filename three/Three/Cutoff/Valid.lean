@@ -4,7 +4,7 @@ import Three.Levels.Powers
 # Frame admissibility
 
 Adapted from P.M20073, using the new exponents for dimension, height,
-and precision. The discrepancy hypothesis uses the exponent 54
+and precision. The discrepancy hypothesis uses the exponent 51
 in the scoped build of P.M14276.
 -/
 
@@ -26,7 +26,7 @@ open private w029171 w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:ℝ)/(Q:ℝ)^36) :
+theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:ℝ)/(Q:ℝ)^33) :
     (frame S J t Q).w919035 := by
   have w574991 := h.huge
   have w605702 := h.lam
@@ -222,7 +222,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:�
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t := by
-          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 18))
+          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 17))
           rw [pow_succ' _ 12]
           exact mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
         calc 2 * t ^ 2 * (Q : ℝ) ^ 12 = t ^ 2 * (2 * (Q : ℝ) ^ 12) := by ring
@@ -232,8 +232,8 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:�
       unfold w227886
       linarith
   ·
-    change t ^ 2 ∈ S.sizes ∧ ∀ i : ℕ, i ≤ Q ^ 13 + 1 →
-      w227886 J t Q + i * (J / (Q : ℝ) ^ 13) ∈ S.sizes
+    change t ^ 2 ∈ S.sizes ∧ ∀ i : ℕ, i ≤ Q ^ 11 + 1 →
+      w227886 J t Q + i * (J / (Q : ℝ) ^ 11) ∈ S.sizes
     rw [h.sizes]
     refine ⟨Finset.mem_insert_self _ _, fun i hi => Finset.mem_insert_of_mem ?_⟩
     exact Finset.mem_image.2 ⟨i, Finset.mem_range.2 (by omega), rfl⟩
@@ -247,19 +247,19 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:�
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ Q ^ 122 ∧ Q ^ 122 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 67⌋₊ ∧
-      ((Q ^ 122 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
+  · change 2 ≤ Q ^ 104 ∧ Q ^ 104 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 67⌋₊ ∧
+      ((Q ^ 104 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨(show 2 ≤ Q by have := h.hQ; omega).trans (Nat.le_self_pow (by norm_num) Q), ?_, ?_⟩
     · apply Nat.le_floor
       push_cast
-      calc (Q : ℝ) ^ 122 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^7 * t ^ 60 := by
+      calc (Q : ℝ) ^ 104 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^7 * t ^ 60 := by
             gcongr
             exact Nat.floor_le (by positivity)
         _ = t ^ 67 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc (Q : ℝ) ^ 122 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
+      calc (Q : ℝ) ^ 104 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring

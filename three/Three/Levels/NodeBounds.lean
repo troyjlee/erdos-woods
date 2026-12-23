@@ -22,7 +22,7 @@ namespace Parameters
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ} (h : Parameters S J t Q)
 
 
-open private w444176.w560985 from P.M04019
+
 
 include h
 
@@ -47,12 +47,34 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
       rw [← Real.rpow_neg_one]
       exact Real.rpow_le_rpow_of_exponent_le h1 (by norm_num)
 
+/-- The smaller sample uses the square root estimate of Project 11, P.M04019. -/
 theorem node_precision (hN : (frame S J t Q).w919035) :
     let K := frame S J t Q
-    K.w717789 60 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 60 := by
-  apply w444176.w560985 hN
-  · exact h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 4 ≤ 51)).trans h.lam)
-  · simp [frame]
+    K.w717789 51 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 51 := by
+  set K := frame S J t Q
+  have hk : (K.k : ℝ) = (K.Q : ℝ) ^ 104 := by simp [K, frame]
+  have w605702 : (K.Q : ℝ) ^ 61 ≤ K.w014017 :=
+    h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 4 ≤ 51)).trans h.lam)
+  have one : 1 ≤ K.w717789 61 := (one_le_div (hN.w108856 61)).2 w605702
+  have u := hN.w057182 (by decide : 51 < 60)
+  have v := hN.w216088 (by decide : 60 ≤ 61)
+  have hQ := hN.w108856 102
+  have w264636 : (0 : ℝ) < 1 / (10 * (K.Q : ℝ) ^ 51) :=
+    div_pos one_pos (mul_pos (by norm_num) (hN.w108856 51))
+  have hq : ((2:ℕ) : ℝ) / K.k ≤ (1 / (10 * (K.Q : ℝ) ^ 51)) ^ 2 := by
+    rw [show (1 / (10 * (K.Q : ℝ) ^ 51)) ^ 2 = 1 / (100 * (K.Q : ℝ) ^ 102) by ring, hk,
+      div_le_div_iff₀ (hN.w108856 104) (mul_pos (by norm_num) hQ)]
+    calc ((2:ℕ) : ℝ) * (100 * (K.Q : ℝ) ^ 102) ≤ K.Q * (K.Q * (K.Q : ℝ) ^ 102) :=
+          mul_le_mul hN.w553468 (mul_le_mul_of_nonneg_right hN.w768790 hQ.le)
+            (mul_pos (by norm_num) hQ).le hN.w955518.le
+      _ = 1 * (K.Q : ℝ) ^ 104 := by ring
+  have hs : √(((2:ℕ) : ℝ) / K.k) ≤ 1 / (10 * (K.Q : ℝ) ^ 51) :=
+    (Real.sqrt_le_sqrt hq).trans_eq (Real.sqrt_sq w264636.le)
+  have hl : K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.w717789 51 / 10 := by
+    calc K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.level.lam * (1 / (10 * (K.Q : ℝ) ^ 51)) :=
+          mul_le_mul_of_nonneg_left hs hN.w355061.le
+      _ = K.w717789 51 / 10 := by simp only [w444176.w717789]; ring
+  linarith only [one,u,v,hl]
 
 end Parameters
 

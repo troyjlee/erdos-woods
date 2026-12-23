@@ -39,7 +39,7 @@ def digest(src):
     return h.hexdigest()
 
 SOURCE_HASH = "efe461f948f7e57300c31d2ff241cea054e625c79b3074e9cd84a3a11ecca345"
-STAGED_HASH = "b8ead6060ffa50e02a2cb67177609bea1d66a3bd3450025ed85ae686af4a7299"
+STAGED_HASH = "6e6b6b4ceb137fd7a1ef7d40113a0edb53b2a151ee415246354939f714dc6c11"
 
 
 def main():

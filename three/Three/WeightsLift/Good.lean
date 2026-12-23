@@ -76,7 +76,7 @@ theorem good (hN : K.w919035) (hp : K.w007501) (hs : w554842 K dep τ)
   have w811480 := w444176.w919035.w520487 hN
   have w372620 := hN.w169921.2.1
   have hzJ := hN.w169921.2.2.1
-  have w065034 : K.w861225 ≤ K.J := div_le_self hN.w705503.le (hN.w429866 13)
+  have w065034 : K.w861225 ≤ K.J := div_le_self hN.w705503.le (hN.w429866 11)
   set m := ⌊(K.w861225 - K.w544112) / Real.log (q : ℕ)⌋₊
   have hpos : 0 ≤ (K.w861225 - K.w544112) / Real.log (q : ℕ) :=
     div_nonneg (by linarith) w881253.le
@@ -87,7 +87,7 @@ theorem good (hN : K.w919035) (hp : K.w007501) (hs : w554842 K dep τ)
   have w155656 : 0 < m := Nat.floor_pos.2 ((one_le_div w881253).2 (by linarith))
   refine ⟨q, m, ⟨hq, w155656, by linarith, hhi, fun β i hi => ?_⟩, w780477,
     fun ω hω => w075690 ω (List.mem_toFinset.2 hω)⟩
-  have hi1 : i < K.Q ^ 13 + 1 := Nat.lt_of_succ_le (hi.trans (w614258 hs _).2.1)
+  have hi1 : i < K.Q ^ 11 + 1 := Nat.lt_of_succ_le (hi.trans (w614258 hs _).2.1)
   have w328243 : (m : ℝ) * Real.log (q : ℕ) + w719274 K dep (w473205 K dep β i) + K.w544112 ≤
       w719274 K dep (w473205 K dep β (i + 1)) := by
     rw [w197139 β hi1.le, w197139 β hi1]

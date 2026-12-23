@@ -34,7 +34,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   set K := frame S J t Q
   change 4 * Fintype.card σ ≤ Q ^ 14 at hcard
   have hc₄ : 4 * (Fintype.card σ : ℝ) ≤ (Q:ℝ)^14 := by exact_mod_cast hcard
-  change ∑ x, (a x : ℝ) ≤ 106 * (Q : ℝ)^26 at hsum
+  change ∑ x, (a x : ℝ) ≤ 106 * (Q : ℝ)^22 at hsum
   have ht := h.ht.one
   have hJ := h.ht.Jpos
   have hJ₁ := ht.trans h.ht.tJ
@@ -48,9 +48,9 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^3 := by
     have hi : 106 ≤ (Q:ℝ)^2 := by nlinarith only [hq]
     calc
-      _ ≤ (Q:ℝ)^14 * ((Q:ℝ)^2 * (Q:ℝ)^26) :=
+      _ ≤ (Q:ℝ)^14 * ((Q:ℝ)^2 * (Q:ℝ)^22) :=
         mul_le_mul kc (hsum.trans (mul_le_mul_of_nonneg_right hi (by positivity))) hs₀ (by positivity)
-      _ = (Q:ℝ)^42 := by ring
+      _ = (Q:ℝ)^38 := by ring
       _ ≤ ((Q:ℝ)^15)^3 := by rw [←pow_mul]; exact pow_le_pow_right₀ h.q1 (by decide)
       _ ≤ t^3 := pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
@@ -95,7 +95,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
         exact pow_le_pow_right₀ hJ₁ (by decide)
   refine ⟨y, ⟨rnk,hy⟩,row 28 (h.error hsum),?_⟩
   · intro hsmall
-    refine ⟨row 54 (h.small_error hsmall),?_⟩
+    refine ⟨row 51 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring

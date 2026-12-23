@@ -16,7 +16,7 @@ variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 
-theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -28,77 +28,77 @@ theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 �
       _ = t^3 := by ring
       _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 155)).trans r.height
   have h12 : 100 ≤ (Q:ℝ)^12 := q.trans (le_self_pow₀ one (by decide))
-  have h13 : 100 ≤ (Q:ℝ)^13 := q.trans (le_self_pow₀ one (by decide))
+  have h11 : 100 ≤ (Q:ℝ)^11 := q.trans (le_self_pow₀ one (by decide))
   have a := div_le_div_of_nonneg_left j.le (by norm_num) h12
-  have b := div_le_div_of_nonneg_left j.le (by norm_num) h13
+  have b := div_le_div_of_nonneg_left j.le (by norm_num) h11
   constructor
   · intro z hz
     simp only [w799146,Finset.mem_insert,Finset.mem_image,Finset.mem_range] at hz
     rcases hz with rfl|⟨i,hi,rfl⟩
     · exact ⟨le_rfl,by linarith⟩
-    have step : (i:ℝ) * (J/(Q:ℝ)^13) ≤ J + J/(Q:ℝ)^13 := by
-      have le : (i:ℝ) ≤ (Q:ℝ)^13+1 := by exact_mod_cast (show i ≤ Q^13+1 by omega)
-      refine (mul_le_mul_of_nonneg_right le (by positivity : 0 ≤ J/(Q:ℝ)^13)).trans_eq ?_
+    have step : (i:ℝ) * (J/(Q:ℝ)^11) ≤ J + J/(Q:ℝ)^11 := by
+      have le : (i:ℝ) ≤ (Q:ℝ)^11+1 := by exact_mod_cast (show i ≤ Q^11+1 by omega)
+      refine (mul_le_mul_of_nonneg_right le (by positivity : 0 ≤ J/(Q:ℝ)^11)).trans_eq ?_
       rw [add_mul,mul_div_cancel₀ _ (by positivity),one_mul]
     unfold w227886
     constructor
     · linarith only [sq_nonneg t,show 0 ≤ J/(Q:ℝ)^12 by positivity,
-        show 0 ≤ (i:ℝ)*(J/(Q:ℝ)^13) by positivity]
+        show 0 ≤ (i:ℝ)*(J/(Q:ℝ)^11) by positivity]
     · linarith only [step,small,a,b,j]
-  · have hc : (w799146 J t Q).card ≤ Q ^ 13 + 3 := by
-      have := (Finset.card_image_le (s := Finset.range (Q ^ 13 + 2))
-        (f := fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 13))).trans_eq
+  · have hc : (w799146 J t Q).card ≤ Q ^ 11 + 3 := by
+      have := (Finset.card_image_le (s := Finset.range (Q ^ 11 + 2))
+        (f := fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))).trans_eq
         (Finset.card_range _)
       exact (Finset.card_insert_le _ _).trans (by omega)
-    have hc' : ((w799146 J t Q).card : ℝ) ≤ 2 * (Q : ℝ) ^ 13 :=
+    have hc' : ((w799146 J t Q).card : ℝ) ≤ 2 * (Q : ℝ) ^ 11 :=
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
-      _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^13) := by gcongr
-      _ ≤ 54872 * (Q:ℝ)^54 := by
-        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 54)]
+      _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^11) := by gcongr
+      _ ≤ 512 * (Q:ℝ)^51 := by
+        linarith only [h11, pow_le_pow_right₀ one (by decide : 11 ≤ 51)]
       _ ≤ _ := h
 
-theorem gridGale (r : Residue.Gale J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridGale (r : Residue.Gale J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridHarp (r.lower (by decide)) hQ h
 
-theorem gridFlight (r : Residue.Flight J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridFlight (r : Residue.Flight J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridGale (r.lower (by decide)) hQ h
 
-theorem gridEcho (r : Residue.Echo J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridEcho (r : Residue.Echo J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridFlight (r.lower (by decide)) hQ h
 
-theorem gridDune (r : Residue.Dune J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridDune (r : Residue.Dune J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridEcho (r.lower (by decide)) hQ h
 
-theorem gridCrest (r : Residue.Crest J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridCrest (r : Residue.Crest J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridDune (r.lower (by decide)) hQ h
 
-theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridCrest (r.lower (by decide)) hQ h
 
-theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridFlat (r.lower (by decide)) hQ h
 
-theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridPacked (r.lower (by decide)) hQ h
 
-theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -110,49 +110,49 @@ theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54
       _ = t^3 := by ring
       _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 736)).trans r.height
   have h12 : 100 ≤ (Q:ℝ)^12 := q.trans (le_self_pow₀ one (by decide))
-  have h13 : 100 ≤ (Q:ℝ)^13 := q.trans (le_self_pow₀ one (by decide))
+  have h11 : 100 ≤ (Q:ℝ)^11 := q.trans (le_self_pow₀ one (by decide))
   have a := div_le_div_of_nonneg_left j.le (by norm_num) h12
-  have b := div_le_div_of_nonneg_left j.le (by norm_num) h13
+  have b := div_le_div_of_nonneg_left j.le (by norm_num) h11
   constructor
   · intro z hz
     simp only [w799146,Finset.mem_insert,Finset.mem_image,Finset.mem_range] at hz
     rcases hz with rfl|⟨i,hi,rfl⟩
     · exact ⟨le_rfl,by linarith⟩
-    have step : (i:ℝ) * (J/(Q:ℝ)^13) ≤ J + J/(Q:ℝ)^13 := by
-      have le : (i:ℝ) ≤ (Q:ℝ)^13+1 := by exact_mod_cast (show i ≤ Q^13+1 by omega)
-      refine (mul_le_mul_of_nonneg_right le (by positivity : 0 ≤ J/(Q:ℝ)^13)).trans_eq ?_
+    have step : (i:ℝ) * (J/(Q:ℝ)^11) ≤ J + J/(Q:ℝ)^11 := by
+      have le : (i:ℝ) ≤ (Q:ℝ)^11+1 := by exact_mod_cast (show i ≤ Q^11+1 by omega)
+      refine (mul_le_mul_of_nonneg_right le (by positivity : 0 ≤ J/(Q:ℝ)^11)).trans_eq ?_
       rw [add_mul,mul_div_cancel₀ _ (by positivity),one_mul]
     unfold w227886
     constructor
     · linarith only [sq_nonneg t,show 0 ≤ J/(Q:ℝ)^12 by positivity,
-        show 0 ≤ (i:ℝ)*(J/(Q:ℝ)^13) by positivity]
+        show 0 ≤ (i:ℝ)*(J/(Q:ℝ)^11) by positivity]
     · linarith only [step,small,a,b,j]
-  · have hc : (w799146 J t Q).card ≤ Q ^ 13 + 3 := by
-      have := (Finset.card_image_le (s := Finset.range (Q ^ 13 + 2))
-        (f := fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 13))).trans_eq
+  · have hc : (w799146 J t Q).card ≤ Q ^ 11 + 3 := by
+      have := (Finset.card_image_le (s := Finset.range (Q ^ 11 + 2))
+        (f := fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))).trans_eq
         (Finset.card_range _)
       exact (Finset.card_insert_le _ _).trans (by omega)
-    have hc' : ((w799146 J t Q).card : ℝ) ≤ 2 * (Q : ℝ) ^ 13 :=
+    have hc' : ((w799146 J t Q).card : ℝ) ≤ 2 * (Q : ℝ) ^ 11 :=
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
-      _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^13) := by gcongr
-      _ ≤ 54872 * (Q:ℝ)^54 := by
-        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 54)]
+      _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^11) := by gcongr
+      _ ≤ 512 * (Q:ℝ)^51 := by
+        linarith only [h11, pow_le_pow_right₀ one (by decide : 11 ≤ 51)]
       _ ≤ _ := h
 
-theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridSwift (r.lower (by decide)) hQ h
 
-theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridBrief (r.toAt.lower (by decide)) hQ h
 
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
     (hC : 155 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
   have hs := r.lower hC
   obtain ⟨bounds,count⟩ := gridHarp hs hQ h
@@ -160,7 +160,7 @@ theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
   exact ⟨S,num,sizes,hs,hQ,h⟩
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)
-    (hQ : 100 ≤ Q) (h : 54872*(Q:ℝ)^54 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     ∃ S : w361980 d 2, Levels.Parameters S J t Q :=
   parametersAt d hc (by decide) r.toAt hQ h
 
