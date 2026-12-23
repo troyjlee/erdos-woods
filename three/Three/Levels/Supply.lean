@@ -3,8 +3,8 @@ import Three.Levels.Powers
 /-!
 # The initial-row interface
 
-The coarse height limit applies on the whole weight range. The more
-precise height charge is requested only when the total is at most 106.
+The positive translation uses distance Λ/Q^52 over the full weight range.
+Small weights additionally use distance Λ/Q^60 and the refined height estimate.
 -/
 
 set_option autoImplicit false
@@ -22,8 +22,9 @@ def Supply (K : w444176 d 2) : Prop :=
     (a : σ × Fin 2 → ℝ≥0),
     (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
     Fintype.card σ ≤ K.Q ^ 15 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 26 →
-    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 60) 100 1 ∧
+    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 52) 100 1 ∧
       (∑ x, (a x : ℝ) ≤ 106 →
+        K.w876224 Z a y (K.w717789 60) 100 1 ∧
         d.D y ≤ K.w557612 z a + K.w717789 9 * K.w014017 * K.J)
 
 end ErdosWoods.Three.Levels

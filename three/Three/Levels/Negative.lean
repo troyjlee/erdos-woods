@@ -75,7 +75,7 @@ theorem negative (hN : (frame S J t Q).w919035) :
     have hπ : (K.k : ℝ) * Real.exp (z γ - z α) ≤ K.π :=
       h.angle (by linarith only [w328243])
     have hsum : ∑ x, (a x : ℝ) ≤ t ^ 3 :=
-      w660186.sum_le.trans ((h.qpow le_rfl).trans (le_self_pow₀ h.ht.one (by decide)))
+      w660186.sum_le.trans ((pow_le_pow_right₀ h.q1 (by decide : 28 ≤ 61)).trans h.q61)
     obtain ⟨-, hD, -, hrep⟩ :=
       nodeStep F S J t a _ _ _ (-(s : ℤ), 1) h.num ht20 hJ20 h.root h.rank (by decide)
         w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596

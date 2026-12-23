@@ -36,9 +36,9 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
   have small := (small_weights h22 s t hst).trans (by norm_num : (44:ℝ) ≤ 106)
   have sum := small.trans (le_mul_of_one_le_right (by norm_num) (hK.w429866 26))
   have card := (w525460 hK hs).2.2
-  obtain ⟨y,regular,hy,extra⟩ := supply a.frame a.w683768 (G.wt dep s t)
+  obtain ⟨y,regular,-,extra⟩ := supply a.frame a.w683768 (G.wt dep s t)
     (fun α => ⟨(a.size α).1,w776761.2.1 a.frame a.w683768 0 a.w024166 α⟩) card sum
-  have ht := extra small
+  obtain ⟨hy,ht⟩ := extra small
   have frame := (w444176.w977628 (Z':=a.frame) hK 1 a.w024166
     (fun α => (a.size α).2) card).2.1
   have hc : 1 + 1 ≤ K.Q^59 := by

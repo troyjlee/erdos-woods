@@ -39,7 +39,7 @@ def digest(src):
     return h.hexdigest()
 
 SOURCE_HASH = "202a5b24761683220fa6e3b5a3b9c5933830f4bd66bb7c9dd7c619993928f00a"
-STAGED_HASH = "9f22dc8b56f259c140dae28ce9ad0ec1af89ba0c33c11bbe0c7de299f6cfb0be"
+STAGED_HASH = "01dd9561c98e4e8a5377d3cc6cb64df9c9ce58782a13a486aac998668a320196"
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
            for name, data in src.items()}
     if digest(src) != STAGED_HASH:
         raise SystemExit("Unexpected specialized Project 11 sources")
-    target = here / ".lake/project-11"
+    target = here / ".lake" / f"project-11-{STAGED_HASH[:16]}"
     target.parent.mkdir(exist_ok=True)
     if target.exists():
         if digest(collect(target, here)) != STAGED_HASH:

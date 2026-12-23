@@ -72,7 +72,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   have w112801 : ∀ u : ℕ, F.v732368 ((u : ℤ), 1) := fun u =>
     ⟨isCoprime_one_right, one_ne_zero, fun v => by dsimp only; omega⟩
   have hsum : ∑ x, (a x : ℝ) ≤ t ^ 3 :=
-    w660186.sum_le.trans ((h.qpow le_rfl).trans (le_self_pow₀ h.ht.one (by decide)))
+    w660186.sum_le.trans ((pow_le_pow_right₀ h.q1 (by decide : 28 ≤ 61)).trans h.q61)
   have hnum := fun (u : ℕ) (hu : (u : ℝ) ≤ Real.exp J) =>
     nodeStep F S J t a _ _ _ ((u : ℤ), 1) h.num ht20 hJ20 h.root h.rank (by decide)
       w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596
@@ -93,7 +93,11 @@ theorem positive (hN : (frame S J t Q).w919035) :
       nlinarith [sq_nonneg J]
     · refine w546358 S _ _ _ _ _ _ _ _ _ w534835 ?_ ?_ ?_
       · rw [NNReal.coe_natCast]
-        exact mul_le_mul_of_nonneg_left (h.node_precision hN) (Nat.cast_nonneg _)
+        apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+        have a1 : K.w717789 60 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 60 :=
+          h.node_precision hN
+        have a2 : K.w717789 60 ≤ K.w717789 52 := hN.w216088 (by decide)
+        linarith only [a1,a2]
       · push_cast
         linarith
       · change ((1 : ℕ) : ℝ) * J ^ 6 + J ^ 5 ≤ ((2 : ℕ) : ℝ) * J ^ 6

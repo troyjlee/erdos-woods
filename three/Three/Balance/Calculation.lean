@@ -3,7 +3,7 @@ import Three.Residue.Sizes
 /-!
 # Small certificates for the arithmetic scale
 
-For Q = r·2^l the term 2^(86 l C) cancels from the large power
+For Q = r·2^l the term 2^(p l C) cancels from the large power
 comparison. Only the integer inequality for the mantissa r remains.
 -/
 
@@ -12,19 +12,19 @@ set_option maxHeartbeats 2000000
 noncomputable section
 namespace ErdosWoods.Three.Balance
 open Real
-variable {C r l j H : ℕ} {J t : ℝ}
+variable {C r l j H p : ℕ} {J t : ℝ}
 
 theorem residual (pos : 0 < C)
-    (small : (512 * r^86)^C ≤ 2^j)
-    (sum : j + l*86*C = H*3) (ht : 0 < t) (hj : t^C = J)
-    (hi : (2:ℝ)^H ≤ J) : 512 * ((↑(r*2^l : ℕ)):ℝ)^86 ≤ t^3 := by
-  have p : ((512:ℝ) * r^86)^C ≤ 2^j := by exact_mod_cast small
+    (small : (512 * r^p)^C ≤ 2^j)
+    (sum : j + l*p*C = H*3) (ht : 0 < t) (hj : t^C = J)
+    (hi : (2:ℝ)^H ≤ J) : 512 * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
+  have sm : ((512:ℝ) * r^p)^C ≤ 2^j := by exact_mod_cast small
   apply le_of_pow_le_pow_left₀ pos.ne' (by positivity)
   calc
-    _ = ((512:ℝ) * r^86)^C * 2^(l*86*C) := by
-      rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,mul_pow _ _ 86,←mul_assoc,
-        mul_pow,←pow_mul,←pow_mul,mul_assoc l 86 C]
-    _ ≤ (2:ℝ)^j * 2^(l*86*C) := mul_le_mul_of_nonneg_right p (by positivity)
+    _ = ((512:ℝ) * r^p)^C * 2^(l*p*C) := by
+      rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,mul_pow _ _ p,←mul_assoc,
+        mul_pow,←pow_mul,←pow_mul,mul_assoc l p C]
+    _ ≤ (2:ℝ)^j * 2^(l*p*C) := mul_le_mul_of_nonneg_right sm (by positivity)
     _ = ((2:ℝ)^H)^3 := by rw [←pow_add,←pow_mul,sum]
     _ ≤ J^3 := pow_le_pow_left₀ (by positivity) hi _
     _ = (t^3)^C := by rw [←hj,←pow_mul,←pow_mul,mul_comm C]
@@ -68,9 +68,9 @@ theorem sizes (hp : 0 < C) (hu : C ≤ 1141) (ht : 0 < t)
   exact mul_le_mul (by norm_num) (pow_le_pow_right₀ p (by decide)) (by positivity) (by positivity)
 
 theorem chooseHeight (hp : 0 < C) (hu : C ≤ 1141) (wide : 500000*C ≤ 69*H)
-    (small : (512 * r^86)^C ≤ 2^j) (sum : j+l*86*C = H*3)
+    (small : (512 * r^p)^C ≤ 2^j) (sum : j+l*p*C = H*3)
     (hi : (2:ℝ)^H ≤ J) :
-    ∃ t, Residue.SizesAt C J t ∧ 512 * ((↑(r*2^l : ℕ)):ℝ)^86 ≤ t^3 := by
+    ∃ t, Residue.SizesAt C J t ∧ 512 * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
   have lp := log_le_log (by positivity) hi
   rw [log_pow] at lp
   let t := exp (log J / C)
