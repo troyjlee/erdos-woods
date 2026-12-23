@@ -29,7 +29,7 @@ include h hA good
 
 theorem short_grid {j : ℕ} (hj : j ≤ 2) (V : w131897 → ℤ) (hV : w323743 s 2 10 V)
     (sz : ∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 (ex 2 j)) :
-    ∃ y, IsRat d y (v594492 s + 1) (credit s) ∧
+    ∃ y, IsRat d y (v594492 s + 1) (narrow s) ∧
       w181769.w076961 𝒮 (accuracy s) (accuracy s) y (fun p => (𝒮 p).T.G j) V := by
   have low : ∀ p, ∃ (D : v873289 (𝒮 p).W) (L : w057328 D (v066965 s) s.w900349),
       ∀ i, (𝒮 p).T.G i = (L.G i).up 2 :=
@@ -62,7 +62,7 @@ theorem first : First d 𝒮 := by
   obtain ⟨y,hy,hl⟩ := h.short_grid hA 𝒮 good hj _ (h.law z _ hz hL)
     fun ω => (w592819 (by linarith) 0 ω).trans sz
   refine h.transfer hA 𝒮 (fun p => ⟨((𝒮 p).T.w907751 j hj).eqv, (𝒮 p).T.w515524 j hj⟩)
-    hz hL (hy.mono le_rfl (le_mul_of_one_le_right h.credit_pos.le (one_le_pow₀ h.one))) hl
+    hz hL (hy.mono le_rfl (le_mul_of_one_le_right h.narrow_pos.le (one_le_pow₀ h.one))) hl
     (by linarith only [h.epsilon]) ?_
   linarith only [h.almost, h.epsilon]
 

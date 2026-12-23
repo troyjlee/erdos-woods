@@ -3,7 +3,7 @@ import Three.Residue.Local
 /-!
 # Entropy and residue-place cardinalities
 
-The binomial entropy contribution needs only 768 λ⁴ ≤ J.
+The binomial entropy contribution needs only 768² λ⁸ ≤ J³.
 This gives a simultaneous bound on all the elementary
 distance costs from Project 11, M84917 and M88361.
 -/
@@ -26,22 +26,36 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
   have hl := h.positive
   have w632629 : 0 < s.J := by linarith
   have hi : s.J⁻¹ ≤ 1 := inv_le_one_of_one_le₀ w513829
-  have h32 : s.J⁻¹ ^ 3 ≤ s.J⁻¹ ^ 2 := pow_le_pow_of_le_one (by positivity) hi (by norm_num)
-  have hH : Real.binEntropy τ ≤ 2 * s.J⁻¹ :=
+  have width : 768^2 * s.lam ^ 8 ≤ s.J ^ 3 := by
+    calc
+      _ ≤ s.lam * s.lam ^ 8 :=
+        mul_le_mul_of_nonneg_right (by linarith only [h.big,h.tl]) (by positivity)
+      _ = (s.lam ^ 3)^3 := by ring
+      _ ≤ s.J ^ 3 := pow_le_pow_left₀ (by positivity) h.cube _
+  let d := (s.lam ^ 4)⁻¹ / 768
+  have hd : s.J⁻¹ ^ 3 ≤ d ^ 2 := by
+    unfold d
+    field_simp
+    linarith only [width]
+  have hH : Real.binEntropy τ ≤ 2 * d :=
     (v724198.w882061 h0 (hτ.trans (pow_le_one₀ (by positivity) hi))).trans
-      (by gcongr; exact Real.sqrt_le_iff.2 ⟨by positivity, hτ.trans h32⟩)
-  have w747488 : τ * N ≤ s.J⁻¹ :=
-    calc τ * N ≤ τ * s.J := by gcongr
-      _ ≤ s.J⁻¹ ^ 2 * s.J := by gcongr; exact hτ.trans h32
-      _ = s.J⁻¹ := by field_simp
+      (by gcongr; exact Real.sqrt_le_iff.2 ⟨by unfold d; positivity, hτ.trans hd⟩)
+  have w747488 : τ * N ≤ d := by
+    calc
+      _ ≤ s.J⁻¹ ^ 3 * s.J := by
+        exact (mul_le_mul_of_nonneg_left hN h0).trans
+          (mul_le_mul_of_nonneg_right hτ w632629.le)
+      _ = s.J⁻¹ ^ 2 := by field_simp
+      _ ≤ d := (pow_le_pow_iff_left₀ (by positivity) (by unfold d; positivity)
+          (by decide : 2 ≠ 0)).mp (by
+        rw [←pow_mul]
+        exact (pow_le_pow_of_le_one (by positivity) hi (by decide)).trans hd)
   refine Real.sqrt_le_iff.2 ⟨div_nonneg (h.tiny 2).le (by norm_num),
-    le_trans (show _ ≤ 3 * s.J⁻¹ by linarith) ?_⟩
-  have width : 768 * s.lam ^ 4 ≤ s.J := by
-    exact (mul_le_mul_of_nonneg_right ((by linarith only [h.big] : 768 ≤ v594492 s).trans
-      (le_self_pow₀ h.one (by decide : 3 ≠ 0))) (by positivity)).trans h.four_room
+    le_trans (show _ ≤ 3 * d by linarith only [hH,w747488]) ?_⟩
   rw [Sc.w109547]
-  field_simp
-  linarith only [width]
+  unfold d
+  apply le_of_eq
+  ring
 
 theorem entropy_step {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
     8 * √(Real.binEntropy τ + τ * N) ≤ s.w109547 1 := by

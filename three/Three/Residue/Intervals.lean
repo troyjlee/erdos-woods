@@ -7,7 +7,7 @@ import P.M92557
 `First` is approximation through thirty times the cutoff and
 `Extend` is one application of the fibre construction. The iteration
 in `enlarge` follows Project 11's LeastSymDistinct (P.M92557).
-Here one enlargement spends λ⁴t³⁴ beyond the principal cost, and
+Here one enlargement spends λ³t⁵⁵ beyond the principal cost, and
 the full iteration spends at most λJ. The final distance allowance
 is t⁻⁵ on each of the two residue levels.
 -/
@@ -57,7 +57,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
   have hσ := h.increment
   have σ₀ := h.cost.1
   set L := reserve s
-  have hL : 0 ≤ L := mul_nonneg h.credit_pos.le (pow_nonneg h.pos.le _)
+  have hL : 0 ≤ L := mul_nonneg h.narrow_pos.le (pow_nonneg h.pos.le _)
   set R := cycles s
   have hR : 1 ≤ R := h.cycle_one
   set N := ⌊2 * Real.log s.J + 3⌋₊

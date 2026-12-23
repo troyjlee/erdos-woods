@@ -62,7 +62,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
   have w306636 : 0 < K.k := by omega
-  have hk10 : (K.k : ℝ) ≤ t ^ 10 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hk9 : (K.k : ℝ) ≤ t ^ 9 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
   have w578897 : (1 : ℝ) ≤ K.k := by exact_mod_cast w306636
   intro σ _ _ Z z α γ a y w660186
   have hfin : A.w152852 y := w660186.rep.1.1
@@ -76,7 +76,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   have hnum := fun (u : ℕ) (hu : (u : ℝ) ≤ Real.exp J) =>
     nodeStep F S J t a _ _ _ ((u : ℤ), 1) h.num ht20 hJ20 h.root h.tall (by decide)
       w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596
-      ⟨w306636, h.count⟩ hk10 hρ w660186.w456294.2 (w112801 u) (by
+      ⟨w306636, h.count⟩ hk9 hρ w660186.w456294.2 (w112801 u) (by
         simp only [w357961.ht, Int.natAbs_natCast, Int.natAbs_one, Nat.cast_max, Nat.cast_one]
         rw [Real.log_le_iff_le_exp (lt_of_lt_of_le one_pos (le_max_right _ _))]
         exact max_le (hu.trans (Real.exp_le_exp.2 (by linarith))) (Real.one_le_exp (by linarith)))

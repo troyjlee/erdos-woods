@@ -27,16 +27,17 @@ include hA
 theorem combine {y z : A.M.F} {B B' : ℝ}
     (hy : IsRat d y (v594492 s + 1) B) (hz : IsRat d z (v594492 s + 1) B')
     (hb : B ≤ s.J ^ 2 / 2) (hb' : B' ≤ s.J ^ 2 / 2) :
-    ∃ w, IsRat d w (v594492 s + 1 + (v594492 s + 1) + 1) (B + B' + credit s) ∧
+    ∃ w, IsRat d w (v594492 s + 1 + (v594492 s + 1) + 1) (B + B' + narrow s) ∧
       w953472 (s.w109547 1) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ s.w109547 1 := by
   have e : v594492 s + 1 ≤ 2 * width s := by linarith only [win.tl,win.wide,win.one]
   obtain ⟨w,r,_,g⟩ := win.rounded hA hy hz e e
     (by linarith [sq_nonneg s.J]) (by linarith [sq_nonneg s.J])
-  have b : charge s ≤ credit s := by
-    refine (le_mul_of_one_le_left (show 0 ≤ charge s from
-      mul_nonneg win.positive.le (pow_nonneg win.pos.le _))
-      (show (1:ℝ) ≤ samples s by exact_mod_cast win.count)).trans win.charge_sample
+  have b : charge s ≤ narrow s := by
+    exact mul_le_mul
+      (le_self_pow₀ (by linarith only [win.scale]) (by decide : 3 ≠ 0))
+      (pow_le_pow_right₀ win.one (by decide : 25 ≤ 53))
+      (pow_nonneg win.pos.le _) (pow_nonneg win.positive.le _)
   refine ⟨w, r.mono (by linarith only [win.radius_bound,win.tiny_one 5]) (by linarith only [b]),
     g.mono (win.shrink (by decide)) fun p hp => hp.trans
       (win.radius_bound.trans (win.shrink (by decide)))⟩
@@ -47,7 +48,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
     ∃ (y z : Fin (w124642 (v594492 s) + 2) → A.M.F) (R : ℕ) (r : ℝ), (R : ℝ) + 2 ≤ 4 * s.lam * v594492 s ∧
     (∀ v, A.w152852 (z v) ∧ w904492.w327685 (z v) R ∧ |(z v).v463997| ≤ 2 ∧ w225675 (y v) = r ∧ dist (z v) (v467792 v • y v) ≤ 2 ∧
       dist (z v).w219048 (v467792 v • y v) ≤ 2) ∧
-    ∑ v, d.D (z v) ≤ v333875 (v594492 s) * (lo (v066965 s) s.lam * (D₁ + D₂ + credit s)) ∧
+    ∑ v, d.D (z v) ≤ v333875 (v594492 s) * (lo (v066965 s) s.lam * (D₁ + D₂ + narrow s)) ∧
     w953472 (ε₁ + ε₂ + s.w109547 1) fun p => ∀ v,
       dist (A.w420401 p.1 (y v)) ((𝒮 p).v133105 (U.x p v)) ≤ lo (v066965 s) s.lam * (ε₁ + ε₂) + 5 := by
   have hw := win.window
@@ -65,7 +66,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
   have hz := hw₀.smul hA c
   set R := ⌈(c : ℝ) * (v594492 s + 1 + (v594492 s + 1) + 1) + 2⌉₊
   have round : ∀ v : Fin (w124642 (v594492 s) + 2), ∃ u, A.w152852 u ∧ w322661 u 1 R ∧
-      d.D u ≤ v467792 v * (c * (D₁ + D₂ + credit s)) ∧ dist u (v467792 v • c • w) ≤ 2 ∧ |u.v463997| ≤ 2 := by
+      d.D u ≤ v467792 v * (c * (D₁ + D₂ + narrow s)) ∧ dist u (v467792 v • c • w) ≤ 2 ∧ |u.v463997| ≤ 2 := by
     intro v
     have w573381 : (v467792 v : ℝ) ≤ 1 := by unfold v467792; split_ifs <;> norm_num
     obtain ⟨u, fin, w484530, hD, w305471, mean⟩ := (hz.smul hA (v467792 v)).v189190 hA one_pos
@@ -91,7 +92,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
       mul_le_mul_of_nonneg_left (show (10:ℝ) ≤ v594492 s by linarith only [win.big])
         win.positive.le,win.scale]
   · calc ∑ v, d.D (U.g v • u v) = ∑ v, d.D (u v) := Finset.sum_congr rfl fun v _ => d.w316874 _ (fin v)
-      _ ≤ ∑ v, (v467792 v : ℝ) * (c * (D₁ + D₂ + credit s)) := Finset.sum_le_sum fun v _ => hD v
+      _ ≤ ∑ v, (v467792 v : ℝ) * (c * (D₁ + D₂ + narrow s)) := Finset.sum_le_sum fun v _ => hD v
       _ = _ := by
         rw [← Finset.sum_mul, w809233.w887932, e, v333875]
         push_cast

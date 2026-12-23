@@ -37,7 +37,7 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have hτ : depth s * 100 = slender s * s.lam :=
     div_mul_cancel₀ _ (by norm_num)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
-  have w493113 := hadm.four
+  have w493113 := hadm.cube
   have fp := hadm.fund_pos
   have w038255 : 1 ≤ v594492 s := by nlinarith
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ w239942).trans w493113
@@ -141,7 +141,7 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
       exact mul_le_mul_of_nonneg_left hd ρ.2
   obtain ⟨w211003, hlift⟩ := hadm.correct hA (k := 2 * 2 + 50) (by omega) le_rfl hj
     (Nat.cast_le.1 (hmono (Nat.sub_le _ _))) (hst.rat.smul hA ρ) hR
-    ((hadm.coverage (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide))))).trans
+    ((hadm.funded (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide))))).trans
       (by linarith only [hadm.small_mass,sq_nonneg s.J]))
     hsrc hY (w926297.mono le_rfl fun p h => ⟨h.1, h.2.1⟩)
   have hN1 : 2 * slender s + (2 * slender s + 3 * s.w109547 1) ≤ 9 * slender s := by linarith

@@ -28,7 +28,7 @@ theorem width_floor : 10^6 ≤ width s := h.big.trans (h.tl.trans h.wide)
 
 theorem fund_le : 1000 * fund s ≤ s.J^2 := by
   rw [fund, ← mul_assoc]
-  exact (h.coverage (le_trans (by linarith only [h.big] : 1000 * 1000 ≤ v594492 s)
+  exact (h.funded (le_trans (by linarith only [h.big] : 1000 * 1000 ≤ v594492 s)
     (le_self_pow₀ h.one (by decide)))).trans (by linarith only [h.small_mass, sq_nonneg s.J])
 
 theorem fund_pos : 0 < fund s := by
@@ -76,7 +76,7 @@ theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D :
   have hs := hF.smul hA s.w900349
   rw [h.smul_scale, ← sq] at hs
   have j2 := h.height_bound
-  have l2 := h.power (show 2 ≤ 4 by decide)
+  have l2 := h.power (show 2 ≤ 3 by decide)
   have j := h.large
   have l := h.scale
   have w := h.width_floor

@@ -20,6 +20,7 @@ open Filter Topology MeasureTheory
 
 def width [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 23
 def charge [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 25
+def fee [v080436] (s : Sc) (W : ℝ) := W * v594492 s ^ 2
 def radius (s : Sc) : ℝ := 10 * s.w109547 6
 
 variable {A : v746865} {d : v622112 A} {C : ℝ}
@@ -66,27 +67,30 @@ theorem cover : 32 * width s ≤ s.lam ^ 2 := by
   rw [width, mul_left_comm, sq]
   exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
 
-theorem payment : 2000 * (4 * width s) * Real.log (2 * (4 * width s) / s.w109547 6) ≤
-    charge s := by
-  have wl := h.positive.trans_le h.wide
+theorem fee_le {W : ℝ} (hi : W ≤ width s) : fee s W ≤ charge s :=
+  (mul_le_mul_of_nonneg_right hi (sq_nonneg _)).trans (by unfold width charge; apply le_of_eq; ring)
+
+theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) * Real.log (2 * (4 * W) / s.w109547 6) ≤
+    fee s W := by
+  have wl : 0 < W := by linarith only [lo]
   have lp := h.positive
   have ht := h.pos
   have pos := h.tiny 6
-  have cmp : 2 * (4 * width s) / s.w109547 6 ≤ s.lam ^ 8 := by
+  have cmp : 2 * (4 * W) / s.w109547 6 ≤ s.lam ^ 8 := by
     rw [Sc.w109547, inv_pow, div_inv_eq_mul, show 8 = 2+6 by decide, pow_add]
-    exact mul_le_mul_of_nonneg_right (by linarith only [h.cover, wl]) (by positivity)
+    exact mul_le_mul_of_nonneg_right (by linarith only [h.cover, wl, hi]) (by positivity)
   have log := Real.log_le_log (by positivity) cmp
   rw [Real.log_pow] at log
   norm_num at log
   calc
-    _ ≤ 2000 * (4 * width s) * v594492 s := by
+    _ ≤ 2000 * (4 * W) * v594492 s := by
       gcongr
       linarith only [log, h.log_scale, ht]
-    _ = 8000 * (s.lam * v594492 s ^ 24) := by unfold width; ring
-    _ ≤ v594492 s * (s.lam * v594492 s ^ 24) := by
+    _ = 8000 * (W * v594492 s) := by ring
+    _ ≤ v594492 s * (W * v594492 s) := by
       gcongr
       linarith only [h.big]
-    _ = charge s := by unfold charge; ring
+    _ = fee s W := by unfold fee; ring
 
 theorem charge_le : charge s ≤ s.J := by
   unfold charge
@@ -102,33 +106,34 @@ theorem radius_bound : radius s ≤ s.w109547 5 := h.step (by linarith only [h.t
 variable (hA : d.w339979 2000)
 include hA
 
-theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat d z R' B')
-    (hR : R ≤ 2 * width s) (hR' : R' ≤ 2 * width s)
+theorem roundedAt {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat d z R' B')
+    (hR : R ≤ 2 * W) (hR' : R' ≤ 2 * W)
     (hB : B ≤ 3 * s.J ^ 2) (hB' : B' ≤ 3 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + R' + radius s) (B + B' + charge s) ∧
+    ∃ w, IsRat d w (R + R' + radius s) (B + B' + fee s W) ∧
       dist w (y ⊞₂ z) ≤ radius s ∧
-      w953472 (s.w109547 12) fun p : w353565 10 s.J =>
+      w953472 (s.w109547 7) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ radius s := by
   have hδ := h.tiny 6
-  have w1 : 2 ≤ width s := h.scale.trans h.wide
+  have w1 : 2 ≤ W := lo
   have h1 := h.tiny_one 6
   obtain ⟨y', z', f, ny, nz, fin, range, height, f₀, sum, loc⟩ :=
-    pair (S := 4 * width s) hA hy hz hδ (by linarith) (by linarith)
-  have total : B + B' + charge s ≤ 7 * s.J ^ 2 := by
-    linarith only [hB,hB',h.charge_le,le_self_pow₀
+    pair (S := 4 * W) hA hy hz hδ (by linarith) (by linarith)
+  have total : B + B' + fee s W ≤ 7 * s.J ^ 2 := by
+    linarith only [hB,hB',(h.fee_le hi).trans h.charge_le,le_self_pow₀
       (by linarith only [h.large] : 1 ≤ s.J) two_ne_zero]
-  have outside := h.signed (a := 12) (b := 2) (c := 12) (k := 2)
+  have outside := h.signed (a := 7) (b := 2) (c := 12) (k := 2)
     (by intro n hn; omega) (by decide) (fun p => f p / 7)
       (fun p => div_nonneg (f₀ p) (by norm_num)) (fun T => by
         simp only [div_mul_eq_mul_div, ←Finset.sum_div]
-        linarith only [sum T,h.payment,total])
-  have reduced : w953472 (s.w109547 12) fun p : w353565 10 s.J =>
+        linarith only [sum T,h.payment lo hi,total])
+  have reduced : w953472 (s.w109547 7) fun p : w353565 10 s.J =>
       dist (A.w420401 p.1 (y' ⊞₂ z')) (A.w420401 p.1 y' ⊞₂ A.w420401 p.1 z') ≤
         s.w109547 6 := by
     refine outside.mono le_rfl fun p hp =>
       (pow_le_pow_iff_left₀ dist_nonneg hδ.le two_ne_zero).1 ((loc p.1).1.trans ?_)
     rw [Sc.w109547, ←pow_mul]
-    have pay : 7 * (8 * (4 * width s)) ≤ s.lam ^ 2 := by
+    have pay : 7 * (8 * (4 * W)) ≤ s.lam ^ 2 := by
+      apply le_trans (show 7*(8*(4*W)) ≤ 7*(8*(4*width s)) by gcongr)
       rw [width,sq,show 7 * (8 * (4 * (s.lam * v594492 s ^ 23))) =
         s.lam * (224 * v594492 s ^ 23) by ring]
       exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
@@ -139,7 +144,7 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
   obtain ⟨centre, mean⟩ := w473092 (w280452 A) (y' ⊞₂ z') (x := y ⊞₂ z)
     (by rw [w560912.w115079, hy.mean, hz.mean, add_zero])
   unfold radius
-  refine ⟨_, (IsRat.w219048 hA fin range).mono (by linarith) (by linarith only [height,h.payment]),
+  refine ⟨_, (IsRat.w219048 hA fin range).mono (by linarith) (by linarith only [height,h.payment lo hi]),
     by linarith, reduced.mono le_rfl fun p hp => ?_⟩
   have shift := w586893 p.1 (y' ⊞₂ z').w219048 (y' ⊞₂ z')
   rw [w560912.w219048, w560912.w287306 (w280452 A), abs_neg, ← w560912.w219048] at shift
@@ -147,6 +152,16 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
     w933315 (A.w420401 p.1 y') (A.w420401 p.1 z') (A.w420401 p.1 y) (A.w420401 p.1 z),
     dist_triangle4 (A.w420401 p.1 (y' ⊞₂ z').w219048) (A.w420401 p.1 (y' ⊞₂ z')) (A.w420401 p.1 y' ⊞₂ A.w420401 p.1 z')
       (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z)]
+
+theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat d z R' B')
+    (hR : R ≤ 2 * width s) (hR' : R' ≤ 2 * width s)
+    (hB : B ≤ 3 * s.J ^ 2) (hB' : B' ≤ 3 * s.J ^ 2) :
+    ∃ w, IsRat d w (R + R' + radius s) (B + B' + charge s) ∧
+      dist w (y ⊞₂ z) ≤ radius s ∧
+      w953472 (s.w109547 7) fun p : w353565 10 s.J =>
+        dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ radius s := by
+  obtain ⟨w,rat,r,g⟩ := h.roundedAt hA (h.scale.trans h.wide) le_rfl hy hz hR hR' hB hB'
+  exact ⟨w, rat.mono le_rfl (add_le_add le_rfl (h.fee_le le_rfl)), r, g⟩
 
 end Window
 end ErdosWoods.Three.Residue

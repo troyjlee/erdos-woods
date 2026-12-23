@@ -40,8 +40,11 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   have ht : 2 ≤ s.lam * mesh s := by nlinarith only [hl,ll]
   have hb : 768 * (s.lam * mesh s)^2 ≤ s.J := by
     rw [mul_pow]
-    exact (mul_le_mul hl (mul_le_mul_of_nonneg_left hs.mesh_small (sq_nonneg _))
-      (by positivity) l.le).trans (by convert hs.four using 1; ring)
+    have hp := hs.pos
+    have k : 768 ≤ v594492 s ^ 24 :=
+      le_trans (by linarith only [hs.big] : 768 ≤ v594492 s) (le_self_pow₀ hs.one (by decide))
+    exact (mul_le_mul k (mul_le_mul_of_nonneg_left hs.mesh_small (sq_nonneg _))
+      (by positivity) (by positivity)).trans (by convert hs.cube_room using 1; ring)
   have h := w439130.E.w999802.w594794 (s:=⟨s.J,s.lam*mesh s⟩) ht hb
   simpa only [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le, Real.coe_toNNReal _
     (show 0 ≤ s.lam * mesh s by linarith only [ht])] using h

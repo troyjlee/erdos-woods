@@ -22,6 +22,7 @@ structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
+abbrev Flight := SizesAt 183
 abbrev Echo := SizesAt 215
 abbrev Dune := SizesAt 248
 abbrev Crest := SizesAt 276

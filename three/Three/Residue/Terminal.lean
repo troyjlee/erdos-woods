@@ -21,17 +21,17 @@ open w439130.E.w999802
 open private w439130.E.w999802.w993482 from P.M56764
 
 theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) :
-    s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ credit s := by
+    s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
   have pp := h.positive
-  have hs : 3 * boost s ^ j ≤ v594492 s ^ 21 :=
+  have hs : 3000 * boost s ^ j ≤ v594492 s ^ 21 :=
     le_trans (by
       have bp := pow_le_pow_right₀ h.boost_one hj
-      linarith only [bp,sq_nonneg (boost s)] : 3 * boost s ^ j ≤ 1000 * boost s ^ 2) h.boost_capacity
+      linarith only [bp,sq_nonneg (boost s)] : 3000 * boost s ^ j ≤ 10^6 * boost s ^ 2) h.boost_full
   rw [inv_mul_le_iff₀ pp]
   calc
-    _ ≤ v594492 s ^ 21 * fund s := mul_le_mul_of_nonneg_right hs h.fund_pos.le
-    _ = (1000 * v594492 s ^ 21) * credit s := by unfold fund; ring
-    _ ≤ s.lam * credit s := mul_le_mul_of_nonneg_right (h.absorb (by linarith only [h.big]) (by decide)) h.credit_pos.le
+    _ = 3000 * boost s ^ j * credit s := by unfold fund; ring
+    _ ≤ v594492 s ^ 21 * credit s := mul_le_mul_of_nonneg_right hs h.credit_pos.le
+    _ = s.lam * narrow s := by unfold credit narrow; ring
 
 set_option maxHeartbeats 1800000 in
 theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
@@ -39,7 +39,7 @@ theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) (j : ℕ) (hj : j ≤ 2)
     (round : Lifted d T j j) (V : w131897 → ℤ) (w104601 : w323743 s 2 10 V)
     (hV : ∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 (ex 2 j)) :
-    ∃ y, IsRat d y (v594492 s + 1) (credit s) ∧
+    ∃ y, IsRat d y (v594492 s + 1) (narrow s) ∧
       w181769.w076961 𝒮 (accuracy s) (accuracy s) y (fun p => (𝒮 p).T.G j) V := by
   obtain ⟨y, eqv, w305471, lifts⟩ := round
   have ht := adm.big

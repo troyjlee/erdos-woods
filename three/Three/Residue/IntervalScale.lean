@@ -4,7 +4,7 @@ import Three.Residue.Scale
 # Length and price of the two enlargements
 
 The starting cutoff is the logarithm of the rounded base range.
-The expense at stage j is measured in multiples of λ⁴t³⁵. We can
+The expense at stage j is measured in multiples of λ³t⁵⁶. We can
 charge twice the square of the step count without exceeding J.
 -/
 
@@ -18,8 +18,8 @@ open scoped NNReal BigOperators
 def cutoff (s : Sc) := s.w637976 2 10
 def cycles (s : Sc) := 2 * Real.log s.J + 4
 def accuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
-def toll [v080436] (s : Sc) := credit s * v594492 s ^ 2
-def reserve [v080436] (s : Sc) := credit s * v594492 s ^ 3
+def toll [v080436] (s : Sc) := narrow s * v594492 s ^ 2
+def reserve [v080436] (s : Sc) := narrow s * v594492 s ^ 3
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -79,7 +79,7 @@ theorem error {j : ℕ} (hj : j ≤ 2) :
   norm_num
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (max (4*n+36) ((22*n+5)/5)) := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+57) := by
   have p : 0 ≤ cycles s ^ 2 := sq_nonneg _
   have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
   have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
@@ -88,10 +88,10 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
     linarith only [pow_le_pow_right₀ h.cycle_one hj,p,d,a]
   have ht := h.pos
   have hl := h.positive
-  unfold reserve credit
+  unfold reserve narrow
   calc
-    _ ≤ v594492 s * (((v594492 s ^ n)^4 * v594492 s ^ 32) * v594492 s ^ 3) := by gcongr
-    _ = v594492 s ^ (n*4+32+3+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
+    _ ≤ v594492 s * (((v594492 s ^ n)^3 * v594492 s ^ 53) * v594492 s ^ 3) := by gcongr
+    _ = v594492 s ^ (n*3+53+3+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
     _ ≤ _ := pow_le_pow_right₀ h.one (by omega)
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
@@ -102,7 +102,7 @@ theorem height {j : ℕ} (hj : j ≤ 2) :
     have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
     linarith only [pow_le_pow_right₀ h.cycle_one hj, sq_nonneg (cycles s), d, a]
   exact (mul_le_mul_of_nonneg_right hpow (show 0 ≤ reserve s by
-    unfold reserve; have := h.credit_pos; have := h.pos; positivity)).trans
+    unfold reserve; have := h.narrow_pos; have := h.pos; positivity)).trans
       (by convert h.margin using 1; unfold reserve; ring)
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
@@ -111,7 +111,7 @@ theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
   have p := h.size.Jpos
   have hl := h.positive
   have large : 10 * s.lam ≤ s.J := by
-    simpa only [pow_one] using h.gap (show 10 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 4)
+    simpa only [pow_one] using h.gap (show 10 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 3)
   have cost := h.cost
   have t : v739766 s * i * z ≤ s.lam * 2 * (2 * s.J) := by gcongr;exact cost.2
   linarith only [t,hy,mul_le_mul_of_nonneg_right large p.le,
@@ -130,11 +130,11 @@ theorem increment :
   have z : s.lam * s.lam ≤ toll s := by
     unfold toll
     rw [←sq]
-    exact ((pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 4)).trans
-      h.credit_floor).trans (le_mul_of_one_le_right h.credit_pos.le (one_le_pow₀ h.one))
+    exact ((pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 3)).trans
+      (le_mul_of_one_le_right (pow_nonneg hl.le _) (one_le_pow₀ h.one))).trans (le_mul_of_one_le_right h.narrow_pos.le (one_le_pow₀ h.one))
   calc
     _ ≤ toll s * 2 := by linarith only [y,z]
-    _ ≤ toll s * v594492 s := mul_le_mul_of_nonneg_left h.ord (mul_nonneg h.credit_pos.le (pow_nonneg ht.le _))
+    _ ≤ toll s * v594492 s := mul_le_mul_of_nonneg_left h.ord (mul_nonneg h.narrow_pos.le (pow_nonneg ht.le _))
     _ = reserve s := by unfold toll reserve; rw [mul_assoc, ←pow_succ]
 
 end Window

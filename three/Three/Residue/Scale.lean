@@ -17,13 +17,18 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Echo s.J (v594492 s)
+  size : Flight s.J (v594492 s)
   lower : v594492 s ^ 53 / 2 ≤ s.lam
-  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (4*n+3) ≤ s.J
+  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n+24) ≤ s.J
 
 /-- The cost of one projection. Precision is paid separately from
 the four powers of the local scale. -/
 def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 32
+
+/-- The terminal rows are divided by λ. After this division the small
+width 32t allows a separate allowance for projection back to the chosen
+representative. -/
+def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * v594492 s ^ 53
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -59,29 +64,30 @@ theorem positive : 0 < s.lam := h.pos.trans_le h.tl
 theorem credit_pos : 0 < credit s :=
   mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
 
-theorem four_room : v594492 s ^ 3 * s.lam ^ 4 ≤ s.J := by
+theorem narrow_pos : 0 < narrow s :=
+  mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
+
+theorem cube_room : v594492 s ^ 24 * s.lam ^ 3 ≤ s.J := by
   obtain ⟨n,_,u,j⟩ := h.band
   have ht := h.pos
   calc
-    _ ≤ v594492 s ^ 3 * (v594492 s ^ n)^4 := by have := h.positive; gcongr
-    _ = v594492 s ^ (4*n+3) := by ring
+    _ ≤ v594492 s ^ 24 * (v594492 s ^ n)^3 := by have := h.positive; gcongr
+    _ = v594492 s ^ (3*n+24) := by ring
     _ ≤ _ := j
 
-theorem four : s.lam ^ 4 ≤ s.J :=
-  (le_mul_of_one_le_left (by positivity) (one_le_pow₀ h.one (n:=3))).trans h.four_room
+theorem cube : s.lam ^ 3 ≤ s.J :=
+  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) (one_le_pow₀ h.one (n:=24))).trans h.cube_room
 
-/-- The residue height allowance scales linearly with the local coefficient.
-This is still negligible compared with the quadratic intermediate budget. -/
-theorem margin : v594492 s ^ 4 * credit s ≤ s.lam * s.J := by
+theorem margin : v594492 s ^ 4 * narrow s ≤ s.lam * s.J := by
   have ht := h.pos
   calc
-    _ = v594492 s ^ 36 * s.lam ^ 4 := by unfold credit; ring
-    _ ≤ _ := mul_le_mul (h.room (by decide)) h.four (by positivity) h.positive.le
+    _ = v594492 s ^ 33 * (v594492 s ^ 24 * s.lam ^ 3) := by unfold narrow; ring
+    _ ≤ _ := mul_le_mul (h.room (by decide)) h.cube_room (by have := h.positive; positivity) h.positive.le
 
-theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 4) : c * credit s ≤ s.lam * s.J :=
-  (mul_le_mul_of_nonneg_right hc h.credit_pos.le).trans h.margin
+theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 4) : c * narrow s ≤ s.lam * s.J :=
+  (mul_le_mul_of_nonneg_right hc h.narrow_pos.le).trans h.margin
 
-theorem credit_bound : credit s ≤ s.lam * s.J := by
+theorem narrow_bound : narrow s ≤ s.lam * s.J := by
   simpa using h.coverage (one_le_pow₀ h.one)
 
 theorem credit_mul {c : ℝ} (hc : c ≤ v594492 s) : c * s.lam ^ 4 ≤ credit s := by
@@ -92,14 +98,14 @@ theorem credit_mul {c : ℝ} (hc : c ≤ v594492 s) : c * s.lam ^ 4 ≤ credit s
 theorem credit_floor : s.lam ^ 4 ≤ credit s := by
   simpa using h.credit_mul h.one
 
-theorem power {n : ℕ} (hn : n ≤ 4) : s.lam ^ n ≤ s.J :=
-  (pow_le_pow_right₀ (by linarith only [h.scale]) hn).trans h.four
+theorem power {n : ℕ} (hn : n ≤ 3) : s.lam ^ n ≤ s.J :=
+  (pow_le_pow_right₀ (by linarith only [h.scale]) hn).trans h.cube
 
-theorem lJ : s.lam ≤ s.J := by simpa using h.power (show 1 ≤ 4 by decide)
+theorem lJ : s.lam ≤ s.J := by simpa using h.power (show 1 ≤ 3 by decide)
 
 theorem large : 2 ≤ s.J := h.scale.trans h.lJ
 
-theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ s.lam) (hn : n < 4) :
+theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ s.lam) (hn : n < 3) :
     c * s.lam ^ n ≤ s.J := by
   refine le_trans (mul_le_mul_of_nonneg_right hc (pow_nonneg h.positive.le _)) ?_
   rw [← pow_succ']
@@ -107,10 +113,29 @@ theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ s.lam) (hn : n < 4) :
 
 theorem small_mass : s.lam * s.J ≤ s.J^2/1000 := by
   have hj : 1000 * s.lam ≤ s.J := by
-    simpa using h.gap (show 1000 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 4)
+    simpa using h.gap (show 1000 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 3)
   linarith only [mul_le_mul_of_nonneg_right hj h.size.Jpos.le]
 
-theorem credit_small : credit s ≤ s.J^2/1000 := h.credit_bound.trans h.small_mass
+theorem narrow_small : narrow s ≤ s.J^2/1000 := h.narrow_bound.trans h.small_mass
+
+theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
+  have ht := h.pos
+  have hl := h.positive
+  have hJ := h.size.Jpos
+  have b : (1000 * v594492 s ^ 29) * s.lam ≤ s.J :=
+    (mul_le_mul_of_nonneg_right (h.absorb (by linarith only [h.big]) (by decide))
+      hl.le).trans ((sq _).symm.le.trans (h.power (by decide)))
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
+  calc
+    _ = (v594492 s ^ 24 * s.lam ^ 3) * ((1000 * v594492 s ^ 29) * s.lam) := by unfold credit; ring
+    _ ≤ s.J * s.J := mul_le_mul h.cube_room b (by positivity) hJ.le
+    _ = _ := (sq _).symm
+
+theorem funded {c : ℝ} (hc : c ≤ v594492 s ^ 21) : c * credit s ≤ s.J^2/1000 :=
+  (mul_le_mul_of_nonneg_right hc h.credit_pos.le).trans h.wide_cost
+
+theorem credit_small : credit s ≤ s.J^2/1000 := by
+  simpa using h.funded (one_le_pow₀ h.one)
 
 theorem credit_quad : credit s ≤ s.J^2 := by linarith only [h.credit_small, sq_nonneg s.J]
 

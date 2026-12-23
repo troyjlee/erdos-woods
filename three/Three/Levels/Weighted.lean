@@ -6,7 +6,7 @@ import P.M81101
 # A weighted elementary lift at length two
 
 This is the second conclusion of P.M81101, adapted from P.M87778.
-The rank is bounded by t^61. The rank budget is J^(7/20)
+The rank is bounded by t^61. The rank budget is J^(8/20)
 for the unshifted and shifted rows alike.
 -/
 
@@ -40,19 +40,19 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ ≤ t ^ (b + 8) := by
         nlinarith [show t ^ (b + 8) = t * t ^ (b + 7) by ring, pow_nonneg ht0 (b + 7)]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Echo J t) :
-    t ^ 61 ≤ J ^ (7 / 20 : ℝ) := by
+theorem rank_bound {J t : ℝ} (h : Residue.Flight J t) :
+    t ^ 61 ≤ J ^ (8 / 20 : ℝ) := by
   have ht := h.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.Jpos.le, show (7/20:ℝ) * (20:ℕ) = (↑(7:ℕ):ℝ) by norm_num,
+  rw [← Real.rpow_mul_natCast h.Jpos.le, show (8/20:ℝ) * (20:ℕ) = (↑(8:ℕ):ℝ) by norm_num,
     Real.rpow_natCast]
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.height 7)
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.height 8)
   rw [← pow_mul, ← pow_mul]
   exact pow_le_pow_right₀ h.one (by decide)
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : w222001 S 53 J t) (ht : Residue.Echo J t)
+    (hN : w222001 S 53 J t) (ht : Residue.Flight J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 2) :
@@ -86,7 +86,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
       (expanded S J).w128037 :=
     (Nat.le_floor (hKr.trans (rank_bound ht))).trans (le_max_right _ _)
   have hJ1 : 1 ≤ J := ht.one.trans ht.tJ
-  have hR : ((expanded S J).w128037 : ℝ) ≤ J ^ (7 / 20 : ℝ) := by
+  have hR : ((expanded S J).w128037 : ℝ) ≤ J ^ (8 / 20 : ℝ) := by
     unfold expanded
     dsimp only
     rw [hN.w128037, max_eq_right]
@@ -96,12 +96,12 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     refine (pow_le_pow_left₀ (Nat.cast_nonneg _) hR 2).trans ?_
     rw [←Real.rpow_mul_natCast w632629.le]
     simpa using Real.rpow_le_rpow_of_exponent_le hJ1
-      (show (7/20:ℝ)*(2:ℕ) ≤ 1 by norm_num)
+      (show (8/20:ℝ)*(2:ℕ) ≤ 1 by norm_num)
   have w592256 : (expanded S J).w675907 ≤ 3 := by
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
     change 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ _
     have hRJ : ((expanded S J).w128037 : ℝ) ≤ J :=
-      hR.trans (by simpa using (Real.rpow_le_rpow_of_exponent_le hJ1 (show (7/20:ℝ) ≤ 1 by norm_num)))
+      hR.trans (by simpa using (Real.rpow_le_rpow_of_exponent_le hJ1 (show (8/20:ℝ) ≤ 1 by norm_num)))
     rw [hN.η,inv_pow,←div_eq_mul_inv,div_le_iff₀ (by positivity)]
     linarith only [hRJ,le_self_pow₀ hJ1 two_ne_zero,hJ1]
   obtain ⟨w914423, w216166⟩ := w547209 (J := J) (by linarith)
@@ -136,7 +136,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hbound' : w340560 (expanded S J) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 53 := by linarith [one_le_pow₀ (n := 53) w038255]
     have w531709 : (t ^ 53) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 53*2 + 7 ≤ 215)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 53*2 + 7 ≤ 183)).trans ht.height
     exact hbound.trans (w151716 w579674 (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
   refine ⟨y, w674138, w361177.mono (Nat.le_floor hKr), ⟨w674138, w361177.mono w907243, ?_⟩,

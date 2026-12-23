@@ -29,31 +29,31 @@ variable [v080436] {s : Sc} (h : Window s)
   {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include h hA
 
-theorem ordered (u : ℕ → A.M.F) (N : ℕ) {R B : ℝ}
+theorem ordered {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) (u : ℕ → A.M.F) (N : ℕ) {R B : ℝ}
     (hr : 0 ≤ R) (hb : 0 ≤ B)
     (hu : ∀ i < N, IsRat d (u i) R B)
-    (hw : N * (R + radius s) ≤ 2 * width s)
-    (hc : N * (B + charge s) ≤ 3 * s.J ^ 2) :
-    ∃ w, IsRat d w (N * (R + radius s)) (N * (B + charge s)) ∧
+    (hw : N * (R + radius s) ≤ 2 * W)
+    (hc : N * (B + fee s W) ≤ 3 * s.J ^ 2) :
+    ∃ w, IsRat d w (N * (R + radius s)) (N * (B + fee s W)) ∧
       dist w (w080701.w502595 u N) ≤ N * radius s ∧
-      w953472 (N * s.w109547 12) fun p : w353565 10 s.J =>
+      w953472 (N * s.w109547 7) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w080701.w502595 (fun i => A.w420401 p.1 (u i)) N) ≤
           N * radius s := by
   have hrp := h.radius_pos
-  have hcp : 0 ≤ charge s := mul_nonneg h.positive.le (pow_nonneg h.pos.le _)
+  have hcp : 0 ≤ fee s W := mul_nonneg (by linarith only [lo]) (pow_nonneg h.pos.le _)
   induction N with
   | zero =>
     refine ⟨0, by simpa using IsRat.v665726 hA, by simp [w080701.w502595], .v586705 (by simp) fun p => ?_⟩
     simpa [w080701.w502595] using w196176.1 ((w194888 (A := A) p.1 0).2.trans w986523)
   | succ N ih =>
     rw [Nat.cast_succ] at hw hc
-    have hw' : N * (R + radius s) ≤ 2 * width s := by linarith only [hw, hrp, hr]
-    have hc' : N * (B + charge s) ≤ 3 * s.J ^ 2 := by linarith only [hc, hcp, hb]
+    have hw' : N * (R + radius s) ≤ 2 * W := by linarith only [hw, hrp, hr]
+    have hc' : N * (B + fee s W) ≤ 3 * s.J ^ 2 := by linarith only [hc, hcp, hb]
     have hw₀ := mul_nonneg (Nat.cast_nonneg (α := ℝ) N) (add_nonneg hr hrp.le)
     have hc₀ := mul_nonneg (Nat.cast_nonneg (α := ℝ) N) (add_nonneg hb hcp)
     obtain ⟨w, rat, w305471, w072617⟩ := ih (fun i hi => hu i (hi.trans N.lt_succ_self)) hw' hc'
     obtain ⟨w', w617307, w040689, w755528⟩ :=
-      h.rounded hA rat (hu N N.lt_succ_self) hw' (by linarith only [hw,hw₀,hrp]) hc'
+      h.roundedAt hA lo hi rat (hu N N.lt_succ_self) hw' (by linarith only [hw,hw₀,hrp]) hc'
         (by linarith only [hc,hc₀,hcp])
     simp only [w080701.w502595, Nat.cast_succ]
     refine ⟨w', w617307.mono (by linarith only) (by linarith only), ?_, (w072617.v873474 w755528).mono (by linarith) fun p hp => ?_⟩
@@ -65,10 +65,11 @@ theorem ordered (u : ℕ → A.M.F) (N : ℕ) {R B : ℝ}
       linarith [hp.1, hp.2, dist_triangle (A.w420401 p.1 w') (A.w420401 p.1 w ⊞₂ A.w420401 p.1 (u N))
         (w080701.w502595 (fun i => A.w420401 p.1 (u i)) N ⊞₂ A.w420401 p.1 (u N))]
 
-theorem sample (u : ℕ → A.M.F) {R B : ℝ}
+theorem sample {W C : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s)
+    (pay : (samples s : ℝ) * fee s W ≤ C) (u : ℕ → A.M.F) {R B : ℝ}
     (hu : ∀ i < samples s, IsRat d (u i) R B)
-    (hw : R ≤ width s) (hc : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + credit s) ∧
+    (hw : R ≤ W) (hc : B ≤ 2 * s.J ^ 2) :
+    ∃ w, IsRat d w (R + 1) (B + C) ∧
       dist w (w114542 u (samples s)) ≤ dust s ∧
       w953472 (dust s) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w114542 (fun i => A.w420401 p.1 (u i)) (samples s)) ≤
@@ -83,15 +84,17 @@ theorem sample (u : ℕ → A.M.F) {R B : ℝ}
     rw [mul_add, show (a:ℝ) = (samples s : ℝ)⁻¹ by simp [a],
       mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr h.count.ne')]
   have r := h.radius_sample.trans h.dust_one
-  have c := h.charge_sample.trans h.credit_quad
-  have rw0 : width s ≥ 1 := by linarith only [h.wide,h.scale]
+  have c : (samples s : ℝ) * fee s W ≤ s.J ^ 2 :=
+    (mul_le_mul_of_nonneg_left (h.fee_le hi) (Nat.cast_nonneg _)).trans
+      (h.charge_sample.trans h.credit_quad)
+  have rw0 : W ≥ 1 := by linarith only [lo]
   have c0 : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [h.large]) two_ne_zero
-  obtain ⟨w, rat, near, good⟩ := h.ordered hA (fun i => a • u i) (samples s)
+  obtain ⟨w, rat, near, good⟩ := h.ordered hA lo hi (fun i => a • u i) (samples s)
     (mul_nonneg ar r0) (mul_nonneg ar b0) (fun i hi => (hu i hi).smul hA a)
     (by rw [cancel]; linarith only [hw,r,rw0]) (by rw [cancel]; linarith only [hc,c,c0])
   rw [sum_scale] at near
   refine ⟨w, rat.mono (by rw [cancel]; linarith only [r])
-    (by rw [cancel]; linarith only [h.charge_sample]), near.trans h.radius_sample,
+    (by rw [cancel]; linarith only [pay]), near.trans h.radius_sample,
     good.mono h.bad_sample fun p hp => ?_⟩
   simp only [v746865.w817772, sum_scale] at hp
   exact hp.trans h.radius_sample

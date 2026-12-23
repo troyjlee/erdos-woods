@@ -6,7 +6,7 @@ import Three.Residue.Sizes
 
 This specializes the frame of §11 of Hexagon 2612.05329v1. Compared to
 P.M14276 in Project 11, the dimension and height of the large level
-are now Q^122⌊t^61⌋ and J^(31/20).
+are now ⌊t^68⌋ and J^(33/20).
 -/
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ variable {A : v746865} {d : v622112 A}
 /-- We grant a larger dimension to both the initial and the
 translated rows without changing the lift, the places or their maps. -/
 def expanded (S : w361980 d 2) (J : ℝ) : w361980 d 2 :=
-  { S with w128037 := max S.w128037 ⌊J ^ (7/20:ℝ)⌋₊
+  { S with w128037 := max S.w128037 ⌊J ^ (8/20:ℝ)⌋₊
            w366885 := S.w366885.trans (le_max_left _ _) }
 
 def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
@@ -32,10 +32,10 @@ def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
   π := J ^ (-1 / 2 : ℝ)
   μ := J ^ 6
   D₀ := J ^ 2
-  D₁ := J ^ (31 / 20 : ℝ)
+  D₁ := J ^ (33 / 20 : ℝ)
   w544112 := t ^ 2
   w070873 := w227886 J t Q
-  ρ := Q ^ 122 * ⌊t ^ 61⌋₊
+  ρ := ⌊t ^ 68⌋₊
   ρ₀ := ⌊t ^ 61⌋₊
   k := Q ^ 122
 
@@ -44,7 +44,7 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   num : w222001 S 53 J t
   sizes : S.sizes = w799146 J t Q
-  ht : Residue.Echo J t
+  ht : Residue.Flight J t
   hQ : 100 ≤ Q
   prec : 512 * (Q : ℝ)^60 ≤ t^3
 

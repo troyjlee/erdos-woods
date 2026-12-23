@@ -76,7 +76,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
   have w := adm.width_floor
   have cost := adm.cost_small
   have sq : 10 * s.J ≤ s.J ^ 2 := by nlinarith only [show 10 ≤ s.J by linarith only [adm.big,adm.size.tJ]]
-  have six := adm.gap (show 3 ≤ s.lam by linarith only [adm.big,adm.tl]) (show 2 < 4 by decide)
+  have six := adm.gap (show 3 ≤ s.lam by linarith only [adm.big,adm.tl]) (show 2 < 3 by decide)
   have pay : 1000 * credit s ≤ fund s := le_rfl
   have room := adm.close_radius
   obtain ⟨z, w813944, -, w216861⟩ := adm.rounded hA w573381 hv'
@@ -89,7 +89,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     (((w216861.v873474 w798365).v873474 hX).v873474 hY).mono ?_ fun p ⟨⟨⟨hz, hw⟩, hx⟩, hy⟩ => ?_⟩
   · have le : s.lam ^ 2 ≤ credit s := (pow_le_pow_right₀ h1 (by decide : 2 ≤ 4)).trans adm.credit_floor
     linarith only [cost,pay,le,sq_nonneg s.lam]
-  · linarith only [adm.shrink (show 2 ≤ 12 by decide),adm.first_loss,adm.tiny 1]
+  · linarith only [adm.shrink (show 2 ≤ 7 by decide),adm.first_loss,adm.tiny 1]
   have w833574 : dist (A.w420401 p.1 z) ((𝒮 p).v133105 (a p ⊞₂ a' p)) ≤ 2 * e + 1 := by
     rw [w379801.w046540]
     linarith [dist_triangle (A.w420401 p.1 z) (A.w420401 p.1 v ⊞₂ A.w420401 p.1 v') ((𝒮 p).v133105 (a p) ⊞₂ (𝒮 p).v133105 (a' p)),

@@ -95,16 +95,9 @@ theorem boost_fund {k : ℕ} (hk : k ≤ 2) :
   have lp := h.positive
   calc
     _ = 10^6 * boost s ^ k * credit s := by unfold fund; ring
-    _ ≤ v594492 s^21 * (s.lam * s.J) := by
-      have e := (mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ) ≤ 10^6)).trans h.boost_full
-      exact mul_le_mul e h.credit_bound h.credit_pos.le (by positivity)
-    _ ≤ _ := by
-      rw [le_div_iff₀ (by norm_num : (0:ℝ) < 10), sq]
-      have hi := h.absorb (show 10 ≤ v594492 s by linarith only [h.big])
-        (show 21 < 52 by decide)
-      have buy : (10 * v594492 s ^ 21) * s.lam ≤ s.J :=
-        (mul_le_mul_of_nonneg_right hi h.positive.le).trans_eq (sq _).symm |>.trans (h.power (by decide))
-      linarith only [mul_le_mul_of_nonneg_right buy h.size.Jpos.le]
+    _ ≤ s.J^2 / 1000 := h.funded
+      ((mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ) ≤ 10^6)).trans h.boost_full)
+    _ ≤ s.J^2 / 10 := by linarith only [sq_nonneg s.J]
 
 end Window
 end ErdosWoods.Three.Residue

@@ -59,7 +59,7 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   have ht := hadm.big
   have w317992 := hadm.room (show 2 ≤ 52 by decide)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
-  have w308795 := hadm.four
+  have w308795 := hadm.cube
   have w038255 := hadm.one
   have w846707 := hadm.pos.le
   have w168213 : (1 : ℝ) ≤ rho s := by exact_mod_cast w653026

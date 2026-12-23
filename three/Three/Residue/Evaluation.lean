@@ -42,7 +42,7 @@ theorem avoiding (k Q : ℕ) (hQ : 1 ≤ Q) (hk : (k : ℝ) ≤ s.lam) (w463900 
       ∀ v : Fin k, ¬ ((p.1.1 : ℕ) : ℤ) ∣ (Q : ℤ) + (v : ℕ) := by
   have hn := win.primes (show 10 ≤ 10 by decide)
   have hC : 2 * 2 + 2 ≤ s.J := by linarith only [win.big,win.size.tJ]
-  have h2 := win.power (show 2 ≤ 4 by decide)
+  have h2 := win.power (show 2 ≤ 3 by decide)
   have w308795 := win.lJ
   have hl := win.positive
   have w513829 : 1 ≤ s.J := by linarith
@@ -90,7 +90,7 @@ theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152
     gcongr
   have w423081 := win.reduction hA
     (w220366 z R hf hz) (by rw [pow_succ']; exact w492462)
-    ((Real.log_le_self (by positivity)).trans ?_) hD
+    (win.log_five (by positivity) ?_) hD
   · refine (w423081.v873474 (hdvd k Q hQ hk w463900)).mono (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_
     have hkp : k ≤ p.1 := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by omega)
@@ -104,7 +104,7 @@ theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152
     have e : D.v892529 ((Q : ℤ), (1 : ℤ)) = w512847 p.1 (v272779 k) D.z Q := by
       rw [w994040 p.1 hc (A.res p.1).mass D (fun v => v645675.w248672 _ v), ← D.w775319 off, Int.cast_one]
     have h₂ := w511303 p.1 hc D.z x Q
-    have h₃ : s.w109547 5 ≤ 1 := by simpa [Sc.w109547] using anti (Nat.zero_le 5)
+    have h₃ : s.w109547 3 ≤ 1 := by simpa [Sc.w109547] using anti (Nat.zero_le 3)
     rw [e] at h₁
     exact (dist_triangle _ _ _).trans ((add_le_add (h₁.trans h₃) h₂).trans_eq (add_comm _ _))
   · calc 2 * ((w220366 z R hf hz).H : ℝ) * (w220366 z R hf hz).w492462 ≤ s.lam * s.lam * (s.lam * s.lam ^ 2) := by

@@ -61,75 +61,48 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem root : t^10 ≤ J^(1/20:ℝ) := by
-  have hp : (t^10)^20 ≤ J := by
+theorem root : t^9 ≤ J^(1/20:ℝ) := by
+  have hp : (t^9)^20 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 10*20 ≤ 215)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 9*20 ≤ 183)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^10 = ((t^10)^20)^((20:ℕ):ℝ)⁻¹ :=
+    t^9 = ((t^9)^20)^((20:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((20:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/20:ℝ) := by norm_num
 
-theorem rank : t^53 ≤ J^(1/4:ℝ) := by
-  have hp : (t^53)^4 ≤ J := by
-    rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 53*4 ≤ 215)).trans h.ht.height
+theorem rank : t^54 ≤ J^(6/20:ℝ) := by
   have ht := h.ht.pos
-  calc
-    t^53 = ((t^53)^4)^((4:ℕ):ℝ)⁻¹ :=
-      (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
-    _ ≤ J^((4:ℕ):ℝ)⁻¹ := by gcongr
-    _ = J^(1/4:ℝ) := by norm_num
+  convert pow_le_pow_left₀ (pow_nonneg ht.le _) h.root 6 using 1
+  · ring
+  · rw [←Real.rpow_mul_natCast h.ht.Jpos.le]
+    norm_num
 
-theorem tall : t^71 ≤ J^(7/20:ℝ) := by
+theorem tall : t^71 ≤ J^(8/20:ℝ) := by
   have ht := h.ht.pos
-  apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-    show (7/20:ℝ)*(20:ℕ) = (↑(7:ℕ):ℝ) by norm_num, Real.rpow_natCast]
-  exact le_trans (by rw [←pow_mul,←pow_mul]; exact pow_le_pow_right₀ h.ht.one (by decide))
-    (pow_le_pow_left₀ (by positivity) h.ht.height 7)
+  have hx : t^71 ≤ (t^9)^8 := by
+    rw [←pow_mul]
+    exact pow_le_pow_right₀ h.ht.one (by decide)
+  refine hx.trans ((pow_le_pow_left₀ (by positivity) h.root 8).trans_eq ?_)
+  rw [←Real.rpow_mul_natCast h.ht.Jpos.le]
+  norm_num
 
-theorem nodes_large : (Q:ℝ)^182 * t^61 ≤ J^(7/20:ℝ) := by
-  have ht := h.ht.pos
-  have hq : (Q:ℝ)^182 ≤ t^10 := by
-    refine le_trans (pow_le_pow_right₀ h.q1 (by decide : 182 ≤ 20 * 10)) ?_
-    rw [pow_mul]
-    exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
-  calc
-    _ ≤ t^10 * t^61 := mul_le_mul_of_nonneg_right hq (by positivity)
-    _ = t^71 := by rw [← pow_add]
-    _ ≤ _ := h.tall
-
-theorem pow_root {r : ℕ} (hr : r ≤ 10) : t^r ≤ J^(1/20:ℝ) :=
+theorem pow_root {r : ℕ} (hr : r ≤ 9) : t^r ≤ J^(1/20:ℝ) :=
   (pow_le_pow_right₀ h.ht.one hr).trans h.root
 
-theorem lam_rpow : (S.lam:ℝ) ≤ J^(1/4:ℝ) := by
-  have ht := h.ht.pos
-  have upper : (S.lam:ℝ) ≤ 2*t^53 := by
-    rw [h.num.lam]
-    linarith only [Nat.ceil_lt_add_one (pow_nonneg ht.le 53), one_le_pow₀ (n := 53) h.ht.one]
-  apply le_of_pow_le_pow_left₀ (by decide : (4:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
-  rw [← Real.rpow_mul_natCast h.ht.Jpos.le]
-  norm_num
-  calc
-    _ ≤ (2*t^53)^4 := pow_le_pow_left₀ (S.lam.2) upper _
-    _ = 16 * t^212 := by ring
-    _ ≤ t * t^212 := mul_le_mul_of_nonneg_right (by linarith only [h.huge]) (by positivity)
-    _ ≤ J := by
-      rw [←pow_succ']
-      exact (pow_le_pow_right₀ h.ht.one (by decide : 212+1 ≤ 215)).trans h.ht.height
+theorem lam_rpow : (S.lam:ℝ) ≤ J^(6/20:ℝ) :=
+  h.lam_upper.trans h.rank
 
-theorem lam2 : (S.lam:ℝ)*t^2 ≤ J^(11/40:ℝ) := by
+theorem lam2 : (S.lam:ℝ)*t^2 ≤ J^(13/40:ℝ) := by
   have ht := h.ht.pos
   apply (mul_le_mul_of_nonneg_right h.lam_upper (sq_nonneg t)).trans
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-    show (11/40:ℝ)*(40:ℕ) = (↑(11:ℕ):ℝ) by norm_num,Real.rpow_natCast]
+    show (13/40:ℝ)*(40:ℕ) = (↑(13:ℕ):ℝ) by norm_num,Real.rpow_natCast]
   exact le_trans (by rw [←pow_add,←pow_mul,←pow_mul]
                      exact pow_le_pow_right₀ h.ht.one (by decide))
-    (pow_le_pow_left₀ (by positivity) h.ht.height 11)
+    (pow_le_pow_left₀ (by positivity) h.ht.height 13)
 
 end Parameters
 

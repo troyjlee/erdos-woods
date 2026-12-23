@@ -66,7 +66,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   have hT := hadm.big
   have w846707 := hadm.pos
   have hl := hadm.tl
-  have w513829 := hadm.four
+  have w513829 := hadm.cube
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ (by linarith)).trans w513829
   have w340901 : 1 ≤ s.J ^ 45 := one_le_pow₀ hJ1
   have hε0 := hadm.slender_pos

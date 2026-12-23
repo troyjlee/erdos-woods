@@ -81,8 +81,8 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
   have rat := IsRat.w219048 hA (v746865.w893040 E.tov999155 fin (v385319 (6, 1))) range
   refine ⟨_, rat.mono (by push_cast; linarith) (w021880.trans (add_le_add w830506 h.cubic_cost)), ?_⟩
   · have w300822 : 0 ≤ 4 * width s := by linarith only [ww]
-    have log : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 5 := by
-      refine (Real.log_le_self (by positivity)).trans ?_
+    have log : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 2 := by
+      refine h.log_five (by positivity) ?_
       rw [w492462, show E.H = 3 from rfl]
       push_cast at w008486 ⊢
       linarith [pow_le_pow_right₀ (show 1 ≤ s.lam by linarith only [hl]) (by decide : 3 ≤ 5)]
@@ -93,7 +93,7 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
     obtain ⟨E', red, w566051, e⟩ := w921144 p.1 (w023496 p) int fin
     have h₁ : dist (A.w420401 p.1 (E.v892529 (v385319 (6, 1))).w219048) (A.w420401 p.1 (E.v892529 (v385319 (6, 1)))) ≤ 6 :=
       (w586893 _ _ _).trans ((w979750 (L := A.M.Sub Unit) A.mass _).trans_le w850081)
-    have h₂ := (hp E' red (6, 1) w566051).trans (h.tiny_one 5)
+    have h₂ := (hp E' red (6, 1) w566051).trans (h.tiny_one 3)
     have h₃ := w511303 p.1 (w085346 (w023496 p)) (fun v => A.w420401 p.1 (z v)) yb 6
     have h₄ : ∀ v, dist (A.w420401 p.1 (z v)) (yb v) ≤ 2 + dist (A.w420401 p.1 (y v)) (yb v) := fun v =>
       (dist_triangle _ (A.w420401 p.1 (y v)) _).trans (by linarith [w586893 p.1 (z v) (y v), w305471 v])

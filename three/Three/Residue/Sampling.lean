@@ -63,10 +63,10 @@ theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by
     (show 7 < 52 by decide)
   nlinarith only [a, h.scale, sq_nonneg (s.lam-1)]
 
-theorem bad_sample : (samples s : ℝ) * s.w109547 12 ≤ dust s := by
+theorem bad_sample : (samples s : ℝ) * s.w109547 7 ≤ dust s := by
   refine (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)).trans h.radius_sample
   unfold radius
-  linarith only [h.shrink (show 6 ≤ 12 by decide),h.tiny 6]
+  linarith only [h.shrink (show 6 ≤ 7 by decide),h.tiny 6]
 
 theorem small_dust : 10^6 * s.lam * dust s ≤ 1 := by
   have lp := h.positive

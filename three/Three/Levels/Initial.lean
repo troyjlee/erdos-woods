@@ -73,13 +73,13 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ 2 * J * (2 * (2 / 5 * L ^ 2)) * s := by push_cast; gcongr
       _ = 8 / 5 * X * s := by unfold X; ring
       _ ≤ 2 * X * s := by gcongr; norm_num
-  have hy : d.D y ≤ J ^ (31 / 20 : ℝ) :=
+  have hy : d.D y ≤ J ^ (33 / 20 : ℝ) :=
     hD.trans (h.coarse (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
   have row (p : ℕ) (err : 4*s/t^3+(1+s)/t^4 ≤ 1/(Q:ℝ)^p) :
       K.w876224 Z a y (K.w717789 p) 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
-      exact Nat.le_mul_of_pos_left _ (pow_pos (by have := h.hQ; omega : 0 < Q) 122)
+      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 61 ≤ 68))
     · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
       rw [Nat.cast_one, one_mul, ← Real.rpow_two]
       exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -91,7 +91,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       · change ((100 : ℕ) : ℝ) * J ^ (-1 / 2 : ℝ) ≤ J ^ (-1 / 3 : ℝ)
         have h100 : ((100:ℕ):ℝ) ≤ J ^ (1 / 6 : ℝ) := calc
           _ ≤ t := by norm_num; linarith only [h.huge]
-          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 10)
+          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 9)
           _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
         refine (mul_le_mul_of_nonneg_right h100 (Real.rpow_nonneg hJ.le _)).trans_eq ?_
         rw [← Real.rpow_add hJ]; norm_num

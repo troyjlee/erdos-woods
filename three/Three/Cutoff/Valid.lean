@@ -35,22 +35,22 @@ theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:�
   have w906024 : (20 : ℝ) ≤ J := by linarith only [h.height]
   have w632629 : 0 ≤ J := by linarith
   have hJ1 : 1 ≤ J := by linarith
-  have w573381 : J ^ (1 / 4 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 5 := by
+  have w573381 : J ^ (6 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 6 := by
     rw [w029171 w632629]; norm_num
-  have hlev : J ^ (31 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 31 := by
+  have hlev : J ^ (33 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 33 := by
     rw [w029171 w632629]; norm_num
   have hpi : J ^ (-1 / 2 : ℝ) = ((J ^ (1 / 20 : ℝ)) ^ 10)⁻¹ := by
     rw [w029171 w632629, ← Real.rpow_neg w632629]; norm_num
   have w607588 : J = (J ^ (1 / 20 : ℝ)) ^ 20 := by rw [w029171 w632629]; norm_num
   have hw0 : 0 ≤ J ^ (1 / 20 : ℝ) := Real.rpow_nonneg w632629 _
-  have h30 : J ^ (7 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 7 := by
+  have h30 : J ^ (8 / 20 : ℝ) = (J ^ (1 / 20 : ℝ)) ^ 8 := by
     rw [w029171 w632629]; norm_num
-  have rank_eq : (expanded S J).w128037 = ⌊J ^ (7/20:ℝ)⌋₊ := by
+  have rank_eq : (expanded S J).w128037 = ⌊J ^ (8/20:ℝ)⌋₊ := by
     unfold expanded
     dsimp only
     rw [h.num.w128037, max_eq_right]
     exact Nat.floor_le_floor (Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num))
-  have w907243 : ((expanded S J).w128037 : ℝ) ≤ J ^ (7/20:ℝ) := by
+  have w907243 : ((expanded S J).w128037 : ℝ) ≤ J ^ (8/20:ℝ) := by
     rw [rank_eq]
     exact Nat.floor_le (Real.rpow_nonneg w632629 _)
   rw [h30] at w907243
@@ -61,12 +61,12 @@ theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:�
   have w094685 := h.q1
   have w038255 := h.ht.one
   have w846707 := h.ht.pos.le
-  have tuck {i : ℕ} (hi : i ≤ 10) : t^i ≤ w := (pow_le_pow_right₀ w038255 hi).trans tw
-  have w895881 : t ≤ w := by simpa using tuck (by decide : 1 ≤ 10)
+  have tuck {i : ℕ} (hi : i ≤ 9) : t^i ≤ w := (pow_le_pow_right₀ w038255 hi).trans tw
+  have w895881 : t ≤ w := by simpa using tuck (by decide : 1 ≤ 9)
   have hw1 : 1 ≤ w := w038255.trans w895881
   have qw : (Q:ℝ)^60 ≤ w := h.q60.trans (tuck (by decide))
   have w740422 : (0 : ℝ) ≤ S.lam := S.lam.2
-  have w733956 : (S.lam : ℝ) ≤ w ^ 5 :=
+  have w733956 : (S.lam : ℝ) ≤ w ^ 6 :=
     w825814
   have w768266 : (Q : ℝ) ^ 60 ≤ J := w607588.symm ▸ qw.trans (le_self_pow₀ hw1 (by decide : 20 ≠ 0))
   have hc₀ : S.w888671 ≤ t ^ 2 := h.num.w888671
@@ -104,20 +104,20 @@ theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:�
       change Real.sqrt (8 * ((expanded S J).w128037 : ℝ) * S.η) ≤ _
       refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
 
-      have h120 : 8 * (Q : ℝ) ^ 120 ≤ w ^ 33 := calc
+      have h120 : 8 * (Q : ℝ) ^ 120 ≤ w ^ 32 := calc
         _ ≤ (7*(Q:ℝ)^60)^2 := by
               rw [mul_pow,← pow_mul]
               exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
         _ ≤ (t ^ 3)^2 := pow_le_pow_left₀ (by positivity) h.seven _
-        _ ≤ w^33 := by
+        _ ≤ w^32 := by
               rw [← pow_mul]
               exact (tuck (by decide)).trans (le_self_pow₀ hw1 (by norm_num))
-      calc 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ 8 * w ^ 7 * (J ^ 2)⁻¹ := by rw [hη]; gcongr
-        _ = 8 * w ^ 7 / (w ^ 20) ^ 2 := by rw [w607588, div_eq_mul_inv]
+      calc 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ 8 * w ^ 8 * (J ^ 2)⁻¹ := by rw [hη]; gcongr
+        _ = 8 * w ^ 8 / (w ^ 20) ^ 2 := by rw [w607588, div_eq_mul_inv]
         _ ≤ (1 / (Q : ℝ) ^ 60) ^ 2 := by
           rw [div_pow, one_pow, div_le_div_iff₀ (by positivity) (by positivity)]
-          calc 8 * w ^ 7 * ((Q : ℝ) ^ 60) ^ 2 = w ^ 7 * (8 * (Q : ℝ) ^ 120) := by ring
-            _ ≤ w ^ 7 * w ^ 33 := by gcongr
+          calc 8 * w ^ 8 * ((Q : ℝ) ^ 60) ^ 2 = w ^ 8 * (8 * (Q : ℝ) ^ 120) := by ring
+            _ ≤ w ^ 8 * w ^ 32 := by gcongr
             _ = 1 * (w ^ 20) ^ 2 := by ring
     · rw [hη, one_div]
       exact inv_anti₀ (by positivity) (w768266.trans (le_self_pow₀ hJ1 two_ne_zero))
@@ -128,37 +128,35 @@ theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:�
       (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 7) (by positivity)).trans h.seven
     calc 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 * (Q : ℝ) ^ 60 = S.w888671 *
         ((expanded S J).w128037 : ℝ) ^ 2 * (2 * (Q : ℝ) ^ 60) := by ring
-      _ ≤ t ^ 2 * (w ^ 7) ^ 2 * t^3 := by gcongr
-      _ = t ^ 5 * w ^ 14 := by ring
-      _ ≤ w ^ 6 * w ^ 14 :=
+      _ ≤ t ^ 2 * (w ^ 8) ^ 2 * t^3 := by gcongr
+      _ = t ^ 5 * w ^ 16 := by ring
+      _ ≤ w ^ 4 * w ^ 16 :=
         mul_le_mul_of_nonneg_right ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide))) (by positivity)
       _ = J := by rw [w607588]; ring
-  · change Q ^ 60 * (Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ) ≤ (expanded S J).w128037 ∧
-      (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
-      (S.lam : ℝ) ≤ (Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ)
-    have product : (Q : ℝ) ^ 60 * ((Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ) : ℝ) ≤ w ^ 7 := calc
-      _ = (Q : ℝ) ^ 182 * (⌊t ^ 61⌋₊ : ℝ) := by push_cast; ring
-      _ ≤ (Q : ℝ)^182 * t ^ 61 :=
-        mul_le_mul_of_nonneg_left (Nat.floor_le (by positivity)) (by positivity)
-      _ ≤ w ^ 7 := h.nodes_large.trans_eq h30
+  · change Q ^ 60 * ⌊t ^ 68⌋₊ ≤ (expanded S J).w128037 ∧
+      (Q : ℝ) ^ 60 * (⌊t ^ 68⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
+      (S.lam : ℝ) ≤ (⌊t ^ 68⌋₊ : ℕ)
+    have product : (Q : ℝ) ^ 60 * (⌊t ^ 68⌋₊ : ℝ) ≤ w ^ 8 := calc
+      _ ≤ t ^ 3 * t ^ 68 := mul_le_mul h.q60 (Nat.floor_le (by positivity)) (by positivity) (by positivity)
+      _ = t ^ 71 := by rw [←pow_add]
+      _ ≤ w ^ 8 := h.tall.trans_eq h30
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [rank_eq, h30]
       apply Nat.le_floor
       simpa only [Nat.cast_mul,Nat.cast_pow] using product
     · rw [h.num.w710886]
-      calc (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ) * J ^ 2 ≤ w ^ 20 * J ^ 2 :=
+      calc (Q : ℝ) ^ 60 * (⌊t ^ 68⌋₊ : ℕ) * J ^ 2 ≤ w ^ 20 * J ^ 2 :=
             mul_le_mul_of_nonneg_right (product.trans (pow_le_pow_right₀ hw1 (by decide))) (sq_nonneg _)
         _ = J ^ 3 := by rw [w607588]; ring
-    · have hc : ((⌈t ^ 53⌉₊ : ℕ) : ℝ) ≤ t ^ 61 :=
+    · have hc : ((⌈t ^ 53⌉₊ : ℕ) : ℝ) ≤ t ^ 68 :=
         h.num.lam ▸ h.lam_upper.trans (pow_le_pow_right₀ w038255 (by decide))
       rw [h.num.lam]
-      refine le_trans ?_ (Nat.cast_le.mpr (Nat.le_mul_of_pos_left _ (pow_pos (by have := h.hQ; omega : 0 < Q) 122)))
       exact_mod_cast Nat.le_floor hc
   ·
     change 0 ≤ (expanded S J).w068945 ∧ (expanded S J).w068945 ≤ J ^ 6 ∧ (Q : ℝ) ^ 20 * J ^ 2 ≤ S.η * J ^ 6
     have hcR : S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ J ^ 3 :=
-      calc S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ t ^ 2 * (w ^ 7) ^ 2 := by gcongr
-        _ ≤ w ^ 6 * (w ^ 7) ^ 2 := by
+      calc S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ t ^ 2 * (w ^ 8) ^ 2 := by gcongr
+        _ ≤ w ^ 4 * (w ^ 8) ^ 2 := by
           gcongr
           exact (pow_le_pow_left₀ w846707 w895881 2).trans (pow_le_pow_right₀ hw1 (by norm_num))
         _ = J := by rw [w607588]; ring
@@ -244,14 +242,19 @@ theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:�
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ Q ^ 122 ∧ Q ^ 122 * ⌊t ^ 61⌋₊ ≤ (Q ^ 122 * ⌊t ^ 61⌋₊ : ℕ) ∧
-      ((Q ^ 122 : ℕ) : ℝ) * J ^ (31 / 20 : ℝ) ≤ J ^ 2
+  · change 2 ≤ Q ^ 122 ∧ Q ^ 122 * ⌊t ^ 61⌋₊ ≤ ⌊t ^ 68⌋₊ ∧
+      ((Q ^ 122 : ℕ) : ℝ) * J ^ (33 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨(show 2 ≤ Q by have := h.hQ; omega).trans (Nat.le_self_pow (by norm_num) Q), ?_, ?_⟩
-    · exact le_rfl
+    · apply Nat.le_floor
+      push_cast
+      calc (Q : ℝ) ^ 122 * (⌊t ^ 61⌋₊ : ℝ) ≤ t^7 * t ^ 61 := by
+            gcongr
+            exact Nat.floor_le (by positivity)
+        _ = t ^ 68 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc (Q : ℝ) ^ 122 * w ^ 31 ≤ w ^ 9 * w ^ 31 := by
+      calc (Q : ℝ) ^ 122 * w ^ 33 ≤ w ^ 7 * w ^ 33 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring

@@ -5,7 +5,7 @@ import P.M71891
 # Return from a fixed comparison to the interval predicate
 
 Specialization of M71891. The projection on the span of L raises
-height by λ^5. Truncation followed by transport handles all other
+height by at most λ³t⁵³. Truncation followed by transport handles all other
 representatives of the same interval law.
 -/
 
@@ -40,14 +40,30 @@ theorem recover (j : ℕ) (α z ς e ε D : ℝ) (L : w131897 → ℤ)
     (hl : w953472 ς fun p => dist (A.w420401 p.1 w) ((𝒮 p).v133105 (u p)) ≤ e)
     (hu : ∀ p E, w648824 s E L → dist (w831599 L (u p)) ((𝒮 p).T.w950745 j α E) ≤ s.w109547 1)
     (hς : ς + s.w109547 1 ≤ ε) (he : e + 4 * s.w109547 1 ≤ ε) (hε : ε ≤ 1 / 2) :
-    w181769.w978549 d 𝒮 (fun p => (𝒮 p).T.w950745 j α) z ε (D + credit s) := by
+    w181769.w978549 d 𝒮 (fun p => (𝒮 p).T.w950745 j α) z ε (D + narrow s) := by
   have l1 : 1 ≤ s.lam := by linarith only [h.scale]
   have p1 := h.tiny 1
   have tiny : loss s.lam ≤ s.w109547 1 := by
     rw [loss, Sc.w109547, pow_one, one_div]
     exact inv_anti₀ h.positive (by linarith only [h.positive])
   have hw₀ : 0 ≤ v489123 (v066965 s) := by linarith only [h.window.w622578,h.window.pos]
-  obtain ⟨w', rat, -, good⟩ := h.project hA 𝒮 L u hL.v807956 hw l1 le_rfl h.high hD
+  have ht := h.pos
+  have hp := h.positive
+  have pay : (samples s : ℝ) * fee s (32 * v594492 s) ≤ narrow s := by
+    calc
+      _ ≤ 2 * (s.lam ^ 3 * v594492 s ^ 6) * fee s (32 * v594492 s) :=
+        mul_le_mul_of_nonneg_right h.qhigh (by unfold fee; positivity)
+      _ = s.lam ^ 3 * (64 * v594492 s ^ 9) := by unfold fee; ring
+      _ ≤ s.lam ^ 3 * (v594492 s * v594492 s ^ 9) := by
+        gcongr
+        linarith only [h.big]
+      _ ≤ narrow s := by
+        rw [← pow_succ']
+        exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.one (by decide)) (by positivity)
+  obtain ⟨w', rat, -, good⟩ := h.projectAt hA 𝒮 L u
+    (by linarith only [h.big] : 2 ≤ 32 * v594492 s)
+    ((le_mul_of_one_le_left (by positivity) l1).trans h.high) pay le_rfl
+    hL.v807956 hw l1 le_rfl h.high hD
   have lift : w181769.w076961 𝒮 (ς + s.w109547 1) (e + 2 * s.w109547 1) w'
       (fun p => (𝒮 p).T.w950745 j α) L :=
     (hl.v873474 good).mono (by linarith) fun p ⟨h₁,h₂⟩ E hE => by

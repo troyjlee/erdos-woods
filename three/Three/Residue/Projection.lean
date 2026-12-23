@@ -24,9 +24,11 @@ variable [v080436] {s : Sc} (h : Window s)
   {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include h hA
 
-theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
+theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B W C : ℝ}
+    (lo : 2 ≤ W) (hi : W ≤ width s)
+    (pay : (samples s : ℝ) * fee s W ≤ C) (hr : R ≤ W)
     (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + credit s) ∧
+    ∃ w, IsRat d w (R + 1) (B + C) ∧
       dist w (w123375 S v) ≤ fine μ + dust s ∧
       w953472 (dust s + dust s) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w123375 S (A.w420401 p.1 v)) ≤ fine μ + dust s := by
@@ -45,8 +47,7 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
   have rat : ∀ i < N, IsRat d (w341542 θ v i) R B := fun i hi => by
     rw [w341542, dite_eq_left hi]
     exact w573381.g hA _
-  obtain ⟨w, hw, w305471, w610937⟩ := h.sample hA _ rat
-    ((le_mul_of_one_le_left r0 hm).trans hR) hB
+  obtain ⟨w, hw, w305471, w610937⟩ := h.sample hA lo hi pay _ rat hr hB
   refine ⟨w, hw, ?_, (w610937.v873474 w948415).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (w114542 (w341542 θ v) N) (w123375 S v) ≤ fine μ :=
       (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 10 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
@@ -55,11 +56,13 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
     have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 10 ≠ 0)).1 (h₂.trans small)
     linarith [dist_triangle (A.w420401 p.1 w) (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v))]
 
-theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
-    (Z : w131897 → Γ) {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
+theorem projectAt (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
+    (Z : w131897 → Γ) {v : A.M.F} {μ R B W C : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
+    (lo : 2 ≤ W) (hi : W ≤ width s)
+    (pay : (samples s : ℝ) * fee s W ≤ C) (hr : R ≤ W)
     (w512847 : Loc Z) (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hl : μ ≤ s.lam)
     (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
+    ∃ w, IsRat d w (R + 1) (B + C) ∧ dist w (w831599 Z v) ≤ loss μ ∧
       w953472 (loss s.lam) fun p =>
         dist (A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 Z (w170323 p))) ≤
           dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + loss μ := by
@@ -69,13 +72,26 @@ theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
   obtain ⟨I, hI, hIP⟩ := ((Lift.w933342 w512847 v w416359).and
     (eventually_all.2 fun p => Lift.w933342 w512847 (w170323 p) w416359)).exists
   have := Lift.w107745 Z I
-  obtain ⟨w, hw, w305471, w610937⟩ := h.sampling hA (Lift.w790105 Z I) w573381 hm hR hB
+  obtain ⟨w, hw, w305471, w610937⟩ := h.sampling hA (Lift.w790105 Z I) lo hi pay hr w573381 hm hR hB
   refine ⟨w, hw, (dist_triangle _ _ _).trans ((add_le_add w305471 hI).trans (by linarith)),
     w610937.mono (by linarith) fun p h₁ => ?_⟩
   have h₂ := Lift.w099553 (Lift.w790105 Z I) (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p))
   have h₃ := hIP p
   rw [← w379801.w739804, w379801.w623993] at h₃
   exact (dist_triangle4 _ _ _ _).trans ((add_le_add_three h₁ h₂ h₃).trans (by linarith))
+
+theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
+    (Z : w131897 → Γ) {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
+    (w512847 : Loc Z) (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hl : μ ≤ s.lam)
+    (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
+    ∃ w, IsRat d w (R + 1) (B + credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
+      w953472 (loss s.lam) fun p =>
+        dist (A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 Z (w170323 p))) ≤
+          dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + loss μ := by
+  exact h.projectAt hA 𝒮 Z w170323 (h.scale.trans h.wide) le_rfl
+    ((mul_le_mul_of_nonneg_left (h.fee_le le_rfl) (Nat.cast_nonneg _)).trans h.charge_sample)
+    ((le_mul_of_one_le_left (w573381.range.v827238 (w280452 A)) hm).trans hR)
+    w512847 w573381 hm hl hR hB
 
 theorem centre (𝒮 : w181769.w889322 A 2 10 s)
     {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
