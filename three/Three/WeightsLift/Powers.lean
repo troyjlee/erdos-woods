@@ -25,15 +25,15 @@ open private w693725 w496188 from P.M54083
 theorem powers (hb : K.w919035) (hp : K.w007501) {σ : Type} [Fintype σ]
     [DecidableEq σ] {Z : σ → w403962.w226370} {z : σ → ℝ} {α γ : σ} {a : σ × Fin n → ℝ≥0}
     {y : A.M.F}
-    (hc : K.w325583 Z z α γ a y 12) :
+    (hc : K.w325583 Z z α γ a y 11) :
     K.level.w992336 K.μ fun q => ∀ m : ℕ, m * Real.log (q : ℕ) + z γ + K.w544112 ≤ z α →
       m * Real.log (q : ℕ) ≤ K.J → w110946 (A := A) (q := q) Z
         ((A.pl q).v885041 ((m : ℝ≥0) • y)) (fun v => Function.update v α (v α + ((q : ℕ) : ℤ) ^ m * v γ))
-        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.w717789 12)) := by
+        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.rowRadius 11)) := by
   obtain ⟨f, hf, B, hB, w424931⟩ := hp Z z α γ a y hc
   refine ⟨B, hB, fun q hqW w713750 m w328243 w513829 => ?_⟩
   have w424931 := (w424931 q hqW w713750 m).trans
-    (mul_le_mul_of_nonneg_left (hb.w216088 (show 12 ≤ 60 by decide)) m.cast_nonneg)
+    (mul_le_mul_of_nonneg_left (hb.radius_high (show 11 ≤ 59 by decide)) m.cast_nonneg)
   have hq : (1 : ℝ) < ((q : ℕ) : ℝ) := by exact_mod_cast q.2.one_lt
   have w504035 : (((q : ℕ) ^ m : ℕ) : ℝ) = Real.exp (m * Real.log (q : ℕ)) := by
     rw [Real.exp_nat_mul, Real.exp_log (by linarith), Nat.cast_pow]
@@ -65,7 +65,7 @@ theorem powers (hb : K.w919035) (hp : K.w007501) {σ : Type} [Fintype σ]
     · simp [w975189, w626543, hβ]
   refine ⟨g, happ ▸ w479898, ?_⟩
   have w578897 : 1 ≤ K.k := le_trans (by norm_num) hb.nodes.1
-  have he1 : 1 ≤ K.w717789 12 := hb.w823120 (by decide)
+  have he1 : 1 ≤ K.rowRadius 11 := hb.radius_one (by decide)
   have w977455 := w977628 hb (Z' := w626543 Z α γ 1 (u : ℤ)) g hc.w024166 hc.w641148 hc.card
   have hcc : 1 + 2 ≤ K.Q ^ 59 :=
     le_trans (by norm_num) (hb.w811410 (show 0 < 59 by norm_num))
@@ -74,15 +74,15 @@ theorem powers (hb : K.w919035) (hp : K.w007501) {σ : Type} [Fintype σ]
   have h0 := hf 0 (by simpa using (Real.exp_pos K.J).le)
   rw [w445181] at h0
   have d0 := w876224.w890664 hb w977455.2.1 hy h0 (by norm_num) (by norm_num) hcc
-  have w160042 : dist y ((K.k : ℝ≥0)⁻¹ • f 0) ≤ 4 * K.w717789 12 :=
+  have w160042 : dist y ((K.k : ℝ≥0)⁻¹ • f 0) ≤ 4 * K.rowRadius 11 :=
     w496188 w578897 he1 ((le_abs_self _).trans (by simpa [d0.2.2.2.2] using d0.1))
   have hgy : K.w876224 (w626543 Z α γ 1 (u : ℤ)) ((K.k : ℝ≥0) • a) (g • ((K.k : ℝ≥0) • y))
-      (K.k * K.w717789 12) 99 1 :=
+      (K.k * K.rowRadius 11) 99 1 :=
     w876224.w606910 hb w320935 (w876224.smul hb g hc.w024166.1 hy)
   have hU := hf u (by rw [w504035]; exact Real.exp_le_exp.2 w513829)
   have d1 := w876224.w890664 hb (w977455.2.2 w320935) hgy hU (by norm_num) (by norm_num) hcc
   have hcomm : g • ((K.k : ℝ≥0) • y) = (K.k : ℝ≥0) • (g • y) := A.w527087 g _ y
-  have A1 : dist (g • y) ((K.k : ℝ≥0)⁻¹ • f u) ≤ 4 * K.w717789 12 :=
+  have A1 : dist (g • y) ((K.k : ℝ≥0)⁻¹ • f u) ≤ 4 * K.rowRadius 11 :=
     w496188 w578897 he1 (hcomm ▸ (le_abs_self _).trans (by simpa [d1.2.2.2.2] using d1.1))
   have w247376 : g • (A.pl q).v885041 ((m : ℝ≥0) • y) = (A.pl q).v885041 ((m : ℝ≥0) • (g • y)) := by
     rw [← (A.w504797 q g ((m : ℝ≥0) • y) 0 ((A.pl q).v885041 0)).1]
@@ -92,12 +92,12 @@ theorem powers (hb : K.w919035) (hp : K.w007501) {σ : Type} [Fintype σ]
   have w694113 := (w693725 q m y ((K.k : ℝ≥0)⁻¹ • f 0)).trans
     (mul_le_mul_of_nonneg_left w160042 (Nat.cast_nonneg m))
   rw [dist_comm] at w694113 w424931
-  have w049095 : 0 ≤ (m : ℝ) * K.w717789 12 :=
-    mul_nonneg (Nat.cast_nonneg m) (hb.w978070 12).le
+  have w049095 : 0 ≤ (m : ℝ) * K.rowRadius 11 :=
+    mul_nonneg (Nat.cast_nonneg m) (hb.radius_pos 11).le
   rw [w247376]
   calc _ ≤ _ := dist_triangle4 _ ((A.pl q).v885041 ((m : ℝ≥0) • (K.k : ℝ≥0)⁻¹ • f u))
         ((A.pl q).v885041 ((m : ℝ≥0) • (K.k : ℝ≥0)⁻¹ • f 0)) _
-    _ ≤ m * (4 * K.w717789 12) + m * K.w717789 12 + m * (4 * K.w717789 12) := by gcongr
-    _ ≤ m * (9 * K.w717789 12) := by linarith
+    _ ≤ m * (4 * K.rowRadius 11) + m * K.rowRadius 11 + m * (4 * K.rowRadius 11) := by gcongr
+    _ ≤ m * (9 * K.rowRadius 11) := by linarith
 
 end ErdosWoods.Three.WeightsLift

@@ -97,9 +97,9 @@ theorem positive (hN : (frame S J t Q).w919035) :
     · refine w546358 S _ _ _ _ _ _ _ _ _ w534835 ?_ ?_ ?_
       · rw [NNReal.coe_natCast]
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-        have a1 : K.w717789 34 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 34 :=
+        have a1 : K.rowRadius 33 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.rowRadius 33 :=
           h.node_precision hN
-        have a2 : K.w717789 34 ≤ K.w717789 12 := hN.w216088 (by decide)
+        have a2 : K.rowRadius 33 ≤ K.rowRadius 11 := hN.radius_mono (by decide)
         linarith only [a1,a2]
       · push_cast
         linarith

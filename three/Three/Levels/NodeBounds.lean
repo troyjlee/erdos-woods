@@ -50,28 +50,32 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
 /-- The smaller sample uses the square root estimate of Project 11, P.M04019. -/
 theorem node_precision (hN : (frame S J t Q).w919035) :
     let K := frame S J t Q
-    K.w717789 34 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 34 := by
+    K.rowRadius 33 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.rowRadius 33 := by
   set K := frame S J t Q
-  have hk : (K.k : ℝ) = 200 * (K.Q : ℝ) ^ 68 := by simp [K, frame]
+  have hk : (K.k : ℝ) = 52428800 * (K.Q : ℝ) ^ 66 := by simp [K, frame]
   have w605702 : (K.Q : ℝ) ^ 61 ≤ K.w014017 :=
     h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 51)).trans h.lam)
   have one : 1 ≤ K.w717789 61 := (one_le_div (hN.w108856 61)).2 w605702
-  have u := hN.w057182 (by decide : 34 < 60)
+  have u : 100 * K.w717789 60 ≤ K.rowRadius 33 := by
+    have hQ : (51200:ℝ) ≤ K.Q := by exact_mod_cast (show 51200 ≤ K.Q from le_trans (by decide) hN.largeQ)
+    have hc := (mul_le_mul_of_nonneg_right hQ (hN.w978070 60).le).trans_eq (hN.w716782 59)
+    unfold w444176.rowRadius
+    linarith only [hc,hN.w216088 (by decide : 33 ≤ 59)]
   have v := hN.w216088 (by decide : 60 ≤ 61)
-  have hQ := hN.w108856 68
-  have w264636 : (0 : ℝ) < 1 / (10 * (K.Q : ℝ) ^ 34) :=
-    div_pos one_pos (mul_pos (by norm_num) (hN.w108856 34))
-  have hq : ((2:ℕ) : ℝ) / K.k ≤ (1 / (10 * (K.Q : ℝ) ^ 34)) ^ 2 := by
-    rw [show (1 / (10 * (K.Q : ℝ) ^ 34)) ^ 2 = 1 / (100 * (K.Q : ℝ) ^ 68) by ring, hk,
+  have hQ := hN.w108856 66
+  have w264636 : (0 : ℝ) < 1 / (5120 * (K.Q : ℝ) ^ 33) :=
+    div_pos one_pos (mul_pos (by norm_num) (hN.w108856 33))
+  have hq : ((2:ℕ) : ℝ) / K.k ≤ (1 / (5120 * (K.Q : ℝ) ^ 33)) ^ 2 := by
+    rw [show (1 / (5120 * (K.Q : ℝ) ^ 33)) ^ 2 = 1 / (26214400 * (K.Q : ℝ) ^ 66) by ring, hk,
       div_le_div_iff₀ (mul_pos (by norm_num) hQ) (mul_pos (by norm_num) hQ)]
     push_cast
     exact le_of_eq (by ring)
-  have hs : √(((2:ℕ) : ℝ) / K.k) ≤ 1 / (10 * (K.Q : ℝ) ^ 34) :=
+  have hs : √(((2:ℕ) : ℝ) / K.k) ≤ 1 / (5120 * (K.Q : ℝ) ^ 33) :=
     (Real.sqrt_le_sqrt hq).trans_eq (Real.sqrt_sq w264636.le)
-  have hl : K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.w717789 34 / 10 := by
-    calc K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.level.lam * (1 / (10 * (K.Q : ℝ) ^ 34)) :=
+  have hl : K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.rowRadius 33 / 10 := by
+    calc K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.level.lam * (1 / (5120 * (K.Q : ℝ) ^ 33)) :=
           mul_le_mul_of_nonneg_left hs hN.w355061.le
-      _ = K.w717789 34 / 10 := by simp only [w444176.w717789]; ring
+      _ = K.rowRadius 33 / 10 := by simp only [w444176.rowRadius,w444176.w717789]; ring
   linarith only [one,u,v,hl]
 
 end Parameters

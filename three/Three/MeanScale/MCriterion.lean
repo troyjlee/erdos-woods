@@ -31,7 +31,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
   have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
-  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionAt hc sizes hq prec
+  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionAt hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
 
@@ -45,7 +45,7 @@ theorem heightTight (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
   have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
-  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq prec
+  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
 
@@ -63,7 +63,7 @@ theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   have q2 : (512:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
       (by exact_mod_cast hq : (1099511627776:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)) 2)
-  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq
+  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq below
     (by
       have q0 := zero_le_one.trans q1
       refine le_trans ?_ prec

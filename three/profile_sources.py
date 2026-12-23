@@ -8,13 +8,13 @@ the hypothesis used in M72925. The local admissibility proofs supply it.
 M11504, M62188 and M06879 track the Gaussian translation error through
 the mesh and its transport. M14276, M20073 and M88351 support two ways
 to obtain local error Q^(-22). The coupled case uses a Gaussian tail and
-the bound 792 √Q D ≤ Λ/Q^22. M44105, M54083 and M04019 check the translations,
-with distance Λ/Q^12 on large rows and Λ/Q^34 on small rows. M97351 records
+the bound 792·256 D ≤ Λ/Q^22 for Q ≤ 2^960. M44105, M54083 and M04019 check the translations,
+with distance Λ/(512 Q^11) on large rows and Λ/(512 Q^33) on small rows. M97351 records
 these bounds, n ≤ 2, the label count and a logarithmic factor. M92248,
 M98938, M39455 and M24522 pass the label count through the construction.
 M17789, M38777, M21430, M61457 and M79862 propagate the distance errors.
 M60317 and M38777 bound the norm with the logarithmic factor saved.
-M78515 counts at most 44 Q^11 steps and budgets Q^12/9 for their distance cost.
+M78515 counts at most 44 Q^11 steps and budgets 512 Q^11 / 9 for their distance cost.
 M19756 uses it to reduce the error multiplier to Q^6 when Q ≥ 2^40.
 M72146, M86149, M11911 and M40186 propagate the local comparison and its
 square-root estimate. M70656, M98575 and M99090 use the small rows.
@@ -30,7 +30,7 @@ CHANGES = {
         (169, 170, r'''        apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
         have a1 : K.w717789 60 + 1 + (S.lam : ℝ) * √((n : ℝ) / K.k) ≤ 2 * K.w717789 60 :=
           w444176.w560985 hN w262862 w942730
-        have a2 : K.w717789 60 ≤ K.w717789 34 := hN.w216088 (by decide)
+        have a2 : K.w717789 60 ≤ K.rowRadius 33 := hN.radius_high (by decide)
         linarith only [a1,a2]
 '''),
     ]),
@@ -168,14 +168,16 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M14276": ("4f2624ea2c113ecdd789a4d38fd5b677b8411a71642199508e64a8834f3de886", [
-        (46, 46, r'''def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
+        (46, 46, r'''def rowRadius (i : ℕ) : ℝ := K.w717789 i / 512
+
+def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (67, 66, r'''  largeQ : 1099511627776 ≤ K.Q
   short : n ≤ 2
 '''),
         (73, 73, r'''  w598881 : 0 ≤ K.level.w199728 ∧
     (K.level.w199728 * 704 ≤ K.w717789 33 ∨
-      K.level.w199728 * 792 * Real.sqrt K.Q ≤ K.w717789 22 ∧
+      K.level.w199728 * 792 * 256 ≤ K.w717789 22 ∧ K.Q ≤ 2^960 ∧
       ∀ P ∈ K.level.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
         (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
         w369767 (fun ω α => E α ω) →
@@ -183,15 +185,15 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (87, 87, r'''    ∀ i : ℕ, i ≤ K.Q ^ 11 + 1 → K.w070873 + i * K.w861225 ∈ K.level.sizes
 '''),
-        (99, 99, r'''    (α γ : σ) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (r : ℕ := 34) : Prop where
+        (99, 99, r'''    (α γ : σ) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (r : ℕ := 33) : Prop where
 '''),
-        (106, 106, r'''  rep : K.w876224 Z a y (K.w717789 r) 100 1
+        (106, 106, r'''  rep : K.w876224 Z a y (K.rowRadius r) 100 1
 '''),
-        (112, 112, r'''    (a : σ × Fin n → ℝ≥0) (y : A.M.F), K.w325583 Z z α γ a y 12 → ∃ h : ℕ → A.M.F,
+        (112, 112, r'''    (a : σ × Fin n → ℝ≥0) (y : A.M.F), K.w325583 Z z α γ a y 11 → ∃ h : ℕ → A.M.F,
 '''),
-        (114, 114, r'''      K.w876224 (w626543 Z α γ 1 u) ((K.k : ℝ≥0) • a) (h u) (K.k * (2 * K.w717789 12)) 98 2)
+        (114, 114, r'''      K.w876224 (w626543 Z α γ 1 u) ((K.k : ℝ≥0) • a) (h u) (K.k * (2 * K.rowRadius 11)) 98 2)
 '''),
-        (124, 124, r'''        (K.k * (2 * K.w717789 34)) 98 2) ∧
+        (124, 124, r'''        (K.k * (2 * K.rowRadius 33)) 98 2) ∧
 '''),
         (141, 142, r'''  insert (t ^ 2) ((Finset.range (Q ^ 11 + 2)).image
     fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))
@@ -205,9 +207,9 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (29, 28, r'''  have soften {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → w226370}
       {a : σ × Fin n → ℝ≥0} {y : A.M.F} (h : K.w876224 Z a y (K.w717789 60) 100 1) :
-      K.w876224 Z a y (K.w717789 12) 100 1 := by
+      K.w876224 Z a y (K.rowRadius 11) 100 1 := by
     obtain ⟨-, -, -, -, -, -, -, -, -, -, mono, -⟩ := w982958.w485728
-    exact ⟨h.1, mono _ _ _ _ _ _ _ _ _ _ h.2 (hN.w216088 (by decide)) le_rfl le_rfl⟩
+    exact ⟨h.1, mono _ _ _ _ _ _ _ _ _ _ h.2 (hN.radius_high (by decide)) le_rfl le_rfl⟩
 '''),
         (73, 77, r'''    w370594 := soften hy₀
     w595336 := (soften hy₀).v290810 hN Sum.inl_injective (fun _ _ => rfl) hw
@@ -215,11 +217,11 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
     w000284 := fun ω => soften (hΘ ω).2.1
     w801304 := fun ω => (soften (hΘ ω).2.1).v290810 hN (w779453 hs)
 '''),
-        (83, 85, r'''      (w717301 K dep τ) R.yp 12 := by
+        (83, 85, r'''      (w717301 K dep τ) R.yp 11 := by
   have hi1 : i + 1 ≤ K.Q ^ 11 + 1 := hi.trans (w614258 hs _).2.1
   have w802658 : i ≤ K.Q ^ 11 + 1 := i.le_succ.trans hi1
 '''),
-        (119, 119, r'''        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.w717789 12)))
+        (119, 119, r'''        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.rowRadius 11)))
 '''),
         (159, 159, r'''  have w065034 : K.w861225 ≤ K.J := div_le_self hN.w705503.le (hN.w429866 11)
 '''),
@@ -333,32 +335,33 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M21430": ("d911ad200420b1cbd8446e9dd74c5541e938e1e5fcec08bf92eaefd0842f7318", [
-        (18, 18, r'''    ℓ * (N * K.w717789 33 * X₀ + K.w717789 12 * (w974918 + 2 * (N * K.w717789 33)) + 1) ≤
+        (18, 18, r'''    ℓ * (N * K.w717789 33 * X₀ + K.rowRadius 11 * (w974918 + 2 * (N * K.w717789 33)) + 1) ≤
 '''),
         (25, 30, r'''  have w406841 : (K.Q : ℝ) ^ 8 * K.w717789 33 = K.w717789 25 := h.w257874 rfl
-  have w776187 : (K.Q : ℝ) ^ 5 * K.w717789 23 = K.w717789 18 := h.w257874 rfl
-  have eL : K.w861225 * K.w717789 12 = K.w717789 23 * K.J := K.w760867 12
+  have w776187 : (K.Q : ℝ) ^ 4 * K.rowRadius 22 ≤ K.w717789 18 :=
+    (mul_le_mul_of_nonneg_left (h.radius_le 22) (h.w108856 4).le).trans_eq (h.w257874 rfl)
+  have eL : K.w861225 * K.rowRadius 11 = K.rowRadius 22 * K.J := K.rowCost 11
   have w502008 := (h.w978070 33).le
-  have w264636 := (h.w978070 12).le
+  have w264636 := (h.radius_pos 11).le
   have b₁ : ℓ * (N * K.w717789 33 * X₀) ≤ K.w717789 25 * P / 2 := by
 '''),
         (33, 34, r'''    calc ℓ * (N * K.w717789 33 * X₀) = N * K.w717789 33 * (ℓ * X₀) := by ring
       _ ≤ N * K.w717789 33 * ((K.Q : ℝ) ^ 8 * K.w014017 * K.J / 2) :=
 '''),
         (36, 40, r'''      _ = K.w717789 25 * P / 2 := by rw [← w406841]; ring
-  have b₂ : ℓ * (K.w717789 12 * (w974918 + 2 * (N * K.w717789 33))) ≤ K.w717789 18 * P := by
+  have b₂ : ℓ * (K.rowRadius 11 * (w974918 + 2 * (N * K.w717789 33))) ≤ K.w717789 18 * P := by
     have w356648 : K.w717789 33 ≤ K.w014017 := K.w346492 ▸ h.w216088 (by norm_num)
-    have w376242 : (K.Q : ℝ) + 2 ≤ (K.Q : ℝ) ^ 5 := by
-      have := h.w473987 (i := 1) (j := 5) (by norm_num)
+    have w376242 : (K.Q : ℝ) + 2 ≤ (K.Q : ℝ) ^ 4 := by
+      have := h.w473987 (i := 1) (j := 4) (by norm_num)
 '''),
-        (42, 43, r'''    calc ℓ * (K.w717789 12 * (w974918 + 2 * (N * K.w717789 33)))
-        ≤ K.w861225 * (K.w717789 12 * (N * (K.Q * K.w014017) + 2 * (N * K.w014017))) :=
+        (42, 43, r'''    calc ℓ * (K.rowRadius 11 * (w974918 + 2 * (N * K.w717789 33)))
+        ≤ K.w861225 * (K.rowRadius 11 * (N * (K.Q * K.w014017) + 2 * (N * K.w014017))) :=
 '''),
-        (47, 47, r'''      _ = K.w717789 23 * ((K.Q : ℝ) + 2) * P := by
+        (47, 47, r'''      _ = K.rowRadius 22 * ((K.Q : ℝ) + 2) * P := by
 '''),
-        (49, 54, r'''      _ ≤ K.w717789 23 * (K.Q : ℝ) ^ 5 * P :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left w376242 (h.w978070 23).le) hP0
-      _ = K.w717789 18 * P := by rw [← w776187]; ring
+        (49, 54, r'''      _ ≤ K.rowRadius 22 * (K.Q : ℝ) ^ 4 * P :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left w376242 (h.radius_pos 22).le) hP0
+      _ ≤ K.w717789 18 * P := by rw [mul_comm (K.rowRadius 22)];exact mul_le_mul_of_nonneg_right w776187 hP0
   have b₃ : ℓ ≤ K.w717789 18 * P := by
     have w065034 : K.w861225 ≤ K.J := div_le_self w513829.le (h.w429866 11)
     have h1 : 1 ≤ K.w717789 18 * N * K.w014017 :=
@@ -376,27 +379,27 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (104, 104, r'''  have hya : K.w876224 R.Z a y (N * K.w717789 33) 10 (K.Q ^ 10) :=
 '''),
-        (152, 152, r'''  have w040182 : dist (w327204 • R.v922057 q m) (R.v922057 q m) ≤ m * (3 * K.w717789 12) :=
+        (152, 152, r'''  have w040182 : dist (w327204 • R.v922057 q m) (R.v922057 q m) ≤ m * (3 * K.rowRadius 11) :=
 '''),
         (166, 166, r'''    have w341140 : K.w861225 * (16 * K.w014017) = 16 * K.w717789 11 * K.J := by
 '''),
         (168, 172, r'''      rw [zero_add, K.w346492] at h1
       linear_combination 16 * h1
-    have w776187 := K.w760867 12
-    have w153027 : K.w717789 23 ≤ K.w717789 11 := h.w216088 (by norm_num)
+    have w776187 := K.rowCost 11
+    have w153027 : K.rowRadius 22 ≤ K.w717789 11 := (h.radius_le 22).trans (h.w216088 (by decide))
 '''),
-        (174, 176, r'''    have hB : 0 ≤ 4 * (16 * K.w014017) + 3 * K.w717789 12 :=
+        (174, 176, r'''    have hB : 0 ≤ 4 * (16 * K.w014017) + 3 * K.rowRadius 11 :=
       add_nonneg (mul_nonneg (by norm_num) (mul_nonneg (by norm_num) h.w355061.le))
-        (mul_nonneg (by norm_num) (h.w978070 12).le)
+        (mul_nonneg (by norm_num) (h.radius_pos 11).le)
 '''),
         (178, 179, r'''        ≤ Real.log (q : ℕ) * (2 * (m * (2 * 16 * K.w014017)) +
-            m * (3 * K.w717789 12)) :=
+            m * (3 * K.rowRadius 11)) :=
 '''),
-        (181, 181, r'''      _ = (m * Real.log (q : ℕ)) * (4 * (16 * K.w014017) + 3 * K.w717789 12) := by
+        (181, 181, r'''      _ = (m * Real.log (q : ℕ)) * (4 * (16 * K.w014017) + 3 * K.rowRadius 11) := by
 '''),
-        (183, 183, r'''      _ ≤ K.w861225 * (4 * (16 * K.w014017) + 3 * K.w717789 12) :=
+        (183, 183, r'''      _ ≤ K.w861225 * (4 * (16 * K.w014017) + 3 * K.rowRadius 11) :=
 '''),
-        (185, 185, r'''      _ = (64 * K.w717789 11 + 3 * K.w717789 23) * K.J := by
+        (185, 185, r'''      _ = (64 * K.w717789 11 + 3 * K.rowRadius 22) * K.J := by
 '''),
     ]),
     "M24522": ("4781903ec39eabdeda86ceca7266ea3a410f9f92a9d3d0ae7bec08f1aa4440e0", [
@@ -406,35 +409,35 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M38777": ("f7cdf08adfa509be1ec72f26a31aaa5ba96d4519cfa1cfacdaa5b592466ec86c", [
-        (52, 52, r'''      m * (7 / 10 * 16 * K.w014017 + (K.w717789 12 + K.w717789 12 + 1)) := by
+        (52, 52, r'''      m * (7 / 10 * 16 * K.w014017 + (K.rowRadius 11 + K.rowRadius 11 + 1)) := by
 '''),
         (56, 58, r'''  have hp : (K.Q : ℝ) ^ 12 * (K.π / (K.Q : ℝ) ^ 20) ≤ K.π / 4 := by
     rw [h.w889977 K.π (a := 12) (i := 8) (j := 20) rfl]
     have := h.w473987 (i := 0) (j := 8) (by norm_num)
 '''),
-        (61, 62, r'''  have e1 : ((K.Q : ℝ) ^ 12 / 9) * (m * (9 * K.w717789 12)) = m * K.w717789 0 := by
-    rw [← h.w257874 (a := 12) (i := 0) (j := 12) rfl]
+        (61, 62, r'''  have e1 : (512 * (K.Q : ℝ) ^ 11 / 9) * (m * (9 * K.rowRadius 11)) = m * K.w717789 0 := by
+    rw [← h.w257874 (a := 11) (i := 0) (j := 11) rfl, w444176.rowRadius]
     ring
 '''),
-        (64, 69, r'''  have w264636 := h.w216088 (i := 0) (j := 12) (by norm_num)
+        (64, 69, r'''  have w264636 := (h.radius_le 11).trans (h.w216088 (i := 0) (by decide))
   rw [K.w346492] at w264636
   have hunit : K.w717789 0 +
-      2 * (7 / 10 * 16 * K.w014017 + (K.w717789 12 + K.w717789 12 + 1)) ≤
+      2 * (7 / 10 * 16 * K.w014017 + (K.rowRadius 11 + K.rowRadius 11 + 1)) ≤
       2 * 16 * K.w014017 := by
     rw [K.w346492]
 '''),
-        (72, 72, r'''    (mul_nonneg hm (mul_nonneg (by norm_num) (h.w978070 12).le)) hg.step).w340776 (R.v922057 q m)).mono hp ?_
+        (72, 72, r'''    (mul_nonneg hm (mul_nonneg (by norm_num) (h.radius_pos 11).le)) hg.step).w340776 (R.v922057 q m)).mono hp ?_
 '''),
-        (79, 79, r'''    dist (g • R.v922057 q m) (R.v922057 q m) ≤ m * (3 * K.w717789 12) := by
+        (79, 79, r'''    dist (g • R.v922057 q m) (R.v922057 q m) ≤ m * (3 * K.rowRadius 11) := by
 '''),
-        (87, 88, r'''  have : dist (g • R.y₀) R.y₀ ≤ 3 * K.w717789 12 := by
-    linarith [(abs_le.1 hy.1).2, hy.2.2.2.2, h.w823120 (i := 12) (by decide)]
+        (87, 88, r'''  have : dist (g • R.y₀) R.y₀ ≤ 3 * K.rowRadius 11 := by
+    linarith [(abs_le.1 hy.1).2, hy.2.2.2.2, h.radius_one (i := 11) (by decide)]
 '''),
         (102, 106, r'''  have hp := logFactor_pos K.Q
-  have w153027 : K.w717789 23 * K.J ≤
+  have w153027 : K.rowRadius 22 * K.J ≤
       (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (1/4) / logFactor K.Q := by
     rw [le_div_iff₀ hp]
-    have h1 := h.w216088 (i := 0) (j := 23) (by norm_num)
+    have h1 := (h.radius_le 22).trans (h.w216088 (i := 0) (by decide))
     rw [K.w346492] at h1
     have h2 : 4 * (logFactor K.Q : ℝ) ≤ (K.Q : ℝ)^6 :=
       le_trans (by nlinarith only [logFactor_small h,logFactor_two K.Q]) (le_self_pow₀ h.w521076 (by decide : 6 ≠ 0))
@@ -443,11 +446,12 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
               (by linarith only [h2]) hp.le (mul_pos h.w355061 h.w705503).le
          _ = _ := by ring
 '''),
-        (110, 110, r'''    _ ≤ K.w861225 * (w982958.w530450 K.level (w507064 K dep τ) 0 + K.w717789                                12) :=
+        (110, 110, r'''    _ ≤ K.w861225 * (w982958.w530450 K.level (w507064 K dep τ) 0 + K.rowRadius 11) :=
 '''),
-        (115, 115, r'''    _ = K.w861225 * w982958.w530450 K.level (w507064 K dep τ) 0 + K.w717789                                 23 *
+        (115, 115, r'''    _ = K.w861225 * w982958.w530450 K.level (w507064 K dep τ) 0 + K.rowRadius 22 *
 '''),
-        (118, 119, r'''    _ ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q := by
+        (117, 119, r'''        rw [mul_add, K.rowCost]
+    _ ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q := by
         refine (add_le_add (short_norm h hs) w153027).trans_eq ?_
         ring
 '''),
@@ -457,17 +461,17 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (151, 151, r'''        ≤ K.w717789 22 * K.J * w225675 y.w219048 := by
 '''),
-        (154, 160, r'''          ≤ Real.log ((q : ℕ) : ℝ) * (w225675 y.w219048 * (m * (3 * K.w717789 12))) := by gcongr
-        _ = (m * Real.log ((q : ℕ) : ℝ)) * (3 * K.w717789 12) * w225675 y.w219048 := by ring
-        _ ≤ K.w861225 * (3 * K.w717789 12) * w225675 y.w219048 :=
+        (154, 160, r'''          ≤ Real.log ((q : ℕ) : ℝ) * (w225675 y.w219048 * (m * (3 * K.rowRadius 11))) := by gcongr
+        _ = (m * Real.log ((q : ℕ) : ℝ)) * (3 * K.rowRadius 11) * w225675 y.w219048 := by ring
+        _ ≤ K.w861225 * (3 * K.rowRadius 11) * w225675 y.w219048 :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
             (hg.hi.trans (sub_le_self _ h.w169921.1))
-            (mul_nonneg (by norm_num) (h.w978070 12).le)) hn
-        _ = (3 * K.w717789 23) * K.J * w225675 y.w219048 := by
-          rw [mul_left_comm K.w861225, K.w760867]; ring
+            (mul_nonneg (by norm_num) (h.radius_pos 11).le)) hn
+        _ = (3 * K.rowRadius 22) * K.J * w225675 y.w219048 := by
+          rw [mul_left_comm K.w861225, K.rowCost]; ring
         _ ≤ K.w717789 22 * K.J * w225675 y.w219048 :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-            (by linarith [h.w057182 (show 22 < 23 by decide),h.w978070 23]) h.w705503.le) hn
+            (by unfold w444176.rowRadius;linarith only [h.w978070 22]) h.w705503.le) hn
     change -w620020.w680012 d q (R.v922057 q m) y - K.w717789 22 * K.J * w225675 y.w219048 ≤
 '''),
         (167, 167, r'''      _ ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q * w225675 y.w219048 :=
@@ -486,15 +490,15 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M40186": ("fe6797ef362af265633a7fe14112be7d1412efbe066f54850b79bd0dfccfccd1", [
-        (128, 130, r'''  have w251242 : (K.k : ℝ) * (2 * K.w717789 34) ≤ K.k * (2 * K.w717789 34) := le_rfl
-  have w634409 : (K.k : ℝ) * (2 * K.w717789 34) ≤ K.k * K.w717789 33 := by
-    have := hN.w057182 (i := 33) (j := 34) (by norm_num)
-    have := hN.w978070 34
+        (128, 130, r'''  have w251242 : (K.k : ℝ) * (2 * K.rowRadius 33) ≤ K.k * (2 * K.rowRadius 33) := le_rfl
+  have w634409 : (K.k : ℝ) * (2 * K.rowRadius 33) ≤ K.k * K.w717789 33 := by
 '''),
-        (133, 134, r''''''),
-        (178, 178, r'''      (K.k * (2 * K.w717789 34)) 90 2 :=
+        (132, 134, r'''    unfold w444176.rowRadius
+    linarith only [hN.w978070 33]
 '''),
-        (195, 195, r'''      (K.k * (2 * K.w717789 34)) 90 2 := by
+        (178, 178, r'''      (K.k * (2 * K.rowRadius 33)) 90 2 :=
+'''),
+        (195, 195, r'''      (K.k * (2 * K.rowRadius 33)) 90 2 := by
 '''),
         (238, 238, r'''  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 22) (by norm_num)
 '''),
@@ -513,8 +517,8 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
     "M44105": ("67fd6c08cd4b778aedff0a3989d4a06f33cf2c9e7536469a5a2fc81f380cfb6a", [
         (123, 123, r'''  have w032394_small : K.w717789 60 + 1 + K.w014017 * √(n / K.k) ≤ 2 * K.w717789 60 := by
 '''),
-        (135, 134, r'''  have w032394 : K.w717789 12 + 1 + K.w014017 * √(n / K.k) ≤ 2 * K.w717789 12 := by
-    linarith [hN.w216088 (show 12 ≤ 60 by decide)]
+        (135, 134, r'''  have w032394 : K.rowRadius 11 + 1 + K.w014017 * √(n / K.k) ≤ 2 * K.rowRadius 11 := by
+    linarith [hN.radius_high (show 11 ≤ 59 by decide)]
 '''),
     ]),
     "M44363": ("58de7c06917bb34e5f211259c41301631eec93d1121749ea105d4d29ff079e20", [
@@ -522,25 +526,25 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M54083": ("de1a69cc617fd268f32f55ceb26801b2430e5f40f6e95857421f83182417674e", [
-        (71, 71, r'''    (hc : K.w325583 Z z α γ a y 12) :
+        (71, 71, r'''    (hc : K.w325583 Z z α γ a y 11) :
 '''),
-        (75, 75, r'''        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.w717789 12)) := by
+        (75, 75, r'''        (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.rowRadius 11)) := by
 '''),
-        (79, 79, r'''  have w424931 := (w424931 q hqW w713750 m).trans (mul_le_mul_of_nonneg_left (hb.w216088 (show 12 ≤ 60 by decide)) m.cast_nonneg)
+        (79, 79, r'''  have w424931 := (w424931 q hqW w713750 m).trans (mul_le_mul_of_nonneg_left (hb.radius_high (show 11 ≤ 59 by decide)) m.cast_nonneg)
 '''),
-        (111, 111, r'''  have he1 : 1 ≤ K.w717789 12 := hb.w823120 (by decide)
+        (111, 111, r'''  have he1 : 1 ≤ K.rowRadius 11 := hb.radius_one (by decide)
 '''),
-        (120, 120, r'''  have w160042 : dist y ((K.k : ℝ≥0)⁻¹ • f 0) ≤ 4 * K.w717789 12 :=
+        (120, 120, r'''  have w160042 : dist y ((K.k : ℝ≥0)⁻¹ • f 0) ≤ 4 * K.rowRadius 11 :=
 '''),
-        (123, 123, r'''      (K.k * K.w717789 12) 99 1 :=
+        (123, 123, r'''      (K.k * K.rowRadius 11) 99 1 :=
 '''),
-        (128, 128, r'''  have A1 : dist (g • y) ((K.k : ℝ≥0)⁻¹ • f u) ≤ 4 * K.w717789 12 :=
+        (128, 128, r'''  have A1 : dist (g • y) ((K.k : ℝ≥0)⁻¹ • f u) ≤ 4 * K.rowRadius 11 :=
 '''),
-        (138, 141, r'''  have w049095 : 0 ≤ (m : ℝ) * K.w717789 12 :=
-    mul_nonneg (Nat.cast_nonneg m) (hb.w978070 12).le
+        (138, 141, r'''  have w049095 : 0 ≤ (m : ℝ) * K.rowRadius 11 :=
+    mul_nonneg (Nat.cast_nonneg m) (hb.radius_pos 11).le
 '''),
-        (145, 146, r'''    _ ≤ m * (4 * K.w717789 12) + m * K.w717789 12 + m * (4 * K.w717789 12) := by gcongr
-    _ ≤ m * (9 * K.w717789 12) := by linarith
+        (145, 146, r'''    _ ≤ m * (4 * K.rowRadius 11) + m * K.rowRadius 11 + m * (4 * K.rowRadius 11) := by gcongr
+    _ ≤ m * (9 * K.rowRadius 11) := by linarith
 '''),
     ]),
     "M60317": ("7a7c152bb3ef2ae24a99b46de785aabc2306e00baf79d5427d4e6100d93c575b", [
@@ -667,19 +671,20 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
     ]),
     "M61457": ("40c90af74b51dec83fdd0461299bf2374fd9b8886d0b471d349d84d840eb69eb", [
-        (40, 40, r'''  have w474264 := h.w823120 (i := 12) (by norm_num)
+        (40, 40, r'''  have w474264 := h.radius_one (i := 11) (by norm_num)
 '''),
-        (51, 51, r'''    have hdist : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.w717789 12 := by
+        (51, 51, r'''    have hdist : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.rowRadius 11 := by
 '''),
-        (55, 55, r'''    have w040236 : dist (g • R.w368079 q m ω) (R.w368079 q m ω) ≤ m * (7 * K.w717789 12) := by
+        (55, 55, r'''    have w040236 : dist (g • R.w368079 q m ω) (R.w368079 q m ω) ≤ m * (7 * K.rowRadius 11) := by
 '''),
-        (63, 63, r'''    have w776187 := h.w057182 (i := 10) (j := 23) (by norm_num)
+        (63, 63, r'''    have w776187 := h.w057182 (i := 10) (j := 22) (by norm_num)
 '''),
-        (65, 65, r'''        ≤ (m * Real.log (q : ℕ)) * (7 * K.w717789 12) := by
+        (65, 65, r'''        ≤ (m * Real.log (q : ℕ)) * (7 * K.rowRadius 11) := by
 '''),
-        (67, 69, r'''      _ ≤ K.w861225 * (7 * K.w717789 12) := by gcongr
-      _ = 7 * (K.w717789 23 * K.J) := by rw [mul_left_comm, K.w760867]
-      _ ≤ K.w717789 10 * K.J := by nlinarith [h.w705503, h.w978070 23]
+        (67, 69, r'''      _ ≤ K.w861225 * (7 * K.rowRadius 11) := by gcongr
+      _ = 7 * (K.rowRadius 22 * K.J) := by rw [mul_left_comm, K.rowCost]
+      _ ≤ K.w717789 10 * K.J := by
+        rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (by linarith only [h.radius_le 22,h.w978070 22,w776187]) h.w705503.le
 '''),
     ]),
     "M62188": ("ae2a488f6ccc9ab84c6358df2c9969aa8e5b70f3f6fe4dca36b7598460a25eaa", [
@@ -705,20 +710,20 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
         (57, 58, r'''  have a2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (N * K.w717789 33) =
       K.w717789 27 * (N * K.J * K.w014017) := by
 '''),
-        (67, 67, r'''    (hx : K.w876224 a.frame w x (K.w717789 34) 100 1) (hn : w225675 x.w219048 ≤ K.Q * K.w014017)
+        (67, 67, r'''    (hx : K.w876224 a.frame w x (K.w717789 33) 100 1) (hn : w225675 x.w219048 ≤ K.Q * K.w014017)
 '''),
-        (81, 81, r'''  have w305054 : v288354.w836350 K.level a.frame r (K.w717789 34) (10 * K.π)
+        (81, 81, r'''  have w305054 : v288354.w836350 K.level a.frame r (K.w717789 33) (10 * K.π)
 '''),
-        (89, 89, r'''    (h.w978070 34).le w305054
+        (89, 89, r'''    (h.w978070 33).le w305054
 '''),
-        (94, 94, r'''  have w861758 := h.w257874 (a := 6) (i := 28) (j := 34) rfl
+        (94, 94, r'''  have w861758 := h.w257874 (a := 6) (i := 27) (j := 33) rfl
 '''),
-        (103, 104, r'''  have t2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * K.w717789 34 =
-      K.w717789 28 * (K.w014017 * K.J) := by
+        (103, 104, r'''  have t2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * K.w717789 33 =
+      K.w717789 27 * (K.w014017 * K.J) := by
 '''),
-        (108, 108, r'''  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 28 by norm_num)) hP
+        (108, 108, r'''  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 27 by norm_num)) hP
 '''),
-        (132, 133, r'''      K.w876224 a.frame (G.wt dep s t) y (K.w717789 34) 100 1 ∧
+        (132, 133, r'''      K.w876224 a.frame (G.wt dep s t) y (K.rowRadius 33) 100 1 ∧
       d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
 '''),
         (157, 157, r'''  have hy' : K.w876224 a.frame (((1 : ℕ) : ℝ≥0) • G.wt dep s t) y ((1 : ℕ) * K.w717789 33) 10
@@ -726,15 +731,17 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
         (159, 159, r'''    simpa using hy.mono hK (hK.w216088 (show 33 ≤ 60 by norm_num)) (by norm_num)
 '''),
         (170, 170, r'''  refine ⟨y, hy.1.1, fun _ => ⟨w181829,
-    hy.mono hK (hK.w216088 (by decide : 34 ≤ 60)) le_rfl le_rfl, hD.trans (add_le_add le_rfl w773342), ?_, ?_⟩⟩
+    hy.mono hK (hK.radius_high (by decide : 33 ≤ 59)) le_rfl le_rfl, hD.trans (add_le_add le_rfl w773342), ?_, ?_⟩⟩
+'''),
+        (184, 184, r'''      obtain ⟨l, hl⟩ := a.w660632 h.w322204 hs _ _ (b * K.w338779) (hy.mono h.w322204 (h.w322204.radius_le 33) le_rfl le_rfl) hn hD
 '''),
     ]),
     "M72146": ("a0e0c2579d680f68dae854df6c4b133f0ada274934ecf44ff18447699c0b9708", [
-        (175, 175, r'''      ((1 : ℕ) * (2 * K.w717789 34)) 90 1 := by
+        (175, 175, r'''      ((1 : ℕ) * (2 * K.rowRadius 33)) 90 1 := by
 '''),
-        (177, 177, r'''    (show K.w717789 34 ≤ 2 * K.w717789 34 by linarith only [h.w978070 34]) (by norm_num : 90 ≤ 99) le_rfl
+        (177, 177, r'''    (show K.rowRadius 33 ≤ 2 * K.rowRadius 33 by linarith only [h.radius_pos 33]) (by norm_num : 90 ≤ 99) le_rfl
 '''),
-        (183, 183, r'''      ((1 : ℕ) * (2 * K.w717789 34)) 90 1) :
+        (183, 183, r'''      ((1 : ℕ) * (2 * K.rowRadius 33)) 90 1) :
 '''),
         (185, 185, r'''        ^ 22) 3 :=
 '''),
@@ -804,7 +811,7 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (125, 125, r'''    have hQ : c₀ β < K.Q ^ 11 + 1 := by
 '''),
-        (140, 142, r'''    w110946 Z pt (w078492 K dep τ u) ((K.Q : ℝ) ^ 12 * p) ((K.Q : ℝ) ^ 12 / 9 * δ) := by
+        (140, 142, r'''    w110946 Z pt (w078492 K dep τ u) ((K.Q : ℝ) ^ 12 * p) (512 * (K.Q : ℝ) ^ 11 / 9 * δ) := by
   have hN : ∑ β : w036615 dep, w183528 K τ (G.w036615.v153197 β) ≤ 44 * K.Q ^ 11 :=
     calc ∑ β : w036615 dep, w183528 K τ (G.w036615.v153197 β) ≤ ∑ _β : w036615 dep, (K.Q ^ 11 + 1) :=
 '''),
@@ -820,11 +827,12 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
   have hN' : ((∑ β : w036615 dep, w183528 K τ (G.w036615.v153197 β) : ℕ) : ℝ) ≤
       44 * (K.Q : ℝ) ^ 11 := by exact_mod_cast hN
   have hQ : (396:ℝ) ≤ K.Q := by exact_mod_cast (show 396 ≤ K.Q from le_trans (by decide) h.largeQ)
-  have hc : 44 * (K.Q : ℝ)^11 ≤ (K.Q : ℝ)^12 / 9 := by
-    rw [le_div_iff₀ (by norm_num),pow_succ' _ 11]
-    linarith only [mul_le_mul_of_nonneg_right hQ (h.w108856 11).le]
-  have hp' : 44 * (K.Q : ℝ)^11 ≤ (K.Q : ℝ)^12 :=
-    hc.trans (div_le_self (h.w108856 _).le (by norm_num))
+  have hc : 44 * (K.Q : ℝ)^11 ≤ 512 * (K.Q : ℝ)^11 / 9 := by
+    rw [le_div_iff₀ (by norm_num)]
+    linarith only [h.w108856 11]
+  have hp' : 44 * (K.Q : ℝ)^11 ≤ (K.Q : ℝ)^12 := by
+    rw [pow_succ' _ 11]
+    linarith only [mul_le_mul_of_nonneg_right hQ (h.w108856 11).le, h.w108856 11]
 '''),
         (150, 150, r'''  exact w495259.mono (mul_le_mul_of_nonneg_right (hN'.trans hp') hp) (mul_le_mul_of_nonneg_right (hN'.trans hc) hδ)
 '''),
@@ -845,7 +853,7 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
         (61, 62, r'''    linarith [(abs_le.1 hxx).2, w485201 33, pow_one (K.Q : ℝ) ▸ hQl one_pos]
   have hδ : dist (R.Θ ω).w219048 (((K.Q ^ 11 : ℕ) : ℝ≥0) • x.w219048) ≤ 24 * K.w014017 := by
 '''),
-        (65, 68, r'''    linarith [(abs_le.1 w420811).2, w485201 12, w485201 22, h.w416030]
+        (65, 68, r'''    linarith [(abs_le.1 w420811).2, h.radius_le 11, w485201 11, w485201 22, h.w416030]
   have ht : w225675 (R.Θ ω).w219048 ≤ (K.Q : ℝ) ^ 11 * w225675 x.w219048 + 24 * K.w014017 := by
     have h₁ : w225675 (R.Θ ω).w219048 ≤ dist (R.Θ ω).w219048 (((K.Q ^ 11 : ℕ) : ℝ≥0) • x.w219048) +
         w225675 (((K.Q ^ 11 : ℕ) : ℝ≥0) • x.w219048) := dist_triangle _ _ _
@@ -899,38 +907,40 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (39, 39, r'''    _ ≤ (1 / q ^ 10) ^ 2 := by
 '''),
-        (71, 71, r'''        (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 34 + k / (K.Q : ℝ) ^ 10 + K.level.w675907)
+        (71, 71, r'''        (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k / (K.Q : ℝ) ^ 10 + K.level.w675907)
 '''),
-        (78, 82, r'''  have e₁ : (K.Q : ℝ) ^ 6 * K.w717789 34 = K.w717789 28 := h.w257874 rfl
+        (78, 82, r'''  have e₁ : (K.Q : ℝ) ^ 6 * K.w717789 33 = K.w717789 27 := h.w257874 rfl
   have e₂ : (K.Q : ℝ) ^ 6 * K.w717789 14 = K.w717789 8 := h.w257874 rfl
   have e₃ : k / (K.Q : ℝ) ^ 10 ≤ 2 * K.w717789 14 := by
     rw [div_le_iff₀ (h.w108856 10)]
     have : (K.Q : ℝ) ^ 10 * K.w717789 14 = K.w717789 4 := h.w257874 rfl
 '''),
-        (84, 84, r'''  have e₄ : K.w014017 * K.level.w675907 ≤ K.w717789 34 := by
-    refine le_trans ?_ (h.w216088 (by decide : 34 ≤ 60))
+        (84, 84, r'''  have e₄ : K.w014017 * K.level.w675907 ≤ K.w717789 33 := by
+    refine le_trans ?_ (h.w216088 (by decide : 33 ≤ 60))
 '''),
         (87, 89, r'''  have f₁ := mul_le_mul_of_nonneg_left e₃ (by positivity : (0 : ℝ) ≤ (K.Q : ℝ) ^ 6 * K.w014017)
   have f₂ := mul_le_mul_of_nonneg_left e₄ (h.w108856 6).le
   have f₃ : (K.Q : ℝ) ^ 6 * K.w014017 * (2 * K.w717789 14) =
 '''),
-        (92, 92, r'''  have f₄ : (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 34 + k / (K.Q : ℝ) ^ 10 +
+        (92, 92, r'''  have f₄ : (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k / (K.Q : ℝ) ^ 10 +
 '''),
-        (94, 96, r'''      K.w014017 * ((K.Q : ℝ) ^ 6 * K.w717789 34) +
+        (94, 96, r'''      K.w014017 * ((K.Q : ℝ) ^ 6 * K.w717789 33) +
         (K.Q : ℝ) ^ 6 * K.w014017 * (k / (K.Q : ℝ) ^ 10) +
         (K.Q : ℝ) ^ 6 * (K.w014017 * K.level.w675907) := by ring
 '''),
-        (109, 109, r'''  have w319233 := mul_le_mul_of_nonneg_left (h.w057182 (by norm_num : 7 < 28)) w378092.le
+        (109, 109, r'''  have w319233 := mul_le_mul_of_nonneg_left (h.w057182 (by norm_num : 7 < 27)) w378092.le
 '''),
-        (111, 111, r'''  have w114470 := h.w057182 (show 7 < 28 by norm_num)
+        (111, 111, r'''  have w114470 := h.w057182 (show 7 < 27 by norm_num)
 '''),
         (126, 126, r'''        (N / (K.Q : ℝ) ^ 10) (90 * K.π) ((K.Q : ℝ) ^ 9 * K.μ) := by
 '''),
-        (171, 171, r'''  have w074124 := w546358 K.level a.frame y _ _ _ (K.w717789 34) (10 * K.π) K.μ (hrp.w130928 h) le_rfl
+        (156, 155, r'''  have hrp := hrp.mono h (h.radius_le 33) le_rfl le_rfl
+'''),
+        (171, 171, r'''  have w074124 := w546358 K.level a.frame y _ _ _ (K.w717789 33) (10 * K.π) K.μ (hrp.w130928 h) le_rfl
 '''),
         (173, 173, r'''  have w661166 := w546358 K.level a.frame _ _ _ _ (k / (K.Q : ℝ) ^ 10) (10 * K.π) ((K.Q : ℝ) ^ 9 * K.μ)
 '''),
-        (182, 182, r'''    (add_nonneg (add_nonneg (h.w978070 34).le (by positivity)) (Real.sqrt_nonneg _)) w800729
+        (182, 182, r'''    (add_nonneg (add_nonneg (h.w978070 33).le (by positivity)) (Real.sqrt_nonneg _)) w800729
 '''),
     ]),
     "M88351": ("f31adf03efb84246e537ef8478bf5c70f7f5c1898956cb73906bf3d1946afd26", [
@@ -939,48 +949,50 @@ noncomputable section
 namespace w403962.w683092
 open w357961 w919496 w560912 w903466 w560388
 open MeasureTheory ProbabilityTheory Set
-private theorem gapExp (Q : ℝ) (hq : 16384 ≤ Q) :
-    Real.exp (-Q + 1/2) ≤ (1/12) / Q^44 := by
-  have hp : 0 < Q := by linarith only [hq]
-  have hl := Real.log_le_sub_one_of_pos (by positivity : 0 < Q/64)
-  rw [Real.log_div hp.ne' (by norm_num)] at hl
-  rw [show (1/12 : ℝ) / Q^44 = 1 / (12 * Q^44) by ring,
-      one_div (12 * Q^44), ← Real.exp_log (show 0 < 12 * Q^44 by positivity), ← Real.exp_neg,
+private theorem gapExp (Q : ℝ) (hq : 0 < Q ∧ Q ≤ 2^960) :
+    Real.exp (-(65536:ℝ) + 65536/2) ≤ (1/12) / Q^22 := by
+  have hp := hq.1
+  have hl := Real.log_le_log hp hq.2
+  rw [Real.log_pow] at hl
+  rw [show (1/12 : ℝ) / Q^22 = 1 / (12 * Q^22) by ring,
+      one_div (12 * Q^22), ← Real.exp_log (show 0 < 12 * Q^22 by positivity), ← Real.exp_neg,
       Real.exp_le_exp, Real.log_mul (by norm_num) (by positivity), Real.log_pow]
-  push_cast
-  linarith only [hq,hl,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<64),
+  push_cast at hl ⊢
+  linarith only [hl,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2),
     Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<12)]
 
 variable {L : Type} [w694147 L]
 
-private theorem gapTails {Q r : ℝ} {z : w560912 L} (hz : v645707 z) (hq : 16384 ≤ Q)
-    (hr : 0 < r) (small : Q * w225675 z ≤ r) :
-    val (z.step r) ≤ (1/12)/Q^44 ∧ v296260 L - val (z.step (-r)) ≤ (1/12)/Q^44 := by
+private theorem gapTails {Q r : ℝ} {z : w560912 L} (hz : v645707 z) (hq : 0 < Q ∧ Q ≤ 2^960)
+    (hr : 0 < r) (small : 256 * w225675 z ≤ r) :
+    val (z.step r) ≤ (1/12)/Q^22 ∧ v296260 L - val (z.step (-r)) ≤ (1/12)/Q^22 := by
   let v := (w225675 z ^ 2).toNNReal
   have hd : z.v008408 = gaussianReal 0 v := hz
   rw [← w212221, ← w600026, hd]
-  have hp : 0 < Q := by linarith only [hq]
+  have hp := hq.1
   have hi : HasLaw id (gaussianReal 0 v) (gaussianReal 0 v) := ⟨aemeasurable_id, Measure.map_id⟩
-  have sq : (v : ℝ) * (Q/r)^2 ≤ 1 := by
+  have sq : (v : ℝ) * (65536/r)^2 ≤ 65536 := by
     rw [show (v:ℝ) = w225675 z ^ 2 from Real.coe_toNNReal _ (sq_nonneg _),
       ← mul_pow, ← mul_div_assoc, mul_comm (w225675 z)]
-    exact pow_le_one₀ (div_nonneg (mul_nonneg hp.le (w603083 z)) hr.le) ((div_le_one hr).mpr small)
-  have p : -(Q/r) * r = -Q := by field_simp
+    have hp' : 0 ≤ w225675 z := w603083 z
+    exact (pow_le_pow_left₀ (by positivity) (show 65536 * w225675 z / r ≤ 256 from
+      (div_le_iff₀ hr).mpr (by linarith only [small])) 2).trans (by norm_num)
+  have p : -(65536/r) * r = -65536 := by field_simp
   have bound := gapExp Q hq
   constructor
-  · have t := measure_ge_le_exp_mul_mgf (X:=id) r (show 0 ≤ Q/r by positivity)
-      (integrable_exp_mul_gaussianReal (μ:=0) (v:=v) (Q/r))
+  · have t := measure_ge_le_exp_mul_mgf (X:=id) r (show 0 ≤ 65536/r by positivity)
+      (integrable_exp_mul_gaussianReal (μ:=0) (v:=v) (65536/r))
     rw [mgf_gaussianReal hi, ← Real.exp_add, p] at t
     exact t.trans ((Real.exp_le_exp.mpr (by linarith only [sq])).trans bound)
   · refine (measureReal_mono Iio_subset_Iic_self).trans ?_
-    have t := measure_le_le_exp_mul_mgf (X:=id) (-r) (neg_nonpos.mpr (show 0 ≤ Q/r by positivity))
-      (integrable_exp_mul_gaussianReal (μ:=0) (v:=v) (-(Q/r)))
+    have t := measure_le_le_exp_mul_mgf (X:=id) (-r) (neg_nonpos.mpr (show 0 ≤ 65536/r by positivity))
+      (integrable_exp_mul_gaussianReal (μ:=0) (v:=v) (-(65536/r)))
     rw [mgf_gaussianReal hi, ← Real.exp_add, neg_neg, mul_neg, ← neg_mul, p, neg_sq] at t
     exact t.trans ((Real.exp_le_exp.mpr (by linarith only [sq])).trans bound)
 private theorem roundedGap {x w : w560912 L} {Q r : ℝ} (hg : GaussianGap w x)
-    (hq : 16384 ≤ Q) (hr : 0 < r) (small : Q * dist w x ≤ r) (a : ℝ) :
-    rel (w.step a) (x.step (a - 2*r)) ≤ (1/12)/Q^44 ∧
-      rel (x.step a) (w.step (a - 2*r)) ≤ (1/12)/Q^44 := by
+    (hq : 0 < Q ∧ Q ≤ 2^960) (hr : 0 < r) (small : 256 * dist w x ≤ r) (a : ℝ) :
+    rel (w.step a) (x.step (a - 2*r)) ≤ (1/12)/Q^22 ∧
+      rel (x.step a) (w.step (a - 2*r)) ≤ (1/12)/Q^22 := by
   obtain ⟨z,hz,rfl⟩ := hg
   rw [dist_comm, w809199] at small
   obtain ⟨pos,neg⟩ := gapTails hz hq hr small
@@ -1005,9 +1017,9 @@ private theorem roundedGap {x w : w560912 L} {Q r : ℝ} (hg : GaussianGap w x)
     linarith only [w560912.w472769 le,h₁,neg,w391512 (x.step a) (z.step (-r))]
 
 theorem coupledStep {x y w : w560912 L} {v : ℝ≥0} {Q e r : ℝ} (b : ℝ)
-    (hv : 0 < v) (hr : 0 < r) (hq : 16384 ≤ Q) (law : w.v008408 = gaussianReal 0 v)
-    (hg : GaussianGap w x) (hy : dist y x ≤ e) (small : Q * dist w x ≤ r) :
-    v560712 (y.step b) (w.step b) ≤ 2*(e/r)^2 + 2*((1/12)/Q^44) + 2*(3*r)/Real.sqrt (2 * Real.pi * v) := by
+    (hv : 0 < v) (hr : 0 < r) (hq : 0 < Q ∧ Q ≤ 2^960) (law : w.v008408 = gaussianReal 0 v)
+    (hg : GaussianGap w x) (hy : dist y x ≤ e) (small : 256 * dist w x ≤ r) :
+    v560712 (y.step b) (w.step b) ≤ 2*(e/r)^2 + 2*((1/12)/Q^22) + 2*(3*r)/Real.sqrt (2 * Real.pi * v) := by
   have density : ∀ a : ℝ, rel (w.step (a - 3*r)) (w.step a) ≤ (3*r) / Real.sqrt (2 * Real.pi * v) := by
     intro a
     have hnorm := w057476 L w v hv law
@@ -1036,18 +1048,18 @@ end w403962.w683092
 
 '''),
         (30, 39, r''''''),
-        (69, 69, r'''    (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y (N * (2 * K.w717789 34)) 90 c)
+        (69, 69, r'''    (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y (N * (2 * K.rowRadius 33)) 90 c)
 '''),
         (71, 71, r'''    a.w122264 (y.step l) (a.w696550 z s t b) (1 / (K.Q : ℝ) ^ 22 + 2 * δ / K.w014017)
 '''),
-        (98, 98, r'''      dist (A.w420401 P y) (K.level.w515110 P E' ((N : ℝ≥0) • G.wt dep s t)) ≤ N * (2 * K.w717789 34) :=
+        (98, 98, r'''      dist (A.w420401 P y) (K.level.w515110 P E' ((N : ℝ≥0) • G.wt dep s t)) ≤ N * (2 * K.rowRadius 33) :=
 '''),
-        (120, 120, r'''  have w110546 : dist (A.w420401 P y') (K.level.w515110 P E' (G.wt dep s t)) ≤ (2 * K.w717789 34) := by
+        (120, 120, r'''  have w110546 : dist (A.w420401 P y') (K.level.w515110 P E' (G.wt dep s t)) ≤ (2 * K.rowRadius 33) := by
 '''),
-        (124, 124, r'''        ≤ (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * (N * (2 * K.w717789 34)) :=
+        (124, 124, r'''        ≤ (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * (N * (2 * K.rowRadius 33)) :=
 '''),
-        (126, 127, r'''      _ = (2 * K.w717789 34) := by push_cast; field_simp
-  set e := (2 * K.w717789 34) + K.level.w199728 * ∑ x, (G.wt (n := n) dep s t x : ℝ) with w768611
+        (126, 127, r'''      _ = (2 * K.rowRadius 33) := by push_cast; field_simp
+  set e := (2 * K.rowRadius 33) + K.level.w199728 * ∑ x, (G.wt (n := n) dep s t x : ℝ) with w768611
 '''),
         (156, 157, r'''  have hr : 0 < K.w717789 22 / 6 := div_pos (h.w978070 _) (by norm_num)
   have hR := w751008 A P y' w v e (K.w717789 22 / 6) ((l : ℝ) / N) w598398 hr hnorm w469865
@@ -1058,13 +1070,12 @@ end w403962.w683092
 '''),
         (189, 190, r'''    linarith only [this,w227713]
   have direct : w919496.v560712 (A.red P (y.step l)) (w.step ((l:ℝ) / N)) ≤ 1 / (K.Q:ℝ)^22 := by
-    rcases h.w598881.2 with basic | ⟨fine,coupling⟩
+    rcases h.w598881.2 with basic | ⟨fine,upper,coupling⟩
     · have he : 15 * e ≤ K.w717789 33 := by
         have w749115 := label_mass hs s t hw.1
-        have hQ : (480:ℝ) ≤ (K.Q:ℝ) := by
-          exact_mod_cast (show 480 ≤ K.Q from le_trans (by decide) h.largeQ)
-        have w264636 : 480 * K.w717789 34 ≤ K.w717789 33 :=
-          (mul_le_mul_of_nonneg_right hQ (h.w978070 _).le).trans_eq (h.w716782 33)
+        have w264636 : 480 * K.rowRadius 33 ≤ K.w717789 33 := by
+          unfold w444176.rowRadius
+          linarith only [h.w978070 33]
         have := mul_le_mul_of_nonneg_left w749115 h.w598881.1
         rw [w768611]
         linarith only [this,w264636,basic,(h.w978070 33).le]
@@ -1086,36 +1097,31 @@ end w403962.w683092
       have gap : w560388.GaussianGap w (K.level.w515110 P E' (G.wt dep s t)) := by
         rw [← hunit]
         exact coupling P hP _ _ w062544
-      have hq : (16384:ℝ) ≤ Real.sqrt (K.Q:ℝ) := by
-        apply Real.le_sqrt_of_sq_le
-        exact le_trans (by norm_num : (16384:ℝ)^2 ≤ 1099511627776)
-          (by exact_mod_cast h.largeQ)
-      have small : Real.sqrt (K.Q:ℝ) * dist w (K.level.w515110 P E' (G.wt dep s t)) ≤
+      have hq : 0 < (K.Q:ℝ) ∧ (K.Q:ℝ) ≤ 2^960 := by
+        exact ⟨lt_of_lt_of_le zero_lt_one h.w521076,by exact_mod_cast upper⟩
+      have small : 256 * dist w (K.level.w515110 P E' (G.wt dep s t)) ≤
           K.w717789 22 / 18 := by
         have bound := w752278.trans (mul_le_mul_of_nonneg_left (label_mass hs s t hw.1) h.w598881.1)
-        linarith only [mul_le_mul_of_nonneg_left bound (Real.sqrt_nonneg (K.Q:ℝ)),fine]
+        linarith only [bound,fine]
       have hstep := w683092.coupledStep ((l:ℝ)/N) w598398 hr' hq hnorm gap w110546 small
-      rw [show (44:ℕ) = 2 * 22 by decide,pow_mul (Real.sqrt (K.Q:ℝ)),
-        Real.sq_sqrt (Nat.cast_nonneg _)] at hstep
       change w919496.v560712 (A.red P (y'.step ((l:ℝ)/N))) (w.step ((l:ℝ)/N)) ≤ _ at hstep
       rw [w424931, show 3 * (K.w717789 22 / 18) = K.w717789 22 / 6 by ring] at hstep
-      have rat : (2 * K.w717789 34) / (K.w717789 22 / 18) ≤ (1/4) / (K.Q:ℝ)^11 := by
+      have rat : (2 * K.rowRadius 33) / (K.w717789 22 / 18) ≤ (1/4) / (K.Q:ℝ)^11 := by
         rw [div_le_div_iff₀ hr' (h.w108856 11)]
         have d := h.w257874 (a:=11) (i:=22) (j:=33) rfl
-        have k : 200 * K.w717789 34 ≤ K.w717789 33 :=
-          (mul_le_mul_of_nonneg_right (by exact_mod_cast
-            (show 200 ≤ K.Q from le_trans (by decide) h.largeQ) : (200:ℝ) ≤ K.Q) (h.w978070 _).le).trans_eq (h.w716782 33)
-        linarith only [d,mul_le_mul_of_nonneg_left k (h.w108856 11).le,
-          mul_nonneg (h.w108856 11).le (h.w978070 34).le]
-      have c := pow_le_pow_left₀ (div_nonneg (mul_nonneg (by norm_num) (h.w978070 34).le) hr'.le) rat 2
+        unfold w444176.rowRadius
+        rw [show 2 * (K.w717789 33 / 512) * (K.Q:ℝ)^11 =
+          ((K.Q:ℝ)^11 * K.w717789 33) / 256 by ring, d]
+        linarith only [h.w978070 22]
+      have c := pow_le_pow_left₀ (div_nonneg (mul_nonneg (by norm_num) (h.radius_pos 33).le) hr'.le) rat 2
       rw [div_pow ((1:ℝ)/4), ← pow_mul, show 11 * 2 = (22:ℕ) by decide] at c
       refine hstep.trans ?_
       have fee : 2 * (((1:ℝ)/4)^2 / (K.Q:ℝ)^22) + 2*((1/12)/(K.Q:ℝ)^22) +
           (2/3)/(K.Q:ℝ)^22 ≤ 1/(K.Q:ℝ)^22 := by
         rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, ← add_div]
-        exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
+        exact div_le_div_of_nonneg_right (by norm_num) (h.w108856 22).le
       exact le_trans (by linarith only [c,w062432] :
-        2 * ((2 * K.w717789 34) / (K.w717789 22 / 18))^2 + 2*((1/12)/(K.Q:ℝ)^22) +
+        2 * ((2 * K.rowRadius 33) / (K.w717789 22 / 18))^2 + 2*((1/12)/(K.Q:ℝ)^22) +
         2 * (K.w717789 22 / 6) / Real.sqrt (2 * Real.pi * v) ≤ _) fee
 '''),
         (194, 194, r'''    _ ≤ 1 / (K.Q : ℝ) ^ 22 + 2 * δ / K.w014017 := by
@@ -1144,7 +1150,33 @@ end w403962.w683092
     "M93290": ("6a6d2d323097b8573e16acaf7f88ec71976cc9d92110a44bd4eb37045966c175", [
         (21, 21, r'''    K.w861225 * K.w717789 i = K.w717789 (i + 11) * K.J := by
 '''),
-        (75, 77, r'''theorem w026634 : 0 < K.w861225 := div_pos h.w705503 (h.w108856 11)
+        (23, 22, r'''  ring
+
+theorem rowCost (i : ℕ) :
+    K.w861225 * K.rowRadius i = K.rowRadius (i + 11) * K.J := by
+  unfold rowRadius
+  rw [← mul_div_assoc, K.w760867]
+'''),
+        (75, 77, r'''theorem radius_pos (i : ℕ) : 0 < K.rowRadius i :=
+  div_pos (h.w978070 i) (by norm_num)
+
+theorem radius_le (i : ℕ) : K.rowRadius i ≤ K.w717789 i :=
+  div_le_self (h.w978070 _).le (by norm_num)
+
+theorem radius_high {i : ℕ} (hi : i ≤ 59) : K.w717789 60 ≤ K.rowRadius i := by
+  unfold w444176.rowRadius
+  rw [le_div_iff₀ (by norm_num),mul_comm]
+  have hq : (512:ℝ) ≤ K.Q := by exact_mod_cast (show 512 ≤ K.Q from le_trans (by decide) h.largeQ)
+  exact (mul_le_mul_of_nonneg_right hq (h.w978070 60).le).trans
+    ((h.w716782 59).le.trans (h.w216088 hi))
+
+theorem radius_one {i : ℕ} (hi : i ≤ 59) : 1 ≤ K.rowRadius i :=
+  (h.w823120 le_rfl).trans (h.radius_high hi)
+
+theorem radius_mono {i j : ℕ} (hi : i ≤ j) : K.rowRadius j ≤ K.rowRadius i :=
+  div_le_div_of_nonneg_right (h.w216088 hi) (by norm_num)
+
+theorem w026634 : 0 < K.w861225 := div_pos h.w705503 (h.w108856 11)
 theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
   mul_div_cancel₀ _ (h.w108856 11).ne'
 '''),
@@ -1156,13 +1188,13 @@ theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
 '''),
         (29, 29, r'''def w183528 (l : ι) : ℕ := ⌈(τ l : ℝ) * (K.Q : ℝ) ^ 11⌉₊ + 1
 '''),
-        (94, 98, r'''  w370594 : K.w876224 (Z ∘ Sum.inl) (w575901 K dep τ) y₀ (K.w717789 12) 100 1
-  w595336 : K.w876224 Z (w507064 K dep τ) y₀ (K.w717789 12) 100 1
-  w377796 : K.w077889 yp ∧ K.w876224 Z (w717301 K dep τ) yp (K.w717789 12) 100 1
-  w000284 : ∀ ω, K.w876224 (Z ∘ w766202 K dep τ) (w520435 K dep τ ω) (Θ ω) (K.w717789 12) 100 1
-  w801304 : ∀ ω, K.w876224 Z (w745136 K dep τ ω) (Θ ω) (K.w717789 12) 100 1
+        (94, 98, r'''  w370594 : K.w876224 (Z ∘ Sum.inl) (w575901 K dep τ) y₀ (K.rowRadius 11) 100 1
+  w595336 : K.w876224 Z (w507064 K dep τ) y₀ (K.rowRadius 11) 100 1
+  w377796 : K.w077889 yp ∧ K.w876224 Z (w717301 K dep τ) yp (K.rowRadius 11) 100 1
+  w000284 : ∀ ω, K.w876224 (Z ∘ w766202 K dep τ) (w520435 K dep τ ω) (Θ ω) (K.rowRadius 11) 100 1
+  w801304 : ∀ ω, K.w876224 Z (w745136 K dep τ ω) (Θ ω) (K.rowRadius 11) 100 1
 '''),
-        (120, 120, r'''      (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.w717789 12))
+        (120, 120, r'''      (K.π / (K.Q : ℝ) ^ 20) (m * (9 * K.rowRadius 11))
 '''),
         (127, 127, r'''    (m * (2 * 16 * K.w014017))
 '''),
@@ -1199,23 +1231,26 @@ def w766658 : Prop := Real.log (q : ℕ) * dist Λ v887503.o ≤
 '''),
         (163, 163, r'''  ∀ x : A.M.F, K.w876224 F (G.wt dep 0 fun β => ω (G.w036615.v153197 β)) x (K.w717789 33) 10 (K.Q ^ 10) →
 '''),
-        (234, 234, r'''    K.w876224 a.frame (G.wt dep s t) (rep s t) (K.w717789 34) 100 1 ∧
+        (234, 234, r'''    K.w876224 a.frame (G.wt dep s t) (rep s t) (K.rowRadius 33) 100 1 ∧
 '''),
         (236, 236, r'''      K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
 '''),
     ]),
     "M98575": ("26cf977ade1bd017ee8ff6fc12d407219e078c76abbe07f386ddf6f5f4364ed1", [
-        (124, 124, r'''      (K.w717789 34) 100 1 := fun b =>
+        (124, 125, r'''      (K.w717789 33) 100 1 := fun b =>
+    (V.rep_spec 0 _ fun β => ⟨by simp, by rw [Pi.single_apply]; split_ifs <;> simp⟩).2.1.mono h (h.radius_le 33) le_rfl le_rfl
 '''),
-        (127, 127, r'''    (fun b => V.rep 0 (Pi.single b 1)) r N (h.w978070 34).le hx hr Finset.univ w755268
+        (127, 127, r'''    (fun b => V.rep 0 (Pi.single b 1)) r N (h.w978070 33).le hx hr Finset.univ w755268
 '''),
-        (153, 153, r'''    have w560937 : (N : ℝ) * K.w717789 34 = K.w717789 14 := by
+        (131, 131, r'''    have w374197 := (V.rep_spec 0 t fun β => ⟨by simp, ht β⟩).2.1.mono h (h.radius_le 33) le_rfl le_rfl |>.v246168 h N
+'''),
+        (153, 153, r'''    have w560937 : (N : ℝ) * K.w717789 33 = K.w717789 13 := by
 '''),
         (156, 156, r''''''),
-        (158, 159, r'''    have w558590 : K.w717789 14 ≤ u := h.w216088 (by norm_num)
+        (158, 159, r'''    have w558590 : K.w717789 13 ≤ u := h.w216088 (by norm_num)
     have w239270 := mul_le_mul_of_nonneg_left w558590 (h.w108856 15).le
 '''),
-        (169, 169, r'''      (by linarith [h.w978070 14] : (0 : ℝ) ≤ K.w717789 14 + 1)
+        (169, 169, r'''      (by linarith [h.w978070 13] : (0 : ℝ) ≤ K.w717789 13 + 1)
 '''),
     ]),
     "M98938": ("145e011ce75fafc7d68f1f4e072f57a63e705c7ddc71dfe46b7d2f243b464d87", [
@@ -1225,20 +1260,22 @@ def w766658 : Prop := Real.log (q : ℕ) * dist Λ v887503.o ≤
 '''),
     ]),
     "M99090": ("0190834532e19d1dd177fc2f67116294b5d8f6657781f47d4655f24e05f86a0c", [
-        (36, 36, r'''      K.J * (2 * K.w717789 34 + 1 + 2 * K.w717789 10) + 2 * K.w717789 4 * K.J ≤
+        (36, 36, r'''      K.J * (2 * K.w717789 33 + 1 + 2 * K.w717789 10) + 2 * K.w717789 4 * K.J ≤
 '''),
-        (39, 39, r'''  have w264636 := h.w823120 (i := 34) (by decide)
+        (39, 39, r'''  have w264636 := h.w823120 (i := 33) (by decide)
 '''),
-        (43, 44, r'''  have h₄ := h.w057182 (i := 10) (j := 34) (by norm_num)
-  have hsum : 2 * K.w717789 3 + 2 * K.w717789 4 + 5 * K.w717789 10 + 7 * K.w717789 34 ≤
+        (43, 44, r'''  have h₄ := h.w057182 (i := 10) (j := 33) (by norm_num)
+  have hsum : 2 * K.w717789 3 + 2 * K.w717789 4 + 5 * K.w717789 10 + 7 * K.w717789 33 ≤
 '''),
-        (46, 46, r'''    linarith [h.w978070 34]
+        (46, 46, r'''    linarith [h.w978070 33]
 '''),
-        (89, 89, r'''  have hgy : dist (a.move z • y) y ≤ 2 * K.w717789 34 + 1 := by
+        (68, 68, r'''  have hrep := (V.rep_spec 0 c fun β => ⟨zero_le, hc β⟩).2.1.mono h (h.radius_le 33) le_rfl le_rfl
 '''),
-        (91, 91, r'''    have hframe : K.w876224 a.frame (G.wt dep 0 c) (a.move z • y) (K.w717789 34) 99 1 := by
+        (89, 89, r'''  have hgy : dist (a.move z • y) y ≤ 2 * K.w717789 33 + 1 := by
 '''),
-        (93, 93, r'''        (K.w717789 34) 99 1 fun β => Or.inl zero_le).1
+        (91, 91, r'''    have hframe : K.w876224 a.frame (G.wt dep 0 c) (a.move z • y) (K.w717789 33) 99 1 := by
+'''),
+        (93, 93, r'''        (K.w717789 33) 99 1 fun β => Or.inl zero_le).1
 '''),
     ]),
 

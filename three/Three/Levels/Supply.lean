@@ -22,9 +22,9 @@ def Supply (K : w444176 d 2) : Prop :=
     (a : σ × Fin 2 → ℝ≥0),
     (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
     4 * Fintype.card σ ≤ 100 * K.Q ^ 11 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 22 →
-    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 12) 100 1 ∧
+    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.rowRadius 11) 100 1 ∧
       (∑ x, (a x : ℝ) ≤ 106 →
-        K.w876224 Z a y (K.w717789 34) 100 1 ∧
+        K.w876224 Z a y (K.rowRadius 33) 100 1 ∧
         d.D y ≤ K.w557612 z a + K.w717789 9 * K.w014017 * K.J)
 
 end ErdosWoods.Three.Levels

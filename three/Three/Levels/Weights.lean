@@ -3,8 +3,8 @@ import Three.Levels.Powers
 /-!
 # Numerical estimates for the initial row
 
-The large rows have distance error λ/Q^12 and mass ≤ 106 Q^22.
-For mass at most 106 the same calculation gives λ/Q^34.
+The large rows have distance error λ/(512 Q^11) and mass ≤ 106 Q^22.
+For mass at most 106 the same calculation gives λ/(512 Q^33).
 -/
 
 set_option autoImplicit false
@@ -34,8 +34,8 @@ theorem full {s : ℝ} (hs : s ≤ 106*t^2) : s ≤ t^3 := by
   exact mul_le_mul_of_nonneg_right (by linarith only [h.huge]) (sq_nonneg _)
 
 theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
-    (hpay : 512 * u * (Q:ℝ)^p ≤ t^3) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^p := by
+    (hpay : 512 * u * (512 * (Q:ℝ)^p) ≤ t^3) :
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p) := by
   have ht := h.ht.pos
   have hq := h.q100
   have h₂ : 2 ≤ t := by linarith only [h.huge]
@@ -50,16 +50,16 @@ theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
     4*s+(1+s)/t ≤ 512*u) (by positivity)).trans hpay
 
 theorem error {s : ℝ} (hs : s ≤ 106 * (Q:ℝ)^22) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^12 :=
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^11) :=
   h.price (one_le_pow₀ h.q1) hs (by
-    rw [mul_assoc, ← pow_add]
-    exact h.price_bound)
+    convert h.price_bound using 1
+    ring)
 
 theorem small_error {s : ℝ} (hs : s ≤ 106) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^34 := by
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^33) := by
   apply h.price (u:=1) le_rfl (by linarith)
-  rw [mul_one]
-  exact h.price_bound
+  convert h.price_bound using 1
+  ring
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
     (1 + 100 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (34/20:ℝ) := by

@@ -19,7 +19,7 @@ variable {C r l j H : ℕ}
 
 theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
     (hc : 149 ≤ C) (hu : C ≤ 1141) (wide : 160000*C ≤ 69*H)
-    (small : (512 * r^34)^C ≤ 2^j) (sum : j+l*34*C = H*3) (ha : 11622 ≤ H) :
+    (small : (1073741824 * r^33)^C ≤ 2^j) (sum : j+l*33*C = H*3) (ha : 11622 ≤ H) :
     Threshold.Estimate ((2:ℝ)^H) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Refine.smallPaperCharge
   refine sharp ?_ charge ha
@@ -27,7 +27,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
   have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
-  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq prec
+  obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionExact hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
 

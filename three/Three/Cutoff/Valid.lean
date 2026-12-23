@@ -4,7 +4,7 @@ import Three.Levels.Powers
 # Frame admissibility
 
 Adapted from P.M20073, using the new exponents for dimension, height,
-and precision. The discrepancy hypothesis uses the exponent 34
+and precision. The discrepancy hypothesis uses a fixed Gaussian tail margin
 in the scoped build of P.M14276.
 -/
 
@@ -26,7 +26,7 @@ open private w029171 w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * Real.sqrt Q ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
+theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
     (frame S J t Q).w919035 := by
   have w574991 := h.huge
   have w605702 := h.lam
@@ -89,7 +89,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * Real.sqrt Q
       w144903 := w768266
       w212723 := h.q60.trans ((pow_le_pow_right₀ w038255 (by decide : 6 ≤ 51)).trans w605702)
       w001460 := ?_
-      w598881 := ⟨h.num.w199728.1,Or.inr ⟨hD,h.num.coupled⟩⟩
+      w598881 := ⟨h.num.w199728.1,Or.inr ⟨hD,h.upper,h.num.coupled⟩⟩
       trace := ?_
       w194281 := ?_
       low := ?_
@@ -243,21 +243,21 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * Real.sqrt Q
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ 200 * Q ^ 68 ∧ 200 * Q ^ 68 * ⌊t ^ 59⌋₊ ≤ ⌊t ^ 65⌋₊ ∧
-      ((200 * Q ^ 68 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
+  · change 2 ≤ 52428800 * Q ^ 66 ∧ 52428800 * Q ^ 66 * ⌊t ^ 59⌋₊ ≤ ⌊t ^ 65⌋₊ ∧
+      ((52428800 * Q ^ 66 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨?_, ?_, ?_⟩
-    · have hq : 1 ≤ Q ^ 68 := one_le_pow₀ (by have := h.hQ; omega)
+    · have hq : 1 ≤ Q ^ 66 := one_le_pow₀ (by have := h.hQ; omega)
       omega
     · apply Nat.le_floor
       push_cast
-      calc 200 * (Q : ℝ) ^ 68 * (⌊t ^ 59⌋₊ : ℝ) ≤ t^6 * t ^ 59 := by
+      calc 52428800 * (Q : ℝ) ^ 66 * (⌊t ^ 59⌋₊ : ℝ) ≤ t^6 * t ^ 59 := by
             gcongr
             exact Nat.floor_le (by positivity)
         _ = t ^ 65 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc 200 * (Q : ℝ) ^ 68 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
+      calc 52428800 * (Q : ℝ) ^ 66 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring

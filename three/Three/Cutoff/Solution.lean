@@ -22,18 +22,12 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 open w439130.E w357961.w075803.w700974
 
-theorem comparison (h : Levels.Parameters S J t Q) (hq : 1099511627776 ≤ Q) :
-    S.w199728 * 792 * Real.sqrt Q ≤ (S.lam:ℝ)/(Q:ℝ)^22 := by
-  have bound : 1584 * Real.sqrt (Q:ℝ) * (Q:ℝ)^22 ≤ t^2 := by
-    apply le_of_pow_le_pow_left₀ (by decide : (6:ℕ) ≠ 0) (by positivity)
-    rw [←pow_mul t,show 2*6 = 3*4 by decide,pow_mul t]
-    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.prec 4)
-    rw [mul_pow, mul_pow, show (Real.sqrt (Q:ℝ))^6 = (Q:ℝ)^3 by
-      rw [show (6:ℕ) = 2*3 by decide, pow_mul, Real.sq_sqrt (by positivity)],
-      mul_pow (512:ℝ), ←pow_mul, mul_assoc, ←pow_add, ←pow_mul,
-      show 34*4 = 1+(3+22*6) by decide,pow_add _ 1,pow_one,←mul_assoc]
-    have hlarge : (1099511627776:ℝ) ≤ Q := by exact_mod_cast hq
-    exact mul_le_mul_of_nonneg_right (by linarith only [hlarge]) (by positivity)
+theorem comparison (h : Levels.Parameters S J t Q) :
+    S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22 := by
+  have bound : 1584 * 256 * (Q:ℝ)^22 ≤ t^2 := by
+    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 2)
+    rw [mul_pow,←pow_mul]
+    exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
@@ -42,7 +36,7 @@ theorem comparison (h : Levels.Parameters S J t Q) (hq : 1099511627776 ≤ Q) :
   have tpos := h.ht.pos
   refine (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right cp (by norm_num : (0:ℝ) ≤ 792))
-    (Real.sqrt_nonneg (Q:ℝ))).trans ?_
+    (by norm_num : (0:ℝ) ≤ 256)).trans ?_
   rw [div_mul_eq_mul_div,div_mul_eq_mul_div,
     div_le_div_iff₀ (by positivity) (by positivity)]
   exact le_trans (by ring_nf; exact le_rfl) (mul_le_mul_of_nonneg_left bound
@@ -54,24 +48,33 @@ structure Solution (K : w444176 d 2) : Prop where
   pos : K.w007501
   neg : K.w291762
 
-theorem solutionSharp {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^34 ≤ t^3) :
+theorem solutionExact {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
+    (hQ : 1099511627776 ≤ Q) (upper : Q ≤ 2^960) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
   obtain ⟨d⟩ := w378748 A
-  obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r (by omega) h
-  have hn := p.valid hQ (comparison p hQ)
+  obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r (by omega) h upper
+  have hn := p.valid hQ (comparison p)
   exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
 
+theorem solutionSharp {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
+    (hQ : 1099511627776 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^34 ≤ t^3) :
+    ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
+  apply solutionExact hc r hQ upper
+  refine le_trans ?_ h
+  rw [pow_succ' _ 33, ←mul_assoc]
+  have hl : (1099511627776:ℝ) ≤ Q := by exact_mod_cast hQ
+  exact mul_le_mul_of_nonneg_right (by linarith only [hl]) (pow_nonneg (Nat.cast_nonneg _) _)
+
 theorem solutionAt {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+    (hQ : 1099511627776 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)
   have q2 : (512:ℝ) ≤ (Q:ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
       (by exact_mod_cast hQ : (1099511627776:ℝ) ≤ Q) 2)
-  apply solutionSharp hc r hQ
+  apply solutionSharp hc r hQ upper
   calc
     _ ≤ (Q:ℝ)^2 * (Q:ℝ)^34 := by gcongr
     _ ≤ 512*(Q:ℝ)^86 := by
@@ -80,9 +83,9 @@ theorem solutionAt {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
         (le_mul_of_one_le_left (by positivity) (by norm_num))
     _ ≤ _ := h
 
-theorem solution (r : Residue.Sizes J t) (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+theorem solution (r : Residue.Sizes J t) (hQ : 1099511627776 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J :=
-  solutionAt (by decide) r.toAt hQ h
+  solutionAt (by decide) r.toAt hQ upper h
 
 #print axioms solution
 end ErdosWoods.Three.Cutoff

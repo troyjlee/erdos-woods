@@ -38,7 +38,7 @@ def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
   w070873 := w227886 J t Q
   ρ := ⌊t ^ 65⌋₊
   ρ₀ := ⌊t ^ 59⌋₊
-  k := 200 * Q ^ 68
+  k := 52428800 * Q ^ 66
 
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
@@ -47,6 +47,7 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Minuet J t
   hQ : 100 ≤ Q
-  prec : 512 * (Q : ℝ)^34 ≤ t^3
+  upper : Q ≤ 2^960
+  prec : 1073741824 * (Q : ℝ)^33 ≤ t^3
 
 end ErdosWoods.Three.Levels

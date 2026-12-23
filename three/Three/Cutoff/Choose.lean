@@ -25,7 +25,7 @@ theorem choose_frame (a : v235887 K dep τ) (h : K.w919035) (hs : w554842 K dep 
     intro s t b
     by_cases bounded : ∀ β, s β ≤ 1 ∧ t β ≤ 1
     · obtain ⟨_,hy,_,hn,hD⟩ := rep s t bounded
-      obtain ⟨l,hl⟩ := a.w660632 h hs _ _ (b*K.w338779) hy hn hD
+      obtain ⟨l,hl⟩ := a.w660632 h hs _ _ (b*K.w338779) (hy.mono h (h.radius_le 33) le_rfl le_rfl) hn hD
       exact ⟨l,hl.1,hl.2.1,fun _ => hl.2.2⟩
     · refine ⟨⌈b*K.w338779⌉,Int.le_ceil _,?_,fun h' => absurd h' bounded⟩
       linarith only [Int.ceil_lt_add_one (b*K.w338779),h.w823120 (by decide : 4 ≤ 60)]
