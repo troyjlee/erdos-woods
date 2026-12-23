@@ -1,5 +1,4 @@
 import Three.Simultaneous.GraphTerms
-import Three.Orders.Reduced
 
 /-!
 # An auxiliary polynomial that pays the three orders at once
@@ -33,8 +32,8 @@ structure Weighted (z : Chart p R) (L : Size R) : Prop where
 variable {z : Chart p R} {L : Size R} {f : K →+* R} {P : K[X][Y]}
 
 theorem cost (t : Weighted z L) (base : ∀ r, L.le 0 (f r))
-    (ok : CanClear p (48520*p) P) :
-    L.le (48520*p*100001) (body (48520*p) f z.s z.y P) := by
+    (ok : CanClear p (48085*p) P) :
+    L.le (48085*p*100001) (body (48085*p) f z.s z.y P) := by
   refine body_cost ok L base t.s.low t.s.high t.y.low ?_
   rw [Nat.mul_left_comm]
   exact t.y.high
@@ -45,9 +44,9 @@ end Chart
 structure Witness (p : ℕ) (E : Tests R) (L : Size R) {F : Type*} [Field F]
     (φ : R →+* F) (A : R) : Prop where
   alive : φ A ≠ 0
-  ordinary : E.deg.le (48520*p) A
-  weighted : L.le (48520*p*100001) A
-  terms : Pieces E (215804*p) (499*p) A
+  ordinary : E.deg.le (48085*p) A
+  weighted : L.le (48085*p*100001) A
+  terms : Pieces E (215343*p) (499*p) A
 
 namespace Chart
 variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}
@@ -60,10 +59,10 @@ theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w 
     (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) x)
     (outside : (Cubic.form K).eval x ≠ 0) :
     ∃ A : R, Witness p E L φ A := by
-  obtain ⟨P,deg,small,unit,rep⟩ := Cubic.reduced (p:=p) (by omega) outside
-  have ok := first_bill hp small deg
+  obtain ⟨P,small,unit,rep⟩ := Cubic.scaled (p:=p) (by omega) outside
+  have ok := first_bill hp small
   have nonzero : lo z.s ≠ 0 := fun e => nz (e ▸ map_zero φ)
-  refine ⟨body (48520*p) f z.s z.y P,?_,?_,cost r other ok,
+  refine ⟨body (48085*p) f z.s z.y P,?_,?_,cost r other ok,
     terms c t pos budget nonzero base ok rep⟩
   · rw [body_at φ ok unit nz ratio]
     exact pow_ne_zero _ nz

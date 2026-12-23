@@ -15,7 +15,7 @@ namespace ErdosWoods.Three.Orders
 open Polynomial
 open scoped Polynomial.Bivariate
 
-variable {K : Type*} [Field K] {p b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
+variable {K : Type*} [Field K] {p q b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
 
 namespace Count
 open Finset Module
@@ -29,12 +29,12 @@ theorem upper (a : Columns K w) (len : n ≤ b+1) :
   rw [finsetSum_coeff]
   exact sum_eq_zero fun j _ => by rw [coeff_monomial,ite_eq_right (by omega)]
 
-theorem normalized [CharP K p] (stable : Stable (jet g s d) x p f)
+theorem normalized [CharP K p] (pq : p ≤ q) (stable : Stable (jet g s d) x p f)
     (hp : 2 ≤ p) (hf : f ≠ 0) (deg : f.natDegree ≤ 3)
     (small : b < p) (len : n ≤ b+1) (hg : g.Monic)
-    (width : ∀ i, w i + p*i.val ≤ h+1)
+    (width : ∀ i, w i + q*i.val ≤ h+1)
     (space : (∑ j, conditions g.natDegree d j) + b*(b+1) < ∑ i, w i) :
-    (1:K[X]) ∈ layer (Rank.limited (jet g s d) b) x p h := by
+    (1:K[X]) ∈ layer (Rank.limited (jet g s d) b) x q h := by
   have : FiniteDimensional K (Columns K w) := columnsFinite K w
   have : FiniteDimensional K (Columns K (conditions g.natDegree d)) := columnsFinite K _
   let T := (tests s d hg).comp (pack K w)
@@ -51,10 +51,10 @@ theorem normalized [CharP K p] (stable : Stable (jet g s d) x p f)
     ⟨null (hg:=hg) (LinearMap.mem_ker.mp u.property),upper u.val len⟩
   have fit : Rank.MaxY M b := fun _ a => (Rank.limited_iff.mp a).2
   by_contra miss
-  have cap := Rank.count (Rank.stable stable) hp hf deg small fit miss F inj mem
+  have cap := Rank.count pq (Rank.stable stable) hp hf deg small fit miss F inj mem
     (fun u : LinearMap.ker T => controlled (a:=u.val) width)
   have cap₁ := Rank.ceiling fit miss
-  have cap₂ := Rank.ceiling fit (h:=h-1) (x:=x) (p:=p)
+  have cap₂ := Rank.ceiling fit (h:=h-1) (x:=x) (p:=q)
     (fun a => miss (layer_mono (Nat.sub_le h 1) a))
   have cost : finrank K (LinearMap.ker T) ≤ b*(b+1) :=
     cap.trans (Nat.mul_le_mul cap₁ (by rw [Nat.add_comm 1]; exact Nat.succ_le_succ cap₂))
@@ -98,7 +98,7 @@ theorem row [CharP K p] (hp : 866 < p) (hf : f.Monic) (deg : f.natDegree = 3)
   have dim : (∑ j, conditions (f^p).natDegree 500 j) + 866*(866+1) < ∑ i, widths p i := by
     rw [natDegree_pow,deg]
     exact space p
-  obtain ⟨A,m,b,e⟩ := normalized (b:=866) (jet_stable hx ok) (by omega) hf.ne_zero deg.le hp
+  obtain ⟨A,m,b,e⟩ := normalized le_rfl (b:=866) (jet_stable hx ok) (by omega) hf.ne_zero deg.le hp
     (by decide) (hf.pow p) (w:=widths p) (fun i => (widths_eq p i).le) dim
   rw [Rank.limited_iff] at m
   exact ⟨A,m.1,m.2,b,e⟩

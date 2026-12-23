@@ -86,12 +86,12 @@ theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
 variable [IsDomain R] {P : K[X][Y]} {f : K →+* R}
 
 /-- Equation (10) with integral weights. The bound on each individual
-summand is 215804 in normalized units. -/
+summand is 215343 in normalized units. -/
 theorem terms (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 35) (nz : lo z.s ≠ 0) (base : ∀ r, E.deg.le 0 (f r))
-    (ok : CanClear p (48520*p) P)
-    (rep : Expansion p (869*p) 500 (Cubic.first K p) (Cubic.second K p) P) :
-    Pieces E (215804*p) (499*p) (body (48520*p) f z.s z.y P) := by
+    (ok : CanClear p (48085*p) P)
+    (rep : Expansion p (861*p) 500 (Cubic.first K p) (Cubic.second K p) P) :
+    Pieces E (215343*p) (499*p) (body (48085*p) f z.s z.y P) := by
   have s : E.deg.le p (hi z.s) := by simpa only [mul_one] using c.s.high
   have y : E.deg.le p (hi z.y) := by simpa only [mul_one] using c.y.high
   obtain ⟨a,b⟩ := (both c t pos budget).numerator c.s.low s

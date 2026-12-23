@@ -62,13 +62,13 @@ theorem remove (hs : E.deg.le 1 s) (ht : E.deg.le p T)
   exact few hs ht hf good (by omega) u
 
 /-- After reducing the multipliers the gap between the two denominators
-is 83144p. The order 499p then costs one further 996p of ordinary degree. -/
+is 83131p. The order 499p then costs one further 996p of ordinary degree. -/
 theorem remove_fixed (hs : E.deg.le 1 s) (ht : E.deg.le p T)
-    (hf : E.deg.le (48520*p) F)
-    (budget : Pieces E (131664*p) (499*p) (s^(83144*p)*F))
+    (hf : E.deg.le (48085*p) F)
+    (budget : Pieces E (131216*p) (499*p) (s^(83131*p)*F))
     (good : Pieces E (2*p) p B) (identity : s^p*T + B = 1) :
-    Pieces E (215804*p) (499*p) F := by
-  exact remove (b:=48520) (j:=83144) (g:=499) hs ht hf budget good identity
+    Pieces E (215343*p) (499*p) F := by
+  exact remove (b:=48085) (j:=83131) (g:=499) hs ht hf budget good identity
 
 end Pieces
 #print axioms Pieces.remove_fixed

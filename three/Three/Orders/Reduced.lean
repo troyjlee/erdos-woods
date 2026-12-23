@@ -150,12 +150,13 @@ namespace Cubic
 
 variable [Fact p.Prime] [CharP K p]
 
-/-- Normalizing the multipliers lowers the degree bound from 2598p to 869p. -/
-theorem reduced (hp : 866 < p) {x : K} (hx : (form K).eval x ≠ 0) :
-    ∃ A : K[X][Y], A.natDegree ≤ 866 ∧ Bound p (Count.limit p) A ∧
-      atX x A = 1 ∧ Expansion p (869*p) 500 (first K p) (second K p) A := by
-  obtain ⟨A,hA,small,e,rep⟩ := bounded hp hx
-  refine ⟨A,hA,small,e,?_⟩
+/-- Reduction is independent of the auxiliary jet construction and of
+its weight for the exponent of Y. -/
+theorem reduce_auxiliary (hp : 2 < p)
+    (hA : P.natDegree ≤ b)
+    (size : Bound p (p*b+p*3+d*(p*3)) P)
+    (rep : Expansion p h d (first K p) (second K p) P) :
+    Expansion p ((b+3)*p) d (first K p) (second K p) P := by
   let g := (form K)^p
   have dg : g.natDegree = p*3 := by unfold g;rw [natDegree_pow,form_deg]
   have reg : IsCoprime g ((derivative (form K))^p) :=
@@ -171,11 +172,18 @@ theorem reduced (hp : 866 < p) {x : K} (hx : (form K).eval x ≠ 0) :
     rw [second,leadingCoeff_linear (pow_ne_zero _ dn)]
     exact reg
   have wt : Bound p g.natDegree (second K p) := by rw [dg]; exact second_bound K p
-  have ub : Bound p (p*866+g.natDegree + 500*g.natDegree) A :=
-    small.mono (by unfold Count.limit; rw [dg]; omega)
-  have q := Expansion.reduce ((form_monic K).pow p) co wt rep hA ub
-  rw [natDegree_pow,form_deg,show p*866+p*3=869*p by omega] at q
+  rw [← dg] at size
+  have q := Expansion.reduce ((form_monic K).pow p) co wt rep hA size
+  rw [natDegree_pow,form_deg,show p*b+p*3=(b+3)*p by ring] at q
   exact q
+
+/-- Normalizing the multipliers lowers the degree bound from 2598p to 869p. -/
+theorem reduced (hp : 866 < p) {x : K} (hx : (form K).eval x ≠ 0) :
+    ∃ A : K[X][Y], A.natDegree ≤ 866 ∧ Bound p (Count.limit p) A ∧
+      atX x A = 1 ∧ Expansion p (869*p) 500 (first K p) (second K p) A := by
+  obtain ⟨A,hA,small,e,rep⟩ := bounded hp hx
+  refine ⟨A,hA,small,e,?_⟩
+  exact reduce_auxiliary (by omega) hA (small.mono (by unfold Count.limit;omega)) rep
 
 end Cubic
 

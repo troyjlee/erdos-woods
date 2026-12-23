@@ -15,7 +15,7 @@ namespace ErdosWoods.Three.Orders
 open Polynomial
 open scoped Polynomial.Bivariate
 
-variable {K : Type*} [Field K] {p b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
+variable {K : Type*} [Field K] {p q b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
 
 variable {M : Rows K} {x : K}
 
@@ -57,8 +57,8 @@ theorem specialize (x : K) (a : Generated M p h P) : atX x P ∈ layer M x p h :
   obtain ⟨A,ma,ba,B,_,rfl⟩ := a.decompose x
   exact ⟨A,ma,ba,by simp⟩
 
-theorem cancel (s : Stable M x p f) (a : Generated M p h (C (X-C x) * P)) :
-    Generated M p h P := by
+theorem cancel (s : Stable M x p f) (a : Generated M q h (C (X-C x) * P)) :
+    Generated M q h P := by
   obtain ⟨A,ma,ba,B,gb,e⟩ := a.decompose x
   have z := congrArg (atX x) e
   simp only [map_mul,atX_C,eval_sub,eval_X,eval_C,sub_self,map_zero,zero_mul,
@@ -69,14 +69,14 @@ theorem cancel (s : Stable M x p f) (a : Generated M p h (C (X-C x) * P)) :
   rw [eq]
   exact add (.low (s.regular ma) (ba.divide.mono (by omega))) gb
 
-private theorem extend (s : Stable M x p f) (flat : layer M x p (h+2) ≤ layer M x p h)
-    (mem : P ∈ M) {n : ℕ} (small : n ≤ 2) (fit : Bound p (h+n) P) :
-    Generated M p h P := by
+private theorem extend (s : Stable M x p f) (flat : layer M x q (h+2) ≤ layer M x q h)
+    (mem : P ∈ M) {n : ℕ} (small : n ≤ 2) (fit : Bound q (h+n) P) :
+    Generated M q h P := by
   induction n generalizing P with
   | zero => exact .low mem (by simpa using fit)
   | succ n ih =>
-    have w : atX x P ∈ layer M x p h := flat
-      (show atX x P ∈ layer M x p (h+2) from ⟨P,mem,fit.mono (by omega),rfl⟩)
+    have w : atX x P ∈ layer M x q h := flat
+      (show atX x P ∈ layer M x q (h+2) from ⟨P,mem,fit.mono (by omega),rfl⟩)
     obtain ⟨A,ma,ba,ea⟩ := w
     obtain ⟨B,e⟩ := atX_zero x (show atX x (P-A) = 0 by rw [map_sub,ea,sub_self])
     have m := M.sub_mem mem ma
@@ -86,11 +86,11 @@ private theorem extend (s : Stable M x p f) (flat : layer M x p (h+2) ≤ layer 
     rw [sub_eq_iff_eq_add.mp e]
     exact add (scale _ gb) (.low ma ba)
 
-theorem closed (s : Stable M x p f) (flat : layer M x p (h+2) ≤ layer M x p h)
-    (pp : 0 < p) (hf : f.natDegree ≤ 3) (a : Generated M p h P) :
-    Generated M p h (step p f P) := by
+theorem closed (pq : p ≤ q) (s : Stable M x p f) (flat : layer M x q (h+2) ≤ layer M x q h)
+    (pp : 0 < p) (hf : f.natDegree ≤ 3) (a : Generated M q h P) :
+    Generated M q h (step p f P) := by
   induction a with
-  | low mem fit => exact extend s flat (s.op mem) le_rfl (fit.differential pp hf)
+  | low mem fit => exact extend s flat (s.op mem) le_rfl (fit.differential pq pp hf)
   | add _ _ ih jh => rw [step_add]; exact add ih jh
   | scale c g ih =>
     rw [step_scale]

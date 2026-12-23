@@ -36,14 +36,14 @@ theorem main_count : w756867 main = nodeCount+2 := by
 
 def capacity : ℕ := (5*19+2)*(2*nodeCount+11)
 
-theorem capacity_small : capacity < 2^362 := by decide +kernel
+theorem capacity_small : capacity < 2^367 := by decide +kernel
 
 theorem main_small : w756867 main ≤ scale := by
   rw [main_count]
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (114*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (35*e)))
     (flag : P (.t .orig flagSet (price+6*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _

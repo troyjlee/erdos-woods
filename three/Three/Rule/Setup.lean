@@ -51,7 +51,7 @@ theorem mem_nodes (v : Label) :
 theorem box_card : Fintype.card Box = nodeCount := by
   simp only [Box,Fintype.card_pi,Fintype.card_fin,nodeCount]
 
-theorem box_small : nodeCount < 2^354 := by decide +kernel
+theorem box_small : nodeCount < 2^360 := by decide +kernel
 
 theorem others_length : others.length + 1 = nodeCount := by
   rw [others,List.length_map,Finset.length_toList,
@@ -62,7 +62,7 @@ def coeff (i : Axis) : ℝ≥0 := ⟨heights i,by unfold heights;positivity⟩
 
 def source : Expr := .atom (.t .goal Finset.univ (3*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (114*e)
+def each : Expr := w213154 (.node first) others Finset.univ (35*e)
 
 
 def atGoal : Expr := .atom (.t .goal flagSet (6*e))

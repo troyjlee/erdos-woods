@@ -35,10 +35,10 @@ theorem origin_point :
 variable {a : Data N} {len : Measure}
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
-    (h : UpperTest p L (109*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
+    (h : UpperTest p L (30*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (114*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (35*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,7 +50,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 114*e-3*e-2*e = 109*e by ring] at hj
+  rw [show 35*e-3*e-2*e = 30*e by ring] at hj
   exact hj
 
 theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)

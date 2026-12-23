@@ -102,7 +102,7 @@ theorem exclude_at {N : ℕ} (data : Blocks.Data N) (hn : 2 ≤ N) {L : ℝ}
     (big : 4294967296 ≤ L) (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N)
     (h : ∀ j, OnGraph (Blocks.weight data.row) (g j))
     (nz : lo (a .s) ≠ 0) (ratio : lo (a .y) = lo (a .s)^55 * (N:K))
-    (grid : UpperTest p L (109*e) (tests g).deg (tests g).grid (atPoint a))
+    (grid : UpperTest p L (30*e) (tests g).deg (tests g).grid (atPoint a))
     (cmp : Comparison p L (density data) (tests g) (cost K (tau p))
       (translated flagSet a) (atPoint a)) : False := by
   have origin : ∀ P, (tests g).origin.ge 1 P → atPoint a P = 0 := by

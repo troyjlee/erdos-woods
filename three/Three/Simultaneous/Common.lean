@@ -25,30 +25,30 @@ variable [Fact p.Prime] {s y₀ : WittVector p R}
 set_option maxRecDepth 4096
 
 theorem payment (t A B F : R) (p i : ℕ) (le : i ≤ 500) :
-    (t^(48664*p)*F) * (t^(166*p)*A)^(500-i) * (t^(166*p)*B)^i =
-    t^(131664*p) * (F*A^(500-i)*B^i) := by
-  rw [mul_pow,mul_pow,mul_mul_mul_comm (t^(48664*p)),mul_mul_mul_comm,
-    mul_assoc (t^(48664*p)),← pow_add,Nat.sub_add_cancel le,← pow_mul,← pow_add]
-  rw [show 48664*p+166*p*500 = 131664*p by omega]
+    (t^(48216*p)*F) * (t^(166*p)*A)^(500-i) * (t^(166*p)*B)^i =
+    t^(131216*p) * (F*A^(500-i)*B^i) := by
+  rw [mul_pow,mul_pow,mul_mul_mul_comm (t^(48216*p)),mul_mul_mul_comm,
+    mul_assoc (t^(48216*p)),← pow_add,Nat.sub_add_cancel le,← pow_mul,← pow_add]
+  rw [show 48216*p+166*p*500 = 131216*p by omega]
 
 variable {S : Type*} [CommRing S] [CharP S p] {z : WittVector p S}
 
 theorem mapped_term (φ : R →+* S) (f : K →+* R)
     (e : WittVector.map φ y₀ = (WittVector.map φ s)^55 * z)
-    (ok : Bound p (869*p) P) (le : i ≤ 500) :
-    φ (body (48664*p) f s y₀ P * top₀ s y₀ ^ (500-i) * top₁ s y₀ ^ i) =
-    φ (lo s)^(131664*p) * pair (φ.comp f) (lo z) (hi z)
+    (ok : Bound p (861*p) P) (le : i ≤ 500) :
+    φ (body (48216*p) f s y₀ P * top₀ s y₀ ^ (500-i) * top₁ s y₀ ^ i) =
+    φ (lo s)^(131216*p) * pair (φ.comp f) (lo z) (hi z)
       (P * Cubic.first K p ^ (500-i) * Cubic.second K p ^ i) := by
   rw [map_mul,map_mul,map_pow,map_pow,body_map φ (rest_bill ok) e,
     top₀_map,top₁_map,e,quot_zero (φ.comp f),quot_one (φ.comp f),lo_map,payment _ _ _ _ _ _ le,
     map_mul (pair ..),map_mul (pair ..),map_pow (pair ..),map_pow (pair ..)]
 
 theorem common [IsDomain R] [CharP R p] (f : K →+* R)
-    (nz : lo s ≠ 0) (y : WittVector p R) (ok : CanClear p (48520*p) P)
-    (rep : Expansion p (869*p) 500 (Cubic.first K p) (Cubic.second K p) P) :
-    ∃ T : ℕ → K[X][Y], (∀ i, Bound p (869*p) (T i)) ∧
-      lo s^(83144*p) * body (48520*p) f s y P =
-        ∑ i ∈ range (500+1), body (48664*p) f s y (T i) *
+    (nz : lo s ≠ 0) (y : WittVector p R) (ok : CanClear p (48085*p) P)
+    (rep : Expansion p (861*p) 500 (Cubic.first K p) (Cubic.second K p) P) :
+    ∃ T : ℕ → K[X][Y], (∀ i, Bound p (861*p) (T i)) ∧
+      lo s^(83131*p) * body (48085*p) f s y P =
+        ∑ i ∈ range (500+1), body (48216*p) f s y (T i) *
           top₀ s y^(500-i) * top₁ s y^i := by
   let φ := algebraMap R (FractionRing R)
   have inj : Function.Injective φ := IsFractionRing.injective R _
@@ -60,7 +60,7 @@ theorem common [IsDomain R] [CharP R p] (f : K →+* R)
   obtain ⟨T,t,b⟩ := rep
   refine ⟨T,t,inj ?_⟩
   rw [map_mul,map_pow,body_map φ ok e,← mul_assoc,← pow_add,
-    show 83144*p+48520*p = 131664*p by omega,b,map_sum,map_sum,mul_sum]
+    show 83131*p+48085*p = 131216*p by omega,b,map_sum,map_sum,mul_sum]
   exact sum_congr rfl fun i hi =>
     (mapped_term φ f e (t i) (Nat.le_of_lt_succ (mem_range.mp hi))).symm
 

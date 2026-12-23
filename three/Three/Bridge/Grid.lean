@@ -18,9 +18,9 @@ def parts (i : Fin 8) : ℕ := if 7 ≤ i.val then 1 else 2
 
 theorem parts_sum : ∑ i, parts i = 15 := by decide +kernel
 
-def quota (i : Fin 8) : ℕ := (if 7 ≤ i.val then 577199 else 288600) * axisDegree i
+def quota (i : Fin 8) : ℕ := (if 7 ≤ i.val then 741502 else 370751) * axisDegree i
 def edgeAt (i : Fin 8) : ℕ := if 7 ≤ i.val then quota i else (4*quota i + 1)^2
-def G₀ : ℕ := (4*288600*110 + 1)^2
+def G₀ : ℕ := (4*370751*110 + 1)^2
 
 theorem edge_le : ∀ i, edgeAt i ≤ G₀ := by decide +kernel
 

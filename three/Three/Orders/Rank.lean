@@ -15,7 +15,7 @@ namespace ErdosWoods.Three.Orders
 open Polynomial
 open scoped Polynomial.Bivariate
 
-variable {K : Type*} [Field K] {p b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
+variable {K : Type*} [Field K] {p q b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
 
 open Module
 variable {x : K} {M : Rows K}
@@ -61,27 +61,27 @@ private theorem finite (fit : MaxY M b) : FiniteDimensional K (layer M x p h) :=
     Module.Finite.of_injective (degreeLTEquiv K (b+1)).toLinearMap (degreeLTEquiv K _).injective
   exact Submodule.finiteDimensional_of_le (limit fit)
 
-theorem slope [CharP K p] (s : Stable M x p f) (hp : 2 ≤ p)
+theorem slope [CharP K p] (pq : p ≤ q) (s : Stable M x p f) (hp : 2 ≤ p)
     (hf : f ≠ 0) (deg : f.natDegree ≤ 3) (small : b < p) (fit : MaxY M b)
-    (miss : (1:K[X]) ∉ layer M x p (h+2)) :
-    r M x p h ≤ r M x p (h+2) - 1 := by
-  have : FiniteDimensional K (layer M x p (h+2)) := finite fit
+    (miss : (1:K[X]) ∉ layer M x q (h+2)) :
+    r M x q h ≤ r M x q (h+2) - 1 := by
+  have : FiniteDimensional K (layer M x q (h+2)) := finite fit
   by_contra! bad
   have eq := Submodule.eq_of_le_of_finrank_le
-    (layer_mono (M:=M) (x:=x) (p:=p) (Nat.le_add_right h 2))
-    (show r M x p (h+2) ≤ r M x p h by omega)
-  have nz : ∃ A ∈ M, Bound p h A ∧ A ≠ 0 := by
+    (layer_mono (M:=M) (x:=x) (p:=q) (Nat.le_add_right h 2))
+    (show r M x q (h+2) ≤ r M x q h by omega)
+  have nz : ∃ A ∈ M, Bound q h A ∧ A ≠ 0 := by
     by_contra! all
-    have u : layer M x p h = ⊥ := by
+    have u : layer M x q h = ⊥ := by
       apply eq_bot_iff.mpr
       rintro _ ⟨A,m,t,rfl⟩
       rw [all A m t, map_zero]
       exact zero_mem _
-    have z : r M x p h = 0 := by rw [r,u]; simp
+    have z : r M x q h = 0 := by rw [r,u]; simp
     omega
   obtain ⟨A,m,t,n⟩ := nz
   have l : A.natDegree < p := (fit A m).trans_lt small
-  obtain ⟨a,na,u⟩ := Generated.constant s hp hf deg eq.ge (.low m t) n l
+  obtain ⟨a,na,u⟩ := Generated.constant pq s hp hf deg eq.ge (.low m t) n l
   exact miss (eq ▸ Generated.unit s a na u)
 
 theorem ceiling (fit : MaxY M b) (miss : (1:K[X]) ∉ layer M x p h) :
@@ -127,19 +127,19 @@ private theorem positive {x : K} (t : Bound p h (C (X-C x)*P)) (n : P ≠ 0) :
 theorem descend [FiniteDimensional K U] (s : Stable M x p f)
     (fit : MaxY M b)
     (F : U →ₗ[K] K[X][Y]) (inj : Function.Injective F)
-    (mem : ∀ u, F u ∈ M) (size : ∀ u, Bound p h (F u)) :
+    (mem : ∀ u, F u ∈ M) (size : ∀ u, Bound q h (F u)) :
     ∃ (V : Submodule K U) (G : V →ₗ[K] K[X][Y]),
-      Function.Injective G ∧ (∀ v, G v ∈ M) ∧ (∀ v, Bound p (h-1) (G v)) ∧
-      (h = 0 → finrank K V = 0) ∧ finrank K U ≤ r M x p h + finrank K V := by
+      Function.Injective G ∧ (∀ v, G v ∈ M) ∧ (∀ v, Bound q (h-1) (G v)) ∧
+      (h = 0 → finrank K V = 0) ∧ finrank K U ≤ r M x q h + finrank K V := by
   let T : U →ₗ[K] K[X] :=
     { toFun := fun u => atX x (F u)
       map_add' := fun u v => by rw [map_add,map_add]
       map_smul' := fun a u => by rw [map_smul,atX_smul]; rfl }
-  have sub : LinearMap.range T ≤ layer M x p h := by
+  have sub : LinearMap.range T ≤ layer M x q h := by
     rintro _ ⟨u,rfl⟩
     exact ⟨F u,mem u,size u,rfl⟩
-  have : FiniteDimensional K (layer M x p h) := finite fit
-  have dim : finrank K U ≤ r M x p h + finrank K (LinearMap.ker T) := by
+  have : FiniteDimensional K (layer M x q h) := finite fit
+  have dim : finrank K U ≤ r M x q h + finrank K (LinearMap.ker T) := by
     rw [← T.finrank_range_add_finrank_ker]
     exact Nat.add_le_add_right (Submodule.finrank_mono sub) _
   obtain ⟨G,e⟩ := divide (x:=x) (F.domRestrict (LinearMap.ker T))
@@ -150,12 +150,12 @@ theorem descend [FiniteDimensional K U] (s : Stable M x p f)
     apply inj
     exact (e u).trans (by rw [eu,← e];rfl)
   refine ⟨_,G,fi,fun v => s.regular ((e v) ▸ (show (F.domRestrict _) v ∈ M from mem v)),
-    fun v => Bound.divide ((e v) ▸ (show Bound p h ((F.domRestrict _) v) from size v)),?_,dim⟩
+    fun v => Bound.divide ((e v) ▸ (show Bound q h ((F.domRestrict _) v) from size v)),?_,dim⟩
   intro z
   have : Subsingleton (LinearMap.ker T) := by
     have vanish (v : LinearMap.ker T) : G v = 0 := by
       by_contra bad
-      have := positive (P:=G v) (x:=x) (h:=h) (p:=p)
+      have := positive (P:=G v) (x:=x) (h:=h) (p:=q)
         (by rw [← e]; exact size v) bad
       omega
     exact ⟨fun u v => fi ((vanish u).trans (vanish v).symm)⟩
@@ -163,12 +163,12 @@ theorem descend [FiniteDimensional K U] (s : Stable M x p f)
 
 /-- The last two specialization dimensions control the number of independent rows.
 The proof removes a factor of X-x on the kernel of each evaluation. -/
-theorem count [CharP K p] [FiniteDimensional K U] (s : Stable M x p f) (hp : 2 ≤ p)
+theorem count [CharP K p] (pq : p ≤ q) [FiniteDimensional K U] (s : Stable M x p f) (hp : 2 ≤ p)
     (hf : f ≠ 0) (deg : f.natDegree ≤ 3) (small : b < p) (fit : MaxY M b)
-    (miss : (1:K[X]) ∉ layer M x p h)
+    (miss : (1:K[X]) ∉ layer M x q h)
     (F : U →ₗ[K] K[X][Y]) (inj : Function.Injective F)
-    (mem : ∀ u, F u ∈ M) (size : ∀ u, Bound p h (F u)) :
-    finrank K U ≤ r M x p h * (1 + r M x p (h-1)) := by
+    (mem : ∀ u, F u ∈ M) (size : ∀ u, Bound q h (F u)) :
+    finrank K U ≤ r M x q h * (1 + r M x q (h-1)) := by
   induction h generalizing U with
   | zero =>
     obtain ⟨V,G,_,_,_,z,l⟩ := descend s fit F inj mem size
@@ -178,12 +178,12 @@ theorem count [CharP K p] [FiniteDimensional K U] (s : Stable M x p f) (hp : 2 �
   | succ h ih =>
     obtain ⟨V,G,i,m,t,_,l⟩ := descend s fit F inj mem size
     rw [Nat.succ_sub_one] at t ⊢
-    have mi : (1:K[X]) ∉ layer M x p h := fun z => miss (layer_mono (Nat.le_succ _) z)
-    have u : finrank K V ≤ r M x p h * r M x p (h+1) := by
-      have : FiniteDimensional K (layer M x p (h+1)) := finite fit
-      have le : r M x p h ≤ r M x p (h+1) :=
+    have mi : (1:K[X]) ∉ layer M x q h := fun z => miss (layer_mono (Nat.le_succ _) z)
+    have u : finrank K V ≤ r M x q h * r M x q (h+1) := by
+      have : FiniteDimensional K (layer M x q (h+1)) := finite fit
+      have le : r M x q h ≤ r M x q (h+1) :=
         Submodule.finrank_mono (layer_mono (Nat.le_succ _))
-      by_cases z : r M x p h = 0
+      by_cases z : r M x q h = 0
       · have w := ih mi G i m t
         rwa [z,zero_mul] at w ⊢
       cases h with
@@ -195,9 +195,9 @@ theorem count [CharP K p] [FiniteDimensional K U] (s : Stable M x p f) (hp : 2 �
         apply (ih mi G i m t).trans
         apply Nat.mul_le_mul_left
         rw [Nat.succ_sub_one]
-        have d : r M x p k ≤ r M x p (k+1+1)-1 := slope s hp hf deg small fit miss
+        have d : r M x q k ≤ r M x q (k+1+1)-1 := slope pq s hp hf deg small fit miss
         omega
-    rw [Nat.mul_add,Nat.mul_one,mul_comm (r M x p (h+1))]
+    rw [Nat.mul_add,Nat.mul_one,mul_comm (r M x q (h+1))]
     exact l.trans (Nat.add_le_add_left u _)
 
 end Rank

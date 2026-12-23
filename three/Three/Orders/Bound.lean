@@ -9,7 +9,7 @@ namespace ErdosWoods.Three.Orders
 open Polynomial
 open scoped Polynomial.Bivariate
 
-variable {K : Type*} [Field K] {p b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
+variable {K : Type*} [Field K] {p q b h i : ℕ} {f : K[X]} {P Q : K[X][Y]}
 
 /-- Maximum of the X degrees shifted by p times the Y index. -/
 def Bound (p h : ℕ) (P : K[X][Y]) : Prop :=
@@ -82,15 +82,15 @@ private theorem difference {a b : K[X]} {d : ℕ} (nz : a-b ≠ 0)
   have := hb v
   omega
 
-theorem differential (hp : Bound p h P) (pp : 0 < p) (hf : f.natDegree ≤ 3) :
-    Bound p (h+2) (step p f P) := by
+theorem differential (pq : p ≤ q) (hp : Bound q h P) (pp : 0 < p) (hf : f.natDegree ≤ 3) :
+    Bound q (h+2) (step p f P) := by
   intro i hi
   rw [step_coeff] at hi ⊢
   have e := natDegree_mul_le (p:=f)
     (q:=derivative (P.coeff i) - X^(p-1) * (P.coeff (i+1)*(i+1:K[X])))
   have sub := right_ne_zero_of_mul hi
   have d : (derivative (P.coeff i) - X^(p-1) * (P.coeff (i+1)*(i+1:K[X]))).natDegree +
-      (p*i + 1) ≤ h := by
+      (q*i + 1) ≤ h := by
     apply difference sub
     · intro v
       have pos : (P.coeff i).natDegree ≠ 0 := fun l => v (derivative_of_natDegree_zero l)

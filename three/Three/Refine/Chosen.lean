@@ -16,14 +16,14 @@ open Ambient Threshold Volume Volume.Two
 
 def s : Scale :=
   ⟨⟨6,6/912,by norm_num,by norm_num⟩,e/38,by have := e_pos; positivity⟩
-def D : ℕ := 38 * 4194304 * 912
+def D : ℕ := 38 * 1483000 * 912
 def F : ℝ := factor 459 D
 def m : ℕ := size 459 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^2794 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^362 := by
+theorem A_upper : s.base.A ≤ 2^367 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s]) Rule.scale_big
 
@@ -31,7 +31,7 @@ theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,e]
 theorem width : s.base.N = 1/912 := by norm_num [s,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^362*s.base.N := by
+theorem N_lower : 1 ≤ 2^367*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 

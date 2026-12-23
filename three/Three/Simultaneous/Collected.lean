@@ -25,8 +25,8 @@ variable {E : Tests R} {D : R} {m : ℕ}
 
 omit [Fact p.Prime] in
 theorem high_product {A B Z : R} (ha : Reserve E D m (166*p) p A)
-    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (48664*p) Z)
-    (le : i ≤ 500) : Reserve E D m (131664*p) (500*p) (Z * A^(500-i) * B^i) := by
+    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (48216*p) Z)
+    (le : i ≤ 500) : Reserve E D m (131216*p) (500*p) (Z * A^(500-i) * B^i) := by
   have h := ((Reserve.small (E:=E) (D:=D) (m:=m) hz).mul (ha.pow (500-i))).mul (hb.pow i)
   rw [Nat.zero_add,← Nat.add_mul,Nat.sub_add_cancel le,Nat.add_assoc,← Nat.add_mul,
     Nat.sub_add_cancel le,← Nat.mul_assoc,← Nat.add_mul] at h
@@ -36,12 +36,12 @@ theorem simultaneous [IsDomain R] [CharP R p] (nz : lo s ≠ 0)
     (base : ∀ z, E.deg.le 0 (f z))
     (hs : E.deg.le 1 (lo s)) (hs' : E.deg.le p (hi s))
     (hy : E.deg.le 1 (lo y₀)) (hy' : E.deg.le p (hi y₀))
-    (ok : CanClear p (48520*p) P)
-    (rep : Expansion p (869*p) 500 (Cubic.first K p) (Cubic.second K p) P)
+    (ok : CanClear p (48085*p) P)
+    (rep : Expansion p (861*p) 500 (Cubic.first K p) (Cubic.second K p) P)
     (ha : Reserve E D m (166*p) p (top₀ s y₀))
     (hb : Reserve E D m (166*p) p (top₁ s y₀))
     (size : E.deg.le m D) (extract : Pieces E (p*m) p (D^p)) :
-    Pieces E (131664*p) (499*p) (lo s^(83144*p) * body (48520*p) f s y₀ P) := by
+    Pieces E (131216*p) (499*p) (lo s^(83131*p) * body (48085*p) f s y₀ P) := by
   obtain ⟨T,t,u⟩ := common f nz y₀ ok rep
   rw [u]
   apply Pieces.sum
