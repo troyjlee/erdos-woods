@@ -59,7 +59,7 @@ theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by
   rw [dust, radius, Sc.w109547, inv_pow, ←one_div (s.lam ^ 6), ←one_div (s.lam * v594492 s)]
   field_simp
   have a := h.absorb (show (20:ℝ) ≤ v594492 s by linarith only [h.big])
-    (show 49 < 159 by decide)
+    (show 49 < 109 by decide)
   nlinarith only [a, h.scale, sq_nonneg (s.lam-1)]
 
 theorem bad_sample : (samples s : ℝ) * s.w109547 12 ≤ dust s := by

@@ -1,0 +1,157 @@
+import Three.Residue.Reserve
+import Three.Residue.Mesh
+import P.M98400
+import P.M99878
+
+/-!
+# Maintaining a joint potential under interpolation
+
+The measurements at surviving primes are centered at the end of
+every step. This leaves their angular tests unchanged and does not
+increase their distances to the centered rational point.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+noncomputable section
+namespace ErdosWoods.Three.Residue
+open w439130 w357961 w357961.w080701 w903466
+open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
+open scoped NNReal BigOperators
+open w439130.E.w999802
+open private w439130.E.w999802.w594794 from P.M30647
+
+variable [v080436] {A : v746865} {d : v622112 A}
+  {s : Sc} {𝒮 : w181769.w889322 A 2 10 s}
+
+theorem Window.extra_mesh (hs : Window s) : 16 ≤ mesh s :=
+  (show 16 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ hs.one (by decide))
+
+theorem Window.cost_sum (hs : Window s) {c : ℝ} (hc : c ≤ 7) :
+    c + 129/(mesh s)^2 ≤ 8 := by
+  have h : 129/(mesh s)^2 ≤ 1 := (div_le_one (pow_pos hs.mesh_pos 2)).2
+    (by nlinarith only [hs.extra_mesh])
+  linarith only [hc,h]
+
+theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
+  have hl : 768 ≤ s.lam := by linarith only [hs.big,hs.tl]
+  have l := hs.positive
+  have ll := hs.mesh_large
+  have ht : 2 ≤ s.lam * mesh s := by nlinarith only [hl,ll]
+  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J := by
+    rw [mul_pow]
+    exact (mul_le_mul hl (mul_le_mul_of_nonneg_left hs.mesh_small (sq_nonneg _))
+      (by positivity) l.le).trans (by convert hs.four using 1; ring)
+  have h := w439130.E.w999802.w594794 (s:=⟨s.J,s.lam*mesh s⟩) ht hb
+  simpa only [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le, Real.coe_toNNReal _
+    (show 0 ≤ s.lam * mesh s by linarith only [ht])] using h
+
+theorem center_dist (𝒮 : w181769.w889322 A 2 10 s)
+    (p : w353565 10 s.J) (u : A.M.F) (v : (𝒮 p).W.M.F) :
+    dist (A.w420401 p.1 u.w219048) ((𝒮 p).v133105 v.w219048) ≤
+      dist (A.w420401 p.1 u) ((𝒮 p).v133105 v) := by
+  have eq : (𝒮 p).v133105 v.w219048 = ((𝒮 p).v133105 v).w219048 := by
+    rw [w560912.w219048,w560912.w219048,((𝒮 p).w839020 v).1]
+    rfl
+  rw [eq,Lift.w767305]
+  exact w560912.w473092 (L := (A.res p.1).M.Sub Unit) (A.res p.1).mass _ _
+
+theorem center_action (𝒮 : w181769.w889322 A 2 10 s)
+    (p : w353565 10 s.J) {I : Finset v642603} {v : (𝒮 p).W.M.F}
+    (h : v050344 (w886509 I) v) : v050344 (w886509 I) v.w219048 := by
+  intro g hg
+  unfold w560912.w219048
+  change (g • v).v933416 _ = _
+  rw [h g hg]
+
+theorem center_local (T : Towers 𝒮) (p : w353565 10 s.J) {I : Finset v642603}
+    {c : v887503 2 (size 2 s)} {δ : ℝ} {v : (𝒮 p).W.M.F}
+    (h : w652623 (T.low p) c I δ v) : w652623 (T.low p) c I δ v.w219048 := by
+  intro E hE hI
+  unfold w560912.w219048
+  rw [w903466.w661912 _ (v.v933416 _), w560912.w861523,
+    w903466.w661912 _ (v.v933416 _), w560912.w861523, w560912.w600814,
+    w903466.w661912 v,w903466.w661912 v]
+  exact h E hE hI
+
+def ledger (d : v622112 A) (𝒮 : w181769.w889322 A 2 10 s)
+    (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F) (Z : Finset (w353565 10 s.J)) :=
+  balance d (fun p : w353565 10 s.J => p.1) (fun p => (𝒮 p).v133105 (uo p))
+    Z (chargeRate s) (mesh s) u
+
+structure Tally (d : v622112 A) (T : Towers 𝒮) (c : v887503 2 (size 2 s))
+    (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F)
+    (R ς δ a : ℝ) : Prop where
+  rat : IsRat d u R (credit s)
+  mem : ∀ i < 2, c.name i ∈ I
+  fix : ∀ p, v050344 (w886509 I) (uo p)
+  centered : ∀ p, (uo p).v463997 = 0
+  small : ∃ Z : Finset (w353565 10 s.J), w953472 ς (fun p => p ∈ Z) ∧
+    (∀ p ∈ Z, w652623 (T.low p) c I δ (uo p)) ∧ ledger d 𝒮 u uo Z ≤ a * countSites s
+
+
+variable {T : Towers 𝒮} {c : v887503 2 (size 2 s)} {I : Finset v642603}
+    {R ς δ a : ℝ} {u : A.M.F} {uo : ∀ p, (𝒮 p).W.M.F}
+    {Z : Finset (w353565 10 s.J)}
+
+theorem Window.bill_bound (hs : Window s)
+    (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) : d.D u ≤ credit s := by
+  apply hs.rate_bound
+  exact (le_add_of_nonneg_right
+    (Finset.sum_nonneg (s:=Z) fun _ _ => (score_pos _ _).le)).trans
+      (bill.trans (mul_le_mul_of_nonneg_right ha hs.sites_pos.le))
+
+omit [v080436] in
+private theorem balance_hit {ι : Type} (P : ι → Nat.Primes)
+    (y : ∀ i, (A.res (P i)).M.F) (S : Finset ι) {β L N : ℝ} (hβ : 0 ≤ β) (hN : 0 < N)
+    (fin : A.w152852 u) (hb : balance d P y S β L u ≤ a * N) (ha : a ≤ 8) :
+    ∀ i ∈ S, score L (dist (A.w420401 (P i) u) (y i)) ≤ 8*N := by
+  intro i hi
+  have h := Finset.single_le_sum (f := fun j => score L (dist (A.w420401 (P j) u) (y j)))
+    (fun j _ => (score_pos _ _).le) hi
+  unfold balance at hb
+  linarith only [h,hb,mul_le_mul_of_nonneg_right ha hN.le,mul_nonneg hβ (d.w285291 fin)]
+
+theorem Window.close_site (hs : Window s) (fin : A.w152852 u)
+    (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) :
+    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s := by
+  intro p hp
+  exact hs.score_bound <| balance_hit (fun p : w353565 10 s.J => p.1)
+    (fun p => (𝒮 p).v133105 (uo p)) Z hs.rate_pos.le hs.sites_pos fin bill ha p hp
+
+theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a ≤ 8) :
+    At d T c I u uo R (credit s) ς (depth s) δ := by
+  obtain ⟨Z,hZ,stable,bill⟩ := st.small
+  exact ⟨st.rat,st.mem,st.fix,hZ.mono le_rfl fun p hp =>
+    ⟨hs.close_site st.rat.fin bill ha p hp,stable p hp⟩⟩
+
+def Interpolates (d : v622112 A) (𝒮 : w181769.w889322 A 2 10 s)
+    (v : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F) (Z : Finset (w353565 10 s.J)) (a : ℝ) :=
+  ∀ (u' : A.M.F) (uo' : ∀ p, (𝒮 p).W.M.F) (Z' : Finset (w353565 10 s.J)), Z' ⊆ Z →
+    (∀ p ∈ Z', dist (A.w420401 p.1 u') ((𝒮 p).v133105 (uo' p)) ≤
+      dist (A.w420401 p.1 v) ((𝒮 p).v133105 (uo p)) + 1/mesh s) →
+    d.D u' ≤ d.D v + energyFee s →
+    ledger d 𝒮 u' uo' Z' ≤ (a + 129/(mesh s)^2)*countSites s
+
+theorem Window.bootstrap {c : v887503 2 (w439130.E.w999802.size 2 s)} (hs : Window s) (st : Tally d T c I u uo R ς δ a)
+    (ha : a ≤ 7) (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) :
+    ∃ v, A.w152852 v ∧ w322661 v 1 (R+2) ∧ d.D v ≤ credit s ∧
+      dist v u ≤ 2 ∧ |v.v463997| ≤ 2 ∧ Interpolates d 𝒮 v uo Z a := by
+  obtain ⟨v,fv,grid,near,mean,b⟩ := balanced_round d (fun p : w353565 10 s.J => p.1)
+    (fun p => (𝒮 p).v133105 (uo p)) Z (chargeRate s) (mesh s) st.rat
+    (fun p => ((𝒮 p).w839020 _).1.trans (st.centered _)) hs.mesh_large
+  have bound : Interpolates d 𝒮 v uo Z a := by
+    intro u' uo' Z' hZ' hnear hD
+    exact balance_le d (fun p : w353565 10 s.J => p.1)
+      (fun p => (𝒮 p).v133105 (uo p)) Z (chargeRate s) (mesh s)
+      (y' := fun p => (𝒮 p).v133105 (uo' p)) hs.rate_pos.le hs.mesh_pos
+      st.rat.fin bill (by linarith only [ha]) b hZ' hnear hD hs.rate_cost hs.sites_pos.le
+  refine ⟨v,fv,grid,hs.bill_bound (bound v uo Z (Finset.Subset.refl _) ?_ ?_)
+      (hs.cost_sum ha),near,mean,bound⟩
+  · exact fun p _ => le_add_of_nonneg_right (one_div_nonneg.mpr hs.mesh_pos.le)
+  · unfold energyFee
+    have := hs.positive
+    have := hs.pos
+    exact le_add_of_nonneg_right (by positivity)
+
+end ErdosWoods.Three.Residue

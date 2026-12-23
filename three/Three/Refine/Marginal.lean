@@ -37,7 +37,7 @@ private abbrev marginal (σ : ℝ) (β : Labels) : Measure (ℝ × ℝ) :=
   (gaussianReal 0 v).prod (gaussianReal 0 v)
 
 private theorem single {P : w478944} {σ : ℝ} (hp : 0 < σ) (hd : 2400000 ≤ P.Δ)
-    (b : 8*P.Δ ≤ P.N) (c : 24*P.N ≤ σ) (d : 3*σ ≤ P.A) (hr : 2*P.Δ ≤ P.R)
+    (b : 16*P.Δ ≤ P.N) (c : 12*P.N ≤ σ) (d : 3*σ ≤ P.A) (hr : 2*P.Δ ≤ P.R)
     (τ F : Labels → ℝ) (β : Labels) (hk : τ β ≤ P.N+1)
     (h : 2*P.A*(P.Δ+6+τ β)+(2*P.Δ)^2 ≤
         2*((w957165 depth β+1:ℝ)*σ^2)*(F β-1/100000)) :
@@ -59,7 +59,7 @@ private theorem single {P : w478944} {σ : ℝ} (hp : 0 < σ) (hd : 2400000 ≤ 
       (w558828 hv' (R := P.R) (by linarith only [hd]) (by linarith only [b,c,d,hd]) hr)
 
 theorem transported {P : w478944} {σ : ℝ} (hp : 0 < σ) (hd : 2400000 ≤ P.Δ)
-    (b : 8*P.Δ ≤ P.N) (c : 24*P.N ≤ σ) (d : 3*σ ≤ P.A) (hr : 2*P.Δ ≤ P.R)
+    (b : 16*P.Δ ≤ P.N) (c : 12*P.N ≤ σ) (d : 3*σ ≤ P.A) (hr : 2*P.Δ ≤ P.R)
     (τ F : Labels → ℝ) (hk : ∀ β, τ β ≤ P.N+1)
     (h : ∀ β, 2*P.A*(P.Δ+6+τ β)+(2*P.Δ)^2 ≤
         2*((w957165 depth β+1:ℝ)*σ^2)*(F β-1/100000))

@@ -30,8 +30,21 @@ def DepthTail : Prop := EveryChart fun p _ _ _ _ dep n a _ σ _ S _ P =>
       P.y ω β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Icc P.Δ (2 * P.Δ + 6)}) +
     (w733344 (w957165 dep) (σ ^ 2)).real {ω | ∃ β', P.R ≤ (ω β').2} + 1 / (2 * σ)
 
-theorem depth_tail : Bounds → w093435 → DepthTail := by
-  intro scale len p _ ι _ _ dep n a e σ width₀ S I β hβ r δ hr width gap
+/-- Any one-coordinate tail estimate can be substituted in the kernel bound. -/
+def PricedTail : Prop := EveryChart fun p _ _ _ _ dep n a _ σ _ S _ P =>
+  ∀ (I : Finset (v973332 dep)), ∀ β ∉ I, ∀ r δ : ℝ, 0 ≤ r →
+    (β.1.2 + 1) * (r + δ) ≤ (n:ℝ) * a → 4 * P.Δ + P.N + 24 ≤ δ * σ →
+  ∀ τ : ℝ, (∀ E : Set (v080436 (v973332 dep)), ∀ c : ℝ, MeasurableSet E →
+    (∀ ω ∈ E, (ω β).1 + (w957165 dep β * (ω β).1 + (ω β).2) / (w957165 dep β + 1) + r*σ ≤ c) →
+    w553964 (S.X.C.cell E ⊓ S.X.Ξ β c) ≤ τ * S.X.C.ν.real E) →
+  w553964 (S.Z.G.v121055 {t | ∀ β', w614340 p t β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)} ⊓
+           Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥) ≤
+    τ * (w733344 (w957165 dep) (σ ^ 2)).real (P.w682062 ∩ {ω | ∀ β',
+      P.y ω β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Icc P.Δ (2 * P.Δ + 6)}) +
+    (w733344 (w957165 dep) (σ ^ 2)).real {ω | ∃ β', P.R ≤ (ω β').2} + 1 / (2 * σ)
+
+theorem priced_tail : Bounds → w093435 → PricedTail := by
+  intro scale len p _ ι _ _ dep n a e σ width₀ S I β hβ r δ hr width gap τ₀ priced
   set b := Fintype.card (v973332 dep)
   set P := parameters b n a e σ width₀
   obtain ⟨w484094, w262005, -, w124770, -, -, -, -⟩ := scale b n a e σ P S.sizes rfl
@@ -176,7 +189,7 @@ theorem depth_tail : Bounds → w093435 → DepthTail := by
     have w321962 := w168669 w454247
     linarith
   have w274230 : w553964 (w117843 ⊓ S.Z.G.v121055 H) ≤
-      Real.exp (-r ^ 2 / 4) * (w733344 (w957165 dep) (σ ^ 2)).real w277572 + 1 / (4 * σ) := by
+      τ₀ * (w733344 (w957165 dep) (σ ^ 2)).real w277572 + 1 / (4 * σ) := by
     have w815617 : S.Z.G.v121055 H ≤ S.Z.L.lift (S.X.C.cell w277572) := by
       refine S.Z.G.v796781 fun t ht => (S.Z.L.le_lift t).trans (S.Z.L.mono (S.X.C.w872841
         (w621811 _) w396022 (LE.le.eventuallySubset fun ω hω => ⟨hω.1, fun β' => ?_⟩)))
@@ -195,7 +208,7 @@ theorem depth_tail : Bounds → w093435 → DepthTail := by
         (sup_le (inf_le_left.trans (le_sup_left.trans le_sup_left))
           (w601332.trans (le_sup_right.trans le_sup_left)))
     rw [w629957, add_zero] at h₃
-    have h₄ := S.X.tail β w277572 (a₀ + a') (r * σ) w396022 (mul_nonneg (by linarith) hσ.le)
+    have h₄ := priced w277572 (a₀ + a') w396022
       fun ω hω => by
       obtain ⟨w073579, hy⟩ := hω
       have w928946 := hy β
@@ -220,10 +233,6 @@ theorem depth_tail : Bounds → w093435 → DepthTail := by
       rw [ha₀, ha', hA]
       linear_combination p₁ + p₂ + p₃ + lin
     rw [S.X.law] at h₄
-    have w354342 : -(r * σ) ^ 2 / (4 * σ ^ 2) = -r ^ 2 / 4 := by
-      have := hσ.ne'
-      field_simp
-    rw [w354342] at h₄
     have h₅ := w168669 h₁
     have h₆ := w847496 (S₂ ⊓ S.X.v436134 P)
     have h₇ := w168669 (inf_le_left : S₂ ⊓ S.X.M P ≤ S₂)
@@ -243,6 +252,16 @@ theorem depth_tail : Bounds → w093435 → DepthTail := by
   have e₆ := w847496 (W ⊓ w117843 ⊓ Sub.w884235 (S.Z.G.v780494 H) ⊥)
   rw [step₁]
   linarith
+
+theorem depth_tail : Bounds → w093435 → DepthTail := by
+  intro scale len p _ ι _ _ dep n a e σ width₀ S I β hβ r δ hr width gap
+  refine priced_tail scale len p ι dep n a e σ S I β hβ r δ hr width gap _ ?_
+  intro E c hE h
+  have hb : (1:ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
+  obtain ⟨hΔ,hN,_,hσ,_⟩ := scale _ n a e σ _ S.sizes rfl
+  have hp : 0 < σ := by linarith
+  have price := S.X.tail β E c (r*σ) hE (mul_nonneg hr hp.le) h
+  rwa [show -(r*σ)^2/(4*σ^2) = -r^2/4 by field_simp] at price
 
 theorem tails : TailStep := by
   intro scale len p _ ι _ _ dep n a e σ S I β hβ

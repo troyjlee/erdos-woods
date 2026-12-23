@@ -29,7 +29,7 @@ theorem Window.slender_bound [v080436] {s : Sc} (h : Window s) :
 
 theorem Window.slender_floor [v080436] {s : Sc} (h : Window s) :
     v594492 s ^ 6 ≤ slender s * s.lam :=
-  h.slender_room.trans (mul_le_mul_of_nonneg_right
+  (pow_le_pow_right₀ h.one (by decide : 6 ≤ 7)).trans <| h.slender_room.trans (mul_le_mul_of_nonneg_right
     (pow_le_of_le_one h.slender_pos.le h.slender_le (by decide)) h.positive.le)
 
 set_option maxHeartbeats 1800000 in

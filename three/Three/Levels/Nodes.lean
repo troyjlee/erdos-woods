@@ -69,13 +69,13 @@ theorem nodeStep :
       {ρ k H : ℕ}
     {N : Fin k → ℤ} {π' : ℝ} (F : w954849 Z α γ y ρ k N H π') {d : v622112 A} {n : ℕ}
         (S : w361980 d n) (J t : ℝ) (a : σ × Fin n → ℝ≥0) (e p m : ℝ) (s : ℤ × ℤ),
-    w222001 S 160 J t → 20 ≤ t → 20 ≤ J → t ^ 36 ≤ J ^ (1 / 20 : ℝ) →
-    t ^ 184 ≤ J ^ (1 / 4 : ℝ) → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
+    w222001 S 110 J t → 20 ≤ t → 20 ≤ J → t ^ 26 ≤ J ^ (1 / 20 : ℝ) →
+    t ^ 134 ≤ J ^ (1 / 4 : ℝ) → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
     ∑ x, (a x : ℝ) ≤ t ^ 3 → w004246 (fun j => a (α, j)) (fun j => a (γ, j)) →
-    0 < k ∧ (k : ℝ) ≤ t ^ 5 → (H : ℝ) ≤ t ^ 10 → (ρ : ℝ) ≤ t ^ 176 →
+    0 < k ∧ (k : ℝ) ≤ t ^ 5 → (H : ℝ) ≤ t ^ 10 → (ρ : ℝ) ≤ t ^ 126 →
     d.D y ≤ J ^ (3 / 2 : ℝ) → F.v732368 s → ht s ≤ J ^ (3 / 2 : ℝ) →
     F.w247197 S ≤ J ^ (7 / 4 : ℝ) ∧ d.D (F.v368323 s) ≤ J ^ 2 ∧
-        ((k * ρ : ℕ) : ℝ) ≤ t ^ 181 ∧
+        ((k * ρ : ℕ) : ℝ) ≤ t ^ 131 ∧
       w660772 S (w626543 Z α γ s.2 s.1) a ((k : ℝ≥0)⁻¹ • F.v368323 s) (e + 1 + S.lam *
           √(n / k))
           (p - π') (m + J ^ 5) := by
@@ -88,17 +88,17 @@ theorem nodeStep :
   have hu0 : 0 ≤ u := Real.rpow_nonneg w632629 _
   have w462571 (j : ℕ) : J ^ ((j : ℝ) / 20) = u ^ j := w309428 w632629 j
   have w149917 : J = u ^ 20 := by rw [← w462571]; norm_num
-  have w654578 (j : ℕ) (hj : j ≤ 36) : t ^ j ≤ u := (pow_le_pow_right₀ w038255 hj).trans htu
+  have w654578 (j : ℕ) (hj : j ≤ 26) : t ^ j ≤ u := (pow_le_pow_right₀ w038255 hj).trans htu
   have w814052 : (20 : ℝ) ≤ u := by linarith [w654578 1 (by decide), pow_one t]
   have w513829 : u ≤ J := by rw [w149917]; exact le_self_pow₀ (by linarith) (by norm_num)
   have hku : (k : ℝ) ≤ u := w666504.trans (w654578 5 (by norm_num))
   have w774246 : (H : ℝ) ≤ u := hH.trans (w654578 10 (by norm_num))
-  have kp : (k : ℝ) * ρ ≤ t ^ 181 := calc
-    _ ≤ t ^ 5 * t ^ 176 := by gcongr
+  have kp : (k : ℝ) * ρ ≤ t ^ 131 := calc
+    _ ≤ t ^ 5 * t ^ 126 := by gcongr
     _ = _ := by rw [← pow_add]
   have kps : 2 * ((k : ℝ) * ρ) ≤ u ^ 5 := calc
-    _ ≤ t * t ^ 181 := mul_le_mul (by linarith only [w579674]) kp (by positivity) (by positivity)
-    _ ≤ t ^ 184 := by rw [← pow_succ']; exact pow_le_pow_right₀ w038255 (by decide)
+    _ ≤ t * t ^ 131 := mul_le_mul (by linarith only [w579674]) kp (by positivity) (by positivity)
+    _ ≤ t ^ 134 := by rw [← pow_succ']; exact pow_le_pow_right₀ w038255 (by decide)
     _ ≤ J ^ (1 / 4 : ℝ) := htp
     _ = u ^ 5 := by rw [← w462571]; norm_num
   have w615223 : (k : ℝ) * ρ ≤ u ^ 5 :=

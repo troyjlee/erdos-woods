@@ -4,7 +4,7 @@ import Three.Residue.Addition
 /-!
 # Budget for the two amplification steps
 
-At b=160 the critical inequality is λ ≥ t⁶/ε³ for
+At b=110 the critical inequality is λ ≥ t⁷/ε² for
 ε=δ¹⁰/(10²⁴t). The width condition in `SizesAt` covers the
 remaining scalar factor in that inequality.
 -/
@@ -25,23 +25,23 @@ theorem slender_pos : 0 < slender s := by
   unfold slender
   positivity
 
-theorem slender_room : v594492 s ^ 6 ≤ slender s ^ 3 * s.lam := by
+theorem slender_room : v594492 s ^ 7 ≤ slender s ^ 2 * s.lam := by
   have p := h.pos
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
-  rw [←div_le_iff₀' (pow_pos h.slender_pos 3)]
+  rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 132 * cycles s ^ 60 * v594492 s ^ 159 := by
+    _ = 10 ^ 88 * cycles s ^ 40 * v594492 s ^ 109 := by
       rw [slender, accuracy]
       field_simp
       ring
-    _ ≤ v594492 s ^ 160 / 2 := by
-      have hz : 2 * 10 ^ 132 * cycles s ^ 60 ≤ v594492 s := by
+    _ ≤ v594492 s ^ 110 / 2 := by
+      have hz : 2 * 10 ^ 88 * cycles s ^ 40 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 132 * cycles s ^ 60 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * 10 ^ 88 * cycles s ^ 40 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
-      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 159]
-      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 159) using 1
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 109]
+      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 109) using 1
       ring
     _ ≤ s.lam := h.lower
 

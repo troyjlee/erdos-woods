@@ -73,7 +73,7 @@ theorem boost_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     le_of_mul_le_mul_left (by unfold width at w; linarith only [w]) h.positive
   have l : 0 ≤ (rho s : ℝ) * boost s ^ k * v594492 s ^ 2 :=
     mul_nonneg (mul_nonneg (rho s).2 (pow_nonneg (zero_le_one.trans h.boost_one) _)) (sq_nonneg _)
-  linarith only [q,l,r,h.room (show 23 ≤ 159 by decide)]
+  linarith only [q,l,r,h.room (show 23 ≤ 109 by decide)]
 
 end Window
 end ErdosWoods.Three.Residue

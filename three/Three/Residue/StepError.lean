@@ -19,7 +19,7 @@ open w439130.E.w999802
 open private w439130.E.w999802.w264680 from P.M79209
 
 theorem step_error {P Θ ε ρ t l σ e d : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 202 * ρ ≤ Θ)
-    (hε : 0 < ε) (w911673 : t ^ 6 ≤ ε ^ 3 * l) (w732630 : 0 ≤ σ) (hσ1 : σ ≤ 1) (w042606 : σ ^ 2 = t * ε) (hP : 1 ≤ P)
+    (hε : 0 < ε) (w911673 : t ^ 7 ≤ ε ^ 2 * l) (w732630 : 0 ≤ σ) (hσ1 : σ ≤ 1) (w042606 : σ ^ 2 = t * ε) (hP : 1 ≤ P)
     (hl : 40 * ρ * P * t ^ 2 ≤ l) (he : e = P * ε * l) (hd : d = P * σ * l) :
     30 ≤ e ∧
     9 * P * ε + 9 * P * ε + (2 * (9 * P * ε) + l⁻¹ ^ 1) + (2 * (9 * P * ε) + l⁻¹ ^ 1 + 3 * l⁻¹ ^ 1) ≤
@@ -44,10 +44,10 @@ theorem step_error {P Θ ε ρ t l σ e d : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 �
   have hA : 1 ≤ ρ * P := one_le_mul_of_one_le_of_one_le hρ hP
   have w239942 : 1 ≤ l := by linarith
   have w308160 : 0 ≤ l := by linarith
-  have w208376 : ε ^ 3 ≤ ε := by
+  have w208376 : ε ^ 2 ≤ ε := by
     have : ε ^ 2 ≤ 1 := by nlinarith
     nlinarith
-  have w007199 : t ^ 6 ≤ ε * l := w911673.trans (mul_le_mul_of_nonneg_right w208376 w308160)
+  have w007199 : t ^ 6 ≤ ε * l := (pow_le_pow_right₀ w038255 (by decide : 6 ≤ 7)).trans (w911673.trans (mul_le_mul_of_nonneg_right w208376 w308160))
   have w046116 : 10 ^ 6 ≤ t ^ 6 := le_trans ht (le_self_pow₀ w038255 (by norm_num))
   have w602220 : ε * l ≤ P * (ε * l) := le_mul_of_one_le_left (by linarith) hP
   subst he hd

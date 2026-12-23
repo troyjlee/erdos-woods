@@ -1,18 +1,13 @@
-import Three.Refine.WideCharges
+import Three.Refine.NormalCharges
 import Three.Volume.Paper
 
 /-!
-# The local law with the wider aperture
-
-The common comparison gives the same upper test. For the lower
-test, substitute the cost for ordered shifts instead of the
-uniform charge for all twenty-two coordinates.
--/
+# The local law for exact residual variances -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 noncomputable section
-namespace ErdosWoods.Three.Refine.Wide
+namespace ErdosWoods.Three.Refine.Normal
 open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
@@ -29,9 +24,9 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   · norm_num [P,parameters,s,apertures,radius,W]
     ring
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
-  · intro p _ hp Ω Y π E hd Z
+  · intro p _ hp Ω Y hx π E hd Z
     let S : Chart p depth 2 a e σ apertures := ⟨coordinates,hs,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
-    exact ⟨tests.1 p Axis depth 2 a e σ S, tests.2 p Axis depth 2 a e σ S _ (retains hσ S)⟩
+    exact ⟨tests.1 p Axis depth 2 a e σ S, tests.2 p Axis depth 2 a e σ S _ (retains hσ S hx)⟩
 
 theorem inputs : Inputs s F m :=
   box_inputs gaussian_cost (by decide +kernel : 0 < D) rfl mass N_lower m_lower good
@@ -49,4 +44,4 @@ theorem arithmetic {J₀ Q : ℕ}
   transfer (T:=Rule.table) (start:=Rule.start) (s:=s) (k:=Bridge.scale) rfl
     (by decide +kernel) e_pos.le e_small nonneg N_upper km low high law cmp
 
-end ErdosWoods.Three.Refine.Wide
+end ErdosWoods.Three.Refine.Normal

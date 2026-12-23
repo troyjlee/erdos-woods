@@ -115,7 +115,7 @@ theorem increment :
   have ht := h.pos
   have hl := h.positive
   have l : 2 * (cutoff s + 1) ≤ s.lam := by
-    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 159)
+    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 109)
     rw [pow_one] at a
     linarith only [h.base.2.1,a,h.one]
   have y := mul_le_mul h.cost.2 l (by linarith only [h.base.1]) hl.le

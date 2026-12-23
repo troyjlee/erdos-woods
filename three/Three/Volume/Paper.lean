@@ -52,7 +52,7 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   · norm_num [P,parameters,s,b,coordinate_count,radius,lengthScale]
     ring
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
-  · intro p _ hp Ω Y π E hd Z
+  · intro p _ hp Ω Y _ π E hd Z
     let S : Two.Chart p depth 2 4 e σ := ⟨coordinates,hs.geometryOnly,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
     have kept := retain bounds (gaussian bounds) (tails bounds w923424)
       p Axis depth 2 4 e σ S hs.tail.2

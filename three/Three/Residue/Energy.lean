@@ -1,4 +1,4 @@
-import Three.Residue.Amplification
+import Three.Residue.Harness
 import Three.Residue.Reduction
 import P.M98521
 
@@ -8,7 +8,8 @@ import P.M98521
 Adapted from the fixed-prime and rational-box argument in
 Project 11 (P.M46881). The logarithmic error and bad-prime
 counts need only λ⁴ ≤ J. We evaluate the interpolation charge
-as λ³t⁶ instead of replacing the last t power by λ.
+as λ³t⁶⁰, allowing a larger interpolation order while using
+the joint potential to bound the cost of the iteration.
 -/
 
 set_option autoImplicit false
@@ -32,33 +33,31 @@ open private w439130.E.w999802.w282232.w871998 from P.M46881
 open private w439130.E.w999802.w282232.w134043 from P.M46881
 open private w439130.E.w999802.w282232.w685912 from P.M46881
 
-def energyFee [v080436] (s : Sc) : ℝ := s.lam ^ 3 * v594492 s ^ 6
-
 private theorem energy_fee {C t l k R₀ X : ℝ} (C0 : 0 ≤ C) (hC : 198 * C ≤ t)
     (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l)
-    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
+    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 54) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
     (hX : Real.log X ≤ 11 * t) :
-    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 6) := by
+    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 60) := by
   have t0 : 0 ≤ t := by linarith
   have w702372 : 0 ≤ l := le_trans (by positivity) w344057
   calc
     _ ≤ C * (k * R₀) ^ 2 * (11 * t) := mul_le_mul_of_nonneg_left hX (by positivity)
     _ = k * (11 * C * (k * R₀ ^ 2 * t)) := by ring
-    _ ≤ k * (11 * C * ((2 * l) * (3 * l * t ^ 2) ^ 2 * t)) := by
+    _ ≤ k * (11 * C * ((2 * l * t ^ 54) * (3 * l * t ^ 2) ^ 2 * t)) := by
       gcongr
-    _ = k * ((198 * C) * (l ^ 3 * t ^ 5)) := by ring
-    _ ≤ k * (t * (l ^ 3 * t ^ 5)) := by gcongr
+    _ = k * ((198 * C) * (l ^ 3 * t ^ 59)) := by ring
+    _ ≤ k * (t * (l ^ 3 * t ^ 59)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 4 ≤ J)
-    (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 56 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 4 ≤ J)
+    (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 54) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have t0 : 0 ≤ t := by linarith
   have w702372 : 0 ≤ l := by linarith
-  have t2 : t ^ 2 ≤ l := le_trans (pow_le_pow_right₀ t1 (by norm_num)) w344057
+  have t2 : t ^ 56 ≤ l := le_trans (pow_le_pow_right₀ t1 (by norm_num)) w344057
   have w942730 : k * R₀ ≤ 6 * l ^ 3 := by
-    calc k * R₀ ≤ (2 * l) * (3 * l * t ^ 2) := mul_le_mul hk hR w669257 (by positivity)
-      _ = 6 * l ^ 2 * t ^ 2 := by ring
+    calc k * R₀ ≤ (2 * l * t ^ 54) * (3 * l * t ^ 2) := mul_le_mul hk hR w669257 (by positivity)
+      _ = 6 * l ^ 2 * t ^ 56 := by ring
       _ ≤ 6 * l ^ 2 * l := by gcongr
       _ = 6 * l ^ 3 := by ring
   have w285968 : 108 * l ^ 3 ≤ J := by
@@ -85,23 +84,24 @@ private theorem w690882 {t l J N : ℝ} (w344057 : t ≤ l) (w568345 : 10 ^ 6 �
     _ ≤ J ^ 9 := pow_le_pow_left₀ w702372.le ((le_self_pow₀ (by linarith) (by decide)).trans w446294) _
     _ ≤ N := hN
 
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 3800000 in
 theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
-    {uo : ∀ p, (𝒮 p).W.M.F} {R B ς e δ : ℝ} : At d T c I u uo R B ς e δ →
-    R ≤ 2 * s.lam * v594492 s ^ 2 → B ≤ s.J → w225675 u ≤ 3 / 2 * s.lam * v594492 s → c.name 2 ∉ I → ∀ i : Fin 2,
+    {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
+    R ≤ 2 * s.lam * v594492 s ^ 2 → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * v594492 s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
-    At d T c (insert (c.name 2) I) u' w115439 (R + 4) (B + energyFee s) (ς + 2 * s.w109547 3) (e + 5) (δ + 2) ∧
+    Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/mesh s) (a + 129/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * v594492 s ^ 2 ∧
-    w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * e + 5 := by
-  intro st hR hB hu hn i
+    w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * depth s + 5 := by
+  intro st hR ha hu hn i
+  let e := depth s
   classical
   have w085638 : w462640 := w907149
-  have w796676 : w548929 := w156080 (w047168 w919462 w856468 w203391) w374683
+  have w796676 : LongStep (mesh s) := long_step hs.mesh_pos
   have w240261 := hs.step_size
   have w673434 := hs.big
-  have w344057 := hs.room (show 57 ≤ 159 by decide)
+  have w344057 := hs.room (show 57 ≤ 109 by decide)
   have w446294 := hs.four
   have w479897 := hs.size.logJ
   have hC : 198 * (2000:ℝ) ≤ v594492 s := by linarith only [hs.big]
@@ -125,17 +125,34 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     exact this.trans w153494
   have w236583 : s.J ≤ s.J ^ 10 := le_self_pow₀ w585370 (by norm_num)
   have w669257 : 0 ≤ R := v155653.IsRat.w046131 st.rat
-  obtain ⟨w, w745500, w848202, w125640, w598256, w352493⟩ := st.rat.v189190 hA one_pos (R' := R + 2) (by linarith only [])
+  obtain ⟨T₀,selected,stable,bill⟩ := st.small
+  obtain ⟨w,w745500,w848202,hw,w598256,w352493,avg⟩ := hs.bootstrap st ha bill
+  let B := d.D w
+  have hB : B ≤ s.J := hw.trans hs.credit_bound
+  have w125640 : d.D w ≤ B := le_rfl
   obtain ⟨R₀, hR₀⟩ : ∃ R₀ : ℕ, R₀ = ⌊R + 2⌋₊ := ⟨_, rfl⟩
   have w422126 : w904492.w327685 w R₀ := hR₀ ▸ w439130.E.w999802.w282232.w303328 (by linarith only [w669257]) w848202
   have w314851 : (R₀ : ℝ) ≤ R + 2 := hR₀ ▸ Nat.floor_le (by linarith only [w669257])
   set g := (c.box i).g
   have w501155 : ∀ t, w904492.w327685 (g t • w) R₀ := fun t =>
     w438137.1 ((w840213 (g t) (δ := 1)).2 (w438137.2 w422126))
-  set k := ⌈s.lam⌉₊ with hk
+  set k := ⌈s.lam * mesh s⌉₊ with hk
   set m' := ⌈8 * s.J ^ 10 / k⌉₊ with hm'
-  have w794563 : s.lam ≤ k := Nat.le_ceil _
-  have hku : (k : ℝ) ≤ 2 * s.lam := (Nat.ceil_lt_add_one w702372.le).le.trans (by linarith only [l1])
+  have hlk' : s.lam * mesh s ≤ k := Nat.le_ceil _
+  have w794563 : s.lam ≤ k :=
+    (le_mul_of_one_le_right w702372.le (by linarith only [hs.mesh_large])).trans hlk'
+  have hm := hs.mesh_pos
+  have hmul : 1 ≤ s.lam * mesh s := one_le_mul_of_one_le_of_one_le l1 (by linarith only [hs.mesh_large])
+  have hku : (k : ℝ) ≤ 2 * s.lam * mesh s :=
+    (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * mesh s)).le.trans (by linarith only [hmul])
+  have hkj : (k : ℝ) ≤ s.J := hku.trans (by
+    refine le_trans (mul_le_mul_of_nonneg_left hs.mesh_bound (by positivity)) ?_
+    have : 2 * s.lam * s.lam ≤ s.lam ^ 4 := by
+      calc
+        _ ≤ s.lam * s.lam * s.lam := by gcongr; linarith only [w568345]
+        _ = s.lam ^ 3 := by ring
+        _ ≤ _ := pow_le_pow_right₀ l1 (by decide)
+    exact this.trans w153494)
   have w450000 : 0 < k := by exact_mod_cast w702372.trans_le w794563
   have w815056 : 8 * s.J ^ 10 ≤ (k : ℝ) * m' := by
     have := Nat.le_ceil (8 * s.J ^ 10 / k)
@@ -146,7 +163,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     rw [← hm'] at this
     have h1 : (k : ℝ) * m' ≤ k * (8 * s.J ^ 10 / k + 1) := by gcongr
     rw [mul_add, mul_div_cancel₀ _ (by positivity), mul_one] at h1
-    have : (k : ℝ) ≤ s.J ^ 10 := hku.trans (hJ2.trans w236583)
+    have : (k : ℝ) ≤ s.J ^ 10 := hkj.trans w236583
     linarith only [h1, this]
   have m0 : 0 < m' := by
     rcases Nat.eq_zero_or_pos m' with h | h
@@ -172,7 +189,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     show (((k * m' : ℕ)) : ℝ) ≤ _
     push_cast
     exact w457787
-  have hX := w216896 t1 w954714 w568345 w153494 hH (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891
+  have hX := w216896 t1 (hs.room (show 56 ≤ 109 by decide)) w568345 w153494 hH (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
     energy_fee C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
@@ -184,10 +201,10 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   set y := (k : ℝ≥0)⁻¹ • Z.v892529 (v385319 (0, 1)) with hy
   have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
-    calc (k : ℝ) * R₀ ≤ (2 * s.lam) * (3 * s.lam * v594492 s ^ 2) :=
+    calc (k : ℝ) * R₀ ≤ (2 * s.lam * v594492 s ^ 54) * (3 * s.lam * v594492 s ^ 2) :=
           mul_le_mul hku w870891 (Nat.cast_nonneg _) (by positivity)
-      _ = 6 * s.lam ^ 2 * v594492 s ^ 2 := by ring
-      _ = (6 * v594492 s ^ 2) * s.lam ^ 2 := by ring
+      _ = 6 * s.lam ^ 2 * v594492 s ^ 56 := by ring
+      _ = (6 * v594492 s ^ 56) * s.lam ^ 2 := by ring
       _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right
         (hs.absorb (by linarith only [hs.big]) (by decide)) (sq_nonneg _)
       _ = s.lam ^ 3 := by ring
@@ -200,13 +217,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     have := Finset.sum_le_card_nsmul Finset.univ (fun a => d.D (Z.z a)) B fun a _ => hle a
     rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     calc ∑ a, d.D (Z.z a) ≤ k * B := this
-      _ ≤ (2 * s.lam) * s.J := by
-          rcases le_total 0 B with hB0 | hB0
-          · exact mul_le_mul hku hB hB0 (by positivity)
-          · have h1 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg k : (0 : ℝ) ≤ k) hB0
-            have h2 : 0 ≤ 2 * s.lam * s.J := by positivity
-            linarith only [h1, h2]
-      _ ≤ s.J * s.J := by gcongr
+      _ ≤ s.J * s.J := mul_le_mul hkj hB (d.w285291 w745500) (by positivity)
       _ = s.J ^ 2 := by ring
       _ ≤ s.J ^ 4 := pow_le_pow_right₀ w585370 (by norm_num)
   have w423081 := hs.reduction hA Z w181890 w700731 w881833
@@ -220,11 +231,28 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     w690882 w562294 w568345 w153494 w479897 w683593
   have w605118 := w439130.E.w999802.w282232.w275205 (C₀ := 10) (J := s.J) w296646 (fun a => (w573381 a).1) w087302 w685533
     (by unfold Sc.w109547; exact pow_nonneg (inv_nonneg.2 w702372.le) _)
-  have good := (st.good.v873474 w423081).v873474 w605118
+  have good := (selected.v873474 w423081).v873474 w605118
   have hε : ς + s.w109547 5 + (k * k + k) * s.w109547 7 ≤ ς + 2 * s.w109547 3 := by
-    have := w439130.E.w999802.w282232.w134043 w568345 (Nat.cast_nonneg k) hku
+    have h1 : (k:ℝ) * k ≤ 4 * s.lam^3 := by
+      calc
+        _ ≤ (2 * s.lam * mesh s) * (2 * s.lam * mesh s) := by gcongr
+        _ = 4 * s.lam ^ 2 * (mesh s)^2 := by ring
+        _ ≤ 4 * s.lam ^ 2 * s.lam := by gcongr; exact hs.mesh_small
+        _ = _ := by ring
+    have h2 : (k:ℝ) ≤ 2 * s.lam^2 := by
+      refine hku.trans ?_
+      rw [mul_assoc,sq]
+      gcongr; exact hs.mesh_bound
+    have h3 : (k:ℝ) * k + k ≤ s.lam^4 := by
+      have h4 := pow_le_pow_right₀ l1 (show 2 ≤ 3 by decide)
+      have h5 : 6 * s.lam^3 ≤ s.lam^4 := by
+        rw [show s.lam^4 = s.lam*s.lam^3 by ring]
+        gcongr; linarith only [w568345]
+      linarith only [h1,h2,h4,h5]
     unfold Sc.w109547
-    linarith only [this]
+    simp only [inv_pow]
+    field_simp
+    linarith only [h3,pow_le_pow_right₀ l1 (show 2 ≤ 4 by decide)]
   set Q : w353565 10 s.J → Prop := fun p => ((∀ a b, a ≠ b → ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b) ∧
     ∀ a, ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ)) ∧ w652623 (T.low p) c I δ (uo p) with hQ
   set w115439 : ∀ p, (𝒮 p).W.M.F := fun p => if Q p then
@@ -245,13 +273,16 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     push_cast
     exact inv_le_one_of_one_le₀ (by exact_mod_cast w450000)
   have w456038 : (1 : ℝ) ≤ k := by exact_mod_cast w450000
-  have w616971 : ∀ p : w353565 10 s.J, ((dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ e ∧ w652623 (T.low p) c I δ (uo p)) ∧
+  have w616971 : ∀ p : w353565 10 s.J, (p ∈ T₀ ∧
       (∀ E' : w904492.v999155 (A.res p.1).M k, Z.w540751 p.1 E' → ∀ x : ℤ × ℤ, E'.w932892 (x.1, x.2) →
         dist (A.w420401 p.1 (Z.v892529 (v385319 x))) (E'.v892529 (x.1, x.2)) ≤ s.w109547 5)) ∧
       ((∀ a b, a ≠ b → ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b) ∧ ∀ a, ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ)) →
-      Q p ∧ dist (A.w420401 p.1 y.w219048) ((𝒮 p).v133105 (w115439 p)) ≤ e + 5 ∧
+      Q p ∧ dist (A.w420401 p.1 y.w219048) ((𝒮 p).v133105 (w115439 p).w219048) ≤
+          dist (A.w420401 p.1 w) ((𝒮 p).v133105 (uo p)) + 1/mesh s ∧
         dist (g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * e + 5 := by
-    rintro p ⟨⟨⟨hd, hab⟩, hf⟩, hnd⟩
+    rintro p ⟨⟨hp, hf⟩, hnd⟩
+    have hd := hs.close_site st.rat.fin bill (by linarith only [ha]) p hp
+    have hab := stable p hp
     have hq : Q p := ⟨hnd, hab⟩
     set P := p.1 with hP
     have hc : Function.Injective fun a => ((v a : ℤ) : AlgebraicClosure (ZMod P)) :=
@@ -265,31 +296,31 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
       (dist_triangle _ (A.w420401 P u) _).trans (add_le_add ((w586893 P w u).trans (by linarith only [w598256])) hd)
     have e0 : 0 ≤ e := dist_nonneg.trans hd
     refine ⟨hq, ?_, ?_⟩
-    · have e1 : dist (A.w420401 P y.w219048) (A.w420401 P y) ≤ 2 := by
-        refine (w586893 P _ _).trans ?_
-        rw [show y.w219048 = y.v933416 (-y.v463997) from rfl, w560912.w287306 (w280452 A), abs_neg, mean']
-        linarith only [w352493]
+    · let err := dist (A.w420401 P w) ((𝒮 p).v133105 (uo p))
       have w338928 : E'.w932892 (((0 : ℤ) : AlgebraicClosure (ZMod P)), ((1 : ℤ) : AlgebraicClosure (ZMod P))) :=
         w439130.E.w999802.w282232.w786293 _ _ _ _ _ fun a => by simpa using h0 a
       have f1 := hf E' w418967 (0, 1) w338928
       have f2 := w439130.E.w999802.w282232.w880528 (𝒮 p) hc (fun a => A.w420401 P (E.z a)) E.R
         (fun a => v746865.w267651 _ (E.int a)) h0 (fun a => g (v a) • uo p)
-      have w207706 : ∑ a, dist (A.w420401 P (E.z a)) ((𝒮 p).v133105 (g (v a) • uo p)) ≤ k * (2 + e) := by
+      have w207706 : ∑ a, dist (A.w420401 P (E.z a)) ((𝒮 p).v133105 (g (v a) • uo p)) ≤ k * err := by
         have := Finset.sum_le_card_nsmul Finset.univ
-          (fun a => dist (A.w420401 P (E.z a)) ((𝒮 p).v133105 (g (v a) • uo p))) (2 + e) fun a _ => by
+          (fun a => dist (A.w420401 P (E.z a)) ((𝒮 p).v133105 (g (v a) • uo p))) err fun a _ => by
           rw [w081051, w484024, w379801.w787094, _root_.dist_smul]
-          exact w413722
         rwa [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
-      have e2 : dist (A.w420401 P y) ((𝒮 p).v133105 (w115439 p)) ≤ s.w109547 5 + (2 + e) := by
+      have e2 : dist (A.w420401 P y) ((𝒮 p).v133105 (w115439 p)) ≤ s.w109547 5 + err := by
         simp only [w427218, hq, ↓reduceIte]
         rw [w379801.w460046, hy, v746865.w817772, w903466.v039638]
         have := (dist_triangle _ _ _).trans (add_le_add f1 (f2.trans w207706))
         rw [NNReal.coe_inv, NNReal.coe_natCast, inv_mul_le_iff₀ (by linarith only [w456038])]
         linarith only [this, mul_nonneg (sub_nonneg.2 w456038) w828569]
-      linarith only [dist_triangle (A.w420401 P y.w219048) (A.w420401 P y) ((𝒮 p).v133105 (w115439 p)), e1, e2, w962925]
+      have he : s.w109547 5 ≤ 1/mesh s := by
+        rw [Sc.w109547,inv_pow,← one_div]
+        exact one_div_le_one_div_of_le hs.mesh_pos
+          (hs.mesh_bound.trans (le_self_pow₀ l1 (by decide)))
+      exact (center_dist 𝒮 p y _).trans (e2.trans (by rw [add_comm]; exact add_le_add le_rfl he))
     · have w376869 : 8 * k ≤ (P : ℕ) := by
         have : (8 * k : ℝ) ≤ (P : ℕ) := by
-          calc (8 * k : ℝ) ≤ 8 * s.J := by linarith only [hku, hJ2]
+          calc (8 * k : ℝ) ≤ 8 * s.J := by linarith only [hkj]
             _ ≤ s.J * s.J := by gcongr; linarith only [hJ2, w568345]
             _ = s.J ^ 2 := by ring
             _ ≤ s.J ^ 10 := pow_le_pow_right₀ w585370 (by norm_num)
@@ -347,14 +378,14 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     · exact Finset.mem_insert_of_mem (st.mem j hj)
     · exact Finset.mem_insert_self _ _
   have h3 : 3 ≤ k := by exact_mod_cast (show (3 : ℝ) ≤ k by linarith only [w794563, w568345])
-  have hlk : (s.w900349 : ℝ) ≤ k := by rw [Sc.w900349, Real.coe_toNNReal _ w702372.le]; exact w794563
+  have hlk : (s.w900349 : ℝ) * mesh s ≤ k := by rw [Sc.w900349, Real.coe_toNNReal _ w702372.le]; exact hlk'
   have w253514 : ∀ a, (v a : ℝ) ≤ s.J ^ 40 := fun a => (w087302 a).trans (pow_le_pow_right₀ w585370 (by norm_num))
-  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' (δ + 2) (w115439 p) := fun p hq => by
+  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' (δ + 2/mesh s) (w115439 p) := fun p hq => by
     simp only [w427218, hq, ↓reduceIte]
     have num := hs.numeric p
     have hinj : Function.Injective fun a => ((v a : ℕ) : ZMod (p.1 : ℕ)) := fun a b h =>
       w439130.E.w999802.w282232.w068215 (K := ZMod (p.1 : ℕ)) (p.1 : ℕ) hq.1.1 (by simpa using h)
-    exact w796676 (T.low p) c i v num.1 num.2.1 w425939 w423175 le_rfl hmem
+    exact w796676 (T.low p) c i v hs.slack num.1 num.2.1 w425939 w423175 le_rfl hmem
       ((st.fix p).mono (w114564.w945478 sub))
       (fun E hE hind => hq.2 E hE (hind.mono (fun _ _ h => h) (w114564.w945478 sub))) h3 hlk w253514 hinj
   have hnorm : w225675 y.w219048 ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * v594492 s ^ 2 := by
@@ -370,9 +401,22 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
       linarith only [dist_triangle w u 0, w598256]
     rw [← w716559] at w100907
     exact w439130.E.w999802.w282232.w685912 (w603083 u) (w603083 w) hr hu w794563 w568345 (by linarith only [w673434]) w100907 hy0
-  refine ⟨Ψ, y.w219048, w115439, ⟨w617307.mono (by linarith only [w314851]) le_rfl, fun j hj => Finset.mem_insert_of_mem (st.mem j hj),
-    fun p => ?_, good.mono hε fun p hp => ⟨(w616971 p hp).2.1, (w914168 p (w616971 p hp).1).2⟩⟩, hnorm,
-    good.mono hε fun p hp => (w616971 p hp).2.2⟩
+  let uo' : ∀ p, (𝒮 p).W.M.F := fun p => (w115439 p).w219048
+  let T' := T₀.filter fun p => Q p ∧
+    dist (A.w420401 p.1 y.w219048) ((𝒮 p).v133105 (uo' p)) ≤
+      dist (A.w420401 p.1 w) ((𝒮 p).v133105 (uo p)) + 1/mesh s
+  have hb' := avg y.w219048 uo' T' (Finset.filter_subset _ _)
+    (fun p hp => (Finset.mem_filter.mp hp).2.2) w617307.ht
+  have hu' := hs.bill_bound hb' (hs.cost_sum ha)
+  refine ⟨Ψ, y.w219048, uo', ⟨⟨w617307.fin,w617307.mean,
+      (w617307.mono (show _ ≤ R+4 by linarith only [w314851]) le_rfl).range,hu'⟩,
+    fun j hj => Finset.mem_insert_of_mem (st.mem j hj), fun p => ?_,
+    fun p => w560912.w432460 (L := (𝒮 p).W.M.Sub Unit) (𝒮 p).W.mass _,
+    ⟨T',good.mono hε fun p hp => Finset.mem_filter.mpr
+      ⟨hp.1.1, (w616971 p hp).1, (w616971 p hp).2.1⟩,
+      fun p hp => center_local T p (w914168 p (Finset.mem_filter.mp hp).2.1).2,hb'⟩⟩, hnorm,
+      good.mono hε fun p hp => (w616971 p hp).2.2⟩
+  apply center_action 𝒮 p
   by_cases hq : Q p
   · exact (w914168 p hq).1
   · simp only [w427218, hq, ↓reduceIte]

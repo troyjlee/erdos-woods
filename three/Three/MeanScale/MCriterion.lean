@@ -22,7 +22,7 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 variable {C r l j H : ℕ}
 
 theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
-    (hc : 736 ≤ C) (hu : C ≤ 1141) (wide : 1000000*C ≤ 69*H)
+    (hc : 536 ≤ C) (hu : C ≤ 1141) (wide : 500000*C ≤ 69*H)
     (small : (512 * r^86)^C ≤ 2^j) (sum : j+l*86*C = H*3) (ha : 810102 ≤ H) :
     Threshold.Estimate ((2:ℝ)^(H-2)) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Rule.paper_charge

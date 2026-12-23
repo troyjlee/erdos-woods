@@ -79,7 +79,7 @@ theorem size_log : 800 * Real.log (w439130.E.w999802.size 2 s 0) ≤ v594492 s ^
 theorem numeric (p : w353565 10 s.J) : w626514 p.1 2 s.w900349 (w938979 (shadow s) s.w900349) (w999028 (shadow s) s.w900349) (v594492 s) s.J ∧
     w080701.w478944 p.1 (v066965 s) s.w900349 ∧ w080701.w478944 p.1 (shadow s) s.w900349 ∧ ((p.1 : ℕ) : ℝ) ^ 2 ≤ s.v115716 2 10 1 := by
   have ht := h.big
-  have w326185 := h.room (show 2 ≤ 159 by decide)
+  have w326185 := h.room (show 2 ≤ 109 by decide)
   have w513829 : 768 * s.lam ^ 2 ≤ s.J := h.gap (by linarith only [ht,h.tl]) (by decide)
   have hbase := h.base.2.2
   have w404545 : 4 ≤ v594492 s := by linarith

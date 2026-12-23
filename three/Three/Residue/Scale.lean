@@ -17,8 +17,8 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Swift s.J (v594492 s)
-  lower : v594492 s ^ 160 / 2 ≤ s.lam
+  size : Balanced s.J (v594492 s)
+  lower : v594492 s ^ 110 / 2 ≤ s.lam
   band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (4*n+96) ≤ s.J
 
 /-- The cost of one projection. Precision is paid separately from
@@ -38,21 +38,21 @@ theorem upper : s.lam ≤ v594492 s ^ 190 := by
   obtain ⟨n,hn,u,_⟩ := h.band
   exact u.trans (pow_le_pow_right₀ h.one hn)
 
-theorem span : v594492 s ^ 159 ≤ s.lam := by
+theorem span : v594492 s ^ 109 ≤ s.lam := by
   refine le_trans ?_ h.lower
-  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 159]
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 109]
   exact mul_le_mul_of_nonneg_left h.ord (pow_nonneg h.pos.le _)
 
-theorem room {u : ℕ} (hu : u ≤ 159) : v594492 s ^ u ≤ s.lam :=
+theorem room {u : ℕ} (hu : u ≤ 109) : v594492 s ^ u ≤ s.lam :=
   (pow_le_pow_right₀ h.one hu).trans h.span
 
-theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 159) :
+theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 109) :
     a * v594492 s ^ u ≤ s.lam := by
   refine le_trans (mul_le_mul_of_nonneg_right ha (pow_nonneg h.pos.le _)) ?_
   rw [← pow_succ']
   exact h.room hu
 
-theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 159 by decide)
+theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 109 by decide)
 theorem scale : 2 ≤ s.lam := h.ord.trans h.tl
 theorem positive : 0 < s.lam := h.pos.trans_le h.tl
 

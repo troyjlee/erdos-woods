@@ -6,7 +6,7 @@ import Three.Residue.Sizes
 
 This specializes the frame of §11 of Hexagon 2612.05329v1. Compared to
 P.M14276 in Project 11, the dimension and height of the large level
-are now ⌊t^181⌋ and J^(3/2).
+are now ⌊t^131⌋ and J^(3/2).
 -/
 
 set_option autoImplicit false
@@ -29,16 +29,16 @@ def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
   D₁ := J ^ (3 / 2 : ℝ)
   w544112 := t ^ 2
   w070873 := w227886 J t Q
-  ρ := ⌊t ^ 181⌋₊
-  ρ₀ := ⌊t ^ 176⌋₊
+  ρ := ⌊t ^ 131⌋₊
+  ρ₀ := ⌊t ^ 126⌋₊
   k := Q ^ 122
 
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
-  num : w222001 S 160 J t
+  num : w222001 S 110 J t
   sizes : S.sizes = w799146 J t Q
-  ht : Residue.Swift J t
+  ht : Residue.Balanced J t
   hQ : 100 ≤ Q
   prec : 512 * (Q : ℝ)^86 ≤ t^3
 

@@ -1,4 +1,4 @@
-import Three.MeanScale.MAxis
+import Three.MeanScale.MNormal
 
 /-!
 # Explicit three-term estimates with no comparison hypothesis
@@ -13,9 +13,9 @@ set_option maxHeartbeats 2000000
 namespace ErdosWoods.Three.MeanScale
 open Real
 
-open PerAxis (estimate)
+open NormalBound (estimate)
 
-theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (2:ℝ)^11895436 ≤ log N) :
+theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (2:ℝ)^7761100 ≤ log N) :
     N^2501 < ((N^3-N).primeFactors.prod id)^2500 := by
   have h : N^3-N = Blocks.cubic N := Nat.sub_eq_of_eq_add (Blocks.cubic_eq hn).symm
   rw [h]
@@ -23,13 +23,13 @@ theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (2:ℝ)^11895436 ≤ log N) :
 
 theorem inclusion (x y : ℕ) (lt : x < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) :
-    log (y+1:ℕ) < (2:ℝ)^11895436 :=
+    log (y+1:ℕ) < (2:ℝ)^7761100 :=
   Threshold.one_sided estimate lt inc
 
 theorem counterexample (x y : ℕ) (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) :
-    log (y+1:ℕ) < (2:ℝ)^11895436 ∧
-      ((y+1:ℕ):ℝ) < exp ((2:ℝ)^11895436) := by
+    log (y+1:ℕ) < (2:ℝ)^7761100 ∧
+      ((y+1:ℕ):ℝ) < exp ((2:ℝ)^7761100) := by
   have h := inclusion x y lt (fun i hi => (same i hi).symm.subset)
   refine ⟨h,?_⟩
   have u := exp_lt_exp.mpr h
@@ -37,7 +37,7 @@ theorem counterexample (x y : ℕ) (lt : x < y)
 
 theorem centres (M N : ℕ) (hm : 2 ≤ M) (lt : M < N)
     (inc : ∀ i < 3, (N-1+i).primeFactors ⊆ (M-1+i).primeFactors) :
-    log N < (2:ℝ)^11895436 := by
+    log N < (2:ℝ)^7761100 := by
   have h := inclusion (M-1) (N-1) (by omega) inc
   rwa [Nat.sub_add_cancel (by omega : 1 ≤ N)] at h
 
@@ -48,7 +48,7 @@ private theorem natural_aux {n r s : ℕ} (h : log n < (2:ℝ)^r) (he : r+1 = s)
 
 theorem natural (x y : ℕ) (lt : x < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) :
-    y+1 < 2^(2^11895437) :=
+    y+1 < 2^(2^7761101) :=
   natural_aux (inclusion x y lt inc) (by decide +kernel)
 
 private theorem finite_aux (s : Set (ℕ × ℕ)) (b : ℕ)

@@ -37,7 +37,7 @@ def quarter {ι : Type} [Fintype ι] (dep : ι → ℕ) (n : ℕ) (a e : ℝ)
     radius (Fintype.card (v973332 dep)) n a e w ^ 2 / (8*(β.1.2+1))) / 4
 
 def Geometry (b n : ℕ) (e σ : ℝ) (P : w478944) : Prop :=
-  80 * b ≤ P.Δ ∧ 8 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 24 * P.N ≤ σ ∧
+  80 * b ≤ P.Δ ∧ 16 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 12 * P.N ≤ σ ∧
     3 * σ ≤ P.A ∧ 0 ≤ P.N ∧
     1000 * b * n ≤ σ ∧ b * (P.R + P.Δ + 2) < σ ^ 3
 
@@ -51,7 +51,7 @@ structure Admissible (b n : ℕ) (a e σ : ℝ) (control : Prop := TailBudget b 
   blocks : 1 ≤ b
   order : 1 ≤ n
   tolerance : 0 < e ∧ e ≤ 1 / 4
-  tail : 3 ≤ a ∧ control
+  tail : 3/2 ≤ a ∧ control
   large : 320 * (b : ℝ) ^ 3 * n * a / e ^ 2 ≤ σ
   geometry : Geometry b n e σ (parameters b n a e σ w)
   gap : w = (lengthScale b n a,e/(2*b)) → 4*(parameters b n a e σ w).Δ + (parameters b n a e σ w).N + 24 ≤ σ/100
@@ -84,7 +84,7 @@ def OriginalChart (Q : ∀ (p : ℕ) [Fact p.Prime] (ι : Type) [Fintype ι] [De
 
 def Bounds : Prop := ∀ (b n : ℕ) (a e σ : ℝ) (P : w478944) {w : ℝ × ℝ},
   Admissible b n a e σ True w → P = parameters b n a e σ w →
-  80 * b ≤ P.Δ ∧ 8 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 24 * P.N ≤ σ ∧ 3 * σ ≤ P.A ∧ 0 ≤ P.N ∧
+  80 * b ≤ P.Δ ∧ 16 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 12 * P.N ≤ σ ∧ 3 * σ ≤ P.A ∧ 0 ≤ P.N ∧
     1000 * b * n ≤ σ ∧ b * (P.R + P.Δ + 2) < σ ^ 3
 
 theorem bounds : Bounds := by

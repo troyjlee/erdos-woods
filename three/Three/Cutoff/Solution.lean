@@ -47,7 +47,7 @@ structure Solution (K : w444176 d 2) : Prop where
   pos : K.w007501
   neg : K.w291762
 
-theorem solutionAt {C : ℕ} (hc : 736 ≤ C) (r : Residue.SizesAt C J t)
+theorem solutionAt {C : ℕ} (hc : 536 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654

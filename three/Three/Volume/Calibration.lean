@@ -1,4 +1,5 @@
 import Three.Volume.Identity
+import Three.Volume.Residual
 import P.M02305
 
 /-!
@@ -44,7 +45,7 @@ structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) : Pro
   pos : 0 ≤ P.R+P.Δ
   degree : Fintype.card (v973332 dep) * (P.R+P.Δ+2) < σ^3
   run : ∀ p : ℕ, [Fact p.Prime] → σ^3 ≤ p → ∀ {Ω : w322504.{0} (w646443 p)}
-    (Y : v868193 p Ω (w957165 dep) (σ^2)) (π : _) (E : (ι → ℤ) → v129527 (w646443 p) dep),
+    (Y : v868193 p Ω (w957165 dep) (σ^2)), Exact Y → ∀ (π : _) (E : (ι → ℤ) → v129527 (w646443 p) dep),
     v411299 p dep (w646443 p) π E → w128386 Y.tow207321 P (1/(4*σ)) E →
       Tests p dep e σ v P Y
 
@@ -56,7 +57,6 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
     Law dep n s e k F m := by
   have cells : w714895 := w662427
-  have charted : w098100 := w514697
   have towers : w221881 := w825460 w298438 w150068
   have unit : w895858 := w965133
   have shift : w553517 := w119621
@@ -79,7 +79,7 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
   have lt : ∀ β : v973332 dep, w957165 dep β < n := fun β => lt_of_lt_of_le β.2 (depth β.1.1).2
   obtain ⟨grid⟩ := ex.blocks (w957165 dep) X lt uniform
   let d : w704127 ζ (σ ^ 2) (w957165 dep) X := ⟨ex, lt, uniform, grid⟩
-  obtain ⟨Y, hY⟩ := charted p W n ζ (σ ^ 2) (v973332 dep) (w957165 dep) X d
+  obtain ⟨Y, hY, accurate⟩ := exact_chart d
   obtain ⟨rank, goodD⟩ := d.w717544 hp2
   obtain ⟨D, ⟨wd⟩, hD⟩ :=
     (goodD.and (towers p (v973332 dep) (w957165 dep) W.M (σ ^ 2) Y.tow207321 P rank (1 / (4 * σ))
@@ -88,7 +88,7 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
   obtain ⟨π, basis, hdist, hcell⟩ := cells p ι dep
   have width := hP.pos
   obtain ⟨Z⟩ := hcell W.M (σ ^ 2) Y.tow207321 P D (1 / (4 * σ)) width (size.trans_le hp) M
-  obtain ⟨upper,lower⟩ := hP.run p hp Y π basis hdist Z
+  obtain ⟨upper,lower⟩ := hP.run p hp Y accurate π basis hdist Z
   have hPN := hP.width
   have posN : 0 < P.N := by rw [hPN]; exact mul_pos s.base.w161285 positive
   have readout := realize_eq d Y hY parts hP.area hP.width hP.edge y

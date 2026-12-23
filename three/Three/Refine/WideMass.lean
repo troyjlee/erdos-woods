@@ -59,25 +59,26 @@ private theorem improved {v : ℝ≥0} {A Δ σ m d i : ℝ} (hσ : 0 < σ) (hi 
         rw [div_eq_mul_inv _ (2 * Real.pi * (i * σ ^ 2)), ← w491196]
         ring_nf
 
-
-theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
-    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ := by
-  obtain ⟨_,_,_,_,far⟩ := gaussian bounds Axis depth 2 a e σ (params σ)
-    depth_le (admissible σ h) rfl
+theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
+    (h : Admissible (Fintype.card Labels) 2 a e σ True apertures) :
+    let P := parameters (Fintype.card Labels) 2 a e σ apertures
+    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ Box.origin P σ ∧
+      (w733344 (w957165 depth) (σ^2)).real {ω | ∃ β : Labels, P.R ≤ (ω β).2} ≤ 1/σ := by
+  intro P
+  obtain ⟨_,_,_,_,far⟩ := gaussian bounds Axis depth 2 a e σ P depth_le h rfl
   refine ⟨?_,far⟩
-  let P := params σ
-  have hσ : 0 < σ := by linarith only [huge σ h]
-  have hd : 1600 ≤ P.Δ := by
-    norm_num [P,params,parameters,radius,apertures,W]
-    linarith only [huge σ h]
-  have g := (admissible σ h).geometry
+  have g := h.geometry
   change Geometry _ _ _ _ P at g
-  obtain ⟨-,b,_,c,d,_⟩ := g
+  obtain ⟨hΔ,b,_,c,d,_,large,_⟩ := g
+  rw [count] at hΔ large
+  norm_num at hΔ large
+  have hσ : 0 < σ := by linarith only [large]
+  have hd : 1600 ≤ P.Δ := by linarith only [hΔ]
   have hr : 2*P.Δ ≤ P.R := by
     change 2*P.Δ ≤ σ^2
-    nlinarith only [b,c,huge σ h]
+    nlinarith only [b,c,large]
   have ha : P.Δ ≤ P.A := by linarith
-  unfold home Box.origin
+  unfold Box.origin
   rw [w430921 P (fun _ y => P.Δ+6 ≤ y ∧ y < 2*P.Δ),w643849]
   let f := fun β : Labels => Real.exp (-(((2:ℕ):ℝ)*a)^2/(2*(β.1.2+1))) *
     radius (Fintype.card Labels) 2 a e apertures ^ 2 / (8*(β.1.2+1))
@@ -103,5 +104,9 @@ theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
   change 5/4*(Real.exp (-(((2:ℕ):ℝ)*a)^2/(2*i)) * r^2 / (8*i)) ≤ _
   apply le_of_eq
   ring_nf
+
+theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
+    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
+  origin_bound (admissible σ h)
 
 end ErdosWoods.Three.Refine.Wide

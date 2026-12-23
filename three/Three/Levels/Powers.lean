@@ -49,50 +49,50 @@ theorem seven : 7*(Q:ℝ)^60 ≤ t^3 := by
   rw [pow_succ' _ 60]
   exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
 
-theorem lam : t^160 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
-theorem lam_upper : (S.lam:ℝ) ≤ t^161 := by
-  rw [h.num.lam,pow_succ _ 160]
+theorem lam : t^110 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
+theorem lam_upper : (S.lam:ℝ) ≤ t^111 := by
+  rw [h.num.lam,pow_succ _ 110]
   have ht := h.ht.one
-  have h1 : 1 ≤ t^160 := one_le_pow₀ ht
+  have h1 : 1 ≤ t^110 := one_le_pow₀ ht
   calc
-    _ ≤ t^160 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
-    _ ≤ t^160 * 2 := by linarith only [h1]
+    _ ≤ t^110 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
+    _ ≤ t^110 * 2 := by linarith only [h1]
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [h.huge]) (zero_le_one.trans h1)
 
 theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem root : t^36 ≤ J^(1/20:ℝ) := by
-  have hp : (t^36)^20 ≤ J := by
+theorem root : t^26 ≤ J^(1/20:ℝ) := by
+  have hp : (t^26)^20 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 36*20 ≤ 736)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 26*20 ≤ 536)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^36 = ((t^36)^20)^((20:ℕ):ℝ)⁻¹ :=
+    t^26 = ((t^26)^20)^((20:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((20:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/20:ℝ) := by norm_num
 
-theorem rank : t^184 ≤ J^(1/4:ℝ) := by
-  have hp : (t^184)^4 ≤ J := by
+theorem rank : t^134 ≤ J^(1/4:ℝ) := by
+  have hp : (t^134)^4 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 184*4 ≤ 736)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 134*4 ≤ 536)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^184 = ((t^184)^4)^((4:ℕ):ℝ)⁻¹ :=
+    t^134 = ((t^134)^4)^((4:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((4:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/4:ℝ) := by norm_num
 
-theorem pow_root {r : ℕ} (hr : r ≤ 36) : t^r ≤ J^(1/20:ℝ) :=
+theorem pow_root {r : ℕ} (hr : r ≤ 26) : t^r ≤ J^(1/20:ℝ) :=
   (pow_le_pow_right₀ h.ht.one hr).trans h.root
 
 theorem lam_rpow : (S.lam:ℝ)*t ≤ J^(1/4:ℝ) := by
   have ht := h.ht.pos
   calc
-    _ ≤ t^161*t := mul_le_mul_of_nonneg_right h.lam_upper ht.le
-    _ ≤ t^184 := by rw [← pow_succ]; exact pow_le_pow_right₀ h.ht.one (by decide)
+    _ ≤ t^111*t := mul_le_mul_of_nonneg_right h.lam_upper ht.le
+    _ ≤ t^134 := by rw [← pow_succ]; exact pow_le_pow_right₀ h.ht.one (by decide)
     _ ≤ _ := h.rank
 
 end Parameters
