@@ -14,7 +14,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -40,10 +40,10 @@ theorem join_list {w : Label} {ws : List Label} {T : Finset Axis} {c : ℝ}
     exact h u (by simp only [List.mem_cons] at *;tauto)
 
 theorem grid_part (a : Data N) (q : ℕ) (t : ℤ) (hl : 0 < L)
-    (h : Above (filters p a).grid (35*e*L*p) (F.val : RingAt (Closed p))) :
+    (h : Above (filters p a).grid (37*e*L*p) (F.val : RingAt (Closed p))) :
     F ∈ piece p L a q t each := by
   have he := e_pos
-  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=35*e*L) (by positivity)).mp h
+  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=37*e*L) (by positivity)).mp h
   apply join_list
   intro v hv
   obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv

@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -16,9 +16,9 @@ open w357961.w560388.w779380 (w756867)
 variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 
 
-theorem axis_card : Fintype.card Axis = 11 := by decide +kernel
+theorem axis_card : Fintype.card Axis = 10 := by decide +kernel
 
-theorem scale_cast : (scale:ℝ) = 2^367 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
+theorem scale_cast : (scale:ℝ) = 2^345 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem allowance_eq : 1/(scale:ℝ) = allowance := by rw [scale_cast,allowance]
 
@@ -90,7 +90,7 @@ theorem start_ok : w522312 table start e := by
   change 2*e ≤ 3*e ∧ 3*e ≤ scale ∧ 2*e ≤ 6*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 35*e;linarith only [e_pos]
+  · intro j;change 2*e ≤ 37*e;linarith only [e_pos]
   · change 2*e ≤ price+6*e;linarith only [price_pos,e_pos]
   trivial
 

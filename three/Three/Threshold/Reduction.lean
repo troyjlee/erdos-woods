@@ -18,7 +18,7 @@ open Simultaneous
 variable {R F : Type*} [CommRing R] [Field F]
 variable {E : Tests R} {τ : Size R} {φ : R →+* F}
 
-open Blocks Orders ErdosWoods.Three.Witt
+open Compact Orders ErdosWoods.Three.Witt
 variable {N : ℕ}
 
 theorem outside (K : Type*) [Field K] [CharP K p]
@@ -30,18 +30,18 @@ theorem outside (K : Type*) [Field K] [CharP K p]
   convert nz using 2
   ring
 
-/-- A sufficient list of inputs for a single choice of the six blocks.
+/-- A sufficient list of inputs for a single choice of the five blocks.
 The scale and prime here are weaker than in Section 5. -/
 theorem exclude {K : Type*} [Field K] [Fact p.Prime] [CharP K p]
     [IsDomain R] [CharP R p] {f : K →+* R} {z : Chart p R} {W : Order R}
-    (a : Data N) (hn : 2 ≤ N) (big : 4294967296 ≤ L) (hp : 32768 ≤ p)
+    (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L) (hp : 32768 ≤ p)
     (avoid : ¬p ∣ cubic N)
     (plain : z.Costs E.deg) (weighted : z.Weighted τ)
     (zero : ∀ u, E.deg.le 0 (f u)) (other : ∀ u, τ.le 0 (f u))
     (dom : Dominated E.deg τ)
     (orders : z.Local (weight a.row) E)
     (nz : φ (lo z.s) ≠ 0) (ratio : φ (lo z.y) = φ (lo z.s)^55 * (N:F))
-    (grid : UpperTest p L (30*e) E.deg E.grid φ)
+    (grid : UpperTest p L (32*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0)
     (cmp : Comparison p L (density a) E τ W φ) : False := by

@@ -7,7 +7,7 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Blocks (Slot)
+open Compact (Slot)
 
 open WittVector
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {a b : Point p K} {P : RingAt K}
@@ -98,11 +98,11 @@ open Threshold
 
 /-- Reduction with genuine Witt translations. The only external inputs
 left at this level are propagation on the grid and the length comparison. -/
-theorem exclude_at {N : ℕ} (data : Blocks.Data N) (hn : 2 ≤ N) {L : ℝ}
-    (big : 4294967296 ≤ L) (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N)
-    (h : ∀ j, OnGraph (Blocks.weight data.row) (g j))
+theorem exclude_at {N : ℕ} (data : Compact.Data N) (hn : 2 ≤ N) {L : ℝ}
+    (big : 1099511627776 ≤ L) (hp : 32768 ≤ p) (avoid : ¬p ∣ Compact.cubic N)
+    (h : ∀ j, OnGraph (Compact.weight data.row) (g j))
     (nz : lo (a .s) ≠ 0) (ratio : lo (a .y) = lo (a .s)^55 * (N:K))
-    (grid : UpperTest p L (30*e) (tests g).deg (tests g).grid (atPoint a))
+    (grid : UpperTest p L (32*e) (tests g).deg (tests g).grid (atPoint a))
     (cmp : Comparison p L (density data) (tests g) (cost K (tau p))
       (translated flagSet a) (atPoint a)) : False := by
   have origin : ∀ P, (tests g).origin.ge 1 P → atPoint a P = 0 := by

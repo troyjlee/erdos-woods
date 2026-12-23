@@ -1,5 +1,5 @@
 import Three.Simultaneous.PairCost
-import Three.Blocks.Graph
+import Three.Blocks.Compact
 
 /-! # The repeated monomial in the two coordinates of the product -/
 
@@ -69,7 +69,7 @@ theorem product {ι : Type*} {f : ι → WittVector p R} {u : ι → R} {s : Fin
 
 end Factor
 
-open Blocks
+open Compact
 variable {w : Slot → ℕ} {X : Slot → WittVector p R}
 
 def Q (w : Slot → ℕ) (X : Slot → WittVector p R) := ∏ i, (X i)^(w i)
@@ -77,9 +77,9 @@ def repeatPart (w : Slot → ℕ) (X : Slot → WittVector p R) := ∏ i, (lo (X
 
 theorem repeat_size (h : ∀ i, PairCost L 1 (X i))
     (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 35) :
-    L.le 29 (repeatPart w X) := by
-  have e : (∑ i, (w i-1)) + 6 = ∑ i, w i := by
-    have v : 6 = ∑ _i : Slot, (1:ℕ) := by simp [Slot]
+    L.le 30 (repeatPart w X) := by
+  have e : (∑ i, (w i-1)) + 5 = ∑ i, w i := by
+    have v : 5 = ∑ _i : Slot, (1:ℕ) := by simp [Slot]
     conv_lhs => rhs;rw [v]
     rw [← sum_add_distrib]
     exact sum_congr rfl fun i _ => Nat.sub_add_cancel (pos i)
@@ -95,7 +95,7 @@ theorem Q_size (h : ∀ i, PairCost L 1 (X i)) (budget : (∑ i, w i) ≤ 35) :
   exact PairCost.prod fun i _ => by simpa only [mul_one] using (h i).pow (w i)
 
 theorem Q_ready (h : ∀ i, PairCost E.deg 1 (X i)) (pos : ∀ i, 1 ≤ w i) :
-    Ready E (repeatPart w X) 29 35 (Q w X) := by
+    Ready E (repeatPart w X) 30 35 (Q w X) := by
   have z : Factor E.deg (univ : Finset Slot).card (repeatPart w X) (Q w X) :=
     Factor.product fun i _ => Factor.basic (h i) (pos i)
   rw [card_univ,Fintype.card_fin] at z

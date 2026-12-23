@@ -4,11 +4,12 @@ import Three.Simultaneous.Clear
 /-!
 # Simultaneous order after extraction of the repeated factor
 
-The 500 choices of Witt coordinate are all multiplied before any
+The 5000 choices of Witt coordinate are all multiplied before any
 unpaid residue of the common factor is discarded.
 -/
 
 set_option autoImplicit false
+set_option exponentiation.threshold 6000
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ErdosWoods.Three.Simultaneous
@@ -25,9 +26,9 @@ variable {E : Tests R} {D : R} {m : ℕ}
 
 omit [Fact p.Prime] in
 theorem high_product {A B Z : R} (ha : Reserve E D m (166*p) p A)
-    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (48216*p) Z)
-    (le : i ≤ 500) : Reserve E D m (131216*p) (500*p) (Z * A^(500-i) * B^i) := by
-  have h := ((Reserve.small (E:=E) (D:=D) (m:=m) hz).mul (ha.pow (500-i))).mul (hb.pow i)
+    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (478296*p) Z)
+    (le : i ≤ 5000) : Reserve E D m (1308296*p) (5000*p) (Z * A^(5000-i) * B^i) := by
+  have h := ((Reserve.small (E:=E) (D:=D) (m:=m) hz).mul (ha.pow (5000-i))).mul (hb.pow i)
   rw [Nat.zero_add,← Nat.add_mul,Nat.sub_add_cancel le,Nat.add_assoc,← Nat.add_mul,
     Nat.sub_add_cancel le,← Nat.mul_assoc,← Nat.add_mul] at h
   exact h
@@ -36,12 +37,12 @@ theorem simultaneous [IsDomain R] [CharP R p] (nz : lo s ≠ 0)
     (base : ∀ z, E.deg.le 0 (f z))
     (hs : E.deg.le 1 (lo s)) (hs' : E.deg.le p (hi s))
     (hy : E.deg.le 1 (lo y₀)) (hy' : E.deg.le p (hi y₀))
-    (ok : CanClear p (48085*p) P)
-    (rep : Expansion p (861*p) 500 (Cubic.first K p) (Cubic.second K p) P)
+    (ok : CanClear p (480673*p) P)
+    (rep : Expansion p (8541*p) 5000 (Cubic.first K p) (Cubic.second K p) P)
     (ha : Reserve E D m (166*p) p (top₀ s y₀))
     (hb : Reserve E D m (166*p) p (top₁ s y₀))
     (size : E.deg.le m D) (extract : Pieces E (p*m) p (D^p)) :
-    Pieces E (131216*p) (499*p) (lo s^(83131*p) * body (48085*p) f s y₀ P) := by
+    Pieces E (1308296*p) (4999*p) (lo s^(827623*p) * body (480673*p) f s y₀ P) := by
   obtain ⟨T,t,u⟩ := common f nz y₀ ok rep
   rw [u]
   apply Pieces.sum
@@ -53,13 +54,13 @@ theorem simultaneous [IsDomain R] [CharP R p] (nz : lo s ≠ 0)
 omit [Fact p.Prime] in
 /-- The slack variables turn an expansion after multiplication by S
 into an expansion of the original polynomial. -/
-theorem inverse_step {S T V w v : R} (hs : E.deg.le 1 S) (ht : E.deg.le p T)
+theorem inverse_step {S T V w v : R} (hs : E.deg.le 6 S) (ht : E.deg.le p T)
     (hv : E.deg.le p V) (hw : E.deg.le p w) (flag : E.flag.ge p w)
     (low : E.deg.le p v) (orig : E.origin.ge p v)
     (eq : E.grid.ge p (S^p*T+w*V-1-v)) :
-    Pieces E (2*p) p (1 - S^p*T) := by
+    Pieces E (7*p) p (1 - S^p*T) := by
   have a := (Pieces.flag (E:=E) hw flag).mul (Pieces.small hv)
-  have b : E.deg.le (2*p) (S^p*T+w*V-1-v) := by
+  have b : E.deg.le (7*p) (S^p*T+w*V-1-v) := by
     have t := E.deg.mul (E.deg.pow hs p) ht
     exact E.deg.sub (E.deg.sub
       (E.deg.add (E.deg.mono t (by omega)) (E.deg.mono (E.deg.mul hw hv) (by omega)))

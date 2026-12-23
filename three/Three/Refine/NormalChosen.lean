@@ -4,7 +4,7 @@ import Three.Volume.Budget
 /-!
 # Parameters for the exact Gaussian comparison
 
-The physical widths are N/σ = 1/15 and Δ/σ = 1/423000000.
+The physical widths are N/σ = 1/12 and Δ/σ = 1/1301600000.
 The denominator D used in the final cost is slightly smaller.
 The Gaussian density estimate below will pay for that difference.
 -/
@@ -15,34 +15,34 @@ namespace ErdosWoods.Three.Refine.Normal
 open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
-def a : ℝ := 1548/1000
-def W : ℕ := 423000000
-def apertures : ℝ × ℝ := (1/15,15/W)
+def a : ℝ := 1500/1000
+def W : ℕ := 1301600000
+def apertures : ℝ × ℝ := (1/12,12/W)
 
 def s : Scale :=
-  ⟨⟨2*a,2*a/15,by norm_num [a],by norm_num [a]⟩,15/W,by norm_num [W]⟩
-def D : ℕ := 382500000
-def F : ℝ := factor 104 D
-def m : ℕ := size 104 D
+  ⟨⟨2*a,2*a/12,by norm_num [a],by norm_num [a]⟩,12/W,by norm_num [W]⟩
+def D : ℕ := 1178200000
+def F : ℝ := factor 88 D
+def m : ℕ := size 88 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^1920 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^367 := by
+theorem A_upper : s.base.A ≤ 2^345 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s,a]) Rule.scale_big
 
 theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s,a]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,W]
-theorem width : s.base.N = 1/15 := by norm_num [s,a,w560388.w816080.N]
+theorem width : s.base.N = 1/12 := by norm_num [s,a,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^367*s.base.N := by
+theorem N_lower : 1 ≤ 2^345*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
-theorem F_upper : F < 2^1256 := by
+theorem F_upper : F < 2^1174 := by
   unfold F
-  exact_mod_cast (show factor 104 D < 2^1256 by decide +kernel)
+  exact_mod_cast (show factor 88 D < 2^1174 by decide +kernel)
 
 theorem huge (σ : ℝ) (hσ : m ≤ σ) : 1267650600228229401496703205376 ≤ σ := by
   have h100 : (2:ℝ)^100 ≤ m := by exact_mod_cast (by decide +kernel : 2^100 ≤ m)
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def credit : ℝ := (5/4)^19 * box (2*a) (1/W)/6
+def credit : ℝ := (5/4)^17 * box (2*a) (1/W)/6
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,12 +73,12 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^19/4 ≤ (5/4)^19 * (((1:ℝ)/W)^2/8)^19/6 := by
+  have rat : (((1:ℝ)/D)^2/8)^17/4 ≤ (5/4)^17 * (((1:ℝ)/W)^2/8)^17/6 := by
     norm_num [D,W]
-  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-30*(2*a)^2/4)).le
+  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
   linarith only [z]
 
-theorem gaussian_cost : 30*(2*a)^2/4 ≤ ((104:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 27*(2*a)^2/4 ≤ ((88:ℕ):ℝ)*Real.log 2 := by
   norm_num [a]
   linarith only [Real.log_two_gt_d9]
 

@@ -13,7 +13,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -50,10 +50,10 @@ theorem point_budget (a : Data N) (hn : 2 ≤ N) (high : cutoff ≤ log N)
     linarith only [b,log_q high hq qt,cutoff_large.trans high]
 
 theorem factor_budget (a : Data N) (hn : 2 ≤ N) (high : cutoff ≤ log N)
-    (avoid : ¬(q:ℤ) ∣ (Blocks.cubic N:ℤ)) :
+    (avoid : ¬(q:ℤ) ∣ (Compact.cubic N:ℤ)) :
     0 < num a q .W ∧ ¬(q:ℤ) ∣ num a q .W ∧
     2*v023688 (num a q .W) ≤ ((coeff .W:ℝ) - 1/scale) * (7*log N) := by
-  have nz := Nat.pos_of_dvd_of_pos a.dvd (Blocks.cubic_pos hn)
+  have nz := Nat.pos_of_dvd_of_pos a.dvd (Compact.cubic_pos hn)
   rw [num,intHeight_nat nz]
   refine ⟨by exact_mod_cast nz,fun h => avoid (h.trans (by exact_mod_cast a.dvd)),?_⟩
   change _ ≤ (heights .W - 1/scale) * _
@@ -71,7 +71,7 @@ private theorem relax {x y : ℝ} {D : ℕ} (hd : D ≤ charge)
 
 theorem admissible {D : ℕ} (hd : D ≤ charge) (a : Data N) (hn : 2 ≤ N) (high : cutoff ≤ log N)
     (hq : 1 < q) (qt : (q:ℝ) ≤ 2*(7*log N)^10)
-    (avoid : ¬(q:ℤ) ∣ (Blocks.cubic N:ℤ)) :
+    (avoid : ¬(q:ℤ) ∣ (Compact.cubic N:ℤ)) :
     E.w077423 table D (7*log N) q (nums a q) (powers a q) := by
   constructor
   · rfl

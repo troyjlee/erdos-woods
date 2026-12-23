@@ -1,6 +1,6 @@
 import Three.Charts.Expansion
 
-/-! # Counting leaves on the 19 coordinates of the two-level box -/
+/-! # Counting leaves on the 17 coordinates of the two-level box -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
@@ -35,8 +35,8 @@ private theorem singles {α β : Type} (a : α) (l : List β) (f : β → α) :
     rw [ih,List.length_cons]
     omega
 
-theorem blocks (hc : Fintype.card (G.w036615 T.dep) = 19) (s : Scale) :
-    w756867 (G.w816080.M T.dep s.base : w689164 (Atom T)) = 38 := by
+theorem blocks (hc : Fintype.card (G.w036615 T.dep) = 17) (s : Scale) :
+    w756867 (G.w816080.M T.dep s.base : w689164 (Atom T)) = 34 := by
   have hl := Finset.length_toList (Finset.univ : Finset (G.w036615 T.dep))
   rw [Finset.card_univ,hc] at hl
   unfold G.w816080.M
@@ -45,33 +45,33 @@ theorem blocks (hc : Fintype.card (G.w036615 T.dep) = 19) (s : Scale) :
   · next β l e =>
     rw [e,List.length_cons] at hl
     rw [paired _ _ _ (fun _ => rfl)]
-    change 2 + 2*l.length = 38
+    change 2 + 2*l.length = 34
     omega
 
-theorem boundary (hc : Fintype.card (G.w036615 T.dep) = 19) (s : Scale) :
-    w756867 (Scale.v129527 T.dep s : w689164 (Atom T)) = 58 := by
+theorem boundary (hc : Fintype.card (G.w036615 T.dep) = 17) (s : Scale) :
+    w756867 (Scale.v129527 T.dep s : w689164 (Atom T)) = 52 := by
   rw [Scale.v129527]
   change w756867 (G.w816080.M T.dep s.base : w689164 (Atom T)) +
-    w756867 (.v350108 _ _) = 58
+    w756867 (.v350108 _ _) = 52
   rw [blocks hc, singles, Finset.length_toList, Finset.card_univ, hc]
 
-theorem per_atom (hc : Fintype.card (G.w036615 T.dep) = 19) (s : Scale)
+theorem per_atom (hc : Fintype.card (G.w036615 T.dep) = 17) (s : Scale)
     (a : w667447 T.ι (w541061.w300491 T)) :
-    w756867 (Scale.S T.dep s a) = 97 := by
+    w756867 (Scale.S T.dep s a) = 87 := by
   have h : w756867 (Scale.S T.dep s a) =
       w756867 (G.w816080.M T.dep s.base : w689164 (Atom T)) + 1 +
         w756867 (Scale.v129527 T.dep s : w689164 (Atom T)) := by
     cases a <;> rfl
   rw [h,blocks hc,boundary hc]
 
-theorem count (hc : Fintype.card (G.w036615 T.dep) = 19) (s : Scale)
+theorem count (hc : Fintype.card (G.w036615 T.dep) = 17) (s : Scale)
     (b : Bool) (x : Expr T) :
-    w756867 (expand T s b x) = 97*w756867 x := by
+    w756867 (expand T s b x) = 87*w756867 x := by
   induction x with
   | atom a => exact (per_atom hc s _).trans (Nat.mul_one _).symm
   | sup x y ih jh | inf x y ih jh =>
     change w756867 (expand T s b x) + w756867 (expand T s b y) =
-      97*(w756867 x+w756867 y)
+      87*(w756867 x+w756867 y)
     rw [ih,jh,Nat.mul_add]
 
 #print axioms count

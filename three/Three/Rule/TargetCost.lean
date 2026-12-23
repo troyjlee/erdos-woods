@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -18,7 +18,7 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 open Real
 variable {H J : ℝ}
 
-open Blocks (level)
+open ErdosWoods.Three.Compact (level)
 
 theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
     ∃ n : ℕ, num a q i = n ∧ n ≤ q^(35 + den a q i) := by
@@ -29,9 +29,9 @@ theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
   | s => exact ⟨1,by simp [num],one_le_pow₀ hq.le⟩
   | y =>
     have yy : N ≤ N*q^55 := Nat.le_mul_of_pos_right _ (pow_pos (by omega) _)
-    exact ⟨N,rfl,(yy.trans (Blocks.lower_level hq N)).trans (more _)⟩
-  | T => exact ⟨_,rfl,(a.t_fit hq hn).le.trans (more _)⟩
-  | V => exact ⟨_,rfl,by rw [pow_add];exact a.v_fit hq⟩
+    exact ⟨N,rfl,(yy.trans (Compact.lower_level hq N)).trans (more _)⟩
+  | T => exact ⟨_,rfl,(Compact.t_fit a hq hn).le.trans (more _)⟩
+  | V => exact ⟨_,rfl,by rw [pow_add];exact Compact.v_fit a hq⟩
   | W => exact ⟨_,rfl,(a.repeated_bounds hq).1.trans (more _)⟩
 
 theorem num_cost (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
@@ -57,7 +57,7 @@ theorem s_log (hn : 2 ≤ N) (hq : 1 < q) :
   have hq' : (1:ℝ) < q := by exact_mod_cast hq
   have hn' : (1:ℝ) < N := by exact_mod_cast (show 1 < N by omega)
   have z : (q:ℝ)^(55*level q N) ≤ N * (q:ℝ)^110 := by
-    exact_mod_cast Blocks.upper_level hq (by omega : 0 < N)
+    exact_mod_cast Compact.upper_level hq (by omega : 0 < N)
   have h := log_le_log (by positivity) z
   rw [log_pow,log_mul (by positivity) (by positivity),log_pow] at h
   push_cast at h

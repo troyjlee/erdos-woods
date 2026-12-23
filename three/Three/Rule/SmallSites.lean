@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -34,7 +34,7 @@ private theorem abs_tail {w : Slot → ℕ} {x : Slot → ℝ} (ha : 1 ≤ A)
   rw [abs_pow]
   exact pow_le_pow_left₀ (abs_nonneg _) (hx i) _
 
-private theorem bound {w : Slot → ℕ} {u : Fin 8 → ℝ} (ha : 1 ≤ A)
+private theorem bound {w : Slot → ℕ} {u : Fin 7 → ℝ} (ha : 1 ≤ A)
     (hw : ∑ i, w i ≤ 35) (hw₀ : w 0 = 1) (h : ∀ i, |u i| ≤ A)
     (hs : 1 ≤ |S₀ u|) (s₀ : |S₀ u| ≤ A) (v₀ : |V u| ≤ A)
     (hx : ∀ i, |base u i| ≤ A) (i : Axis) : |site w u i| ≤ 4*A^111 := by
@@ -72,8 +72,8 @@ private theorem bound {w : Slot → ℕ} {u : Fin 8 → ℝ} (ha : 1 ≤ A)
   | y => exact y₀.trans (by linarith only [p36,c,ha])
   | T =>
     change |T w u| ≤ _
-    refine (le_mul_of_one_le_left (abs_nonneg _) hs).trans ?_
-    rw [← abs_mul,eq_sub_of_add_eq (unit w u)]
+    refine (le_mul_of_one_le_left (abs_nonneg _) (one_le_pow₀ (n:=6) hs)).trans ?_
+    rw [← abs_pow,← abs_mul,eq_sub_of_add_eq (unit w u)]
     have z := abs_sub 1 (W w u * V u)
     have d' := mul_le_mul d v₀ (abs_nonneg _) (by positivity)
     rw [← abs_mul,← pow_succ] at d'
@@ -85,40 +85,43 @@ private theorem bound {w : Slot → ℕ} {u : Fin 8 → ℝ} (ha : 1 ≤ A)
     rw [site,assemble,power w hw₀]
     linarith only [d,p35,c,ha]
 
-def edge : ℝ := 2*((G₀:ℝ)+1)^2
+def edge : ℝ := 2*((G₀:ℝ)+1)^7
 
-theorem edge_range : 1 ≤ edge ∧ edge ≤ 2^121 := by
+theorem edge_range : 1 ≤ edge ∧ edge ≤ 2^450 := by
   unfold edge
   constructor
-  · exact_mod_cast (show 1 ≤ 2*(G₀+1)^2 by decide +kernel)
-  · exact_mod_cast (show 2*(G₀+1)^2 ≤ 2^121 by decide +kernel)
+  · exact_mod_cast (show 1 ≤ 2*(G₀+1)^7 by decide +kernel)
+  · exact_mod_cast (show 2*(G₀+1)^7 ≤ 2^450 by decide +kernel)
 
 theorem site_bound (a : Data N) (j : Box) (i : Axis) :
     |(smallSite a j i:ℝ)| ≤ 4*edge^111 := by
   let u := Int.castRingHom ℝ ∘ sample j
   let g : ℝ := G₀
   have hg : 0 ≤ g := Nat.cast_nonneg _
-  have h (k : Fin 8) : |u k| ≤ g := by
+  have h (k : Fin 7) : |u k| ≤ g := by
     simp only [u,g,Function.comp_apply,Int.coe_castRingHom,sample,Int.cast_natCast,
       abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) _)]
     exact_mod_cast (Nat.le_of_lt_succ (j k).isLt).trans (edge_le k)
   have hs : |S₀ u| ≤ g+1 := by
     unfold S₀
-    linarith only [abs_add_le 1 (u 6),abs_one (α:=ℝ),h 6]
-  have key (k : Fin 8) : |1 + S₀ u * u k| ≤ edge := by
-    have hprod := mul_le_mul hs (h k) (abs_nonneg _) (by linarith)
-    rw [← abs_mul] at hprod
-    change _ ≤ 2*(g+1)^2
-    nlinarith only [hg,sq_nonneg g,hprod,abs_add_le 1 (S₀ u * u k),abs_one (α:=ℝ)]
+    linarith only [abs_add_le 1 (u 5),abs_one (α:=ℝ),h 5]
+  have lg : 1 ≤ g+1 := by linarith only [hg]
+  have key (k : Fin 7) : |1 + S₀ u ^ 6 * u k| ≤ edge := by
+    have hprod := mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) hs 6)
+      ((h k).trans (by linarith : g ≤ g+1)) (abs_nonneg _) (by positivity)
+    rw [← abs_pow,← abs_mul,← pow_succ] at hprod
+    change _ ≤ 2*(g+1)^7
+    norm_num1 at hprod
+    linarith only [one_le_pow₀ (n:=7) lg,hprod,abs_add_le 1 (S₀ u ^ 6 * u k),abs_one (α:=ℝ)]
   have step : g+1 ≤ edge := by
-    change _ ≤ 2*(g+1)^2
-    nlinarith
+    change _ ≤ 2*(g+1)^7
+    linarith only [le_self_pow₀ lg (show 7 ≠ 0 by decide), one_le_pow₀ (n:=7) lg]
   rw [smallSite,identify_graph]
   change |Int.castRingHom ℝ (site _ _ _)| ≤ _
   rw [site_map]
-  refine bound edge_range.1 (Blocks.valid a.row).2.2 (Blocks.valid a.row).1
+  refine bound edge_range.1 (Compact.valid a.row).2.2 (Compact.valid a.row).1
     (fun k => (h k).trans (by linarith only [step])) ?_ (hs.trans step)
-    (key 7) (fun k => key (k.castAdd 2)) i
+    (key 6) (fun k => key (k.castAdd 2)) i
   exact (show 1 ≤ S₀ u by simp [S₀,u,sample]).trans (le_abs_self _)
 
 theorem small_cost (a : Data N) (j : Box) (i : Axis) : v023688 (smallSite a j i) ≤ 100000 := by

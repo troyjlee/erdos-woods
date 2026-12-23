@@ -4,7 +4,7 @@ import Three.Volume.Budget
 /-!
 # Parameters for the wider volume comparison
 
-The physical widths are N/σ = 1/54 and Δ/σ = 1/4983000000.
+The physical widths are N/σ = 1/54 and Δ/σ = 1/8000000000.
 The denominator D used in the final cost is slightly smaller.
 The Gaussian density estimate below will pay for that difference.
 -/
@@ -16,19 +16,19 @@ open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
 def a : ℝ := 3153/1000
-def W : ℕ := 4983000000
+def W : ℕ := 8000000000
 def apertures : ℝ × ℝ := (1/54,54/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/54,by norm_num [a],by norm_num [a]⟩,54/W,by norm_num [W]⟩
-def D : ℕ := 4970000000
+def D : ℕ := 8000000000
 def F : ℝ := factor 502 D
 def m : ℕ := size 502 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^2603 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^367 := by
+theorem A_upper : s.base.A ≤ 2^345 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s,a]) Rule.scale_big
 
@@ -36,7 +36,7 @@ theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s,a]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,W]
 theorem width : s.base.N = 1/54 := by norm_num [s,a,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^367*s.base.N := by
+theorem N_lower : 1 ≤ 2^345*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def credit : ℝ := (5/4)^19 * box (2*a) (1/W)/125
+def credit : ℝ := (5/4)^17 * box (2*a) (1/W)/125
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,12 +73,12 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^19/4 ≤ (5/4)^19 * (((1:ℝ)/W)^2/8)^19/125 := by
+  have rat : (((1:ℝ)/D)^2/8)^17/4 ≤ (5/4)^17 * (((1:ℝ)/W)^2/8)^17/125 := by
     norm_num [D,W]
-  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-30*(2*a)^2/4)).le
+  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
   linarith only [z]
 
-theorem gaussian_cost : 30*(2*a)^2/4 ≤ ((502:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 27*(2*a)^2/4 ≤ ((502:ℕ):ℝ)*Real.log 2 := by
   norm_num [a]
   linarith only [Real.log_two_gt_d9]
 

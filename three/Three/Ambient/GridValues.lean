@@ -7,7 +7,7 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Blocks (Slot)
+open Compact (Slot)
 
 open WittVector
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {a b : Point p K} {P : RingAt K}
@@ -21,7 +21,7 @@ def eqRepeat (w : Slot → ℕ) (x : Point p R) :=
   repeatPart w (fun i => x (.x i))^p - lo (x .W)
 
 def eqUnit (x : Point p R) :=
-  lo (x .s)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
+  (lo (x .s)^6)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
 
 structure OnGraph (w : Slot → ℕ) (x : Point p R) : Prop where
   main : eqMain w x = 0
@@ -83,7 +83,8 @@ theorem diff_mul {O : Order R} {x y u v : R} {k : ℕ}
 
 theorem unit_order (h : OnGraph w a) :
     (order K (standard p)).ge p (eqUnit (shifted a)) := by
-  have x := diff_mul (frob_diff (shifted_long a .s rfl)) (shifted_short a .T rfl)
+  have x := diff_mul (frob_diff ((shifted_long a .s rfl).pow 6)) (shifted_short a .T rfl)
+  simp only [map_pow] at x
   have y := diff_mul (shifted_short a .W rfl) (shifted_short a .V rfl)
   let O := order K (standard p)
   have d := O.add x y

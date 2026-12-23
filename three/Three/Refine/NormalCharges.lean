@@ -30,12 +30,12 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
       Set.Ico (P.Δ + 3) (2 * P.Δ + 3)} ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
         ≤ price σ β + step σ I.card := by
   intro P
-  let τ := Volume.residual β.1.2 (σ^2) (148133/100000*σ)
+  let τ := Volume.residual β.1.2 (σ^2) (141666/100000*σ)
   have hσ : 0 < σ := by linarith only [huge σ h]
   have j : β.1.2 = 0 ∨ β.1.2 = 1 := by have := order_le β; omega
   have key := priced_tail bounds w923424 p Axis depth 2 a e σ S I β hβ
-    (148133/100000) (6667/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
-    (gap h) τ (fun E c => hx β E c (148133/100000*σ))
+    (141666/100000) (8334/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
+    (gap h) τ (fun E c => hx β E c (141666/100000*σ))
   unfold price step
   rw [add_comm _ (varying _ * home _),←add_assoc]
   refine key.trans (add_le_add (add_le_add ?_ le_rfl) le_rfl)
@@ -54,7 +54,7 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
     refine le_trans (mul_le_mul_of_nonneg_left (moved_bound h (fee_prefix I hI))
       measureReal_nonneg) ?_
     rw [←mul_assoc]
-    exact mul_le_mul_of_nonneg_right (high_loss hσ (Wide.early hI β j hβ)) h₀
+    exact mul_le_mul_of_nonneg_right (high_loss hσ (Wide.early7 hI β j hβ)) h₀
 
 theorem sum_price (h : m ≤ σ) :
     (∑ β : Labels, price σ β) + (∑ i ∈ Finset.range (Fintype.card Labels), step σ i) ≤

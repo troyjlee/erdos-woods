@@ -1,7 +1,7 @@
 import Three.MeanScale.MCriterion
 import Three.Refine.NormalInputs
 
-/-! # The reduced cutoff with an eight-variable interpolation grid -/
+/-! # The reduced cutoff with a seven-variable interpolation grid -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -21,8 +21,8 @@ open Rule (capacity table start)
 namespace FibreBound
 open Refine.Normal
 
-def z : ℕ := 259669 * 2^166
-def R : ℕ := 67427989561 * 2^332
+def z : ℕ := 3264274 * 2^151
+def R : ℕ := 10655484747076 * 2^302
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -36,11 +36,11 @@ theorem bounded : Bounded adjusted s.base scale := by
 theorem geometry : Geometry s F m R := by
   refine ⟨inputs,bounded,δ_upper,N_upper,by decide +kernel,by decide +kernel,?_⟩
   rw [eq]
-  exact MeanScale.price (W:=15) (V:=Volume.factor 104 D) (by decide)
+  exact MeanScale.price (W:=12) (V:=Volume.factor 88 D) (by decide)
     (by decide +kernel : 0 < z) Refine.Normal.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^1347327) := by
-  exact heightTight (r:=67427989561) (l:=332) (C:=183) (H:=1347329) (j:=396627) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^1264260) := by
+  exact heightTight (r:=10655484747076) (l:=302) (C:=183) (H:=1264262) (j:=476826) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate

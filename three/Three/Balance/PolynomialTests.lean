@@ -15,7 +15,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Balance
 open Simultaneous Threshold Ambient Bridge Rule
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
@@ -23,10 +23,10 @@ variable {a : Data N} {len : Measure}
 
 open MvPolynomial ErdosWoods.Three.Witt
 
-theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 4294967296 ≤ L)
+theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
     (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) :
     LowerTest p L (filters p a) (cost (Closed p) (tau p)) (atPoint (goal p a q t)) := by
-  obtain ⟨s,m,b⟩ := Blocks.valid a.row
+  obtain ⟨s,m,b⟩ := Compact.valid a.row
   have pos : ∀ i, 1 ≤ weight a.row i := fun i => s.ge.trans (m.monotone (Fin.zero_le i))
   let φ := atPoint (goal p a q t)
   let z := chart p (Closed p)
@@ -48,9 +48,9 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 4294967296 ≤ L)
 theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len) :
     1 ≤ len source main ∧ len source combined + len source atGoal ≤ 3*allowance := by
-  have big : 4294967296 ≤ L := by
+  have big : 1099511627776 ≤ L := by
     apply le_trans _ hl
-    exact_mod_cast (show 4294967296 ≤ scale by decide +kernel)
+    exact_mod_cast (show 1099511627776 ≤ scale by decide +kernel)
   have pl : 0 < L := by linarith only [big]
   have pp : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
   have grid := upper_each data pl (grid_upper a hn hq hp pl avoid ht)

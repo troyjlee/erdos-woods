@@ -1,4 +1,4 @@
-import Three.Blocks.Graph
+import Three.Blocks.Compact
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option exponentiation.threshold 2600
 noncomputable section
 namespace ErdosWoods.Three.Threshold
-open Real Finset Blocks
+open Real Finset Compact
 
 /-- In the paper's notation the larger centre is N, and f(N)=N³−N. -/
 def Estimate (H : ℝ) : Prop :=

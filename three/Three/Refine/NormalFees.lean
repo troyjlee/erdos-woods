@@ -6,7 +6,7 @@ import Three.Refine.WideMass
 
 Only the eight depth-one shifts have a nonzero Gaussian loss.
 Each encounters at most seven previous shifts of depth one, and
-each of these costs a factor at most exp(0.10321).
+each of these costs a factor at most exp(0.12501).
 -/
 
 set_option autoImplicit false
@@ -28,17 +28,17 @@ def shift (σ : ℝ) (I : Finset Labels) (β : Labels) : ℝ :=
   if β ∈ I then (⌈(params σ).N⌉₊:ℝ) else 0
 def moved (σ : ℝ) (I : Finset Labels) : ℝ := Box.displaced (params σ) σ (shift σ I)
 
-def surcharge (j : ℕ) : ℝ := if j = 0 then 2*(10321/100000) else 10321/100000
+def surcharge (j : ℕ) : ℝ := if j = 0 then 2*(12501/100000) else 12501/100000
 def fee (I : Finset Labels) (β : Labels) : ℝ := 2/100000 + if β ∈ I then surcharge β.1.2 else 0
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
-    4*(params σ).Δ + (params σ).N + 24 ≤ 6667/100000*σ := by
+    4*(params σ).Δ + (params σ).N + 24 ≤ 8334/100000*σ := by
   norm_num [params,parameters,apertures,radius,W]
   linarith only [huge σ h]
 
 theorem fee_prefix (I : Finset Labels) (hI : upperOnly I) :
-    (∏ β, Real.exp (fee I β)) ≤ Real.exp (38/100000 + (I.card:ℝ)*(10321/100000)) := by
-  have eq : ∀ β, fee I β = 2/100000 + if β ∈ I then 10321/100000 else 0 := by
+    (∏ β, Real.exp (fee I β)) ≤ Real.exp (34/100000 + (I.card:ℝ)*(12501/100000)) := by
+  have eq : ∀ β, fee I β = 2/100000 + if β ∈ I then 12501/100000 else 0 := by
     intro β
     by_cases hβ : β ∈ I
     · simp only [fee,surcharge,hI β hβ]
@@ -84,7 +84,7 @@ theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels}
   · linarith only [b,hd]
 
 theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
-    (5/4)^19 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
+    (5/4)^17 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
   Wide.origin_bound (admissible σ h)
 
 end ErdosWoods.Three.Refine.Normal

@@ -32,9 +32,9 @@ theorem square_rate (z : ℕ) : tolerance (z^2) = 230 / (z:ℝ)^9 := by
 
 theorem price {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
     (scale_eq : s.base.N = 1/W)
-    (cost : (13*W+6)*230*capacity*V*1483000^2 ≤ 1482999*5*z^9) :
+    (cost : (13*W+6)*230*capacity*V*6380000^2 ≤ 6379999*5*z^9) :
     (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(5*e) := by
-  have h : (13*(W:ℝ)+6)*230*capacity*V*1483000^2 ≤ 1482999*5*(z:ℝ)^9 := by
+  have h : (13*(W:ℝ)+6)*230*capacity*V*6380000^2 ≤ 6379999*5*(z:ℝ)^9 := by
     exact_mod_cast cost
   have w : 0 < (W:ℝ) := Nat.cast_pos.mpr hw
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz

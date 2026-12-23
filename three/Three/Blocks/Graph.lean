@@ -14,9 +14,9 @@ open Finset
 
 variable {N q : ℕ} {R : Type*} [CommSemiring R]
 
-def monomial (w : Slot → ℕ) (x : Slot → R) := ∏ j, (x j)^(w j)
+def monomial {n : ℕ} (w : Fin n → ℕ) (x : Fin n → R) := ∏ j, (x j)^(w j)
 
-theorem change_base (t : R) (w b B : Slot → ℕ) :
+theorem change_base {n : ℕ} (t : R) (w b B : Fin n → ℕ) :
     monomial w (fun j => B j * t^(b j)) =
       ((∏ j, B j ^ w j : ℕ):R) * t^moment w b := by
   simp only [monomial,moment,mul_pow,prod_mul_distrib,Nat.cast_prod,Nat.cast_pow,← pow_mul]
@@ -25,7 +25,7 @@ theorem change_base (t : R) (w b B : Slot → ℕ) :
   exact congrArg _ (sum_congr rfl fun i _ => mul_comm _ _)
 
 namespace Data
-variable (a : Data N)
+variable {M : Catalogue} (a : Data N M)
 
 def tNum (q : ℕ) := q^(a.mass q + level q N) % a.U
 def vNum (q : ℕ) := q^(a.mass q + level q N) / a.U
@@ -43,16 +43,16 @@ theorem v_fit (hq : 1 < q) : a.vNum q ≤ q^35 * q^(level q N) := by
 
 def Y (q N : ℕ) (t : R) := (N:R) * t^(55*level q N)
 def S (q N : ℕ) (t : R) := t^(level q N)
-def X (q : ℕ) (t : R) (i : Slot) := (a.B i:R) * t^(a.exponent q i)
+def X (q : ℕ) (t : R) (i : M.SlotAt) := (a.B i:R) * t^(a.exponent q i)
 def T (q : ℕ) (t : R) := (a.tNum q:R) * t^(a.mass q)
 def V (q : ℕ) (t : R) := (a.vNum q:R) * t^(level q N)
 def W (q : ℕ) (t : R) := (a.U:R) * t^(a.mass q)
 
 theorem primary_eq (hq : 1 < q) (hn : 2 ≤ N) (t : R) :
-    Y q N t ^ 3 = Y q N t * S q N t ^ 110 + monomial (weight a.row) (a.X q t) := by
+    Y q N t ^ 3 = Y q N t * S q N t ^ 110 + monomial (M.weight a.row) (a.X q t) := by
   unfold X
   rw [change_base,a.full hq hn]
-  change _ = _ + (primary a.row a.B:R) * _
+  change _ = _ + (M.primary a.row a.B:R) * _
   rw [a.prod]
   have e : (N:R)^3 = (N:R) + (cubic N:R) := by
     rw [← Nat.cast_pow,← cubic_eq hn,Nat.cast_add,add_comm]
@@ -62,7 +62,7 @@ theorem primary_eq (hq : 1 < q) (hn : 2 ≤ N) (t : R) :
     show 55*level q N+level q N*110 = 3*(55*level q N) by omega]
 
 theorem repeated_eq (q : ℕ) (t : R) :
-    monomial (fun i => weight a.row i - 1) (a.X q t) = a.W q t :=
+    monomial (fun i => M.weight a.row i - 1) (a.X q t) = a.W q t :=
   change_base t _ _ _
 
 theorem unit_eq (t : R) (inverse : (q:R) * t = 1) :

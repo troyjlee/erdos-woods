@@ -57,10 +57,10 @@ private lemma derivative (x : ℝ) : HasDerivAt F₀ (T (x^2 / 2)) x := by
   · dsimp [T]
     ring
 
-private def edge : ℝ := 148133/100000
+private def edge : ℝ := 141666/100000
 
 private lemma mass :
-    86/100 ≤ (gaussianReal 0 1).real (Ioo (-edge) edge) := by
+    842/1000 ≤ (gaussianReal 0 1).real (Ioo (-edge) edge) := by
   let f : ℝ → ℝ := fun x => T (x^2/2)
   have hf : IntervalIntegrable f volume (-edge) edge := by
     apply Continuous.intervalIntegrable
@@ -69,7 +69,7 @@ private lemma mass :
   have hp : (∫ x in (-edge)..edge, f x) = F₀ edge - F₀ (-edge) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => derivative x) hf
   have hh : -edge ≤ edge := by norm_num [edge]
-  have hl : 86/100 ≤ ∫ x in (-edge)..edge, gaussianPDFReal 0 1 x := by
+  have hl : 842/1000 ≤ ∫ x in (-edge)..edge, gaussianPDFReal 0 1 x := by
     apply le_trans (b := ∫ x in (-edge)..edge, (251/100:ℝ)⁻¹ * f x)
     · rw [intervalIntegral.integral_const_mul, hp]
       norm_num [F₀,edge]
@@ -89,7 +89,7 @@ private lemma mass :
     ENNReal.toReal_ofReal (by linarith)]
   exact hl
 
-private lemma tail : (gaussianReal 0 1).real (Ici edge) ≤ 7/100 := by
+private lemma tail : (gaussianReal 0 1).real (Ici edge) ≤ 79/1000 := by
   let μ := gaussianReal 0 1
   have hneg : Measure.map (fun x => -x) μ = μ := by
     simp [μ, gaussianReal_map_neg]
@@ -116,7 +116,7 @@ private lemma tail : (gaussianReal 0 1).real (Ici edge) ≤ 7/100 := by
   linarith [mass]
 
 theorem tail_one {σ : ℝ} (hs : 0 < σ) :
-    residual 1 (σ^2) (148133/100000*σ) ≤ 7/100 := by
+    residual 1 (σ^2) (141666/100000*σ) ≤ 79/1000 := by
   have h₁ : (2*σ^2*((1:ℕ)/((1:ℕ)+1:ℝ))).toNNReal =
       NNReal.mk (σ^2) (sq_nonneg σ) := by
     ext
@@ -125,7 +125,7 @@ theorem tail_one {σ : ℝ} (hs : 0 < σ) :
     ring
   have h₂ := gaussianReal_map_const_mul (μ := 0) (v := 1) σ
   rw [mul_zero,mul_one] at h₂
-  have he : (fun x => σ*x) ⁻¹' Ici (148133/100000*σ) = Ici edge := by
+  have he : (fun x => σ*x) ⁻¹' Ici (141666/100000*σ) = Ici edge := by
     ext x
     simp only [mem_preimage, mem_Ici, edge]
     rw [mul_comm σ, mul_le_mul_iff_left₀ hs]

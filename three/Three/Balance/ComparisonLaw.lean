@@ -16,7 +16,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Balance
 open Simultaneous Threshold Ambient Bridge Rule
-open Blocks (Slot Data weight)
+open ErdosWoods.Three.Compact (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}

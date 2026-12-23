@@ -1,9 +1,9 @@
 import Three.Simultaneous.Product
 
 /-!
-# The graph with ten free coordinates and three outputs
+# The graph with nine free coordinates and three outputs
 
-The coordinate names follow (4). The free variables are S, Y, six
+The coordinate names follow (4). The free variables are S, Y, five
 values X, T and V. The remaining coordinates are r, W and v.
 -/
 
@@ -18,7 +18,7 @@ variable {R : Type*} [CommRing R] {a b c d i j n k p : ℕ} {x y : R}
 open ErdosWoods.Three.Witt
 variable {E : Tests R} {D : R} {m : ℕ}
 
-open Blocks Orders Polynomial
+open Compact Orders Polynomial
 open scoped Polynomial.Bivariate
 variable {K : Type*} [Field K] [Fact p.Prime] {w : Slot → ℕ}
 
@@ -38,7 +38,7 @@ def diff (z : Chart p R) (w : Slot → ℕ) := norm z.s z.y - Q w z.X - z.r
 
 def repeated (z : Chart p R) (w : Slot → ℕ) := repeatPart w z.X ^ p - z.W
 
-def inverse (z : Chart p R) := lo z.s^p*z.T + z.W*z.V - 1 - z.v
+def inverse (z : Chart p R) := (lo z.s^6)^p*z.T + z.W*z.V - 1 - z.v
 
 /-- Basic coordinate degrees in ordinary units. -/
 structure Costs (z : Chart p R) (L : Size R) : Prop where
@@ -66,9 +66,9 @@ variable {z : Chart p R}
 
 theorem recover (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 35) :
-    Pieces E (p*29) p (repeatPart w z.X ^ p) := by
+    Pieces E (p*30) p (repeatPart w z.X ^ p) := by
   have d := E.deg.pow (repeat_size c.X pos budget) p
-  have up := E.deg.mono c.W (show p ≤ p*29 by omega)
+  have up := E.deg.mono c.W (show p ≤ p*30 by omega)
   have a := Pieces.grid (E:=E) (E.deg.sub d up) t.grid_repeated
   have b := Pieces.flag (E:=E) up t.flag
   simpa only [repeated,sub_add_cancel] using a.add b
@@ -77,7 +77,7 @@ variable [CharP R p]
 
 theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 35) :
-    Ready E (repeatPart w z.X) 29 111 (norm z.s z.y) := by
+    Ready E (repeatPart w z.X) 30 111 (norm z.s z.y) := by
   have a := PairCost.gap c.s c.y (Q_size c.X budget) c.r
   exact Ready.combine (Q_ready c.X pos)
     (.origin c.r.low c.r.high t.origin_low t.origin_high)
@@ -86,18 +86,18 @@ theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
 variable [IsDomain R] {P : K[X][Y]} {f : K →+* R}
 
 /-- Equation (10) with integral weights. The bound on each individual
-summand is 215343 in normalized units. -/
+summand is 1481225 in normalized units. -/
 theorem terms (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 35) (nz : lo z.s ≠ 0) (base : ∀ r, E.deg.le 0 (f r))
-    (ok : CanClear p (48085*p) P)
-    (rep : Expansion p (861*p) 500 (Cubic.first K p) (Cubic.second K p) P) :
-    Pieces E (215343*p) (499*p) (body (48085*p) f z.s z.y P) := by
+    (ok : CanClear p (480673*p) P)
+    (rep : Expansion p (8541*p) 5000 (Cubic.first K p) (Cubic.second K p) P) :
+    Pieces E (1481225*p) (4999*p) (body (480673*p) f z.s z.y P) := by
   have s : E.deg.le p (hi z.s) := by simpa only [mul_one] using c.s.high
   have y : E.deg.le p (hi z.y) := by simpa only [mul_one] using c.y.high
   obtain ⟨a,b⟩ := (both c t pos budget).numerator c.s.low s
   have main := simultaneous nz base c.s.low s c.y.low y ok rep a b
     (repeat_size c.X pos budget) (recover c t pos budget)
-  have step := inverse_step c.s.low c.T c.V c.W t.flag c.v t.origin_v t.grid_inverse
+  have step := inverse_step (E.deg.mono (E.deg.pow c.s.low 6) (by omega)) c.T c.V c.W t.flag c.v t.origin_v t.grid_inverse
   exact Pieces.remove_fixed c.s.low c.T (body_plain ok E.deg base c.s.low s c.y.low y)
     main step (by ring)
 

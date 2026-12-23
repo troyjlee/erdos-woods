@@ -2,7 +2,7 @@ import Three.Ambient.Filtration
 import Mathlib.Tactic.DeriveFintype
 
 /-!
-# The polynomial ring of the 19 components of the graph
+# The polynomial ring of the 17 components of the graph
 
 The index is a coordinate and an integer strictly below its Witt
 length. This agrees with the depth convention of project 11.
@@ -13,7 +13,7 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Blocks (Slot)
+open Compact (Slot)
 
 inductive Axis
   | s | y | x (i : Slot) | T | V | W

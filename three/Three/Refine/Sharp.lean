@@ -14,7 +14,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Refine
 open Simultaneous Threshold Ambient Bridge Rule
-open Blocks (Data level)
+open ErdosWoods.Three.Compact (Data level)
 open w439130 w439130.w873140
 open w357961.w560388
 open Real

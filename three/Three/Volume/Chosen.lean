@@ -6,7 +6,7 @@ import Three.Volume.Budget
 
 These are the parameters of (11) in §8 of Hexagon 2612.05329v1.
 Here the old base ε is A·Ns, so dividing it by A gives exactly Ns.
-The margin multiplier is δ = e/38.
+The margin multiplier is δ = e/34.
 -/
 
 set_option autoImplicit false
@@ -16,28 +16,28 @@ open w439130 w439130.w873140 w357961
 open Ambient Threshold Two
 
 def s : Scale :=
-  ⟨⟨8,8/1216,by norm_num,by norm_num⟩,e/38,by have := e_pos; positivity⟩
-def D : ℕ := 38 * 1483000 * 1216
+  ⟨⟨8,8/1088,by norm_num,by norm_num⟩,e/34,by have := e_pos; positivity⟩
+def D : ℕ := 34 * 6380000 * 1088
 def F : ℝ := factor 809 D
 def m : ℕ := size 809 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^3163 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^367 := by
+theorem A_upper : s.base.A ≤ 2^345 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s]) Rule.scale_big
 
 theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,e]
-theorem width : s.base.N = 1/1216 := by norm_num [s,w560388.w816080.N]
+theorem width : s.base.N = 1/1088 := by norm_num [s,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^367*s.base.N := by
+theorem N_lower : 1 ≤ 2^345*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
 private theorem tail :
-    19 * (Real.exp (-(4-1/100)^2/4) * Real.exp (1/2)) ≤ 3/4 := by
+    17 * (Real.exp (-(4-1/100)^2/4) * Real.exp (1/2)) ≤ 3/4 := by
   have h : 88/3 ≤ Real.exp ((4-1/100)^2/4-1/2) := by
     calc
       (88:ℝ)/3 ≤ (271/100)^3 * (1+48/100) := by norm_num
@@ -75,7 +75,7 @@ theorem mass : box 8 (1/D)/4 = quarter depth 2 4 e := by
   rw [d,a]
   rfl
 
-theorem gaussian_cost : 30*(8:ℝ)^2/4 ≤ ((809:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 27*(8:ℝ)^2/4 ≤ ((809:ℕ):ℝ)*Real.log 2 := by
   push_cast
   linarith only [Real.log_two_gt_d9]
 

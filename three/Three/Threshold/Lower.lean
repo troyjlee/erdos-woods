@@ -30,13 +30,13 @@ def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
   Below E.deg (L*p) U ∧ Below τ (gamma*L*p*38500000) U ∧
     ∃ A B C : R, U = A+B+C ∧
       Below E.deg (L*p) A ∧ Below E.deg (L*p) B ∧ Below E.deg (L*p) C ∧
-      Above E.grid ((35*e)*L*p) A ∧ Above E.origin ((6*e)*L*p) B ∧
+      Above E.grid ((37*e)*L*p) A ∧ Above E.origin ((6*e)*L*p) B ∧
       Above E.flag ((price+6*e)*L*p) C
 
 def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) : Prop :=
   ∃ A : R, φ A ≠ 0 ∧ ∀ G : R, Below E.deg ((3*e)*L*p) G → Admitted p L E τ (A*G)
 
-theorem lower {A : R} (w : Witness p E τ φ A) (big : 4294967296 ≤ L) (pp : 0 < p)
+theorem lower {A : R} (w : Witness p E τ φ A) (big : 1099511627776 ≤ L) (pp : 0 < p)
     (dom : Dominated E.deg τ) : LowerTest p L E τ φ := by
   refine ⟨A^power L, by rw [map_pow]; exact pow_ne_zero _ w.alive,?_⟩
   rintro G ⟨n,bound,tiny⟩
