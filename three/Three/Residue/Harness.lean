@@ -25,7 +25,7 @@ variable [v080436] {A : v746865} {d : v622112 A}
   {s : Sc} {𝒮 : w181769.w889322 A 2 10 s}
 
 theorem Window.extra_mesh (hs : Window s) : 16 ≤ mesh s :=
-  (show 16 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ hs.one (by decide))
+  le_trans (by norm_num) hs.mesh_floor
 
 theorem Window.cost_sum (hs : Window s) {c : ℝ} (hc : c ≤ 7) :
     c + 129/(mesh s)^2 ≤ 8 := by
@@ -152,6 +152,7 @@ theorem Window.bootstrap {c : v887503 2 (w439130.E.w999802.size 2 s)} (hs : Wind
   · unfold energyFee
     have := hs.positive
     have := hs.pos
+    have := hs.mesh_pos
     exact le_add_of_nonneg_right (by positivity)
 
 end ErdosWoods.Three.Residue

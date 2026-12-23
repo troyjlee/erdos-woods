@@ -17,13 +17,13 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Flat s.J (v594492 s)
-  lower : v594492 s ^ 60 / 2 ≤ s.lam
-  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (max (4*n+66) ((22*n+5)/5)) ≤ s.J
+  size : Dune s.J (v594492 s)
+  lower : v594492 s ^ 53 / 2 ≤ s.lam
+  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (max (4*n+36) ((22*n+5)/5)) ≤ s.J
 
 /-- The cost of one projection. Precision is paid separately from
 the four powers of the local scale. -/
-def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 45
+def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 32
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -38,40 +38,40 @@ theorem upper : s.lam ≤ v594492 s ^ 190 := by
   obtain ⟨n,hn,u,_⟩ := h.band
   exact u.trans (pow_le_pow_right₀ h.one hn)
 
-theorem span : v594492 s ^ 59 ≤ s.lam := by
+theorem span : v594492 s ^ 52 ≤ s.lam := by
   refine le_trans ?_ h.lower
-  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 59]
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 52]
   exact mul_le_mul_of_nonneg_left h.ord (pow_nonneg h.pos.le _)
 
-theorem room {u : ℕ} (hu : u ≤ 59) : v594492 s ^ u ≤ s.lam :=
+theorem room {u : ℕ} (hu : u ≤ 52) : v594492 s ^ u ≤ s.lam :=
   (pow_le_pow_right₀ h.one hu).trans h.span
 
-theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 59) :
+theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 52) :
     a * v594492 s ^ u ≤ s.lam := by
   refine le_trans (mul_le_mul_of_nonneg_right ha (pow_nonneg h.pos.le _)) ?_
   rw [← pow_succ']
   exact h.room hu
 
-theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 59 by decide)
+theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 52 by decide)
 theorem scale : 2 ≤ s.lam := h.ord.trans h.tl
 theorem positive : 0 < s.lam := h.pos.trans_le h.tl
 
 theorem credit_pos : 0 < credit s :=
   mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
 
-theorem margin : v594492 s ^ 21 * credit s ≤ s.J := by
+theorem margin : v594492 s ^ 4 * credit s ≤ s.J := by
   obtain ⟨n,_,u,j⟩ := h.band
   have ht := h.pos
   calc
-    _ ≤ v594492 s ^ 21 * ((v594492 s ^ n)^4 * v594492 s ^ 45) := by
+    _ ≤ v594492 s ^ 4 * ((v594492 s ^ n)^4 * v594492 s ^ 32) := by
       unfold credit
       have hl := h.positive
       gcongr
-    _ = v594492 s ^ (21 + (n*4+45)) := by rw [←pow_mul,←pow_add,←pow_add]
-    _ ≤ v594492 s ^ (max (4*n+66) ((22*n+5)/5)) := pow_le_pow_right₀ h.one (by omega)
+    _ = v594492 s ^ (4 + (n*4+32)) := by rw [←pow_mul,←pow_add,←pow_add]
+    _ ≤ v594492 s ^ (max (4*n+36) ((22*n+5)/5)) := pow_le_pow_right₀ h.one (by omega)
     _ ≤ _ := j
 
-theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 21) : c * credit s ≤ s.J :=
+theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 4) : c * credit s ≤ s.J :=
   (mul_le_mul_of_nonneg_right hc h.credit_pos.le).trans h.margin
 
 theorem credit_bound : credit s ≤ s.J := by

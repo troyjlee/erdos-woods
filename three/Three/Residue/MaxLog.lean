@@ -3,12 +3,12 @@ import Three.Residue.Extension
 import Three.Residue.Return
 
 /-!
-# Two-level arithmetic residue approximation at exponents 60 through 190
+# Two-level arithmetic residue approximation at exponents 53 through 190
 
 This theorem specializes the uniform Project 11 residue construction
 to length two. The reference statement in §§9–10 of justin, Hexagon
 2612.05329v1, has C = 1141. We preserve the good prime sets and the
-representation, and obtain the stronger bound C ≥ 306 from `SizesAt`
+representation, and obtain the stronger bound C ≥ 248 from `SizesAt`
 by tracking the true length of each interpolation and using separate
 bounds for the two levels. The linear exchange estimate in `Shear`
 reduces the required starting precision. A joint potential for the
@@ -25,16 +25,26 @@ open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 60 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+66) ((22*b+5)/5) ≤ C)
+    {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+36) ((22*b+5)/5) ≤ C)
     (h : SizesAt C J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
 
+/-- Height exponent 248 with level exponent 53 via exact projections. -/
+theorem dune {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Dune J t) : ResultLevel d 53 248 J t :=
+  maxLogLevel d hc le_rfl (by decide) (by decide) h
+
+/-- Height exponent 276 with level exponent 53 via exact projections. -/
+theorem crest {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Crest J t) : ResultLevel d 53 276 J t :=
+  maxLogLevel d hc le_rfl (by decide) (by decide) h
+
 /-- Height exponent 306 with level exponent 60 via exact projections. -/
 theorem flat {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Flat J t) : ResultLevel d 60 306 J t :=
-  maxLogLevel d hc le_rfl (by decide) (by decide) h
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
 
 /-- Height exponent 520 with level exponent 110. -/
 theorem packed {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
@@ -71,6 +81,8 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
+#print axioms dune
+#print axioms crest
 #print axioms flat
 #print axioms packed
 #print axioms balanced

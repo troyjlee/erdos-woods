@@ -1,4 +1,5 @@
 import Three.Residue.Correction
+import Three.Residue.TripleAdd
 import Three.Residue.Seed
 
 /-!
@@ -16,21 +17,7 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w439130.E.w999802
 
-open private w439130.E.w999802.w611502 w439130.E.w999802.w893934 from P.M41983
-
-theorem Window.slender_bound [v080436] {s : Sc} (h : Window s) :
-    v594492 s * slender s ≤ 1 := by
-  have ht := h.pos
-  rw [slender,mul_div_assoc',div_le_one (by positivity)]
-  have q : accuracy s ^ 5 ≤ 1 :=
-    pow_le_one₀ h.epsilon.le (by linarith only [h.tol])
-  rw [mul_comm]
-  exact mul_le_mul_of_nonneg_right (by linarith only [q]) ht.le
-
-theorem Window.slender_floor [v080436] {s : Sc} (h : Window s) :
-    v594492 s ^ 6 ≤ slender s * s.lam :=
-  (pow_le_pow_right₀ h.one (by decide : 6 ≤ 7)).trans <| h.slender_room.trans (mul_le_mul_of_nonneg_right
-    (pow_le_of_le_one h.slender_pos.le h.slender_le (by decide)) h.positive.le)
+open private w439130.E.w999802.w611502 from P.M41983
 
 set_option maxHeartbeats 1800000 in
 theorem Window.start [v080436] {s : Sc} (hadm : Window s)
@@ -47,10 +34,8 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have w463900 := hadm.size_log
   have ht : 10^6 * ((2:ℝ) + 1) ≤ v594492 s := by linarith only [hadm.size.huge]
   have he0 := hadm.slender_pos
-  have hte := hadm.slender_bound
-  have w458281 := hadm.slender_floor
-  have hτ : depth s * v594492 s = slender s * s.lam :=
-    div_mul_cancel₀ _ hadm.pos.ne'
+  have hτ : depth s * 100 = slender s * s.lam :=
+    div_mul_cancel₀ _ (by norm_num)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
   have w493113 := hadm.four
   have fp := hadm.fund_pos
@@ -83,8 +68,17 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have hx : x ∘ w886509 (insert (c.name 2) I) = c.X i := rfl
   let ρ : ℝ≥0 := s.w900349 / w170394 (v066965 s) s.w900349
   have hρ : (ρ : ℝ) ≤ 2 := w439130.E.w999802.w611502 w239942 w038255
-  obtain ⟨-, -, w880662, w579747, w743545, -, -, -, hti, -⟩ :=
-    w439130.E.w999802.w893934 (N := 2) ht (by norm_num) he0 hte w458281 hτ hρ
+  have hρτ := mul_le_mul_of_nonneg_right hρ ((by norm_num : (0:ℝ) ≤ 100).trans hadm.depth_large)
+  have w880662 : ρ * depth s + 4 * 2 * (6 * depth s) + 5 ≤ 2 * (slender s * s.lam) := by
+    linarith only [hρτ,hτ,hadm.depth_large]
+  have w579747 : ρ * depth s + 4 * 2 * (6 * depth s) + 4 ≤ slender s * s.lam := by
+    linarith only [hρτ,hτ,hadm.depth_large]
+  have w743545 : ρ * (2 * s.lam * v594492 s ^ 2) + s.lam * v594492 s ^ 2 + 2 ≤
+      6 * s.lam * v594492 s ^ 2 := by
+    linarith only [hadm.product_floor,mul_le_mul_of_nonneg_right hρ (show 0 ≤ 2 * s.lam * v594492 s ^ 2 by positivity)]
+  have hti : s.lam⁻¹ ≤ slender s := by
+    rw [inv_le_iff_one_le_mul₀ hadm.positive]
+    linarith only [hτ,hadm.depth_large]
   have rτ := mul_nonneg (show 0 ≤ (ρ:ℝ) from ρ.2) (le_trans (by norm_num) hadm.depth_large)
   have hN2 : 2 * depth s + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ,hadm.depth_large]
   have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ]
@@ -146,7 +140,9 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
       exact mul_le_mul_of_nonneg_left hd ρ.2
   obtain ⟨w211003, hlift⟩ := hadm.correct hA (k := 2 * 2 + 50) (by omega) le_rfl hj
-    (Nat.cast_le.1 (hmono (Nat.sub_le _ _))) (hst.rat.smul hA ρ) hR (hadm.coverage (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide)))))
+    (Nat.cast_le.1 (hmono (Nat.sub_le _ _))) (hst.rat.smul hA ρ) hR
+    ((hadm.coverage (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide))))).trans
+      (by nlinarith only [hadm.big.trans (hadm.tl.trans hadm.lJ)]))
     hsrc hY (w926297.mono le_rfl fun p h => ⟨h.1, h.2.1⟩)
   have hN1 : 2 * slender s + (2 * slender s + 3 * s.w109547 1) ≤ 9 * slender s := by linarith
   have w443466 : 2 * slender s + 2 * s.w109547 1 ≤ 9 * slender s := by linarith

@@ -4,7 +4,7 @@ import Three.Residue.Scale
 # Length and price of the two enlargements
 
 The starting cutoff is the logarithm of the rounded base range.
-The expense at stage j is measured in multiples of λ⁴t⁶¹. We can
+The expense at stage j is measured in multiples of λ⁴t³⁵. We can
 charge twice the square of the step count without exceeding J.
 -/
 
@@ -18,15 +18,15 @@ open scoped NNReal BigOperators
 def cutoff (s : Sc) := s.w637976 2 10
 def cycles (s : Sc) := 2 * Real.log s.J + 4
 def accuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
-def toll [v080436] (s : Sc) := credit s * v594492 s ^ 15
-def reserve [v080436] (s : Sc) := credit s * v594492 s ^ 16
+def toll [v080436] (s : Sc) := credit s * v594492 s ^ 2
+def reserve [v080436] (s : Sc) := credit s * v594492 s ^ 3
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem base :
-    20 ≤ cutoff s ∧ cutoff s ≤ 30 * v594492 s ∧
+    20 ≤ cutoff s ∧ cutoff s ≤ 20 * v594492 s ∧
       (2 * s.J ^ 10) ^ 5 * s.J ^ 20 ≤ s.v929462 2 10 := by
   have hJ : 32 ≤ s.J := by linarith only [h.big,h.size.tJ]
   have pos := h.size.Jpos
@@ -79,7 +79,7 @@ theorem error {j : ℕ} (hj : j ≤ 2) :
   norm_num
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (max (4*n+66) ((22*n+5)/5)) := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (max (4*n+36) ((22*n+5)/5)) := by
   have p : 0 ≤ cycles s ^ 2 := sq_nonneg _
   have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
   have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
@@ -90,8 +90,8 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
   have hl := h.positive
   unfold reserve credit
   calc
-    _ ≤ v594492 s * (((v594492 s ^ n)^4 * v594492 s ^ 45) * v594492 s ^ 16) := by gcongr
-    _ = v594492 s ^ (n*4+45+16+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
+    _ ≤ v594492 s * (((v594492 s ^ n)^4 * v594492 s ^ 32) * v594492 s ^ 3) := by gcongr
+    _ = v594492 s ^ (n*4+32+3+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
     _ ≤ _ := pow_le_pow_right₀ h.one (by omega)
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
@@ -117,7 +117,7 @@ theorem increment :
   have ht := h.pos
   have hl := h.positive
   have l : 2 * (cutoff s + 1) ≤ s.lam := by
-    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 59)
+    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 52)
     rw [pow_one] at a
     linarith only [h.base.2.1,a,h.one]
   have y := mul_le_mul h.cost.2 l (by linarith only [h.base.1]) hl.le

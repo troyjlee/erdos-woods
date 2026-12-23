@@ -27,7 +27,9 @@ theorem width_room : 1000 * s.lam * v594492 s ^ 2 ≤ width s := by
 theorem width_floor : 10^6 ≤ width s := h.big.trans (h.tl.trans h.wide)
 
 theorem fund_le : 1000 * fund s ≤ s.J := by
-  simpa using h.boost_fund (k:=0) (by decide)
+  rw [fund, ← mul_assoc]
+  exact h.coverage (le_trans (by linarith only [h.big] : 1000 * 1000 ≤ v594492 s)
+    (le_self_pow₀ h.one (by decide)))
 
 theorem fund_pos : 0 < fund s := by
   have ht := h.pos
@@ -64,7 +66,7 @@ include hA
 
 theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D : ℝ}
     (hW : w369767 W) (hq : 400 * Real.log q ≤ v594492 s ^ 2)
-    (hu : IsRat d u R D) (hR : R ≤ width s) (hD : D ≤ s.J) :
+    (hu : IsRat d u R D) (hR : R ≤ width s) (hD : D ≤ s.J^2/10) :
     ∃ v, IsRat d v (R + s.lam * v594492 s ^ 2 + 1) (D + credit s) ∧
       w953472 (s.w109547 1) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 v)

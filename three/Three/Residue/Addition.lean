@@ -90,7 +90,7 @@ theorem payment : 2000 * (4 * width s) * Real.log (2 * (4 * width s) / s.w109547
 
 theorem charge_le : charge s ≤ s.J := by
   unfold charge
-  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 59 by decide)) h.positive.le) ?_
+  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 52 by decide)) h.positive.le) ?_
   rw [←sq]
   exact h.power (by decide)
 

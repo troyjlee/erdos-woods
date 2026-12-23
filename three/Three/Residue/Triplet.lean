@@ -6,7 +6,7 @@ import P.M34459
 # Interpolation on three rational inputs
 
 The interpolation cost from Project 11, P.M34459, is cubic in
-the actual range. The range 4 λ t²³ places it below λ⁴t⁴⁵/10.
+the actual range. The range 4 λ t²³ places it below λ⁴t³²/10.
 -/
 
 set_option autoImplicit false
@@ -28,7 +28,7 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 7683840 * v594492 s ^ 24 ≤ s.lam :=
+  have b : 7683840 * v594492 s ^ 37 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
   unfold credit width
   field_simp
@@ -38,7 +38,7 @@ variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
 theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
-    (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ width s) (hD : D ≤ s.J) :
+    (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ width s) (hD : D ≤ s.J^2/10) :
     ∃ w, IsRat d w (3 * R + 15) (3 * D + credit s / 10) ∧
       w953472 (s.w109547 5) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6) ≤
@@ -86,7 +86,9 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
       rw [w492462, show E.H = 3 from rfl]
       push_cast at w008486 ⊢
       linarith [pow_le_pow_right₀ (show 1 ≤ s.lam by linarith only [hl]) (by decide : 3 ≤ 5)]
-    have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := w830506.trans (by nlinarith [pow_le_pow_left₀ (by norm_num) w513829 3])
+    have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := w830506.trans (by
+      have a := pow_le_pow_right₀ (by linarith : 1 ≤ s.J) (by decide : 2 ≤ 4)
+      linarith only [a,hD,sq_nonneg s.J])
     refine (h.reduction hA E (by rw [w492462]; linarith) log htJ).mono le_rfl fun p hp yb => ?_
     obtain ⟨E', red, w566051, e⟩ := w921144 p.1 (w023496 p) int fin
     have h₁ : dist (A.w420401 p.1 (E.v892529 (v385319 (6, 1))).w219048) (A.w420401 p.1 (E.v892529 (v385319 (6, 1)))) ≤ 6 :=

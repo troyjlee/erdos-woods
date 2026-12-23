@@ -4,8 +4,8 @@ import Three.Residue.Addition
 /-!
 # Budget for the two amplification steps
 
-Exact projection avoids the square-root loss. At b=60 the critical inequality is λ ≥ t⁷/ε² for
-ε=δ⁵/(10¹²t). The width condition in `SizesAt` covers the
+Exact projection avoids the square-root loss. At b=53 the critical inequality is λ ≥ 10⁶t²/ε² for
+ε=δ⁵/10¹². The width condition in `SizesAt` covers the
 remaining scalar factor in that inequality.
 -/
 
@@ -25,23 +25,23 @@ theorem slender_pos : 0 < slender s := by
   unfold slender
   positivity
 
-theorem slender_room : v594492 s ^ 7 ≤ slender s ^ 2 * s.lam := by
+theorem slender_room : 10^6 * v594492 s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have p := h.pos
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 44 * cycles s ^ 20 * v594492 s ^ 59 := by
+    _ = 10 ^ 50 * cycles s ^ 20 * v594492 s ^ 52 := by
       rw [slender, accuracy]
       field_simp
       ring
-    _ ≤ v594492 s ^ 60 / 2 := by
-      have hz : 2 * 10 ^ 44 * cycles s ^ 20 ≤ v594492 s := by
+    _ ≤ v594492 s ^ 53 / 2 := by
+      have hz : 2 * 10 ^ 50 * cycles s ^ 20 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 44 * cycles s ^ 20 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * 10 ^ 50 * cycles s ^ 20 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
-      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 59]
-      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 59) using 1
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 52]
+      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 52) using 1
       ring
     _ ≤ s.lam := h.lower
 
@@ -58,7 +58,7 @@ theorem boost_error : boost s ^ 2 * slender s ≤ accuracy s / 1000 := by
   have ht := h.pos
   rw [boost,slender]
   field_simp
-  linarith only [h.one]
+  norm_num
 
 theorem boost_full : 10^6 * boost s ^ 2 ≤ v594492 s ^ 21 := by
   have p := h.pos
@@ -89,14 +89,20 @@ theorem boost_width {k : ℕ} (hk : k ≤ 2) :
     _ = width s := by unfold width; ring
 
 theorem boost_fund {k : ℕ} (hk : k ≤ 2) :
-    1000 * boost s ^ k * fund s ≤ s.J := by
+    1000 * boost s ^ k * fund s ≤ s.J^2/10 := by
   have kb := pow_le_pow_right₀ h.boost_one hk
   have hp := h.pos
   have lp := h.positive
   calc
     _ = 10^6 * boost s ^ k * credit s := by unfold fund; ring
-    _ ≤ _ := h.coverage ((mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ) ≤ 10^6)).trans
-      h.boost_full)
+    _ ≤ v594492 s^21 * s.J := by
+      have e := (mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ) ≤ 10^6)).trans h.boost_full
+      exact mul_le_mul e h.credit_bound h.credit_pos.le (by positivity)
+    _ ≤ _ := by
+      rw [le_div_iff₀ (by norm_num : (0:ℝ) < 10), sq]
+      have hi := (h.absorb (show 10 ≤ v594492 s by linarith only [h.big])
+        (show 21 < 52 by decide)).trans h.lJ
+      linarith only [mul_le_mul_of_nonneg_right hi h.size.Jpos.le]
 
 end Window
 end ErdosWoods.Three.Residue

@@ -37,25 +37,6 @@ theorem nodes : (Q:ℝ)^122 ≤ t^6 :=
   calc (Q:ℝ)^122 ≤ (Q:ℝ)^(22*6) := pow_le_pow_right₀ h.q1 (by decide)
        _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
 
-theorem nodes_large : (Q:ℝ)^182 * t^68 ≤ J^(1/4:ℝ) := by
-  have ht := h.ht.pos
-  have power : ((Q:ℝ)^182 * t^68)^4 ≤ J :=
-    calc
-      _ = (Q:ℝ)^(182*4) * t^(68*4) := by rw [mul_pow, ← pow_mul, ← pow_mul]
-      _ ≤ (Q:ℝ)^(22*34) * t^(68*4) := by
-        exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ h.q1 (by decide)) (by positivity)
-      _ ≤ t^34 * t^(68*4) := by
-        rw [pow_mul (Q:ℝ)]
-        exact mul_le_mul_of_nonneg_right
-          (pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _) (by positivity)
-      _ = t^306 := by rw [← pow_add]
-      _ ≤ J := h.ht.height
-  calc
-    _ = (((Q:ℝ)^182 * t^68)^4)^((4:ℕ):ℝ)⁻¹ :=
-      (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
-    _ ≤ J^((4:ℕ):ℝ)⁻¹ := by gcongr
-    _ = J^(1/4:ℝ) := by norm_num
-
 theorem q61 : (Q:ℝ)^61 ≤ t^3 :=
   calc (Q:ℝ)^61 ≤ (Q:ℝ)^(22*3) := pow_le_pow_right₀ h.q1 (by decide)
        _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
@@ -68,56 +49,76 @@ theorem seven : 7*(Q:ℝ)^60 ≤ t^3 := by
   rw [pow_succ' _ 60]
   exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
 
-theorem lam : t^60 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
-theorem lam_upper : (S.lam:ℝ) ≤ t^61 := by
-  rw [h.num.lam,pow_succ _ 60]
+theorem lam : t^53 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
+theorem lam_upper : (S.lam:ℝ) ≤ t^54 := by
+  rw [h.num.lam,pow_succ _ 53]
   have ht := h.ht.one
-  have h1 : 1 ≤ t^60 := one_le_pow₀ ht
+  have h1 : 1 ≤ t^53 := one_le_pow₀ ht
   calc
-    _ ≤ t^60 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
-    _ ≤ t^60 * 2 := by linarith only [h1]
+    _ ≤ t^53 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
+    _ ≤ t^53 * 2 := by linarith only [h1]
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [h.huge]) (zero_le_one.trans h1)
 
 theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem root : t^15 ≤ J^(1/20:ℝ) := by
-  have hp : (t^15)^20 ≤ J := by
+theorem root : t^12 ≤ J^(1/20:ℝ) := by
+  have hp : (t^12)^20 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 15*20 ≤ 306)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 12*20 ≤ 248)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^15 = ((t^15)^20)^((20:ℕ):ℝ)⁻¹ :=
+    t^12 = ((t^12)^20)^((20:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((20:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/20:ℝ) := by norm_num
 
-theorem rank : t^76 ≤ J^(1/4:ℝ) := by
-  have hp : (t^76)^4 ≤ J := by
+theorem rank : t^62 ≤ J^(1/4:ℝ) := by
+  have hp : (t^62)^4 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 76*4 ≤ 306)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 62*4 ≤ 248)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^76 = ((t^76)^4)^((4:ℕ):ℝ)⁻¹ :=
+    t^62 = ((t^62)^4)^((4:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((4:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/4:ℝ) := by norm_num
 
-theorem pow_root {r : ℕ} (hr : r ≤ 15) : t^r ≤ J^(1/20:ℝ) :=
+theorem tall : t^70 ≤ J^(3/10:ℝ) := by
+  have ht := h.ht.pos
+  have hx : t^70 ≤ (t^12)^6 := by
+    rw [←pow_mul]
+    exact pow_le_pow_right₀ h.ht.one (by decide)
+  refine hx.trans ((pow_le_pow_left₀ (by positivity) h.root 6).trans_eq ?_)
+  rw [←Real.rpow_mul_natCast h.ht.Jpos.le]
+  norm_num
+
+theorem nodes_large : (Q:ℝ)^182 * t^61 ≤ J^(3/10:ℝ) := by
+  have ht := h.ht.pos
+  have hq : (Q:ℝ)^182 ≤ t^9 := by
+    refine le_trans (pow_le_pow_right₀ h.q1 (by decide : 182 ≤ 22 * 9)) ?_
+    rw [pow_mul]
+    exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
+  calc
+    _ ≤ t^9 * t^61 := mul_le_mul_of_nonneg_right hq (by positivity)
+    _ = t^70 := by rw [← pow_add]
+    _ ≤ _ := h.tall
+
+theorem pow_root {r : ℕ} (hr : r ≤ 12) : t^r ≤ J^(1/20:ℝ) :=
   (pow_le_pow_right₀ h.ht.one hr).trans h.root
 
 theorem lam_rpow : (S.lam:ℝ)*t ≤ J^(1/4:ℝ) := by
   have ht := h.ht.pos
   calc
-    _ ≤ t^61*t := mul_le_mul_of_nonneg_right h.lam_upper ht.le
-    _ ≤ t^76 := by rw [← pow_succ]; exact pow_le_pow_right₀ h.ht.one (by decide)
+    _ ≤ t^54*t := mul_le_mul_of_nonneg_right h.lam_upper ht.le
+    _ ≤ t^62 := by rw [← pow_succ]; exact pow_le_pow_right₀ h.ht.one (by decide)
     _ ≤ _ := h.rank
 
 theorem lam2 : (S.lam:ℝ)*t^2 ≤ J^(1/4:ℝ) := by
   calc
-    _ ≤ t^61*t^2 := mul_le_mul_of_nonneg_right h.lam_upper (sq_nonneg _)
-    _ ≤ t^76 := by rw [← pow_add]; exact pow_le_pow_right₀ h.ht.one (by decide)
+    _ ≤ t^54*t^2 := mul_le_mul_of_nonneg_right h.lam_upper (sq_nonneg _)
+    _ ≤ t^62 := by rw [← pow_add]; exact pow_le_pow_right₀ h.ht.one (by decide)
     _ ≤ _ := h.rank
 
 end Parameters

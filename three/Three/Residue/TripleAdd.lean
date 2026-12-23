@@ -34,7 +34,7 @@ theorem product_floor : 10^6 ≤ s.lam * v594492 s ^ 2 :=
 theorem triple_credit : 10 * s.lam ^ 4 ≤ credit s :=
   h.credit_mul (by linarith only [h.big])
 
-theorem sum_budget {D : ℝ} (hD : D ≤ s.J) : 3 * D + 3 * credit s ≤ 2 * s.J ^ 2 := by
+theorem sum_budget {D : ℝ} (hD : D ≤ s.J^2/10) : 3 * D + 3 * credit s ≤ 2 * s.J ^ 2 := by
   have hi : 3 ≤ s.J := by linarith only [h.big,h.size.tJ]
   nlinarith only [hD,hi,h.credit_bound]
 
@@ -42,7 +42,7 @@ variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
 theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : ℝ≥0)
-    (hy : ∀ v, IsRat d (y v) R D) (hR : 4 * R ≤ width s) (hD : D ≤ s.J)
+    (hy : ∀ v, IsRat d (y v) R D) (hR : 4 * R ≤ width s) (hD : D ≤ s.J^2/10)
     (hI : H (w886509 I) ≤ v594492 s ^ 2) (hθ : θ ≤ 2 * s.lam) :
     ∃ w, IsRat d w (3 * R + 2 * s.lam * v594492 s ^ 2 + 16) (3 * D + credit s) ∧
       w953472 (s.w109547 4) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,

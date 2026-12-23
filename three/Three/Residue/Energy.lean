@@ -8,7 +8,7 @@ import P.M98521
 Adapted from the fixed-prime and rational-box argument in
 Project 11 (P.M46881). The logarithmic error and bad-prime
 counts need only λ⁴ ≤ J. We evaluate the interpolation charge
-as λ³t³⁵, allowing a larger interpolation order while using
+as λ³t⁶ times the mesh factor, allowing a larger interpolation order while using
 the joint potential to bound the cost of the iteration.
 -/
 
@@ -33,20 +33,20 @@ open private w439130.E.w999802.w282232.w871998 from P.M46881
 open private w439130.E.w999802.w282232.w134043 from P.M46881
 open private w439130.E.w999802.w282232.w685912 from P.M46881
 
-private theorem energy_fee {C t l k R₀ X : ℝ} (C0 : 0 ≤ C) (hC : 198 * C ≤ t)
+private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) (hC : 198 * C ≤ t)
     (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l)
-    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
+    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * B) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
     (hX : Real.log X ≤ 11 * t) :
-    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 35) := by
+    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 6 * B) := by
   have t0 : 0 ≤ t := by linarith
   have w702372 : 0 ≤ l := le_trans (by positivity) w344057
   calc
     _ ≤ C * (k * R₀) ^ 2 * (11 * t) := mul_le_mul_of_nonneg_left hX (by positivity)
     _ = k * (11 * C * (k * R₀ ^ 2 * t)) := by ring
-    _ ≤ k * (11 * C * ((2 * l * t ^ 29) * (3 * l * t ^ 2) ^ 2 * t)) := by
+    _ ≤ k * (11 * C * ((2 * l * B) * (3 * l * t ^ 2) ^ 2 * t)) := by
       gcongr
-    _ = k * ((198 * C) * (l ^ 3 * t ^ 34)) := by ring
-    _ ≤ k * (t * (l ^ 3 * t ^ 34)) := by gcongr
+    _ = k * ((198 * C) * (l ^ 3 * t ^ 5 * B)) := by ring
+    _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
 private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 31 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 4 ≤ J)
@@ -101,7 +101,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w796676 : LongStep (mesh s) := long_step hs.mesh_pos
   have w240261 := hs.step_size
   have w673434 := hs.big
-  have w344057 := hs.room (show 32 ≤ 59 by decide)
+  have w344057 := hs.room (show 32 ≤ 52 by decide)
   have w446294 := hs.four
   have w479897 := hs.size.logJ
   have hC : 198 * (2000:ℝ) ≤ v594492 s := by linarith only [hs.big]
@@ -145,6 +145,8 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have hmul : 1 ≤ s.lam * mesh s := one_le_mul_of_one_le_of_one_le l1 (by linarith only [hs.mesh_large])
   have hku : (k : ℝ) ≤ 2 * s.lam * mesh s :=
     (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * mesh s)).le.trans (by linarith only [hmul])
+  have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 29 :=
+    hku.trans (mul_le_mul_of_nonneg_left hs.mesh_high (by positivity))
   have hkj : (k : ℝ) ≤ s.J := hku.trans (by
     refine le_trans (mul_le_mul_of_nonneg_left hs.mesh_bound (by positivity)) ?_
     have : 2 * s.lam * s.lam ≤ s.lam ^ 4 := by
@@ -189,10 +191,10 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     show (((k * m' : ℕ)) : ℝ) ≤ _
     push_cast
     exact w457787
-  have hX := w216896 t1 (hs.room (show 31 ≤ 59 by decide)) w568345 w153494 hH (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891
+  have hX := w216896 t1 (hs.room (show 31 ≤ 52 by decide)) w568345 w153494 hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) w870891
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
-    energy_fee C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
+    energy_fee hm C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
   have w480155 : (Z.w492462 : ℝ) = k * R₀ := by simp [w904492.v999155.w492462, Z, w439130.E.w999802.w282232.w444893, w120792]
   obtain ⟨w617307, mean'⟩ := w439130.E.w999802.w282232.w559988 hA w450000 Z w479898 (fun a => w120792 a) (B := B) (L := energyFee s) (μ := w.v463997)
     (fun a => by show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640)
@@ -202,7 +204,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
     calc (k : ℝ) * R₀ ≤ (2 * s.lam * v594492 s ^ 29) * (3 * s.lam * v594492 s ^ 2) :=
-          mul_le_mul hku w870891 (Nat.cast_nonneg _) (by positivity)
+          mul_le_mul hkMesh w870891 (Nat.cast_nonneg _) (by positivity)
       _ = 6 * s.lam ^ 2 * v594492 s ^ 31 := by ring
       _ = (6 * v594492 s ^ 31) * s.lam ^ 2 := by ring
       _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right

@@ -25,7 +25,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} {k j : ℕ} (B : Box (s.v115716 2 10 k) (s.v115716 2 10 1)) {θ : ℝ≥0}
   {v v' : A.M.F} {R D ς e : ℝ} {y y₄ : ∀ p, w583508 (𝒮 p).W (j + 1)} {y' : ∀ p, w583508 (𝒮 p).W j} : 2 ≤ k → k ≤ 2 * 2 + 50 → j < 2 → θ ≤ 2 * s.lam → IsRat d v R D → IsRat d v' R D →
-  16 * R ≤ width s → 3 * D ≤ s.J → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
+  16 * R ≤ width s → 3 * D ≤ s.J^2/10 → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
   w181769.w076961 𝒮 ς e v (fun p => (y p).up 2) (w136914 B.X) → w181769.w076961 𝒮 ς e v' (fun p => (y' p).up 2) (w136914 B.Y) →
   ∃ (u : A.M.F) (b : ∀ p, (𝒮 p).W.M.F), IsRat d u (6 * R + 4 * s.lam * v594492 s ^ 2) (6 * D + 2 * fund s) ∧
     (∀ p, v050344 B.w864864 (b p)) ∧ w953472 (2 * ς + s.w109547 1) fun p => dist (A.w420401 p.1 u) ((𝒮 p).v133105 (b p)) ≤ 7 * e ∧
@@ -75,6 +75,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
   have j2 := adm.height_bound
   have w := adm.width_floor
   have cost := adm.cost_small
+  have sq : 10 * s.J ≤ s.J ^ 2 := by nlinarith only [show 10 ≤ s.J by linarith only [adm.big,adm.size.tJ]]
   have six := adm.gap (show 3 ≤ s.lam by linarith only [adm.big,adm.tl]) (show 2 < 4 by decide)
   have pay : 1000 * credit s ≤ fund s := le_rfl
   have room := adm.close_radius
@@ -82,7 +83,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     (by linarith only [w,hR]) (by linarith only [w,hR]) (by linarith only [hD,j2,w513829])
     (by linarith only [hD,j2,w513829])
   obtain ⟨y₀, w896664, w798365⟩ := adm.triple_project hA 𝒮 B z (fun p => a p ⊞₂ a' p) θ two w352388
-    w536605 w813944 (by linarith only [w,hR,room]) (by linarith only [cost,six,hD]) w001209 hθ
+    w536605 w813944 (by linarith only [w,hR,room]) (by linarith only [cost,six,hD,sq]) w001209 hθ
   refine ⟨B.g 6 • y₀, fun p => w831599 B.w864864 (w430135 θ B (a p ⊞₂ a' p)),
     (w896664.g hA _).mono (by linarith only [adm.product_floor,room]) ?_, fun p => w348128 _ _,
     (((w216861.v873474 w798365).v873474 hX).v873474 hY).mono ?_ fun p ⟨⟨⟨hz, hw⟩, hx⟩, hy⟩ => ?_⟩

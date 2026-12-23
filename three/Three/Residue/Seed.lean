@@ -4,7 +4,7 @@ import Three.Residue.SeedBound
 /-!
 # Initial rational component
 
-Apply the energy decrement at most ⌊t⁴/(50 ε²)⌋ times, as in
+Apply the energy decrement at most ⌊200 t²/ε²⌋ times, as in
 Project 11's P.M09101. The actual precision and initial frequency
 approximation use the new restricted-scale inequalities.
 -/
@@ -52,11 +52,6 @@ private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
     c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * v594492 s / 10) ^ 2
 end w075883
 
-theorem Window.slender_le [v080436] {s : Sc} (h : Window s) : slender s ≤ 1 := by
-  rw [slender,div_le_iff₀ (mul_pos (by norm_num) h.pos),one_mul]
-  exact (pow_le_one₀ h.epsilon.le (show accuracy s ≤ 1 by linarith only [h.tol])).trans
-    (one_le_mul_of_one_le_of_one_le (by norm_num) h.one)
-
 set_option maxHeartbeats 2000000 in
 theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     {A : v746865} {d : v622112 A} (hd : d.w339979 2000)
@@ -65,7 +60,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     At d T c I u uo (2 * s.lam * v594492 s ^ 2) (credit s) (slender s) (depth s) (depth s) ∧ c.name 2 ∉ I ∧
     w953472 (slender s) fun p => ∀ i, dist ((c.box i).g p.1 • uo p) (uo p) ≤ 6 * depth s := by
   have w694053 : w204106 := w206512
-  have w911673 := (pow_le_pow_right₀ hadm.one (by decide : 6 ≤ 7)).trans hadm.slender_room
+  have w911673 := hadm.slender_room
   have w240261 := hadm.step_size
   have w463900 := hadm.size_log
   have hT := hadm.big
@@ -79,7 +74,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   have hn1 : (1 : ℝ) ≤ 2 := by norm_num
   have hnt := hadm.ord
   have hti : s.w109547 3 = s.lam⁻¹ ^ 3 := rfl
-  have w240723 : depth s = slender s * s.lam / v594492 s := rfl
+  have w240723 : depth s = slender s * s.lam / 100 := rfl
   have hnum := fun k hk => iteration_bounds (by linarith) hε0 w316566 w911673 hn1 hnt (Nat.cast_nonneg k) hk
   have w423175 : ∀ i, 2 ≤ w439130.E.w999802.size 2 s i := fun i => by show 2 ≤ s.v929462 2 10 ^ _ + 2; omega
   have : ∀ i, NeZero (w439130.E.w999802.size 2 s i) := fun i => ⟨by have := w423175 i; omega⟩
@@ -165,16 +160,16 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
       have h4 := pow_le_pow_left₀ (w603083 _) h3 2
       push_cast
       linarith
-  have bound : ∀ k, w038715 d T k → 50 * slender s ^ 2 * k ≤ v594492 s ^ 4 := by
+  have bound : ∀ k, w038715 d T k → 50 * slender s ^ 2 * k ≤ 10000 * v594492 s ^ 2 := by
     rintro k ⟨c, I, u, uo, -, -, hN⟩
-    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * (100 * v594492 s ^ 2) ≤ (s.lam * v594492 s / 10) ^ 2 * (100 * v594492 s ^ 2) :=
+    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * 1000000 ≤ (s.lam * v594492 s / 10) ^ 2 * 1000000 :=
       mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg (w225675 u)]) (by positivity)
-    have h2 : (k : ℝ) * (depth s ^ 2 / 2) * (100 * v594492 s ^ 2) = 50 * slender s ^ 2 * k * s.lam ^ 2 := by
-      rw [w240723]; field_simp; ring
-    have h3 : (s.lam * v594492 s / 10) ^ 2 * (100 * v594492 s ^ 2) = v594492 s ^ 4 * s.lam ^ 2 := by ring
+    have h2 : (k : ℝ) * (depth s ^ 2 / 2) * 1000000 = 50 * slender s ^ 2 * k * s.lam ^ 2 := by
+      rw [w240723]; ring
+    have h3 : (s.lam * v594492 s / 10) ^ 2 * 1000000 = 10000 * v594492 s ^ 2 * s.lam ^ 2 := by ring
     rw [h2, h3] at h1
     exact le_of_mul_le_mul_right h1 (pow_pos (by linarith) 2)
-  refine w439130.E.w999802.v478784 ⌊v594492 s ^ 4 / (50 * slender s ^ 2)⌋₊ start (fun k hk => Nat.le_floor ?_) fun k hk => ?_
+  refine w439130.E.w999802.v478784 ⌊10000 * v594492 s ^ 2 / (50 * slender s ^ 2)⌋₊ start (fun k hk => Nat.le_floor ?_) fun k hk => ?_
   · rw [le_div_iff₀ (by positivity)]
     linarith [bound k hk]
   obtain ⟨c, I, u, uo, hS, w243059, hN⟩ := hk

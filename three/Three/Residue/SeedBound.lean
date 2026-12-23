@@ -4,9 +4,9 @@ import Three.Residue.Harness
 # Energy iteration estimates
 
 In the balanced iteration the number of steps k is controlled by
-t⁴/(50ε²). Angular tests grow by just 2/mesh at each step.
+200t²/ε². Angular tests grow by just 2/mesh at each step.
 Bounding the perturbation in the energy by ε²λ gives the
-required control with λ ≥ t⁶⁰/2. The arithmetic estimates below
+required control with λ ≥ t⁵³/2. The arithmetic estimates below
 adapt Project 11's P.M09101 to this scale.
 -/
 
@@ -17,37 +17,32 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w439130.E.w999802
-theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w316566 : ε ≤ 1) (hP : t ^ 6 ≤ ε ^ 2 * l)
-    (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 50 * ε ^ 2 * k ≤ t ^ 4) :
-    4 * k ≤ l * t ^ 2 ∧ 46 * l * t ^ 2 ≤ (ε * l / t) ^ 2 ∧
+theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w316566 : ε ≤ 1)
+    (hP : 10^6 * t ^ 2 ≤ ε ^ 2 * l)
+    (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 50 * ε ^ 2 * k ≤ 10000 * t ^ 2) :
+    4 * k ≤ l * t ^ 2 ∧ 46 * l * t ^ 2 ≤ (ε * l / 100) ^ 2 ∧
       n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε ∧ 2 * k * l⁻¹ ^ 3 ≤ ε ∧ l⁻¹ ≤ t / 20 := by
-  have w846707 : 0 < t := by linarith
-  have w046116 : 100 ^ 6 ≤ t ^ 6 := by gcongr
-  have hl : 0 < l := by
-    by_contra h
-    nlinarith [pow_pos hε 2, pow_pos w846707 6, not_lt.1 h]
-  have w007199 : ε ^ 2 * l ≤ ε * l := by nlinarith [pow_pos hε 1]
-  have w239942 : ε * l ≤ l := by nlinarith
-  have w404545 : t ^ 4 * t ^ 2 = t ^ 6 := by ring
-  have w733471 : 100 ^ 2 ≤ t ^ 2 := by gcongr
-  have w794563 : 50 * t ^ 2 * k ≤ l := by
-    have : ε ^ 2 * (50 * t ^ 2 * k) ≤ ε ^ 2 * l := by nlinarith [pow_pos w846707 2]
-    exact le_of_mul_le_mul_left this (by positivity)
-  have w171090 : 2 * k + 2 ≤ l := by nlinarith
-  refine ⟨by nlinarith, ?_, ?_, ?_, ?_⟩
-  · rw [div_pow, le_div_iff₀ (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_right hP hl.le, pow_pos w846707 4]
-  · have e : n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) = n * (2 * k + 2) / l ^ 3 := by field_simp
+  have tp : 0 < t := by linarith only [ht]
+  have hl : 0 < l := pos_of_mul_pos_right ((by positivity : 0 < 10^6 * t ^ 2).trans_le hP) (sq_nonneg _)
+  have he : ε ^ 2 * l ≤ ε * l := by nlinarith
+  have hs : t ≤ ε * l := by nlinarith
+  have hu : ε * l ≤ l := mul_le_of_le_one_left hl.le w316566
+  have hll : l ≤ l ^ 2 := by nlinarith
+  have nsmall : 5000 * k ≤ l := by
+    apply le_of_mul_le_mul_left _ (pow_pos hε 2)
+    linarith only [hk,hP]
+  have tw : 2 * k + 2 ≤ l := by linarith
+  have q : n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε := by
+    have e : n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) = n * (2 * k + 2) / l ^ 3 := by field_simp
     rw [e, div_le_iff₀ (by positivity)]
-    have : n * (2 * k + 2) ≤ t * l := mul_le_mul hn w171090 (by linarith) w846707.le
-    have w038255 : t ≤ t ^ 6 := le_self_pow₀ (by linarith) (by norm_num)
-    have w591485 : 1 ≤ l := by nlinarith
-    have w326185 : t ≤ ε * l := by linarith
-    have hll : l ≤ l ^ 2 := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_left hll (by positivity : (0 : ℝ) ≤ ε * l)]
-  · have e : 2 * k * l⁻¹ ^ 3 = 2 * k / l ^ 3 := by field_simp
-    rw [e, div_le_iff₀ (by positivity)]
-    nlinarith [pow_pos hl 2]
+    have : n * (2 * k + 2) ≤ t * l := mul_le_mul hn tw (by linarith) tp.le
+    exact this.trans ((mul_le_mul hs hll hl.le (by positivity)).trans_eq (by ring))
+  refine ⟨?_, ?_, q, ?_, ?_⟩
+  · have : 1 ≤ t ^ 2 := one_le_pow₀ (by linarith : 1 ≤ t)
+    linarith only [nsmall, w532320, le_mul_of_one_le_right hl.le this]
+  · linarith only [mul_le_mul_of_nonneg_right hP hl.le,mul_nonneg hl.le (sq_nonneg t)]
+  · refine le_trans ?_ q
+    exact (le_add_of_nonneg_right (by positivity)).trans (le_mul_of_one_le_left (by positivity) hn1)
   · rw [inv_le_iff_one_le_mul₀ hl]
     nlinarith
 
@@ -62,14 +57,10 @@ theorem start_score {L a : ℝ} (hL : 10 ≤ L) (ha : 0 ≤ a) (ha' : a ≤ 1) :
   nlinarith only [h,hL,mul_le_mul_of_nonneg_right Real.log_two_gt_d9.le hl.le]
 
 theorem Window.angular [v080436] {s : Sc} (h : Window s) {k : ℝ}
-    (e : 50 * slender s ^ 2 * k ≤ v594492 s ^ 4) : 2*k / mesh s ≤ depth s := by
+    (e : 50 * slender s ^ 2 * k ≤ 10000 * v594492 s ^ 2) : 2*k / mesh s ≤ depth s := by
+  refine le_trans ?_ h.mesh_depth
   rw [div_le_iff₀ h.mesh_pos]
-  have ht := h.pos
-  have ht' := h.steps_max e
-  have h107 : 2*k ≤ v594492 s ^ 57 := by
-    linarith only [ht',pow_nonneg ht.le 57]
-  exact h107.trans <| le_trans (pow_le_pow_right₀ h.one (by decide : 57 ≤ 31+29))
-    ((pow_add _ _ _).le.trans (mul_le_mul_of_nonneg_right h.deep h.mesh_pos.le))
+  linarith only [h.steps_max e,sq_nonneg (mesh s)]
 
 theorem Window.initial_ledger [v080436] {A : v746865} {d : v622112 A}
     {s : Sc} {𝒮 : w181769.w889322 A 2 10 s} (hs : Window s)

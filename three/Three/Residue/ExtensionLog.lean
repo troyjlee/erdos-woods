@@ -69,7 +69,7 @@ theorem grid {j Q : ℕ}
   have hhf := (w482066 hA (w220366 z R hf hz) (R := R) hQ (fun _ => rfl) (fun _ => rfl)).trans
     (add_le_add_right (win.grid_cost hR) _)
   generalize (w220366 z R hf hz).v892529 (v385319 (Q, 1)) = h₀ at w371883 w775088 hhf w418967
-  change d.D h₀ ≤ ∑ v, d.D (z v) + Real.log Q * (w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048)) + factor s * (credit s * v594492 s ^ 13)
+  change d.D h₀ ≤ ∑ v, d.D (z v) + Real.log Q * (w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048)) + factor s * (credit s * v594492 s ^ 0)
     at hhf
   push_cast at w371883
   have hε0 : 0 ≤ ε₁ + ε₂ := add_nonneg (v645675.w147666 U.w135209 w683593) (v645675.w147666 U.lift₂ w683593)

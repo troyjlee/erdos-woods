@@ -34,7 +34,7 @@ theorem triple_project (𝒮 : w181769.w889322 A 2 10 s)
     {q q' : ℕ} (B : Box q q') (z : A.M.F) {R D : ℝ} (w226452 : ∀ p, (𝒮 p).W.M.F)
     (θ : ℝ≥0) (hq : 2 ≤ q) (hq' : 2 ≤ q')
     (w536605 : Real.log q + Real.log q' ≤ v594492 s ^ 2) (hz : IsRat d z R D)
-    (hR : 4 * R ≤ width s) (hD : D ≤ s.J)
+    (hR : 4 * R ≤ width s) (hD : D ≤ s.J^2/10)
     (fix : ∀ p, v050344 (v908891 B.X B.Y) (w226452 p)) (hθ : (θ : ℝ) ≤ 2 * s.lam) :
     ∃ w, IsRat d w (3 * R + 3 * s.lam * v594492 s ^ 2) (3 * D + 3 * credit s) ∧
       w953472 (s.w109547 1 / 2) fun p =>

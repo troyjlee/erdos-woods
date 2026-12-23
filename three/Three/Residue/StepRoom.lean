@@ -25,9 +25,9 @@ theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     let l := s.lam
     let t := v594492 s
     let D := fund s
-    16 * (6 * P * l * t ^ 2) ≤ width s ∧ 3 * (3 * P * D) ≤ s.J ∧
+    16 * (6 * P * l * t ^ 2) ≤ width s ∧ 3 * (3 * P * D) ≤ s.J^2/10 ∧
     2 * (ρ * (6 * (6 * P * l * t ^ 2) + 4 * l * t ^ 2)) ≤ width s ∧
-    ρ * (6 * (3 * P * D) + 2 * D) ≤ s.J ∧
+    ρ * (6 * (3 * P * D) + 2 * D) ≤ s.J^2/10 ∧
     ρ * (6 * (6 * P * l * t ^ 2) + 4 * l * t ^ 2) + l * t ^ 2 + 2 ≤ 6 * (P * Θ) * l * t ^ 2 ∧
     ρ * (6 * (3 * P * D) + 2 * D) + D ≤ 3 * (P * Θ) * D := by
   intro P Θ ρ l t D
@@ -51,7 +51,7 @@ theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
   have pay := h.boost_fund (show k + 1 ≤ 2 from hk)
   rw [pow_succ] at cap pay
   change 1000 * (P * Θ) * l * t ^ 2 ≤ width s at cap
-  change 1000 * (P * Θ) * D ≤ s.J at pay
+  change 1000 * (P * Θ) * D ≤ s.J^2/10 at pay
   refine ⟨?_,?_,?_,?_,?_,?_⟩
   · linarith only [x₁,x₂,x₃,x₄,cap,a]
   · linarith only [y₁,y₂,y₃,y₄,pay,fp]
@@ -73,7 +73,7 @@ theorem boost_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     le_of_mul_le_mul_left (by unfold width at w; linarith only [w]) h.positive
   have l : 0 ≤ (rho s : ℝ) * boost s ^ k * v594492 s ^ 2 :=
     mul_nonneg (mul_nonneg (rho s).2 (pow_nonneg (zero_le_one.trans h.boost_one) _)) (sq_nonneg _)
-  linarith only [q,l,r,h.room (show 23 ≤ 59 by decide)]
+  linarith only [q,l,r,h.room (show 23 ≤ 52 by decide)]
 
 end Window
 end ErdosWoods.Three.Residue

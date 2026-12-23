@@ -22,21 +22,26 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width s) :
-    3 * (9 * (R ^ 2 / samples s)^2) / dust s ≤ fine μ ^ 4 := by
+    3 * (2186145 * (R ^ 2 / samples s)^5) / dust s ≤ fine μ ^ 10 := by
   have mp : 0 < μ := lt_of_lt_of_le zero_lt_one hm
   have lp := h.positive
   have tp := h.pos
   have np := h.count
-  have g : 27 * 1000^4 * v594492 s ^ 55 ≤ s.lam :=
-    h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
-  have q : (1000 * μ)^4 * 27 * R^4 * (s.lam * v594492 s) ≤ (samples s : ℝ)^2 :=
+  have g : 6558435 * 1000^10 * v594492 s ^ 201 ≤ s.lam^4 :=
     calc
-      _ = (27 * 1000^4) * (μ * R)^4 * (s.lam * v594492 s) := by ring
-      _ ≤ (27 * 1000^4) * (width s)^4 * (s.lam * v594492 s) := by gcongr
-      _ = (27 * 1000^4 * v594492 s ^ 55) * (v594492 s ^ 38 * s.lam ^ 5) := by unfold width; ring
-      _ ≤ s.lam * (v594492 s ^ 38 * s.lam ^ 5) := mul_le_mul_of_nonneg_right g (by positivity)
-      _ = (s.lam ^ 3 * v594492 s ^ 19)^2 := by ring
-      _ ≤ (samples s : ℝ)^2 := by gcongr; exact qlow
+      _ ≤ v594492 s ^ 7 * v594492 s ^ 201 := by
+        gcongr
+        exact (le_trans (by norm_num) h.size.huge).trans (le_self_pow₀ h.one (by decide))
+      _ = (v594492 s ^ 52)^4 := by ring
+      _ ≤ s.lam ^ 4 := by gcongr; exact h.span
+  have q : (1000 * μ)^10 * 6558435 * R^10 * (s.lam * v594492 s) ≤ (samples s : ℝ)^5 :=
+    calc
+      _ = (6558435 * 1000^10) * (μ * R)^10 * (s.lam * v594492 s) := by ring
+      _ ≤ (6558435 * 1000^10) * (width s)^10 * (s.lam * v594492 s) := by gcongr
+      _ = (6558435 * 1000^10 * v594492 s ^ 201) * (v594492 s ^ 30 * s.lam ^ 11) := by unfold width; ring
+      _ ≤ s.lam^4 * (v594492 s ^ 30 * s.lam ^ 11) := mul_le_mul_of_nonneg_right g (by positivity)
+      _ = (s.lam ^ 3 * v594492 s ^ 6)^5 := by ring
+      _ ≤ (samples s : ℝ)^5 := by gcongr; exact qlow
   unfold dust fine
   field_simp
   linarith only [q]

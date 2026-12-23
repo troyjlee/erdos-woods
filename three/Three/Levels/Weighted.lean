@@ -5,8 +5,8 @@ import P.M81101
 # A weighted elementary lift at length two
 
 This is the second conclusion of P.M81101, adapted from P.M87778.
-The rank is bounded by t^68. Its comparison with the fourth root of J
-uses only 272 of the 306 available powers.
+The rank is bounded by t^61. Its comparison with the fourth root of J
+uses only 244 of the 248 available powers.
 -/
 
 set_option autoImplicit false
@@ -39,24 +39,24 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ ≤ t ^ (b + 8) := by
         nlinarith [show t ^ (b + 8) = t * t ^ (b + 7) by ring, pow_nonneg ht0 (b + 7)]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Flat J t) :
-    t ^ 68 ≤ J ^ (1 / 4 : ℝ) := by
+theorem rank_bound {J t : ℝ} (h : Residue.Dune J t) :
+    t ^ 61 ≤ J ^ (1 / 4 : ℝ) := by
   have ht := h.pos
-  have h4 : (t ^ 68) ^ 4 ≤ J := by
+  have h4 : (t ^ 61) ^ 4 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.one (by decide : 68*4 ≤ 306)).trans h.height
-  calc t ^ 68 = ((t ^ 68) ^ 4) ^ ((4 : ℕ) : ℝ)⁻¹ :=
+    exact (pow_le_pow_right₀ h.one (by decide : 61*4 ≤ 248)).trans h.height
+  calc t ^ 61 = ((t ^ 61) ^ 4) ^ ((4 : ℕ) : ℝ)⁻¹ :=
         (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J ^ ((4 : ℕ) : ℝ)⁻¹ := Real.rpow_le_rpow (by positivity) h4 (by positivity)
     _ = J ^ (1 / 4 : ℝ) := by norm_num
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : w222001 S 60 J t) (ht : Residue.Flat J t)
+    (hN : w222001 S 53 J t) (ht : Residue.Dune J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 2) :
-    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 68⌋₊ ∧ S.w623600 y ∧
+    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 61⌋₊ ∧ S.w623600 y ∧
       d.D y ≤ (1 + 3 / √t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α + (S.lam : ℝ) ^ 2 * J / t ^ 13 ∧
       w660772 S Z a y (S.lam * (4 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
@@ -72,8 +72,8 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     rw [Fintype.card_prod, Fintype.card_fin]; push_cast; exact hcard
   have hK := hK'.trans (le_self_pow₀ w038255 (show 7 ≠ 0 by decide))
   set L : ℝ := (S.lam : ℝ) with w842274
-  have w831488 : t ^ 60 ≤ L := by rw [w842274, hN.lam]; exact Nat.le_ceil _
-  have hL2 : L ≤ t ^ 60 + 1 := by
+  have w831488 : t ^ 53 ≤ L := by rw [w842274, hN.lam]; exact Nat.le_ceil _
+  have hL2 : L ≤ t ^ 53 + 1 := by
     rw [w842274, hN.lam]; exact (Nat.ceil_lt_add_one (by positivity)).le
   let w := ∑ x, (a x : ℝ)
   have hr (x) : ⌈(a x : ℝ) * S.w854715⌉₊ + 1 ≤ ⌈w * (S.w854715 : ℝ)⌉₊ + 1 := by
@@ -100,7 +100,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
       (1 + 3 / √t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + L ^ 2 * J / t ^ 13 := by
     rw [w603958, hN.w355152, add_assoc]
     gcongr
-    exact w519641 w579674 ((w064040 (by decide : 20 ≤ 60)).trans w831488) w632629.le hN.w192396.2 ha0 ha
+    exact w519641 w579674 ((w064040 (by decide : 20 ≤ 53)).trans w831488) w632629.le hN.w192396.2 ha0 ha
       (Nat.cast_nonneg _) hK hN.w888671 w037866
   have hM : ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α ≤
       t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J)) := by
@@ -116,9 +116,9 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
       _ ≤ t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J)) := by
           rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right ha (by positivity)
   have hbound' : w340560 S z a ≤ J ^ 3 / 2 := by
-    have w836084 : L ≤ 2 * t ^ 60 := by linarith [one_le_pow₀ (n := 60) w038255]
-    have w531709 : (t ^ 60) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 60*2 + 7 ≤ 306)).trans ht.height
+    have w836084 : L ≤ 2 * t ^ 53 := by linarith [one_le_pow₀ (n := 53) w038255]
+    have w531709 : (t ^ 53) ^ 2 * t ^ 7 ≤ J := by
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 53*2 + 7 ≤ 248)).trans ht.height
     exact hbound.trans (w151716 w579674 (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
   refine ⟨y, w674138, w361177.mono (Nat.le_floor hKr), ⟨w674138, w361177.mono w907243, ?_⟩,

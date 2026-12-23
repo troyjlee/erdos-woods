@@ -18,7 +18,7 @@ open scoped NNReal BigOperators
 open w439130.E.w999802
 
 theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 202 * ρ ≤ Θ)
-    (hε : 0 < ε) (w911673 : t ^ 7 ≤ ε ^ 2 * l) (w316566 : ε ≤ 1) (hP : 1 ≤ P)
+    (hε : 0 < ε) (w911673 : 10^6 * t ^ 2 ≤ ε ^ 2 * l) (w316566 : ε ≤ 1) (hP : 1 ≤ P)
     (hl : 40 * ρ * P * t ^ 2 ≤ l) (he : e = P * ε * l) :
     30 ≤ e ∧
     9 * P * ε + 9 * P * ε + (2 * (9 * P * ε) + l⁻¹ ^ 1) + (2 * (9 * P * ε) + l⁻¹ ^ 1 + 3 * l⁻¹ ^ 1) ≤
@@ -42,8 +42,8 @@ theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ)
   have w208376 : ε ^ 2 ≤ ε := by
     have : ε ^ 2 ≤ 1 := by nlinarith
     nlinarith
-  have w007199 : t ^ 6 ≤ ε * l := (pow_le_pow_right₀ w038255 (by decide : 6 ≤ 7)).trans (w911673.trans (mul_le_mul_of_nonneg_right w208376 w308160))
-  have w046116 : 10 ^ 6 ≤ t ^ 6 := le_trans ht (le_self_pow₀ w038255 (by norm_num))
+  have w007199 : 10^6 ≤ ε * l := by
+    linarith only [w342257,w911673,mul_le_mul_of_nonneg_right w208376 w308160]
   have w602220 : ε * l ≤ P * (ε * l) := le_mul_of_one_le_left (by linarith) hP
   subst he
   have w471135 : 30 ≤ P * ε * l := by linarith

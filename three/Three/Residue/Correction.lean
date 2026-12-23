@@ -23,7 +23,7 @@ theorem Window.correct [v080436] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} {Δ : Type} {k j Q : ℕ} [NeZero Q] {Z : w131897 → Δ} {x : Δ → ZMod Q}
   {v : A.M.F} {R B ς e δ : ℝ} {b : ∀ p, (𝒮 p).W.M.F} {Y : ∀ p, w583508 (𝒮 p).W j} :
-  1 ≤ k → k ≤ 2 * 2 + 50 → j ≤ 2 → Q ≤ w439130.E.w999802.size 2 s 0 → IsRat d v R B → 2 * R ≤ width s → B ≤ s.J →
+  1 ≤ k → k ≤ 2 * 2 + 50 → j ≤ 2 → Q ≤ w439130.E.w999802.size 2 s 0 → IsRat d v R B → 2 * R ≤ width s → B ≤ s.J^2/10 →
   (∀ p, v214822 Z x (b p) j (2 * s.v115716 2 10 k) s.J) → (∀ p, w462865 Z x (b p) s.w900349 (Y p)) →
   (w953472 ς fun p => dist (A.w420401 p.1 v) ((𝒮 p).v133105 (b p)) ≤ e ∧ w949109 Z x (b p) j (2 * s.v115716 2 10 k) s.J δ) →
   (w953472 (ς + 3 * s.w109547 1) fun p => ∀ E, w369767 E → w225675 (w962033 (Y p E)) ≤ e + δ + 5) ∧
