@@ -30,21 +30,21 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 65536 ≤ r*2^l := le_trans (by decide +kernel : 65536 ≤ scale) g.enough
+  have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionAt hc sizes hq prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
 
 theorem heightTight (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
     (hc : 168 ≤ C) (hu : C ≤ 1141) (wide : 220000*C ≤ 69*H)
-    (small : (512 * r^60)^C ≤ 2^j) (sum : j+l*60*C = H*3) (ha : 810102 ≤ H) :
+    (small : (1152921504606846976 * r^54)^C ≤ 2^j) (sum : j+l*54*C = H*3) (ha : 810102 ≤ H) :
     Threshold.Estimate ((2:ℝ)^(H-2)) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Rule.paper_charge
   refine Balance.sharp ?_ charge ha
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 65536 ≤ r*2^l := le_trans (by decide +kernel : 65536 ≤ scale) g.enough
+  have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
@@ -58,11 +58,21 @@ theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 65536 ≤ r*2^l := le_trans (by decide +kernel : 65536 ≤ scale) g.enough
+  have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
   have q1 : (1:ℝ) ≤ (↑(r*2^l:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ r*2^l by omega)
+  have q2 : (1152921504606846976:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)^2 := by
+    exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
+      (by exact_mod_cast hq : (1099511627776:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)) 2)
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq
-    ((mul_le_mul_of_nonneg_left (pow_le_pow_right₀ q1 (by decide : 60 ≤ 74))
-      (by norm_num : (0:ℝ) ≤ 512)).trans prec)
+    (by
+      have q0 := zero_le_one.trans q1
+      refine le_trans ?_ prec
+      calc
+        _ ≤ (↑(r*2^l:ℕ):ℝ)^2 * (↑(r*2^l:ℕ):ℝ)^54 := mul_le_mul_of_nonneg_right q2 (pow_nonneg q0 _)
+        _ ≤ _ := by
+          rw [← pow_add]
+          exact (pow_le_pow_right₀ q1 (by decide : 2+54 ≤ 74)).trans
+            (le_mul_of_one_le_left (pow_nonneg q0 74) (by norm_num : (1:ℝ) ≤ (↑(512:ℕ):ℝ))))
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h
 

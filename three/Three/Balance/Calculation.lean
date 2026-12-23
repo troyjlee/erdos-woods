@@ -13,16 +13,16 @@ set_option maxHeartbeats 2000000
 noncomputable section
 namespace ErdosWoods.Three.Balance
 open Real
-variable {C r l j H p : ℕ} {J t : ℝ}
+variable {C r l j H p a : ℕ} {J t : ℝ}
 
 theorem residual (pos : 0 < C)
-    (small : (512 * r^p)^C ≤ 2^j)
+    (small : (a * r^p)^C ≤ 2^j)
     (sum : j + l*p*C = H*3) (ht : 0 < t) (hj : t^C = J)
-    (hi : (2:ℝ)^H ≤ J) : 512 * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
-  have sm : ((512:ℝ) * r^p)^C ≤ 2^j := by exact_mod_cast small
+    (hi : (2:ℝ)^H ≤ J) : (a:ℝ) * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
+  have sm : ((a:ℝ) * r^p)^C ≤ 2^j := by exact_mod_cast small
   apply le_of_pow_le_pow_left₀ pos.ne' (by positivity)
   calc
-    _ = ((512:ℝ) * r^p)^C * 2^(l*p*C) := by
+    _ = ((a:ℝ) * r^p)^C * 2^(l*p*C) := by
       rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,mul_pow _ _ p,←mul_assoc,
         mul_pow,←pow_mul,←pow_mul,mul_assoc l p C]
     _ ≤ (2:ℝ)^j * 2^(l*p*C) := mul_le_mul_of_nonneg_right sm (by positivity)
@@ -69,9 +69,9 @@ theorem sizes (hp : 0 < C) (hu : C ≤ 1141) (ht : 0 < t)
   exact mul_le_mul (by norm_num) (pow_le_pow_right₀ p (by decide)) (by positivity) (by positivity)
 
 theorem chooseHeight (hp : 0 < C) (hu : C ≤ 1141) (wide : 220000*C ≤ 69*H)
-    (small : (512 * r^p)^C ≤ 2^j) (sum : j+l*p*C = H*3)
+    (small : (a * r^p)^C ≤ 2^j) (sum : j+l*p*C = H*3)
     (hi : (2:ℝ)^H ≤ J) :
-    ∃ t, Residue.SizesAt C J t ∧ 512 * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
+    ∃ t, Residue.SizesAt C J t ∧ (a:ℝ) * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
   have lp := log_le_log (by positivity) hi
   rw [log_pow] at lp
   let t := exp (log J / C)

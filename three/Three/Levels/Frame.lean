@@ -47,6 +47,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Gale J t
   hQ : 100 ≤ Q
-  prec : 512 * (Q : ℝ)^60 ≤ t^3
+  prec : 1152921504606846976 * (Q : ℝ)^54 ≤ t^3
 
 end ErdosWoods.Three.Levels

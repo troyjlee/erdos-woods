@@ -3,8 +3,8 @@ import Three.Levels.Powers
 /-!
 # Numerical estimates for the initial row
 
-The large rows have distance error λ/Q^34 and mass ≤ 106 Q^26.
-For mass at most 106 the same calculation gives λ/Q^60.
+The large rows have distance error λ/Q^28 and mass ≤ 106 Q^26.
+For mass at most 106 the same calculation gives λ/Q^54.
 -/
 
 set_option autoImplicit false
@@ -50,14 +50,14 @@ theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
     4*s+(1+s)/t ≤ 512*u) (by positivity)).trans hpay
 
 theorem error {s : ℝ} (hs : s ≤ 106 * (Q:ℝ)^26) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^34 :=
-  h.price (one_le_pow₀ h.q1) hs (by rw [mul_assoc,← pow_add];exact h.prec)
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^28 :=
+  h.price (one_le_pow₀ h.q1) hs (by rw [mul_assoc,← pow_add];exact h.price_bound)
 
 theorem small_error {s : ℝ} (hs : s ≤ 106) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^60 := by
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^54 := by
   apply h.price (u:=1) le_rfl (by linarith)
   rw [mul_one]
-  exact h.prec
+  exact h.price_bound
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
     (1 + 3 / √t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (33/20:ℝ) := by
@@ -90,24 +90,28 @@ theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X
     (1 + 3 / √t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^9 := by
   have ht := h.ht.pos
   have hq := h.q100
-  have hsq : (Q:ℝ)^10 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact h.qpow (by decide))
-  have hpow : (Q:ℝ)^10 ≤ t^2 :=
-    (h.qpow (by decide)).trans (le_self_pow₀ h.ht.one (by decide))
-  have h₁ : 3 / √t * M ≤ 636 * X / (Q:ℝ)^10 := by
+  have hsq : 1024 * (Q:ℝ)^9 ≤ √t := by
+    apply Real.le_sqrt_of_sq_le
+    rw [mul_pow,← pow_mul]
+    norm_num
+    exact h.precision
+  have hpow : 1024 * (Q:ℝ)^9 ≤ t^2 :=
+    hsq.trans (Real.sqrt_le_iff.mpr ⟨sq_nonneg _, by rw [← pow_mul];exact le_self_pow₀ h.ht.one (by decide)⟩)
+  have h₁ : 3 / √t * M ≤ 636 * X / (1024 * (Q:ℝ)^9) := by
     calc
-      _ ≤ 3 / (Q:ℝ)^10 * (212*X) :=
+      _ ≤ 3 / (1024 * (Q:ℝ)^9) * (212*X) :=
         (mul_le_mul_of_nonneg_left hM (by positivity)).trans
           (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
       _ = _ := by ring
-  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (Q:ℝ)^10 :=
+  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (1024 * (Q:ℝ)^9) :=
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith only [hs] : 1+s ≤ 107) hX) (sq_nonneg _)).trans
       (div_le_div_of_nonneg_left (by positivity) (by positivity) hpow)
-  have hc : 743 ≤ (Q:ℝ) := by exact_mod_cast (show 743 ≤ Q by omega)
-  have h₃ : 743 * X / (Q:ℝ)^10 ≤ X / (Q:ℝ)^9 := by
+  have hc : (743:ℝ) ≤ 1024 := by norm_num
+  have h₃ : 743 * X / (1024 * (Q:ℝ)^9) ≤ X / (Q:ℝ)^9 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     calc
-      _ ≤ (Q:ℝ) * X * (Q:ℝ)^9 := by gcongr
+      _ ≤ 1024 * X * (Q:ℝ)^9 := by gcongr
       _ = _ := by ring
   rw [add_mul, one_mul, add_assoc]
   apply add_le_add le_rfl

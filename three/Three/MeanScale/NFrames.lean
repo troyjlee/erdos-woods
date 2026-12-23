@@ -32,7 +32,7 @@ theorem framesFor {s : Volume.Scale} {m : ℕ} (bounded : Bounded adjusted s.bas
       (graph.list s initial) := by
   have big : 22 ≤ K.Q := le_trans (by decide +kernel : 22 ≤ scale) large
   have hs : w554842 K adjusted.dep adjusted.τ :=
-    ⟨bounded.wf.dep,bounded.tau,graph.card22.trans big⟩
+    ⟨bounded.wf.dep,bounded.tau,graph.card22.trans big,graph.card22⟩
   have cnt : adjusted.rules.length ≤ K.Q := (show 1 ≤ 22 by decide).trans big
   have small := graph.admitted bounded δ_upper Arithmetic.origin
   have control := Precision.controlled graph bounded

@@ -103,8 +103,11 @@ theorem negative (hN : (frame S J t Q).w919035) :
       nlinarith [sq_nonneg J]
     · refine w546358 S _ _ _ _ _ _ _ _ _ w534835 ?_ ?_ ?_
       · rw [NNReal.coe_natCast]
-        exact mul_le_mul_of_nonneg_left
-          (h.node_precision hN) (Nat.cast_nonneg _)
+        apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+        have a1 : K.w717789 60 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 60 :=
+          h.node_precision hN
+        have a2 : K.w717789 60 ≤ K.w717789 54 := hN.w216088 (by decide)
+        linarith only [a1,a2]
       · push_cast
         linarith
       · change ((1 : ℕ) : ℝ) * J ^ 6 + J ^ 5 ≤ ((2 : ℕ) : ℝ) * J ^ 6

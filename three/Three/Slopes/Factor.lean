@@ -92,12 +92,12 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
   obtain ⟨hC₁, hC₂, w163632, -⟩ := hN.w096356
   have hφ : 0 ≤ g * K.w338779 := mul_nonneg hg hN.w604020.le
   have w857813 : 1 ≤ K.w717789 4 := hN.w823120 (by norm_num)
-  have w251242 : (K.k : ℝ) * (2 * K.w717789 60) ≤ K.k * K.w717789 52 := by
-    have := hN.w057182 (i := 52) (j := 60) (by norm_num)
-    have := hN.w978070 60
+  have w251242 : (K.k : ℝ) * (2 * K.w717789 54) ≤ K.k * K.w717789 52 := by
+    have := hN.w057182 (i := 52) (j := 54) (by norm_num)
+    have := hN.w978070 54
     gcongr
     linarith
-  have w634409 : (K.k : ℝ) * (2 * K.w717789 60) ≤ K.k * K.w717789 50 :=
+  have w634409 : (K.k : ℝ) * (2 * K.w717789 54) ≤ K.k * K.w717789 50 :=
     w251242.trans (by gcongr; exact hN.w216088 (by norm_num))
   have w586426 : 2 ≤ K.Q ^ 10 := by
     have := hN.w811410 (i := 0) (j := 10) (by norm_num)
@@ -202,7 +202,7 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
     linarith [hN.w797536.2, hN.w355061]
   have w985744 : g * K.w338779 ≤ K.w014017 :=
     (mul_le_of_le_one_left hN.w604020.le w298011).trans hσ
-  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 26) (by norm_num)
+  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 24) (by norm_num)
   have w038015 := hN.w402796 zero_le_one (i := 4) (j := 60) (by norm_num)
   have w308160 := hN.w355061.ne'
   have hq4 := (hN.w108856 4).ne'

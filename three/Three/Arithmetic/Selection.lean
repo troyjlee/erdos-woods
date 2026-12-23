@@ -118,11 +118,12 @@ theorem select_frames (K : w444176 d T.n) (hK : K.w141924)
     (hK.w839287 hs (T.rules.map (·.ω))) (fun a => a.w154611 hK hs) fits
 
 theorem approximate (K : w444176 d T.n) (hK : K.w141924) (hk : Bounded T s k)
-    (hu : k ≤ u) (hr : K.Q = rate u) (budget : K.Q^12 ≤ D) (pay : k^5*m ≤ u^6)
+    (hu : k ≤ u) (hr : K.Q = rate u) (narrow : Fintype.card (w439130.G.w036615 T.dep) ≤ 22)
+    (budget : K.Q^12 ≤ D) (pay : k^5*m ≤ u^6)
     (small : ∀ x ∈ xs, x.v783589 (Allowed T k))
     (size : (xs.map w756867).sum ≤ width k) :
     Frames T s k (width k) m D K.J (delta u) xs := by
-  obtain ⟨hs,cnt,_⟩ := w062109 (K:=K) (w510588 (bounded_mono hu hk)) hr
+  obtain ⟨hs,cnt,_⟩ := w062109 (K:=K) (w510588 (bounded_mono hu hk)) hr narrow
   have one : 1 ≤ k := Nat.le_trans hk.wf.card.2.2 hk.k
   have cap : width k ≤ K.Q := by
     rw [hr]
@@ -131,7 +132,7 @@ theorem approximate (K : w444176 d T.n) (hK : K.w141924) (hk : Bounded T s k)
     ((Nat.le_mul_of_pos_left _ (by decide : 0 < 35)).trans cap))
   exact select_frames K hK hs cnt bound (size.trans cap) small budget
     (by rw [hr];exact lattice_lower one hu pay) (by rw [hr];exact reduction_cost (one.trans hu))
-    (fun a V _ _ => fits_frame a V hK hk hu hr budget)
+    (fun a V _ _ => fits_frame a V hK hk hu hr narrow budget)
 
 #print axioms approximate
 end ErdosWoods.Three.Arithmetic

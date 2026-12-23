@@ -40,11 +40,11 @@ def FitsFrame (a : v235887 K T.dep T.τ) (V : a.v295377) (s : w816080) (k w : �
     w919496.val (x.eval B.val) = w919496.val ((x.map (send a y e)).eval V.w130487)
 
 theorem fits_frame (a : v235887 K T.dep T.τ) (V : a.v295377)
-    (hK : K.w141924) (hk : Bounded T s k) (hu : k ≤ u) (hr : K.Q = rate u)
+    (hK : K.w141924) (hk : Bounded T s k) (hu : k ≤ u) (hr : K.Q = rate u) (narrow : Fintype.card (w439130.G.w036615 T.dep) ≤ 22)
     (budget : K.Q^12 ≤ D) (adm : w077423 T D K.J a.q y e)
     (ok : ∀ r ∈ T.rules, a.w655499 r.ω) :
     FitsFrame a V s k (width k) (delta u) y e := by
-  obtain ⟨L,h⟩ := V.w291609 T s u D y e hK (w510588 (bounded_mono hu hk)) hr budget adm ok
+  obtain ⟨L,h⟩ := V.w291609 T s u D y e hK (w510588 (bounded_mono hu hk)) hr budget narrow adm ok
   exact ⟨restrict hu (w144041 L),h⟩
 
 theorem send_valid {xs : List (Query T)}
