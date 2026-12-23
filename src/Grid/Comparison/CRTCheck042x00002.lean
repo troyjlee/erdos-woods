@@ -10,104 +10,428 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run42_2 : Checked 42 (2295^39-2) (2155^42) 2 159 :=
-  crt_batch 42 2155 39 2295 2 159
+private theorem run42_2 : Checked 42 (7670^39-2) (6652^42) 2 159 :=
+  crt_batch 42 6652 39 7670 2 159
 
-private theorem run42_159 : Checked 42 (2295^39-2) (2155^42) 159 265 :=
-  crt_batch 42 2155 39 2295 159 265
+private theorem run42_159 : Checked 42 (7670^39-2) (6652^42) 159 265 :=
+  crt_batch 42 6652 39 7670 159 265
 
-private theorem run42_265 : Checked 42 (2295^39-2) (2155^42) 265 362 :=
-  crt_batch 42 2155 39 2295 265 362
+private theorem run42_265 : Checked 42 (7670^39-2) (6652^42) 265 362 :=
+  crt_batch 42 6652 39 7670 265 362
 
-private theorem run42_362 : Checked 42 (2295^39-2) (2155^42) 362 451 :=
-  crt_batch 42 2155 39 2295 362 451
+private theorem run42_362 : Checked 42 (7670^39-2) (6652^42) 362 451 :=
+  crt_batch 42 6652 39 7670 362 451
 
-private theorem run42_451 : Checked 42 (2295^39-2) (2155^42) 451 533 :=
-  crt_batch 42 2155 39 2295 451 533
+private theorem run42_451 : Checked 42 (7670^39-2) (6652^42) 451 533 :=
+  crt_batch 42 6652 39 7670 451 533
 
-private theorem run42_533 : Checked 42 (2295^39-2) (2155^42) 533 612 :=
-  crt_batch 42 2155 39 2295 533 612
+private theorem run42_533 : Checked 42 (7670^39-2) (6652^42) 533 612 :=
+  crt_batch 42 6652 39 7670 533 612
 
-private theorem run42_612 : Checked 42 (2295^39-2) (2155^42) 612 691 :=
-  crt_batch 42 2155 39 2295 612 691
+private theorem run42_612 : Checked 42 (7670^39-2) (6652^42) 612 691 :=
+  crt_batch 42 6652 39 7670 612 691
 
-private theorem run42_691 : Checked 42 (2295^39-2) (2155^42) 691 766 :=
-  crt_batch 42 2155 39 2295 691 766
+private theorem run42_691 : Checked 42 (7670^39-2) (6652^42) 691 766 :=
+  crt_batch 42 6652 39 7670 691 766
 
-private theorem run42_766 : Checked 42 (2295^39-2) (2155^42) 766 837 :=
-  crt_batch 42 2155 39 2295 766 837
+private theorem run42_766 : Checked 42 (7670^39-2) (6652^42) 766 837 :=
+  crt_batch 42 6652 39 7670 766 837
 
-private theorem run42_837 : Checked 42 (2295^39-2) (2155^42) 837 906 :=
-  crt_batch 42 2155 39 2295 837 906
+private theorem run42_837 : Checked 42 (7670^39-2) (6652^42) 837 906 :=
+  crt_batch 42 6652 39 7670 837 906
 
-private theorem run42_906 : Checked 42 (2295^39-2) (2155^42) 906 976 :=
-  crt_batch 42 2155 39 2295 906 976
+private theorem run42_906 : Checked 42 (7670^39-2) (6652^42) 906 976 :=
+  crt_batch 42 6652 39 7670 906 976
 
-private theorem run42_976 : Checked 42 (2295^39-2) (2155^42) 976 1040 :=
-  crt_batch 42 2155 39 2295 976 1040
+private theorem run42_976 : Checked 42 (7670^39-2) (6652^42) 976 1040 :=
+  crt_batch 42 6652 39 7670 976 1040
 
-private theorem run42_1040 : Checked 42 (2295^39-2) (2155^42) 1040 1107 :=
-  crt_batch 42 2155 39 2295 1040 1107
+private theorem run42_1040 : Checked 42 (7670^39-2) (6652^42) 1040 1107 :=
+  crt_batch 42 6652 39 7670 1040 1107
 
-private theorem run42_1107 : Checked 42 (2295^39-2) (2155^42) 1107 1169 :=
-  crt_batch 42 2155 39 2295 1107 1169
+private theorem run42_1107 : Checked 42 (7670^39-2) (6652^42) 1107 1169 :=
+  crt_batch 42 6652 39 7670 1107 1169
 
-private theorem run42_1169 : Checked 42 (2295^39-2) (2155^42) 1169 1236 :=
-  crt_batch 42 2155 39 2295 1169 1236
+private theorem run42_1169 : Checked 42 (7670^39-2) (6652^42) 1169 1236 :=
+  crt_batch 42 6652 39 7670 1169 1236
 
-private theorem run42_1236 : Checked 42 (2295^39-2) (2155^42) 1236 1296 :=
-  crt_batch 42 2155 39 2295 1236 1296
+private theorem run42_1236 : Checked 42 (7670^39-2) (6652^42) 1236 1296 :=
+  crt_batch 42 6652 39 7670 1236 1296
 
-private theorem run42_1296 : Checked 42 (2295^39-2) (2155^42) 1296 1358 :=
-  crt_batch 42 2155 39 2295 1296 1358
+private theorem run42_1296 : Checked 42 (7670^39-2) (6652^42) 1296 1358 :=
+  crt_batch 42 6652 39 7670 1296 1358
 
-private theorem run42_1358 : Checked 42 (2295^39-2) (2155^42) 1358 1418 :=
-  crt_batch 42 2155 39 2295 1358 1418
+private theorem run42_1358 : Checked 42 (7670^39-2) (6652^42) 1358 1418 :=
+  crt_batch 42 6652 39 7670 1358 1418
 
-private theorem run42_1418 : Checked 42 (2295^39-2) (2155^42) 1418 1480 :=
-  crt_batch 42 2155 39 2295 1418 1480
+private theorem run42_1418 : Checked 42 (7670^39-2) (6652^42) 1418 1480 :=
+  crt_batch 42 6652 39 7670 1418 1480
 
-private theorem run42_1480 : Checked 42 (2295^39-2) (2155^42) 1480 1538 :=
-  crt_batch 42 2155 39 2295 1480 1538
+private theorem run42_1480 : Checked 42 (7670^39-2) (6652^42) 1480 1538 :=
+  crt_batch 42 6652 39 7670 1480 1538
 
-private theorem run42_1538 : Checked 42 (2295^39-2) (2155^42) 1538 1596 :=
-  crt_batch 42 2155 39 2295 1538 1596
+private theorem run42_1538 : Checked 42 (7670^39-2) (6652^42) 1538 1596 :=
+  crt_batch 42 6652 39 7670 1538 1596
 
-private theorem run42_1596 : Checked 42 (2295^39-2) (2155^42) 1596 1652 :=
-  crt_batch 42 2155 39 2295 1596 1652
+private theorem run42_1596 : Checked 42 (7670^39-2) (6652^42) 1596 1652 :=
+  crt_batch 42 6652 39 7670 1596 1652
 
-private theorem run42_1652 : Checked 42 (2295^39-2) (2155^42) 1652 1712 :=
-  crt_batch 42 2155 39 2295 1652 1712
+private theorem run42_1652 : Checked 42 (7670^39-2) (6652^42) 1652 1712 :=
+  crt_batch 42 6652 39 7670 1652 1712
 
-private theorem run42_1712 : Checked 42 (2295^39-2) (2155^42) 1712 1768 :=
-  crt_batch 42 2155 39 2295 1712 1768
+private theorem run42_1712 : Checked 42 (7670^39-2) (6652^42) 1712 1768 :=
+  crt_batch 42 6652 39 7670 1712 1768
 
-private theorem run42_1768 : Checked 42 (2295^39-2) (2155^42) 1768 1821 :=
-  crt_batch 42 2155 39 2295 1768 1821
+private theorem run42_1768 : Checked 42 (7670^39-2) (6652^42) 1768 1821 :=
+  crt_batch 42 6652 39 7670 1768 1821
 
-private theorem run42_1821 : Checked 42 (2295^39-2) (2155^42) 1821 1880 :=
-  crt_batch 42 2155 39 2295 1821 1880
+private theorem run42_1821 : Checked 42 (7670^39-2) (6652^42) 1821 1880 :=
+  crt_batch 42 6652 39 7670 1821 1880
 
-private theorem run42_1880 : Checked 42 (2295^39-2) (2155^42) 1880 1933 :=
-  crt_batch 42 2155 39 2295 1880 1933
+private theorem run42_1880 : Checked 42 (7670^39-2) (6652^42) 1880 1933 :=
+  crt_batch 42 6652 39 7670 1880 1933
 
-private theorem run42_1933 : Checked 42 (2295^39-2) (2155^42) 1933 1989 :=
-  crt_batch 42 2155 39 2295 1933 1989
+private theorem run42_1933 : Checked 42 (7670^39-2) (6652^42) 1933 1989 :=
+  crt_batch 42 6652 39 7670 1933 1989
 
-private theorem run42_1989 : Checked 42 (2295^39-2) (2155^42) 1989 2038 :=
-  crt_batch 42 2155 39 2295 1989 2038
+private theorem run42_1989 : Checked 42 (7670^39-2) (6652^42) 1989 2038 :=
+  crt_batch 42 6652 39 7670 1989 2038
 
-private theorem run42_2038 : Checked 42 (2295^39-2) (2155^42) 2038 2091 :=
-  crt_batch 42 2155 39 2295 2038 2091
+private theorem run42_2038 : Checked 42 (7670^39-2) (6652^42) 2038 2091 :=
+  crt_batch 42 6652 39 7670 2038 2091
 
-private theorem run42_2091 : Checked 42 (2295^39-2) (2155^42) 2091 2146 :=
-  crt_batch 42 2155 39 2295 2091 2146
+private theorem run42_2091 : Checked 42 (7670^39-2) (6652^42) 2091 2146 :=
+  crt_batch 42 6652 39 7670 2091 2146
 
-private theorem run42_2146 : Checked 42 (2295^39-2) (2155^42) 2146 2156 :=
-  crt_batch 42 2155 39 2295 2146 2156
+private theorem run42_2146 : Checked 42 (7670^39-2) (6652^42) 2146 2202 :=
+  crt_batch 42 6652 39 7670 2146 2202
 
-public theorem page42_2 : Checked 42 (2295^39-2) (2155^42) 2 2156 :=
-  (join (join (join (join (join run42_2
+private theorem run42_2202 : Checked 42 (7670^39-2) (6652^42) 2202 2256 :=
+  crt_batch 42 6652 39 7670 2202 2256
+
+private theorem run42_2256 : Checked 42 (7670^39-2) (6652^42) 2256 2301 :=
+  crt_batch 42 6652 39 7670 2256 2301
+
+private theorem run42_2301 : Checked 42 (7670^39-2) (6652^42) 2301 2354 :=
+  crt_batch 42 6652 39 7670 2301 2354
+
+private theorem run42_2354 : Checked 42 (7670^39-2) (6652^42) 2354 2408 :=
+  crt_batch 42 6652 39 7670 2354 2408
+
+private theorem run42_2408 : Checked 42 (7670^39-2) (6652^42) 2408 2454 :=
+  crt_batch 42 6652 39 7670 2408 2454
+
+private theorem run42_2454 : Checked 42 (7670^39-2) (6652^42) 2454 2502 :=
+  crt_batch 42 6652 39 7670 2454 2502
+
+private theorem run42_2502 : Checked 42 (7670^39-2) (6652^42) 2502 2556 :=
+  crt_batch 42 6652 39 7670 2502 2556
+
+private theorem run42_2556 : Checked 42 (7670^39-2) (6652^42) 2556 2608 :=
+  crt_batch 42 6652 39 7670 2556 2608
+
+private theorem run42_2608 : Checked 42 (7670^39-2) (6652^42) 2608 2658 :=
+  crt_batch 42 6652 39 7670 2608 2658
+
+private theorem run42_2658 : Checked 42 (7670^39-2) (6652^42) 2658 2708 :=
+  crt_batch 42 6652 39 7670 2658 2708
+
+private theorem run42_2708 : Checked 42 (7670^39-2) (6652^42) 2708 2754 :=
+  crt_batch 42 6652 39 7670 2708 2754
+
+private theorem run42_2754 : Checked 42 (7670^39-2) (6652^42) 2754 2802 :=
+  crt_batch 42 6652 39 7670 2754 2802
+
+private theorem run42_2802 : Checked 42 (7670^39-2) (6652^42) 2802 2850 :=
+  crt_batch 42 6652 39 7670 2802 2850
+
+private theorem run42_2850 : Checked 42 (7670^39-2) (6652^42) 2850 2899 :=
+  crt_batch 42 6652 39 7670 2850 2899
+
+private theorem run42_2899 : Checked 42 (7670^39-2) (6652^42) 2899 2942 :=
+  crt_batch 42 6652 39 7670 2899 2942
+
+private theorem run42_2942 : Checked 42 (7670^39-2) (6652^42) 2942 2994 :=
+  crt_batch 42 6652 39 7670 2942 2994
+
+private theorem run42_2994 : Checked 42 (7670^39-2) (6652^42) 2994 3044 :=
+  crt_batch 42 6652 39 7670 2994 3044
+
+private theorem run42_3044 : Checked 42 (7670^39-2) (6652^42) 3044 3086 :=
+  crt_batch 42 6652 39 7670 3044 3086
+
+private theorem run42_3086 : Checked 42 (7670^39-2) (6652^42) 3086 3134 :=
+  crt_batch 42 6652 39 7670 3086 3134
+
+private theorem run42_3134 : Checked 42 (7670^39-2) (6652^42) 3134 3174 :=
+  crt_batch 42 6652 39 7670 3134 3174
+
+private theorem run42_3174 : Checked 42 (7670^39-2) (6652^42) 3174 3224 :=
+  crt_batch 42 6652 39 7670 3174 3224
+
+private theorem run42_3224 : Checked 42 (7670^39-2) (6652^42) 3224 3270 :=
+  crt_batch 42 6652 39 7670 3224 3270
+
+private theorem run42_3270 : Checked 42 (7670^39-2) (6652^42) 3270 3315 :=
+  crt_batch 42 6652 39 7670 3270 3315
+
+private theorem run42_3315 : Checked 42 (7670^39-2) (6652^42) 3315 3355 :=
+  crt_batch 42 6652 39 7670 3315 3355
+
+private theorem run42_3355 : Checked 42 (7670^39-2) (6652^42) 3355 3400 :=
+  crt_batch 42 6652 39 7670 3355 3400
+
+private theorem run42_3400 : Checked 42 (7670^39-2) (6652^42) 3400 3445 :=
+  crt_batch 42 6652 39 7670 3400 3445
+
+private theorem run42_3445 : Checked 42 (7670^39-2) (6652^42) 3445 3488 :=
+  crt_batch 42 6652 39 7670 3445 3488
+
+private theorem run42_3488 : Checked 42 (7670^39-2) (6652^42) 3488 3536 :=
+  crt_batch 42 6652 39 7670 3488 3536
+
+private theorem run42_3536 : Checked 42 (7670^39-2) (6652^42) 3536 3576 :=
+  crt_batch 42 6652 39 7670 3536 3576
+
+private theorem run42_3576 : Checked 42 (7670^39-2) (6652^42) 3576 3620 :=
+  crt_batch 42 6652 39 7670 3576 3620
+
+private theorem run42_3620 : Checked 42 (7670^39-2) (6652^42) 3620 3668 :=
+  crt_batch 42 6652 39 7670 3620 3668
+
+private theorem run42_3668 : Checked 42 (7670^39-2) (6652^42) 3668 3714 :=
+  crt_batch 42 6652 39 7670 3668 3714
+
+private theorem run42_3714 : Checked 42 (7670^39-2) (6652^42) 3714 3760 :=
+  crt_batch 42 6652 39 7670 3714 3760
+
+private theorem run42_3760 : Checked 42 (7670^39-2) (6652^42) 3760 3801 :=
+  crt_batch 42 6652 39 7670 3760 3801
+
+private theorem run42_3801 : Checked 42 (7670^39-2) (6652^42) 3801 3846 :=
+  crt_batch 42 6652 39 7670 3801 3846
+
+private theorem run42_3846 : Checked 42 (7670^39-2) (6652^42) 3846 3888 :=
+  crt_batch 42 6652 39 7670 3846 3888
+
+private theorem run42_3888 : Checked 42 (7670^39-2) (6652^42) 3888 3928 :=
+  crt_batch 42 6652 39 7670 3888 3928
+
+private theorem run42_3928 : Checked 42 (7670^39-2) (6652^42) 3928 3970 :=
+  crt_batch 42 6652 39 7670 3928 3970
+
+private theorem run42_3970 : Checked 42 (7670^39-2) (6652^42) 3970 4012 :=
+  crt_batch 42 6652 39 7670 3970 4012
+
+private theorem run42_4012 : Checked 42 (7670^39-2) (6652^42) 4012 4057 :=
+  crt_batch 42 6652 39 7670 4012 4057
+
+private theorem run42_4057 : Checked 42 (7670^39-2) (6652^42) 4057 4095 :=
+  crt_batch 42 6652 39 7670 4057 4095
+
+private theorem run42_4095 : Checked 42 (7670^39-2) (6652^42) 4095 4141 :=
+  crt_batch 42 6652 39 7670 4095 4141
+
+private theorem run42_4141 : Checked 42 (7670^39-2) (6652^42) 4141 4182 :=
+  crt_batch 42 6652 39 7670 4141 4182
+
+private theorem run42_4182 : Checked 42 (7670^39-2) (6652^42) 4182 4220 :=
+  crt_batch 42 6652 39 7670 4182 4220
+
+private theorem run42_4220 : Checked 42 (7670^39-2) (6652^42) 4220 4262 :=
+  crt_batch 42 6652 39 7670 4220 4262
+
+private theorem run42_4262 : Checked 42 (7670^39-2) (6652^42) 4262 4306 :=
+  crt_batch 42 6652 39 7670 4262 4306
+
+private theorem run42_4306 : Checked 42 (7670^39-2) (6652^42) 4306 4346 :=
+  crt_batch 42 6652 39 7670 4306 4346
+
+private theorem run42_4346 : Checked 42 (7670^39-2) (6652^42) 4346 4390 :=
+  crt_batch 42 6652 39 7670 4346 4390
+
+private theorem run42_4390 : Checked 42 (7670^39-2) (6652^42) 4390 4431 :=
+  crt_batch 42 6652 39 7670 4390 4431
+
+private theorem run42_4431 : Checked 42 (7670^39-2) (6652^42) 4431 4470 :=
+  crt_batch 42 6652 39 7670 4431 4470
+
+private theorem run42_4470 : Checked 42 (7670^39-2) (6652^42) 4470 4514 :=
+  crt_batch 42 6652 39 7670 4470 4514
+
+private theorem run42_4514 : Checked 42 (7670^39-2) (6652^42) 4514 4554 :=
+  crt_batch 42 6652 39 7670 4514 4554
+
+private theorem run42_4554 : Checked 42 (7670^39-2) (6652^42) 4554 4598 :=
+  crt_batch 42 6652 39 7670 4554 4598
+
+private theorem run42_4598 : Checked 42 (7670^39-2) (6652^42) 4598 4639 :=
+  crt_batch 42 6652 39 7670 4598 4639
+
+private theorem run42_4639 : Checked 42 (7670^39-2) (6652^42) 4639 4674 :=
+  crt_batch 42 6652 39 7670 4639 4674
+
+private theorem run42_4674 : Checked 42 (7670^39-2) (6652^42) 4674 4716 :=
+  crt_batch 42 6652 39 7670 4674 4716
+
+private theorem run42_4716 : Checked 42 (7670^39-2) (6652^42) 4716 4756 :=
+  crt_batch 42 6652 39 7670 4716 4756
+
+private theorem run42_4756 : Checked 42 (7670^39-2) (6652^42) 4756 4795 :=
+  crt_batch 42 6652 39 7670 4756 4795
+
+private theorem run42_4795 : Checked 42 (7670^39-2) (6652^42) 4795 4831 :=
+  crt_batch 42 6652 39 7670 4795 4831
+
+private theorem run42_4831 : Checked 42 (7670^39-2) (6652^42) 4831 4868 :=
+  crt_batch 42 6652 39 7670 4831 4868
+
+private theorem run42_4868 : Checked 42 (7670^39-2) (6652^42) 4868 4904 :=
+  crt_batch 42 6652 39 7670 4868 4904
+
+private theorem run42_4904 : Checked 42 (7670^39-2) (6652^42) 4904 4946 :=
+  crt_batch 42 6652 39 7670 4904 4946
+
+private theorem run42_4946 : Checked 42 (7670^39-2) (6652^42) 4946 4992 :=
+  crt_batch 42 6652 39 7670 4946 4992
+
+private theorem run42_4992 : Checked 42 (7670^39-2) (6652^42) 4992 5024 :=
+  crt_batch 42 6652 39 7670 4992 5024
+
+private theorem run42_5024 : Checked 42 (7670^39-2) (6652^42) 5024 5064 :=
+  crt_batch 42 6652 39 7670 5024 5064
+
+private theorem run42_5064 : Checked 42 (7670^39-2) (6652^42) 5064 5108 :=
+  crt_batch 42 6652 39 7670 5064 5108
+
+private theorem run42_5108 : Checked 42 (7670^39-2) (6652^42) 5108 5144 :=
+  crt_batch 42 6652 39 7670 5108 5144
+
+private theorem run42_5144 : Checked 42 (7670^39-2) (6652^42) 5144 5184 :=
+  crt_batch 42 6652 39 7670 5144 5184
+
+private theorem run42_5184 : Checked 42 (7670^39-2) (6652^42) 5184 5223 :=
+  crt_batch 42 6652 39 7670 5184 5223
+
+private theorem run42_5223 : Checked 42 (7670^39-2) (6652^42) 5223 5264 :=
+  crt_batch 42 6652 39 7670 5223 5264
+
+private theorem run42_5264 : Checked 42 (7670^39-2) (6652^42) 5264 5302 :=
+  crt_batch 42 6652 39 7670 5264 5302
+
+private theorem run42_5302 : Checked 42 (7670^39-2) (6652^42) 5302 5340 :=
+  crt_batch 42 6652 39 7670 5302 5340
+
+private theorem run42_5340 : Checked 42 (7670^39-2) (6652^42) 5340 5378 :=
+  crt_batch 42 6652 39 7670 5340 5378
+
+private theorem run42_5378 : Checked 42 (7670^39-2) (6652^42) 5378 5419 :=
+  crt_batch 42 6652 39 7670 5378 5419
+
+private theorem run42_5419 : Checked 42 (7670^39-2) (6652^42) 5419 5454 :=
+  crt_batch 42 6652 39 7670 5419 5454
+
+private theorem run42_5454 : Checked 42 (7670^39-2) (6652^42) 5454 5491 :=
+  crt_batch 42 6652 39 7670 5454 5491
+
+private theorem run42_5491 : Checked 42 (7670^39-2) (6652^42) 5491 5530 :=
+  crt_batch 42 6652 39 7670 5491 5530
+
+private theorem run42_5530 : Checked 42 (7670^39-2) (6652^42) 5530 5566 :=
+  crt_batch 42 6652 39 7670 5530 5566
+
+private theorem run42_5566 : Checked 42 (7670^39-2) (6652^42) 5566 5610 :=
+  crt_batch 42 6652 39 7670 5566 5610
+
+private theorem run42_5610 : Checked 42 (7670^39-2) (6652^42) 5610 5648 :=
+  crt_batch 42 6652 39 7670 5610 5648
+
+private theorem run42_5648 : Checked 42 (7670^39-2) (6652^42) 5648 5682 :=
+  crt_batch 42 6652 39 7670 5648 5682
+
+private theorem run42_5682 : Checked 42 (7670^39-2) (6652^42) 5682 5718 :=
+  crt_batch 42 6652 39 7670 5682 5718
+
+private theorem run42_5718 : Checked 42 (7670^39-2) (6652^42) 5718 5759 :=
+  crt_batch 42 6652 39 7670 5718 5759
+
+private theorem run42_5759 : Checked 42 (7670^39-2) (6652^42) 5759 5792 :=
+  crt_batch 42 6652 39 7670 5759 5792
+
+private theorem run42_5792 : Checked 42 (7670^39-2) (6652^42) 5792 5832 :=
+  crt_batch 42 6652 39 7670 5792 5832
+
+private theorem run42_5832 : Checked 42 (7670^39-2) (6652^42) 5832 5866 :=
+  crt_batch 42 6652 39 7670 5832 5866
+
+private theorem run42_5866 : Checked 42 (7670^39-2) (6652^42) 5866 5902 :=
+  crt_batch 42 6652 39 7670 5866 5902
+
+private theorem run42_5902 : Checked 42 (7670^39-2) (6652^42) 5902 5941 :=
+  crt_batch 42 6652 39 7670 5902 5941
+
+private theorem run42_5941 : Checked 42 (7670^39-2) (6652^42) 5941 5978 :=
+  crt_batch 42 6652 39 7670 5941 5978
+
+private theorem run42_5978 : Checked 42 (7670^39-2) (6652^42) 5978 6014 :=
+  crt_batch 42 6652 39 7670 5978 6014
+
+private theorem run42_6014 : Checked 42 (7670^39-2) (6652^42) 6014 6051 :=
+  crt_batch 42 6652 39 7670 6014 6051
+
+private theorem run42_6051 : Checked 42 (7670^39-2) (6652^42) 6051 6084 :=
+  crt_batch 42 6652 39 7670 6051 6084
+
+private theorem run42_6084 : Checked 42 (7670^39-2) (6652^42) 6084 6116 :=
+  crt_batch 42 6652 39 7670 6084 6116
+
+private theorem run42_6116 : Checked 42 (7670^39-2) (6652^42) 6116 6157 :=
+  crt_batch 42 6652 39 7670 6116 6157
+
+private theorem run42_6157 : Checked 42 (7670^39-2) (6652^42) 6157 6192 :=
+  crt_batch 42 6652 39 7670 6157 6192
+
+private theorem run42_6192 : Checked 42 (7670^39-2) (6652^42) 6192 6228 :=
+  crt_batch 42 6652 39 7670 6192 6228
+
+private theorem run42_6228 : Checked 42 (7670^39-2) (6652^42) 6228 6270 :=
+  crt_batch 42 6652 39 7670 6228 6270
+
+private theorem run42_6270 : Checked 42 (7670^39-2) (6652^42) 6270 6302 :=
+  crt_batch 42 6652 39 7670 6270 6302
+
+private theorem run42_6302 : Checked 42 (7670^39-2) (6652^42) 6302 6332 :=
+  crt_batch 42 6652 39 7670 6302 6332
+
+private theorem run42_6332 : Checked 42 (7670^39-2) (6652^42) 6332 6371 :=
+  crt_batch 42 6652 39 7670 6332 6371
+
+private theorem run42_6371 : Checked 42 (7670^39-2) (6652^42) 6371 6408 :=
+  crt_batch 42 6652 39 7670 6371 6408
+
+private theorem run42_6408 : Checked 42 (7670^39-2) (6652^42) 6408 6442 :=
+  crt_batch 42 6652 39 7670 6408 6442
+
+private theorem run42_6442 : Checked 42 (7670^39-2) (6652^42) 6442 6480 :=
+  crt_batch 42 6652 39 7670 6442 6480
+
+private theorem run42_6480 : Checked 42 (7670^39-2) (6652^42) 6480 6514 :=
+  crt_batch 42 6652 39 7670 6480 6514
+
+private theorem run42_6514 : Checked 42 (7670^39-2) (6652^42) 6514 6548 :=
+  crt_batch 42 6652 39 7670 6514 6548
+
+private theorem run42_6548 : Checked 42 (7670^39-2) (6652^42) 6548 6578 :=
+  crt_batch 42 6652 39 7670 6548 6578
+
+private theorem run42_6578 : Checked 42 (7670^39-2) (6652^42) 6578 6620 :=
+  crt_batch 42 6652 39 7670 6578 6620
+
+private theorem run42_6620 : Checked 42 (7670^39-2) (6652^42) 6620 6653 :=
+  crt_batch 42 6652 39 7670 6620 6653
+
+public theorem page42_2 : Checked 42 (7670^39-2) (6652^42) 2 6653 :=
+  (join (join (join (join (join (join (join run42_2
     run42_159)
     (join run42_265
     run42_362))
@@ -122,22 +446,130 @@ public theorem page42_2 : Checked 42 (2295^39-2) (2155^42) 2 2156 :=
     (join (join run42_1040
     run42_1107)
     (join run42_1169
-    run42_1236))))
-    (join (join (join (join run42_1296
-    run42_1358)
-    (join run42_1418
-    run42_1480))
-    (join (join run42_1538
-    run42_1596)
-    (join run42_1652
-    run42_1712)))
-    (join (join (join run42_1768
-    run42_1821)
-    (join run42_1880
-    run42_1933))
-    (join (join run42_1989
-    run42_2038)
-    (join run42_2091
-    run42_2146)))))
+    (join run42_1236
+    run42_1296)))))
+    (join (join (join (join run42_1358
+    run42_1418)
+    (join run42_1480
+    run42_1538))
+    (join (join run42_1596
+    run42_1652)
+    (join run42_1712
+    (join run42_1768
+    run42_1821))))
+    (join (join (join run42_1880
+    run42_1933)
+    (join run42_1989
+    run42_2038))
+    (join (join run42_2091
+    run42_2146)
+    (join run42_2202
+    (join run42_2256
+    run42_2301))))))
+    (join (join (join (join (join run42_2354
+    run42_2408)
+    (join run42_2454
+    run42_2502))
+    (join (join run42_2556
+    run42_2608)
+    (join run42_2658
+    run42_2708)))
+    (join (join (join run42_2754
+    run42_2802)
+    (join run42_2850
+    run42_2899))
+    (join (join run42_2942
+    run42_2994)
+    (join run42_3044
+    (join run42_3086
+    run42_3134)))))
+    (join (join (join (join run42_3174
+    run42_3224)
+    (join run42_3270
+    run42_3315))
+    (join (join run42_3355
+    run42_3400)
+    (join run42_3445
+    (join run42_3488
+    run42_3536))))
+    (join (join (join run42_3576
+    run42_3620)
+    (join run42_3668
+    run42_3714))
+    (join (join run42_3760
+    run42_3801)
+    (join run42_3846
+    (join run42_3888
+    run42_3928)))))))
+    (join (join (join (join (join (join run42_3970
+    run42_4012)
+    (join run42_4057
+    run42_4095))
+    (join (join run42_4141
+    run42_4182)
+    (join run42_4220
+    run42_4262)))
+    (join (join (join run42_4306
+    run42_4346)
+    (join run42_4390
+    run42_4431))
+    (join (join run42_4470
+    run42_4514)
+    (join run42_4554
+    (join run42_4598
+    run42_4639)))))
+    (join (join (join (join run42_4674
+    run42_4716)
+    (join run42_4756
+    run42_4795))
+    (join (join run42_4831
+    run42_4868)
+    (join run42_4904
+    (join run42_4946
+    run42_4992))))
+    (join (join (join run42_5024
+    run42_5064)
+    (join run42_5108
+    run42_5144))
+    (join (join run42_5184
+    run42_5223)
+    (join run42_5264
+    (join run42_5302
+    run42_5340))))))
+    (join (join (join (join (join run42_5378
+    run42_5419)
+    (join run42_5454
+    run42_5491))
+    (join (join run42_5530
+    run42_5566)
+    (join run42_5610
+    run42_5648)))
+    (join (join (join run42_5682
+    run42_5718)
+    (join run42_5759
+    run42_5792))
+    (join (join run42_5832
+    run42_5866)
+    (join run42_5902
+    (join run42_5941
+    run42_5978)))))
+    (join (join (join (join run42_6014
+    run42_6051)
+    (join run42_6084
+    run42_6116))
+    (join (join run42_6157
+    run42_6192)
+    (join run42_6228
+    (join run42_6270
+    run42_6302))))
+    (join (join (join run42_6332
+    run42_6371)
+    (join run42_6408
+    run42_6442))
+    (join (join run42_6480
+    run42_6514)
+    (join run42_6548
+    (join run42_6578
+    run42_6620))))))))
 
 end ErdosWoods.Comparison.Four.CRT

@@ -10,494 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run10_7352 : Checked 10 (20450^9-2) (11139^10) 7352 7388 :=
-  crt_batch 10 11139 9 20450 7352 7388
+private theorem run10_7352 : Checked 10 (38861^9-2) (20736^10) 7352 7388 :=
+  crt_batch 10 20736 9 38861 7352 7388
 
-private theorem run10_7388 : Checked 10 (20450^9-2) (11139^10) 7388 7426 :=
-  crt_batch 10 11139 9 20450 7388 7426
+private theorem run10_7388 : Checked 10 (38861^9-2) (20736^10) 7388 7426 :=
+  crt_batch 10 20736 9 38861 7388 7426
 
-private theorem run10_7426 : Checked 10 (20450^9-2) (11139^10) 7426 7460 :=
-  crt_batch 10 11139 9 20450 7426 7460
+private theorem run10_7426 : Checked 10 (38861^9-2) (20736^10) 7426 7460 :=
+  crt_batch 10 20736 9 38861 7426 7460
 
-private theorem run10_7460 : Checked 10 (20450^9-2) (11139^10) 7460 7494 :=
-  crt_batch 10 11139 9 20450 7460 7494
+private theorem run10_7460 : Checked 10 (38861^9-2) (20736^10) 7460 7494 :=
+  crt_batch 10 20736 9 38861 7460 7494
 
-private theorem run10_7494 : Checked 10 (20450^9-2) (11139^10) 7494 7528 :=
-  crt_batch 10 11139 9 20450 7494 7528
+private theorem run10_7494 : Checked 10 (38861^9-2) (20736^10) 7494 7528 :=
+  crt_batch 10 20736 9 38861 7494 7528
 
-private theorem run10_7528 : Checked 10 (20450^9-2) (11139^10) 7528 7562 :=
-  crt_batch 10 11139 9 20450 7528 7562
+private theorem run10_7528 : Checked 10 (38861^9-2) (20736^10) 7528 7562 :=
+  crt_batch 10 20736 9 38861 7528 7562
 
-private theorem run10_7562 : Checked 10 (20450^9-2) (11139^10) 7562 7591 :=
-  crt_batch 10 11139 9 20450 7562 7591
+private theorem run10_7562 : Checked 10 (38861^9-2) (20736^10) 7562 7591 :=
+  crt_batch 10 20736 9 38861 7562 7591
 
-private theorem run10_7591 : Checked 10 (20450^9-2) (11139^10) 7591 7628 :=
-  crt_batch 10 11139 9 20450 7591 7628
+private theorem run10_7591 : Checked 10 (38861^9-2) (20736^10) 7591 7628 :=
+  crt_batch 10 20736 9 38861 7591 7628
 
-private theorem run10_7628 : Checked 10 (20450^9-2) (11139^10) 7628 7664 :=
-  crt_batch 10 11139 9 20450 7628 7664
+private theorem run10_7628 : Checked 10 (38861^9-2) (20736^10) 7628 7664 :=
+  crt_batch 10 20736 9 38861 7628 7664
 
-private theorem run10_7664 : Checked 10 (20450^9-2) (11139^10) 7664 7698 :=
-  crt_batch 10 11139 9 20450 7664 7698
+private theorem run10_7664 : Checked 10 (38861^9-2) (20736^10) 7664 7698 :=
+  crt_batch 10 20736 9 38861 7664 7698
 
-private theorem run10_7698 : Checked 10 (20450^9-2) (11139^10) 7698 7732 :=
-  crt_batch 10 11139 9 20450 7698 7732
+private theorem run10_7698 : Checked 10 (38861^9-2) (20736^10) 7698 7732 :=
+  crt_batch 10 20736 9 38861 7698 7732
 
-private theorem run10_7732 : Checked 10 (20450^9-2) (11139^10) 7732 7756 :=
-  crt_batch 10 11139 9 20450 7732 7756
+private theorem run10_7732 : Checked 10 (38861^9-2) (20736^10) 7732 7756 :=
+  crt_batch 10 20736 9 38861 7732 7756
 
-private theorem run10_7756 : Checked 10 (20450^9-2) (11139^10) 7756 7792 :=
-  crt_batch 10 11139 9 20450 7756 7792
+private theorem run10_7756 : Checked 10 (38861^9-2) (20736^10) 7756 7792 :=
+  crt_batch 10 20736 9 38861 7756 7792
 
-private theorem run10_7792 : Checked 10 (20450^9-2) (11139^10) 7792 7827 :=
-  crt_batch 10 11139 9 20450 7792 7827
+private theorem run10_7792 : Checked 10 (38861^9-2) (20736^10) 7792 7827 :=
+  crt_batch 10 20736 9 38861 7792 7827
 
-private theorem run10_7827 : Checked 10 (20450^9-2) (11139^10) 7827 7860 :=
-  crt_batch 10 11139 9 20450 7827 7860
+private theorem run10_7827 : Checked 10 (38861^9-2) (20736^10) 7827 7860 :=
+  crt_batch 10 20736 9 38861 7827 7860
 
-private theorem run10_7860 : Checked 10 (20450^9-2) (11139^10) 7860 7897 :=
-  crt_batch 10 11139 9 20450 7860 7897
+private theorem run10_7860 : Checked 10 (38861^9-2) (20736^10) 7860 7897 :=
+  crt_batch 10 20736 9 38861 7860 7897
 
-private theorem run10_7897 : Checked 10 (20450^9-2) (11139^10) 7897 7928 :=
-  crt_batch 10 11139 9 20450 7897 7928
+private theorem run10_7897 : Checked 10 (38861^9-2) (20736^10) 7897 7928 :=
+  crt_batch 10 20736 9 38861 7897 7928
 
-private theorem run10_7928 : Checked 10 (20450^9-2) (11139^10) 7928 7961 :=
-  crt_batch 10 11139 9 20450 7928 7961
+private theorem run10_7928 : Checked 10 (38861^9-2) (20736^10) 7928 7961 :=
+  crt_batch 10 20736 9 38861 7928 7961
 
-private theorem run10_7961 : Checked 10 (20450^9-2) (11139^10) 7961 7994 :=
-  crt_batch 10 11139 9 20450 7961 7994
+private theorem run10_7961 : Checked 10 (38861^9-2) (20736^10) 7961 7994 :=
+  crt_batch 10 20736 9 38861 7961 7994
 
-private theorem run10_7994 : Checked 10 (20450^9-2) (11139^10) 7994 8024 :=
-  crt_batch 10 11139 9 20450 7994 8024
+private theorem run10_7994 : Checked 10 (38861^9-2) (20736^10) 7994 8024 :=
+  crt_batch 10 20736 9 38861 7994 8024
 
-private theorem run10_8024 : Checked 10 (20450^9-2) (11139^10) 8024 8058 :=
-  crt_batch 10 11139 9 20450 8024 8058
+private theorem run10_8024 : Checked 10 (38861^9-2) (20736^10) 8024 8058 :=
+  crt_batch 10 20736 9 38861 8024 8058
 
-private theorem run10_8058 : Checked 10 (20450^9-2) (11139^10) 8058 8090 :=
-  crt_batch 10 11139 9 20450 8058 8090
+private theorem run10_8058 : Checked 10 (38861^9-2) (20736^10) 8058 8090 :=
+  crt_batch 10 20736 9 38861 8058 8090
 
-private theorem run10_8090 : Checked 10 (20450^9-2) (11139^10) 8090 8124 :=
-  crt_batch 10 11139 9 20450 8090 8124
+private theorem run10_8090 : Checked 10 (38861^9-2) (20736^10) 8090 8124 :=
+  crt_batch 10 20736 9 38861 8090 8124
 
-private theorem run10_8124 : Checked 10 (20450^9-2) (11139^10) 8124 8160 :=
-  crt_batch 10 11139 9 20450 8124 8160
+private theorem run10_8124 : Checked 10 (38861^9-2) (20736^10) 8124 8160 :=
+  crt_batch 10 20736 9 38861 8124 8160
 
-private theorem run10_8160 : Checked 10 (20450^9-2) (11139^10) 8160 8192 :=
-  crt_batch 10 11139 9 20450 8160 8192
+private theorem run10_8160 : Checked 10 (38861^9-2) (20736^10) 8160 8192 :=
+  crt_batch 10 20736 9 38861 8160 8192
 
-private theorem run10_8192 : Checked 10 (20450^9-2) (11139^10) 8192 8226 :=
-  crt_batch 10 11139 9 20450 8192 8226
+private theorem run10_8192 : Checked 10 (38861^9-2) (20736^10) 8192 8226 :=
+  crt_batch 10 20736 9 38861 8192 8226
 
-private theorem run10_8226 : Checked 10 (20450^9-2) (11139^10) 8226 8256 :=
-  crt_batch 10 11139 9 20450 8226 8256
+private theorem run10_8226 : Checked 10 (38861^9-2) (20736^10) 8226 8256 :=
+  crt_batch 10 20736 9 38861 8226 8256
 
-private theorem run10_8256 : Checked 10 (20450^9-2) (11139^10) 8256 8292 :=
-  crt_batch 10 11139 9 20450 8256 8292
+private theorem run10_8256 : Checked 10 (38861^9-2) (20736^10) 8256 8292 :=
+  crt_batch 10 20736 9 38861 8256 8292
 
-private theorem run10_8292 : Checked 10 (20450^9-2) (11139^10) 8292 8322 :=
-  crt_batch 10 11139 9 20450 8292 8322
+private theorem run10_8292 : Checked 10 (38861^9-2) (20736^10) 8292 8322 :=
+  crt_batch 10 20736 9 38861 8292 8322
 
-private theorem run10_8322 : Checked 10 (20450^9-2) (11139^10) 8322 8360 :=
-  crt_batch 10 11139 9 20450 8322 8360
+private theorem run10_8322 : Checked 10 (38861^9-2) (20736^10) 8322 8360 :=
+  crt_batch 10 20736 9 38861 8322 8360
 
-private theorem run10_8360 : Checked 10 (20450^9-2) (11139^10) 8360 8390 :=
-  crt_batch 10 11139 9 20450 8360 8390
+private theorem run10_8360 : Checked 10 (38861^9-2) (20736^10) 8360 8390 :=
+  crt_batch 10 20736 9 38861 8360 8390
 
-private theorem run10_8390 : Checked 10 (20450^9-2) (11139^10) 8390 8426 :=
-  crt_batch 10 11139 9 20450 8390 8426
+private theorem run10_8390 : Checked 10 (38861^9-2) (20736^10) 8390 8426 :=
+  crt_batch 10 20736 9 38861 8390 8426
 
-private theorem run10_8426 : Checked 10 (20450^9-2) (11139^10) 8426 8454 :=
-  crt_batch 10 11139 9 20450 8426 8454
+private theorem run10_8426 : Checked 10 (38861^9-2) (20736^10) 8426 8454 :=
+  crt_batch 10 20736 9 38861 8426 8454
 
-private theorem run10_8454 : Checked 10 (20450^9-2) (11139^10) 8454 8488 :=
-  crt_batch 10 11139 9 20450 8454 8488
+private theorem run10_8454 : Checked 10 (38861^9-2) (20736^10) 8454 8488 :=
+  crt_batch 10 20736 9 38861 8454 8488
 
-private theorem run10_8488 : Checked 10 (20450^9-2) (11139^10) 8488 8522 :=
-  crt_batch 10 11139 9 20450 8488 8522
+private theorem run10_8488 : Checked 10 (38861^9-2) (20736^10) 8488 8522 :=
+  crt_batch 10 20736 9 38861 8488 8522
 
-private theorem run10_8522 : Checked 10 (20450^9-2) (11139^10) 8522 8550 :=
-  crt_batch 10 11139 9 20450 8522 8550
+private theorem run10_8522 : Checked 10 (38861^9-2) (20736^10) 8522 8550 :=
+  crt_batch 10 20736 9 38861 8522 8550
 
-private theorem run10_8550 : Checked 10 (20450^9-2) (11139^10) 8550 8584 :=
-  crt_batch 10 11139 9 20450 8550 8584
+private theorem run10_8550 : Checked 10 (38861^9-2) (20736^10) 8550 8584 :=
+  crt_batch 10 20736 9 38861 8550 8584
 
-private theorem run10_8584 : Checked 10 (20450^9-2) (11139^10) 8584 8616 :=
-  crt_batch 10 11139 9 20450 8584 8616
+private theorem run10_8584 : Checked 10 (38861^9-2) (20736^10) 8584 8616 :=
+  crt_batch 10 20736 9 38861 8584 8616
 
-private theorem run10_8616 : Checked 10 (20450^9-2) (11139^10) 8616 8644 :=
-  crt_batch 10 11139 9 20450 8616 8644
+private theorem run10_8616 : Checked 10 (38861^9-2) (20736^10) 8616 8644 :=
+  crt_batch 10 20736 9 38861 8616 8644
 
-private theorem run10_8644 : Checked 10 (20450^9-2) (11139^10) 8644 8674 :=
-  crt_batch 10 11139 9 20450 8644 8674
+private theorem run10_8644 : Checked 10 (38861^9-2) (20736^10) 8644 8674 :=
+  crt_batch 10 20736 9 38861 8644 8674
 
-private theorem run10_8674 : Checked 10 (20450^9-2) (11139^10) 8674 8706 :=
-  crt_batch 10 11139 9 20450 8674 8706
+private theorem run10_8674 : Checked 10 (38861^9-2) (20736^10) 8674 8706 :=
+  crt_batch 10 20736 9 38861 8674 8706
 
-private theorem run10_8706 : Checked 10 (20450^9-2) (11139^10) 8706 8736 :=
-  crt_batch 10 11139 9 20450 8706 8736
+private theorem run10_8706 : Checked 10 (38861^9-2) (20736^10) 8706 8736 :=
+  crt_batch 10 20736 9 38861 8706 8736
 
-private theorem run10_8736 : Checked 10 (20450^9-2) (11139^10) 8736 8768 :=
-  crt_batch 10 11139 9 20450 8736 8768
+private theorem run10_8736 : Checked 10 (38861^9-2) (20736^10) 8736 8768 :=
+  crt_batch 10 20736 9 38861 8736 8768
 
-private theorem run10_8768 : Checked 10 (20450^9-2) (11139^10) 8768 8798 :=
-  crt_batch 10 11139 9 20450 8768 8798
+private theorem run10_8768 : Checked 10 (38861^9-2) (20736^10) 8768 8798 :=
+  crt_batch 10 20736 9 38861 8768 8798
 
-private theorem run10_8798 : Checked 10 (20450^9-2) (11139^10) 8798 8832 :=
-  crt_batch 10 11139 9 20450 8798 8832
+private theorem run10_8798 : Checked 10 (38861^9-2) (20736^10) 8798 8832 :=
+  crt_batch 10 20736 9 38861 8798 8832
 
-private theorem run10_8832 : Checked 10 (20450^9-2) (11139^10) 8832 8856 :=
-  crt_batch 10 11139 9 20450 8832 8856
+private theorem run10_8832 : Checked 10 (38861^9-2) (20736^10) 8832 8856 :=
+  crt_batch 10 20736 9 38861 8832 8856
 
-private theorem run10_8856 : Checked 10 (20450^9-2) (11139^10) 8856 8891 :=
-  crt_batch 10 11139 9 20450 8856 8891
+private theorem run10_8856 : Checked 10 (38861^9-2) (20736^10) 8856 8891 :=
+  crt_batch 10 20736 9 38861 8856 8891
 
-private theorem run10_8891 : Checked 10 (20450^9-2) (11139^10) 8891 8926 :=
-  crt_batch 10 11139 9 20450 8891 8926
+private theorem run10_8891 : Checked 10 (38861^9-2) (20736^10) 8891 8926 :=
+  crt_batch 10 20736 9 38861 8891 8926
 
-private theorem run10_8926 : Checked 10 (20450^9-2) (11139^10) 8926 8960 :=
-  crt_batch 10 11139 9 20450 8926 8960
+private theorem run10_8926 : Checked 10 (38861^9-2) (20736^10) 8926 8960 :=
+  crt_batch 10 20736 9 38861 8926 8960
 
-private theorem run10_8960 : Checked 10 (20450^9-2) (11139^10) 8960 8990 :=
-  crt_batch 10 11139 9 20450 8960 8990
+private theorem run10_8960 : Checked 10 (38861^9-2) (20736^10) 8960 8990 :=
+  crt_batch 10 20736 9 38861 8960 8990
 
-private theorem run10_8990 : Checked 10 (20450^9-2) (11139^10) 8990 9018 :=
-  crt_batch 10 11139 9 20450 8990 9018
+private theorem run10_8990 : Checked 10 (38861^9-2) (20736^10) 8990 9018 :=
+  crt_batch 10 20736 9 38861 8990 9018
 
-private theorem run10_9018 : Checked 10 (20450^9-2) (11139^10) 9018 9049 :=
-  crt_batch 10 11139 9 20450 9018 9049
+private theorem run10_9018 : Checked 10 (38861^9-2) (20736^10) 9018 9049 :=
+  crt_batch 10 20736 9 38861 9018 9049
 
-private theorem run10_9049 : Checked 10 (20450^9-2) (11139^10) 9049 9080 :=
-  crt_batch 10 11139 9 20450 9049 9080
+private theorem run10_9049 : Checked 10 (38861^9-2) (20736^10) 9049 9080 :=
+  crt_batch 10 20736 9 38861 9049 9080
 
-private theorem run10_9080 : Checked 10 (20450^9-2) (11139^10) 9080 9114 :=
-  crt_batch 10 11139 9 20450 9080 9114
+private theorem run10_9080 : Checked 10 (38861^9-2) (20736^10) 9080 9114 :=
+  crt_batch 10 20736 9 38861 9080 9114
 
-private theorem run10_9114 : Checked 10 (20450^9-2) (11139^10) 9114 9146 :=
-  crt_batch 10 11139 9 20450 9114 9146
+private theorem run10_9114 : Checked 10 (38861^9-2) (20736^10) 9114 9146 :=
+  crt_batch 10 20736 9 38861 9114 9146
 
-private theorem run10_9146 : Checked 10 (20450^9-2) (11139^10) 9146 9174 :=
-  crt_batch 10 11139 9 20450 9146 9174
+private theorem run10_9146 : Checked 10 (38861^9-2) (20736^10) 9146 9174 :=
+  crt_batch 10 20736 9 38861 9146 9174
 
-private theorem run10_9174 : Checked 10 (20450^9-2) (11139^10) 9174 9204 :=
-  crt_batch 10 11139 9 20450 9174 9204
+private theorem run10_9174 : Checked 10 (38861^9-2) (20736^10) 9174 9204 :=
+  crt_batch 10 20736 9 38861 9174 9204
 
-private theorem run10_9204 : Checked 10 (20450^9-2) (11139^10) 9204 9240 :=
-  crt_batch 10 11139 9 20450 9204 9240
+private theorem run10_9204 : Checked 10 (38861^9-2) (20736^10) 9204 9240 :=
+  crt_batch 10 20736 9 38861 9204 9240
 
-private theorem run10_9240 : Checked 10 (20450^9-2) (11139^10) 9240 9272 :=
-  crt_batch 10 11139 9 20450 9240 9272
+private theorem run10_9240 : Checked 10 (38861^9-2) (20736^10) 9240 9272 :=
+  crt_batch 10 20736 9 38861 9240 9272
 
-private theorem run10_9272 : Checked 10 (20450^9-2) (11139^10) 9272 9302 :=
-  crt_batch 10 11139 9 20450 9272 9302
+private theorem run10_9272 : Checked 10 (38861^9-2) (20736^10) 9272 9302 :=
+  crt_batch 10 20736 9 38861 9272 9302
 
-private theorem run10_9302 : Checked 10 (20450^9-2) (11139^10) 9302 9336 :=
-  crt_batch 10 11139 9 20450 9302 9336
+private theorem run10_9302 : Checked 10 (38861^9-2) (20736^10) 9302 9336 :=
+  crt_batch 10 20736 9 38861 9302 9336
 
-private theorem run10_9336 : Checked 10 (20450^9-2) (11139^10) 9336 9367 :=
-  crt_batch 10 11139 9 20450 9336 9367
+private theorem run10_9336 : Checked 10 (38861^9-2) (20736^10) 9336 9367 :=
+  crt_batch 10 20736 9 38861 9336 9367
 
-private theorem run10_9367 : Checked 10 (20450^9-2) (11139^10) 9367 9392 :=
-  crt_batch 10 11139 9 20450 9367 9392
+private theorem run10_9367 : Checked 10 (38861^9-2) (20736^10) 9367 9392 :=
+  crt_batch 10 20736 9 38861 9367 9392
 
-private theorem run10_9392 : Checked 10 (20450^9-2) (11139^10) 9392 9422 :=
-  crt_batch 10 11139 9 20450 9392 9422
+private theorem run10_9392 : Checked 10 (38861^9-2) (20736^10) 9392 9422 :=
+  crt_batch 10 20736 9 38861 9392 9422
 
-private theorem run10_9422 : Checked 10 (20450^9-2) (11139^10) 9422 9454 :=
-  crt_batch 10 11139 9 20450 9422 9454
+private theorem run10_9422 : Checked 10 (38861^9-2) (20736^10) 9422 9454 :=
+  crt_batch 10 20736 9 38861 9422 9454
 
-private theorem run10_9454 : Checked 10 (20450^9-2) (11139^10) 9454 9484 :=
-  crt_batch 10 11139 9 20450 9454 9484
+private theorem run10_9454 : Checked 10 (38861^9-2) (20736^10) 9454 9484 :=
+  crt_batch 10 20736 9 38861 9454 9484
 
-private theorem run10_9484 : Checked 10 (20450^9-2) (11139^10) 9484 9514 :=
-  crt_batch 10 11139 9 20450 9484 9514
+private theorem run10_9484 : Checked 10 (38861^9-2) (20736^10) 9484 9514 :=
+  crt_batch 10 20736 9 38861 9484 9514
 
-private theorem run10_9514 : Checked 10 (20450^9-2) (11139^10) 9514 9546 :=
-  crt_batch 10 11139 9 20450 9514 9546
+private theorem run10_9514 : Checked 10 (38861^9-2) (20736^10) 9514 9546 :=
+  crt_batch 10 20736 9 38861 9514 9546
 
-private theorem run10_9546 : Checked 10 (20450^9-2) (11139^10) 9546 9578 :=
-  crt_batch 10 11139 9 20450 9546 9578
+private theorem run10_9546 : Checked 10 (38861^9-2) (20736^10) 9546 9578 :=
+  crt_batch 10 20736 9 38861 9546 9578
 
-private theorem run10_9578 : Checked 10 (20450^9-2) (11139^10) 9578 9610 :=
-  crt_batch 10 11139 9 20450 9578 9610
+private theorem run10_9578 : Checked 10 (38861^9-2) (20736^10) 9578 9610 :=
+  crt_batch 10 20736 9 38861 9578 9610
 
-private theorem run10_9610 : Checked 10 (20450^9-2) (11139^10) 9610 9638 :=
-  crt_batch 10 11139 9 20450 9610 9638
+private theorem run10_9610 : Checked 10 (38861^9-2) (20736^10) 9610 9638 :=
+  crt_batch 10 20736 9 38861 9610 9638
 
-private theorem run10_9638 : Checked 10 (20450^9-2) (11139^10) 9638 9676 :=
-  crt_batch 10 11139 9 20450 9638 9676
+private theorem run10_9638 : Checked 10 (38861^9-2) (20736^10) 9638 9676 :=
+  crt_batch 10 20736 9 38861 9638 9676
 
-private theorem run10_9676 : Checked 10 (20450^9-2) (11139^10) 9676 9703 :=
-  crt_batch 10 11139 9 20450 9676 9703
+private theorem run10_9676 : Checked 10 (38861^9-2) (20736^10) 9676 9703 :=
+  crt_batch 10 20736 9 38861 9676 9703
 
-private theorem run10_9703 : Checked 10 (20450^9-2) (11139^10) 9703 9734 :=
-  crt_batch 10 11139 9 20450 9703 9734
+private theorem run10_9703 : Checked 10 (38861^9-2) (20736^10) 9703 9734 :=
+  crt_batch 10 20736 9 38861 9703 9734
 
-private theorem run10_9734 : Checked 10 (20450^9-2) (11139^10) 9734 9766 :=
-  crt_batch 10 11139 9 20450 9734 9766
+private theorem run10_9734 : Checked 10 (38861^9-2) (20736^10) 9734 9766 :=
+  crt_batch 10 20736 9 38861 9734 9766
 
-private theorem run10_9766 : Checked 10 (20450^9-2) (11139^10) 9766 9796 :=
-  crt_batch 10 11139 9 20450 9766 9796
+private theorem run10_9766 : Checked 10 (38861^9-2) (20736^10) 9766 9796 :=
+  crt_batch 10 20736 9 38861 9766 9796
 
-private theorem run10_9796 : Checked 10 (20450^9-2) (11139^10) 9796 9824 :=
-  crt_batch 10 11139 9 20450 9796 9824
+private theorem run10_9796 : Checked 10 (38861^9-2) (20736^10) 9796 9824 :=
+  crt_batch 10 20736 9 38861 9796 9824
 
-private theorem run10_9824 : Checked 10 (20450^9-2) (11139^10) 9824 9854 :=
-  crt_batch 10 11139 9 20450 9824 9854
+private theorem run10_9824 : Checked 10 (38861^9-2) (20736^10) 9824 9854 :=
+  crt_batch 10 20736 9 38861 9824 9854
 
-private theorem run10_9854 : Checked 10 (20450^9-2) (11139^10) 9854 9882 :=
-  crt_batch 10 11139 9 20450 9854 9882
+private theorem run10_9854 : Checked 10 (38861^9-2) (20736^10) 9854 9882 :=
+  crt_batch 10 20736 9 38861 9854 9882
 
-private theorem run10_9882 : Checked 10 (20450^9-2) (11139^10) 9882 9913 :=
-  crt_batch 10 11139 9 20450 9882 9913
+private theorem run10_9882 : Checked 10 (38861^9-2) (20736^10) 9882 9913 :=
+  crt_batch 10 20736 9 38861 9882 9913
 
-private theorem run10_9913 : Checked 10 (20450^9-2) (11139^10) 9913 9942 :=
-  crt_batch 10 11139 9 20450 9913 9942
+private theorem run10_9913 : Checked 10 (38861^9-2) (20736^10) 9913 9942 :=
+  crt_batch 10 20736 9 38861 9913 9942
 
-private theorem run10_9942 : Checked 10 (20450^9-2) (11139^10) 9942 9974 :=
-  crt_batch 10 11139 9 20450 9942 9974
+private theorem run10_9942 : Checked 10 (38861^9-2) (20736^10) 9942 9974 :=
+  crt_batch 10 20736 9 38861 9942 9974
 
-private theorem run10_9974 : Checked 10 (20450^9-2) (11139^10) 9974 10006 :=
-  crt_batch 10 11139 9 20450 9974 10006
+private theorem run10_9974 : Checked 10 (38861^9-2) (20736^10) 9974 10006 :=
+  crt_batch 10 20736 9 38861 9974 10006
 
-private theorem run10_10006 : Checked 10 (20450^9-2) (11139^10) 10006 10034 :=
-  crt_batch 10 11139 9 20450 10006 10034
+private theorem run10_10006 : Checked 10 (38861^9-2) (20736^10) 10006 10034 :=
+  crt_batch 10 20736 9 38861 10006 10034
 
-private theorem run10_10034 : Checked 10 (20450^9-2) (11139^10) 10034 10066 :=
-  crt_batch 10 11139 9 20450 10034 10066
+private theorem run10_10034 : Checked 10 (38861^9-2) (20736^10) 10034 10066 :=
+  crt_batch 10 20736 9 38861 10034 10066
 
-private theorem run10_10066 : Checked 10 (20450^9-2) (11139^10) 10066 10098 :=
-  crt_batch 10 11139 9 20450 10066 10098
+private theorem run10_10066 : Checked 10 (38861^9-2) (20736^10) 10066 10098 :=
+  crt_batch 10 20736 9 38861 10066 10098
 
-private theorem run10_10098 : Checked 10 (20450^9-2) (11139^10) 10098 10124 :=
-  crt_batch 10 11139 9 20450 10098 10124
+private theorem run10_10098 : Checked 10 (38861^9-2) (20736^10) 10098 10124 :=
+  crt_batch 10 20736 9 38861 10098 10124
 
-private theorem run10_10124 : Checked 10 (20450^9-2) (11139^10) 10124 10152 :=
-  crt_batch 10 11139 9 20450 10124 10152
+private theorem run10_10124 : Checked 10 (38861^9-2) (20736^10) 10124 10152 :=
+  crt_batch 10 20736 9 38861 10124 10152
 
-private theorem run10_10152 : Checked 10 (20450^9-2) (11139^10) 10152 10182 :=
-  crt_batch 10 11139 9 20450 10152 10182
+private theorem run10_10152 : Checked 10 (38861^9-2) (20736^10) 10152 10182 :=
+  crt_batch 10 20736 9 38861 10152 10182
 
-private theorem run10_10182 : Checked 10 (20450^9-2) (11139^10) 10182 10212 :=
-  crt_batch 10 11139 9 20450 10182 10212
+private theorem run10_10182 : Checked 10 (38861^9-2) (20736^10) 10182 10212 :=
+  crt_batch 10 20736 9 38861 10182 10212
 
-private theorem run10_10212 : Checked 10 (20450^9-2) (11139^10) 10212 10246 :=
-  crt_batch 10 11139 9 20450 10212 10246
+private theorem run10_10212 : Checked 10 (38861^9-2) (20736^10) 10212 10246 :=
+  crt_batch 10 20736 9 38861 10212 10246
 
-private theorem run10_10246 : Checked 10 (20450^9-2) (11139^10) 10246 10272 :=
-  crt_batch 10 11139 9 20450 10246 10272
+private theorem run10_10246 : Checked 10 (38861^9-2) (20736^10) 10246 10272 :=
+  crt_batch 10 20736 9 38861 10246 10272
 
-private theorem run10_10272 : Checked 10 (20450^9-2) (11139^10) 10272 10303 :=
-  crt_batch 10 11139 9 20450 10272 10303
+private theorem run10_10272 : Checked 10 (38861^9-2) (20736^10) 10272 10303 :=
+  crt_batch 10 20736 9 38861 10272 10303
 
-private theorem run10_10303 : Checked 10 (20450^9-2) (11139^10) 10303 10334 :=
-  crt_batch 10 11139 9 20450 10303 10334
+private theorem run10_10303 : Checked 10 (38861^9-2) (20736^10) 10303 10334 :=
+  crt_batch 10 20736 9 38861 10303 10334
 
-private theorem run10_10334 : Checked 10 (20450^9-2) (11139^10) 10334 10362 :=
-  crt_batch 10 11139 9 20450 10334 10362
+private theorem run10_10334 : Checked 10 (38861^9-2) (20736^10) 10334 10362 :=
+  crt_batch 10 20736 9 38861 10334 10362
 
-private theorem run10_10362 : Checked 10 (20450^9-2) (11139^10) 10362 10392 :=
-  crt_batch 10 11139 9 20450 10362 10392
+private theorem run10_10362 : Checked 10 (38861^9-2) (20736^10) 10362 10392 :=
+  crt_batch 10 20736 9 38861 10362 10392
 
-private theorem run10_10392 : Checked 10 (20450^9-2) (11139^10) 10392 10428 :=
-  crt_batch 10 11139 9 20450 10392 10428
+private theorem run10_10392 : Checked 10 (38861^9-2) (20736^10) 10392 10428 :=
+  crt_batch 10 20736 9 38861 10392 10428
 
-private theorem run10_10428 : Checked 10 (20450^9-2) (11139^10) 10428 10456 :=
-  crt_batch 10 11139 9 20450 10428 10456
+private theorem run10_10428 : Checked 10 (38861^9-2) (20736^10) 10428 10456 :=
+  crt_batch 10 20736 9 38861 10428 10456
 
-private theorem run10_10456 : Checked 10 (20450^9-2) (11139^10) 10456 10482 :=
-  crt_batch 10 11139 9 20450 10456 10482
+private theorem run10_10456 : Checked 10 (38861^9-2) (20736^10) 10456 10482 :=
+  crt_batch 10 20736 9 38861 10456 10482
 
-private theorem run10_10482 : Checked 10 (20450^9-2) (11139^10) 10482 10514 :=
-  crt_batch 10 11139 9 20450 10482 10514
+private theorem run10_10482 : Checked 10 (38861^9-2) (20736^10) 10482 10514 :=
+  crt_batch 10 20736 9 38861 10482 10514
 
-private theorem run10_10514 : Checked 10 (20450^9-2) (11139^10) 10514 10544 :=
-  crt_batch 10 11139 9 20450 10514 10544
+private theorem run10_10514 : Checked 10 (38861^9-2) (20736^10) 10514 10544 :=
+  crt_batch 10 20736 9 38861 10514 10544
 
-private theorem run10_10544 : Checked 10 (20450^9-2) (11139^10) 10544 10572 :=
-  crt_batch 10 11139 9 20450 10544 10572
+private theorem run10_10544 : Checked 10 (38861^9-2) (20736^10) 10544 10572 :=
+  crt_batch 10 20736 9 38861 10544 10572
 
-private theorem run10_10572 : Checked 10 (20450^9-2) (11139^10) 10572 10602 :=
-  crt_batch 10 11139 9 20450 10572 10602
+private theorem run10_10572 : Checked 10 (38861^9-2) (20736^10) 10572 10602 :=
+  crt_batch 10 20736 9 38861 10572 10602
 
-private theorem run10_10602 : Checked 10 (20450^9-2) (11139^10) 10602 10628 :=
-  crt_batch 10 11139 9 20450 10602 10628
+private theorem run10_10602 : Checked 10 (38861^9-2) (20736^10) 10602 10628 :=
+  crt_batch 10 20736 9 38861 10602 10628
 
-private theorem run10_10628 : Checked 10 (20450^9-2) (11139^10) 10628 10661 :=
-  crt_batch 10 11139 9 20450 10628 10661
+private theorem run10_10628 : Checked 10 (38861^9-2) (20736^10) 10628 10661 :=
+  crt_batch 10 20736 9 38861 10628 10661
 
-private theorem run10_10661 : Checked 10 (20450^9-2) (11139^10) 10661 10692 :=
-  crt_batch 10 11139 9 20450 10661 10692
+private theorem run10_10661 : Checked 10 (38861^9-2) (20736^10) 10661 10692 :=
+  crt_batch 10 20736 9 38861 10661 10692
 
-private theorem run10_10692 : Checked 10 (20450^9-2) (11139^10) 10692 10724 :=
-  crt_batch 10 11139 9 20450 10692 10724
+private theorem run10_10692 : Checked 10 (38861^9-2) (20736^10) 10692 10724 :=
+  crt_batch 10 20736 9 38861 10692 10724
 
-private theorem run10_10724 : Checked 10 (20450^9-2) (11139^10) 10724 10754 :=
-  crt_batch 10 11139 9 20450 10724 10754
+private theorem run10_10724 : Checked 10 (38861^9-2) (20736^10) 10724 10754 :=
+  crt_batch 10 20736 9 38861 10724 10754
 
-private theorem run10_10754 : Checked 10 (20450^9-2) (11139^10) 10754 10788 :=
-  crt_batch 10 11139 9 20450 10754 10788
+private theorem run10_10754 : Checked 10 (38861^9-2) (20736^10) 10754 10788 :=
+  crt_batch 10 20736 9 38861 10754 10788
 
-private theorem run10_10788 : Checked 10 (20450^9-2) (11139^10) 10788 10816 :=
-  crt_batch 10 11139 9 20450 10788 10816
+private theorem run10_10788 : Checked 10 (38861^9-2) (20736^10) 10788 10816 :=
+  crt_batch 10 20736 9 38861 10788 10816
 
-private theorem run10_10816 : Checked 10 (20450^9-2) (11139^10) 10816 10848 :=
-  crt_batch 10 11139 9 20450 10816 10848
+private theorem run10_10816 : Checked 10 (38861^9-2) (20736^10) 10816 10848 :=
+  crt_batch 10 20736 9 38861 10816 10848
 
-private theorem run10_10848 : Checked 10 (20450^9-2) (11139^10) 10848 10874 :=
-  crt_batch 10 11139 9 20450 10848 10874
+private theorem run10_10848 : Checked 10 (38861^9-2) (20736^10) 10848 10874 :=
+  crt_batch 10 20736 9 38861 10848 10874
 
-private theorem run10_10874 : Checked 10 (20450^9-2) (11139^10) 10874 10904 :=
-  crt_batch 10 11139 9 20450 10874 10904
+private theorem run10_10874 : Checked 10 (38861^9-2) (20736^10) 10874 10904 :=
+  crt_batch 10 20736 9 38861 10874 10904
 
-private theorem run10_10904 : Checked 10 (20450^9-2) (11139^10) 10904 10938 :=
-  crt_batch 10 11139 9 20450 10904 10938
+private theorem run10_10904 : Checked 10 (38861^9-2) (20736^10) 10904 10938 :=
+  crt_batch 10 20736 9 38861 10904 10938
 
-private theorem run10_10938 : Checked 10 (20450^9-2) (11139^10) 10938 10963 :=
-  crt_batch 10 11139 9 20450 10938 10963
+private theorem run10_10938 : Checked 10 (38861^9-2) (20736^10) 10938 10963 :=
+  crt_batch 10 20736 9 38861 10938 10963
 
-private theorem run10_10963 : Checked 10 (20450^9-2) (11139^10) 10963 10992 :=
-  crt_batch 10 11139 9 20450 10963 10992
+private theorem run10_10963 : Checked 10 (38861^9-2) (20736^10) 10963 10992 :=
+  crt_batch 10 20736 9 38861 10963 10992
 
-private theorem run10_10992 : Checked 10 (20450^9-2) (11139^10) 10992 11022 :=
-  crt_batch 10 11139 9 20450 10992 11022
+private theorem run10_10992 : Checked 10 (38861^9-2) (20736^10) 10992 11022 :=
+  crt_batch 10 20736 9 38861 10992 11022
 
-private theorem run10_11022 : Checked 10 (20450^9-2) (11139^10) 11022 11050 :=
-  crt_batch 10 11139 9 20450 11022 11050
+private theorem run10_11022 : Checked 10 (38861^9-2) (20736^10) 11022 11050 :=
+  crt_batch 10 20736 9 38861 11022 11050
 
-private theorem run10_11050 : Checked 10 (20450^9-2) (11139^10) 11050 11072 :=
-  crt_batch 10 11139 9 20450 11050 11072
+private theorem run10_11050 : Checked 10 (38861^9-2) (20736^10) 11050 11072 :=
+  crt_batch 10 20736 9 38861 11050 11072
 
-private theorem run10_11072 : Checked 10 (20450^9-2) (11139^10) 11072 11110 :=
-  crt_batch 10 11139 9 20450 11072 11110
+private theorem run10_11072 : Checked 10 (38861^9-2) (20736^10) 11072 11110 :=
+  crt_batch 10 20736 9 38861 11072 11110
 
-private theorem run10_11110 : Checked 10 (20450^9-2) (11139^10) 11110 11135 :=
-  crt_batch 10 11139 9 20450 11110 11135
+private theorem run10_11110 : Checked 10 (38861^9-2) (20736^10) 11110 11135 :=
+  crt_batch 10 20736 9 38861 11110 11135
 
-private theorem run10_11135 : Checked 10 (20450^9-2) (11139^10) 11135 11140 :=
-  crt_batch 10 11139 9 20450 11135 11140
+private theorem run10_11135 : Checked 10 (38861^9-2) (20736^10) 11135 11166 :=
+  crt_batch 10 20736 9 38861 11135 11166
 
-public theorem page10_7352 : Checked 10 (20450^9-2) (11139^10) 7352 11140 :=
-  (join (join (join (join (join (join run10_7352
-    (join run10_7388
-    run10_7426))
-    (join (join run10_7460
-    run10_7494)
-    (join run10_7528
-    run10_7562)))
-    (join (join (join run10_7591
-    run10_7628)
-    (join run10_7664
-    run10_7698))
-    (join (join run10_7732
-    run10_7756)
+private theorem run10_11166 : Checked 10 (38861^9-2) (20736^10) 11166 11194 :=
+  crt_batch 10 20736 9 38861 11166 11194
+
+private theorem run10_11194 : Checked 10 (38861^9-2) (20736^10) 11194 11230 :=
+  crt_batch 10 20736 9 38861 11194 11230
+
+private theorem run10_11230 : Checked 10 (38861^9-2) (20736^10) 11230 11258 :=
+  crt_batch 10 20736 9 38861 11230 11258
+
+private theorem run10_11258 : Checked 10 (38861^9-2) (20736^10) 11258 11288 :=
+  crt_batch 10 20736 9 38861 11258 11288
+
+private theorem run10_11288 : Checked 10 (38861^9-2) (20736^10) 11288 11312 :=
+  crt_batch 10 20736 9 38861 11288 11312
+
+private theorem run10_11312 : Checked 10 (38861^9-2) (20736^10) 11312 11344 :=
+  crt_batch 10 20736 9 38861 11312 11344
+
+private theorem run10_11344 : Checked 10 (38861^9-2) (20736^10) 11344 11374 :=
+  crt_batch 10 20736 9 38861 11344 11374
+
+private theorem run10_11374 : Checked 10 (38861^9-2) (20736^10) 11374 11400 :=
+  crt_batch 10 20736 9 38861 11374 11400
+
+private theorem run10_11400 : Checked 10 (38861^9-2) (20736^10) 11400 11432 :=
+  crt_batch 10 20736 9 38861 11400 11432
+
+private theorem run10_11432 : Checked 10 (38861^9-2) (20736^10) 11432 11462 :=
+  crt_batch 10 20736 9 38861 11432 11462
+
+private theorem run10_11462 : Checked 10 (38861^9-2) (20736^10) 11462 11492 :=
+  crt_batch 10 20736 9 38861 11462 11492
+
+private theorem run10_11492 : Checked 10 (38861^9-2) (20736^10) 11492 11521 :=
+  crt_batch 10 20736 9 38861 11492 11521
+
+private theorem run10_11521 : Checked 10 (38861^9-2) (20736^10) 11521 11551 :=
+  crt_batch 10 20736 9 38861 11521 11551
+
+private theorem run10_11551 : Checked 10 (38861^9-2) (20736^10) 11551 11580 :=
+  crt_batch 10 20736 9 38861 11551 11580
+
+private theorem run10_11580 : Checked 10 (38861^9-2) (20736^10) 11580 11608 :=
+  crt_batch 10 20736 9 38861 11580 11608
+
+private theorem run10_11608 : Checked 10 (38861^9-2) (20736^10) 11608 11634 :=
+  crt_batch 10 20736 9 38861 11608 11634
+
+private theorem run10_11634 : Checked 10 (38861^9-2) (20736^10) 11634 11660 :=
+  crt_batch 10 20736 9 38861 11634 11660
+
+private theorem run10_11660 : Checked 10 (38861^9-2) (20736^10) 11660 11690 :=
+  crt_batch 10 20736 9 38861 11660 11690
+
+private theorem run10_11690 : Checked 10 (38861^9-2) (20736^10) 11690 11720 :=
+  crt_batch 10 20736 9 38861 11690 11720
+
+private theorem run10_11720 : Checked 10 (38861^9-2) (20736^10) 11720 11750 :=
+  crt_batch 10 20736 9 38861 11720 11750
+
+private theorem run10_11750 : Checked 10 (38861^9-2) (20736^10) 11750 11782 :=
+  crt_batch 10 20736 9 38861 11750 11782
+
+private theorem run10_11782 : Checked 10 (38861^9-2) (20736^10) 11782 11810 :=
+  crt_batch 10 20736 9 38861 11782 11810
+
+private theorem run10_11810 : Checked 10 (38861^9-2) (20736^10) 11810 11834 :=
+  crt_batch 10 20736 9 38861 11810 11834
+
+private theorem run10_11834 : Checked 10 (38861^9-2) (20736^10) 11834 11866 :=
+  crt_batch 10 20736 9 38861 11834 11866
+
+private theorem run10_11866 : Checked 10 (38861^9-2) (20736^10) 11866 11897 :=
+  crt_batch 10 20736 9 38861 11866 11897
+
+private theorem run10_11897 : Checked 10 (38861^9-2) (20736^10) 11897 11924 :=
+  crt_batch 10 20736 9 38861 11897 11924
+
+private theorem run10_11924 : Checked 10 (38861^9-2) (20736^10) 11924 11942 :=
+  crt_batch 10 20736 9 38861 11924 11942
+
+private theorem run10_11942 : Checked 10 (38861^9-2) (20736^10) 11942 11972 :=
+  crt_batch 10 20736 9 38861 11942 11972
+
+private theorem run10_11972 : Checked 10 (38861^9-2) (20736^10) 11972 12007 :=
+  crt_batch 10 20736 9 38861 11972 12007
+
+private theorem run10_12007 : Checked 10 (38861^9-2) (20736^10) 12007 12032 :=
+  crt_batch 10 20736 9 38861 12007 12032
+
+private theorem run10_12032 : Checked 10 (38861^9-2) (20736^10) 12032 12060 :=
+  crt_batch 10 20736 9 38861 12032 12060
+
+private theorem run10_12060 : Checked 10 (38861^9-2) (20736^10) 12060 12091 :=
+  crt_batch 10 20736 9 38861 12060 12091
+
+private theorem run10_12091 : Checked 10 (38861^9-2) (20736^10) 12091 12114 :=
+  crt_batch 10 20736 9 38861 12091 12114
+
+private theorem run10_12114 : Checked 10 (38861^9-2) (20736^10) 12114 12144 :=
+  crt_batch 10 20736 9 38861 12114 12144
+
+private theorem run10_12144 : Checked 10 (38861^9-2) (20736^10) 12144 12168 :=
+  crt_batch 10 20736 9 38861 12144 12168
+
+private theorem run10_12168 : Checked 10 (38861^9-2) (20736^10) 12168 12198 :=
+  crt_batch 10 20736 9 38861 12168 12198
+
+private theorem run10_12198 : Checked 10 (38861^9-2) (20736^10) 12198 12228 :=
+  crt_batch 10 20736 9 38861 12198 12228
+
+private theorem run10_12228 : Checked 10 (38861^9-2) (20736^10) 12228 12256 :=
+  crt_batch 10 20736 9 38861 12228 12256
+
+public theorem page10_7352 : Checked 10 (38861^9-2) (20736^10) 7352 12256 :=
+  (join (join (join (join (join (join (join run10_7352
+    run10_7388)
+    (join run10_7426
+    (join run10_7460
+    run10_7494)))
+    (join (join run10_7528
+    run10_7562)
+    (join run10_7591
+    (join run10_7628
+    run10_7664))))
+    (join (join (join run10_7698
+    run10_7732)
+    (join run10_7756
     (join run10_7792
-    run10_7827))))
-    (join (join (join run10_7860
-    (join run10_7897
-    run10_7928))
-    (join (join run10_7961
-    run10_7994)
-    (join run10_8024
-    run10_8058)))
-    (join (join (join run10_8090
-    run10_8124)
-    (join run10_8160
-    run10_8192))
-    (join (join run10_8226
-    run10_8256)
+    run10_7827)))
+    (join (join run10_7860
+    run10_7897)
+    (join run10_7928
+    (join run10_7961
+    run10_7994)))))
+    (join (join (join (join run10_8024
+    run10_8058)
+    (join run10_8090
+    (join run10_8124
+    run10_8160)))
+    (join (join run10_8192
+    run10_8226)
+    (join run10_8256
     (join run10_8292
-    run10_8322)))))
-    (join (join (join (join run10_8360
-    (join run10_8390
-    run10_8426))
-    (join (join run10_8454
-    run10_8488)
-    (join run10_8522
-    run10_8550)))
-    (join (join (join run10_8584
-    run10_8616)
-    (join run10_8644
-    run10_8674))
-    (join (join run10_8706
-    run10_8736)
+    run10_8322))))
+    (join (join (join run10_8360
+    run10_8390)
+    (join run10_8426
+    (join run10_8454
+    run10_8488)))
+    (join (join run10_8522
+    run10_8550)
+    (join run10_8584
+    (join run10_8616
+    run10_8644))))))
+    (join (join (join (join (join run10_8674
+    run10_8706)
+    (join run10_8736
     (join run10_8768
-    run10_8798))))
-    (join (join (join (join run10_8832
+    run10_8798)))
+    (join (join run10_8832
     run10_8856)
     (join run10_8891
-    run10_8926))
-    (join (join run10_8960
-    run10_8990)
-    (join run10_9018
-    run10_9049)))
-    (join (join (join run10_9080
-    run10_9114)
-    (join run10_9146
-    run10_9174))
-    (join (join run10_9204
-    run10_9240)
-    (join run10_9272
-    run10_9302))))))
-    (join (join (join (join (join run10_9336
+    (join run10_8926
+    run10_8960))))
+    (join (join (join run10_8990
+    run10_9018)
+    (join run10_9049
+    (join run10_9080
+    run10_9114)))
+    (join (join run10_9146
+    run10_9174)
+    (join run10_9204
+    (join run10_9240
+    run10_9272)))))
+    (join (join (join (join run10_9302
+    run10_9336)
     (join run10_9367
-    run10_9392))
-    (join (join run10_9422
-    run10_9454)
-    (join run10_9484
-    run10_9514)))
-    (join (join (join run10_9546
-    run10_9578)
-    (join run10_9610
-    run10_9638))
-    (join (join run10_9676
-    run10_9703)
-    (join run10_9734
-    run10_9766))))
-    (join (join (join run10_9796
+    (join run10_9392
+    run10_9422)))
+    (join (join run10_9454
+    run10_9484)
+    (join run10_9514
+    (join run10_9546
+    run10_9578))))
+    (join (join (join run10_9610
+    run10_9638)
+    (join run10_9676
+    (join run10_9703
+    run10_9734)))
+    (join (join run10_9766
+    run10_9796)
     (join run10_9824
-    run10_9854))
-    (join (join run10_9882
-    run10_9913)
-    (join run10_9942
-    run10_9974)))
-    (join (join (join run10_10006
-    run10_10034)
-    (join run10_10066
-    run10_10098))
-    (join (join run10_10124
-    run10_10152)
-    (join run10_10182
-    run10_10212)))))
-    (join (join (join (join run10_10246
+    (join run10_9854
+    run10_9882)))))))
+    (join (join (join (join (join (join run10_9913
+    run10_9942)
+    (join run10_9974
+    (join run10_10006
+    run10_10034)))
+    (join (join run10_10066
+    run10_10098)
+    (join run10_10124
+    (join run10_10152
+    run10_10182))))
+    (join (join (join run10_10212
+    run10_10246)
     (join run10_10272
-    run10_10303))
-    (join (join run10_10334
-    run10_10362)
-    (join run10_10392
-    run10_10428)))
-    (join (join (join run10_10456
-    run10_10482)
-    (join run10_10514
-    run10_10544))
-    (join (join run10_10572
-    run10_10602)
-    (join run10_10628
-    run10_10661))))
-    (join (join (join (join run10_10692
-    run10_10724)
+    (join run10_10303
+    run10_10334)))
+    (join (join run10_10362
+    run10_10392)
+    (join run10_10428
+    (join run10_10456
+    run10_10482)))))
+    (join (join (join (join run10_10514
+    run10_10544)
+    (join run10_10572
+    (join run10_10602
+    run10_10628)))
+    (join (join run10_10661
+    run10_10692)
+    (join run10_10724
     (join run10_10754
-    run10_10788))
-    (join (join run10_10816
+    run10_10788))))
+    (join (join (join run10_10816
     run10_10848)
     (join run10_10874
-    run10_10904)))
-    (join (join (join run10_10938
-    run10_10963)
-    (join run10_10992
-    run10_11022))
-    (join (join run10_11050
-    run10_11072)
-    (join run10_11110
-    run10_11135)))))))
+    (join run10_10904
+    run10_10938)))
+    (join (join run10_10963
+    run10_10992)
+    (join run10_11022
+    (join run10_11050
+    run10_11072))))))
+    (join (join (join (join (join run10_11110
+    run10_11135)
+    (join run10_11166
+    (join run10_11194
+    run10_11230)))
+    (join (join run10_11258
+    run10_11288)
+    (join run10_11312
+    (join run10_11344
+    run10_11374))))
+    (join (join (join run10_11400
+    run10_11432)
+    (join run10_11462
+    (join run10_11492
+    run10_11521)))
+    (join (join run10_11551
+    run10_11580)
+    (join run10_11608
+    (join run10_11634
+    run10_11660)))))
+    (join (join (join (join run10_11690
+    run10_11720)
+    (join run10_11750
+    (join run10_11782
+    run10_11810)))
+    (join (join run10_11834
+    run10_11866)
+    (join run10_11897
+    (join run10_11924
+    run10_11942))))
+    (join (join (join run10_11972
+    run10_12007)
+    (join run10_12032
+    (join run10_12060
+    run10_12091)))
+    (join (join run10_12114
+    run10_12144)
+    (join run10_12168
+    (join run10_12198
+    run10_12228))))))))
 
 end ErdosWoods.Comparison.Four.CRT

@@ -10,58 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run6_39110 : Checked 6 (32835^5-2) (39303^6) 39110 39122 :=
-  crt_batch 6 39303 5 32835 39110 39122
+private theorem run6_39110 : Checked 6 (54778^5-2) (73673^6) 39110 39122 :=
+  crt_batch 6 73673 5 54778 39110 39122
 
-private theorem run6_39122 : Checked 6 (32835^5-2) (39303^6) 39122 39140 :=
-  crt_batch 6 39303 5 32835 39122 39140
+private theorem run6_39122 : Checked 6 (54778^5-2) (73673^6) 39122 39140 :=
+  crt_batch 6 73673 5 54778 39122 39140
 
-private theorem run6_39140 : Checked 6 (32835^5-2) (39303^6) 39140 39162 :=
-  crt_batch 6 39303 5 32835 39140 39162
+private theorem run6_39140 : Checked 6 (54778^5-2) (73673^6) 39140 39162 :=
+  crt_batch 6 73673 5 54778 39140 39162
 
-private theorem run6_39162 : Checked 6 (32835^5-2) (39303^6) 39162 39182 :=
-  crt_batch 6 39303 5 32835 39162 39182
+private theorem run6_39162 : Checked 6 (54778^5-2) (73673^6) 39162 39182 :=
+  crt_batch 6 73673 5 54778 39162 39182
 
-private theorem run6_39182 : Checked 6 (32835^5-2) (39303^6) 39182 39199 :=
-  crt_batch 6 39303 5 32835 39182 39199
+private theorem run6_39182 : Checked 6 (54778^5-2) (73673^6) 39182 39199 :=
+  crt_batch 6 73673 5 54778 39182 39199
 
-private theorem run6_39199 : Checked 6 (32835^5-2) (39303^6) 39199 39210 :=
-  crt_batch 6 39303 5 32835 39199 39210
+private theorem run6_39199 : Checked 6 (54778^5-2) (73673^6) 39199 39210 :=
+  crt_batch 6 73673 5 54778 39199 39210
 
-private theorem run6_39210 : Checked 6 (32835^5-2) (39303^6) 39210 39224 :=
-  crt_batch 6 39303 5 32835 39210 39224
+private theorem run6_39210 : Checked 6 (54778^5-2) (73673^6) 39210 39224 :=
+  crt_batch 6 73673 5 54778 39210 39224
 
-private theorem run6_39224 : Checked 6 (32835^5-2) (39303^6) 39224 39234 :=
-  crt_batch 6 39303 5 32835 39224 39234
+private theorem run6_39224 : Checked 6 (54778^5-2) (73673^6) 39224 39234 :=
+  crt_batch 6 73673 5 54778 39224 39234
 
-private theorem run6_39234 : Checked 6 (32835^5-2) (39303^6) 39234 39242 :=
-  crt_batch 6 39303 5 32835 39234 39242
+private theorem run6_39234 : Checked 6 (54778^5-2) (73673^6) 39234 39242 :=
+  crt_batch 6 73673 5 54778 39234 39242
 
-private theorem run6_39242 : Checked 6 (32835^5-2) (39303^6) 39242 39270 :=
-  crt_batch 6 39303 5 32835 39242 39270
+private theorem run6_39242 : Checked 6 (54778^5-2) (73673^6) 39242 39270 :=
+  crt_batch 6 73673 5 54778 39242 39270
 
-private theorem run6_39270 : Checked 6 (32835^5-2) (39303^6) 39270 39284 :=
-  crt_batch 6 39303 5 32835 39270 39284
+private theorem run6_39270 : Checked 6 (54778^5-2) (73673^6) 39270 39284 :=
+  crt_batch 6 73673 5 54778 39270 39284
 
-private theorem run6_39284 : Checked 6 (32835^5-2) (39303^6) 39284 39302 :=
-  crt_batch 6 39303 5 32835 39284 39302
+private theorem run6_39284 : Checked 6 (54778^5-2) (73673^6) 39284 39302 :=
+  crt_batch 6 73673 5 54778 39284 39302
 
-private theorem run6_39302 : Checked 6 (32835^5-2) (39303^6) 39302 39304 :=
-  crt_batch 6 39303 5 32835 39302 39304
+private theorem run6_39302 : Checked 6 (54778^5-2) (73673^6) 39302 39320 :=
+  crt_batch 6 73673 5 54778 39302 39320
 
-public theorem page6_39110 : Checked 6 (32835^5-2) (39303^6) 39110 39304 :=
-  (join (join (join run6_39110
-    (join run6_39122
-    run6_39140))
+private theorem run6_39320 : Checked 6 (54778^5-2) (73673^6) 39320 39338 :=
+  crt_batch 6 73673 5 54778 39320 39338
+
+private theorem run6_39338 : Checked 6 (54778^5-2) (73673^6) 39338 39350 :=
+  crt_batch 6 73673 5 54778 39338 39350
+
+private theorem run6_39350 : Checked 6 (54778^5-2) (73673^6) 39350 39368 :=
+  crt_batch 6 73673 5 54778 39350 39368
+
+private theorem run6_39368 : Checked 6 (54778^5-2) (73673^6) 39368 39381 :=
+  crt_batch 6 73673 5 54778 39368 39381
+
+private theorem run6_39381 : Checked 6 (54778^5-2) (73673^6) 39381 39398 :=
+  crt_batch 6 73673 5 54778 39381 39398
+
+private theorem run6_39398 : Checked 6 (54778^5-2) (73673^6) 39398 39414 :=
+  crt_batch 6 73673 5 54778 39398 39414
+
+private theorem run6_39414 : Checked 6 (54778^5-2) (73673^6) 39414 39434 :=
+  crt_batch 6 73673 5 54778 39414 39434
+
+private theorem run6_39434 : Checked 6 (54778^5-2) (73673^6) 39434 39444 :=
+  crt_batch 6 73673 5 54778 39434 39444
+
+private theorem run6_39444 : Checked 6 (54778^5-2) (73673^6) 39444 39462 :=
+  crt_batch 6 73673 5 54778 39444 39462
+
+private theorem run6_39462 : Checked 6 (54778^5-2) (73673^6) 39462 39492 :=
+  crt_batch 6 73673 5 54778 39462 39492
+
+private theorem run6_39492 : Checked 6 (54778^5-2) (73673^6) 39492 39504 :=
+  crt_batch 6 73673 5 54778 39492 39504
+
+private theorem run6_39504 : Checked 6 (54778^5-2) (73673^6) 39504 39520 :=
+  crt_batch 6 73673 5 54778 39504 39520
+
+private theorem run6_39520 : Checked 6 (54778^5-2) (73673^6) 39520 39542 :=
+  crt_batch 6 73673 5 54778 39520 39542
+
+private theorem run6_39542 : Checked 6 (54778^5-2) (73673^6) 39542 39564 :=
+  crt_batch 6 73673 5 54778 39542 39564
+
+private theorem run6_39564 : Checked 6 (54778^5-2) (73673^6) 39564 39582 :=
+  crt_batch 6 73673 5 54778 39564 39582
+
+private theorem run6_39582 : Checked 6 (54778^5-2) (73673^6) 39582 39602 :=
+  crt_batch 6 73673 5 54778 39582 39602
+
+private theorem run6_39602 : Checked 6 (54778^5-2) (73673^6) 39602 39618 :=
+  crt_batch 6 73673 5 54778 39602 39618
+
+private theorem run6_39618 : Checked 6 (54778^5-2) (73673^6) 39618 39631 :=
+  crt_batch 6 73673 5 54778 39618 39631
+
+private theorem run6_39631 : Checked 6 (54778^5-2) (73673^6) 39631 39656 :=
+  crt_batch 6 73673 5 54778 39631 39656
+
+private theorem run6_39656 : Checked 6 (54778^5-2) (73673^6) 39656 39672 :=
+  crt_batch 6 73673 5 54778 39656 39672
+
+private theorem run6_39672 : Checked 6 (54778^5-2) (73673^6) 39672 39696 :=
+  crt_batch 6 73673 5 54778 39672 39696
+
+private theorem run6_39696 : Checked 6 (54778^5-2) (73673^6) 39696 39710 :=
+  crt_batch 6 73673 5 54778 39696 39710
+
+private theorem run6_39710 : Checked 6 (54778^5-2) (73673^6) 39710 39728 :=
+  crt_batch 6 73673 5 54778 39710 39728
+
+private theorem run6_39728 : Checked 6 (54778^5-2) (73673^6) 39728 39745 :=
+  crt_batch 6 73673 5 54778 39728 39745
+
+private theorem run6_39745 : Checked 6 (54778^5-2) (73673^6) 39745 39762 :=
+  crt_batch 6 73673 5 54778 39745 39762
+
+private theorem run6_39762 : Checked 6 (54778^5-2) (73673^6) 39762 39777 :=
+  crt_batch 6 73673 5 54778 39762 39777
+
+private theorem run6_39777 : Checked 6 (54778^5-2) (73673^6) 39777 39792 :=
+  crt_batch 6 73673 5 54778 39777 39792
+
+private theorem run6_39792 : Checked 6 (54778^5-2) (73673^6) 39792 39814 :=
+  crt_batch 6 73673 5 54778 39792 39814
+
+private theorem run6_39814 : Checked 6 (54778^5-2) (73673^6) 39814 39830 :=
+  crt_batch 6 73673 5 54778 39814 39830
+
+private theorem run6_39830 : Checked 6 (54778^5-2) (73673^6) 39830 39842 :=
+  crt_batch 6 73673 5 54778 39830 39842
+
+private theorem run6_39842 : Checked 6 (54778^5-2) (73673^6) 39842 39859 :=
+  crt_batch 6 73673 5 54778 39842 39859
+
+private theorem run6_39859 : Checked 6 (54778^5-2) (73673^6) 39859 39870 :=
+  crt_batch 6 73673 5 54778 39859 39870
+
+private theorem run6_39870 : Checked 6 (54778^5-2) (73673^6) 39870 39887 :=
+  crt_batch 6 73673 5 54778 39870 39887
+
+private theorem run6_39887 : Checked 6 (54778^5-2) (73673^6) 39887 39902 :=
+  crt_batch 6 73673 5 54778 39887 39902
+
+private theorem run6_39902 : Checked 6 (54778^5-2) (73673^6) 39902 39920 :=
+  crt_batch 6 73673 5 54778 39902 39920
+
+private theorem run6_39920 : Checked 6 (54778^5-2) (73673^6) 39920 39938 :=
+  crt_batch 6 73673 5 54778 39920 39938
+
+private theorem run6_39938 : Checked 6 (54778^5-2) (73673^6) 39938 39962 :=
+  crt_batch 6 73673 5 54778 39938 39962
+
+private theorem run6_39962 : Checked 6 (54778^5-2) (73673^6) 39962 39980 :=
+  crt_batch 6 73673 5 54778 39962 39980
+
+private theorem run6_39980 : Checked 6 (54778^5-2) (73673^6) 39980 39996 :=
+  crt_batch 6 73673 5 54778 39980 39996
+
+private theorem run6_39996 : Checked 6 (54778^5-2) (73673^6) 39996 40010 :=
+  crt_batch 6 73673 5 54778 39996 40010
+
+private theorem run6_40010 : Checked 6 (54778^5-2) (73673^6) 40010 40032 :=
+  crt_batch 6 73673 5 54778 40010 40032
+
+private theorem run6_40032 : Checked 6 (54778^5-2) (73673^6) 40032 40041 :=
+  crt_batch 6 73673 5 54778 40032 40041
+
+private theorem run6_40041 : Checked 6 (54778^5-2) (73673^6) 40041 40068 :=
+  crt_batch 6 73673 5 54778 40041 40068
+
+private theorem run6_40068 : Checked 6 (54778^5-2) (73673^6) 40068 40090 :=
+  crt_batch 6 73673 5 54778 40068 40090
+
+private theorem run6_40090 : Checked 6 (54778^5-2) (73673^6) 40090 40100 :=
+  crt_batch 6 73673 5 54778 40090 40100
+
+private theorem run6_40100 : Checked 6 (54778^5-2) (73673^6) 40100 40122 :=
+  crt_batch 6 73673 5 54778 40100 40122
+
+private theorem run6_40122 : Checked 6 (54778^5-2) (73673^6) 40122 40130 :=
+  crt_batch 6 73673 5 54778 40122 40130
+
+private theorem run6_40130 : Checked 6 (54778^5-2) (73673^6) 40130 40152 :=
+  crt_batch 6 73673 5 54778 40130 40152
+
+private theorem run6_40152 : Checked 6 (54778^5-2) (73673^6) 40152 40170 :=
+  crt_batch 6 73673 5 54778 40152 40170
+
+private theorem run6_40170 : Checked 6 (54778^5-2) (73673^6) 40170 40190 :=
+  crt_batch 6 73673 5 54778 40170 40190
+
+private theorem run6_40190 : Checked 6 (54778^5-2) (73673^6) 40190 40212 :=
+  crt_batch 6 73673 5 54778 40190 40212
+
+private theorem run6_40212 : Checked 6 (54778^5-2) (73673^6) 40212 40225 :=
+  crt_batch 6 73673 5 54778 40212 40225
+
+private theorem run6_40225 : Checked 6 (54778^5-2) (73673^6) 40225 40239 :=
+  crt_batch 6 73673 5 54778 40225 40239
+
+private theorem run6_40239 : Checked 6 (54778^5-2) (73673^6) 40239 40254 :=
+  crt_batch 6 73673 5 54778 40239 40254
+
+private theorem run6_40254 : Checked 6 (54778^5-2) (73673^6) 40254 40278 :=
+  crt_batch 6 73673 5 54778 40254 40278
+
+private theorem run6_40278 : Checked 6 (54778^5-2) (73673^6) 40278 40291 :=
+  crt_batch 6 73673 5 54778 40278 40291
+
+private theorem run6_40291 : Checked 6 (54778^5-2) (73673^6) 40291 40310 :=
+  crt_batch 6 73673 5 54778 40291 40310
+
+private theorem run6_40310 : Checked 6 (54778^5-2) (73673^6) 40310 40340 :=
+  crt_batch 6 73673 5 54778 40310 40340
+
+private theorem run6_40340 : Checked 6 (54778^5-2) (73673^6) 40340 40352 :=
+  crt_batch 6 73673 5 54778 40340 40352
+
+private theorem run6_40352 : Checked 6 (54778^5-2) (73673^6) 40352 40364 :=
+  crt_batch 6 73673 5 54778 40352 40364
+
+private theorem run6_40364 : Checked 6 (54778^5-2) (73673^6) 40364 40388 :=
+  crt_batch 6 73673 5 54778 40364 40388
+
+private theorem run6_40388 : Checked 6 (54778^5-2) (73673^6) 40388 40422 :=
+  crt_batch 6 73673 5 54778 40388 40422
+
+private theorem run6_40422 : Checked 6 (54778^5-2) (73673^6) 40422 40430 :=
+  crt_batch 6 73673 5 54778 40422 40430
+
+private theorem run6_40430 : Checked 6 (54778^5-2) (73673^6) 40430 40456 :=
+  crt_batch 6 73673 5 54778 40430 40456
+
+private theorem run6_40456 : Checked 6 (54778^5-2) (73673^6) 40456 40472 :=
+  crt_batch 6 73673 5 54778 40456 40472
+
+private theorem run6_40472 : Checked 6 (54778^5-2) (73673^6) 40472 40490 :=
+  crt_batch 6 73673 5 54778 40472 40490
+
+private theorem run6_40490 : Checked 6 (54778^5-2) (73673^6) 40490 40502 :=
+  crt_batch 6 73673 5 54778 40490 40502
+
+private theorem run6_40502 : Checked 6 (54778^5-2) (73673^6) 40502 40520 :=
+  crt_batch 6 73673 5 54778 40502 40520
+
+private theorem run6_40520 : Checked 6 (54778^5-2) (73673^6) 40520 40536 :=
+  crt_batch 6 73673 5 54778 40520 40536
+
+private theorem run6_40536 : Checked 6 (54778^5-2) (73673^6) 40536 40554 :=
+  crt_batch 6 73673 5 54778 40536 40554
+
+private theorem run6_40554 : Checked 6 (54778^5-2) (73673^6) 40554 40572 :=
+  crt_batch 6 73673 5 54778 40554 40572
+
+private theorem run6_40572 : Checked 6 (54778^5-2) (73673^6) 40572 40584 :=
+  crt_batch 6 73673 5 54778 40572 40584
+
+private theorem run6_40584 : Checked 6 (54778^5-2) (73673^6) 40584 40598 :=
+  crt_batch 6 73673 5 54778 40584 40598
+
+private theorem run6_40598 : Checked 6 (54778^5-2) (73673^6) 40598 40621 :=
+  crt_batch 6 73673 5 54778 40598 40621
+
+private theorem run6_40621 : Checked 6 (54778^5-2) (73673^6) 40621 40638 :=
+  crt_batch 6 73673 5 54778 40621 40638
+
+private theorem run6_40638 : Checked 6 (54778^5-2) (73673^6) 40638 40657 :=
+  crt_batch 6 73673 5 54778 40638 40657
+
+private theorem run6_40657 : Checked 6 (54778^5-2) (73673^6) 40657 40680 :=
+  crt_batch 6 73673 5 54778 40657 40680
+
+private theorem run6_40680 : Checked 6 (54778^5-2) (73673^6) 40680 40698 :=
+  crt_batch 6 73673 5 54778 40680 40698
+
+private theorem run6_40698 : Checked 6 (54778^5-2) (73673^6) 40698 40710 :=
+  crt_batch 6 73673 5 54778 40698 40710
+
+private theorem run6_40710 : Checked 6 (54778^5-2) (73673^6) 40710 40730 :=
+  crt_batch 6 73673 5 54778 40710 40730
+
+private theorem run6_40730 : Checked 6 (54778^5-2) (73673^6) 40730 40752 :=
+  crt_batch 6 73673 5 54778 40730 40752
+
+private theorem run6_40752 : Checked 6 (54778^5-2) (73673^6) 40752 40760 :=
+  crt_batch 6 73673 5 54778 40752 40760
+
+private theorem run6_40760 : Checked 6 (54778^5-2) (73673^6) 40760 40772 :=
+  crt_batch 6 73673 5 54778 40760 40772
+
+private theorem run6_40772 : Checked 6 (54778^5-2) (73673^6) 40772 40802 :=
+  crt_batch 6 73673 5 54778 40772 40802
+
+private theorem run6_40802 : Checked 6 (54778^5-2) (73673^6) 40802 40820 :=
+  crt_batch 6 73673 5 54778 40802 40820
+
+private theorem run6_40820 : Checked 6 (54778^5-2) (73673^6) 40820 40834 :=
+  crt_batch 6 73673 5 54778 40820 40834
+
+private theorem run6_40834 : Checked 6 (54778^5-2) (73673^6) 40834 40848 :=
+  crt_batch 6 73673 5 54778 40834 40848
+
+private theorem run6_40848 : Checked 6 (54778^5-2) (73673^6) 40848 40862 :=
+  crt_batch 6 73673 5 54778 40848 40862
+
+private theorem run6_40862 : Checked 6 (54778^5-2) (73673^6) 40862 40880 :=
+  crt_batch 6 73673 5 54778 40862 40880
+
+private theorem run6_40880 : Checked 6 (54778^5-2) (73673^6) 40880 40892 :=
+  crt_batch 6 73673 5 54778 40880 40892
+
+private theorem run6_40892 : Checked 6 (54778^5-2) (73673^6) 40892 40910 :=
+  crt_batch 6 73673 5 54778 40892 40910
+
+private theorem run6_40910 : Checked 6 (54778^5-2) (73673^6) 40910 40928 :=
+  crt_batch 6 73673 5 54778 40910 40928
+
+private theorem run6_40928 : Checked 6 (54778^5-2) (73673^6) 40928 40941 :=
+  crt_batch 6 73673 5 54778 40928 40941
+
+private theorem run6_40941 : Checked 6 (54778^5-2) (73673^6) 40941 40962 :=
+  crt_batch 6 73673 5 54778 40941 40962
+
+private theorem run6_40962 : Checked 6 (54778^5-2) (73673^6) 40962 40980 :=
+  crt_batch 6 73673 5 54778 40962 40980
+
+private theorem run6_40980 : Checked 6 (54778^5-2) (73673^6) 40980 40994 :=
+  crt_batch 6 73673 5 54778 40980 40994
+
+private theorem run6_40994 : Checked 6 (54778^5-2) (73673^6) 40994 41016 :=
+  crt_batch 6 73673 5 54778 40994 41016
+
+private theorem run6_41016 : Checked 6 (54778^5-2) (73673^6) 41016 41028 :=
+  crt_batch 6 73673 5 54778 41016 41028
+
+private theorem run6_41028 : Checked 6 (54778^5-2) (73673^6) 41028 41042 :=
+  crt_batch 6 73673 5 54778 41028 41042
+
+private theorem run6_41042 : Checked 6 (54778^5-2) (73673^6) 41042 41056 :=
+  crt_batch 6 73673 5 54778 41042 41056
+
+private theorem run6_41056 : Checked 6 (54778^5-2) (73673^6) 41056 41078 :=
+  crt_batch 6 73673 5 54778 41056 41078
+
+private theorem run6_41078 : Checked 6 (54778^5-2) (73673^6) 41078 41094 :=
+  crt_batch 6 73673 5 54778 41078 41094
+
+private theorem run6_41094 : Checked 6 (54778^5-2) (73673^6) 41094 41114 :=
+  crt_batch 6 73673 5 54778 41094 41114
+
+private theorem run6_41114 : Checked 6 (54778^5-2) (73673^6) 41114 41132 :=
+  crt_batch 6 73673 5 54778 41114 41132
+
+private theorem run6_41132 : Checked 6 (54778^5-2) (73673^6) 41132 41146 :=
+  crt_batch 6 73673 5 54778 41132 41146
+
+private theorem run6_41146 : Checked 6 (54778^5-2) (73673^6) 41146 41162 :=
+  crt_batch 6 73673 5 54778 41146 41162
+
+private theorem run6_41162 : Checked 6 (54778^5-2) (73673^6) 41162 41180 :=
+  crt_batch 6 73673 5 54778 41162 41180
+
+private theorem run6_41180 : Checked 6 (54778^5-2) (73673^6) 41180 41194 :=
+  crt_batch 6 73673 5 54778 41180 41194
+
+private theorem run6_41194 : Checked 6 (54778^5-2) (73673^6) 41194 41204 :=
+  crt_batch 6 73673 5 54778 41194 41204
+
+private theorem run6_41204 : Checked 6 (54778^5-2) (73673^6) 41204 41222 :=
+  crt_batch 6 73673 5 54778 41204 41222
+
+private theorem run6_41222 : Checked 6 (54778^5-2) (73673^6) 41222 41232 :=
+  crt_batch 6 73673 5 54778 41222 41232
+
+private theorem run6_41232 : Checked 6 (54778^5-2) (73673^6) 41232 41244 :=
+  crt_batch 6 73673 5 54778 41232 41244
+
+private theorem run6_41244 : Checked 6 (54778^5-2) (73673^6) 41244 41264 :=
+  crt_batch 6 73673 5 54778 41244 41264
+
+private theorem run6_41264 : Checked 6 (54778^5-2) (73673^6) 41264 41282 :=
+  crt_batch 6 73673 5 54778 41264 41282
+
+private theorem run6_41282 : Checked 6 (54778^5-2) (73673^6) 41282 41300 :=
+  crt_batch 6 73673 5 54778 41282 41300
+
+private theorem run6_41300 : Checked 6 (54778^5-2) (73673^6) 41300 41323 :=
+  crt_batch 6 73673 5 54778 41300 41323
+
+private theorem run6_41323 : Checked 6 (54778^5-2) (73673^6) 41323 41341 :=
+  crt_batch 6 73673 5 54778 41323 41341
+
+private theorem run6_41341 : Checked 6 (54778^5-2) (73673^6) 41341 41352 :=
+  crt_batch 6 73673 5 54778 41341 41352
+
+private theorem run6_41352 : Checked 6 (54778^5-2) (73673^6) 41352 41375 :=
+  crt_batch 6 73673 5 54778 41352 41375
+
+private theorem run6_41375 : Checked 6 (54778^5-2) (73673^6) 41375 41388 :=
+  crt_batch 6 73673 5 54778 41375 41388
+
+private theorem run6_41388 : Checked 6 (54778^5-2) (73673^6) 41388 41402 :=
+  crt_batch 6 73673 5 54778 41388 41402
+
+private theorem run6_41402 : Checked 6 (54778^5-2) (73673^6) 41402 41414 :=
+  crt_batch 6 73673 5 54778 41402 41414
+
+private theorem run6_41414 : Checked 6 (54778^5-2) (73673^6) 41414 41444 :=
+  crt_batch 6 73673 5 54778 41414 41444
+
+private theorem run6_41444 : Checked 6 (54778^5-2) (73673^6) 41444 41464 :=
+  crt_batch 6 73673 5 54778 41444 41464
+
+private theorem run6_41464 : Checked 6 (54778^5-2) (73673^6) 41464 41478 :=
+  crt_batch 6 73673 5 54778 41464 41478
+
+private theorem run6_41478 : Checked 6 (54778^5-2) (73673^6) 41478 41496 :=
+  crt_batch 6 73673 5 54778 41478 41496
+
+private theorem run6_41496 : Checked 6 (54778^5-2) (73673^6) 41496 41514 :=
+  crt_batch 6 73673 5 54778 41496 41514
+
+private theorem run6_41514 : Checked 6 (54778^5-2) (73673^6) 41514 41526 :=
+  crt_batch 6 73673 5 54778 41514 41526
+
+private theorem run6_41526 : Checked 6 (54778^5-2) (73673^6) 41526 41540 :=
+  crt_batch 6 73673 5 54778 41526 41540
+
+private theorem run6_41540 : Checked 6 (54778^5-2) (73673^6) 41540 41553 :=
+  crt_batch 6 73673 5 54778 41540 41553
+
+private theorem run6_41553 : Checked 6 (54778^5-2) (73673^6) 41553 41580 :=
+  crt_batch 6 73673 5 54778 41553 41580
+
+private theorem run6_41580 : Checked 6 (54778^5-2) (73673^6) 41580 41598 :=
+  crt_batch 6 73673 5 54778 41580 41598
+
+private theorem run6_41598 : Checked 6 (54778^5-2) (73673^6) 41598 41611 :=
+  crt_batch 6 73673 5 54778 41598 41611
+
+private theorem run6_41611 : Checked 6 (54778^5-2) (73673^6) 41611 41618 :=
+  crt_batch 6 73673 5 54778 41611 41618
+
+private theorem run6_41618 : Checked 6 (54778^5-2) (73673^6) 41618 41629 :=
+  crt_batch 6 73673 5 54778 41618 41629
+
+private theorem run6_41629 : Checked 6 (54778^5-2) (73673^6) 41629 41648 :=
+  crt_batch 6 73673 5 54778 41629 41648
+
+private theorem run6_41648 : Checked 6 (54778^5-2) (73673^6) 41648 41662 :=
+  crt_batch 6 73673 5 54778 41648 41662
+
+private theorem run6_41662 : Checked 6 (54778^5-2) (73673^6) 41662 41682 :=
+  crt_batch 6 73673 5 54778 41662 41682
+
+private theorem run6_41682 : Checked 6 (54778^5-2) (73673^6) 41682 41694 :=
+  crt_batch 6 73673 5 54778 41682 41694
+
+private theorem run6_41694 : Checked 6 (54778^5-2) (73673^6) 41694 41720 :=
+  crt_batch 6 73673 5 54778 41694 41720
+
+private theorem run6_41720 : Checked 6 (54778^5-2) (73673^6) 41720 41738 :=
+  crt_batch 6 73673 5 54778 41720 41738
+
+private theorem run6_41738 : Checked 6 (54778^5-2) (73673^6) 41738 41760 :=
+  crt_batch 6 73673 5 54778 41738 41760
+
+private theorem run6_41760 : Checked 6 (54778^5-2) (73673^6) 41760 41774 :=
+  crt_batch 6 73673 5 54778 41760 41774
+
+private theorem run6_41774 : Checked 6 (54778^5-2) (73673^6) 41774 41796 :=
+  crt_batch 6 73673 5 54778 41774 41796
+
+private theorem run6_41796 : Checked 6 (54778^5-2) (73673^6) 41796 41810 :=
+  crt_batch 6 73673 5 54778 41796 41810
+
+private theorem run6_41810 : Checked 6 (54778^5-2) (73673^6) 41810 41828 :=
+  crt_batch 6 73673 5 54778 41810 41828
+
+private theorem run6_41828 : Checked 6 (54778^5-2) (73673^6) 41828 41848 :=
+  crt_batch 6 73673 5 54778 41828 41848
+
+public theorem page6_39110 : Checked 6 (54778^5-2) (73673^6) 39110 41848 :=
+  (join (join (join (join (join (join (join run6_39110
+    run6_39122)
+    (join run6_39140
     (join run6_39162
-    (join run6_39182
-    run6_39199)))
-    (join (join run6_39210
+    run6_39182)))
+    (join (join run6_39199
+    run6_39210)
     (join run6_39224
-    run6_39234))
-    (join (join run6_39242
-    run6_39270)
-    (join run6_39284
-    run6_39302))))
+    (join run6_39234
+    run6_39242))))
+    (join (join (join run6_39270
+    run6_39284)
+    (join run6_39302
+    (join run6_39320
+    run6_39338)))
+    (join (join run6_39350
+    run6_39368)
+    (join run6_39381
+    (join run6_39398
+    run6_39414)))))
+    (join (join (join (join run6_39434
+    run6_39444)
+    (join run6_39462
+    (join run6_39492
+    run6_39504)))
+    (join (join run6_39520
+    run6_39542)
+    (join run6_39564
+    (join run6_39582
+    run6_39602))))
+    (join (join (join run6_39618
+    run6_39631)
+    (join run6_39656
+    (join run6_39672
+    run6_39696)))
+    (join (join run6_39710
+    run6_39728)
+    (join run6_39745
+    (join run6_39762
+    run6_39777))))))
+    (join (join (join (join (join run6_39792
+    run6_39814)
+    (join run6_39830
+    (join run6_39842
+    run6_39859)))
+    (join (join run6_39870
+    run6_39887)
+    (join run6_39902
+    (join run6_39920
+    run6_39938))))
+    (join (join (join run6_39962
+    run6_39980)
+    (join run6_39996
+    (join run6_40010
+    run6_40032)))
+    (join (join run6_40041
+    run6_40068)
+    (join run6_40090
+    (join run6_40100
+    run6_40122)))))
+    (join (join (join (join run6_40130
+    run6_40152)
+    (join run6_40170
+    (join run6_40190
+    run6_40212)))
+    (join (join run6_40225
+    run6_40239)
+    (join run6_40254
+    (join run6_40278
+    run6_40291))))
+    (join (join (join run6_40310
+    run6_40340)
+    (join run6_40352
+    (join run6_40364
+    run6_40388)))
+    (join (join run6_40422
+    run6_40430)
+    (join run6_40456
+    (join run6_40472
+    run6_40490)))))))
+    (join (join (join (join (join (join run6_40502
+    run6_40520)
+    (join run6_40536
+    (join run6_40554
+    run6_40572)))
+    (join (join run6_40584
+    run6_40598)
+    (join run6_40621
+    (join run6_40638
+    run6_40657))))
+    (join (join (join run6_40680
+    run6_40698)
+    (join run6_40710
+    (join run6_40730
+    run6_40752)))
+    (join (join run6_40760
+    run6_40772)
+    (join run6_40802
+    (join run6_40820
+    run6_40834)))))
+    (join (join (join (join run6_40848
+    run6_40862)
+    (join run6_40880
+    (join run6_40892
+    run6_40910)))
+    (join (join run6_40928
+    run6_40941)
+    (join run6_40962
+    (join run6_40980
+    run6_40994))))
+    (join (join (join run6_41016
+    run6_41028)
+    (join run6_41042
+    (join run6_41056
+    run6_41078)))
+    (join (join run6_41094
+    run6_41114)
+    (join run6_41132
+    (join run6_41146
+    run6_41162))))))
+    (join (join (join (join (join run6_41180
+    run6_41194)
+    (join run6_41204
+    (join run6_41222
+    run6_41232)))
+    (join (join run6_41244
+    run6_41264)
+    (join run6_41282
+    (join run6_41300
+    run6_41323))))
+    (join (join (join run6_41341
+    run6_41352)
+    (join run6_41375
+    (join run6_41388
+    run6_41402)))
+    (join (join run6_41414
+    run6_41444)
+    (join run6_41464
+    (join run6_41478
+    run6_41496)))))
+    (join (join (join (join run6_41514
+    run6_41526)
+    (join run6_41540
+    (join run6_41553
+    run6_41580)))
+    (join (join run6_41598
+    run6_41611)
+    (join run6_41618
+    (join run6_41629
+    run6_41648))))
+    (join (join (join run6_41662
+    run6_41682)
+    (join run6_41694
+    (join run6_41720
+    run6_41738)))
+    (join (join run6_41760
+    run6_41774)
+    (join run6_41796
+    (join run6_41810
+    run6_41828))))))))
 
 end ErdosWoods.Comparison.Four.CRT

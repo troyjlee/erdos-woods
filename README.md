@@ -51,12 +51,17 @@ are independent of the four-term build.
 
 ## Why four terms suffice
 
-The main estimate, [`ErdosWoods.four_radical`](src/FourBound.lean), states
+The strengthened estimate, [`ErdosWoods.four_percent`](src/PercentBound.lean), states
 that for every positive integer $y$,
 
 $$
-y^{1001} < \operatorname{rad}\bigl(y(y+1)(y+2)(y+3)\bigr)^{1000}.
+y^{101} < \operatorname{rad}\bigl(y(y+1)(y+2)(y+3)\bigr)^{100}.
 $$
+
+The estimate with exponent $101/100$ strengthens the $1001/1000$ bound
+in [justin’s four-term paper](https://hexagonmath.org/2612.04228v2).
+The proof uses the same six spectral inputs with new numerical certificates.
+[`ErdosWoods.four_radical`](src/FourBound.lean) retains the original bound.
 
 The radical is the product of the distinct primes dividing its argument.
 Suppose $0<x<y$ and every prime dividing $y+i$ also divides $x+i$ at
@@ -69,21 +74,22 @@ The [proof guide](Proof.md) explains the six ratios used in the spectral
 argument. [SpectralRows.lean](src/SpectralRows.lean) proves the
 independent-orders comparison for these ratios. The finite calculation
 uses a different subdivision from the paper, with an initial interval,
-33 further bounded intervals, and a final unbounded interval.
-[ThousandReduction.lean](src/Grid/Comparison/ThousandReduction.lean)
+38 further bounded intervals, and a final unbounded interval.
+[PercentPower.lean](src/Grid/Comparison/PercentPower.lean)
 combines them.
 
 ## Verification
 
-All 2,610 Lean modules under `src/` compiled with **Lean 4.34.1**.
-The [kernel verifier](VerifyFour.lean) replayed 161,193 declarations
-starting from an empty kernel and checked the following five theorems
+All 2,703 Lean modules under `src/` compiled with **Lean 4.34.1**.
+The [kernel verifier](VerifyFour.lean) replayed 175,099 declarations
+starting from an empty kernel and checked the following six theorems
 against [independently written statements](Reference.lean).
 
 | Theorem in `ErdosWoods` | Conclusion |
 | --- | --- |
 | `four_explicit` | Four prime sets determine any natural start. |
-| `four_radical` | The radical satisfies the power inequality above. |
+| `four_percent` | The radical satisfies the stronger bound with exponent $101/100$. |
+| `four_radical` | The radical satisfies the original bound with exponent $1001/1000$. |
 | `four_one_sided` | For $0<x<y$, some prime divides $y+i$ but not $x+i$ for some $i<4$. |
 | `separates_four` | Four prime sets determine any positive start. |
 | `erdos_woods_via_four` | A sufficient length exists, witnessed by four. |
@@ -127,6 +133,7 @@ example {x y : ℕ} (h : ∀ i < 4, (x+i).primeFactors = (y+i).primeFactors) :
     x = y := ErdosWoods.four_explicit x y h
 
 #print axioms ErdosWoods.four_explicit
+#print axioms ErdosWoods.four_percent
 #print axioms ErdosWoods.four_radical
 ```
 
@@ -137,8 +144,9 @@ The following additional files can be checked separately with
   one-based versions, the result for all longer blocks, and the bounds
   on the minimum length.
 * [Sharper.lean](Sharper.lean) gives stronger exponents for large starts.
-* [Robust.lean](Robust.lean) gives conditions under which selected primes
-  can be ignored and derives restrictions on a three-term match.
+* [Robust.lean](Robust.lean) shows that four positions still determine
+  the start if primes in $S$ are ignored and $(\prod_{p\in S}p)^{100}\le\max(x,y)$.
+  It also proves restrictions on the neighbours of a three-term match.
 
 ## Attribution
 

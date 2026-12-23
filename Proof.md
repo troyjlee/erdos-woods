@@ -16,7 +16,8 @@ one. At $x=0$, the term at offset one compares $1$ with $y+1>1$.
 
 The Lean proof goes through `supported_iff_rad_dvd` in `Grid/Comparison/Windows.lean`
 and `one_sided` in `Grid/Comparison/ThousandMain.lean`.
-The exponent denominator $e$ is 1000 for the original bound.
+Here $e=100$. [PercentPower.lean](src/Grid/Comparison/PercentPower.lean)
+proves this stronger estimate and deduces the paper’s bound at $e=1000$.
 
 ## What has to be shown on an interval
 

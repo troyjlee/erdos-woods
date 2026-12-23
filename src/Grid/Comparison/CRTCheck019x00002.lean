@@ -10,582 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run19_2 : Checked 19 (7254^18-2) (6769^19) 2 159 :=
-  crt_batch 19 6769 18 7254 2 159
+private theorem run19_2 : Checked 19 (14533^18-2) (13835^19) 2 159 :=
+  crt_batch 19 13835 18 14533 2 159
 
-private theorem run19_159 : Checked 19 (7254^18-2) (6769^19) 159 265 :=
-  crt_batch 19 6769 18 7254 159 265
+private theorem run19_159 : Checked 19 (14533^18-2) (13835^19) 159 265 :=
+  crt_batch 19 13835 18 14533 159 265
 
-private theorem run19_265 : Checked 19 (7254^18-2) (6769^19) 265 362 :=
-  crt_batch 19 6769 18 7254 265 362
+private theorem run19_265 : Checked 19 (14533^18-2) (13835^19) 265 362 :=
+  crt_batch 19 13835 18 14533 265 362
 
-private theorem run19_362 : Checked 19 (7254^18-2) (6769^19) 362 451 :=
-  crt_batch 19 6769 18 7254 362 451
+private theorem run19_362 : Checked 19 (14533^18-2) (13835^19) 362 451 :=
+  crt_batch 19 13835 18 14533 362 451
 
-private theorem run19_451 : Checked 19 (7254^18-2) (6769^19) 451 533 :=
-  crt_batch 19 6769 18 7254 451 533
+private theorem run19_451 : Checked 19 (14533^18-2) (13835^19) 451 533 :=
+  crt_batch 19 13835 18 14533 451 533
 
-private theorem run19_533 : Checked 19 (7254^18-2) (6769^19) 533 612 :=
-  crt_batch 19 6769 18 7254 533 612
+private theorem run19_533 : Checked 19 (14533^18-2) (13835^19) 533 612 :=
+  crt_batch 19 13835 18 14533 533 612
 
-private theorem run19_612 : Checked 19 (7254^18-2) (6769^19) 612 691 :=
-  crt_batch 19 6769 18 7254 612 691
+private theorem run19_612 : Checked 19 (14533^18-2) (13835^19) 612 691 :=
+  crt_batch 19 13835 18 14533 612 691
 
-private theorem run19_691 : Checked 19 (7254^18-2) (6769^19) 691 766 :=
-  crt_batch 19 6769 18 7254 691 766
+private theorem run19_691 : Checked 19 (14533^18-2) (13835^19) 691 766 :=
+  crt_batch 19 13835 18 14533 691 766
 
-private theorem run19_766 : Checked 19 (7254^18-2) (6769^19) 766 837 :=
-  crt_batch 19 6769 18 7254 766 837
+private theorem run19_766 : Checked 19 (14533^18-2) (13835^19) 766 837 :=
+  crt_batch 19 13835 18 14533 766 837
 
-private theorem run19_837 : Checked 19 (7254^18-2) (6769^19) 837 906 :=
-  crt_batch 19 6769 18 7254 837 906
+private theorem run19_837 : Checked 19 (14533^18-2) (13835^19) 837 906 :=
+  crt_batch 19 13835 18 14533 837 906
 
-private theorem run19_906 : Checked 19 (7254^18-2) (6769^19) 906 976 :=
-  crt_batch 19 6769 18 7254 906 976
+private theorem run19_906 : Checked 19 (14533^18-2) (13835^19) 906 976 :=
+  crt_batch 19 13835 18 14533 906 976
 
-private theorem run19_976 : Checked 19 (7254^18-2) (6769^19) 976 1040 :=
-  crt_batch 19 6769 18 7254 976 1040
+private theorem run19_976 : Checked 19 (14533^18-2) (13835^19) 976 1040 :=
+  crt_batch 19 13835 18 14533 976 1040
 
-private theorem run19_1040 : Checked 19 (7254^18-2) (6769^19) 1040 1107 :=
-  crt_batch 19 6769 18 7254 1040 1107
+private theorem run19_1040 : Checked 19 (14533^18-2) (13835^19) 1040 1107 :=
+  crt_batch 19 13835 18 14533 1040 1107
 
-private theorem run19_1107 : Checked 19 (7254^18-2) (6769^19) 1107 1169 :=
-  crt_batch 19 6769 18 7254 1107 1169
+private theorem run19_1107 : Checked 19 (14533^18-2) (13835^19) 1107 1169 :=
+  crt_batch 19 13835 18 14533 1107 1169
 
-private theorem run19_1169 : Checked 19 (7254^18-2) (6769^19) 1169 1236 :=
-  crt_batch 19 6769 18 7254 1169 1236
+private theorem run19_1169 : Checked 19 (14533^18-2) (13835^19) 1169 1236 :=
+  crt_batch 19 13835 18 14533 1169 1236
 
-private theorem run19_1236 : Checked 19 (7254^18-2) (6769^19) 1236 1296 :=
-  crt_batch 19 6769 18 7254 1236 1296
+private theorem run19_1236 : Checked 19 (14533^18-2) (13835^19) 1236 1296 :=
+  crt_batch 19 13835 18 14533 1236 1296
 
-private theorem run19_1296 : Checked 19 (7254^18-2) (6769^19) 1296 1358 :=
-  crt_batch 19 6769 18 7254 1296 1358
+private theorem run19_1296 : Checked 19 (14533^18-2) (13835^19) 1296 1358 :=
+  crt_batch 19 13835 18 14533 1296 1358
 
-private theorem run19_1358 : Checked 19 (7254^18-2) (6769^19) 1358 1418 :=
-  crt_batch 19 6769 18 7254 1358 1418
+private theorem run19_1358 : Checked 19 (14533^18-2) (13835^19) 1358 1418 :=
+  crt_batch 19 13835 18 14533 1358 1418
 
-private theorem run19_1418 : Checked 19 (7254^18-2) (6769^19) 1418 1480 :=
-  crt_batch 19 6769 18 7254 1418 1480
+private theorem run19_1418 : Checked 19 (14533^18-2) (13835^19) 1418 1480 :=
+  crt_batch 19 13835 18 14533 1418 1480
 
-private theorem run19_1480 : Checked 19 (7254^18-2) (6769^19) 1480 1538 :=
-  crt_batch 19 6769 18 7254 1480 1538
+private theorem run19_1480 : Checked 19 (14533^18-2) (13835^19) 1480 1538 :=
+  crt_batch 19 13835 18 14533 1480 1538
 
-private theorem run19_1538 : Checked 19 (7254^18-2) (6769^19) 1538 1596 :=
-  crt_batch 19 6769 18 7254 1538 1596
+private theorem run19_1538 : Checked 19 (14533^18-2) (13835^19) 1538 1596 :=
+  crt_batch 19 13835 18 14533 1538 1596
 
-private theorem run19_1596 : Checked 19 (7254^18-2) (6769^19) 1596 1652 :=
-  crt_batch 19 6769 18 7254 1596 1652
+private theorem run19_1596 : Checked 19 (14533^18-2) (13835^19) 1596 1652 :=
+  crt_batch 19 13835 18 14533 1596 1652
 
-private theorem run19_1652 : Checked 19 (7254^18-2) (6769^19) 1652 1712 :=
-  crt_batch 19 6769 18 7254 1652 1712
+private theorem run19_1652 : Checked 19 (14533^18-2) (13835^19) 1652 1712 :=
+  crt_batch 19 13835 18 14533 1652 1712
 
-private theorem run19_1712 : Checked 19 (7254^18-2) (6769^19) 1712 1768 :=
-  crt_batch 19 6769 18 7254 1712 1768
+private theorem run19_1712 : Checked 19 (14533^18-2) (13835^19) 1712 1768 :=
+  crt_batch 19 13835 18 14533 1712 1768
 
-private theorem run19_1768 : Checked 19 (7254^18-2) (6769^19) 1768 1821 :=
-  crt_batch 19 6769 18 7254 1768 1821
+private theorem run19_1768 : Checked 19 (14533^18-2) (13835^19) 1768 1821 :=
+  crt_batch 19 13835 18 14533 1768 1821
 
-private theorem run19_1821 : Checked 19 (7254^18-2) (6769^19) 1821 1880 :=
-  crt_batch 19 6769 18 7254 1821 1880
+private theorem run19_1821 : Checked 19 (14533^18-2) (13835^19) 1821 1880 :=
+  crt_batch 19 13835 18 14533 1821 1880
 
-private theorem run19_1880 : Checked 19 (7254^18-2) (6769^19) 1880 1933 :=
-  crt_batch 19 6769 18 7254 1880 1933
+private theorem run19_1880 : Checked 19 (14533^18-2) (13835^19) 1880 1933 :=
+  crt_batch 19 13835 18 14533 1880 1933
 
-private theorem run19_1933 : Checked 19 (7254^18-2) (6769^19) 1933 1989 :=
-  crt_batch 19 6769 18 7254 1933 1989
+private theorem run19_1933 : Checked 19 (14533^18-2) (13835^19) 1933 1989 :=
+  crt_batch 19 13835 18 14533 1933 1989
 
-private theorem run19_1989 : Checked 19 (7254^18-2) (6769^19) 1989 2038 :=
-  crt_batch 19 6769 18 7254 1989 2038
+private theorem run19_1989 : Checked 19 (14533^18-2) (13835^19) 1989 2038 :=
+  crt_batch 19 13835 18 14533 1989 2038
 
-private theorem run19_2038 : Checked 19 (7254^18-2) (6769^19) 2038 2091 :=
-  crt_batch 19 6769 18 7254 2038 2091
+private theorem run19_2038 : Checked 19 (14533^18-2) (13835^19) 2038 2091 :=
+  crt_batch 19 13835 18 14533 2038 2091
 
-private theorem run19_2091 : Checked 19 (7254^18-2) (6769^19) 2091 2146 :=
-  crt_batch 19 6769 18 7254 2091 2146
+private theorem run19_2091 : Checked 19 (14533^18-2) (13835^19) 2091 2146 :=
+  crt_batch 19 13835 18 14533 2091 2146
 
-private theorem run19_2146 : Checked 19 (7254^18-2) (6769^19) 2146 2202 :=
-  crt_batch 19 6769 18 7254 2146 2202
+private theorem run19_2146 : Checked 19 (14533^18-2) (13835^19) 2146 2202 :=
+  crt_batch 19 13835 18 14533 2146 2202
 
-private theorem run19_2202 : Checked 19 (7254^18-2) (6769^19) 2202 2256 :=
-  crt_batch 19 6769 18 7254 2202 2256
+private theorem run19_2202 : Checked 19 (14533^18-2) (13835^19) 2202 2256 :=
+  crt_batch 19 13835 18 14533 2202 2256
 
-private theorem run19_2256 : Checked 19 (7254^18-2) (6769^19) 2256 2301 :=
-  crt_batch 19 6769 18 7254 2256 2301
+private theorem run19_2256 : Checked 19 (14533^18-2) (13835^19) 2256 2301 :=
+  crt_batch 19 13835 18 14533 2256 2301
 
-private theorem run19_2301 : Checked 19 (7254^18-2) (6769^19) 2301 2354 :=
-  crt_batch 19 6769 18 7254 2301 2354
+private theorem run19_2301 : Checked 19 (14533^18-2) (13835^19) 2301 2354 :=
+  crt_batch 19 13835 18 14533 2301 2354
 
-private theorem run19_2354 : Checked 19 (7254^18-2) (6769^19) 2354 2408 :=
-  crt_batch 19 6769 18 7254 2354 2408
+private theorem run19_2354 : Checked 19 (14533^18-2) (13835^19) 2354 2408 :=
+  crt_batch 19 13835 18 14533 2354 2408
 
-private theorem run19_2408 : Checked 19 (7254^18-2) (6769^19) 2408 2454 :=
-  crt_batch 19 6769 18 7254 2408 2454
+private theorem run19_2408 : Checked 19 (14533^18-2) (13835^19) 2408 2454 :=
+  crt_batch 19 13835 18 14533 2408 2454
 
-private theorem run19_2454 : Checked 19 (7254^18-2) (6769^19) 2454 2502 :=
-  crt_batch 19 6769 18 7254 2454 2502
+private theorem run19_2454 : Checked 19 (14533^18-2) (13835^19) 2454 2502 :=
+  crt_batch 19 13835 18 14533 2454 2502
 
-private theorem run19_2502 : Checked 19 (7254^18-2) (6769^19) 2502 2556 :=
-  crt_batch 19 6769 18 7254 2502 2556
+private theorem run19_2502 : Checked 19 (14533^18-2) (13835^19) 2502 2556 :=
+  crt_batch 19 13835 18 14533 2502 2556
 
-private theorem run19_2556 : Checked 19 (7254^18-2) (6769^19) 2556 2608 :=
-  crt_batch 19 6769 18 7254 2556 2608
+private theorem run19_2556 : Checked 19 (14533^18-2) (13835^19) 2556 2608 :=
+  crt_batch 19 13835 18 14533 2556 2608
 
-private theorem run19_2608 : Checked 19 (7254^18-2) (6769^19) 2608 2658 :=
-  crt_batch 19 6769 18 7254 2608 2658
+private theorem run19_2608 : Checked 19 (14533^18-2) (13835^19) 2608 2658 :=
+  crt_batch 19 13835 18 14533 2608 2658
 
-private theorem run19_2658 : Checked 19 (7254^18-2) (6769^19) 2658 2708 :=
-  crt_batch 19 6769 18 7254 2658 2708
+private theorem run19_2658 : Checked 19 (14533^18-2) (13835^19) 2658 2708 :=
+  crt_batch 19 13835 18 14533 2658 2708
 
-private theorem run19_2708 : Checked 19 (7254^18-2) (6769^19) 2708 2754 :=
-  crt_batch 19 6769 18 7254 2708 2754
+private theorem run19_2708 : Checked 19 (14533^18-2) (13835^19) 2708 2754 :=
+  crt_batch 19 13835 18 14533 2708 2754
 
-private theorem run19_2754 : Checked 19 (7254^18-2) (6769^19) 2754 2802 :=
-  crt_batch 19 6769 18 7254 2754 2802
+private theorem run19_2754 : Checked 19 (14533^18-2) (13835^19) 2754 2802 :=
+  crt_batch 19 13835 18 14533 2754 2802
 
-private theorem run19_2802 : Checked 19 (7254^18-2) (6769^19) 2802 2850 :=
-  crt_batch 19 6769 18 7254 2802 2850
+private theorem run19_2802 : Checked 19 (14533^18-2) (13835^19) 2802 2850 :=
+  crt_batch 19 13835 18 14533 2802 2850
 
-private theorem run19_2850 : Checked 19 (7254^18-2) (6769^19) 2850 2899 :=
-  crt_batch 19 6769 18 7254 2850 2899
+private theorem run19_2850 : Checked 19 (14533^18-2) (13835^19) 2850 2899 :=
+  crt_batch 19 13835 18 14533 2850 2899
 
-private theorem run19_2899 : Checked 19 (7254^18-2) (6769^19) 2899 2942 :=
-  crt_batch 19 6769 18 7254 2899 2942
+private theorem run19_2899 : Checked 19 (14533^18-2) (13835^19) 2899 2942 :=
+  crt_batch 19 13835 18 14533 2899 2942
 
-private theorem run19_2942 : Checked 19 (7254^18-2) (6769^19) 2942 2994 :=
-  crt_batch 19 6769 18 7254 2942 2994
+private theorem run19_2942 : Checked 19 (14533^18-2) (13835^19) 2942 2994 :=
+  crt_batch 19 13835 18 14533 2942 2994
 
-private theorem run19_2994 : Checked 19 (7254^18-2) (6769^19) 2994 3044 :=
-  crt_batch 19 6769 18 7254 2994 3044
+private theorem run19_2994 : Checked 19 (14533^18-2) (13835^19) 2994 3044 :=
+  crt_batch 19 13835 18 14533 2994 3044
 
-private theorem run19_3044 : Checked 19 (7254^18-2) (6769^19) 3044 3086 :=
-  crt_batch 19 6769 18 7254 3044 3086
+private theorem run19_3044 : Checked 19 (14533^18-2) (13835^19) 3044 3086 :=
+  crt_batch 19 13835 18 14533 3044 3086
 
-private theorem run19_3086 : Checked 19 (7254^18-2) (6769^19) 3086 3134 :=
-  crt_batch 19 6769 18 7254 3086 3134
+private theorem run19_3086 : Checked 19 (14533^18-2) (13835^19) 3086 3134 :=
+  crt_batch 19 13835 18 14533 3086 3134
 
-private theorem run19_3134 : Checked 19 (7254^18-2) (6769^19) 3134 3174 :=
-  crt_batch 19 6769 18 7254 3134 3174
+private theorem run19_3134 : Checked 19 (14533^18-2) (13835^19) 3134 3174 :=
+  crt_batch 19 13835 18 14533 3134 3174
 
-private theorem run19_3174 : Checked 19 (7254^18-2) (6769^19) 3174 3224 :=
-  crt_batch 19 6769 18 7254 3174 3224
+private theorem run19_3174 : Checked 19 (14533^18-2) (13835^19) 3174 3224 :=
+  crt_batch 19 13835 18 14533 3174 3224
 
-private theorem run19_3224 : Checked 19 (7254^18-2) (6769^19) 3224 3270 :=
-  crt_batch 19 6769 18 7254 3224 3270
+private theorem run19_3224 : Checked 19 (14533^18-2) (13835^19) 3224 3270 :=
+  crt_batch 19 13835 18 14533 3224 3270
 
-private theorem run19_3270 : Checked 19 (7254^18-2) (6769^19) 3270 3315 :=
-  crt_batch 19 6769 18 7254 3270 3315
+private theorem run19_3270 : Checked 19 (14533^18-2) (13835^19) 3270 3315 :=
+  crt_batch 19 13835 18 14533 3270 3315
 
-private theorem run19_3315 : Checked 19 (7254^18-2) (6769^19) 3315 3355 :=
-  crt_batch 19 6769 18 7254 3315 3355
+private theorem run19_3315 : Checked 19 (14533^18-2) (13835^19) 3315 3355 :=
+  crt_batch 19 13835 18 14533 3315 3355
 
-private theorem run19_3355 : Checked 19 (7254^18-2) (6769^19) 3355 3400 :=
-  crt_batch 19 6769 18 7254 3355 3400
+private theorem run19_3355 : Checked 19 (14533^18-2) (13835^19) 3355 3400 :=
+  crt_batch 19 13835 18 14533 3355 3400
 
-private theorem run19_3400 : Checked 19 (7254^18-2) (6769^19) 3400 3445 :=
-  crt_batch 19 6769 18 7254 3400 3445
+private theorem run19_3400 : Checked 19 (14533^18-2) (13835^19) 3400 3445 :=
+  crt_batch 19 13835 18 14533 3400 3445
 
-private theorem run19_3445 : Checked 19 (7254^18-2) (6769^19) 3445 3488 :=
-  crt_batch 19 6769 18 7254 3445 3488
+private theorem run19_3445 : Checked 19 (14533^18-2) (13835^19) 3445 3488 :=
+  crt_batch 19 13835 18 14533 3445 3488
 
-private theorem run19_3488 : Checked 19 (7254^18-2) (6769^19) 3488 3536 :=
-  crt_batch 19 6769 18 7254 3488 3536
+private theorem run19_3488 : Checked 19 (14533^18-2) (13835^19) 3488 3536 :=
+  crt_batch 19 13835 18 14533 3488 3536
 
-private theorem run19_3536 : Checked 19 (7254^18-2) (6769^19) 3536 3576 :=
-  crt_batch 19 6769 18 7254 3536 3576
+private theorem run19_3536 : Checked 19 (14533^18-2) (13835^19) 3536 3576 :=
+  crt_batch 19 13835 18 14533 3536 3576
 
-private theorem run19_3576 : Checked 19 (7254^18-2) (6769^19) 3576 3620 :=
-  crt_batch 19 6769 18 7254 3576 3620
+private theorem run19_3576 : Checked 19 (14533^18-2) (13835^19) 3576 3620 :=
+  crt_batch 19 13835 18 14533 3576 3620
 
-private theorem run19_3620 : Checked 19 (7254^18-2) (6769^19) 3620 3668 :=
-  crt_batch 19 6769 18 7254 3620 3668
+private theorem run19_3620 : Checked 19 (14533^18-2) (13835^19) 3620 3668 :=
+  crt_batch 19 13835 18 14533 3620 3668
 
-private theorem run19_3668 : Checked 19 (7254^18-2) (6769^19) 3668 3714 :=
-  crt_batch 19 6769 18 7254 3668 3714
+private theorem run19_3668 : Checked 19 (14533^18-2) (13835^19) 3668 3714 :=
+  crt_batch 19 13835 18 14533 3668 3714
 
-private theorem run19_3714 : Checked 19 (7254^18-2) (6769^19) 3714 3760 :=
-  crt_batch 19 6769 18 7254 3714 3760
+private theorem run19_3714 : Checked 19 (14533^18-2) (13835^19) 3714 3760 :=
+  crt_batch 19 13835 18 14533 3714 3760
 
-private theorem run19_3760 : Checked 19 (7254^18-2) (6769^19) 3760 3801 :=
-  crt_batch 19 6769 18 7254 3760 3801
+private theorem run19_3760 : Checked 19 (14533^18-2) (13835^19) 3760 3801 :=
+  crt_batch 19 13835 18 14533 3760 3801
 
-private theorem run19_3801 : Checked 19 (7254^18-2) (6769^19) 3801 3846 :=
-  crt_batch 19 6769 18 7254 3801 3846
+private theorem run19_3801 : Checked 19 (14533^18-2) (13835^19) 3801 3846 :=
+  crt_batch 19 13835 18 14533 3801 3846
 
-private theorem run19_3846 : Checked 19 (7254^18-2) (6769^19) 3846 3888 :=
-  crt_batch 19 6769 18 7254 3846 3888
+private theorem run19_3846 : Checked 19 (14533^18-2) (13835^19) 3846 3888 :=
+  crt_batch 19 13835 18 14533 3846 3888
 
-private theorem run19_3888 : Checked 19 (7254^18-2) (6769^19) 3888 3928 :=
-  crt_batch 19 6769 18 7254 3888 3928
+private theorem run19_3888 : Checked 19 (14533^18-2) (13835^19) 3888 3928 :=
+  crt_batch 19 13835 18 14533 3888 3928
 
-private theorem run19_3928 : Checked 19 (7254^18-2) (6769^19) 3928 3970 :=
-  crt_batch 19 6769 18 7254 3928 3970
+private theorem run19_3928 : Checked 19 (14533^18-2) (13835^19) 3928 3970 :=
+  crt_batch 19 13835 18 14533 3928 3970
 
-private theorem run19_3970 : Checked 19 (7254^18-2) (6769^19) 3970 4012 :=
-  crt_batch 19 6769 18 7254 3970 4012
+private theorem run19_3970 : Checked 19 (14533^18-2) (13835^19) 3970 4012 :=
+  crt_batch 19 13835 18 14533 3970 4012
 
-private theorem run19_4012 : Checked 19 (7254^18-2) (6769^19) 4012 4057 :=
-  crt_batch 19 6769 18 7254 4012 4057
+private theorem run19_4012 : Checked 19 (14533^18-2) (13835^19) 4012 4057 :=
+  crt_batch 19 13835 18 14533 4012 4057
 
-private theorem run19_4057 : Checked 19 (7254^18-2) (6769^19) 4057 4095 :=
-  crt_batch 19 6769 18 7254 4057 4095
+private theorem run19_4057 : Checked 19 (14533^18-2) (13835^19) 4057 4095 :=
+  crt_batch 19 13835 18 14533 4057 4095
 
-private theorem run19_4095 : Checked 19 (7254^18-2) (6769^19) 4095 4141 :=
-  crt_batch 19 6769 18 7254 4095 4141
+private theorem run19_4095 : Checked 19 (14533^18-2) (13835^19) 4095 4141 :=
+  crt_batch 19 13835 18 14533 4095 4141
 
-private theorem run19_4141 : Checked 19 (7254^18-2) (6769^19) 4141 4182 :=
-  crt_batch 19 6769 18 7254 4141 4182
+private theorem run19_4141 : Checked 19 (14533^18-2) (13835^19) 4141 4182 :=
+  crt_batch 19 13835 18 14533 4141 4182
 
-private theorem run19_4182 : Checked 19 (7254^18-2) (6769^19) 4182 4220 :=
-  crt_batch 19 6769 18 7254 4182 4220
+private theorem run19_4182 : Checked 19 (14533^18-2) (13835^19) 4182 4220 :=
+  crt_batch 19 13835 18 14533 4182 4220
 
-private theorem run19_4220 : Checked 19 (7254^18-2) (6769^19) 4220 4262 :=
-  crt_batch 19 6769 18 7254 4220 4262
+private theorem run19_4220 : Checked 19 (14533^18-2) (13835^19) 4220 4262 :=
+  crt_batch 19 13835 18 14533 4220 4262
 
-private theorem run19_4262 : Checked 19 (7254^18-2) (6769^19) 4262 4306 :=
-  crt_batch 19 6769 18 7254 4262 4306
+private theorem run19_4262 : Checked 19 (14533^18-2) (13835^19) 4262 4306 :=
+  crt_batch 19 13835 18 14533 4262 4306
 
-private theorem run19_4306 : Checked 19 (7254^18-2) (6769^19) 4306 4346 :=
-  crt_batch 19 6769 18 7254 4306 4346
+private theorem run19_4306 : Checked 19 (14533^18-2) (13835^19) 4306 4346 :=
+  crt_batch 19 13835 18 14533 4306 4346
 
-private theorem run19_4346 : Checked 19 (7254^18-2) (6769^19) 4346 4390 :=
-  crt_batch 19 6769 18 7254 4346 4390
+private theorem run19_4346 : Checked 19 (14533^18-2) (13835^19) 4346 4390 :=
+  crt_batch 19 13835 18 14533 4346 4390
 
-private theorem run19_4390 : Checked 19 (7254^18-2) (6769^19) 4390 4431 :=
-  crt_batch 19 6769 18 7254 4390 4431
+private theorem run19_4390 : Checked 19 (14533^18-2) (13835^19) 4390 4431 :=
+  crt_batch 19 13835 18 14533 4390 4431
 
-private theorem run19_4431 : Checked 19 (7254^18-2) (6769^19) 4431 4470 :=
-  crt_batch 19 6769 18 7254 4431 4470
+private theorem run19_4431 : Checked 19 (14533^18-2) (13835^19) 4431 4470 :=
+  crt_batch 19 13835 18 14533 4431 4470
 
-private theorem run19_4470 : Checked 19 (7254^18-2) (6769^19) 4470 4514 :=
-  crt_batch 19 6769 18 7254 4470 4514
+private theorem run19_4470 : Checked 19 (14533^18-2) (13835^19) 4470 4514 :=
+  crt_batch 19 13835 18 14533 4470 4514
 
-private theorem run19_4514 : Checked 19 (7254^18-2) (6769^19) 4514 4554 :=
-  crt_batch 19 6769 18 7254 4514 4554
+private theorem run19_4514 : Checked 19 (14533^18-2) (13835^19) 4514 4554 :=
+  crt_batch 19 13835 18 14533 4514 4554
 
-private theorem run19_4554 : Checked 19 (7254^18-2) (6769^19) 4554 4598 :=
-  crt_batch 19 6769 18 7254 4554 4598
+private theorem run19_4554 : Checked 19 (14533^18-2) (13835^19) 4554 4598 :=
+  crt_batch 19 13835 18 14533 4554 4598
 
-private theorem run19_4598 : Checked 19 (7254^18-2) (6769^19) 4598 4639 :=
-  crt_batch 19 6769 18 7254 4598 4639
+private theorem run19_4598 : Checked 19 (14533^18-2) (13835^19) 4598 4639 :=
+  crt_batch 19 13835 18 14533 4598 4639
 
-private theorem run19_4639 : Checked 19 (7254^18-2) (6769^19) 4639 4674 :=
-  crt_batch 19 6769 18 7254 4639 4674
+private theorem run19_4639 : Checked 19 (14533^18-2) (13835^19) 4639 4674 :=
+  crt_batch 19 13835 18 14533 4639 4674
 
-private theorem run19_4674 : Checked 19 (7254^18-2) (6769^19) 4674 4716 :=
-  crt_batch 19 6769 18 7254 4674 4716
+private theorem run19_4674 : Checked 19 (14533^18-2) (13835^19) 4674 4716 :=
+  crt_batch 19 13835 18 14533 4674 4716
 
-private theorem run19_4716 : Checked 19 (7254^18-2) (6769^19) 4716 4756 :=
-  crt_batch 19 6769 18 7254 4716 4756
+private theorem run19_4716 : Checked 19 (14533^18-2) (13835^19) 4716 4756 :=
+  crt_batch 19 13835 18 14533 4716 4756
 
-private theorem run19_4756 : Checked 19 (7254^18-2) (6769^19) 4756 4795 :=
-  crt_batch 19 6769 18 7254 4756 4795
+private theorem run19_4756 : Checked 19 (14533^18-2) (13835^19) 4756 4795 :=
+  crt_batch 19 13835 18 14533 4756 4795
 
-private theorem run19_4795 : Checked 19 (7254^18-2) (6769^19) 4795 4831 :=
-  crt_batch 19 6769 18 7254 4795 4831
+private theorem run19_4795 : Checked 19 (14533^18-2) (13835^19) 4795 4831 :=
+  crt_batch 19 13835 18 14533 4795 4831
 
-private theorem run19_4831 : Checked 19 (7254^18-2) (6769^19) 4831 4868 :=
-  crt_batch 19 6769 18 7254 4831 4868
+private theorem run19_4831 : Checked 19 (14533^18-2) (13835^19) 4831 4868 :=
+  crt_batch 19 13835 18 14533 4831 4868
 
-private theorem run19_4868 : Checked 19 (7254^18-2) (6769^19) 4868 4904 :=
-  crt_batch 19 6769 18 7254 4868 4904
+private theorem run19_4868 : Checked 19 (14533^18-2) (13835^19) 4868 4904 :=
+  crt_batch 19 13835 18 14533 4868 4904
 
-private theorem run19_4904 : Checked 19 (7254^18-2) (6769^19) 4904 4946 :=
-  crt_batch 19 6769 18 7254 4904 4946
+private theorem run19_4904 : Checked 19 (14533^18-2) (13835^19) 4904 4946 :=
+  crt_batch 19 13835 18 14533 4904 4946
 
-private theorem run19_4946 : Checked 19 (7254^18-2) (6769^19) 4946 4992 :=
-  crt_batch 19 6769 18 7254 4946 4992
+private theorem run19_4946 : Checked 19 (14533^18-2) (13835^19) 4946 4992 :=
+  crt_batch 19 13835 18 14533 4946 4992
 
-private theorem run19_4992 : Checked 19 (7254^18-2) (6769^19) 4992 5024 :=
-  crt_batch 19 6769 18 7254 4992 5024
+private theorem run19_4992 : Checked 19 (14533^18-2) (13835^19) 4992 5024 :=
+  crt_batch 19 13835 18 14533 4992 5024
 
-private theorem run19_5024 : Checked 19 (7254^18-2) (6769^19) 5024 5064 :=
-  crt_batch 19 6769 18 7254 5024 5064
+private theorem run19_5024 : Checked 19 (14533^18-2) (13835^19) 5024 5064 :=
+  crt_batch 19 13835 18 14533 5024 5064
 
-private theorem run19_5064 : Checked 19 (7254^18-2) (6769^19) 5064 5108 :=
-  crt_batch 19 6769 18 7254 5064 5108
+private theorem run19_5064 : Checked 19 (14533^18-2) (13835^19) 5064 5108 :=
+  crt_batch 19 13835 18 14533 5064 5108
 
-private theorem run19_5108 : Checked 19 (7254^18-2) (6769^19) 5108 5144 :=
-  crt_batch 19 6769 18 7254 5108 5144
+private theorem run19_5108 : Checked 19 (14533^18-2) (13835^19) 5108 5144 :=
+  crt_batch 19 13835 18 14533 5108 5144
 
-private theorem run19_5144 : Checked 19 (7254^18-2) (6769^19) 5144 5184 :=
-  crt_batch 19 6769 18 7254 5144 5184
+private theorem run19_5144 : Checked 19 (14533^18-2) (13835^19) 5144 5184 :=
+  crt_batch 19 13835 18 14533 5144 5184
 
-private theorem run19_5184 : Checked 19 (7254^18-2) (6769^19) 5184 5223 :=
-  crt_batch 19 6769 18 7254 5184 5223
+private theorem run19_5184 : Checked 19 (14533^18-2) (13835^19) 5184 5223 :=
+  crt_batch 19 13835 18 14533 5184 5223
 
-private theorem run19_5223 : Checked 19 (7254^18-2) (6769^19) 5223 5264 :=
-  crt_batch 19 6769 18 7254 5223 5264
+private theorem run19_5223 : Checked 19 (14533^18-2) (13835^19) 5223 5264 :=
+  crt_batch 19 13835 18 14533 5223 5264
 
-private theorem run19_5264 : Checked 19 (7254^18-2) (6769^19) 5264 5302 :=
-  crt_batch 19 6769 18 7254 5264 5302
+private theorem run19_5264 : Checked 19 (14533^18-2) (13835^19) 5264 5302 :=
+  crt_batch 19 13835 18 14533 5264 5302
 
-private theorem run19_5302 : Checked 19 (7254^18-2) (6769^19) 5302 5340 :=
-  crt_batch 19 6769 18 7254 5302 5340
+private theorem run19_5302 : Checked 19 (14533^18-2) (13835^19) 5302 5340 :=
+  crt_batch 19 13835 18 14533 5302 5340
 
-private theorem run19_5340 : Checked 19 (7254^18-2) (6769^19) 5340 5378 :=
-  crt_batch 19 6769 18 7254 5340 5378
+private theorem run19_5340 : Checked 19 (14533^18-2) (13835^19) 5340 5378 :=
+  crt_batch 19 13835 18 14533 5340 5378
 
-private theorem run19_5378 : Checked 19 (7254^18-2) (6769^19) 5378 5419 :=
-  crt_batch 19 6769 18 7254 5378 5419
+private theorem run19_5378 : Checked 19 (14533^18-2) (13835^19) 5378 5419 :=
+  crt_batch 19 13835 18 14533 5378 5419
 
-private theorem run19_5419 : Checked 19 (7254^18-2) (6769^19) 5419 5454 :=
-  crt_batch 19 6769 18 7254 5419 5454
+private theorem run19_5419 : Checked 19 (14533^18-2) (13835^19) 5419 5454 :=
+  crt_batch 19 13835 18 14533 5419 5454
 
-private theorem run19_5454 : Checked 19 (7254^18-2) (6769^19) 5454 5491 :=
-  crt_batch 19 6769 18 7254 5454 5491
+private theorem run19_5454 : Checked 19 (14533^18-2) (13835^19) 5454 5491 :=
+  crt_batch 19 13835 18 14533 5454 5491
 
-private theorem run19_5491 : Checked 19 (7254^18-2) (6769^19) 5491 5530 :=
-  crt_batch 19 6769 18 7254 5491 5530
+private theorem run19_5491 : Checked 19 (14533^18-2) (13835^19) 5491 5530 :=
+  crt_batch 19 13835 18 14533 5491 5530
 
-private theorem run19_5530 : Checked 19 (7254^18-2) (6769^19) 5530 5566 :=
-  crt_batch 19 6769 18 7254 5530 5566
+private theorem run19_5530 : Checked 19 (14533^18-2) (13835^19) 5530 5566 :=
+  crt_batch 19 13835 18 14533 5530 5566
 
-private theorem run19_5566 : Checked 19 (7254^18-2) (6769^19) 5566 5610 :=
-  crt_batch 19 6769 18 7254 5566 5610
+private theorem run19_5566 : Checked 19 (14533^18-2) (13835^19) 5566 5610 :=
+  crt_batch 19 13835 18 14533 5566 5610
 
-private theorem run19_5610 : Checked 19 (7254^18-2) (6769^19) 5610 5648 :=
-  crt_batch 19 6769 18 7254 5610 5648
+private theorem run19_5610 : Checked 19 (14533^18-2) (13835^19) 5610 5648 :=
+  crt_batch 19 13835 18 14533 5610 5648
 
-private theorem run19_5648 : Checked 19 (7254^18-2) (6769^19) 5648 5682 :=
-  crt_batch 19 6769 18 7254 5648 5682
+private theorem run19_5648 : Checked 19 (14533^18-2) (13835^19) 5648 5682 :=
+  crt_batch 19 13835 18 14533 5648 5682
 
-private theorem run19_5682 : Checked 19 (7254^18-2) (6769^19) 5682 5718 :=
-  crt_batch 19 6769 18 7254 5682 5718
+private theorem run19_5682 : Checked 19 (14533^18-2) (13835^19) 5682 5718 :=
+  crt_batch 19 13835 18 14533 5682 5718
 
-private theorem run19_5718 : Checked 19 (7254^18-2) (6769^19) 5718 5759 :=
-  crt_batch 19 6769 18 7254 5718 5759
+private theorem run19_5718 : Checked 19 (14533^18-2) (13835^19) 5718 5759 :=
+  crt_batch 19 13835 18 14533 5718 5759
 
-private theorem run19_5759 : Checked 19 (7254^18-2) (6769^19) 5759 5792 :=
-  crt_batch 19 6769 18 7254 5759 5792
+private theorem run19_5759 : Checked 19 (14533^18-2) (13835^19) 5759 5792 :=
+  crt_batch 19 13835 18 14533 5759 5792
 
-private theorem run19_5792 : Checked 19 (7254^18-2) (6769^19) 5792 5832 :=
-  crt_batch 19 6769 18 7254 5792 5832
+private theorem run19_5792 : Checked 19 (14533^18-2) (13835^19) 5792 5832 :=
+  crt_batch 19 13835 18 14533 5792 5832
 
-private theorem run19_5832 : Checked 19 (7254^18-2) (6769^19) 5832 5866 :=
-  crt_batch 19 6769 18 7254 5832 5866
+private theorem run19_5832 : Checked 19 (14533^18-2) (13835^19) 5832 5866 :=
+  crt_batch 19 13835 18 14533 5832 5866
 
-private theorem run19_5866 : Checked 19 (7254^18-2) (6769^19) 5866 5902 :=
-  crt_batch 19 6769 18 7254 5866 5902
+private theorem run19_5866 : Checked 19 (14533^18-2) (13835^19) 5866 5902 :=
+  crt_batch 19 13835 18 14533 5866 5902
 
-private theorem run19_5902 : Checked 19 (7254^18-2) (6769^19) 5902 5941 :=
-  crt_batch 19 6769 18 7254 5902 5941
+private theorem run19_5902 : Checked 19 (14533^18-2) (13835^19) 5902 5941 :=
+  crt_batch 19 13835 18 14533 5902 5941
 
-private theorem run19_5941 : Checked 19 (7254^18-2) (6769^19) 5941 5978 :=
-  crt_batch 19 6769 18 7254 5941 5978
+private theorem run19_5941 : Checked 19 (14533^18-2) (13835^19) 5941 5978 :=
+  crt_batch 19 13835 18 14533 5941 5978
 
-private theorem run19_5978 : Checked 19 (7254^18-2) (6769^19) 5978 6014 :=
-  crt_batch 19 6769 18 7254 5978 6014
+private theorem run19_5978 : Checked 19 (14533^18-2) (13835^19) 5978 6014 :=
+  crt_batch 19 13835 18 14533 5978 6014
 
-private theorem run19_6014 : Checked 19 (7254^18-2) (6769^19) 6014 6051 :=
-  crt_batch 19 6769 18 7254 6014 6051
+private theorem run19_6014 : Checked 19 (14533^18-2) (13835^19) 6014 6051 :=
+  crt_batch 19 13835 18 14533 6014 6051
 
-private theorem run19_6051 : Checked 19 (7254^18-2) (6769^19) 6051 6084 :=
-  crt_batch 19 6769 18 7254 6051 6084
+private theorem run19_6051 : Checked 19 (14533^18-2) (13835^19) 6051 6084 :=
+  crt_batch 19 13835 18 14533 6051 6084
 
-private theorem run19_6084 : Checked 19 (7254^18-2) (6769^19) 6084 6116 :=
-  crt_batch 19 6769 18 7254 6084 6116
+private theorem run19_6084 : Checked 19 (14533^18-2) (13835^19) 6084 6116 :=
+  crt_batch 19 13835 18 14533 6084 6116
 
-private theorem run19_6116 : Checked 19 (7254^18-2) (6769^19) 6116 6157 :=
-  crt_batch 19 6769 18 7254 6116 6157
+private theorem run19_6116 : Checked 19 (14533^18-2) (13835^19) 6116 6157 :=
+  crt_batch 19 13835 18 14533 6116 6157
 
-private theorem run19_6157 : Checked 19 (7254^18-2) (6769^19) 6157 6192 :=
-  crt_batch 19 6769 18 7254 6157 6192
+private theorem run19_6157 : Checked 19 (14533^18-2) (13835^19) 6157 6192 :=
+  crt_batch 19 13835 18 14533 6157 6192
 
-private theorem run19_6192 : Checked 19 (7254^18-2) (6769^19) 6192 6228 :=
-  crt_batch 19 6769 18 7254 6192 6228
+private theorem run19_6192 : Checked 19 (14533^18-2) (13835^19) 6192 6228 :=
+  crt_batch 19 13835 18 14533 6192 6228
 
-private theorem run19_6228 : Checked 19 (7254^18-2) (6769^19) 6228 6270 :=
-  crt_batch 19 6769 18 7254 6228 6270
+private theorem run19_6228 : Checked 19 (14533^18-2) (13835^19) 6228 6270 :=
+  crt_batch 19 13835 18 14533 6228 6270
 
-private theorem run19_6270 : Checked 19 (7254^18-2) (6769^19) 6270 6302 :=
-  crt_batch 19 6769 18 7254 6270 6302
+private theorem run19_6270 : Checked 19 (14533^18-2) (13835^19) 6270 6302 :=
+  crt_batch 19 13835 18 14533 6270 6302
 
-private theorem run19_6302 : Checked 19 (7254^18-2) (6769^19) 6302 6332 :=
-  crt_batch 19 6769 18 7254 6302 6332
+private theorem run19_6302 : Checked 19 (14533^18-2) (13835^19) 6302 6332 :=
+  crt_batch 19 13835 18 14533 6302 6332
 
-private theorem run19_6332 : Checked 19 (7254^18-2) (6769^19) 6332 6371 :=
-  crt_batch 19 6769 18 7254 6332 6371
+private theorem run19_6332 : Checked 19 (14533^18-2) (13835^19) 6332 6371 :=
+  crt_batch 19 13835 18 14533 6332 6371
 
-private theorem run19_6371 : Checked 19 (7254^18-2) (6769^19) 6371 6408 :=
-  crt_batch 19 6769 18 7254 6371 6408
+private theorem run19_6371 : Checked 19 (14533^18-2) (13835^19) 6371 6408 :=
+  crt_batch 19 13835 18 14533 6371 6408
 
-private theorem run19_6408 : Checked 19 (7254^18-2) (6769^19) 6408 6442 :=
-  crt_batch 19 6769 18 7254 6408 6442
+private theorem run19_6408 : Checked 19 (14533^18-2) (13835^19) 6408 6442 :=
+  crt_batch 19 13835 18 14533 6408 6442
 
-private theorem run19_6442 : Checked 19 (7254^18-2) (6769^19) 6442 6480 :=
-  crt_batch 19 6769 18 7254 6442 6480
+private theorem run19_6442 : Checked 19 (14533^18-2) (13835^19) 6442 6480 :=
+  crt_batch 19 13835 18 14533 6442 6480
 
-private theorem run19_6480 : Checked 19 (7254^18-2) (6769^19) 6480 6514 :=
-  crt_batch 19 6769 18 7254 6480 6514
+private theorem run19_6480 : Checked 19 (14533^18-2) (13835^19) 6480 6514 :=
+  crt_batch 19 13835 18 14533 6480 6514
 
-private theorem run19_6514 : Checked 19 (7254^18-2) (6769^19) 6514 6548 :=
-  crt_batch 19 6769 18 7254 6514 6548
+private theorem run19_6514 : Checked 19 (14533^18-2) (13835^19) 6514 6548 :=
+  crt_batch 19 13835 18 14533 6514 6548
 
-private theorem run19_6548 : Checked 19 (7254^18-2) (6769^19) 6548 6578 :=
-  crt_batch 19 6769 18 7254 6548 6578
+private theorem run19_6548 : Checked 19 (14533^18-2) (13835^19) 6548 6578 :=
+  crt_batch 19 13835 18 14533 6548 6578
 
-private theorem run19_6578 : Checked 19 (7254^18-2) (6769^19) 6578 6620 :=
-  crt_batch 19 6769 18 7254 6578 6620
+private theorem run19_6578 : Checked 19 (14533^18-2) (13835^19) 6578 6620 :=
+  crt_batch 19 13835 18 14533 6578 6620
 
-private theorem run19_6620 : Checked 19 (7254^18-2) (6769^19) 6620 6659 :=
-  crt_batch 19 6769 18 7254 6620 6659
+private theorem run19_6620 : Checked 19 (14533^18-2) (13835^19) 6620 6659 :=
+  crt_batch 19 13835 18 14533 6620 6659
 
-private theorem run19_6659 : Checked 19 (7254^18-2) (6769^19) 6659 6691 :=
-  crt_batch 19 6769 18 7254 6659 6691
+private theorem run19_6659 : Checked 19 (14533^18-2) (13835^19) 6659 6691 :=
+  crt_batch 19 13835 18 14533 6659 6691
 
-private theorem run19_6691 : Checked 19 (7254^18-2) (6769^19) 6691 6722 :=
-  crt_batch 19 6769 18 7254 6691 6722
+private theorem run19_6691 : Checked 19 (14533^18-2) (13835^19) 6691 6722 :=
+  crt_batch 19 13835 18 14533 6691 6722
 
-private theorem run19_6722 : Checked 19 (7254^18-2) (6769^19) 6722 6762 :=
-  crt_batch 19 6769 18 7254 6722 6762
+private theorem run19_6722 : Checked 19 (14533^18-2) (13835^19) 6722 6762 :=
+  crt_batch 19 13835 18 14533 6722 6762
 
-private theorem run19_6762 : Checked 19 (7254^18-2) (6769^19) 6762 6770 :=
-  crt_batch 19 6769 18 7254 6762 6770
+private theorem run19_6762 : Checked 19 (14533^18-2) (13835^19) 6762 6792 :=
+  crt_batch 19 13835 18 14533 6762 6792
 
-public theorem page19_2 : Checked 19 (7254^18-2) (6769^19) 2 6770 :=
+private theorem run19_6792 : Checked 19 (14533^18-2) (13835^19) 6792 6832 :=
+  crt_batch 19 13835 18 14533 6792 6832
+
+private theorem run19_6832 : Checked 19 (14533^18-2) (13835^19) 6832 6870 :=
+  crt_batch 19 13835 18 14533 6832 6870
+
+private theorem run19_6870 : Checked 19 (14533^18-2) (13835^19) 6870 6902 :=
+  crt_batch 19 13835 18 14533 6870 6902
+
+private theorem run19_6902 : Checked 19 (14533^18-2) (13835^19) 6902 6938 :=
+  crt_batch 19 13835 18 14533 6902 6938
+
+private theorem run19_6938 : Checked 19 (14533^18-2) (13835^19) 6938 6972 :=
+  crt_batch 19 13835 18 14533 6938 6972
+
+private theorem run19_6972 : Checked 19 (14533^18-2) (13835^19) 6972 7007 :=
+  crt_batch 19 13835 18 14533 6972 7007
+
+private theorem run19_7007 : Checked 19 (14533^18-2) (13835^19) 7007 7036 :=
+  crt_batch 19 13835 18 14533 7007 7036
+
+private theorem run19_7036 : Checked 19 (14533^18-2) (13835^19) 7036 7074 :=
+  crt_batch 19 13835 18 14533 7036 7074
+
+private theorem run19_7074 : Checked 19 (14533^18-2) (13835^19) 7074 7105 :=
+  crt_batch 19 13835 18 14533 7074 7105
+
+private theorem run19_7105 : Checked 19 (14533^18-2) (13835^19) 7105 7142 :=
+  crt_batch 19 13835 18 14533 7105 7142
+
+private theorem run19_7142 : Checked 19 (14533^18-2) (13835^19) 7142 7176 :=
+  crt_batch 19 13835 18 14533 7142 7176
+
+private theorem run19_7176 : Checked 19 (14533^18-2) (13835^19) 7176 7212 :=
+  crt_batch 19 13835 18 14533 7176 7212
+
+private theorem run19_7212 : Checked 19 (14533^18-2) (13835^19) 7212 7246 :=
+  crt_batch 19 13835 18 14533 7212 7246
+
+private theorem run19_7246 : Checked 19 (14533^18-2) (13835^19) 7246 7286 :=
+  crt_batch 19 13835 18 14533 7246 7286
+
+private theorem run19_7286 : Checked 19 (14533^18-2) (13835^19) 7286 7316 :=
+  crt_batch 19 13835 18 14533 7286 7316
+
+private theorem run19_7316 : Checked 19 (14533^18-2) (13835^19) 7316 7352 :=
+  crt_batch 19 13835 18 14533 7316 7352
+
+public theorem page19_2 : Checked 19 (14533^18-2) (13835^19) 2 7352 :=
   (join (join (join (join (join (join (join run19_2
     run19_159)
     (join run19_265
-    run19_362))
-    (join (join run19_451
-    run19_533)
-    (join run19_612
+    (join run19_362
+    run19_451)))
+    (join (join run19_533
+    run19_612)
     (join run19_691
-    run19_766))))
-    (join (join (join run19_837
-    run19_906)
-    (join run19_976
-    run19_1040))
-    (join (join run19_1107
-    run19_1169)
-    (join run19_1236
-    (join run19_1296
-    run19_1358)))))
-    (join (join (join (join run19_1418
-    run19_1480)
-    (join run19_1538
-    run19_1596))
-    (join (join run19_1652
-    run19_1712)
-    (join run19_1768
-    (join run19_1821
-    run19_1880))))
-    (join (join (join run19_1933
-    run19_1989)
-    (join run19_2038
-    run19_2091))
-    (join (join run19_2146
-    run19_2202)
+    (join run19_766
+    run19_837))))
+    (join (join (join run19_906
+    run19_976)
+    (join run19_1040
+    (join run19_1107
+    run19_1169)))
+    (join (join run19_1236
+    run19_1296)
+    (join run19_1358
+    (join run19_1418
+    run19_1480)))))
+    (join (join (join (join run19_1538
+    run19_1596)
+    (join run19_1652
+    (join run19_1712
+    run19_1768)))
+    (join (join run19_1821
+    run19_1880)
+    (join run19_1933
+    (join run19_1989
+    run19_2038))))
+    (join (join (join run19_2091
+    run19_2146)
+    (join run19_2202
     (join run19_2256
-    (join run19_2301
-    run19_2354))))))
-    (join (join (join (join (join run19_2408
-    run19_2454)
+    run19_2301)))
+    (join (join run19_2354
+    run19_2408)
+    (join run19_2454
     (join run19_2502
-    run19_2556))
-    (join (join run19_2608
+    run19_2556))))))
+    (join (join (join (join (join run19_2608
     run19_2658)
     (join run19_2708
     (join run19_2754
-    run19_2802))))
-    (join (join (join run19_2850
+    run19_2802)))
+    (join (join run19_2850
     run19_2899)
     (join run19_2942
-    run19_2994))
-    (join (join run19_3044
-    run19_3086)
-    (join run19_3134
+    (join run19_2994
+    run19_3044))))
+    (join (join (join run19_3086
+    run19_3134)
     (join run19_3174
-    run19_3224)))))
-    (join (join (join (join run19_3270
-    run19_3315)
-    (join run19_3355
-    run19_3400))
-    (join (join run19_3445
-    run19_3488)
-    (join run19_3536
-    (join run19_3576
-    run19_3620))))
-    (join (join (join run19_3668
-    run19_3714)
-    (join run19_3760
-    run19_3801))
-    (join (join run19_3846
-    run19_3888)
-    (join run19_3928
-    (join run19_3970
-    run19_4012)))))))
-    (join (join (join (join (join (join run19_4057
-    run19_4095)
-    (join run19_4141
-    run19_4182))
-    (join (join run19_4220
-    run19_4262)
+    (join run19_3224
+    run19_3270)))
+    (join (join run19_3315
+    run19_3355)
+    (join run19_3400
+    (join run19_3445
+    run19_3488)))))
+    (join (join (join (join run19_3536
+    run19_3576)
+    (join run19_3620
+    (join run19_3668
+    run19_3714)))
+    (join (join run19_3760
+    run19_3801)
+    (join run19_3846
+    (join run19_3888
+    run19_3928))))
+    (join (join (join run19_3970
+    run19_4012)
+    (join run19_4057
+    (join run19_4095
+    run19_4141)))
+    (join (join run19_4182
+    run19_4220)
+    (join run19_4262
     (join run19_4306
-    (join run19_4346
-    run19_4390))))
-    (join (join (join run19_4431
-    run19_4470)
+    run19_4346)))))))
+    (join (join (join (join (join (join run19_4390
+    run19_4431)
+    (join run19_4470
     (join run19_4514
-    run19_4554))
+    run19_4554)))
     (join (join run19_4598
     run19_4639)
     (join run19_4674
     (join run19_4716
-    run19_4756)))))
-    (join (join (join (join run19_4795
+    run19_4756))))
+    (join (join (join run19_4795
     run19_4831)
     (join run19_4868
-    run19_4904))
-    (join (join run19_4946
-    run19_4992)
-    (join run19_5024
+    (join run19_4904
+    run19_4946)))
+    (join (join run19_4992
+    run19_5024)
     (join run19_5064
-    run19_5108))))
-    (join (join (join run19_5144
-    run19_5184)
-    (join run19_5223
-    run19_5264))
-    (join (join run19_5302
-    run19_5340)
-    (join run19_5378
-    (join run19_5419
-    run19_5454))))))
-    (join (join (join (join (join run19_5491
-    run19_5530)
-    (join run19_5566
-    run19_5610))
-    (join (join run19_5648
-    run19_5682)
-    (join run19_5718
-    (join run19_5759
-    run19_5792))))
-    (join (join (join run19_5832
-    run19_5866)
-    (join run19_5902
-    run19_5941))
-    (join (join run19_5978
-    run19_6014)
+    (join run19_5108
+    run19_5144)))))
+    (join (join (join (join run19_5184
+    run19_5223)
+    (join run19_5264
+    (join run19_5302
+    run19_5340)))
+    (join (join run19_5378
+    run19_5419)
+    (join run19_5454
+    (join run19_5491
+    run19_5530))))
+    (join (join (join run19_5566
+    run19_5610)
+    (join run19_5648
+    (join run19_5682
+    run19_5718)))
+    (join (join run19_5759
+    run19_5792)
+    (join run19_5832
+    (join run19_5866
+    run19_5902))))))
+    (join (join (join (join (join run19_5941
+    run19_5978)
+    (join run19_6014
     (join run19_6051
-    (join run19_6084
-    run19_6116)))))
-    (join (join (join (join run19_6157
-    run19_6192)
+    run19_6084)))
+    (join (join run19_6116
+    run19_6157)
+    (join run19_6192
     (join run19_6228
-    run19_6270))
-    (join (join run19_6302
+    run19_6270))))
+    (join (join (join run19_6302
     run19_6332)
     (join run19_6371
     (join run19_6408
-    run19_6442))))
-    (join (join (join run19_6480
+    run19_6442)))
+    (join (join run19_6480
     run19_6514)
     (join run19_6548
-    run19_6578))
-    (join (join run19_6620
-    run19_6659)
-    (join run19_6691
+    (join run19_6578
+    run19_6620)))))
+    (join (join (join (join run19_6659
+    run19_6691)
     (join run19_6722
-    run19_6762))))))))
+    (join run19_6762
+    run19_6792)))
+    (join (join run19_6832
+    run19_6870)
+    (join run19_6902
+    (join run19_6938
+    run19_6972))))
+    (join (join (join run19_7007
+    run19_7036)
+    (join run19_7074
+    (join run19_7105
+    run19_7142)))
+    (join (join run19_7176
+    run19_7212)
+    (join run19_7246
+    (join run19_7286
+    run19_7316))))))))
 
 end ErdosWoods.Comparison.Four.CRT

@@ -9,7 +9,7 @@ The two imports are separate. Neither environment is the kernel replay base.
 open Lean
 
 private def targets : List Name :=
-  [`four_explicit, `four_radical, `four_one_sided, `separates_four, `erdos_woods_via_four]
+  [`four_percent, `four_explicit, `four_radical, `four_one_sided, `separates_four, `erdos_woods_via_four]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/

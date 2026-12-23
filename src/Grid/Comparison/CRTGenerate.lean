@@ -30,7 +30,7 @@ private meta def position (hi : Nat) (test : Nat → Bool) : Nat := Id.run do
 
 private meta def least (n : Nat) : Nat := Id.run do
   if prime n then return n
-  for j in [:47] do
+  for j in [:61] do
     let q := tab[j]!
     if n % q == 0 then return q
   return n
@@ -70,7 +70,7 @@ private meta def inverse (a m : Nat) : Nat := Id.run do
     b := old - (q : Int)*b
   return ((-v) % (m : Int)).toNat
 
-/-- Each prime occupies sixteen bits, followed by the negative inverse
+/-- Each prime occupies seventeen bits, followed by the negative inverse
 in radix `f^g`, for `f` the whole prime power at the current prime. -/
 private meta def encode (a p g : Nat) : Nat := Id.run do
   let mut m := a*p
@@ -83,8 +83,8 @@ private meta def encode (a p g : Nat) : Nat := Id.run do
     let f := Nat.gcd m (q^32)
     let t := f^g
     let h := inverse (M/t) t
-    z := z + radix*(q + 65536*h)
-    radix := radix*65536*t
+    z := z + radix*(q + 131072*h)
+    radix := radix*131072*t
     m := m/f
     q := least m
   return z

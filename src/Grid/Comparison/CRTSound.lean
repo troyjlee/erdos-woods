@@ -39,7 +39,7 @@ private theorem location {g y a p q : ℕ} (pf : Prefix g y a p)
   exact ⟨i,hi,(pow_dvd_pow _ (Nat.le_mul_of_pos_right _ ge)).trans di⟩
 
 theorem row_sound {g L Y a y p : ℕ} {r : Row} (pf : Prefix g y a p)
-    (hy : 0 < y) (lo : L ≤ y) (hi : y+3 ≤ Y) (cap : Y ≤ 2^(16*g))
+    (hy : 0 < y) (lo : L ≤ y) (hi : y+3 ≤ Y) (cap : Y ≤ 2^(17*g))
     (ok : row g L Y a r = true) : D (g-1) y ≤ y := by
   let cut := r.start + r.codes.length
   change (Nat.ble r.stop count && Nat.ble cut r.stop &&
@@ -81,7 +81,7 @@ theorem Checked.sound {g P L : ℕ} (ok : Checked g L (P^g) 2 (P+1))
     (hg : 3 ≤ g) (hp : P ≤ bound) (hl : 7 ≤ L) :
     ∀ y : ℕ, L ≤ y → y ≤ P^g-3 → D (g-1) y ≤ y := by
   intro y lo hi
-  have cap : P^g ≤ 2^(16*g) := by
+  have cap : P^g ≤ 2^(17*g) := by
     rw [pow_mul]
     exact Nat.pow_le_pow_left (hp.trans (by decide)) _
   by_contra! bad

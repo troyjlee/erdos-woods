@@ -70,7 +70,7 @@ theorem Splits.reaches {g M y m lo hi w N r : ℕ} {cs : List ℕ}
       (Nat.dvd_add zm (dvd_mul_of_dvd_left mc _)) (select ok hi')
 
 theorem one_sound {g L Y a i y z : ℕ} (idx : i < count) (pf : Prefix g y a (atIndex i))
-    (hy : 0 < y) (lo : L ≤ y) (hi : y+3 ≤ Y) (cap : Y ≤ 2^(16*g))
+    (hy : 0 < y) (lo : L ≤ y) (hi : y+3 ≤ Y) (cap : Y ≤ 2^(17*g))
     (ok : one g L Y a i z = true) : D (g-1) y ≤ y := by
   let m := a * atIndex i
   let M := m^g

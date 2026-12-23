@@ -633,6 +633,7 @@ roots = [
   "OrdersWidthError",
   "OrdersWidths",
   "OrdersWindows",
+  "PercentBound",
   "RelativeAbsolute",
   "RelativeAccumulate",
   "RelativeBracket",

@@ -10,26 +10,70 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run71_2 : Checked 71 (794^62-2) (500^71) 2 159 :=
-  crt_batch 71 500 62 794 2 159
+private theorem run71_2 : Checked 71 (1783^64-2) (1265^71) 2 159 :=
+  crt_batch 71 1265 64 1783 2 159
 
-private theorem run71_159 : Checked 71 (794^62-2) (500^71) 159 265 :=
-  crt_batch 71 500 62 794 159 265
+private theorem run71_159 : Checked 71 (1783^64-2) (1265^71) 159 265 :=
+  crt_batch 71 1265 64 1783 159 265
 
-private theorem run71_265 : Checked 71 (794^62-2) (500^71) 265 362 :=
-  crt_batch 71 500 62 794 265 362
+private theorem run71_265 : Checked 71 (1783^64-2) (1265^71) 265 362 :=
+  crt_batch 71 1265 64 1783 265 362
 
-private theorem run71_362 : Checked 71 (794^62-2) (500^71) 362 451 :=
-  crt_batch 71 500 62 794 362 451
+private theorem run71_362 : Checked 71 (1783^64-2) (1265^71) 362 451 :=
+  crt_batch 71 1265 64 1783 362 451
 
-private theorem run71_451 : Checked 71 (794^62-2) (500^71) 451 501 :=
-  crt_batch 71 500 62 794 451 501
+private theorem run71_451 : Checked 71 (1783^64-2) (1265^71) 451 533 :=
+  crt_batch 71 1265 64 1783 451 533
 
-public theorem page71_2 : Checked 71 (794^62-2) (500^71) 2 501 :=
-  (join (join run71_2
+private theorem run71_533 : Checked 71 (1783^64-2) (1265^71) 533 612 :=
+  crt_batch 71 1265 64 1783 533 612
+
+private theorem run71_612 : Checked 71 (1783^64-2) (1265^71) 612 691 :=
+  crt_batch 71 1265 64 1783 612 691
+
+private theorem run71_691 : Checked 71 (1783^64-2) (1265^71) 691 766 :=
+  crt_batch 71 1265 64 1783 691 766
+
+private theorem run71_766 : Checked 71 (1783^64-2) (1265^71) 766 837 :=
+  crt_batch 71 1265 64 1783 766 837
+
+private theorem run71_837 : Checked 71 (1783^64-2) (1265^71) 837 906 :=
+  crt_batch 71 1265 64 1783 837 906
+
+private theorem run71_906 : Checked 71 (1783^64-2) (1265^71) 906 976 :=
+  crt_batch 71 1265 64 1783 906 976
+
+private theorem run71_976 : Checked 71 (1783^64-2) (1265^71) 976 1040 :=
+  crt_batch 71 1265 64 1783 976 1040
+
+private theorem run71_1040 : Checked 71 (1783^64-2) (1265^71) 1040 1107 :=
+  crt_batch 71 1265 64 1783 1040 1107
+
+private theorem run71_1107 : Checked 71 (1783^64-2) (1265^71) 1107 1169 :=
+  crt_batch 71 1265 64 1783 1107 1169
+
+private theorem run71_1169 : Checked 71 (1783^64-2) (1265^71) 1169 1236 :=
+  crt_batch 71 1265 64 1783 1169 1236
+
+private theorem run71_1236 : Checked 71 (1783^64-2) (1265^71) 1236 1266 :=
+  crt_batch 71 1265 64 1783 1236 1266
+
+public theorem page71_2 : Checked 71 (1783^64-2) (1265^71) 2 1266 :=
+  (join (join (join (join run71_2
     run71_159)
     (join run71_265
-    (join run71_362
-    run71_451)))
+    run71_362))
+    (join (join run71_451
+    run71_533)
+    (join run71_612
+    run71_691)))
+    (join (join (join run71_766
+    run71_837)
+    (join run71_906
+    run71_976))
+    (join (join run71_1040
+    run71_1107)
+    (join run71_1169
+    run71_1236))))
 
 end ErdosWoods.Comparison.Four.CRT

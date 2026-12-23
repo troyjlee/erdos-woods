@@ -1,6 +1,6 @@
 module
 
-public import Grid.Comparison.CRTSearch
+public import Grid.Comparison.PercentPower
 public import Grid.Comparison.ScreenBound
 
 /-!
@@ -15,12 +15,6 @@ spectral estimates for the four calibrations are assumed here.
 namespace ErdosWoods.Comparison.Four.Thousand
 open Spectral
 set_option exponentiation.threshold 1024
-
-theorem power (h : SixInput catalog) {y : ℕ} (hy : 0 < y) :
-    y^1001 < blockRad y^1000 := by
-  rcases le_or_gt y (25729^4-3) with hi|lo
-  · exact (passes_screen (by decide : 100 ≤ 1000) hy hi).2
-  exact (late h search (by unfold start; omega : start ≤ y)).2
 
 theorem one_sided (h : SixInput catalog) {x y : ℕ}
     (hx : 0 < x) (lt : x < y) :

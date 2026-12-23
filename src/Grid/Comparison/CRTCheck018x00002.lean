@@ -10,638 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run18_2 : Checked 18 (6362^17-2) (7254^18) 2 159 :=
-  crt_batch 18 7254 17 6362 2 159
+private theorem run18_2 : Checked 18 (15432^17-2) (14533^18) 2 159 :=
+  crt_batch 18 14533 17 15432 2 159
 
-private theorem run18_159 : Checked 18 (6362^17-2) (7254^18) 159 265 :=
-  crt_batch 18 7254 17 6362 159 265
+private theorem run18_159 : Checked 18 (15432^17-2) (14533^18) 159 265 :=
+  crt_batch 18 14533 17 15432 159 265
 
-private theorem run18_265 : Checked 18 (6362^17-2) (7254^18) 265 362 :=
-  crt_batch 18 7254 17 6362 265 362
+private theorem run18_265 : Checked 18 (15432^17-2) (14533^18) 265 362 :=
+  crt_batch 18 14533 17 15432 265 362
 
-private theorem run18_362 : Checked 18 (6362^17-2) (7254^18) 362 451 :=
-  crt_batch 18 7254 17 6362 362 451
+private theorem run18_362 : Checked 18 (15432^17-2) (14533^18) 362 451 :=
+  crt_batch 18 14533 17 15432 362 451
 
-private theorem run18_451 : Checked 18 (6362^17-2) (7254^18) 451 533 :=
-  crt_batch 18 7254 17 6362 451 533
+private theorem run18_451 : Checked 18 (15432^17-2) (14533^18) 451 533 :=
+  crt_batch 18 14533 17 15432 451 533
 
-private theorem run18_533 : Checked 18 (6362^17-2) (7254^18) 533 612 :=
-  crt_batch 18 7254 17 6362 533 612
+private theorem run18_533 : Checked 18 (15432^17-2) (14533^18) 533 612 :=
+  crt_batch 18 14533 17 15432 533 612
 
-private theorem run18_612 : Checked 18 (6362^17-2) (7254^18) 612 691 :=
-  crt_batch 18 7254 17 6362 612 691
+private theorem run18_612 : Checked 18 (15432^17-2) (14533^18) 612 691 :=
+  crt_batch 18 14533 17 15432 612 691
 
-private theorem run18_691 : Checked 18 (6362^17-2) (7254^18) 691 766 :=
-  crt_batch 18 7254 17 6362 691 766
+private theorem run18_691 : Checked 18 (15432^17-2) (14533^18) 691 766 :=
+  crt_batch 18 14533 17 15432 691 766
 
-private theorem run18_766 : Checked 18 (6362^17-2) (7254^18) 766 837 :=
-  crt_batch 18 7254 17 6362 766 837
+private theorem run18_766 : Checked 18 (15432^17-2) (14533^18) 766 837 :=
+  crt_batch 18 14533 17 15432 766 837
 
-private theorem run18_837 : Checked 18 (6362^17-2) (7254^18) 837 906 :=
-  crt_batch 18 7254 17 6362 837 906
+private theorem run18_837 : Checked 18 (15432^17-2) (14533^18) 837 906 :=
+  crt_batch 18 14533 17 15432 837 906
 
-private theorem run18_906 : Checked 18 (6362^17-2) (7254^18) 906 976 :=
-  crt_batch 18 7254 17 6362 906 976
+private theorem run18_906 : Checked 18 (15432^17-2) (14533^18) 906 976 :=
+  crt_batch 18 14533 17 15432 906 976
 
-private theorem run18_976 : Checked 18 (6362^17-2) (7254^18) 976 1040 :=
-  crt_batch 18 7254 17 6362 976 1040
+private theorem run18_976 : Checked 18 (15432^17-2) (14533^18) 976 1040 :=
+  crt_batch 18 14533 17 15432 976 1040
 
-private theorem run18_1040 : Checked 18 (6362^17-2) (7254^18) 1040 1107 :=
-  crt_batch 18 7254 17 6362 1040 1107
+private theorem run18_1040 : Checked 18 (15432^17-2) (14533^18) 1040 1107 :=
+  crt_batch 18 14533 17 15432 1040 1107
 
-private theorem run18_1107 : Checked 18 (6362^17-2) (7254^18) 1107 1169 :=
-  crt_batch 18 7254 17 6362 1107 1169
+private theorem run18_1107 : Checked 18 (15432^17-2) (14533^18) 1107 1169 :=
+  crt_batch 18 14533 17 15432 1107 1169
 
-private theorem run18_1169 : Checked 18 (6362^17-2) (7254^18) 1169 1236 :=
-  crt_batch 18 7254 17 6362 1169 1236
+private theorem run18_1169 : Checked 18 (15432^17-2) (14533^18) 1169 1236 :=
+  crt_batch 18 14533 17 15432 1169 1236
 
-private theorem run18_1236 : Checked 18 (6362^17-2) (7254^18) 1236 1296 :=
-  crt_batch 18 7254 17 6362 1236 1296
+private theorem run18_1236 : Checked 18 (15432^17-2) (14533^18) 1236 1296 :=
+  crt_batch 18 14533 17 15432 1236 1296
 
-private theorem run18_1296 : Checked 18 (6362^17-2) (7254^18) 1296 1358 :=
-  crt_batch 18 7254 17 6362 1296 1358
+private theorem run18_1296 : Checked 18 (15432^17-2) (14533^18) 1296 1358 :=
+  crt_batch 18 14533 17 15432 1296 1358
 
-private theorem run18_1358 : Checked 18 (6362^17-2) (7254^18) 1358 1418 :=
-  crt_batch 18 7254 17 6362 1358 1418
+private theorem run18_1358 : Checked 18 (15432^17-2) (14533^18) 1358 1418 :=
+  crt_batch 18 14533 17 15432 1358 1418
 
-private theorem run18_1418 : Checked 18 (6362^17-2) (7254^18) 1418 1480 :=
-  crt_batch 18 7254 17 6362 1418 1480
+private theorem run18_1418 : Checked 18 (15432^17-2) (14533^18) 1418 1480 :=
+  crt_batch 18 14533 17 15432 1418 1480
 
-private theorem run18_1480 : Checked 18 (6362^17-2) (7254^18) 1480 1538 :=
-  crt_batch 18 7254 17 6362 1480 1538
+private theorem run18_1480 : Checked 18 (15432^17-2) (14533^18) 1480 1538 :=
+  crt_batch 18 14533 17 15432 1480 1538
 
-private theorem run18_1538 : Checked 18 (6362^17-2) (7254^18) 1538 1596 :=
-  crt_batch 18 7254 17 6362 1538 1596
+private theorem run18_1538 : Checked 18 (15432^17-2) (14533^18) 1538 1596 :=
+  crt_batch 18 14533 17 15432 1538 1596
 
-private theorem run18_1596 : Checked 18 (6362^17-2) (7254^18) 1596 1652 :=
-  crt_batch 18 7254 17 6362 1596 1652
+private theorem run18_1596 : Checked 18 (15432^17-2) (14533^18) 1596 1652 :=
+  crt_batch 18 14533 17 15432 1596 1652
 
-private theorem run18_1652 : Checked 18 (6362^17-2) (7254^18) 1652 1712 :=
-  crt_batch 18 7254 17 6362 1652 1712
+private theorem run18_1652 : Checked 18 (15432^17-2) (14533^18) 1652 1712 :=
+  crt_batch 18 14533 17 15432 1652 1712
 
-private theorem run18_1712 : Checked 18 (6362^17-2) (7254^18) 1712 1768 :=
-  crt_batch 18 7254 17 6362 1712 1768
+private theorem run18_1712 : Checked 18 (15432^17-2) (14533^18) 1712 1768 :=
+  crt_batch 18 14533 17 15432 1712 1768
 
-private theorem run18_1768 : Checked 18 (6362^17-2) (7254^18) 1768 1821 :=
-  crt_batch 18 7254 17 6362 1768 1821
+private theorem run18_1768 : Checked 18 (15432^17-2) (14533^18) 1768 1821 :=
+  crt_batch 18 14533 17 15432 1768 1821
 
-private theorem run18_1821 : Checked 18 (6362^17-2) (7254^18) 1821 1880 :=
-  crt_batch 18 7254 17 6362 1821 1880
+private theorem run18_1821 : Checked 18 (15432^17-2) (14533^18) 1821 1880 :=
+  crt_batch 18 14533 17 15432 1821 1880
 
-private theorem run18_1880 : Checked 18 (6362^17-2) (7254^18) 1880 1933 :=
-  crt_batch 18 7254 17 6362 1880 1933
+private theorem run18_1880 : Checked 18 (15432^17-2) (14533^18) 1880 1933 :=
+  crt_batch 18 14533 17 15432 1880 1933
 
-private theorem run18_1933 : Checked 18 (6362^17-2) (7254^18) 1933 1989 :=
-  crt_batch 18 7254 17 6362 1933 1989
+private theorem run18_1933 : Checked 18 (15432^17-2) (14533^18) 1933 1989 :=
+  crt_batch 18 14533 17 15432 1933 1989
 
-private theorem run18_1989 : Checked 18 (6362^17-2) (7254^18) 1989 2038 :=
-  crt_batch 18 7254 17 6362 1989 2038
+private theorem run18_1989 : Checked 18 (15432^17-2) (14533^18) 1989 2038 :=
+  crt_batch 18 14533 17 15432 1989 2038
 
-private theorem run18_2038 : Checked 18 (6362^17-2) (7254^18) 2038 2091 :=
-  crt_batch 18 7254 17 6362 2038 2091
+private theorem run18_2038 : Checked 18 (15432^17-2) (14533^18) 2038 2091 :=
+  crt_batch 18 14533 17 15432 2038 2091
 
-private theorem run18_2091 : Checked 18 (6362^17-2) (7254^18) 2091 2146 :=
-  crt_batch 18 7254 17 6362 2091 2146
+private theorem run18_2091 : Checked 18 (15432^17-2) (14533^18) 2091 2146 :=
+  crt_batch 18 14533 17 15432 2091 2146
 
-private theorem run18_2146 : Checked 18 (6362^17-2) (7254^18) 2146 2202 :=
-  crt_batch 18 7254 17 6362 2146 2202
+private theorem run18_2146 : Checked 18 (15432^17-2) (14533^18) 2146 2202 :=
+  crt_batch 18 14533 17 15432 2146 2202
 
-private theorem run18_2202 : Checked 18 (6362^17-2) (7254^18) 2202 2256 :=
-  crt_batch 18 7254 17 6362 2202 2256
+private theorem run18_2202 : Checked 18 (15432^17-2) (14533^18) 2202 2256 :=
+  crt_batch 18 14533 17 15432 2202 2256
 
-private theorem run18_2256 : Checked 18 (6362^17-2) (7254^18) 2256 2301 :=
-  crt_batch 18 7254 17 6362 2256 2301
+private theorem run18_2256 : Checked 18 (15432^17-2) (14533^18) 2256 2301 :=
+  crt_batch 18 14533 17 15432 2256 2301
 
-private theorem run18_2301 : Checked 18 (6362^17-2) (7254^18) 2301 2354 :=
-  crt_batch 18 7254 17 6362 2301 2354
+private theorem run18_2301 : Checked 18 (15432^17-2) (14533^18) 2301 2354 :=
+  crt_batch 18 14533 17 15432 2301 2354
 
-private theorem run18_2354 : Checked 18 (6362^17-2) (7254^18) 2354 2408 :=
-  crt_batch 18 7254 17 6362 2354 2408
+private theorem run18_2354 : Checked 18 (15432^17-2) (14533^18) 2354 2408 :=
+  crt_batch 18 14533 17 15432 2354 2408
 
-private theorem run18_2408 : Checked 18 (6362^17-2) (7254^18) 2408 2454 :=
-  crt_batch 18 7254 17 6362 2408 2454
+private theorem run18_2408 : Checked 18 (15432^17-2) (14533^18) 2408 2454 :=
+  crt_batch 18 14533 17 15432 2408 2454
 
-private theorem run18_2454 : Checked 18 (6362^17-2) (7254^18) 2454 2502 :=
-  crt_batch 18 7254 17 6362 2454 2502
+private theorem run18_2454 : Checked 18 (15432^17-2) (14533^18) 2454 2502 :=
+  crt_batch 18 14533 17 15432 2454 2502
 
-private theorem run18_2502 : Checked 18 (6362^17-2) (7254^18) 2502 2556 :=
-  crt_batch 18 7254 17 6362 2502 2556
+private theorem run18_2502 : Checked 18 (15432^17-2) (14533^18) 2502 2556 :=
+  crt_batch 18 14533 17 15432 2502 2556
 
-private theorem run18_2556 : Checked 18 (6362^17-2) (7254^18) 2556 2608 :=
-  crt_batch 18 7254 17 6362 2556 2608
+private theorem run18_2556 : Checked 18 (15432^17-2) (14533^18) 2556 2608 :=
+  crt_batch 18 14533 17 15432 2556 2608
 
-private theorem run18_2608 : Checked 18 (6362^17-2) (7254^18) 2608 2658 :=
-  crt_batch 18 7254 17 6362 2608 2658
+private theorem run18_2608 : Checked 18 (15432^17-2) (14533^18) 2608 2658 :=
+  crt_batch 18 14533 17 15432 2608 2658
 
-private theorem run18_2658 : Checked 18 (6362^17-2) (7254^18) 2658 2708 :=
-  crt_batch 18 7254 17 6362 2658 2708
+private theorem run18_2658 : Checked 18 (15432^17-2) (14533^18) 2658 2708 :=
+  crt_batch 18 14533 17 15432 2658 2708
 
-private theorem run18_2708 : Checked 18 (6362^17-2) (7254^18) 2708 2754 :=
-  crt_batch 18 7254 17 6362 2708 2754
+private theorem run18_2708 : Checked 18 (15432^17-2) (14533^18) 2708 2754 :=
+  crt_batch 18 14533 17 15432 2708 2754
 
-private theorem run18_2754 : Checked 18 (6362^17-2) (7254^18) 2754 2802 :=
-  crt_batch 18 7254 17 6362 2754 2802
+private theorem run18_2754 : Checked 18 (15432^17-2) (14533^18) 2754 2802 :=
+  crt_batch 18 14533 17 15432 2754 2802
 
-private theorem run18_2802 : Checked 18 (6362^17-2) (7254^18) 2802 2850 :=
-  crt_batch 18 7254 17 6362 2802 2850
+private theorem run18_2802 : Checked 18 (15432^17-2) (14533^18) 2802 2850 :=
+  crt_batch 18 14533 17 15432 2802 2850
 
-private theorem run18_2850 : Checked 18 (6362^17-2) (7254^18) 2850 2899 :=
-  crt_batch 18 7254 17 6362 2850 2899
+private theorem run18_2850 : Checked 18 (15432^17-2) (14533^18) 2850 2899 :=
+  crt_batch 18 14533 17 15432 2850 2899
 
-private theorem run18_2899 : Checked 18 (6362^17-2) (7254^18) 2899 2942 :=
-  crt_batch 18 7254 17 6362 2899 2942
+private theorem run18_2899 : Checked 18 (15432^17-2) (14533^18) 2899 2942 :=
+  crt_batch 18 14533 17 15432 2899 2942
 
-private theorem run18_2942 : Checked 18 (6362^17-2) (7254^18) 2942 2994 :=
-  crt_batch 18 7254 17 6362 2942 2994
+private theorem run18_2942 : Checked 18 (15432^17-2) (14533^18) 2942 2994 :=
+  crt_batch 18 14533 17 15432 2942 2994
 
-private theorem run18_2994 : Checked 18 (6362^17-2) (7254^18) 2994 3044 :=
-  crt_batch 18 7254 17 6362 2994 3044
+private theorem run18_2994 : Checked 18 (15432^17-2) (14533^18) 2994 3044 :=
+  crt_batch 18 14533 17 15432 2994 3044
 
-private theorem run18_3044 : Checked 18 (6362^17-2) (7254^18) 3044 3086 :=
-  crt_batch 18 7254 17 6362 3044 3086
+private theorem run18_3044 : Checked 18 (15432^17-2) (14533^18) 3044 3086 :=
+  crt_batch 18 14533 17 15432 3044 3086
 
-private theorem run18_3086 : Checked 18 (6362^17-2) (7254^18) 3086 3134 :=
-  crt_batch 18 7254 17 6362 3086 3134
+private theorem run18_3086 : Checked 18 (15432^17-2) (14533^18) 3086 3134 :=
+  crt_batch 18 14533 17 15432 3086 3134
 
-private theorem run18_3134 : Checked 18 (6362^17-2) (7254^18) 3134 3174 :=
-  crt_batch 18 7254 17 6362 3134 3174
+private theorem run18_3134 : Checked 18 (15432^17-2) (14533^18) 3134 3174 :=
+  crt_batch 18 14533 17 15432 3134 3174
 
-private theorem run18_3174 : Checked 18 (6362^17-2) (7254^18) 3174 3224 :=
-  crt_batch 18 7254 17 6362 3174 3224
+private theorem run18_3174 : Checked 18 (15432^17-2) (14533^18) 3174 3224 :=
+  crt_batch 18 14533 17 15432 3174 3224
 
-private theorem run18_3224 : Checked 18 (6362^17-2) (7254^18) 3224 3270 :=
-  crt_batch 18 7254 17 6362 3224 3270
+private theorem run18_3224 : Checked 18 (15432^17-2) (14533^18) 3224 3270 :=
+  crt_batch 18 14533 17 15432 3224 3270
 
-private theorem run18_3270 : Checked 18 (6362^17-2) (7254^18) 3270 3315 :=
-  crt_batch 18 7254 17 6362 3270 3315
+private theorem run18_3270 : Checked 18 (15432^17-2) (14533^18) 3270 3315 :=
+  crt_batch 18 14533 17 15432 3270 3315
 
-private theorem run18_3315 : Checked 18 (6362^17-2) (7254^18) 3315 3355 :=
-  crt_batch 18 7254 17 6362 3315 3355
+private theorem run18_3315 : Checked 18 (15432^17-2) (14533^18) 3315 3355 :=
+  crt_batch 18 14533 17 15432 3315 3355
 
-private theorem run18_3355 : Checked 18 (6362^17-2) (7254^18) 3355 3400 :=
-  crt_batch 18 7254 17 6362 3355 3400
+private theorem run18_3355 : Checked 18 (15432^17-2) (14533^18) 3355 3400 :=
+  crt_batch 18 14533 17 15432 3355 3400
 
-private theorem run18_3400 : Checked 18 (6362^17-2) (7254^18) 3400 3445 :=
-  crt_batch 18 7254 17 6362 3400 3445
+private theorem run18_3400 : Checked 18 (15432^17-2) (14533^18) 3400 3445 :=
+  crt_batch 18 14533 17 15432 3400 3445
 
-private theorem run18_3445 : Checked 18 (6362^17-2) (7254^18) 3445 3488 :=
-  crt_batch 18 7254 17 6362 3445 3488
+private theorem run18_3445 : Checked 18 (15432^17-2) (14533^18) 3445 3488 :=
+  crt_batch 18 14533 17 15432 3445 3488
 
-private theorem run18_3488 : Checked 18 (6362^17-2) (7254^18) 3488 3536 :=
-  crt_batch 18 7254 17 6362 3488 3536
+private theorem run18_3488 : Checked 18 (15432^17-2) (14533^18) 3488 3536 :=
+  crt_batch 18 14533 17 15432 3488 3536
 
-private theorem run18_3536 : Checked 18 (6362^17-2) (7254^18) 3536 3576 :=
-  crt_batch 18 7254 17 6362 3536 3576
+private theorem run18_3536 : Checked 18 (15432^17-2) (14533^18) 3536 3576 :=
+  crt_batch 18 14533 17 15432 3536 3576
 
-private theorem run18_3576 : Checked 18 (6362^17-2) (7254^18) 3576 3620 :=
-  crt_batch 18 7254 17 6362 3576 3620
+private theorem run18_3576 : Checked 18 (15432^17-2) (14533^18) 3576 3620 :=
+  crt_batch 18 14533 17 15432 3576 3620
 
-private theorem run18_3620 : Checked 18 (6362^17-2) (7254^18) 3620 3668 :=
-  crt_batch 18 7254 17 6362 3620 3668
+private theorem run18_3620 : Checked 18 (15432^17-2) (14533^18) 3620 3668 :=
+  crt_batch 18 14533 17 15432 3620 3668
 
-private theorem run18_3668 : Checked 18 (6362^17-2) (7254^18) 3668 3714 :=
-  crt_batch 18 7254 17 6362 3668 3714
+private theorem run18_3668 : Checked 18 (15432^17-2) (14533^18) 3668 3714 :=
+  crt_batch 18 14533 17 15432 3668 3714
 
-private theorem run18_3714 : Checked 18 (6362^17-2) (7254^18) 3714 3760 :=
-  crt_batch 18 7254 17 6362 3714 3760
+private theorem run18_3714 : Checked 18 (15432^17-2) (14533^18) 3714 3760 :=
+  crt_batch 18 14533 17 15432 3714 3760
 
-private theorem run18_3760 : Checked 18 (6362^17-2) (7254^18) 3760 3801 :=
-  crt_batch 18 7254 17 6362 3760 3801
+private theorem run18_3760 : Checked 18 (15432^17-2) (14533^18) 3760 3801 :=
+  crt_batch 18 14533 17 15432 3760 3801
 
-private theorem run18_3801 : Checked 18 (6362^17-2) (7254^18) 3801 3846 :=
-  crt_batch 18 7254 17 6362 3801 3846
+private theorem run18_3801 : Checked 18 (15432^17-2) (14533^18) 3801 3846 :=
+  crt_batch 18 14533 17 15432 3801 3846
 
-private theorem run18_3846 : Checked 18 (6362^17-2) (7254^18) 3846 3888 :=
-  crt_batch 18 7254 17 6362 3846 3888
+private theorem run18_3846 : Checked 18 (15432^17-2) (14533^18) 3846 3888 :=
+  crt_batch 18 14533 17 15432 3846 3888
 
-private theorem run18_3888 : Checked 18 (6362^17-2) (7254^18) 3888 3928 :=
-  crt_batch 18 7254 17 6362 3888 3928
+private theorem run18_3888 : Checked 18 (15432^17-2) (14533^18) 3888 3928 :=
+  crt_batch 18 14533 17 15432 3888 3928
 
-private theorem run18_3928 : Checked 18 (6362^17-2) (7254^18) 3928 3970 :=
-  crt_batch 18 7254 17 6362 3928 3970
+private theorem run18_3928 : Checked 18 (15432^17-2) (14533^18) 3928 3970 :=
+  crt_batch 18 14533 17 15432 3928 3970
 
-private theorem run18_3970 : Checked 18 (6362^17-2) (7254^18) 3970 4012 :=
-  crt_batch 18 7254 17 6362 3970 4012
+private theorem run18_3970 : Checked 18 (15432^17-2) (14533^18) 3970 4012 :=
+  crt_batch 18 14533 17 15432 3970 4012
 
-private theorem run18_4012 : Checked 18 (6362^17-2) (7254^18) 4012 4057 :=
-  crt_batch 18 7254 17 6362 4012 4057
+private theorem run18_4012 : Checked 18 (15432^17-2) (14533^18) 4012 4057 :=
+  crt_batch 18 14533 17 15432 4012 4057
 
-private theorem run18_4057 : Checked 18 (6362^17-2) (7254^18) 4057 4095 :=
-  crt_batch 18 7254 17 6362 4057 4095
+private theorem run18_4057 : Checked 18 (15432^17-2) (14533^18) 4057 4095 :=
+  crt_batch 18 14533 17 15432 4057 4095
 
-private theorem run18_4095 : Checked 18 (6362^17-2) (7254^18) 4095 4141 :=
-  crt_batch 18 7254 17 6362 4095 4141
+private theorem run18_4095 : Checked 18 (15432^17-2) (14533^18) 4095 4141 :=
+  crt_batch 18 14533 17 15432 4095 4141
 
-private theorem run18_4141 : Checked 18 (6362^17-2) (7254^18) 4141 4182 :=
-  crt_batch 18 7254 17 6362 4141 4182
+private theorem run18_4141 : Checked 18 (15432^17-2) (14533^18) 4141 4182 :=
+  crt_batch 18 14533 17 15432 4141 4182
 
-private theorem run18_4182 : Checked 18 (6362^17-2) (7254^18) 4182 4220 :=
-  crt_batch 18 7254 17 6362 4182 4220
+private theorem run18_4182 : Checked 18 (15432^17-2) (14533^18) 4182 4220 :=
+  crt_batch 18 14533 17 15432 4182 4220
 
-private theorem run18_4220 : Checked 18 (6362^17-2) (7254^18) 4220 4262 :=
-  crt_batch 18 7254 17 6362 4220 4262
+private theorem run18_4220 : Checked 18 (15432^17-2) (14533^18) 4220 4262 :=
+  crt_batch 18 14533 17 15432 4220 4262
 
-private theorem run18_4262 : Checked 18 (6362^17-2) (7254^18) 4262 4306 :=
-  crt_batch 18 7254 17 6362 4262 4306
+private theorem run18_4262 : Checked 18 (15432^17-2) (14533^18) 4262 4306 :=
+  crt_batch 18 14533 17 15432 4262 4306
 
-private theorem run18_4306 : Checked 18 (6362^17-2) (7254^18) 4306 4346 :=
-  crt_batch 18 7254 17 6362 4306 4346
+private theorem run18_4306 : Checked 18 (15432^17-2) (14533^18) 4306 4346 :=
+  crt_batch 18 14533 17 15432 4306 4346
 
-private theorem run18_4346 : Checked 18 (6362^17-2) (7254^18) 4346 4390 :=
-  crt_batch 18 7254 17 6362 4346 4390
+private theorem run18_4346 : Checked 18 (15432^17-2) (14533^18) 4346 4390 :=
+  crt_batch 18 14533 17 15432 4346 4390
 
-private theorem run18_4390 : Checked 18 (6362^17-2) (7254^18) 4390 4431 :=
-  crt_batch 18 7254 17 6362 4390 4431
+private theorem run18_4390 : Checked 18 (15432^17-2) (14533^18) 4390 4431 :=
+  crt_batch 18 14533 17 15432 4390 4431
 
-private theorem run18_4431 : Checked 18 (6362^17-2) (7254^18) 4431 4470 :=
-  crt_batch 18 7254 17 6362 4431 4470
+private theorem run18_4431 : Checked 18 (15432^17-2) (14533^18) 4431 4470 :=
+  crt_batch 18 14533 17 15432 4431 4470
 
-private theorem run18_4470 : Checked 18 (6362^17-2) (7254^18) 4470 4514 :=
-  crt_batch 18 7254 17 6362 4470 4514
+private theorem run18_4470 : Checked 18 (15432^17-2) (14533^18) 4470 4514 :=
+  crt_batch 18 14533 17 15432 4470 4514
 
-private theorem run18_4514 : Checked 18 (6362^17-2) (7254^18) 4514 4554 :=
-  crt_batch 18 7254 17 6362 4514 4554
+private theorem run18_4514 : Checked 18 (15432^17-2) (14533^18) 4514 4554 :=
+  crt_batch 18 14533 17 15432 4514 4554
 
-private theorem run18_4554 : Checked 18 (6362^17-2) (7254^18) 4554 4598 :=
-  crt_batch 18 7254 17 6362 4554 4598
+private theorem run18_4554 : Checked 18 (15432^17-2) (14533^18) 4554 4598 :=
+  crt_batch 18 14533 17 15432 4554 4598
 
-private theorem run18_4598 : Checked 18 (6362^17-2) (7254^18) 4598 4639 :=
-  crt_batch 18 7254 17 6362 4598 4639
+private theorem run18_4598 : Checked 18 (15432^17-2) (14533^18) 4598 4639 :=
+  crt_batch 18 14533 17 15432 4598 4639
 
-private theorem run18_4639 : Checked 18 (6362^17-2) (7254^18) 4639 4674 :=
-  crt_batch 18 7254 17 6362 4639 4674
+private theorem run18_4639 : Checked 18 (15432^17-2) (14533^18) 4639 4674 :=
+  crt_batch 18 14533 17 15432 4639 4674
 
-private theorem run18_4674 : Checked 18 (6362^17-2) (7254^18) 4674 4716 :=
-  crt_batch 18 7254 17 6362 4674 4716
+private theorem run18_4674 : Checked 18 (15432^17-2) (14533^18) 4674 4716 :=
+  crt_batch 18 14533 17 15432 4674 4716
 
-private theorem run18_4716 : Checked 18 (6362^17-2) (7254^18) 4716 4756 :=
-  crt_batch 18 7254 17 6362 4716 4756
+private theorem run18_4716 : Checked 18 (15432^17-2) (14533^18) 4716 4756 :=
+  crt_batch 18 14533 17 15432 4716 4756
 
-private theorem run18_4756 : Checked 18 (6362^17-2) (7254^18) 4756 4795 :=
-  crt_batch 18 7254 17 6362 4756 4795
+private theorem run18_4756 : Checked 18 (15432^17-2) (14533^18) 4756 4795 :=
+  crt_batch 18 14533 17 15432 4756 4795
 
-private theorem run18_4795 : Checked 18 (6362^17-2) (7254^18) 4795 4831 :=
-  crt_batch 18 7254 17 6362 4795 4831
+private theorem run18_4795 : Checked 18 (15432^17-2) (14533^18) 4795 4831 :=
+  crt_batch 18 14533 17 15432 4795 4831
 
-private theorem run18_4831 : Checked 18 (6362^17-2) (7254^18) 4831 4868 :=
-  crt_batch 18 7254 17 6362 4831 4868
+private theorem run18_4831 : Checked 18 (15432^17-2) (14533^18) 4831 4868 :=
+  crt_batch 18 14533 17 15432 4831 4868
 
-private theorem run18_4868 : Checked 18 (6362^17-2) (7254^18) 4868 4904 :=
-  crt_batch 18 7254 17 6362 4868 4904
+private theorem run18_4868 : Checked 18 (15432^17-2) (14533^18) 4868 4904 :=
+  crt_batch 18 14533 17 15432 4868 4904
 
-private theorem run18_4904 : Checked 18 (6362^17-2) (7254^18) 4904 4946 :=
-  crt_batch 18 7254 17 6362 4904 4946
+private theorem run18_4904 : Checked 18 (15432^17-2) (14533^18) 4904 4946 :=
+  crt_batch 18 14533 17 15432 4904 4946
 
-private theorem run18_4946 : Checked 18 (6362^17-2) (7254^18) 4946 4992 :=
-  crt_batch 18 7254 17 6362 4946 4992
+private theorem run18_4946 : Checked 18 (15432^17-2) (14533^18) 4946 4992 :=
+  crt_batch 18 14533 17 15432 4946 4992
 
-private theorem run18_4992 : Checked 18 (6362^17-2) (7254^18) 4992 5024 :=
-  crt_batch 18 7254 17 6362 4992 5024
+private theorem run18_4992 : Checked 18 (15432^17-2) (14533^18) 4992 5024 :=
+  crt_batch 18 14533 17 15432 4992 5024
 
-private theorem run18_5024 : Checked 18 (6362^17-2) (7254^18) 5024 5064 :=
-  crt_batch 18 7254 17 6362 5024 5064
+private theorem run18_5024 : Checked 18 (15432^17-2) (14533^18) 5024 5064 :=
+  crt_batch 18 14533 17 15432 5024 5064
 
-private theorem run18_5064 : Checked 18 (6362^17-2) (7254^18) 5064 5108 :=
-  crt_batch 18 7254 17 6362 5064 5108
+private theorem run18_5064 : Checked 18 (15432^17-2) (14533^18) 5064 5108 :=
+  crt_batch 18 14533 17 15432 5064 5108
 
-private theorem run18_5108 : Checked 18 (6362^17-2) (7254^18) 5108 5144 :=
-  crt_batch 18 7254 17 6362 5108 5144
+private theorem run18_5108 : Checked 18 (15432^17-2) (14533^18) 5108 5144 :=
+  crt_batch 18 14533 17 15432 5108 5144
 
-private theorem run18_5144 : Checked 18 (6362^17-2) (7254^18) 5144 5184 :=
-  crt_batch 18 7254 17 6362 5144 5184
+private theorem run18_5144 : Checked 18 (15432^17-2) (14533^18) 5144 5184 :=
+  crt_batch 18 14533 17 15432 5144 5184
 
-private theorem run18_5184 : Checked 18 (6362^17-2) (7254^18) 5184 5223 :=
-  crt_batch 18 7254 17 6362 5184 5223
+private theorem run18_5184 : Checked 18 (15432^17-2) (14533^18) 5184 5223 :=
+  crt_batch 18 14533 17 15432 5184 5223
 
-private theorem run18_5223 : Checked 18 (6362^17-2) (7254^18) 5223 5264 :=
-  crt_batch 18 7254 17 6362 5223 5264
+private theorem run18_5223 : Checked 18 (15432^17-2) (14533^18) 5223 5264 :=
+  crt_batch 18 14533 17 15432 5223 5264
 
-private theorem run18_5264 : Checked 18 (6362^17-2) (7254^18) 5264 5302 :=
-  crt_batch 18 7254 17 6362 5264 5302
+private theorem run18_5264 : Checked 18 (15432^17-2) (14533^18) 5264 5302 :=
+  crt_batch 18 14533 17 15432 5264 5302
 
-private theorem run18_5302 : Checked 18 (6362^17-2) (7254^18) 5302 5340 :=
-  crt_batch 18 7254 17 6362 5302 5340
+private theorem run18_5302 : Checked 18 (15432^17-2) (14533^18) 5302 5340 :=
+  crt_batch 18 14533 17 15432 5302 5340
 
-private theorem run18_5340 : Checked 18 (6362^17-2) (7254^18) 5340 5378 :=
-  crt_batch 18 7254 17 6362 5340 5378
+private theorem run18_5340 : Checked 18 (15432^17-2) (14533^18) 5340 5378 :=
+  crt_batch 18 14533 17 15432 5340 5378
 
-private theorem run18_5378 : Checked 18 (6362^17-2) (7254^18) 5378 5419 :=
-  crt_batch 18 7254 17 6362 5378 5419
+private theorem run18_5378 : Checked 18 (15432^17-2) (14533^18) 5378 5419 :=
+  crt_batch 18 14533 17 15432 5378 5419
 
-private theorem run18_5419 : Checked 18 (6362^17-2) (7254^18) 5419 5454 :=
-  crt_batch 18 7254 17 6362 5419 5454
+private theorem run18_5419 : Checked 18 (15432^17-2) (14533^18) 5419 5454 :=
+  crt_batch 18 14533 17 15432 5419 5454
 
-private theorem run18_5454 : Checked 18 (6362^17-2) (7254^18) 5454 5491 :=
-  crt_batch 18 7254 17 6362 5454 5491
+private theorem run18_5454 : Checked 18 (15432^17-2) (14533^18) 5454 5491 :=
+  crt_batch 18 14533 17 15432 5454 5491
 
-private theorem run18_5491 : Checked 18 (6362^17-2) (7254^18) 5491 5530 :=
-  crt_batch 18 7254 17 6362 5491 5530
+private theorem run18_5491 : Checked 18 (15432^17-2) (14533^18) 5491 5530 :=
+  crt_batch 18 14533 17 15432 5491 5530
 
-private theorem run18_5530 : Checked 18 (6362^17-2) (7254^18) 5530 5566 :=
-  crt_batch 18 7254 17 6362 5530 5566
+private theorem run18_5530 : Checked 18 (15432^17-2) (14533^18) 5530 5566 :=
+  crt_batch 18 14533 17 15432 5530 5566
 
-private theorem run18_5566 : Checked 18 (6362^17-2) (7254^18) 5566 5610 :=
-  crt_batch 18 7254 17 6362 5566 5610
+private theorem run18_5566 : Checked 18 (15432^17-2) (14533^18) 5566 5610 :=
+  crt_batch 18 14533 17 15432 5566 5610
 
-private theorem run18_5610 : Checked 18 (6362^17-2) (7254^18) 5610 5648 :=
-  crt_batch 18 7254 17 6362 5610 5648
+private theorem run18_5610 : Checked 18 (15432^17-2) (14533^18) 5610 5648 :=
+  crt_batch 18 14533 17 15432 5610 5648
 
-private theorem run18_5648 : Checked 18 (6362^17-2) (7254^18) 5648 5682 :=
-  crt_batch 18 7254 17 6362 5648 5682
+private theorem run18_5648 : Checked 18 (15432^17-2) (14533^18) 5648 5682 :=
+  crt_batch 18 14533 17 15432 5648 5682
 
-private theorem run18_5682 : Checked 18 (6362^17-2) (7254^18) 5682 5718 :=
-  crt_batch 18 7254 17 6362 5682 5718
+private theorem run18_5682 : Checked 18 (15432^17-2) (14533^18) 5682 5718 :=
+  crt_batch 18 14533 17 15432 5682 5718
 
-private theorem run18_5718 : Checked 18 (6362^17-2) (7254^18) 5718 5759 :=
-  crt_batch 18 7254 17 6362 5718 5759
+private theorem run18_5718 : Checked 18 (15432^17-2) (14533^18) 5718 5759 :=
+  crt_batch 18 14533 17 15432 5718 5759
 
-private theorem run18_5759 : Checked 18 (6362^17-2) (7254^18) 5759 5792 :=
-  crt_batch 18 7254 17 6362 5759 5792
+private theorem run18_5759 : Checked 18 (15432^17-2) (14533^18) 5759 5792 :=
+  crt_batch 18 14533 17 15432 5759 5792
 
-private theorem run18_5792 : Checked 18 (6362^17-2) (7254^18) 5792 5832 :=
-  crt_batch 18 7254 17 6362 5792 5832
+private theorem run18_5792 : Checked 18 (15432^17-2) (14533^18) 5792 5832 :=
+  crt_batch 18 14533 17 15432 5792 5832
 
-private theorem run18_5832 : Checked 18 (6362^17-2) (7254^18) 5832 5866 :=
-  crt_batch 18 7254 17 6362 5832 5866
+private theorem run18_5832 : Checked 18 (15432^17-2) (14533^18) 5832 5866 :=
+  crt_batch 18 14533 17 15432 5832 5866
 
-private theorem run18_5866 : Checked 18 (6362^17-2) (7254^18) 5866 5902 :=
-  crt_batch 18 7254 17 6362 5866 5902
+private theorem run18_5866 : Checked 18 (15432^17-2) (14533^18) 5866 5902 :=
+  crt_batch 18 14533 17 15432 5866 5902
 
-private theorem run18_5902 : Checked 18 (6362^17-2) (7254^18) 5902 5941 :=
-  crt_batch 18 7254 17 6362 5902 5941
+private theorem run18_5902 : Checked 18 (15432^17-2) (14533^18) 5902 5941 :=
+  crt_batch 18 14533 17 15432 5902 5941
 
-private theorem run18_5941 : Checked 18 (6362^17-2) (7254^18) 5941 5978 :=
-  crt_batch 18 7254 17 6362 5941 5978
+private theorem run18_5941 : Checked 18 (15432^17-2) (14533^18) 5941 5978 :=
+  crt_batch 18 14533 17 15432 5941 5978
 
-private theorem run18_5978 : Checked 18 (6362^17-2) (7254^18) 5978 6014 :=
-  crt_batch 18 7254 17 6362 5978 6014
+private theorem run18_5978 : Checked 18 (15432^17-2) (14533^18) 5978 6014 :=
+  crt_batch 18 14533 17 15432 5978 6014
 
-private theorem run18_6014 : Checked 18 (6362^17-2) (7254^18) 6014 6051 :=
-  crt_batch 18 7254 17 6362 6014 6051
+private theorem run18_6014 : Checked 18 (15432^17-2) (14533^18) 6014 6051 :=
+  crt_batch 18 14533 17 15432 6014 6051
 
-private theorem run18_6051 : Checked 18 (6362^17-2) (7254^18) 6051 6084 :=
-  crt_batch 18 7254 17 6362 6051 6084
+private theorem run18_6051 : Checked 18 (15432^17-2) (14533^18) 6051 6084 :=
+  crt_batch 18 14533 17 15432 6051 6084
 
-private theorem run18_6084 : Checked 18 (6362^17-2) (7254^18) 6084 6116 :=
-  crt_batch 18 7254 17 6362 6084 6116
+private theorem run18_6084 : Checked 18 (15432^17-2) (14533^18) 6084 6116 :=
+  crt_batch 18 14533 17 15432 6084 6116
 
-private theorem run18_6116 : Checked 18 (6362^17-2) (7254^18) 6116 6157 :=
-  crt_batch 18 7254 17 6362 6116 6157
+private theorem run18_6116 : Checked 18 (15432^17-2) (14533^18) 6116 6157 :=
+  crt_batch 18 14533 17 15432 6116 6157
 
-private theorem run18_6157 : Checked 18 (6362^17-2) (7254^18) 6157 6192 :=
-  crt_batch 18 7254 17 6362 6157 6192
+private theorem run18_6157 : Checked 18 (15432^17-2) (14533^18) 6157 6192 :=
+  crt_batch 18 14533 17 15432 6157 6192
 
-private theorem run18_6192 : Checked 18 (6362^17-2) (7254^18) 6192 6228 :=
-  crt_batch 18 7254 17 6362 6192 6228
+private theorem run18_6192 : Checked 18 (15432^17-2) (14533^18) 6192 6228 :=
+  crt_batch 18 14533 17 15432 6192 6228
 
-private theorem run18_6228 : Checked 18 (6362^17-2) (7254^18) 6228 6270 :=
-  crt_batch 18 7254 17 6362 6228 6270
+private theorem run18_6228 : Checked 18 (15432^17-2) (14533^18) 6228 6270 :=
+  crt_batch 18 14533 17 15432 6228 6270
 
-private theorem run18_6270 : Checked 18 (6362^17-2) (7254^18) 6270 6302 :=
-  crt_batch 18 7254 17 6362 6270 6302
+private theorem run18_6270 : Checked 18 (15432^17-2) (14533^18) 6270 6302 :=
+  crt_batch 18 14533 17 15432 6270 6302
 
-private theorem run18_6302 : Checked 18 (6362^17-2) (7254^18) 6302 6332 :=
-  crt_batch 18 7254 17 6362 6302 6332
+private theorem run18_6302 : Checked 18 (15432^17-2) (14533^18) 6302 6332 :=
+  crt_batch 18 14533 17 15432 6302 6332
 
-private theorem run18_6332 : Checked 18 (6362^17-2) (7254^18) 6332 6371 :=
-  crt_batch 18 7254 17 6362 6332 6371
+private theorem run18_6332 : Checked 18 (15432^17-2) (14533^18) 6332 6371 :=
+  crt_batch 18 14533 17 15432 6332 6371
 
-private theorem run18_6371 : Checked 18 (6362^17-2) (7254^18) 6371 6408 :=
-  crt_batch 18 7254 17 6362 6371 6408
+private theorem run18_6371 : Checked 18 (15432^17-2) (14533^18) 6371 6408 :=
+  crt_batch 18 14533 17 15432 6371 6408
 
-private theorem run18_6408 : Checked 18 (6362^17-2) (7254^18) 6408 6442 :=
-  crt_batch 18 7254 17 6362 6408 6442
+private theorem run18_6408 : Checked 18 (15432^17-2) (14533^18) 6408 6442 :=
+  crt_batch 18 14533 17 15432 6408 6442
 
-private theorem run18_6442 : Checked 18 (6362^17-2) (7254^18) 6442 6480 :=
-  crt_batch 18 7254 17 6362 6442 6480
+private theorem run18_6442 : Checked 18 (15432^17-2) (14533^18) 6442 6480 :=
+  crt_batch 18 14533 17 15432 6442 6480
 
-private theorem run18_6480 : Checked 18 (6362^17-2) (7254^18) 6480 6514 :=
-  crt_batch 18 7254 17 6362 6480 6514
+private theorem run18_6480 : Checked 18 (15432^17-2) (14533^18) 6480 6514 :=
+  crt_batch 18 14533 17 15432 6480 6514
 
-private theorem run18_6514 : Checked 18 (6362^17-2) (7254^18) 6514 6548 :=
-  crt_batch 18 7254 17 6362 6514 6548
+private theorem run18_6514 : Checked 18 (15432^17-2) (14533^18) 6514 6548 :=
+  crt_batch 18 14533 17 15432 6514 6548
 
-private theorem run18_6548 : Checked 18 (6362^17-2) (7254^18) 6548 6578 :=
-  crt_batch 18 7254 17 6362 6548 6578
+private theorem run18_6548 : Checked 18 (15432^17-2) (14533^18) 6548 6578 :=
+  crt_batch 18 14533 17 15432 6548 6578
 
-private theorem run18_6578 : Checked 18 (6362^17-2) (7254^18) 6578 6620 :=
-  crt_batch 18 7254 17 6362 6578 6620
+private theorem run18_6578 : Checked 18 (15432^17-2) (14533^18) 6578 6620 :=
+  crt_batch 18 14533 17 15432 6578 6620
 
-private theorem run18_6620 : Checked 18 (6362^17-2) (7254^18) 6620 6659 :=
-  crt_batch 18 7254 17 6362 6620 6659
+private theorem run18_6620 : Checked 18 (15432^17-2) (14533^18) 6620 6659 :=
+  crt_batch 18 14533 17 15432 6620 6659
 
-private theorem run18_6659 : Checked 18 (6362^17-2) (7254^18) 6659 6691 :=
-  crt_batch 18 7254 17 6362 6659 6691
+private theorem run18_6659 : Checked 18 (15432^17-2) (14533^18) 6659 6691 :=
+  crt_batch 18 14533 17 15432 6659 6691
 
-private theorem run18_6691 : Checked 18 (6362^17-2) (7254^18) 6691 6722 :=
-  crt_batch 18 7254 17 6362 6691 6722
+private theorem run18_6691 : Checked 18 (15432^17-2) (14533^18) 6691 6722 :=
+  crt_batch 18 14533 17 15432 6691 6722
 
-private theorem run18_6722 : Checked 18 (6362^17-2) (7254^18) 6722 6762 :=
-  crt_batch 18 7254 17 6362 6722 6762
+private theorem run18_6722 : Checked 18 (15432^17-2) (14533^18) 6722 6762 :=
+  crt_batch 18 14533 17 15432 6722 6762
 
-private theorem run18_6762 : Checked 18 (6362^17-2) (7254^18) 6762 6792 :=
-  crt_batch 18 7254 17 6362 6762 6792
+private theorem run18_6762 : Checked 18 (15432^17-2) (14533^18) 6762 6792 :=
+  crt_batch 18 14533 17 15432 6762 6792
 
-private theorem run18_6792 : Checked 18 (6362^17-2) (7254^18) 6792 6832 :=
-  crt_batch 18 7254 17 6362 6792 6832
+private theorem run18_6792 : Checked 18 (15432^17-2) (14533^18) 6792 6832 :=
+  crt_batch 18 14533 17 15432 6792 6832
 
-private theorem run18_6832 : Checked 18 (6362^17-2) (7254^18) 6832 6870 :=
-  crt_batch 18 7254 17 6362 6832 6870
+private theorem run18_6832 : Checked 18 (15432^17-2) (14533^18) 6832 6870 :=
+  crt_batch 18 14533 17 15432 6832 6870
 
-private theorem run18_6870 : Checked 18 (6362^17-2) (7254^18) 6870 6902 :=
-  crt_batch 18 7254 17 6362 6870 6902
+private theorem run18_6870 : Checked 18 (15432^17-2) (14533^18) 6870 6902 :=
+  crt_batch 18 14533 17 15432 6870 6902
 
-private theorem run18_6902 : Checked 18 (6362^17-2) (7254^18) 6902 6938 :=
-  crt_batch 18 7254 17 6362 6902 6938
+private theorem run18_6902 : Checked 18 (15432^17-2) (14533^18) 6902 6938 :=
+  crt_batch 18 14533 17 15432 6902 6938
 
-private theorem run18_6938 : Checked 18 (6362^17-2) (7254^18) 6938 6972 :=
-  crt_batch 18 7254 17 6362 6938 6972
+private theorem run18_6938 : Checked 18 (15432^17-2) (14533^18) 6938 6972 :=
+  crt_batch 18 14533 17 15432 6938 6972
 
-private theorem run18_6972 : Checked 18 (6362^17-2) (7254^18) 6972 7007 :=
-  crt_batch 18 7254 17 6362 6972 7007
+private theorem run18_6972 : Checked 18 (15432^17-2) (14533^18) 6972 7007 :=
+  crt_batch 18 14533 17 15432 6972 7007
 
-private theorem run18_7007 : Checked 18 (6362^17-2) (7254^18) 7007 7036 :=
-  crt_batch 18 7254 17 6362 7007 7036
+private theorem run18_7007 : Checked 18 (15432^17-2) (14533^18) 7007 7036 :=
+  crt_batch 18 14533 17 15432 7007 7036
 
-private theorem run18_7036 : Checked 18 (6362^17-2) (7254^18) 7036 7074 :=
-  crt_batch 18 7254 17 6362 7036 7074
+private theorem run18_7036 : Checked 18 (15432^17-2) (14533^18) 7036 7074 :=
+  crt_batch 18 14533 17 15432 7036 7074
 
-private theorem run18_7074 : Checked 18 (6362^17-2) (7254^18) 7074 7105 :=
-  crt_batch 18 7254 17 6362 7074 7105
+private theorem run18_7074 : Checked 18 (15432^17-2) (14533^18) 7074 7105 :=
+  crt_batch 18 14533 17 15432 7074 7105
 
-private theorem run18_7105 : Checked 18 (6362^17-2) (7254^18) 7105 7142 :=
-  crt_batch 18 7254 17 6362 7105 7142
+private theorem run18_7105 : Checked 18 (15432^17-2) (14533^18) 7105 7142 :=
+  crt_batch 18 14533 17 15432 7105 7142
 
-private theorem run18_7142 : Checked 18 (6362^17-2) (7254^18) 7142 7176 :=
-  crt_batch 18 7254 17 6362 7142 7176
+private theorem run18_7142 : Checked 18 (15432^17-2) (14533^18) 7142 7176 :=
+  crt_batch 18 14533 17 15432 7142 7176
 
-private theorem run18_7176 : Checked 18 (6362^17-2) (7254^18) 7176 7212 :=
-  crt_batch 18 7254 17 6362 7176 7212
+private theorem run18_7176 : Checked 18 (15432^17-2) (14533^18) 7176 7212 :=
+  crt_batch 18 14533 17 15432 7176 7212
 
-private theorem run18_7212 : Checked 18 (6362^17-2) (7254^18) 7212 7246 :=
-  crt_batch 18 7254 17 6362 7212 7246
+private theorem run18_7212 : Checked 18 (15432^17-2) (14533^18) 7212 7246 :=
+  crt_batch 18 14533 17 15432 7212 7246
 
-private theorem run18_7246 : Checked 18 (6362^17-2) (7254^18) 7246 7255 :=
-  crt_batch 18 7254 17 6362 7246 7255
+private theorem run18_7246 : Checked 18 (15432^17-2) (14533^18) 7246 7286 :=
+  crt_batch 18 14533 17 15432 7246 7286
 
-public theorem page18_2 : Checked 18 (6362^17-2) (7254^18) 2 7255 :=
+private theorem run18_7286 : Checked 18 (15432^17-2) (14533^18) 7286 7316 :=
+  crt_batch 18 14533 17 15432 7286 7316
+
+private theorem run18_7316 : Checked 18 (15432^17-2) (14533^18) 7316 7352 :=
+  crt_batch 18 14533 17 15432 7316 7352
+
+public theorem page18_2 : Checked 18 (15432^17-2) (14533^18) 2 7352 :=
   (join (join (join (join (join (join (join run18_2
     run18_159)
     (join run18_265
-    run18_362))
-    (join (join run18_451
-    run18_533)
-    (join run18_612
+    (join run18_362
+    run18_451)))
+    (join (join run18_533
+    run18_612)
     (join run18_691
-    run18_766))))
-    (join (join (join run18_837
-    run18_906)
-    (join run18_976
+    (join run18_766
+    run18_837))))
+    (join (join (join run18_906
+    run18_976)
     (join run18_1040
-    run18_1107)))
-    (join (join run18_1169
-    run18_1236)
-    (join run18_1296
+    (join run18_1107
+    run18_1169)))
+    (join (join run18_1236
+    run18_1296)
     (join run18_1358
-    run18_1418)))))
-    (join (join (join (join run18_1480
-    run18_1538)
-    (join run18_1596
+    (join run18_1418
+    run18_1480)))))
+    (join (join (join (join run18_1538
+    run18_1596)
     (join run18_1652
-    run18_1712)))
-    (join (join run18_1768
-    run18_1821)
-    (join run18_1880
+    (join run18_1712
+    run18_1768)))
+    (join (join run18_1821
+    run18_1880)
     (join run18_1933
-    run18_1989))))
-    (join (join (join run18_2038
-    run18_2091)
-    (join run18_2146
+    (join run18_1989
+    run18_2038))))
+    (join (join (join run18_2091
+    run18_2146)
     (join run18_2202
-    run18_2256)))
-    (join (join run18_2301
-    run18_2354)
-    (join run18_2408
+    (join run18_2256
+    run18_2301)))
+    (join (join run18_2354
+    run18_2408)
     (join run18_2454
-    run18_2502))))))
-    (join (join (join (join (join run18_2556
-    run18_2608)
-    (join run18_2658
+    (join run18_2502
+    run18_2556))))))
+    (join (join (join (join (join run18_2608
+    run18_2658)
     (join run18_2708
-    run18_2754)))
-    (join (join run18_2802
-    run18_2850)
-    (join run18_2899
+    (join run18_2754
+    run18_2802)))
+    (join (join run18_2850
+    run18_2899)
     (join run18_2942
-    run18_2994))))
-    (join (join (join run18_3044
-    run18_3086)
-    (join run18_3134
+    (join run18_2994
+    run18_3044))))
+    (join (join (join run18_3086
+    run18_3134)
     (join run18_3174
-    run18_3224)))
-    (join (join run18_3270
-    run18_3315)
-    (join run18_3355
+    (join run18_3224
+    run18_3270)))
+    (join (join run18_3315
+    run18_3355)
     (join run18_3400
-    run18_3445)))))
-    (join (join (join (join run18_3488
-    run18_3536)
-    (join run18_3576
+    (join run18_3445
+    run18_3488)))))
+    (join (join (join (join run18_3536
+    run18_3576)
     (join run18_3620
-    run18_3668)))
-    (join (join run18_3714
-    run18_3760)
-    (join run18_3801
+    (join run18_3668
+    run18_3714)))
+    (join (join run18_3760
+    run18_3801)
     (join run18_3846
-    run18_3888))))
-    (join (join (join run18_3928
-    run18_3970)
-    (join run18_4012
+    (join run18_3888
+    run18_3928))))
+    (join (join (join run18_3970
+    run18_4012)
     (join run18_4057
-    run18_4095)))
-    (join (join run18_4141
-    run18_4182)
-    (join run18_4220
+    (join run18_4095
+    run18_4141)))
+    (join (join run18_4182
+    run18_4220)
     (join run18_4262
-    run18_4306)))))))
-    (join (join (join (join (join (join run18_4346
-    run18_4390)
-    (join run18_4431
-    run18_4470))
-    (join (join run18_4514
-    run18_4554)
-    (join run18_4598
-    (join run18_4639
-    run18_4674))))
-    (join (join (join run18_4716
-    run18_4756)
-    (join run18_4795
-    (join run18_4831
-    run18_4868)))
-    (join (join run18_4904
-    run18_4946)
-    (join run18_4992
-    (join run18_5024
-    run18_5064)))))
-    (join (join (join (join run18_5108
-    run18_5144)
-    (join run18_5184
-    (join run18_5223
-    run18_5264)))
-    (join (join run18_5302
-    run18_5340)
-    (join run18_5378
-    (join run18_5419
-    run18_5454))))
-    (join (join (join run18_5491
-    run18_5530)
-    (join run18_5566
-    (join run18_5610
-    run18_5648)))
-    (join (join run18_5682
-    run18_5718)
-    (join run18_5759
-    (join run18_5792
-    run18_5832))))))
-    (join (join (join (join (join run18_5866
-    run18_5902)
-    (join run18_5941
-    (join run18_5978
-    run18_6014)))
-    (join (join run18_6051
-    run18_6084)
-    (join run18_6116
-    (join run18_6157
-    run18_6192))))
-    (join (join (join run18_6228
-    run18_6270)
-    (join run18_6302
-    (join run18_6332
-    run18_6371)))
-    (join (join run18_6408
-    run18_6442)
-    (join run18_6480
-    (join run18_6514
-    run18_6548)))))
-    (join (join (join (join run18_6578
-    run18_6620)
-    (join run18_6659
-    (join run18_6691
-    run18_6722)))
-    (join (join run18_6762
-    run18_6792)
-    (join run18_6832
-    (join run18_6870
-    run18_6902))))
-    (join (join (join run18_6938
-    run18_6972)
-    (join run18_7007
-    (join run18_7036
-    run18_7074)))
-    (join (join run18_7105
-    run18_7142)
-    (join run18_7176
-    (join run18_7212
-    run18_7246))))))))
+    (join run18_4306
+    run18_4346)))))))
+    (join (join (join (join (join (join run18_4390
+    run18_4431)
+    (join run18_4470
+    (join run18_4514
+    run18_4554)))
+    (join (join run18_4598
+    run18_4639)
+    (join run18_4674
+    (join run18_4716
+    run18_4756))))
+    (join (join (join run18_4795
+    run18_4831)
+    (join run18_4868
+    (join run18_4904
+    run18_4946)))
+    (join (join run18_4992
+    run18_5024)
+    (join run18_5064
+    (join run18_5108
+    run18_5144)))))
+    (join (join (join (join run18_5184
+    run18_5223)
+    (join run18_5264
+    (join run18_5302
+    run18_5340)))
+    (join (join run18_5378
+    run18_5419)
+    (join run18_5454
+    (join run18_5491
+    run18_5530))))
+    (join (join (join run18_5566
+    run18_5610)
+    (join run18_5648
+    (join run18_5682
+    run18_5718)))
+    (join (join run18_5759
+    run18_5792)
+    (join run18_5832
+    (join run18_5866
+    run18_5902))))))
+    (join (join (join (join (join run18_5941
+    run18_5978)
+    (join run18_6014
+    (join run18_6051
+    run18_6084)))
+    (join (join run18_6116
+    run18_6157)
+    (join run18_6192
+    (join run18_6228
+    run18_6270))))
+    (join (join (join run18_6302
+    run18_6332)
+    (join run18_6371
+    (join run18_6408
+    run18_6442)))
+    (join (join run18_6480
+    run18_6514)
+    (join run18_6548
+    (join run18_6578
+    run18_6620)))))
+    (join (join (join (join run18_6659
+    run18_6691)
+    (join run18_6722
+    (join run18_6762
+    run18_6792)))
+    (join (join run18_6832
+    run18_6870)
+    (join run18_6902
+    (join run18_6938
+    run18_6972))))
+    (join (join (join run18_7007
+    run18_7036)
+    (join run18_7074
+    (join run18_7105
+    run18_7142)))
+    (join (join run18_7176
+    run18_7212)
+    (join run18_7246
+    (join run18_7286
+    run18_7316))))))))
 
 end ErdosWoods.Comparison.Four.CRT

@@ -10,200 +10,422 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run12_2 : Checked 12 (6321^11-2) (3683^12) 2 159 :=
-  crt_batch 12 3683 11 6321 2 159
+private theorem run12_2 : Checked 12 (11500^11-2) (6558^12) 2 159 :=
+  crt_batch 12 6558 11 11500 2 159
 
-private theorem run12_159 : Checked 12 (6321^11-2) (3683^12) 159 265 :=
-  crt_batch 12 3683 11 6321 159 265
+private theorem run12_159 : Checked 12 (11500^11-2) (6558^12) 159 265 :=
+  crt_batch 12 6558 11 11500 159 265
 
-private theorem run12_265 : Checked 12 (6321^11-2) (3683^12) 265 362 :=
-  crt_batch 12 3683 11 6321 265 362
+private theorem run12_265 : Checked 12 (11500^11-2) (6558^12) 265 362 :=
+  crt_batch 12 6558 11 11500 265 362
 
-private theorem run12_362 : Checked 12 (6321^11-2) (3683^12) 362 451 :=
-  crt_batch 12 3683 11 6321 362 451
+private theorem run12_362 : Checked 12 (11500^11-2) (6558^12) 362 451 :=
+  crt_batch 12 6558 11 11500 362 451
 
-private theorem run12_451 : Checked 12 (6321^11-2) (3683^12) 451 533 :=
-  crt_batch 12 3683 11 6321 451 533
+private theorem run12_451 : Checked 12 (11500^11-2) (6558^12) 451 533 :=
+  crt_batch 12 6558 11 11500 451 533
 
-private theorem run12_533 : Checked 12 (6321^11-2) (3683^12) 533 612 :=
-  crt_batch 12 3683 11 6321 533 612
+private theorem run12_533 : Checked 12 (11500^11-2) (6558^12) 533 612 :=
+  crt_batch 12 6558 11 11500 533 612
 
-private theorem run12_612 : Checked 12 (6321^11-2) (3683^12) 612 691 :=
-  crt_batch 12 3683 11 6321 612 691
+private theorem run12_612 : Checked 12 (11500^11-2) (6558^12) 612 691 :=
+  crt_batch 12 6558 11 11500 612 691
 
-private theorem run12_691 : Checked 12 (6321^11-2) (3683^12) 691 766 :=
-  crt_batch 12 3683 11 6321 691 766
+private theorem run12_691 : Checked 12 (11500^11-2) (6558^12) 691 766 :=
+  crt_batch 12 6558 11 11500 691 766
 
-private theorem run12_766 : Checked 12 (6321^11-2) (3683^12) 766 837 :=
-  crt_batch 12 3683 11 6321 766 837
+private theorem run12_766 : Checked 12 (11500^11-2) (6558^12) 766 837 :=
+  crt_batch 12 6558 11 11500 766 837
 
-private theorem run12_837 : Checked 12 (6321^11-2) (3683^12) 837 906 :=
-  crt_batch 12 3683 11 6321 837 906
+private theorem run12_837 : Checked 12 (11500^11-2) (6558^12) 837 906 :=
+  crt_batch 12 6558 11 11500 837 906
 
-private theorem run12_906 : Checked 12 (6321^11-2) (3683^12) 906 976 :=
-  crt_batch 12 3683 11 6321 906 976
+private theorem run12_906 : Checked 12 (11500^11-2) (6558^12) 906 976 :=
+  crt_batch 12 6558 11 11500 906 976
 
-private theorem run12_976 : Checked 12 (6321^11-2) (3683^12) 976 1040 :=
-  crt_batch 12 3683 11 6321 976 1040
+private theorem run12_976 : Checked 12 (11500^11-2) (6558^12) 976 1040 :=
+  crt_batch 12 6558 11 11500 976 1040
 
-private theorem run12_1040 : Checked 12 (6321^11-2) (3683^12) 1040 1107 :=
-  crt_batch 12 3683 11 6321 1040 1107
+private theorem run12_1040 : Checked 12 (11500^11-2) (6558^12) 1040 1107 :=
+  crt_batch 12 6558 11 11500 1040 1107
 
-private theorem run12_1107 : Checked 12 (6321^11-2) (3683^12) 1107 1169 :=
-  crt_batch 12 3683 11 6321 1107 1169
+private theorem run12_1107 : Checked 12 (11500^11-2) (6558^12) 1107 1169 :=
+  crt_batch 12 6558 11 11500 1107 1169
 
-private theorem run12_1169 : Checked 12 (6321^11-2) (3683^12) 1169 1236 :=
-  crt_batch 12 3683 11 6321 1169 1236
+private theorem run12_1169 : Checked 12 (11500^11-2) (6558^12) 1169 1236 :=
+  crt_batch 12 6558 11 11500 1169 1236
 
-private theorem run12_1236 : Checked 12 (6321^11-2) (3683^12) 1236 1296 :=
-  crt_batch 12 3683 11 6321 1236 1296
+private theorem run12_1236 : Checked 12 (11500^11-2) (6558^12) 1236 1296 :=
+  crt_batch 12 6558 11 11500 1236 1296
 
-private theorem run12_1296 : Checked 12 (6321^11-2) (3683^12) 1296 1358 :=
-  crt_batch 12 3683 11 6321 1296 1358
+private theorem run12_1296 : Checked 12 (11500^11-2) (6558^12) 1296 1358 :=
+  crt_batch 12 6558 11 11500 1296 1358
 
-private theorem run12_1358 : Checked 12 (6321^11-2) (3683^12) 1358 1418 :=
-  crt_batch 12 3683 11 6321 1358 1418
+private theorem run12_1358 : Checked 12 (11500^11-2) (6558^12) 1358 1418 :=
+  crt_batch 12 6558 11 11500 1358 1418
 
-private theorem run12_1418 : Checked 12 (6321^11-2) (3683^12) 1418 1480 :=
-  crt_batch 12 3683 11 6321 1418 1480
+private theorem run12_1418 : Checked 12 (11500^11-2) (6558^12) 1418 1480 :=
+  crt_batch 12 6558 11 11500 1418 1480
 
-private theorem run12_1480 : Checked 12 (6321^11-2) (3683^12) 1480 1538 :=
-  crt_batch 12 3683 11 6321 1480 1538
+private theorem run12_1480 : Checked 12 (11500^11-2) (6558^12) 1480 1538 :=
+  crt_batch 12 6558 11 11500 1480 1538
 
-private theorem run12_1538 : Checked 12 (6321^11-2) (3683^12) 1538 1596 :=
-  crt_batch 12 3683 11 6321 1538 1596
+private theorem run12_1538 : Checked 12 (11500^11-2) (6558^12) 1538 1596 :=
+  crt_batch 12 6558 11 11500 1538 1596
 
-private theorem run12_1596 : Checked 12 (6321^11-2) (3683^12) 1596 1652 :=
-  crt_batch 12 3683 11 6321 1596 1652
+private theorem run12_1596 : Checked 12 (11500^11-2) (6558^12) 1596 1652 :=
+  crt_batch 12 6558 11 11500 1596 1652
 
-private theorem run12_1652 : Checked 12 (6321^11-2) (3683^12) 1652 1712 :=
-  crt_batch 12 3683 11 6321 1652 1712
+private theorem run12_1652 : Checked 12 (11500^11-2) (6558^12) 1652 1712 :=
+  crt_batch 12 6558 11 11500 1652 1712
 
-private theorem run12_1712 : Checked 12 (6321^11-2) (3683^12) 1712 1768 :=
-  crt_batch 12 3683 11 6321 1712 1768
+private theorem run12_1712 : Checked 12 (11500^11-2) (6558^12) 1712 1768 :=
+  crt_batch 12 6558 11 11500 1712 1768
 
-private theorem run12_1768 : Checked 12 (6321^11-2) (3683^12) 1768 1821 :=
-  crt_batch 12 3683 11 6321 1768 1821
+private theorem run12_1768 : Checked 12 (11500^11-2) (6558^12) 1768 1821 :=
+  crt_batch 12 6558 11 11500 1768 1821
 
-private theorem run12_1821 : Checked 12 (6321^11-2) (3683^12) 1821 1880 :=
-  crt_batch 12 3683 11 6321 1821 1880
+private theorem run12_1821 : Checked 12 (11500^11-2) (6558^12) 1821 1880 :=
+  crt_batch 12 6558 11 11500 1821 1880
 
-private theorem run12_1880 : Checked 12 (6321^11-2) (3683^12) 1880 1933 :=
-  crt_batch 12 3683 11 6321 1880 1933
+private theorem run12_1880 : Checked 12 (11500^11-2) (6558^12) 1880 1933 :=
+  crt_batch 12 6558 11 11500 1880 1933
 
-private theorem run12_1933 : Checked 12 (6321^11-2) (3683^12) 1933 1989 :=
-  crt_batch 12 3683 11 6321 1933 1989
+private theorem run12_1933 : Checked 12 (11500^11-2) (6558^12) 1933 1989 :=
+  crt_batch 12 6558 11 11500 1933 1989
 
-private theorem run12_1989 : Checked 12 (6321^11-2) (3683^12) 1989 2038 :=
-  crt_batch 12 3683 11 6321 1989 2038
+private theorem run12_1989 : Checked 12 (11500^11-2) (6558^12) 1989 2038 :=
+  crt_batch 12 6558 11 11500 1989 2038
 
-private theorem run12_2038 : Checked 12 (6321^11-2) (3683^12) 2038 2091 :=
-  crt_batch 12 3683 11 6321 2038 2091
+private theorem run12_2038 : Checked 12 (11500^11-2) (6558^12) 2038 2091 :=
+  crt_batch 12 6558 11 11500 2038 2091
 
-private theorem run12_2091 : Checked 12 (6321^11-2) (3683^12) 2091 2146 :=
-  crt_batch 12 3683 11 6321 2091 2146
+private theorem run12_2091 : Checked 12 (11500^11-2) (6558^12) 2091 2146 :=
+  crt_batch 12 6558 11 11500 2091 2146
 
-private theorem run12_2146 : Checked 12 (6321^11-2) (3683^12) 2146 2202 :=
-  crt_batch 12 3683 11 6321 2146 2202
+private theorem run12_2146 : Checked 12 (11500^11-2) (6558^12) 2146 2202 :=
+  crt_batch 12 6558 11 11500 2146 2202
 
-private theorem run12_2202 : Checked 12 (6321^11-2) (3683^12) 2202 2256 :=
-  crt_batch 12 3683 11 6321 2202 2256
+private theorem run12_2202 : Checked 12 (11500^11-2) (6558^12) 2202 2256 :=
+  crt_batch 12 6558 11 11500 2202 2256
 
-private theorem run12_2256 : Checked 12 (6321^11-2) (3683^12) 2256 2301 :=
-  crt_batch 12 3683 11 6321 2256 2301
+private theorem run12_2256 : Checked 12 (11500^11-2) (6558^12) 2256 2301 :=
+  crt_batch 12 6558 11 11500 2256 2301
 
-private theorem run12_2301 : Checked 12 (6321^11-2) (3683^12) 2301 2354 :=
-  crt_batch 12 3683 11 6321 2301 2354
+private theorem run12_2301 : Checked 12 (11500^11-2) (6558^12) 2301 2354 :=
+  crt_batch 12 6558 11 11500 2301 2354
 
-private theorem run12_2354 : Checked 12 (6321^11-2) (3683^12) 2354 2408 :=
-  crt_batch 12 3683 11 6321 2354 2408
+private theorem run12_2354 : Checked 12 (11500^11-2) (6558^12) 2354 2408 :=
+  crt_batch 12 6558 11 11500 2354 2408
 
-private theorem run12_2408 : Checked 12 (6321^11-2) (3683^12) 2408 2454 :=
-  crt_batch 12 3683 11 6321 2408 2454
+private theorem run12_2408 : Checked 12 (11500^11-2) (6558^12) 2408 2454 :=
+  crt_batch 12 6558 11 11500 2408 2454
 
-private theorem run12_2454 : Checked 12 (6321^11-2) (3683^12) 2454 2502 :=
-  crt_batch 12 3683 11 6321 2454 2502
+private theorem run12_2454 : Checked 12 (11500^11-2) (6558^12) 2454 2502 :=
+  crt_batch 12 6558 11 11500 2454 2502
 
-private theorem run12_2502 : Checked 12 (6321^11-2) (3683^12) 2502 2556 :=
-  crt_batch 12 3683 11 6321 2502 2556
+private theorem run12_2502 : Checked 12 (11500^11-2) (6558^12) 2502 2556 :=
+  crt_batch 12 6558 11 11500 2502 2556
 
-private theorem run12_2556 : Checked 12 (6321^11-2) (3683^12) 2556 2608 :=
-  crt_batch 12 3683 11 6321 2556 2608
+private theorem run12_2556 : Checked 12 (11500^11-2) (6558^12) 2556 2608 :=
+  crt_batch 12 6558 11 11500 2556 2608
 
-private theorem run12_2608 : Checked 12 (6321^11-2) (3683^12) 2608 2658 :=
-  crt_batch 12 3683 11 6321 2608 2658
+private theorem run12_2608 : Checked 12 (11500^11-2) (6558^12) 2608 2658 :=
+  crt_batch 12 6558 11 11500 2608 2658
 
-private theorem run12_2658 : Checked 12 (6321^11-2) (3683^12) 2658 2708 :=
-  crt_batch 12 3683 11 6321 2658 2708
+private theorem run12_2658 : Checked 12 (11500^11-2) (6558^12) 2658 2708 :=
+  crt_batch 12 6558 11 11500 2658 2708
 
-private theorem run12_2708 : Checked 12 (6321^11-2) (3683^12) 2708 2754 :=
-  crt_batch 12 3683 11 6321 2708 2754
+private theorem run12_2708 : Checked 12 (11500^11-2) (6558^12) 2708 2754 :=
+  crt_batch 12 6558 11 11500 2708 2754
 
-private theorem run12_2754 : Checked 12 (6321^11-2) (3683^12) 2754 2802 :=
-  crt_batch 12 3683 11 6321 2754 2802
+private theorem run12_2754 : Checked 12 (11500^11-2) (6558^12) 2754 2802 :=
+  crt_batch 12 6558 11 11500 2754 2802
 
-private theorem run12_2802 : Checked 12 (6321^11-2) (3683^12) 2802 2850 :=
-  crt_batch 12 3683 11 6321 2802 2850
+private theorem run12_2802 : Checked 12 (11500^11-2) (6558^12) 2802 2850 :=
+  crt_batch 12 6558 11 11500 2802 2850
 
-private theorem run12_2850 : Checked 12 (6321^11-2) (3683^12) 2850 2899 :=
-  crt_batch 12 3683 11 6321 2850 2899
+private theorem run12_2850 : Checked 12 (11500^11-2) (6558^12) 2850 2899 :=
+  crt_batch 12 6558 11 11500 2850 2899
 
-private theorem run12_2899 : Checked 12 (6321^11-2) (3683^12) 2899 2942 :=
-  crt_batch 12 3683 11 6321 2899 2942
+private theorem run12_2899 : Checked 12 (11500^11-2) (6558^12) 2899 2942 :=
+  crt_batch 12 6558 11 11500 2899 2942
 
-private theorem run12_2942 : Checked 12 (6321^11-2) (3683^12) 2942 2994 :=
-  crt_batch 12 3683 11 6321 2942 2994
+private theorem run12_2942 : Checked 12 (11500^11-2) (6558^12) 2942 2994 :=
+  crt_batch 12 6558 11 11500 2942 2994
 
-private theorem run12_2994 : Checked 12 (6321^11-2) (3683^12) 2994 3044 :=
-  crt_batch 12 3683 11 6321 2994 3044
+private theorem run12_2994 : Checked 12 (11500^11-2) (6558^12) 2994 3044 :=
+  crt_batch 12 6558 11 11500 2994 3044
 
-private theorem run12_3044 : Checked 12 (6321^11-2) (3683^12) 3044 3086 :=
-  crt_batch 12 3683 11 6321 3044 3086
+private theorem run12_3044 : Checked 12 (11500^11-2) (6558^12) 3044 3086 :=
+  crt_batch 12 6558 11 11500 3044 3086
 
-private theorem run12_3086 : Checked 12 (6321^11-2) (3683^12) 3086 3134 :=
-  crt_batch 12 3683 11 6321 3086 3134
+private theorem run12_3086 : Checked 12 (11500^11-2) (6558^12) 3086 3134 :=
+  crt_batch 12 6558 11 11500 3086 3134
 
-private theorem run12_3134 : Checked 12 (6321^11-2) (3683^12) 3134 3174 :=
-  crt_batch 12 3683 11 6321 3134 3174
+private theorem run12_3134 : Checked 12 (11500^11-2) (6558^12) 3134 3174 :=
+  crt_batch 12 6558 11 11500 3134 3174
 
-private theorem run12_3174 : Checked 12 (6321^11-2) (3683^12) 3174 3224 :=
-  crt_batch 12 3683 11 6321 3174 3224
+private theorem run12_3174 : Checked 12 (11500^11-2) (6558^12) 3174 3224 :=
+  crt_batch 12 6558 11 11500 3174 3224
 
-private theorem run12_3224 : Checked 12 (6321^11-2) (3683^12) 3224 3270 :=
-  crt_batch 12 3683 11 6321 3224 3270
+private theorem run12_3224 : Checked 12 (11500^11-2) (6558^12) 3224 3270 :=
+  crt_batch 12 6558 11 11500 3224 3270
 
-private theorem run12_3270 : Checked 12 (6321^11-2) (3683^12) 3270 3315 :=
-  crt_batch 12 3683 11 6321 3270 3315
+private theorem run12_3270 : Checked 12 (11500^11-2) (6558^12) 3270 3315 :=
+  crt_batch 12 6558 11 11500 3270 3315
 
-private theorem run12_3315 : Checked 12 (6321^11-2) (3683^12) 3315 3355 :=
-  crt_batch 12 3683 11 6321 3315 3355
+private theorem run12_3315 : Checked 12 (11500^11-2) (6558^12) 3315 3355 :=
+  crt_batch 12 6558 11 11500 3315 3355
 
-private theorem run12_3355 : Checked 12 (6321^11-2) (3683^12) 3355 3400 :=
-  crt_batch 12 3683 11 6321 3355 3400
+private theorem run12_3355 : Checked 12 (11500^11-2) (6558^12) 3355 3400 :=
+  crt_batch 12 6558 11 11500 3355 3400
 
-private theorem run12_3400 : Checked 12 (6321^11-2) (3683^12) 3400 3445 :=
-  crt_batch 12 3683 11 6321 3400 3445
+private theorem run12_3400 : Checked 12 (11500^11-2) (6558^12) 3400 3445 :=
+  crt_batch 12 6558 11 11500 3400 3445
 
-private theorem run12_3445 : Checked 12 (6321^11-2) (3683^12) 3445 3488 :=
-  crt_batch 12 3683 11 6321 3445 3488
+private theorem run12_3445 : Checked 12 (11500^11-2) (6558^12) 3445 3488 :=
+  crt_batch 12 6558 11 11500 3445 3488
 
-private theorem run12_3488 : Checked 12 (6321^11-2) (3683^12) 3488 3536 :=
-  crt_batch 12 3683 11 6321 3488 3536
+private theorem run12_3488 : Checked 12 (11500^11-2) (6558^12) 3488 3536 :=
+  crt_batch 12 6558 11 11500 3488 3536
 
-private theorem run12_3536 : Checked 12 (6321^11-2) (3683^12) 3536 3576 :=
-  crt_batch 12 3683 11 6321 3536 3576
+private theorem run12_3536 : Checked 12 (11500^11-2) (6558^12) 3536 3576 :=
+  crt_batch 12 6558 11 11500 3536 3576
 
-private theorem run12_3576 : Checked 12 (6321^11-2) (3683^12) 3576 3620 :=
-  crt_batch 12 3683 11 6321 3576 3620
+private theorem run12_3576 : Checked 12 (11500^11-2) (6558^12) 3576 3620 :=
+  crt_batch 12 6558 11 11500 3576 3620
 
-private theorem run12_3620 : Checked 12 (6321^11-2) (3683^12) 3620 3668 :=
-  crt_batch 12 3683 11 6321 3620 3668
+private theorem run12_3620 : Checked 12 (11500^11-2) (6558^12) 3620 3668 :=
+  crt_batch 12 6558 11 11500 3620 3668
 
-private theorem run12_3668 : Checked 12 (6321^11-2) (3683^12) 3668 3684 :=
-  crt_batch 12 3683 11 6321 3668 3684
+private theorem run12_3668 : Checked 12 (11500^11-2) (6558^12) 3668 3714 :=
+  crt_batch 12 6558 11 11500 3668 3714
 
-public theorem page12_2 : Checked 12 (6321^11-2) (3683^12) 2 3684 :=
-  (join (join (join (join (join (join run12_2
+private theorem run12_3714 : Checked 12 (11500^11-2) (6558^12) 3714 3760 :=
+  crt_batch 12 6558 11 11500 3714 3760
+
+private theorem run12_3760 : Checked 12 (11500^11-2) (6558^12) 3760 3801 :=
+  crt_batch 12 6558 11 11500 3760 3801
+
+private theorem run12_3801 : Checked 12 (11500^11-2) (6558^12) 3801 3846 :=
+  crt_batch 12 6558 11 11500 3801 3846
+
+private theorem run12_3846 : Checked 12 (11500^11-2) (6558^12) 3846 3888 :=
+  crt_batch 12 6558 11 11500 3846 3888
+
+private theorem run12_3888 : Checked 12 (11500^11-2) (6558^12) 3888 3928 :=
+  crt_batch 12 6558 11 11500 3888 3928
+
+private theorem run12_3928 : Checked 12 (11500^11-2) (6558^12) 3928 3970 :=
+  crt_batch 12 6558 11 11500 3928 3970
+
+private theorem run12_3970 : Checked 12 (11500^11-2) (6558^12) 3970 4012 :=
+  crt_batch 12 6558 11 11500 3970 4012
+
+private theorem run12_4012 : Checked 12 (11500^11-2) (6558^12) 4012 4057 :=
+  crt_batch 12 6558 11 11500 4012 4057
+
+private theorem run12_4057 : Checked 12 (11500^11-2) (6558^12) 4057 4095 :=
+  crt_batch 12 6558 11 11500 4057 4095
+
+private theorem run12_4095 : Checked 12 (11500^11-2) (6558^12) 4095 4141 :=
+  crt_batch 12 6558 11 11500 4095 4141
+
+private theorem run12_4141 : Checked 12 (11500^11-2) (6558^12) 4141 4182 :=
+  crt_batch 12 6558 11 11500 4141 4182
+
+private theorem run12_4182 : Checked 12 (11500^11-2) (6558^12) 4182 4220 :=
+  crt_batch 12 6558 11 11500 4182 4220
+
+private theorem run12_4220 : Checked 12 (11500^11-2) (6558^12) 4220 4262 :=
+  crt_batch 12 6558 11 11500 4220 4262
+
+private theorem run12_4262 : Checked 12 (11500^11-2) (6558^12) 4262 4306 :=
+  crt_batch 12 6558 11 11500 4262 4306
+
+private theorem run12_4306 : Checked 12 (11500^11-2) (6558^12) 4306 4346 :=
+  crt_batch 12 6558 11 11500 4306 4346
+
+private theorem run12_4346 : Checked 12 (11500^11-2) (6558^12) 4346 4390 :=
+  crt_batch 12 6558 11 11500 4346 4390
+
+private theorem run12_4390 : Checked 12 (11500^11-2) (6558^12) 4390 4431 :=
+  crt_batch 12 6558 11 11500 4390 4431
+
+private theorem run12_4431 : Checked 12 (11500^11-2) (6558^12) 4431 4470 :=
+  crt_batch 12 6558 11 11500 4431 4470
+
+private theorem run12_4470 : Checked 12 (11500^11-2) (6558^12) 4470 4514 :=
+  crt_batch 12 6558 11 11500 4470 4514
+
+private theorem run12_4514 : Checked 12 (11500^11-2) (6558^12) 4514 4554 :=
+  crt_batch 12 6558 11 11500 4514 4554
+
+private theorem run12_4554 : Checked 12 (11500^11-2) (6558^12) 4554 4598 :=
+  crt_batch 12 6558 11 11500 4554 4598
+
+private theorem run12_4598 : Checked 12 (11500^11-2) (6558^12) 4598 4639 :=
+  crt_batch 12 6558 11 11500 4598 4639
+
+private theorem run12_4639 : Checked 12 (11500^11-2) (6558^12) 4639 4674 :=
+  crt_batch 12 6558 11 11500 4639 4674
+
+private theorem run12_4674 : Checked 12 (11500^11-2) (6558^12) 4674 4716 :=
+  crt_batch 12 6558 11 11500 4674 4716
+
+private theorem run12_4716 : Checked 12 (11500^11-2) (6558^12) 4716 4756 :=
+  crt_batch 12 6558 11 11500 4716 4756
+
+private theorem run12_4756 : Checked 12 (11500^11-2) (6558^12) 4756 4795 :=
+  crt_batch 12 6558 11 11500 4756 4795
+
+private theorem run12_4795 : Checked 12 (11500^11-2) (6558^12) 4795 4831 :=
+  crt_batch 12 6558 11 11500 4795 4831
+
+private theorem run12_4831 : Checked 12 (11500^11-2) (6558^12) 4831 4868 :=
+  crt_batch 12 6558 11 11500 4831 4868
+
+private theorem run12_4868 : Checked 12 (11500^11-2) (6558^12) 4868 4904 :=
+  crt_batch 12 6558 11 11500 4868 4904
+
+private theorem run12_4904 : Checked 12 (11500^11-2) (6558^12) 4904 4946 :=
+  crt_batch 12 6558 11 11500 4904 4946
+
+private theorem run12_4946 : Checked 12 (11500^11-2) (6558^12) 4946 4992 :=
+  crt_batch 12 6558 11 11500 4946 4992
+
+private theorem run12_4992 : Checked 12 (11500^11-2) (6558^12) 4992 5024 :=
+  crt_batch 12 6558 11 11500 4992 5024
+
+private theorem run12_5024 : Checked 12 (11500^11-2) (6558^12) 5024 5064 :=
+  crt_batch 12 6558 11 11500 5024 5064
+
+private theorem run12_5064 : Checked 12 (11500^11-2) (6558^12) 5064 5108 :=
+  crt_batch 12 6558 11 11500 5064 5108
+
+private theorem run12_5108 : Checked 12 (11500^11-2) (6558^12) 5108 5144 :=
+  crt_batch 12 6558 11 11500 5108 5144
+
+private theorem run12_5144 : Checked 12 (11500^11-2) (6558^12) 5144 5184 :=
+  crt_batch 12 6558 11 11500 5144 5184
+
+private theorem run12_5184 : Checked 12 (11500^11-2) (6558^12) 5184 5223 :=
+  crt_batch 12 6558 11 11500 5184 5223
+
+private theorem run12_5223 : Checked 12 (11500^11-2) (6558^12) 5223 5264 :=
+  crt_batch 12 6558 11 11500 5223 5264
+
+private theorem run12_5264 : Checked 12 (11500^11-2) (6558^12) 5264 5302 :=
+  crt_batch 12 6558 11 11500 5264 5302
+
+private theorem run12_5302 : Checked 12 (11500^11-2) (6558^12) 5302 5340 :=
+  crt_batch 12 6558 11 11500 5302 5340
+
+private theorem run12_5340 : Checked 12 (11500^11-2) (6558^12) 5340 5378 :=
+  crt_batch 12 6558 11 11500 5340 5378
+
+private theorem run12_5378 : Checked 12 (11500^11-2) (6558^12) 5378 5419 :=
+  crt_batch 12 6558 11 11500 5378 5419
+
+private theorem run12_5419 : Checked 12 (11500^11-2) (6558^12) 5419 5454 :=
+  crt_batch 12 6558 11 11500 5419 5454
+
+private theorem run12_5454 : Checked 12 (11500^11-2) (6558^12) 5454 5491 :=
+  crt_batch 12 6558 11 11500 5454 5491
+
+private theorem run12_5491 : Checked 12 (11500^11-2) (6558^12) 5491 5530 :=
+  crt_batch 12 6558 11 11500 5491 5530
+
+private theorem run12_5530 : Checked 12 (11500^11-2) (6558^12) 5530 5566 :=
+  crt_batch 12 6558 11 11500 5530 5566
+
+private theorem run12_5566 : Checked 12 (11500^11-2) (6558^12) 5566 5610 :=
+  crt_batch 12 6558 11 11500 5566 5610
+
+private theorem run12_5610 : Checked 12 (11500^11-2) (6558^12) 5610 5648 :=
+  crt_batch 12 6558 11 11500 5610 5648
+
+private theorem run12_5648 : Checked 12 (11500^11-2) (6558^12) 5648 5682 :=
+  crt_batch 12 6558 11 11500 5648 5682
+
+private theorem run12_5682 : Checked 12 (11500^11-2) (6558^12) 5682 5718 :=
+  crt_batch 12 6558 11 11500 5682 5718
+
+private theorem run12_5718 : Checked 12 (11500^11-2) (6558^12) 5718 5759 :=
+  crt_batch 12 6558 11 11500 5718 5759
+
+private theorem run12_5759 : Checked 12 (11500^11-2) (6558^12) 5759 5792 :=
+  crt_batch 12 6558 11 11500 5759 5792
+
+private theorem run12_5792 : Checked 12 (11500^11-2) (6558^12) 5792 5832 :=
+  crt_batch 12 6558 11 11500 5792 5832
+
+private theorem run12_5832 : Checked 12 (11500^11-2) (6558^12) 5832 5866 :=
+  crt_batch 12 6558 11 11500 5832 5866
+
+private theorem run12_5866 : Checked 12 (11500^11-2) (6558^12) 5866 5902 :=
+  crt_batch 12 6558 11 11500 5866 5902
+
+private theorem run12_5902 : Checked 12 (11500^11-2) (6558^12) 5902 5941 :=
+  crt_batch 12 6558 11 11500 5902 5941
+
+private theorem run12_5941 : Checked 12 (11500^11-2) (6558^12) 5941 5978 :=
+  crt_batch 12 6558 11 11500 5941 5978
+
+private theorem run12_5978 : Checked 12 (11500^11-2) (6558^12) 5978 6014 :=
+  crt_batch 12 6558 11 11500 5978 6014
+
+private theorem run12_6014 : Checked 12 (11500^11-2) (6558^12) 6014 6051 :=
+  crt_batch 12 6558 11 11500 6014 6051
+
+private theorem run12_6051 : Checked 12 (11500^11-2) (6558^12) 6051 6084 :=
+  crt_batch 12 6558 11 11500 6051 6084
+
+private theorem run12_6084 : Checked 12 (11500^11-2) (6558^12) 6084 6116 :=
+  crt_batch 12 6558 11 11500 6084 6116
+
+private theorem run12_6116 : Checked 12 (11500^11-2) (6558^12) 6116 6157 :=
+  crt_batch 12 6558 11 11500 6116 6157
+
+private theorem run12_6157 : Checked 12 (11500^11-2) (6558^12) 6157 6192 :=
+  crt_batch 12 6558 11 11500 6157 6192
+
+private theorem run12_6192 : Checked 12 (11500^11-2) (6558^12) 6192 6228 :=
+  crt_batch 12 6558 11 11500 6192 6228
+
+private theorem run12_6228 : Checked 12 (11500^11-2) (6558^12) 6228 6270 :=
+  crt_batch 12 6558 11 11500 6228 6270
+
+private theorem run12_6270 : Checked 12 (11500^11-2) (6558^12) 6270 6302 :=
+  crt_batch 12 6558 11 11500 6270 6302
+
+private theorem run12_6302 : Checked 12 (11500^11-2) (6558^12) 6302 6332 :=
+  crt_batch 12 6558 11 11500 6302 6332
+
+private theorem run12_6332 : Checked 12 (11500^11-2) (6558^12) 6332 6371 :=
+  crt_batch 12 6558 11 11500 6332 6371
+
+private theorem run12_6371 : Checked 12 (11500^11-2) (6558^12) 6371 6408 :=
+  crt_batch 12 6558 11 11500 6371 6408
+
+private theorem run12_6408 : Checked 12 (11500^11-2) (6558^12) 6408 6442 :=
+  crt_batch 12 6558 11 11500 6408 6442
+
+private theorem run12_6442 : Checked 12 (11500^11-2) (6558^12) 6442 6480 :=
+  crt_batch 12 6558 11 11500 6442 6480
+
+private theorem run12_6480 : Checked 12 (11500^11-2) (6558^12) 6480 6514 :=
+  crt_batch 12 6558 11 11500 6480 6514
+
+private theorem run12_6514 : Checked 12 (11500^11-2) (6558^12) 6514 6548 :=
+  crt_batch 12 6558 11 11500 6514 6548
+
+private theorem run12_6548 : Checked 12 (11500^11-2) (6558^12) 6548 6559 :=
+  crt_batch 12 6558 11 11500 6548 6559
+
+public theorem page12_2 : Checked 12 (11500^11-2) (6558^12) 2 6559 :=
+  (join (join (join (join (join (join (join run12_2
     run12_159)
     (join run12_265
     run12_362))
@@ -218,54 +440,128 @@ public theorem page12_2 : Checked 12 (6321^11-2) (3683^12) 2 3684 :=
     (join (join run12_1040
     run12_1107)
     (join run12_1169
-    run12_1236))))
-    (join (join (join (join run12_1296
-    run12_1358)
-    (join run12_1418
-    run12_1480))
-    (join (join run12_1538
-    run12_1596)
-    (join run12_1652
-    run12_1712)))
-    (join (join (join run12_1768
-    run12_1821)
-    (join run12_1880
-    run12_1933))
-    (join (join run12_1989
-    run12_2038)
-    (join run12_2091
-    run12_2146)))))
-    (join (join (join (join (join run12_2202
-    run12_2256)
-    (join run12_2301
-    run12_2354))
-    (join (join run12_2408
-    run12_2454)
-    (join run12_2502
-    run12_2556)))
-    (join (join (join run12_2608
-    run12_2658)
-    (join run12_2708
-    run12_2754))
-    (join (join run12_2802
-    run12_2850)
-    (join run12_2899
-    run12_2942))))
-    (join (join (join (join run12_2994
-    run12_3044)
-    (join run12_3086
-    run12_3134))
-    (join (join run12_3174
-    run12_3224)
-    (join run12_3270
-    run12_3315)))
-    (join (join (join run12_3355
-    run12_3400)
+    (join run12_1236
+    run12_1296)))))
+    (join (join (join (join run12_1358
+    run12_1418)
+    (join run12_1480
+    run12_1538))
+    (join (join run12_1596
+    run12_1652)
+    (join run12_1712
+    run12_1768)))
+    (join (join (join run12_1821
+    run12_1880)
+    (join run12_1933
+    run12_1989))
+    (join (join run12_2038
+    run12_2091)
+    (join run12_2146
+    (join run12_2202
+    run12_2256))))))
+    (join (join (join (join (join run12_2301
+    run12_2354)
+    (join run12_2408
+    run12_2454))
+    (join (join run12_2502
+    run12_2556)
+    (join run12_2608
+    run12_2658)))
+    (join (join (join run12_2708
+    run12_2754)
+    (join run12_2802
+    run12_2850))
+    (join (join run12_2899
+    run12_2942)
+    (join run12_2994
+    (join run12_3044
+    run12_3086)))))
+    (join (join (join (join run12_3134
+    run12_3174)
+    (join run12_3224
+    run12_3270))
+    (join (join run12_3315
+    run12_3355)
+    (join run12_3400
     (join run12_3445
-    run12_3488))
-    (join (join run12_3536
+    run12_3488))))
+    (join (join (join run12_3536
     run12_3576)
     (join run12_3620
-    run12_3668))))))
+    run12_3668))
+    (join (join run12_3714
+    run12_3760)
+    (join run12_3801
+    (join run12_3846
+    run12_3888)))))))
+    (join (join (join (join (join (join run12_3928
+    run12_3970)
+    (join run12_4012
+    run12_4057))
+    (join (join run12_4095
+    run12_4141)
+    (join run12_4182
+    run12_4220)))
+    (join (join (join run12_4262
+    run12_4306)
+    (join run12_4346
+    run12_4390))
+    (join (join run12_4431
+    run12_4470)
+    (join run12_4514
+    (join run12_4554
+    run12_4598)))))
+    (join (join (join (join run12_4639
+    run12_4674)
+    (join run12_4716
+    run12_4756))
+    (join (join run12_4795
+    run12_4831)
+    (join run12_4868
+    run12_4904)))
+    (join (join (join run12_4946
+    run12_4992)
+    (join run12_5024
+    run12_5064))
+    (join (join run12_5108
+    run12_5144)
+    (join run12_5184
+    (join run12_5223
+    run12_5264))))))
+    (join (join (join (join (join run12_5302
+    run12_5340)
+    (join run12_5378
+    run12_5419))
+    (join (join run12_5454
+    run12_5491)
+    (join run12_5530
+    run12_5566)))
+    (join (join (join run12_5610
+    run12_5648)
+    (join run12_5682
+    run12_5718))
+    (join (join run12_5759
+    run12_5792)
+    (join run12_5832
+    (join run12_5866
+    run12_5902)))))
+    (join (join (join (join run12_5941
+    run12_5978)
+    (join run12_6014
+    run12_6051))
+    (join (join run12_6084
+    run12_6116)
+    (join run12_6157
+    (join run12_6192
+    run12_6228))))
+    (join (join (join run12_6270
+    run12_6302)
+    (join run12_6332
+    run12_6371))
+    (join (join run12_6408
+    run12_6442)
+    (join run12_6480
+    (join run12_6514
+    run12_6548))))))))
 
 end ErdosWoods.Comparison.Four.CRT

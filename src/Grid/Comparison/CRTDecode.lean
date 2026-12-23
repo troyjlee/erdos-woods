@@ -53,10 +53,10 @@ theorem unpack_sound {g M w y a p m z fuel : ℕ} (pf : Prefix g y a p)
       simp only [unpack, Nat.beq_refl, Bool.cond_true]
       exact ⟨.nil, hw, dvd_rfl, fun q hq d => (hq.not_dvd_one d).elim⟩
     have notone : Nat.beq m 1 = false := by rw [← Bool.not_eq_true,Nat.beq_eq]; exact hm
-    let q := z % 65536
+    let q := z % 131072
     let f := Nat.gcd m (q^32)
     let t := f^g
-    let h := z >>> 16
+    let h := z >>> 17
     let c := (M/t) * (h%t)
     let u := unpack g M w n (m/f) (h/t)
     have step : (prime q && Nat.ble 2 f && Nat.beq ((c+1)%t) 0) = true ∧

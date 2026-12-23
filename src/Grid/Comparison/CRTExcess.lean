@@ -80,13 +80,13 @@ private theorem supports {a p w : ℕ}
     exact ⟨pr,small q pr (Nat.le_of_lt_succ (Finset.mem_range.mp le))⟩
 
 theorem passes_sound {a p g y w : ℕ} (pf : Prefix g y a p)
-    (hy : 0 < y) (cap : y + 3 ≤ 2^(16*g))
+    (hy : 0 < y) (cap : y + 3 ≤ 2^(17*g))
     (hw : Squarefree w) (small : ∀ q : ℕ, q.Prime → q ≤ p → q ∣ w)
     (factor : ∀ q : ℕ, q.Prime → q ∣ a → q ∣ w)
     (ok : passes g w y = true) : D (g-1) y ≤ y := by
-  let f := excess (g-1) (64*g) w
+  let f := excess (g-1) (68*g) w
   let B := y*(y+1)*((y+2)*(y+3))
-  have ht : g-1 ≤ 64*g := by omega
+  have ht : g-1 ≤ 68*g := by omega
   have hp := supports small factor
   change (Nat.ble (f B) y ||
     Nat.ble (f y * f (y+1) * (f (y+2)*f (y+3))) y) = true at ok
@@ -94,14 +94,14 @@ theorem passes_sound {a p g y w : ℕ} (pf : Prefix g y a p)
   rw [← pf.exact_test hy]
   unfold testedProduct
   rcases ok with all | each
-  · have upper : B ≤ 2^(64*g) := by
+  · have upper : B ≤ 2^(68*g) := by
       calc
         _ ≤ (y+3)^4 := by
           unfold B
           rw [show (y+3)^4 = (y+3)*(y+3)*((y+3)*(y+3)) by ring]
           gcongr <;> omega
-        _ ≤ (2^(16*g))^4 := Nat.pow_le_pow_left cap 4
-        _ = _ := by rw [← pow_mul, show 16*g*4 = 64*g by omega]
+        _ ≤ (2^(17*g))^4 := Nat.pow_le_pow_left cap 4
+        _ = _ := by rw [← pow_mul, show 17*g*4 = 68*g by omega]
     obtain ⟨pos, h⟩ := excess_bounds hw (show 0 < B by unfold B; positivity) ht upper
     apply le_trans _ all
     rw [Finset.prod_comm]
@@ -119,7 +119,7 @@ theorem passes_sound {a p g y w : ℕ} (pf : Prefix g y a p)
       _ ≤ ∏ i ∈ Finset.range 4, f (y+i) := by
         apply Finset.prod_le_prod
         intro i hi
-        have bound' : y+i ≤ 2^(64*g) :=
+        have bound' : y+i ≤ 2^(68*g) :=
           (show y+i ≤ y+3 by have := Finset.mem_range.mp hi; omega).trans
             (cap.trans (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega)))
         obtain ⟨pos,h⟩ := excess_bounds hw (by omega : 0 < y+i) ht bound'

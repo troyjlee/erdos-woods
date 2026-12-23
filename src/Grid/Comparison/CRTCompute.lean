@@ -20,10 +20,10 @@ namespace ErdosWoods.Comparison.Four.CRT
 
 /-- Prime number at zero-based index `i`, or the sentinel at `count`. -/
 def atIndex (i : Nat) : Nat :=
-  Nat.mod (Nat.shiftRight packed (Nat.mul i 16)) 65536
+  Nat.mod (Nat.shiftRight packed (Nat.mul i 17)) 131072
 
 def prime (q : Nat) : Bool :=
-  bif Nat.ble q 211 then Nat.beq (Nat.mod (Nat.shiftRight mask q) 2) 1
+  bif Nat.ble q 283 then Nat.beq (Nat.mod (Nat.shiftRight mask q) 2) 1
   else Nat.ble q bound && Nat.beq (Nat.gcd q wheel) 1
 
 def through : Nat → Nat
@@ -58,7 +58,7 @@ def passes (g w y : Nat) : Bool :=
   let n₁ := Nat.add y 1
   let n₂ := Nat.add y 2
   let n₃ := Nat.add y 3
-  let f := excess (Nat.sub g 1) (Nat.mul 64 g) w
+  let f := excess (Nat.sub g 1) (Nat.mul 68 g) w
   Nat.ble (f (Nat.mul (Nat.mul y n₁) (Nat.mul n₂ n₃))) y ||
     Nat.ble (Nat.mul (Nat.mul (f y) (f n₁)) (Nat.mul (f n₂) (f n₃))) y
 
@@ -69,10 +69,10 @@ def unpack (g M w : Nat) : Nat → Nat → Nat → Nat × List Nat
   | 0, _, _ => (0, [])
   | fuel+1, m, z =>
     bif Nat.beq m 1 then (w, []) else
-    let q := Nat.mod z 65536
+    let q := Nat.mod z 131072
     let f := Nat.gcd m (Nat.pow q 32)
     let t := Nat.pow f g
-    let h := Nat.shiftRight z 16
+    let h := Nat.shiftRight z 17
     let c := Nat.mul (Nat.div M t) (Nat.mod h t)
     bif prime q && Nat.ble 2 f && Nat.beq (Nat.mod (Nat.add c 1) t) 0 then
       let r := unpack g M w fuel (Nat.div m f) (Nat.div h t)

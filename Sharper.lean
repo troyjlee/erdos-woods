@@ -17,14 +17,14 @@ namespace ErdosWoods.Comparison.Four
 open Spectral Thousand Real Finset
 
 private theorem lastFits :
-    (band33.witness catalog).Fits (3*2^72) band33.band := by
+    (band38.witness catalog).Fits (3*2^72) band38.band := by
   decide +kernel
 
 private theorem last_estimate {y : ℕ} (hy : 3*2^72 ≤ y) :
-    band33.band.price.Estimate band33.band.depth y := by
+    band38.band.price.Estimate band38.band.depth y := by
   have f := lastFits
   have h := f.weighted hy
-    (Orders.spectralHeight.rows.six band33.size y (f.ready hy))
+    (Orders.spectralHeight.rows.six band38.size y (f.ready hy))
   obtain ⟨_,_,_,_,_,_,_,_,_,accepted⟩ := f
   exact h.estimate accepted (by omega)
 
@@ -33,7 +33,7 @@ theorem uniform_log {y : ℕ} (hy : 0 < y) :
   have hn := log_nonneg (by exact_mod_cast hy : (1:ℝ) ≤ y)
   by_cases h : 3*2^72 ≤ y
   · have he := (last_estimate h).global hy
-    norm_num [Profile.weight, Profile.peak, band33] at he
+    norm_num [Profile.weight, Profile.peak, band38] at he
     linarith only [hn,he]
   · have hh := log_le_log (by exact_mod_cast hy : (0:ℝ) < y)
       (by exact_mod_cast (show y ≤ 2^74 by omega) : (y:ℝ) ≤ 2^74)

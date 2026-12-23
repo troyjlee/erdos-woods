@@ -27,4 +27,8 @@ def erdos_woods_via_four : Prop :=
   ∃ k : ℕ, ∀ x y : ℕ, 0 < x → 0 < y →
     (∀ i < k, (x + i).primeFactors = (y + i).primeFactors) → x = y
 
+def four_percent : Prop :=
+  ∀ {y : ℕ}, 0 < y →
+    y ^ 101 < ((y * (y + 1) * (y + 2) * (y + 3)).primeFactors.prod id) ^ 100
+
 end FourReference

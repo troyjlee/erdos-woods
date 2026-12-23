@@ -10,186 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run36_2 : Checked 36 (3502^33-2) (2810^36) 2 159 :=
-  crt_batch 36 2810 33 3502 2 159
+private theorem run36_2 : Checked 36 (8150^34-2) (8996^36) 2 159 :=
+  crt_batch 36 8996 34 8150 2 159
 
-private theorem run36_159 : Checked 36 (3502^33-2) (2810^36) 159 265 :=
-  crt_batch 36 2810 33 3502 159 265
+private theorem run36_159 : Checked 36 (8150^34-2) (8996^36) 159 265 :=
+  crt_batch 36 8996 34 8150 159 265
 
-private theorem run36_265 : Checked 36 (3502^33-2) (2810^36) 265 362 :=
-  crt_batch 36 2810 33 3502 265 362
+private theorem run36_265 : Checked 36 (8150^34-2) (8996^36) 265 362 :=
+  crt_batch 36 8996 34 8150 265 362
 
-private theorem run36_362 : Checked 36 (3502^33-2) (2810^36) 362 451 :=
-  crt_batch 36 2810 33 3502 362 451
+private theorem run36_362 : Checked 36 (8150^34-2) (8996^36) 362 451 :=
+  crt_batch 36 8996 34 8150 362 451
 
-private theorem run36_451 : Checked 36 (3502^33-2) (2810^36) 451 533 :=
-  crt_batch 36 2810 33 3502 451 533
+private theorem run36_451 : Checked 36 (8150^34-2) (8996^36) 451 533 :=
+  crt_batch 36 8996 34 8150 451 533
 
-private theorem run36_533 : Checked 36 (3502^33-2) (2810^36) 533 612 :=
-  crt_batch 36 2810 33 3502 533 612
+private theorem run36_533 : Checked 36 (8150^34-2) (8996^36) 533 612 :=
+  crt_batch 36 8996 34 8150 533 612
 
-private theorem run36_612 : Checked 36 (3502^33-2) (2810^36) 612 691 :=
-  crt_batch 36 2810 33 3502 612 691
+private theorem run36_612 : Checked 36 (8150^34-2) (8996^36) 612 691 :=
+  crt_batch 36 8996 34 8150 612 691
 
-private theorem run36_691 : Checked 36 (3502^33-2) (2810^36) 691 766 :=
-  crt_batch 36 2810 33 3502 691 766
+private theorem run36_691 : Checked 36 (8150^34-2) (8996^36) 691 766 :=
+  crt_batch 36 8996 34 8150 691 766
 
-private theorem run36_766 : Checked 36 (3502^33-2) (2810^36) 766 837 :=
-  crt_batch 36 2810 33 3502 766 837
+private theorem run36_766 : Checked 36 (8150^34-2) (8996^36) 766 837 :=
+  crt_batch 36 8996 34 8150 766 837
 
-private theorem run36_837 : Checked 36 (3502^33-2) (2810^36) 837 906 :=
-  crt_batch 36 2810 33 3502 837 906
+private theorem run36_837 : Checked 36 (8150^34-2) (8996^36) 837 906 :=
+  crt_batch 36 8996 34 8150 837 906
 
-private theorem run36_906 : Checked 36 (3502^33-2) (2810^36) 906 976 :=
-  crt_batch 36 2810 33 3502 906 976
+private theorem run36_906 : Checked 36 (8150^34-2) (8996^36) 906 976 :=
+  crt_batch 36 8996 34 8150 906 976
 
-private theorem run36_976 : Checked 36 (3502^33-2) (2810^36) 976 1040 :=
-  crt_batch 36 2810 33 3502 976 1040
+private theorem run36_976 : Checked 36 (8150^34-2) (8996^36) 976 1040 :=
+  crt_batch 36 8996 34 8150 976 1040
 
-private theorem run36_1040 : Checked 36 (3502^33-2) (2810^36) 1040 1107 :=
-  crt_batch 36 2810 33 3502 1040 1107
+private theorem run36_1040 : Checked 36 (8150^34-2) (8996^36) 1040 1107 :=
+  crt_batch 36 8996 34 8150 1040 1107
 
-private theorem run36_1107 : Checked 36 (3502^33-2) (2810^36) 1107 1169 :=
-  crt_batch 36 2810 33 3502 1107 1169
+private theorem run36_1107 : Checked 36 (8150^34-2) (8996^36) 1107 1169 :=
+  crt_batch 36 8996 34 8150 1107 1169
 
-private theorem run36_1169 : Checked 36 (3502^33-2) (2810^36) 1169 1236 :=
-  crt_batch 36 2810 33 3502 1169 1236
+private theorem run36_1169 : Checked 36 (8150^34-2) (8996^36) 1169 1236 :=
+  crt_batch 36 8996 34 8150 1169 1236
 
-private theorem run36_1236 : Checked 36 (3502^33-2) (2810^36) 1236 1296 :=
-  crt_batch 36 2810 33 3502 1236 1296
+private theorem run36_1236 : Checked 36 (8150^34-2) (8996^36) 1236 1296 :=
+  crt_batch 36 8996 34 8150 1236 1296
 
-private theorem run36_1296 : Checked 36 (3502^33-2) (2810^36) 1296 1358 :=
-  crt_batch 36 2810 33 3502 1296 1358
+private theorem run36_1296 : Checked 36 (8150^34-2) (8996^36) 1296 1358 :=
+  crt_batch 36 8996 34 8150 1296 1358
 
-private theorem run36_1358 : Checked 36 (3502^33-2) (2810^36) 1358 1418 :=
-  crt_batch 36 2810 33 3502 1358 1418
+private theorem run36_1358 : Checked 36 (8150^34-2) (8996^36) 1358 1418 :=
+  crt_batch 36 8996 34 8150 1358 1418
 
-private theorem run36_1418 : Checked 36 (3502^33-2) (2810^36) 1418 1480 :=
-  crt_batch 36 2810 33 3502 1418 1480
+private theorem run36_1418 : Checked 36 (8150^34-2) (8996^36) 1418 1480 :=
+  crt_batch 36 8996 34 8150 1418 1480
 
-private theorem run36_1480 : Checked 36 (3502^33-2) (2810^36) 1480 1538 :=
-  crt_batch 36 2810 33 3502 1480 1538
+private theorem run36_1480 : Checked 36 (8150^34-2) (8996^36) 1480 1538 :=
+  crt_batch 36 8996 34 8150 1480 1538
 
-private theorem run36_1538 : Checked 36 (3502^33-2) (2810^36) 1538 1596 :=
-  crt_batch 36 2810 33 3502 1538 1596
+private theorem run36_1538 : Checked 36 (8150^34-2) (8996^36) 1538 1596 :=
+  crt_batch 36 8996 34 8150 1538 1596
 
-private theorem run36_1596 : Checked 36 (3502^33-2) (2810^36) 1596 1652 :=
-  crt_batch 36 2810 33 3502 1596 1652
+private theorem run36_1596 : Checked 36 (8150^34-2) (8996^36) 1596 1652 :=
+  crt_batch 36 8996 34 8150 1596 1652
 
-private theorem run36_1652 : Checked 36 (3502^33-2) (2810^36) 1652 1712 :=
-  crt_batch 36 2810 33 3502 1652 1712
+private theorem run36_1652 : Checked 36 (8150^34-2) (8996^36) 1652 1712 :=
+  crt_batch 36 8996 34 8150 1652 1712
 
-private theorem run36_1712 : Checked 36 (3502^33-2) (2810^36) 1712 1768 :=
-  crt_batch 36 2810 33 3502 1712 1768
+private theorem run36_1712 : Checked 36 (8150^34-2) (8996^36) 1712 1768 :=
+  crt_batch 36 8996 34 8150 1712 1768
 
-private theorem run36_1768 : Checked 36 (3502^33-2) (2810^36) 1768 1821 :=
-  crt_batch 36 2810 33 3502 1768 1821
+private theorem run36_1768 : Checked 36 (8150^34-2) (8996^36) 1768 1821 :=
+  crt_batch 36 8996 34 8150 1768 1821
 
-private theorem run36_1821 : Checked 36 (3502^33-2) (2810^36) 1821 1880 :=
-  crt_batch 36 2810 33 3502 1821 1880
+private theorem run36_1821 : Checked 36 (8150^34-2) (8996^36) 1821 1880 :=
+  crt_batch 36 8996 34 8150 1821 1880
 
-private theorem run36_1880 : Checked 36 (3502^33-2) (2810^36) 1880 1933 :=
-  crt_batch 36 2810 33 3502 1880 1933
+private theorem run36_1880 : Checked 36 (8150^34-2) (8996^36) 1880 1933 :=
+  crt_batch 36 8996 34 8150 1880 1933
 
-private theorem run36_1933 : Checked 36 (3502^33-2) (2810^36) 1933 1989 :=
-  crt_batch 36 2810 33 3502 1933 1989
+private theorem run36_1933 : Checked 36 (8150^34-2) (8996^36) 1933 1989 :=
+  crt_batch 36 8996 34 8150 1933 1989
 
-private theorem run36_1989 : Checked 36 (3502^33-2) (2810^36) 1989 2038 :=
-  crt_batch 36 2810 33 3502 1989 2038
+private theorem run36_1989 : Checked 36 (8150^34-2) (8996^36) 1989 2038 :=
+  crt_batch 36 8996 34 8150 1989 2038
 
-private theorem run36_2038 : Checked 36 (3502^33-2) (2810^36) 2038 2091 :=
-  crt_batch 36 2810 33 3502 2038 2091
+private theorem run36_2038 : Checked 36 (8150^34-2) (8996^36) 2038 2091 :=
+  crt_batch 36 8996 34 8150 2038 2091
 
-private theorem run36_2091 : Checked 36 (3502^33-2) (2810^36) 2091 2146 :=
-  crt_batch 36 2810 33 3502 2091 2146
+private theorem run36_2091 : Checked 36 (8150^34-2) (8996^36) 2091 2146 :=
+  crt_batch 36 8996 34 8150 2091 2146
 
-private theorem run36_2146 : Checked 36 (3502^33-2) (2810^36) 2146 2202 :=
-  crt_batch 36 2810 33 3502 2146 2202
+private theorem run36_2146 : Checked 36 (8150^34-2) (8996^36) 2146 2202 :=
+  crt_batch 36 8996 34 8150 2146 2202
 
-private theorem run36_2202 : Checked 36 (3502^33-2) (2810^36) 2202 2256 :=
-  crt_batch 36 2810 33 3502 2202 2256
+private theorem run36_2202 : Checked 36 (8150^34-2) (8996^36) 2202 2256 :=
+  crt_batch 36 8996 34 8150 2202 2256
 
-private theorem run36_2256 : Checked 36 (3502^33-2) (2810^36) 2256 2301 :=
-  crt_batch 36 2810 33 3502 2256 2301
+private theorem run36_2256 : Checked 36 (8150^34-2) (8996^36) 2256 2301 :=
+  crt_batch 36 8996 34 8150 2256 2301
 
-private theorem run36_2301 : Checked 36 (3502^33-2) (2810^36) 2301 2354 :=
-  crt_batch 36 2810 33 3502 2301 2354
+private theorem run36_2301 : Checked 36 (8150^34-2) (8996^36) 2301 2354 :=
+  crt_batch 36 8996 34 8150 2301 2354
 
-private theorem run36_2354 : Checked 36 (3502^33-2) (2810^36) 2354 2408 :=
-  crt_batch 36 2810 33 3502 2354 2408
+private theorem run36_2354 : Checked 36 (8150^34-2) (8996^36) 2354 2408 :=
+  crt_batch 36 8996 34 8150 2354 2408
 
-private theorem run36_2408 : Checked 36 (3502^33-2) (2810^36) 2408 2454 :=
-  crt_batch 36 2810 33 3502 2408 2454
+private theorem run36_2408 : Checked 36 (8150^34-2) (8996^36) 2408 2454 :=
+  crt_batch 36 8996 34 8150 2408 2454
 
-private theorem run36_2454 : Checked 36 (3502^33-2) (2810^36) 2454 2502 :=
-  crt_batch 36 2810 33 3502 2454 2502
+private theorem run36_2454 : Checked 36 (8150^34-2) (8996^36) 2454 2502 :=
+  crt_batch 36 8996 34 8150 2454 2502
 
-private theorem run36_2502 : Checked 36 (3502^33-2) (2810^36) 2502 2556 :=
-  crt_batch 36 2810 33 3502 2502 2556
+private theorem run36_2502 : Checked 36 (8150^34-2) (8996^36) 2502 2556 :=
+  crt_batch 36 8996 34 8150 2502 2556
 
-private theorem run36_2556 : Checked 36 (3502^33-2) (2810^36) 2556 2608 :=
-  crt_batch 36 2810 33 3502 2556 2608
+private theorem run36_2556 : Checked 36 (8150^34-2) (8996^36) 2556 2608 :=
+  crt_batch 36 8996 34 8150 2556 2608
 
-private theorem run36_2608 : Checked 36 (3502^33-2) (2810^36) 2608 2658 :=
-  crt_batch 36 2810 33 3502 2608 2658
+private theorem run36_2608 : Checked 36 (8150^34-2) (8996^36) 2608 2658 :=
+  crt_batch 36 8996 34 8150 2608 2658
 
-private theorem run36_2658 : Checked 36 (3502^33-2) (2810^36) 2658 2708 :=
-  crt_batch 36 2810 33 3502 2658 2708
+private theorem run36_2658 : Checked 36 (8150^34-2) (8996^36) 2658 2708 :=
+  crt_batch 36 8996 34 8150 2658 2708
 
-private theorem run36_2708 : Checked 36 (3502^33-2) (2810^36) 2708 2754 :=
-  crt_batch 36 2810 33 3502 2708 2754
+private theorem run36_2708 : Checked 36 (8150^34-2) (8996^36) 2708 2754 :=
+  crt_batch 36 8996 34 8150 2708 2754
 
-private theorem run36_2754 : Checked 36 (3502^33-2) (2810^36) 2754 2802 :=
-  crt_batch 36 2810 33 3502 2754 2802
+private theorem run36_2754 : Checked 36 (8150^34-2) (8996^36) 2754 2802 :=
+  crt_batch 36 8996 34 8150 2754 2802
 
-private theorem run36_2802 : Checked 36 (3502^33-2) (2810^36) 2802 2811 :=
-  crt_batch 36 2810 33 3502 2802 2811
+private theorem run36_2802 : Checked 36 (8150^34-2) (8996^36) 2802 2850 :=
+  crt_batch 36 8996 34 8150 2802 2850
 
-public theorem page36_2 : Checked 36 (3502^33-2) (2810^36) 2 2811 :=
-  (join (join (join (join (join run36_2
+private theorem run36_2850 : Checked 36 (8150^34-2) (8996^36) 2850 2899 :=
+  crt_batch 36 8996 34 8150 2850 2899
+
+private theorem run36_2899 : Checked 36 (8150^34-2) (8996^36) 2899 2942 :=
+  crt_batch 36 8996 34 8150 2899 2942
+
+private theorem run36_2942 : Checked 36 (8150^34-2) (8996^36) 2942 2994 :=
+  crt_batch 36 8996 34 8150 2942 2994
+
+private theorem run36_2994 : Checked 36 (8150^34-2) (8996^36) 2994 3044 :=
+  crt_batch 36 8996 34 8150 2994 3044
+
+private theorem run36_3044 : Checked 36 (8150^34-2) (8996^36) 3044 3086 :=
+  crt_batch 36 8996 34 8150 3044 3086
+
+private theorem run36_3086 : Checked 36 (8150^34-2) (8996^36) 3086 3134 :=
+  crt_batch 36 8996 34 8150 3086 3134
+
+private theorem run36_3134 : Checked 36 (8150^34-2) (8996^36) 3134 3174 :=
+  crt_batch 36 8996 34 8150 3134 3174
+
+private theorem run36_3174 : Checked 36 (8150^34-2) (8996^36) 3174 3224 :=
+  crt_batch 36 8996 34 8150 3174 3224
+
+private theorem run36_3224 : Checked 36 (8150^34-2) (8996^36) 3224 3270 :=
+  crt_batch 36 8996 34 8150 3224 3270
+
+private theorem run36_3270 : Checked 36 (8150^34-2) (8996^36) 3270 3315 :=
+  crt_batch 36 8996 34 8150 3270 3315
+
+private theorem run36_3315 : Checked 36 (8150^34-2) (8996^36) 3315 3355 :=
+  crt_batch 36 8996 34 8150 3315 3355
+
+private theorem run36_3355 : Checked 36 (8150^34-2) (8996^36) 3355 3400 :=
+  crt_batch 36 8996 34 8150 3355 3400
+
+private theorem run36_3400 : Checked 36 (8150^34-2) (8996^36) 3400 3445 :=
+  crt_batch 36 8996 34 8150 3400 3445
+
+private theorem run36_3445 : Checked 36 (8150^34-2) (8996^36) 3445 3488 :=
+  crt_batch 36 8996 34 8150 3445 3488
+
+private theorem run36_3488 : Checked 36 (8150^34-2) (8996^36) 3488 3536 :=
+  crt_batch 36 8996 34 8150 3488 3536
+
+private theorem run36_3536 : Checked 36 (8150^34-2) (8996^36) 3536 3576 :=
+  crt_batch 36 8996 34 8150 3536 3576
+
+private theorem run36_3576 : Checked 36 (8150^34-2) (8996^36) 3576 3620 :=
+  crt_batch 36 8996 34 8150 3576 3620
+
+private theorem run36_3620 : Checked 36 (8150^34-2) (8996^36) 3620 3668 :=
+  crt_batch 36 8996 34 8150 3620 3668
+
+private theorem run36_3668 : Checked 36 (8150^34-2) (8996^36) 3668 3714 :=
+  crt_batch 36 8996 34 8150 3668 3714
+
+private theorem run36_3714 : Checked 36 (8150^34-2) (8996^36) 3714 3760 :=
+  crt_batch 36 8996 34 8150 3714 3760
+
+private theorem run36_3760 : Checked 36 (8150^34-2) (8996^36) 3760 3801 :=
+  crt_batch 36 8996 34 8150 3760 3801
+
+private theorem run36_3801 : Checked 36 (8150^34-2) (8996^36) 3801 3846 :=
+  crt_batch 36 8996 34 8150 3801 3846
+
+private theorem run36_3846 : Checked 36 (8150^34-2) (8996^36) 3846 3888 :=
+  crt_batch 36 8996 34 8150 3846 3888
+
+private theorem run36_3888 : Checked 36 (8150^34-2) (8996^36) 3888 3928 :=
+  crt_batch 36 8996 34 8150 3888 3928
+
+private theorem run36_3928 : Checked 36 (8150^34-2) (8996^36) 3928 3970 :=
+  crt_batch 36 8996 34 8150 3928 3970
+
+private theorem run36_3970 : Checked 36 (8150^34-2) (8996^36) 3970 4012 :=
+  crt_batch 36 8996 34 8150 3970 4012
+
+private theorem run36_4012 : Checked 36 (8150^34-2) (8996^36) 4012 4057 :=
+  crt_batch 36 8996 34 8150 4012 4057
+
+private theorem run36_4057 : Checked 36 (8150^34-2) (8996^36) 4057 4095 :=
+  crt_batch 36 8996 34 8150 4057 4095
+
+private theorem run36_4095 : Checked 36 (8150^34-2) (8996^36) 4095 4141 :=
+  crt_batch 36 8996 34 8150 4095 4141
+
+private theorem run36_4141 : Checked 36 (8150^34-2) (8996^36) 4141 4182 :=
+  crt_batch 36 8996 34 8150 4141 4182
+
+private theorem run36_4182 : Checked 36 (8150^34-2) (8996^36) 4182 4220 :=
+  crt_batch 36 8996 34 8150 4182 4220
+
+private theorem run36_4220 : Checked 36 (8150^34-2) (8996^36) 4220 4262 :=
+  crt_batch 36 8996 34 8150 4220 4262
+
+private theorem run36_4262 : Checked 36 (8150^34-2) (8996^36) 4262 4306 :=
+  crt_batch 36 8996 34 8150 4262 4306
+
+private theorem run36_4306 : Checked 36 (8150^34-2) (8996^36) 4306 4346 :=
+  crt_batch 36 8996 34 8150 4306 4346
+
+private theorem run36_4346 : Checked 36 (8150^34-2) (8996^36) 4346 4390 :=
+  crt_batch 36 8996 34 8150 4346 4390
+
+private theorem run36_4390 : Checked 36 (8150^34-2) (8996^36) 4390 4431 :=
+  crt_batch 36 8996 34 8150 4390 4431
+
+private theorem run36_4431 : Checked 36 (8150^34-2) (8996^36) 4431 4470 :=
+  crt_batch 36 8996 34 8150 4431 4470
+
+private theorem run36_4470 : Checked 36 (8150^34-2) (8996^36) 4470 4514 :=
+  crt_batch 36 8996 34 8150 4470 4514
+
+private theorem run36_4514 : Checked 36 (8150^34-2) (8996^36) 4514 4554 :=
+  crt_batch 36 8996 34 8150 4514 4554
+
+private theorem run36_4554 : Checked 36 (8150^34-2) (8996^36) 4554 4598 :=
+  crt_batch 36 8996 34 8150 4554 4598
+
+private theorem run36_4598 : Checked 36 (8150^34-2) (8996^36) 4598 4639 :=
+  crt_batch 36 8996 34 8150 4598 4639
+
+private theorem run36_4639 : Checked 36 (8150^34-2) (8996^36) 4639 4674 :=
+  crt_batch 36 8996 34 8150 4639 4674
+
+private theorem run36_4674 : Checked 36 (8150^34-2) (8996^36) 4674 4716 :=
+  crt_batch 36 8996 34 8150 4674 4716
+
+private theorem run36_4716 : Checked 36 (8150^34-2) (8996^36) 4716 4756 :=
+  crt_batch 36 8996 34 8150 4716 4756
+
+private theorem run36_4756 : Checked 36 (8150^34-2) (8996^36) 4756 4795 :=
+  crt_batch 36 8996 34 8150 4756 4795
+
+private theorem run36_4795 : Checked 36 (8150^34-2) (8996^36) 4795 4831 :=
+  crt_batch 36 8996 34 8150 4795 4831
+
+private theorem run36_4831 : Checked 36 (8150^34-2) (8996^36) 4831 4868 :=
+  crt_batch 36 8996 34 8150 4831 4868
+
+private theorem run36_4868 : Checked 36 (8150^34-2) (8996^36) 4868 4904 :=
+  crt_batch 36 8996 34 8150 4868 4904
+
+private theorem run36_4904 : Checked 36 (8150^34-2) (8996^36) 4904 4946 :=
+  crt_batch 36 8996 34 8150 4904 4946
+
+private theorem run36_4946 : Checked 36 (8150^34-2) (8996^36) 4946 4992 :=
+  crt_batch 36 8996 34 8150 4946 4992
+
+private theorem run36_4992 : Checked 36 (8150^34-2) (8996^36) 4992 5024 :=
+  crt_batch 36 8996 34 8150 4992 5024
+
+private theorem run36_5024 : Checked 36 (8150^34-2) (8996^36) 5024 5064 :=
+  crt_batch 36 8996 34 8150 5024 5064
+
+private theorem run36_5064 : Checked 36 (8150^34-2) (8996^36) 5064 5108 :=
+  crt_batch 36 8996 34 8150 5064 5108
+
+private theorem run36_5108 : Checked 36 (8150^34-2) (8996^36) 5108 5144 :=
+  crt_batch 36 8996 34 8150 5108 5144
+
+private theorem run36_5144 : Checked 36 (8150^34-2) (8996^36) 5144 5184 :=
+  crt_batch 36 8996 34 8150 5144 5184
+
+private theorem run36_5184 : Checked 36 (8150^34-2) (8996^36) 5184 5223 :=
+  crt_batch 36 8996 34 8150 5184 5223
+
+private theorem run36_5223 : Checked 36 (8150^34-2) (8996^36) 5223 5264 :=
+  crt_batch 36 8996 34 8150 5223 5264
+
+private theorem run36_5264 : Checked 36 (8150^34-2) (8996^36) 5264 5302 :=
+  crt_batch 36 8996 34 8150 5264 5302
+
+private theorem run36_5302 : Checked 36 (8150^34-2) (8996^36) 5302 5340 :=
+  crt_batch 36 8996 34 8150 5302 5340
+
+private theorem run36_5340 : Checked 36 (8150^34-2) (8996^36) 5340 5378 :=
+  crt_batch 36 8996 34 8150 5340 5378
+
+private theorem run36_5378 : Checked 36 (8150^34-2) (8996^36) 5378 5419 :=
+  crt_batch 36 8996 34 8150 5378 5419
+
+private theorem run36_5419 : Checked 36 (8150^34-2) (8996^36) 5419 5454 :=
+  crt_batch 36 8996 34 8150 5419 5454
+
+private theorem run36_5454 : Checked 36 (8150^34-2) (8996^36) 5454 5491 :=
+  crt_batch 36 8996 34 8150 5454 5491
+
+private theorem run36_5491 : Checked 36 (8150^34-2) (8996^36) 5491 5530 :=
+  crt_batch 36 8996 34 8150 5491 5530
+
+private theorem run36_5530 : Checked 36 (8150^34-2) (8996^36) 5530 5566 :=
+  crt_batch 36 8996 34 8150 5530 5566
+
+private theorem run36_5566 : Checked 36 (8150^34-2) (8996^36) 5566 5610 :=
+  crt_batch 36 8996 34 8150 5566 5610
+
+private theorem run36_5610 : Checked 36 (8150^34-2) (8996^36) 5610 5648 :=
+  crt_batch 36 8996 34 8150 5610 5648
+
+private theorem run36_5648 : Checked 36 (8150^34-2) (8996^36) 5648 5682 :=
+  crt_batch 36 8996 34 8150 5648 5682
+
+private theorem run36_5682 : Checked 36 (8150^34-2) (8996^36) 5682 5718 :=
+  crt_batch 36 8996 34 8150 5682 5718
+
+private theorem run36_5718 : Checked 36 (8150^34-2) (8996^36) 5718 5759 :=
+  crt_batch 36 8996 34 8150 5718 5759
+
+private theorem run36_5759 : Checked 36 (8150^34-2) (8996^36) 5759 5792 :=
+  crt_batch 36 8996 34 8150 5759 5792
+
+private theorem run36_5792 : Checked 36 (8150^34-2) (8996^36) 5792 5832 :=
+  crt_batch 36 8996 34 8150 5792 5832
+
+private theorem run36_5832 : Checked 36 (8150^34-2) (8996^36) 5832 5866 :=
+  crt_batch 36 8996 34 8150 5832 5866
+
+private theorem run36_5866 : Checked 36 (8150^34-2) (8996^36) 5866 5902 :=
+  crt_batch 36 8996 34 8150 5866 5902
+
+private theorem run36_5902 : Checked 36 (8150^34-2) (8996^36) 5902 5941 :=
+  crt_batch 36 8996 34 8150 5902 5941
+
+private theorem run36_5941 : Checked 36 (8150^34-2) (8996^36) 5941 5978 :=
+  crt_batch 36 8996 34 8150 5941 5978
+
+private theorem run36_5978 : Checked 36 (8150^34-2) (8996^36) 5978 6014 :=
+  crt_batch 36 8996 34 8150 5978 6014
+
+private theorem run36_6014 : Checked 36 (8150^34-2) (8996^36) 6014 6051 :=
+  crt_batch 36 8996 34 8150 6014 6051
+
+private theorem run36_6051 : Checked 36 (8150^34-2) (8996^36) 6051 6084 :=
+  crt_batch 36 8996 34 8150 6051 6084
+
+private theorem run36_6084 : Checked 36 (8150^34-2) (8996^36) 6084 6116 :=
+  crt_batch 36 8996 34 8150 6084 6116
+
+private theorem run36_6116 : Checked 36 (8150^34-2) (8996^36) 6116 6157 :=
+  crt_batch 36 8996 34 8150 6116 6157
+
+private theorem run36_6157 : Checked 36 (8150^34-2) (8996^36) 6157 6192 :=
+  crt_batch 36 8996 34 8150 6157 6192
+
+private theorem run36_6192 : Checked 36 (8150^34-2) (8996^36) 6192 6228 :=
+  crt_batch 36 8996 34 8150 6192 6228
+
+private theorem run36_6228 : Checked 36 (8150^34-2) (8996^36) 6228 6270 :=
+  crt_batch 36 8996 34 8150 6228 6270
+
+private theorem run36_6270 : Checked 36 (8150^34-2) (8996^36) 6270 6302 :=
+  crt_batch 36 8996 34 8150 6270 6302
+
+private theorem run36_6302 : Checked 36 (8150^34-2) (8996^36) 6302 6332 :=
+  crt_batch 36 8996 34 8150 6302 6332
+
+private theorem run36_6332 : Checked 36 (8150^34-2) (8996^36) 6332 6371 :=
+  crt_batch 36 8996 34 8150 6332 6371
+
+private theorem run36_6371 : Checked 36 (8150^34-2) (8996^36) 6371 6408 :=
+  crt_batch 36 8996 34 8150 6371 6408
+
+private theorem run36_6408 : Checked 36 (8150^34-2) (8996^36) 6408 6442 :=
+  crt_batch 36 8996 34 8150 6408 6442
+
+private theorem run36_6442 : Checked 36 (8150^34-2) (8996^36) 6442 6480 :=
+  crt_batch 36 8996 34 8150 6442 6480
+
+private theorem run36_6480 : Checked 36 (8150^34-2) (8996^36) 6480 6514 :=
+  crt_batch 36 8996 34 8150 6480 6514
+
+private theorem run36_6514 : Checked 36 (8150^34-2) (8996^36) 6514 6548 :=
+  crt_batch 36 8996 34 8150 6514 6548
+
+private theorem run36_6548 : Checked 36 (8150^34-2) (8996^36) 6548 6578 :=
+  crt_batch 36 8996 34 8150 6548 6578
+
+private theorem run36_6578 : Checked 36 (8150^34-2) (8996^36) 6578 6620 :=
+  crt_batch 36 8996 34 8150 6578 6620
+
+private theorem run36_6620 : Checked 36 (8150^34-2) (8996^36) 6620 6659 :=
+  crt_batch 36 8996 34 8150 6620 6659
+
+private theorem run36_6659 : Checked 36 (8150^34-2) (8996^36) 6659 6691 :=
+  crt_batch 36 8996 34 8150 6659 6691
+
+private theorem run36_6691 : Checked 36 (8150^34-2) (8996^36) 6691 6722 :=
+  crt_batch 36 8996 34 8150 6691 6722
+
+private theorem run36_6722 : Checked 36 (8150^34-2) (8996^36) 6722 6762 :=
+  crt_batch 36 8996 34 8150 6722 6762
+
+private theorem run36_6762 : Checked 36 (8150^34-2) (8996^36) 6762 6792 :=
+  crt_batch 36 8996 34 8150 6762 6792
+
+private theorem run36_6792 : Checked 36 (8150^34-2) (8996^36) 6792 6832 :=
+  crt_batch 36 8996 34 8150 6792 6832
+
+private theorem run36_6832 : Checked 36 (8150^34-2) (8996^36) 6832 6870 :=
+  crt_batch 36 8996 34 8150 6832 6870
+
+private theorem run36_6870 : Checked 36 (8150^34-2) (8996^36) 6870 6902 :=
+  crt_batch 36 8996 34 8150 6870 6902
+
+private theorem run36_6902 : Checked 36 (8150^34-2) (8996^36) 6902 6938 :=
+  crt_batch 36 8996 34 8150 6902 6938
+
+private theorem run36_6938 : Checked 36 (8150^34-2) (8996^36) 6938 6972 :=
+  crt_batch 36 8996 34 8150 6938 6972
+
+private theorem run36_6972 : Checked 36 (8150^34-2) (8996^36) 6972 7007 :=
+  crt_batch 36 8996 34 8150 6972 7007
+
+private theorem run36_7007 : Checked 36 (8150^34-2) (8996^36) 7007 7036 :=
+  crt_batch 36 8996 34 8150 7007 7036
+
+private theorem run36_7036 : Checked 36 (8150^34-2) (8996^36) 7036 7074 :=
+  crt_batch 36 8996 34 8150 7036 7074
+
+private theorem run36_7074 : Checked 36 (8150^34-2) (8996^36) 7074 7105 :=
+  crt_batch 36 8996 34 8150 7074 7105
+
+private theorem run36_7105 : Checked 36 (8150^34-2) (8996^36) 7105 7142 :=
+  crt_batch 36 8996 34 8150 7105 7142
+
+private theorem run36_7142 : Checked 36 (8150^34-2) (8996^36) 7142 7176 :=
+  crt_batch 36 8996 34 8150 7142 7176
+
+private theorem run36_7176 : Checked 36 (8150^34-2) (8996^36) 7176 7212 :=
+  crt_batch 36 8996 34 8150 7176 7212
+
+private theorem run36_7212 : Checked 36 (8150^34-2) (8996^36) 7212 7246 :=
+  crt_batch 36 8996 34 8150 7212 7246
+
+private theorem run36_7246 : Checked 36 (8150^34-2) (8996^36) 7246 7286 :=
+  crt_batch 36 8996 34 8150 7246 7286
+
+private theorem run36_7286 : Checked 36 (8150^34-2) (8996^36) 7286 7316 :=
+  crt_batch 36 8996 34 8150 7286 7316
+
+private theorem run36_7316 : Checked 36 (8150^34-2) (8996^36) 7316 7352 :=
+  crt_batch 36 8996 34 8150 7316 7352
+
+public theorem page36_2 : Checked 36 (8150^34-2) (8996^36) 2 7352 :=
+  (join (join (join (join (join (join (join run36_2
     run36_159)
     (join run36_265
     (join run36_362
     run36_451)))
     (join (join run36_533
-    (join run36_612
-    run36_691))
+    run36_612)
+    (join run36_691
     (join run36_766
-    (join run36_837
-    run36_906))))
-    (join (join (join run36_976
-    run36_1040)
+    run36_837))))
+    (join (join (join run36_906
+    run36_976)
+    (join run36_1040
     (join run36_1107
-    (join run36_1169
-    run36_1236)))
-    (join (join run36_1296
+    run36_1169)))
+    (join (join run36_1236
+    run36_1296)
     (join run36_1358
-    run36_1418))
-    (join run36_1480
-    (join run36_1538
-    run36_1596)))))
-    (join (join (join (join run36_1652
-    run36_1712)
-    (join run36_1768
-    (join run36_1821
-    run36_1880)))
-    (join (join run36_1933
+    (join run36_1418
+    run36_1480)))))
+    (join (join (join (join run36_1538
+    run36_1596)
+    (join run36_1652
+    (join run36_1712
+    run36_1768)))
+    (join (join run36_1821
+    run36_1880)
+    (join run36_1933
     (join run36_1989
-    run36_2038))
-    (join run36_2091
-    (join run36_2146
-    run36_2202))))
-    (join (join (join run36_2256
-    (join run36_2301
-    run36_2354))
-    (join run36_2408
+    run36_2038))))
+    (join (join (join run36_2091
+    run36_2146)
+    (join run36_2202
+    (join run36_2256
+    run36_2301)))
+    (join (join run36_2354
+    run36_2408)
     (join run36_2454
-    run36_2502)))
-    (join (join run36_2556
-    (join run36_2608
-    run36_2658))
+    (join run36_2502
+    run36_2556))))))
+    (join (join (join (join (join run36_2608
+    run36_2658)
     (join run36_2708
     (join run36_2754
-    run36_2802))))))
+    run36_2802)))
+    (join (join run36_2850
+    run36_2899)
+    (join run36_2942
+    (join run36_2994
+    run36_3044))))
+    (join (join (join run36_3086
+    run36_3134)
+    (join run36_3174
+    (join run36_3224
+    run36_3270)))
+    (join (join run36_3315
+    run36_3355)
+    (join run36_3400
+    (join run36_3445
+    run36_3488)))))
+    (join (join (join (join run36_3536
+    run36_3576)
+    (join run36_3620
+    (join run36_3668
+    run36_3714)))
+    (join (join run36_3760
+    run36_3801)
+    (join run36_3846
+    (join run36_3888
+    run36_3928))))
+    (join (join (join run36_3970
+    run36_4012)
+    (join run36_4057
+    (join run36_4095
+    run36_4141)))
+    (join (join run36_4182
+    run36_4220)
+    (join run36_4262
+    (join run36_4306
+    run36_4346)))))))
+    (join (join (join (join (join (join run36_4390
+    run36_4431)
+    (join run36_4470
+    (join run36_4514
+    run36_4554)))
+    (join (join run36_4598
+    run36_4639)
+    (join run36_4674
+    (join run36_4716
+    run36_4756))))
+    (join (join (join run36_4795
+    run36_4831)
+    (join run36_4868
+    (join run36_4904
+    run36_4946)))
+    (join (join run36_4992
+    run36_5024)
+    (join run36_5064
+    (join run36_5108
+    run36_5144)))))
+    (join (join (join (join run36_5184
+    run36_5223)
+    (join run36_5264
+    (join run36_5302
+    run36_5340)))
+    (join (join run36_5378
+    run36_5419)
+    (join run36_5454
+    (join run36_5491
+    run36_5530))))
+    (join (join (join run36_5566
+    run36_5610)
+    (join run36_5648
+    (join run36_5682
+    run36_5718)))
+    (join (join run36_5759
+    run36_5792)
+    (join run36_5832
+    (join run36_5866
+    run36_5902))))))
+    (join (join (join (join (join run36_5941
+    run36_5978)
+    (join run36_6014
+    (join run36_6051
+    run36_6084)))
+    (join (join run36_6116
+    run36_6157)
+    (join run36_6192
+    (join run36_6228
+    run36_6270))))
+    (join (join (join run36_6302
+    run36_6332)
+    (join run36_6371
+    (join run36_6408
+    run36_6442)))
+    (join (join run36_6480
+    run36_6514)
+    (join run36_6548
+    (join run36_6578
+    run36_6620)))))
+    (join (join (join (join run36_6659
+    run36_6691)
+    (join run36_6722
+    (join run36_6762
+    run36_6792)))
+    (join (join run36_6832
+    run36_6870)
+    (join run36_6902
+    (join run36_6938
+    run36_6972))))
+    (join (join (join run36_7007
+    run36_7036)
+    (join run36_7074
+    (join run36_7105
+    run36_7142)))
+    (join (join run36_7176
+    run36_7212)
+    (join run36_7246
+    (join run36_7286
+    run36_7316))))))))
 
 end ErdosWoods.Comparison.Four.CRT

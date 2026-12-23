@@ -10,138 +10,646 @@ set_option Elab.async false
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
-private theorem run21_7352 : Checked 21 (6331^20-2) (8442^21) 7352 7388 :=
-  crt_batch 21 8442 20 6331 7352 7388
+private theorem run21_7352 : Checked 21 (13296^20-2) (12842^21) 7352 7388 :=
+  crt_batch 21 12842 20 13296 7352 7388
 
-private theorem run21_7388 : Checked 21 (6331^20-2) (8442^21) 7388 7426 :=
-  crt_batch 21 8442 20 6331 7388 7426
+private theorem run21_7388 : Checked 21 (13296^20-2) (12842^21) 7388 7426 :=
+  crt_batch 21 12842 20 13296 7388 7426
 
-private theorem run21_7426 : Checked 21 (6331^20-2) (8442^21) 7426 7460 :=
-  crt_batch 21 8442 20 6331 7426 7460
+private theorem run21_7426 : Checked 21 (13296^20-2) (12842^21) 7426 7460 :=
+  crt_batch 21 12842 20 13296 7426 7460
 
-private theorem run21_7460 : Checked 21 (6331^20-2) (8442^21) 7460 7494 :=
-  crt_batch 21 8442 20 6331 7460 7494
+private theorem run21_7460 : Checked 21 (13296^20-2) (12842^21) 7460 7494 :=
+  crt_batch 21 12842 20 13296 7460 7494
 
-private theorem run21_7494 : Checked 21 (6331^20-2) (8442^21) 7494 7528 :=
-  crt_batch 21 8442 20 6331 7494 7528
+private theorem run21_7494 : Checked 21 (13296^20-2) (12842^21) 7494 7528 :=
+  crt_batch 21 12842 20 13296 7494 7528
 
-private theorem run21_7528 : Checked 21 (6331^20-2) (8442^21) 7528 7562 :=
-  crt_batch 21 8442 20 6331 7528 7562
+private theorem run21_7528 : Checked 21 (13296^20-2) (12842^21) 7528 7562 :=
+  crt_batch 21 12842 20 13296 7528 7562
 
-private theorem run21_7562 : Checked 21 (6331^20-2) (8442^21) 7562 7591 :=
-  crt_batch 21 8442 20 6331 7562 7591
+private theorem run21_7562 : Checked 21 (13296^20-2) (12842^21) 7562 7591 :=
+  crt_batch 21 12842 20 13296 7562 7591
 
-private theorem run21_7591 : Checked 21 (6331^20-2) (8442^21) 7591 7628 :=
-  crt_batch 21 8442 20 6331 7591 7628
+private theorem run21_7591 : Checked 21 (13296^20-2) (12842^21) 7591 7628 :=
+  crt_batch 21 12842 20 13296 7591 7628
 
-private theorem run21_7628 : Checked 21 (6331^20-2) (8442^21) 7628 7664 :=
-  crt_batch 21 8442 20 6331 7628 7664
+private theorem run21_7628 : Checked 21 (13296^20-2) (12842^21) 7628 7664 :=
+  crt_batch 21 12842 20 13296 7628 7664
 
-private theorem run21_7664 : Checked 21 (6331^20-2) (8442^21) 7664 7698 :=
-  crt_batch 21 8442 20 6331 7664 7698
+private theorem run21_7664 : Checked 21 (13296^20-2) (12842^21) 7664 7698 :=
+  crt_batch 21 12842 20 13296 7664 7698
 
-private theorem run21_7698 : Checked 21 (6331^20-2) (8442^21) 7698 7732 :=
-  crt_batch 21 8442 20 6331 7698 7732
+private theorem run21_7698 : Checked 21 (13296^20-2) (12842^21) 7698 7732 :=
+  crt_batch 21 12842 20 13296 7698 7732
 
-private theorem run21_7732 : Checked 21 (6331^20-2) (8442^21) 7732 7756 :=
-  crt_batch 21 8442 20 6331 7732 7756
+private theorem run21_7732 : Checked 21 (13296^20-2) (12842^21) 7732 7756 :=
+  crt_batch 21 12842 20 13296 7732 7756
 
-private theorem run21_7756 : Checked 21 (6331^20-2) (8442^21) 7756 7792 :=
-  crt_batch 21 8442 20 6331 7756 7792
+private theorem run21_7756 : Checked 21 (13296^20-2) (12842^21) 7756 7792 :=
+  crt_batch 21 12842 20 13296 7756 7792
 
-private theorem run21_7792 : Checked 21 (6331^20-2) (8442^21) 7792 7827 :=
-  crt_batch 21 8442 20 6331 7792 7827
+private theorem run21_7792 : Checked 21 (13296^20-2) (12842^21) 7792 7827 :=
+  crt_batch 21 12842 20 13296 7792 7827
 
-private theorem run21_7827 : Checked 21 (6331^20-2) (8442^21) 7827 7860 :=
-  crt_batch 21 8442 20 6331 7827 7860
+private theorem run21_7827 : Checked 21 (13296^20-2) (12842^21) 7827 7860 :=
+  crt_batch 21 12842 20 13296 7827 7860
 
-private theorem run21_7860 : Checked 21 (6331^20-2) (8442^21) 7860 7897 :=
-  crt_batch 21 8442 20 6331 7860 7897
+private theorem run21_7860 : Checked 21 (13296^20-2) (12842^21) 7860 7897 :=
+  crt_batch 21 12842 20 13296 7860 7897
 
-private theorem run21_7897 : Checked 21 (6331^20-2) (8442^21) 7897 7928 :=
-  crt_batch 21 8442 20 6331 7897 7928
+private theorem run21_7897 : Checked 21 (13296^20-2) (12842^21) 7897 7928 :=
+  crt_batch 21 12842 20 13296 7897 7928
 
-private theorem run21_7928 : Checked 21 (6331^20-2) (8442^21) 7928 7961 :=
-  crt_batch 21 8442 20 6331 7928 7961
+private theorem run21_7928 : Checked 21 (13296^20-2) (12842^21) 7928 7961 :=
+  crt_batch 21 12842 20 13296 7928 7961
 
-private theorem run21_7961 : Checked 21 (6331^20-2) (8442^21) 7961 7994 :=
-  crt_batch 21 8442 20 6331 7961 7994
+private theorem run21_7961 : Checked 21 (13296^20-2) (12842^21) 7961 7994 :=
+  crt_batch 21 12842 20 13296 7961 7994
 
-private theorem run21_7994 : Checked 21 (6331^20-2) (8442^21) 7994 8024 :=
-  crt_batch 21 8442 20 6331 7994 8024
+private theorem run21_7994 : Checked 21 (13296^20-2) (12842^21) 7994 8024 :=
+  crt_batch 21 12842 20 13296 7994 8024
 
-private theorem run21_8024 : Checked 21 (6331^20-2) (8442^21) 8024 8058 :=
-  crt_batch 21 8442 20 6331 8024 8058
+private theorem run21_8024 : Checked 21 (13296^20-2) (12842^21) 8024 8058 :=
+  crt_batch 21 12842 20 13296 8024 8058
 
-private theorem run21_8058 : Checked 21 (6331^20-2) (8442^21) 8058 8090 :=
-  crt_batch 21 8442 20 6331 8058 8090
+private theorem run21_8058 : Checked 21 (13296^20-2) (12842^21) 8058 8090 :=
+  crt_batch 21 12842 20 13296 8058 8090
 
-private theorem run21_8090 : Checked 21 (6331^20-2) (8442^21) 8090 8124 :=
-  crt_batch 21 8442 20 6331 8090 8124
+private theorem run21_8090 : Checked 21 (13296^20-2) (12842^21) 8090 8124 :=
+  crt_batch 21 12842 20 13296 8090 8124
 
-private theorem run21_8124 : Checked 21 (6331^20-2) (8442^21) 8124 8160 :=
-  crt_batch 21 8442 20 6331 8124 8160
+private theorem run21_8124 : Checked 21 (13296^20-2) (12842^21) 8124 8160 :=
+  crt_batch 21 12842 20 13296 8124 8160
 
-private theorem run21_8160 : Checked 21 (6331^20-2) (8442^21) 8160 8192 :=
-  crt_batch 21 8442 20 6331 8160 8192
+private theorem run21_8160 : Checked 21 (13296^20-2) (12842^21) 8160 8192 :=
+  crt_batch 21 12842 20 13296 8160 8192
 
-private theorem run21_8192 : Checked 21 (6331^20-2) (8442^21) 8192 8226 :=
-  crt_batch 21 8442 20 6331 8192 8226
+private theorem run21_8192 : Checked 21 (13296^20-2) (12842^21) 8192 8226 :=
+  crt_batch 21 12842 20 13296 8192 8226
 
-private theorem run21_8226 : Checked 21 (6331^20-2) (8442^21) 8226 8256 :=
-  crt_batch 21 8442 20 6331 8226 8256
+private theorem run21_8226 : Checked 21 (13296^20-2) (12842^21) 8226 8256 :=
+  crt_batch 21 12842 20 13296 8226 8256
 
-private theorem run21_8256 : Checked 21 (6331^20-2) (8442^21) 8256 8292 :=
-  crt_batch 21 8442 20 6331 8256 8292
+private theorem run21_8256 : Checked 21 (13296^20-2) (12842^21) 8256 8292 :=
+  crt_batch 21 12842 20 13296 8256 8292
 
-private theorem run21_8292 : Checked 21 (6331^20-2) (8442^21) 8292 8322 :=
-  crt_batch 21 8442 20 6331 8292 8322
+private theorem run21_8292 : Checked 21 (13296^20-2) (12842^21) 8292 8322 :=
+  crt_batch 21 12842 20 13296 8292 8322
 
-private theorem run21_8322 : Checked 21 (6331^20-2) (8442^21) 8322 8360 :=
-  crt_batch 21 8442 20 6331 8322 8360
+private theorem run21_8322 : Checked 21 (13296^20-2) (12842^21) 8322 8360 :=
+  crt_batch 21 12842 20 13296 8322 8360
 
-private theorem run21_8360 : Checked 21 (6331^20-2) (8442^21) 8360 8390 :=
-  crt_batch 21 8442 20 6331 8360 8390
+private theorem run21_8360 : Checked 21 (13296^20-2) (12842^21) 8360 8390 :=
+  crt_batch 21 12842 20 13296 8360 8390
 
-private theorem run21_8390 : Checked 21 (6331^20-2) (8442^21) 8390 8426 :=
-  crt_batch 21 8442 20 6331 8390 8426
+private theorem run21_8390 : Checked 21 (13296^20-2) (12842^21) 8390 8426 :=
+  crt_batch 21 12842 20 13296 8390 8426
 
-private theorem run21_8426 : Checked 21 (6331^20-2) (8442^21) 8426 8443 :=
-  crt_batch 21 8442 20 6331 8426 8443
+private theorem run21_8426 : Checked 21 (13296^20-2) (12842^21) 8426 8454 :=
+  crt_batch 21 12842 20 13296 8426 8454
 
-public theorem page21_7352 : Checked 21 (6331^20-2) (8442^21) 7352 8443 :=
-  (join (join (join (join (join run21_7352
+private theorem run21_8454 : Checked 21 (13296^20-2) (12842^21) 8454 8488 :=
+  crt_batch 21 12842 20 13296 8454 8488
+
+private theorem run21_8488 : Checked 21 (13296^20-2) (12842^21) 8488 8522 :=
+  crt_batch 21 12842 20 13296 8488 8522
+
+private theorem run21_8522 : Checked 21 (13296^20-2) (12842^21) 8522 8550 :=
+  crt_batch 21 12842 20 13296 8522 8550
+
+private theorem run21_8550 : Checked 21 (13296^20-2) (12842^21) 8550 8584 :=
+  crt_batch 21 12842 20 13296 8550 8584
+
+private theorem run21_8584 : Checked 21 (13296^20-2) (12842^21) 8584 8616 :=
+  crt_batch 21 12842 20 13296 8584 8616
+
+private theorem run21_8616 : Checked 21 (13296^20-2) (12842^21) 8616 8644 :=
+  crt_batch 21 12842 20 13296 8616 8644
+
+private theorem run21_8644 : Checked 21 (13296^20-2) (12842^21) 8644 8674 :=
+  crt_batch 21 12842 20 13296 8644 8674
+
+private theorem run21_8674 : Checked 21 (13296^20-2) (12842^21) 8674 8706 :=
+  crt_batch 21 12842 20 13296 8674 8706
+
+private theorem run21_8706 : Checked 21 (13296^20-2) (12842^21) 8706 8736 :=
+  crt_batch 21 12842 20 13296 8706 8736
+
+private theorem run21_8736 : Checked 21 (13296^20-2) (12842^21) 8736 8768 :=
+  crt_batch 21 12842 20 13296 8736 8768
+
+private theorem run21_8768 : Checked 21 (13296^20-2) (12842^21) 8768 8798 :=
+  crt_batch 21 12842 20 13296 8768 8798
+
+private theorem run21_8798 : Checked 21 (13296^20-2) (12842^21) 8798 8832 :=
+  crt_batch 21 12842 20 13296 8798 8832
+
+private theorem run21_8832 : Checked 21 (13296^20-2) (12842^21) 8832 8856 :=
+  crt_batch 21 12842 20 13296 8832 8856
+
+private theorem run21_8856 : Checked 21 (13296^20-2) (12842^21) 8856 8891 :=
+  crt_batch 21 12842 20 13296 8856 8891
+
+private theorem run21_8891 : Checked 21 (13296^20-2) (12842^21) 8891 8926 :=
+  crt_batch 21 12842 20 13296 8891 8926
+
+private theorem run21_8926 : Checked 21 (13296^20-2) (12842^21) 8926 8960 :=
+  crt_batch 21 12842 20 13296 8926 8960
+
+private theorem run21_8960 : Checked 21 (13296^20-2) (12842^21) 8960 8990 :=
+  crt_batch 21 12842 20 13296 8960 8990
+
+private theorem run21_8990 : Checked 21 (13296^20-2) (12842^21) 8990 9018 :=
+  crt_batch 21 12842 20 13296 8990 9018
+
+private theorem run21_9018 : Checked 21 (13296^20-2) (12842^21) 9018 9049 :=
+  crt_batch 21 12842 20 13296 9018 9049
+
+private theorem run21_9049 : Checked 21 (13296^20-2) (12842^21) 9049 9080 :=
+  crt_batch 21 12842 20 13296 9049 9080
+
+private theorem run21_9080 : Checked 21 (13296^20-2) (12842^21) 9080 9114 :=
+  crt_batch 21 12842 20 13296 9080 9114
+
+private theorem run21_9114 : Checked 21 (13296^20-2) (12842^21) 9114 9146 :=
+  crt_batch 21 12842 20 13296 9114 9146
+
+private theorem run21_9146 : Checked 21 (13296^20-2) (12842^21) 9146 9174 :=
+  crt_batch 21 12842 20 13296 9146 9174
+
+private theorem run21_9174 : Checked 21 (13296^20-2) (12842^21) 9174 9204 :=
+  crt_batch 21 12842 20 13296 9174 9204
+
+private theorem run21_9204 : Checked 21 (13296^20-2) (12842^21) 9204 9240 :=
+  crt_batch 21 12842 20 13296 9204 9240
+
+private theorem run21_9240 : Checked 21 (13296^20-2) (12842^21) 9240 9272 :=
+  crt_batch 21 12842 20 13296 9240 9272
+
+private theorem run21_9272 : Checked 21 (13296^20-2) (12842^21) 9272 9302 :=
+  crt_batch 21 12842 20 13296 9272 9302
+
+private theorem run21_9302 : Checked 21 (13296^20-2) (12842^21) 9302 9336 :=
+  crt_batch 21 12842 20 13296 9302 9336
+
+private theorem run21_9336 : Checked 21 (13296^20-2) (12842^21) 9336 9367 :=
+  crt_batch 21 12842 20 13296 9336 9367
+
+private theorem run21_9367 : Checked 21 (13296^20-2) (12842^21) 9367 9392 :=
+  crt_batch 21 12842 20 13296 9367 9392
+
+private theorem run21_9392 : Checked 21 (13296^20-2) (12842^21) 9392 9422 :=
+  crt_batch 21 12842 20 13296 9392 9422
+
+private theorem run21_9422 : Checked 21 (13296^20-2) (12842^21) 9422 9454 :=
+  crt_batch 21 12842 20 13296 9422 9454
+
+private theorem run21_9454 : Checked 21 (13296^20-2) (12842^21) 9454 9484 :=
+  crt_batch 21 12842 20 13296 9454 9484
+
+private theorem run21_9484 : Checked 21 (13296^20-2) (12842^21) 9484 9514 :=
+  crt_batch 21 12842 20 13296 9484 9514
+
+private theorem run21_9514 : Checked 21 (13296^20-2) (12842^21) 9514 9546 :=
+  crt_batch 21 12842 20 13296 9514 9546
+
+private theorem run21_9546 : Checked 21 (13296^20-2) (12842^21) 9546 9578 :=
+  crt_batch 21 12842 20 13296 9546 9578
+
+private theorem run21_9578 : Checked 21 (13296^20-2) (12842^21) 9578 9610 :=
+  crt_batch 21 12842 20 13296 9578 9610
+
+private theorem run21_9610 : Checked 21 (13296^20-2) (12842^21) 9610 9638 :=
+  crt_batch 21 12842 20 13296 9610 9638
+
+private theorem run21_9638 : Checked 21 (13296^20-2) (12842^21) 9638 9676 :=
+  crt_batch 21 12842 20 13296 9638 9676
+
+private theorem run21_9676 : Checked 21 (13296^20-2) (12842^21) 9676 9703 :=
+  crt_batch 21 12842 20 13296 9676 9703
+
+private theorem run21_9703 : Checked 21 (13296^20-2) (12842^21) 9703 9734 :=
+  crt_batch 21 12842 20 13296 9703 9734
+
+private theorem run21_9734 : Checked 21 (13296^20-2) (12842^21) 9734 9766 :=
+  crt_batch 21 12842 20 13296 9734 9766
+
+private theorem run21_9766 : Checked 21 (13296^20-2) (12842^21) 9766 9796 :=
+  crt_batch 21 12842 20 13296 9766 9796
+
+private theorem run21_9796 : Checked 21 (13296^20-2) (12842^21) 9796 9824 :=
+  crt_batch 21 12842 20 13296 9796 9824
+
+private theorem run21_9824 : Checked 21 (13296^20-2) (12842^21) 9824 9854 :=
+  crt_batch 21 12842 20 13296 9824 9854
+
+private theorem run21_9854 : Checked 21 (13296^20-2) (12842^21) 9854 9882 :=
+  crt_batch 21 12842 20 13296 9854 9882
+
+private theorem run21_9882 : Checked 21 (13296^20-2) (12842^21) 9882 9913 :=
+  crt_batch 21 12842 20 13296 9882 9913
+
+private theorem run21_9913 : Checked 21 (13296^20-2) (12842^21) 9913 9942 :=
+  crt_batch 21 12842 20 13296 9913 9942
+
+private theorem run21_9942 : Checked 21 (13296^20-2) (12842^21) 9942 9974 :=
+  crt_batch 21 12842 20 13296 9942 9974
+
+private theorem run21_9974 : Checked 21 (13296^20-2) (12842^21) 9974 10006 :=
+  crt_batch 21 12842 20 13296 9974 10006
+
+private theorem run21_10006 : Checked 21 (13296^20-2) (12842^21) 10006 10034 :=
+  crt_batch 21 12842 20 13296 10006 10034
+
+private theorem run21_10034 : Checked 21 (13296^20-2) (12842^21) 10034 10066 :=
+  crt_batch 21 12842 20 13296 10034 10066
+
+private theorem run21_10066 : Checked 21 (13296^20-2) (12842^21) 10066 10098 :=
+  crt_batch 21 12842 20 13296 10066 10098
+
+private theorem run21_10098 : Checked 21 (13296^20-2) (12842^21) 10098 10124 :=
+  crt_batch 21 12842 20 13296 10098 10124
+
+private theorem run21_10124 : Checked 21 (13296^20-2) (12842^21) 10124 10152 :=
+  crt_batch 21 12842 20 13296 10124 10152
+
+private theorem run21_10152 : Checked 21 (13296^20-2) (12842^21) 10152 10182 :=
+  crt_batch 21 12842 20 13296 10152 10182
+
+private theorem run21_10182 : Checked 21 (13296^20-2) (12842^21) 10182 10212 :=
+  crt_batch 21 12842 20 13296 10182 10212
+
+private theorem run21_10212 : Checked 21 (13296^20-2) (12842^21) 10212 10246 :=
+  crt_batch 21 12842 20 13296 10212 10246
+
+private theorem run21_10246 : Checked 21 (13296^20-2) (12842^21) 10246 10272 :=
+  crt_batch 21 12842 20 13296 10246 10272
+
+private theorem run21_10272 : Checked 21 (13296^20-2) (12842^21) 10272 10303 :=
+  crt_batch 21 12842 20 13296 10272 10303
+
+private theorem run21_10303 : Checked 21 (13296^20-2) (12842^21) 10303 10334 :=
+  crt_batch 21 12842 20 13296 10303 10334
+
+private theorem run21_10334 : Checked 21 (13296^20-2) (12842^21) 10334 10362 :=
+  crt_batch 21 12842 20 13296 10334 10362
+
+private theorem run21_10362 : Checked 21 (13296^20-2) (12842^21) 10362 10392 :=
+  crt_batch 21 12842 20 13296 10362 10392
+
+private theorem run21_10392 : Checked 21 (13296^20-2) (12842^21) 10392 10428 :=
+  crt_batch 21 12842 20 13296 10392 10428
+
+private theorem run21_10428 : Checked 21 (13296^20-2) (12842^21) 10428 10456 :=
+  crt_batch 21 12842 20 13296 10428 10456
+
+private theorem run21_10456 : Checked 21 (13296^20-2) (12842^21) 10456 10482 :=
+  crt_batch 21 12842 20 13296 10456 10482
+
+private theorem run21_10482 : Checked 21 (13296^20-2) (12842^21) 10482 10514 :=
+  crt_batch 21 12842 20 13296 10482 10514
+
+private theorem run21_10514 : Checked 21 (13296^20-2) (12842^21) 10514 10544 :=
+  crt_batch 21 12842 20 13296 10514 10544
+
+private theorem run21_10544 : Checked 21 (13296^20-2) (12842^21) 10544 10572 :=
+  crt_batch 21 12842 20 13296 10544 10572
+
+private theorem run21_10572 : Checked 21 (13296^20-2) (12842^21) 10572 10602 :=
+  crt_batch 21 12842 20 13296 10572 10602
+
+private theorem run21_10602 : Checked 21 (13296^20-2) (12842^21) 10602 10628 :=
+  crt_batch 21 12842 20 13296 10602 10628
+
+private theorem run21_10628 : Checked 21 (13296^20-2) (12842^21) 10628 10661 :=
+  crt_batch 21 12842 20 13296 10628 10661
+
+private theorem run21_10661 : Checked 21 (13296^20-2) (12842^21) 10661 10692 :=
+  crt_batch 21 12842 20 13296 10661 10692
+
+private theorem run21_10692 : Checked 21 (13296^20-2) (12842^21) 10692 10724 :=
+  crt_batch 21 12842 20 13296 10692 10724
+
+private theorem run21_10724 : Checked 21 (13296^20-2) (12842^21) 10724 10754 :=
+  crt_batch 21 12842 20 13296 10724 10754
+
+private theorem run21_10754 : Checked 21 (13296^20-2) (12842^21) 10754 10788 :=
+  crt_batch 21 12842 20 13296 10754 10788
+
+private theorem run21_10788 : Checked 21 (13296^20-2) (12842^21) 10788 10816 :=
+  crt_batch 21 12842 20 13296 10788 10816
+
+private theorem run21_10816 : Checked 21 (13296^20-2) (12842^21) 10816 10848 :=
+  crt_batch 21 12842 20 13296 10816 10848
+
+private theorem run21_10848 : Checked 21 (13296^20-2) (12842^21) 10848 10874 :=
+  crt_batch 21 12842 20 13296 10848 10874
+
+private theorem run21_10874 : Checked 21 (13296^20-2) (12842^21) 10874 10904 :=
+  crt_batch 21 12842 20 13296 10874 10904
+
+private theorem run21_10904 : Checked 21 (13296^20-2) (12842^21) 10904 10938 :=
+  crt_batch 21 12842 20 13296 10904 10938
+
+private theorem run21_10938 : Checked 21 (13296^20-2) (12842^21) 10938 10963 :=
+  crt_batch 21 12842 20 13296 10938 10963
+
+private theorem run21_10963 : Checked 21 (13296^20-2) (12842^21) 10963 10992 :=
+  crt_batch 21 12842 20 13296 10963 10992
+
+private theorem run21_10992 : Checked 21 (13296^20-2) (12842^21) 10992 11022 :=
+  crt_batch 21 12842 20 13296 10992 11022
+
+private theorem run21_11022 : Checked 21 (13296^20-2) (12842^21) 11022 11050 :=
+  crt_batch 21 12842 20 13296 11022 11050
+
+private theorem run21_11050 : Checked 21 (13296^20-2) (12842^21) 11050 11072 :=
+  crt_batch 21 12842 20 13296 11050 11072
+
+private theorem run21_11072 : Checked 21 (13296^20-2) (12842^21) 11072 11110 :=
+  crt_batch 21 12842 20 13296 11072 11110
+
+private theorem run21_11110 : Checked 21 (13296^20-2) (12842^21) 11110 11135 :=
+  crt_batch 21 12842 20 13296 11110 11135
+
+private theorem run21_11135 : Checked 21 (13296^20-2) (12842^21) 11135 11166 :=
+  crt_batch 21 12842 20 13296 11135 11166
+
+private theorem run21_11166 : Checked 21 (13296^20-2) (12842^21) 11166 11194 :=
+  crt_batch 21 12842 20 13296 11166 11194
+
+private theorem run21_11194 : Checked 21 (13296^20-2) (12842^21) 11194 11230 :=
+  crt_batch 21 12842 20 13296 11194 11230
+
+private theorem run21_11230 : Checked 21 (13296^20-2) (12842^21) 11230 11258 :=
+  crt_batch 21 12842 20 13296 11230 11258
+
+private theorem run21_11258 : Checked 21 (13296^20-2) (12842^21) 11258 11288 :=
+  crt_batch 21 12842 20 13296 11258 11288
+
+private theorem run21_11288 : Checked 21 (13296^20-2) (12842^21) 11288 11312 :=
+  crt_batch 21 12842 20 13296 11288 11312
+
+private theorem run21_11312 : Checked 21 (13296^20-2) (12842^21) 11312 11344 :=
+  crt_batch 21 12842 20 13296 11312 11344
+
+private theorem run21_11344 : Checked 21 (13296^20-2) (12842^21) 11344 11374 :=
+  crt_batch 21 12842 20 13296 11344 11374
+
+private theorem run21_11374 : Checked 21 (13296^20-2) (12842^21) 11374 11400 :=
+  crt_batch 21 12842 20 13296 11374 11400
+
+private theorem run21_11400 : Checked 21 (13296^20-2) (12842^21) 11400 11432 :=
+  crt_batch 21 12842 20 13296 11400 11432
+
+private theorem run21_11432 : Checked 21 (13296^20-2) (12842^21) 11432 11462 :=
+  crt_batch 21 12842 20 13296 11432 11462
+
+private theorem run21_11462 : Checked 21 (13296^20-2) (12842^21) 11462 11492 :=
+  crt_batch 21 12842 20 13296 11462 11492
+
+private theorem run21_11492 : Checked 21 (13296^20-2) (12842^21) 11492 11521 :=
+  crt_batch 21 12842 20 13296 11492 11521
+
+private theorem run21_11521 : Checked 21 (13296^20-2) (12842^21) 11521 11551 :=
+  crt_batch 21 12842 20 13296 11521 11551
+
+private theorem run21_11551 : Checked 21 (13296^20-2) (12842^21) 11551 11580 :=
+  crt_batch 21 12842 20 13296 11551 11580
+
+private theorem run21_11580 : Checked 21 (13296^20-2) (12842^21) 11580 11608 :=
+  crt_batch 21 12842 20 13296 11580 11608
+
+private theorem run21_11608 : Checked 21 (13296^20-2) (12842^21) 11608 11634 :=
+  crt_batch 21 12842 20 13296 11608 11634
+
+private theorem run21_11634 : Checked 21 (13296^20-2) (12842^21) 11634 11660 :=
+  crt_batch 21 12842 20 13296 11634 11660
+
+private theorem run21_11660 : Checked 21 (13296^20-2) (12842^21) 11660 11690 :=
+  crt_batch 21 12842 20 13296 11660 11690
+
+private theorem run21_11690 : Checked 21 (13296^20-2) (12842^21) 11690 11720 :=
+  crt_batch 21 12842 20 13296 11690 11720
+
+private theorem run21_11720 : Checked 21 (13296^20-2) (12842^21) 11720 11750 :=
+  crt_batch 21 12842 20 13296 11720 11750
+
+private theorem run21_11750 : Checked 21 (13296^20-2) (12842^21) 11750 11782 :=
+  crt_batch 21 12842 20 13296 11750 11782
+
+private theorem run21_11782 : Checked 21 (13296^20-2) (12842^21) 11782 11810 :=
+  crt_batch 21 12842 20 13296 11782 11810
+
+private theorem run21_11810 : Checked 21 (13296^20-2) (12842^21) 11810 11834 :=
+  crt_batch 21 12842 20 13296 11810 11834
+
+private theorem run21_11834 : Checked 21 (13296^20-2) (12842^21) 11834 11866 :=
+  crt_batch 21 12842 20 13296 11834 11866
+
+private theorem run21_11866 : Checked 21 (13296^20-2) (12842^21) 11866 11897 :=
+  crt_batch 21 12842 20 13296 11866 11897
+
+private theorem run21_11897 : Checked 21 (13296^20-2) (12842^21) 11897 11924 :=
+  crt_batch 21 12842 20 13296 11897 11924
+
+private theorem run21_11924 : Checked 21 (13296^20-2) (12842^21) 11924 11942 :=
+  crt_batch 21 12842 20 13296 11924 11942
+
+private theorem run21_11942 : Checked 21 (13296^20-2) (12842^21) 11942 11972 :=
+  crt_batch 21 12842 20 13296 11942 11972
+
+private theorem run21_11972 : Checked 21 (13296^20-2) (12842^21) 11972 12007 :=
+  crt_batch 21 12842 20 13296 11972 12007
+
+private theorem run21_12007 : Checked 21 (13296^20-2) (12842^21) 12007 12032 :=
+  crt_batch 21 12842 20 13296 12007 12032
+
+private theorem run21_12032 : Checked 21 (13296^20-2) (12842^21) 12032 12060 :=
+  crt_batch 21 12842 20 13296 12032 12060
+
+private theorem run21_12060 : Checked 21 (13296^20-2) (12842^21) 12060 12091 :=
+  crt_batch 21 12842 20 13296 12060 12091
+
+private theorem run21_12091 : Checked 21 (13296^20-2) (12842^21) 12091 12114 :=
+  crt_batch 21 12842 20 13296 12091 12114
+
+private theorem run21_12114 : Checked 21 (13296^20-2) (12842^21) 12114 12144 :=
+  crt_batch 21 12842 20 13296 12114 12144
+
+private theorem run21_12144 : Checked 21 (13296^20-2) (12842^21) 12144 12168 :=
+  crt_batch 21 12842 20 13296 12144 12168
+
+private theorem run21_12168 : Checked 21 (13296^20-2) (12842^21) 12168 12198 :=
+  crt_batch 21 12842 20 13296 12168 12198
+
+private theorem run21_12198 : Checked 21 (13296^20-2) (12842^21) 12198 12228 :=
+  crt_batch 21 12842 20 13296 12198 12228
+
+private theorem run21_12228 : Checked 21 (13296^20-2) (12842^21) 12228 12256 :=
+  crt_batch 21 12842 20 13296 12228 12256
+
+public theorem page21_7352 : Checked 21 (13296^20-2) (12842^21) 7352 12256 :=
+  (join (join (join (join (join (join (join run21_7352
     run21_7388)
     (join run21_7426
-    run21_7460))
-    (join (join run21_7494
-    run21_7528)
-    (join run21_7562
-    run21_7591)))
-    (join (join (join run21_7628
-    run21_7664)
-    (join run21_7698
-    run21_7732))
-    (join (join run21_7756
-    run21_7792)
-    (join run21_7827
-    run21_7860))))
-    (join (join (join (join run21_7897
-    run21_7928)
+    (join run21_7460
+    run21_7494)))
+    (join (join run21_7528
+    run21_7562)
+    (join run21_7591
+    (join run21_7628
+    run21_7664))))
+    (join (join (join run21_7698
+    run21_7732)
+    (join run21_7756
+    (join run21_7792
+    run21_7827)))
+    (join (join run21_7860
+    run21_7897)
+    (join run21_7928
     (join run21_7961
-    run21_7994))
-    (join (join run21_8024
+    run21_7994)))))
+    (join (join (join (join run21_8024
     run21_8058)
     (join run21_8090
-    run21_8124)))
-    (join (join (join run21_8160
-    run21_8192)
-    (join run21_8226
-    run21_8256))
-    (join (join run21_8292
-    run21_8322)
-    (join run21_8360
-    (join run21_8390
-    run21_8426))))))
+    (join run21_8124
+    run21_8160)))
+    (join (join run21_8192
+    run21_8226)
+    (join run21_8256
+    (join run21_8292
+    run21_8322))))
+    (join (join (join run21_8360
+    run21_8390)
+    (join run21_8426
+    (join run21_8454
+    run21_8488)))
+    (join (join run21_8522
+    run21_8550)
+    (join run21_8584
+    (join run21_8616
+    run21_8644))))))
+    (join (join (join (join (join run21_8674
+    run21_8706)
+    (join run21_8736
+    (join run21_8768
+    run21_8798)))
+    (join (join run21_8832
+    run21_8856)
+    (join run21_8891
+    (join run21_8926
+    run21_8960))))
+    (join (join (join run21_8990
+    run21_9018)
+    (join run21_9049
+    (join run21_9080
+    run21_9114)))
+    (join (join run21_9146
+    run21_9174)
+    (join run21_9204
+    (join run21_9240
+    run21_9272)))))
+    (join (join (join (join run21_9302
+    run21_9336)
+    (join run21_9367
+    (join run21_9392
+    run21_9422)))
+    (join (join run21_9454
+    run21_9484)
+    (join run21_9514
+    (join run21_9546
+    run21_9578))))
+    (join (join (join run21_9610
+    run21_9638)
+    (join run21_9676
+    (join run21_9703
+    run21_9734)))
+    (join (join run21_9766
+    run21_9796)
+    (join run21_9824
+    (join run21_9854
+    run21_9882)))))))
+    (join (join (join (join (join (join run21_9913
+    run21_9942)
+    (join run21_9974
+    (join run21_10006
+    run21_10034)))
+    (join (join run21_10066
+    run21_10098)
+    (join run21_10124
+    (join run21_10152
+    run21_10182))))
+    (join (join (join run21_10212
+    run21_10246)
+    (join run21_10272
+    (join run21_10303
+    run21_10334)))
+    (join (join run21_10362
+    run21_10392)
+    (join run21_10428
+    (join run21_10456
+    run21_10482)))))
+    (join (join (join (join run21_10514
+    run21_10544)
+    (join run21_10572
+    (join run21_10602
+    run21_10628)))
+    (join (join run21_10661
+    run21_10692)
+    (join run21_10724
+    (join run21_10754
+    run21_10788))))
+    (join (join (join run21_10816
+    run21_10848)
+    (join run21_10874
+    (join run21_10904
+    run21_10938)))
+    (join (join run21_10963
+    run21_10992)
+    (join run21_11022
+    (join run21_11050
+    run21_11072))))))
+    (join (join (join (join (join run21_11110
+    run21_11135)
+    (join run21_11166
+    (join run21_11194
+    run21_11230)))
+    (join (join run21_11258
+    run21_11288)
+    (join run21_11312
+    (join run21_11344
+    run21_11374))))
+    (join (join (join run21_11400
+    run21_11432)
+    (join run21_11462
+    (join run21_11492
+    run21_11521)))
+    (join (join run21_11551
+    run21_11580)
+    (join run21_11608
+    (join run21_11634
+    run21_11660)))))
+    (join (join (join (join run21_11690
+    run21_11720)
+    (join run21_11750
+    (join run21_11782
+    run21_11810)))
+    (join (join run21_11834
+    run21_11866)
+    (join run21_11897
+    (join run21_11924
+    run21_11942))))
+    (join (join (join run21_11972
+    run21_12007)
+    (join run21_12032
+    (join run21_12060
+    run21_12091)))
+    (join (join run21_12114
+    run21_12144)
+    (join run21_12168
+    (join run21_12198
+    run21_12228))))))))
 
 end ErdosWoods.Comparison.Four.CRT

@@ -43,20 +43,20 @@ theorem distinguish_outside {k x y : ℕ} (h : PassesAt k y) (lt : x < y)
   simpa only [Nat.add_sub_add_right] using Nat.dvd_sub hpy (nope i hi p hp mem hpy)
 
 theorem four_ignoring {x y : ℕ} {S : Finset ℕ}
-    (nz : 0 ∉ S) (small : S.prod id ^ 1000 ≤ max x y)
+    (nz : 0 ∉ S) (small : S.prod id ^ 100 ≤ max x y)
     (agree : ∀ i < 4, ∀ p : ℕ, p.Prime → p ∉ S → (p ∣ x+i ↔ p ∣ y+i)) :
     x = y := by
   rcases lt_trichotomy x y with lt | eq | gt
   · rw [max_eq_right lt.le] at small
     have hy : 0 < y := by omega
     obtain ⟨i, hi, p, hp, hs, hd, hn⟩ :=
-      distinguish_outside (k := 1000) ⟨hy,four_radical hy⟩ lt nz small
+      distinguish_outside (k := 100) ⟨hy,four_percent hy⟩ lt nz small
     exact (hn ((agree i hi p hp hs).mpr hd)).elim
   · exact eq
   rw [max_eq_left gt.le] at small
   have hx : 0 < x := by omega
   obtain ⟨i, hi, p, hp, hs, hd, hn⟩ :=
-    distinguish_outside (k := 1000) ⟨hx,four_radical hx⟩ gt nz small
+    distinguish_outside (k := 100) ⟨hx,four_percent hx⟩ gt nz small
   exact (hn ((agree i hi p hp hs).mp hd)).elim
 
 /-- Product of the primes of an integer that are absent from the gap. -/
@@ -76,20 +76,20 @@ lemma outside_cover {n d p : ℕ} (hn : 0 < n) (hp : p.Prime) (hd : p ∣ n) :
 must contain substantial products of primes that do not divide the gap. -/
 theorem triple_neighbours {x y : ℕ} (hx : 0 < x) (lt : x < y)
     (match3 : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) :
-    y-1 < outside (y-1) (y-x)^1000 ∧ y < outside (y+3) (y-x)^1000 := by
+    y-1 < outside (y-1) (y-x)^100 ∧ y < outside (y+3) (y-x)^100 := by
   have h := support_of_match lt match3
   have hd : 0 < y-x := by omega
   have hy : 0 < y := by omega
   have hl : 0 < y-1 := by omega
   constructor
-  · refine missed_product (k := 1000) ⟨hl, four_radical hl⟩ hd (by omega)
+  · refine missed_product (k := 100) ⟨hl, four_percent hl⟩ hd (by omega)
       (outside_pos _ _) ?_
     intro i hi p hp dvd
     rcases i with _ | i
     · exact outside_cover hl hp dvd
     rw [show y-1+(i+1) = y+i by omega] at dvd
     exact dvd_mul_of_dvd_left (h i (by omega) p hp dvd) _
-  · refine missed_product (k := 1000) ⟨hy, four_radical hy⟩ hd (by omega)
+  · refine missed_product (k := 100) ⟨hy, four_percent hy⟩ hd (by omega)
       (outside_pos _ _) ?_
     intro i hi p hp dvd
     by_cases small : i < 3

@@ -7,8 +7,8 @@ import Mathlib.Data.Nat.Prime.Factorial
 /-!
 # Completeness of the prime table and the cutoff support
 
-Every composite at most 46167 has a prime factor at most 214. A small
-bitset and the primorial through 211 thus suffice to check all entries
+Every composite at most 80093 has a prime factor at most 283. A small
+bitset and the primorial through 283 thus suffice to check all entries
 of the table and to rule out primes in its gaps.
 -/
 
@@ -17,31 +17,31 @@ namespace ErdosWoods.Comparison.Four.CRT
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 0 in
-private theorem small : ∀ q : Fin 215, (prime q = true ↔ q.val.Prime) ∧
+private theorem small : ∀ q : Fin 284, (prime q = true ↔ q.val.Prime) ∧
     (q.val.Prime → q.val ∣ wheel) := by decide +kernel
 
-private theorem fac : wheel ∣ Nat.factorial 211 := by decide +kernel
+private theorem fac : wheel ∣ Nat.factorial 283 := by decide +kernel
 
 theorem prime_iff {q : ℕ} : prime q = true ↔ q.Prime ∧ q ≤ bound := by
-  by_cases low : q < 215
+  by_cases low : q < 284
   · exact (small ⟨q,low⟩).1.trans (and_iff_left (show q ≤ bound by unfold bound; omega)).symm
-  have e : Nat.ble q 211 = false := by rw [← Bool.not_eq_true, Nat.ble_eq]; omega
+  have e : Nat.ble q 283 = false := by rw [← Bool.not_eq_true, Nat.ble_eq]; omega
   simp only [prime, e, Bool.cond_false, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq]
   constructor
   · rintro ⟨hi,h⟩
     refine ⟨?_,hi⟩
     by_contra nope
-    have facsmall : q.minFac < 215 := by
+    have facsmall : q.minFac < 284 := by
       by_contra! ge
       have le := (Nat.pow_le_pow_left ge 2).trans
         ((Nat.minFac_sq_le_self (show 0 < q by omega) nope).trans hi)
-      exact (by decide : ¬215^2 ≤ bound) le
+      exact (by decide : ¬284^2 ≤ bound) le
     have hf := Nat.minFac_prime (show q ≠ 1 by omega)
     have dvd := Nat.dvd_gcd (Nat.minFac_dvd q) ((small ⟨q.minFac,facsmall⟩).2 hf)
     exact hf.not_dvd_one (h ▸ dvd)
   · rintro ⟨hp,hi⟩
     exact ⟨hi,hp.coprime_iff_not_dvd.mpr fun h =>
-      (by omega : ¬ q ≤ 211) (hp.dvd_factorial.mp (h.trans fac))⟩
+      (by omega : ¬ q ≤ 283) (hp.dvd_factorial.mp (h.trans fac))⟩
 
 theorem gap_sound {q a n : ℕ} (h : gap a n = true) (lo : a ≤ q) (hi : q < a+n) :
     prime q ≠ true := by
