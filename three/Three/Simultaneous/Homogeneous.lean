@@ -32,8 +32,8 @@ theorem first_bill (hp : 32768 ≤ p)
   rw [bill,Nat.mul_assoc]
   omega
 
-theorem rest_bill (size : Bound p (2598*p) P) :
-    CanClear p (145488*p) P := by
+theorem rest_bill (size : Bound p (869*p) P) :
+    CanClear p (48664*p) P := by
   intro i hi j hj
   have a := size i (mem_support_iff.mp hi)
   have b := le_natDegree_of_mem_supp j hj

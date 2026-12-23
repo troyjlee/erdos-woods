@@ -40,10 +40,10 @@ theorem join_list {w : Label} {ws : List Label} {T : Finset Axis} {c : ℝ}
     exact h u (by simp only [List.mem_cons] at *;tauto)
 
 theorem grid_part (a : Data N) (q : ℕ) (t : ℤ) (hl : 0 < L)
-    (h : Above (filters p a).grid (30*e*L*p) (F.val : RingAt (Closed p))) :
+    (h : Above (filters p a).grid (114*e*L*p) (F.val : RingAt (Closed p))) :
     F ∈ piece p L a q t each := by
   have he := e_pos
-  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=30*e*L) (by positivity)).mp h
+  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=114*e*L) (by positivity)).mp h
   apply join_list
   intro v hv
   obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv

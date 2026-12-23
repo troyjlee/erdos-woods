@@ -1,4 +1,5 @@
 import Three.Simultaneous.GraphTerms
+import Three.Orders.Reduced
 
 /-!
 # An auxiliary polynomial that pays the three orders at once
@@ -46,7 +47,7 @@ structure Witness (p : ℕ) (E : Tests R) (L : Size R) {F : Type*} [Field F]
   alive : φ A ≠ 0
   ordinary : E.deg.le (48520*p) A
   weighted : L.le (48520*p*100001) A
-  terms : Pieces E (409452*p) (499*p) A
+  terms : Pieces E (215804*p) (499*p) A
 
 namespace Chart
 variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}
@@ -59,7 +60,7 @@ theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w 
     (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) x)
     (outside : (Cubic.form K).eval x ≠ 0) :
     ∃ A : R, Witness p E L φ A := by
-  obtain ⟨P,deg,small,unit,rep⟩ := Cubic.bounded (p:=p) (by omega) outside
+  obtain ⟨P,deg,small,unit,rep⟩ := Cubic.reduced (p:=p) (by omega) outside
   have ok := first_bill hp small deg
   have nonzero : lo z.s ≠ 0 := fun e => nz (e ▸ map_zero φ)
   refine ⟨body (48520*p) f z.s z.y P,?_,?_,cost r other ok,

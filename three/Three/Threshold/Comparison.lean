@@ -32,7 +32,7 @@ structure Comparison (p : ℕ) (L d : ℝ) (E : Tests R) (τ : Size R) (W : Orde
   target : ℝ
   comparison : (d*price-gamma-2*e)*main ≤ d*price*(combined+target)+allowance
   subadditive : combined ≤ grid+origin
-  at_grid : UpperTest p L (25*e) E.deg E.grid φ → grid ≤ allowance
+  at_grid : UpperTest p L (109*e) E.deg E.grid φ → grid ≤ allowance
   at_origin : UpperTest p L e E.deg E.origin φ → origin ≤ allowance
   at_target : UpperTest p L e E.deg W φ → target ≤ allowance
   lower : LowerTest p L E τ φ → 1 ≤ main
@@ -50,7 +50,7 @@ theorem local_upper {O : Order R} (big : 4294967296 ≤ L)
 theorem incompatible {W : Order R} (c : Comparison p L d E τ W φ)
     (low : 179963/700000 ≤ d) (up : d ≤ 3/7)
     (big : 4294967296 ≤ L) (test : LowerTest p L E τ φ)
-    (grid : UpperTest p L (25*e) E.deg E.grid φ)
+    (grid : UpperTest p L (109*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0) : False := by
   have a := c.at_grid grid

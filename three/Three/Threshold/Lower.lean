@@ -30,7 +30,7 @@ def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
   Below E.deg (L*p) U ∧ Below τ (gamma*L*p*38500000) U ∧
     ∃ A B C : R, U = A+B+C ∧
       Below E.deg (L*p) A ∧ Below E.deg (L*p) B ∧ Below E.deg (L*p) C ∧
-      Above E.grid ((30*e)*L*p) A ∧ Above E.origin ((6*e)*L*p) B ∧
+      Above E.grid ((114*e)*L*p) A ∧ Above E.origin ((6*e)*L*p) B ∧
       Above E.flag ((price+6*e)*L*p) C
 
 def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) : Prop :=

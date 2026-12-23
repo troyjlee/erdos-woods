@@ -18,7 +18,7 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 
 theorem axis_card : Fintype.card Axis = 11 := by decide +kernel
 
-theorem scale_cast : (scale:ℝ) = 2^394 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
+theorem scale_cast : (scale:ℝ) = 2^362 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem allowance_eq : 1/(scale:ℝ) = allowance := by rw [scale_cast,allowance]
 
@@ -90,7 +90,7 @@ theorem start_ok : w522312 table start e := by
   change 2*e ≤ 3*e ∧ 3*e ≤ scale ∧ 2*e ≤ 6*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 30*e;linarith only [e_pos]
+  · intro j;change 2*e ≤ 114*e;linarith only [e_pos]
   · change 2*e ≤ price+6*e;linarith only [price_pos,e_pos]
   trivial
 

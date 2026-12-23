@@ -41,7 +41,7 @@ theorem exclude {K : Type*} [Field K] [Fact p.Prime] [CharP K p]
     (dom : Dominated E.deg τ)
     (orders : z.Local (weight a.row) E)
     (nz : φ (lo z.s) ≠ 0) (ratio : φ (lo z.y) = φ (lo z.s)^55 * (N:F))
-    (grid : UpperTest p L (25*e) E.deg E.grid φ)
+    (grid : UpperTest p L (109*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0)
     (cmp : Comparison p L (density a) E τ W φ) : False := by

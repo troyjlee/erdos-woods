@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{2{,}773{,}888}.$$
+$$\ln N < 2^{2{,}673{,}734}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{2{,}773{,}888}) < 2^{2^{2{,}773{,}889}}.$$
+$$N < \exp(2^{2{,}673{,}734}) < 2^{2^{2{,}673{,}735}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $2{,}773{,}888$ is a refinement developed in this Lean project.
+The exponent $2{,}673{,}734$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -43,12 +43,12 @@ The common argument factors $N^3-N$ into [six blocks](Three/Blocks/Parts.lean) a
 1. [Orthogonality under invariant translations](Three/Residue/NormalShift.lean) gives an [exact projection formula](Three/Residue/FlatProject.lean) when one component is semistable. This lets [the thinning operator](Three/Residue/FlatThin.lean) act separately on independent summands. A [fourth-moment bound](Three/Residue/Fourth.lean) reduces the [number of samples](Three/Residue/Sampling.lean) needed to approximate each projection. A [joint exponential potential](Three/Residue/Potential.lean) handles rounding across primes and the degree. The [two-level construction](Three/Levels/Construction.lean) now works with $J=t^{306}$ in place of $J=t^{1141}$.
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=2^{-22}$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{1313}$.
-4. [The polynomial parametrization](Three/Bridge/Fibres.lean) enforces both graph equations identically. For $i>0$ write $X_i=1+S h_i$ and set $B=\prod_{i>0}X_i^{w_i}$. Then $Y=B h_0$ and $X_0=h_0(Y^2-S^{110})$. Writing $V=1+S k$ also makes $T=(1-WV)/S$ a polynomial. Since the auxiliary prime avoids $N^3-N$, [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) now has eight variables with degree bounds $3,6,8,12,16,28,110,1$. [Interpolation](Three/Bridge/Interpolate.lean) uses two fifteenths of the vanishing order for each of the first seven variables and one fifteenth for the last, which requires only one Witt digit. [The expression count](Three/Rule/Leaves.lean) is below $2^{394}$. Because both residuals vanish, the construction drops their axes. The [eleven axes](Three/Ambient/Axes.lean) use [nineteen Witt coordinates](Three/Volume/Coordinates.lean). The six block variables, $S$ and $Y$ each take two digits, and $T,V,W$ each take one.
-5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=2^{394}$. It uses $512 Q^{69}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
+4. [The polynomial parametrization](Three/Bridge/Fibres.lean) enforces both graph equations identically. For $i>0$ write $X_i=1+S h_i$ and set $B=\prod_{i>0}X_i^{w_i}$. Then $Y=B h_0$ and $X_0=h_0(Y^2-S^{110})$. Writing $V=1+S k$ also makes $T=(1-WV)/S$ a polynomial. Since the auxiliary prime avoids $N^3-N$, [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) now has eight variables with degree bounds $3,6,8,12,16,28,110,1$. [Interpolation](Three/Bridge/Interpolate.lean) uses two fifteenths of the vanishing order for each of the first seven variables and one fifteenth for the last, which requires only one Witt digit. [Reducing the coefficient of the highest power](Three/Orders/Reduced.lean) modulo the first cubic generator keeps the expansion multipliers within $869p$. This gives [a degree bound](Three/Simultaneous/GraphTerms.lean) of $215804p$ at order $499p$. [The new threshold](Three/Threshold/Numbers.lean) leaves $109e$ for interpolation. The first seven variables use a quota of $288600$ times the axis degree, and the last uses $577199$. The resulting [expression count](Three/Rule/Leaves.lean) is below $2^{362}$. Because both residuals vanish, the construction drops their axes. The [eleven axes](Three/Ambient/Axes.lean) use [nineteen Witt coordinates](Three/Volume/Coordinates.lean). The six block variables, $S$ and $Y$ each take two digits, and $T,V,W$ each take one.
+5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=58{,}569{,}808{,}144\cdot 2^{344}$. It uses $512 Q^{69}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
 
-$$512^{306}=2^{2{,}754}.$$
+$$(512\cdot 58{,}569{,}808{,}144^{69})^{306}\le 2^{757{,}992}.$$
 
-Since $2{,}754+394\cdot 69\cdot 306=3\cdot 2{,}773{,}890$, it suffices to have $J\ge 2^{2{,}773{,}890}$. The factor $7>4$ gives the stated exponent $2{,}773{,}888$ for $\ln N$. The radical inequality then rules out a match.
+Since $757{,}992+344\cdot 69\cdot 306=3\cdot 2{,}673{,}736$, it suffices to have $J\ge 2^{2{,}673{,}736}$. The factor $7>4$ gives the stated exponent $2{,}673{,}734$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 
