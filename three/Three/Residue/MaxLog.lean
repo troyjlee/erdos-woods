@@ -26,16 +26,20 @@ open scoped NNReal BigOperators
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem weightedMaxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : 3*b+57 ≤ C)
-    (h : SizesAt (3*b+24) J t) : ResultLevel d b C J t := by
+    (h : SizesAt (3*b+9) J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
 
 /-- The return projection has width 32t. This saves one factor of λ
 in the outer height allowance. -/
+theorem gale {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Gale J t) : ResultLevel d 53 216 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) h
+
 theorem flight {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Flight J t) : ResultLevel d 53 216 J t :=
-  weightedMaxLog d hc le_rfl (by decide) (by decide) h
+  gale d hc (h.lower (by decide))
 
 /-- At b=53 the unscaled interpolation error may be as large as t^248.
 For the weighted lift this only requires t^215 ≤ J. -/
@@ -98,6 +102,7 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
+#print axioms gale
 #print axioms flight
 #print axioms echo
 #print axioms dune

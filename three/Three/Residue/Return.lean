@@ -25,13 +25,13 @@ filter associated to it plays no role in the fixed-window arguments. -/
 abbrev localScale (t : ℝ) : v080436 := ⟨2000,2004,530,t,by decide,le_rfl⟩
 
 theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
-    (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : 3*b+57 ≤ C) (h : SizesAt (3*b+24) J t)
+    (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : 3*b+57 ≤ C) (h : SizesAt (3*b+9) J t)
     (inputs : letI := localScale t
       ∀ (s : Sc), Window s → ∀ B : w181769.w889322 A 2 10 s,
       (∀ p, w875686 (B p)) → First d B ∧ Extend d B) :
     ResultLevel d b C J t := by
   let _ := localScale t
-  have hc' : 183 ≤ 3*b+24 := by omega
+  have hc' : 168 ≤ 3*b+9 := by omega
   have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
     fun _ lo hi => ⟨h.lower hc',
       (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,

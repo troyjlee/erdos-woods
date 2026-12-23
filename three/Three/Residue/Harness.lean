@@ -41,7 +41,7 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   have hb : 768 * (s.lam * mesh s)^2 ≤ s.J := by
     rw [mul_pow]
     have hp := hs.pos
-    have k : 768 ≤ v594492 s ^ 24 :=
+    have k : 768 ≤ v594492 s ^ 9 :=
       le_trans (by linarith only [hs.big] : 768 ≤ v594492 s) (le_self_pow₀ hs.one (by decide))
     exact (mul_le_mul k (mul_le_mul_of_nonneg_left hs.mesh_small (sq_nonneg _))
       (by positivity) (by positivity)).trans (by convert hs.cube_room using 1; ring)

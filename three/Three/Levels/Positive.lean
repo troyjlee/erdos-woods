@@ -5,7 +5,7 @@ import P.M44105
 # Translation on the positive half-line
 
 Adapted from P.M44105. The error paid in the prime-power bound fits
-into λ / Q^60 because the input rank is at most t^61.
+into λ / Q^60 because the input rank is at most t^62.
 -/
 
 set_option autoImplicit false
@@ -32,13 +32,13 @@ theorem sqrt_error :
   have ht := h.ht.one
   have ht0 := h.ht.pos
   have h63 : 1 ≤ t ^ 31 := one_le_pow₀ ht
-  have h126 : 1 ≤ t ^ 61 := one_le_pow₀ ht
-  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 61 := Nat.floor_le (by positivity)
+  have h126 : 1 ≤ t ^ 62 := one_le_pow₀ ht
+  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 62 := Nat.floor_le (by positivity)
   have hs : √(12 * ((frame S J t Q).ρ₀ : ℝ) + 8) ≤ 5 * t ^ 31 := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rw [mul_pow, ← pow_mul]
     norm_num
-    linarith only [hρ, h126, pow_le_pow_right₀ ht (by decide : 61 ≤ 62)]
+    linarith only [hρ, h126, pow_le_pow_right₀ ht (by decide : 62 ≤ 62)]
   change _ ≤ (S.lam : ℝ) / (Q : ℝ) ^ 60
   have hQ := h.q100
   rw [le_div_iff₀ (by positivity)]
@@ -46,8 +46,8 @@ theorem sqrt_error :
     _ ≤ 7 * t ^ 31 * (Q : ℝ) ^ 60 :=
       mul_le_mul_of_nonneg_right (by linarith only [h63, hs]) (by positivity)
     _ = t ^ 31 * (7 * (Q : ℝ) ^ 60) := by ring
-    _ ≤ t ^ 31 * t ^ 3 := mul_le_mul_of_nonneg_left h.seven (by positivity)
-    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 31+3 ≤ 53)).trans h.lam
+    _ ≤ t ^ 31 * t ^ 4 := mul_le_mul_of_nonneg_left h.seven (by positivity)
+    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 31+4 ≤ 53)).trans h.lam
 
 theorem positive (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w007501 := by
@@ -57,12 +57,12 @@ theorem positive (hN : (frame S J t Q).w919035) :
   obtain ⟨-, -, -, -, -, -, -, w645205, -, -, -, -, w644084, -⟩ := w464206
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 61 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 62 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
   have w306636 : 0 < K.k := by omega
-  have hk9 : (K.k : ℝ) ≤ t ^ 9 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hk8 : (K.k : ℝ) ≤ t ^ 8 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
   have w578897 : (1 : ℝ) ≤ K.k := by exact_mod_cast w306636
   intro σ _ _ Z z α γ a y w660186
   have hfin : A.w152852 y := w660186.rep.1.1
@@ -72,11 +72,11 @@ theorem positive (hN : (frame S J t Q).w919035) :
   have w112801 : ∀ u : ℕ, F.v732368 ((u : ℤ), 1) := fun u =>
     ⟨isCoprime_one_right, one_ne_zero, fun v => by dsimp only; omega⟩
   have hsum : ∑ x, (a x : ℝ) ≤ t ^ 3 :=
-    w660186.sum_le.trans ((pow_le_pow_right₀ h.q1 (by decide : 28 ≤ 60)).trans h.q60)
+    w660186.sum_le.trans h.q28
   have hnum := fun (u : ℕ) (hu : (u : ℝ) ≤ Real.exp J) =>
     nodeStep F S J t a _ _ _ ((u : ℤ), 1) h.num ht20 hJ20 h.root h.tall (by decide)
       w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596
-      ⟨w306636, h.count⟩ hk9 hρ w660186.w456294.2 (w112801 u) (by
+      ⟨w306636, h.count⟩ hk8 hρ w660186.w456294.2 (w112801 u) (by
         simp only [w357961.ht, Int.natAbs_natCast, Int.natAbs_one, Nat.cast_max, Nat.cast_one]
         rw [Real.log_le_iff_le_exp (lt_of_lt_of_le one_pos (le_max_right _ _))]
         exact max_le (hu.trans (Real.exp_le_exp.2 (by linarith))) (Real.one_le_exp (by linarith)))

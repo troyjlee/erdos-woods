@@ -21,7 +21,7 @@ variable {A : v746865} {d : v622112 A}
 open private w028649 from P.M13860
 
 theorem trace_entropy {n : ℕ} (S : w361980 d n) {J t : ℝ}
-    (hS : w222001 S 53 J t) (h : Residue.Flight J t) (hn : 11 * (n:ℝ) + 20 ≤ t) :
+    (hS : Budget S 53 J t) (h : Residue.Gale J t) (hn : 11 * (n:ℝ) + 20 ≤ t) :
     S.w675907 ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
     ∀ p : ℝ, 0 ≤ p → p ≤ 2 * J ^ (-1 / 3 : ℝ) → S.w565653 p ≤ S.lam / t ^ 6 := by
   have w632629 := h.Jpos.le

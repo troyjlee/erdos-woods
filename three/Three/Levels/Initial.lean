@@ -45,19 +45,14 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   set s : ℝ := ∑ x, (a x : ℝ)
   have hs₀ : 0 ≤ s := Finset.sum_nonneg fun x _ => (a x).2
   have hs : s ≤ 106*t^2 := h.space hsum
-  have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^2 := by
-    have tq : 8*(Q:ℝ)^20 ≤ t := by
-      apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
-      rw [mul_pow, ← pow_mul]
-      norm_num
-      exact h.prec
+  have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^3 := by
+    have hi : 106 ≤ (Q:ℝ)^2 := by nlinarith only [hq]
     calc
-      _ ≤ ((Q:ℝ)^14 / 2) * (106 * (Q:ℝ)^26) :=
-        mul_le_mul (by linarith only [hc₄]) hsum hs₀ (by positivity)
-      _ = 53 * (Q:ℝ)^40 := by ring
-      _ ≤ 64 * (Q:ℝ)^40 := by gcongr; norm_num
-      _ = (8 * (Q:ℝ)^20)^2 := by ring
-      _ ≤ t^2 := pow_le_pow_left₀ (by positivity) tq _
+      _ ≤ (Q:ℝ)^14 * ((Q:ℝ)^2 * (Q:ℝ)^26) :=
+        mul_le_mul kc (hsum.trans (mul_le_mul_of_nonneg_right hi (by positivity))) hs₀ (by positivity)
+      _ = (Q:ℝ)^42 := by ring
+      _ ≤ ((Q:ℝ)^15)^3 := by rw [←pow_mul]; exact pow_le_pow_right₀ h.q1 (by decide)
+      _ ≤ t^3 := pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
     weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
   let L := (S.lam:ℝ)
@@ -74,12 +69,12 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ = 8 / 5 * X * s := by unfold X; ring
       _ ≤ 2 * X * s := by gcongr; norm_num
   have hy : d.D y ≤ J ^ (33 / 20 : ℝ) :=
-    hD.trans (h.coarse (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
+    hD.trans (h.coarse hs (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
   have row (p : ℕ) (err : 4*s/t^3+(1+s)/t^4 ≤ 1/(Q:ℝ)^p) :
       K.w876224 Z a y (K.w717789 p) 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
-      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 61 ≤ 68))
+      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 62 ≤ 69))
     · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
       rw [Nat.cast_one, one_mul, ← Real.rpow_two]
       exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -91,7 +86,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       · change ((100 : ℕ) : ℝ) * J ^ (-1 / 2 : ℝ) ≤ J ^ (-1 / 3 : ℝ)
         have h100 : ((100:ℕ):ℝ) ≤ J ^ (1 / 6 : ℝ) := calc
           _ ≤ t := by norm_num; linarith only [h.huge]
-          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 9)
+          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 8)
           _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
         refine (mul_le_mul_of_nonneg_right h100 (Real.rpow_nonneg hJ.le _)).trans_eq ?_
         rw [← Real.rpow_add hJ]; norm_num
@@ -105,7 +100,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring
     calc
-      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^9 := hD.trans (h.fine hlarge hX hM')
+      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^9 := hD.trans (h.fine hlarge hsmall hX hM')
       _ = K.w557612 z a + L / (Q:ℝ)^9 * L * J := by unfold X; ring
 
 end Parameters

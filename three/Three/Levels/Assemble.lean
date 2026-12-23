@@ -4,8 +4,7 @@ import Three.Levels.Context
 # Collecting simultaneous lifts over the finite set of sizes
 
 Adapted from P.M68042 in Project 11, retaining only the
-comparisons through t^32 ≤ J. The original assembled structure
-w222001 is unchanged.
+comparisons through t^32 ≤ J. The lift uses the additive error budget λ² J / t².
 -/
 
 set_option autoImplicit false
@@ -20,18 +19,19 @@ open w439130 w439130.E w439130.E.w790156
 open w439130.E.w790156.w178017
 
 private theorem weightedHeight (t X Y J c L : ℝ) (ht : 20 ≤ t) (hx : 0 ≤ X)
-    (hy : 0 ≤ Y) (hY : t ^ 20 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
+    (hy : 0 ≤ Y) (hY : t ^ 5 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
     (hc : c ≤ t ^ 2) (hL : X ≤ L) :
-    2 * t ^ 2 * (X * Y + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t ^ 17 := by
+    2 * t ^ 2 * (X * Y + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t ^ 2 := by
   rw [le_div_iff₀ (by positivity)]
-  have h1 : 4 * t ^ 19 * Y ≤ X * J := by
+  have h1 : 4 * t ^ 4 * Y ≤ X * J := by
     refine (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (by linarith only [ht] : 4 ≤ t) (by positivity : 0 ≤ t^19))
+      (mul_le_mul_of_nonneg_right (by linarith only [ht] : 4 ≤ t) (by positivity : 0 ≤ t^4))
       hy).trans ?_
     rwa [← pow_succ']
-  have h2 : 8 * c * t ^ 29 ≤ J := calc
-    _ ≤ 8 * t ^ 2 * t ^ 29 := by gcongr
-    _ = 8 * t ^ 31 := by ring
+  have h2 : 8 * c * t ^ 14 ≤ J := calc
+    _ ≤ 8 * t ^ 2 * t ^ 14 := by gcongr
+    _ = 8 * t ^ 16 := by ring
+    _ ≤ 8 * t ^ 31 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) (by decide)) (by norm_num)
     _ ≤ J := hJ
   calc
     _ ≤ X * X * J := by
@@ -195,7 +195,7 @@ theorem supply : FinalStep := by
     show 0 ≤ W.w832852 k s ∧ W.w832852 k s ≤ n * ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 / (2 * W.t ^ 2)
     rw [hl]
     exact (w155199 W).2 k s hk hs0 hs
-  · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t ^ 17
+  · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t ^ 2
     rw [hl]
     have eA : W.w513643 = 2 * W.t ^ 2 * (W.t ^ W.b * W.t ^ W.C + 2 * W.c₀ * (W.t ^ W.b * W.t ^ W.b * W.t ^ 10)) := by
       unfold Lift.w513643

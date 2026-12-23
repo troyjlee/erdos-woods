@@ -7,7 +7,7 @@ import Three.Levels.Assemble
 
 This replaces the scale hypothesis of P.M77876 by the direct
 comparison from §11 of Hexagon 2612.05329v1. The output comprises
-the original level data, with the same set of sizes and height cost.
+the original level data with additive height cost λ² J / t².
 -/
 
 set_option autoImplicit false
@@ -24,7 +24,7 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     (hr : w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 b C J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(n:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d n, w403962.w222001 S b J t ∧ S.sizes = 𝔖 ∧ S.w888671 = c₀ := by
+    ∃ S : w403962.w361980 d n, Budget S b J t ∧ S.sizes = 𝔖 ∧ S.w888671 = c₀ := by
   have ht : 20 ≤ t := by linarith only [hs.w959163.2.1, Nat.cast_nonneg (α:=ℝ) n]
   have small : 3 * v066965 t < 1 - 1 / 2 := by
     have : v066965 t ≤ (20 : ℝ)⁻¹ ^ 2 :=
@@ -39,24 +39,33 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     ⟨b,C,c₀,J,t,hc,hs,ζ,ζ',hζ,hζ'⟩ 𝔖 h𝔖 card
   exact ⟨S,num,sizes,hc₀⟩
 
-private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb : 20 ≤ b) :
-    t ^ 20 * t ^ C ≤ t ^ b * J :=
+private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb : 5 ≤ b) :
+    t ^ 5 * t ^ C ≤ t ^ b * J :=
   mul_le_mul (pow_le_pow_right₀ h.one hb) h.height (pow_nonneg h.pos.le _) (pow_nonneg h.pos.le _)
 
-theorem scalesFlight (hs : Residue.Flight J t) : Scales 2 53 216 2000 J t := by
+theorem scalesGale (hs : Residue.Gale J t) : Scales 2 53 216 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
   refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, ?_,
-    (pow_le_pow_right₀ hs.one (by decide : 2*53+18 ≤ 183)).trans hs.height⟩
+    (pow_le_pow_right₀ hs.one (by decide : 2*53+18 ≤ 168)).trans hs.height⟩
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 53 * t ^ 183 := by ring
+      _ = t ^ 53 * t ^ 168 := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
+
+theorem levelsGale (hc : d.w339979 2000) (hs : Residue.Gale J t) (hr : Residue.ResultLevel d 53 216 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, Budget S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesGale hs) hr 𝔖 h𝔖 (by simpa using card)
+
+theorem scalesFlight (hs : Residue.Flight J t) : Scales 2 53 216 2000 J t :=
+  scalesGale (hs.lower (by decide))
 
 theorem levelsFlight (hc : d.w339979 2000) (hs : Residue.Flight J t) (hr : Residue.ResultLevel d 53 216 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesFlight hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesEcho (hs : Residue.Echo J t) : Scales 2 53 248 2000 J t := by
@@ -66,13 +75,13 @@ theorem scalesEcho (hs : Residue.Echo J t) : Scales 2 53 248 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 53 * t ^ 215 := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
+      _ = t ^ 53 * t ^ 200 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left ((pow_le_pow_right₀ hs.one (by decide : 200 ≤ 215)).trans hs.height) (pow_nonneg hs.pos.le _)
 
 theorem levelsEcho (hc : d.w339979 2000) (hs : Residue.Echo J t) (hr : Residue.ResultLevel d 53 248 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesEcho hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesDune (hs : Residue.Dune J t) : Scales 2 53 248 2000 J t := by
@@ -85,7 +94,7 @@ theorem scalesDune (hs : Residue.Dune J t) : Scales 2 53 248 2000 J t := by
 theorem levelsDune (hc : d.w339979 2000) (hs : Residue.Dune J t) (hr : Residue.ResultLevel d 53 248 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesDune hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesCrest (hs : Residue.Crest J t) : Scales 2 53 276 2000 J t := by
@@ -98,7 +107,7 @@ theorem scalesCrest (hs : Residue.Crest J t) : Scales 2 53 276 2000 J t := by
 theorem levelsCrest (hc : d.w339979 2000) (hs : Residue.Crest J t) (hr : Residue.ResultLevel d 53 276 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesCrest hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesFlat (hs : Residue.Flat J t) : Scales 2 60 306 2000 J t := by
@@ -111,7 +120,7 @@ theorem scalesFlat (hs : Residue.Flat J t) : Scales 2 60 306 2000 J t := by
 theorem levelsFlat (hc : d.w339979 2000) (hs : Residue.Flat J t) (hr : Residue.ResultLevel d 60 306 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 60 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 60 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesFlat hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesPacked (hs : Residue.Packed J t) : Scales 2 110 520 2000 J t := by
@@ -124,7 +133,7 @@ theorem scalesPacked (hs : Residue.Packed J t) : Scales 2 110 520 2000 J t := by
 theorem levelsPacked (hc : d.w339979 2000) (hs : Residue.Packed J t) (hr : Residue.ResultLevel d 110 520 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 110 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 110 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesPacked hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesBalanced (hs : Residue.Balanced J t) : Scales 2 110 536 2000 J t := by
@@ -137,7 +146,7 @@ theorem scalesBalanced (hs : Residue.Balanced J t) : Scales 2 110 536 2000 J t :
 theorem levelsBalanced (hc : d.w339979 2000) (hs : Residue.Balanced J t) (hr : Residue.ResultLevel d 110 536 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 110 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 110 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesBalanced hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesSwift (hs : Residue.Swift J t) : Scales 2 160 736 2000 J t := by
@@ -150,7 +159,7 @@ theorem scalesSwift (hs : Residue.Swift J t) : Scales 2 160 736 2000 J t := by
 theorem levelsSwift (hc : d.w339979 2000) (hs : Residue.Swift J t) (hr : Residue.ResultLevel d 160 736 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 160 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 160 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesSwift hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesBrief (hs : Residue.Brief J t) : Scales 2 190 856 2000 J t := by
@@ -163,7 +172,7 @@ theorem scalesBrief (hs : Residue.Brief J t) : Scales 2 190 856 2000 J t := by
 theorem levelsBrief (hc : d.w339979 2000) (hs : Residue.Brief J t) (hr : Residue.ResultAt d 856 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesBrief hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesCompact (hs : Residue.Compact J t) : Scales 2 190 971 2000 J t := by
@@ -176,7 +185,7 @@ theorem scalesCompact (hs : Residue.Compact J t) : Scales 2 190 971 2000 J t := 
 theorem levelsCompact (hc : d.w339979 2000) (hs : Residue.Compact J t) (hr : Residue.ResultAt d 971 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scalesCompact hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scales (hs : Residue.Sizes J t) : Scales 2 190 1141 2000 J t := by
@@ -189,7 +198,7 @@ theorem scales (hs : Residue.Sizes J t) : Scales 2 190 1141 2000 J t := by
 theorem levels (hc : d.w339979 2000) (hs : Residue.Sizes J t) (hr : Residue.Result d J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
-    ∃ S : w403962.w361980 d 2, w403962.w222001 S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+    ∃ S : w403962.w361980 d 2, Budget S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scales hs) hr 𝔖 h𝔖 (by simpa using card)
 
 end ErdosWoods.Three.Levels

@@ -17,9 +17,9 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Flight s.J (v594492 s)
+  size : Gale s.J (v594492 s)
   lower : v594492 s ^ 53 / 2 ≤ s.lam
-  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n+24) ≤ s.J
+  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n+9) ≤ s.J
 
 /-- The cost of one projection. Precision is paid separately from
 the four powers of the local scale. -/
@@ -67,21 +67,21 @@ theorem credit_pos : 0 < credit s :=
 theorem narrow_pos : 0 < narrow s :=
   mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
 
-theorem cube_room : v594492 s ^ 24 * s.lam ^ 3 ≤ s.J := by
+theorem cube_room : v594492 s ^ 9 * s.lam ^ 3 ≤ s.J := by
   obtain ⟨n,_,u,j⟩ := h.band
   have ht := h.pos
   calc
-    _ ≤ v594492 s ^ 24 * (v594492 s ^ n)^3 := by have := h.positive; gcongr
-    _ = v594492 s ^ (3*n+24) := by ring
+    _ ≤ v594492 s ^ 9 * (v594492 s ^ n)^3 := by have := h.positive; gcongr
+    _ = v594492 s ^ (3*n+9) := by ring
     _ ≤ _ := j
 
 theorem cube : s.lam ^ 3 ≤ s.J :=
-  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) (one_le_pow₀ h.one (n:=24))).trans h.cube_room
+  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) (one_le_pow₀ h.one (n:=9))).trans h.cube_room
 
 theorem margin : v594492 s ^ 4 * narrow s ≤ s.lam * s.J := by
   have ht := h.pos
   calc
-    _ = v594492 s ^ 33 * (v594492 s ^ 24 * s.lam ^ 3) := by unfold narrow; ring
+    _ = v594492 s ^ 48 * (v594492 s ^ 9 * s.lam ^ 3) := by unfold narrow; ring
     _ ≤ _ := mul_le_mul (h.room (by decide)) h.cube_room (by have := h.positive; positivity) h.positive.le
 
 theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 4) : c * narrow s ≤ s.lam * s.J :=
@@ -122,12 +122,12 @@ theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
   have ht := h.pos
   have hl := h.positive
   have hJ := h.size.Jpos
-  have b : (1000 * v594492 s ^ 29) * s.lam ≤ s.J :=
+  have b : (1000 * v594492 s ^ 44) * s.lam ≤ s.J :=
     (mul_le_mul_of_nonneg_right (h.absorb (by linarith only [h.big]) (by decide))
       hl.le).trans ((sq _).symm.le.trans (h.power (by decide)))
   rw [le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
   calc
-    _ = (v594492 s ^ 24 * s.lam ^ 3) * ((1000 * v594492 s ^ 29) * s.lam) := by unfold credit; ring
+    _ = (v594492 s ^ 9 * s.lam ^ 3) * ((1000 * v594492 s ^ 44) * s.lam) := by unfold credit; ring
     _ ≤ s.J * s.J := mul_le_mul h.cube_room b (by positivity) hJ.le
     _ = _ := (sq _).symm
 

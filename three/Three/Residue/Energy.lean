@@ -189,7 +189,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     push_cast
     exact w457787
   have hX := w216896 t1 (hs.room (show 31 ≤ 52 by decide)) w568345
-    ((mul_le_mul_of_nonneg_right (show 108 ≤ v594492 s ^ 24 from
+    ((mul_le_mul_of_nonneg_right (show 108 ≤ v594492 s ^ 9 from
       (show 108 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ t1 (by decide)))
         (pow_nonneg w702372.le _)).trans hs.cube_room) hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) w870891
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897

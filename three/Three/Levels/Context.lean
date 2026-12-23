@@ -1,3 +1,4 @@
+import Three.Levels.Budget
 import P.M77876
 import Three.Residue.Sizes
 
@@ -26,8 +27,8 @@ structure Scales (n b C : ℕ) (c₀ J t : ℝ) : Prop where
   w376248 : 20 ≤ b
   w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 20 ≤ t ∧ c₀ ≤ t ^ 2
   /-- A unit interpolation cost is charged with one factor of the
-  coefficient. The target height carries two, yielding the gain b−20. -/
-  allowance : t ^ 20 * t ^ C ≤ t ^ b * J
+  coefficient. The target height carries two, yielding the gain b−5. -/
+  allowance : t ^ 5 * t ^ C ≤ t ^ b * J
   w845750 : t ^ (2 * b + 18) ≤ J
 
 structure Lift {A : v746865} (d : v622112 A) (n : ℕ) where
@@ -92,7 +93,7 @@ def Counted : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n)
 
 def AllLevels : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n) (𝔖 : Finset ℝ),
   (∀ z ∈ 𝔖, W.t ^ 2 ≤ z ∧ z ≤ 2 * W.J) → 100 * (n : ℝ) * 𝔖.card ≤ W.t ^ 3 →
-  ∃ S : w403962.w361980 d n, w403962.w222001 S W.b W.J W.t ∧ S.sizes = 𝔖 ∧ S.w888671 = W.c₀ ∧ S.w515110 = W.ζ ∧ S.w530544 = W.ζ'
+  ∃ S : w403962.w361980 d n, Budget S W.b W.J W.t ∧ S.sizes = 𝔖 ∧ S.w888671 = W.c₀ ∧ S.w515110 = W.ζ ∧ S.w530544 = W.ζ'
 
 def FinalStep : Prop := w403962.w134399 → CanLift → Accuracy → Counted → Covariance → AllLevels
 
