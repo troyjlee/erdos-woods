@@ -5,7 +5,7 @@ import P.M44105
 # Translation on the positive half-line
 
 Adapted from P.M44105. The error paid in the prime-power bound fits
-into λ / Q^60 because the input rank is at most t^126.
+into λ / Q^60 because the input rank is at most t^68.
 -/
 
 set_option autoImplicit false
@@ -31,10 +31,10 @@ theorem sqrt_error :
     2 + √(12 * (K.ρ₀ : ℝ) + 8) ≤ K.w717789 60 := by
   have ht := h.ht.one
   have ht0 := h.ht.pos
-  have h63 : 1 ≤ t ^ 63 := one_le_pow₀ ht
-  have h126 : 1 ≤ t ^ 126 := one_le_pow₀ ht
-  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 126 := Nat.floor_le (by positivity)
-  have hs : √(12 * ((frame S J t Q).ρ₀ : ℝ) + 8) ≤ 5 * t ^ 63 := by
+  have h63 : 1 ≤ t ^ 34 := one_le_pow₀ ht
+  have h126 : 1 ≤ t ^ 68 := one_le_pow₀ ht
+  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 68 := Nat.floor_le (by positivity)
+  have hs : √(12 * ((frame S J t Q).ρ₀ : ℝ) + 8) ≤ 5 * t ^ 34 := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rw [mul_pow, ← pow_mul]
     norm_num
@@ -43,11 +43,11 @@ theorem sqrt_error :
   have hQ := h.q100
   rw [le_div_iff₀ (by positivity)]
   calc
-    _ ≤ 7 * t ^ 63 * (Q : ℝ) ^ 60 :=
+    _ ≤ 7 * t ^ 34 * (Q : ℝ) ^ 60 :=
       mul_le_mul_of_nonneg_right (by linarith only [h63, hs]) (by positivity)
-    _ = t ^ 63 * (7 * (Q : ℝ) ^ 60) := by ring
-    _ ≤ t ^ 63 * t ^ 3 := mul_le_mul_of_nonneg_left h.seven (by positivity)
-    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 63+3 ≤ 110)).trans h.lam
+    _ = t ^ 34 * (7 * (Q : ℝ) ^ 60) := by ring
+    _ ≤ t ^ 34 * t ^ 3 := mul_le_mul_of_nonneg_left h.seven (by positivity)
+    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 34+3 ≤ 60)).trans h.lam
 
 theorem positive (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w007501 := by
@@ -57,7 +57,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   obtain ⟨-, -, -, -, -, -, -, w645205, -, -, -, -, w644084, -⟩ := w464206
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 126 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 68 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1

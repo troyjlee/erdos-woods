@@ -3,12 +3,12 @@ import Three.Residue.Extension
 import Three.Residue.Return
 
 /-!
-# Two-level arithmetic residue approximation at exponents 110 through 190
+# Two-level arithmetic residue approximation at exponents 60 through 190
 
 This theorem specializes the uniform Project 11 residue construction
 to length two. The reference statement in §§9–10 of justin, Hexagon
 2612.05329v1, has C = 1141. We preserve the good prime sets and the
-representation, and obtain the stronger bound C ≥ 536 from `SizesAt`
+representation, and obtain the stronger bound C ≥ 306 from `SizesAt`
 by tracking the true length of each interpolation and using separate
 bounds for the two levels. The linear exchange estimate in `Shear`
 reduces the required starting precision. A joint potential for the
@@ -25,26 +25,36 @@ open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 110 ≤ b) (hb' : b ≤ 190) (hC : 4*b+96 ≤ C)
+    {J t : ℝ} {b C : ℕ} (hb : 60 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+66) ((22*b+5)/5) ≤ C)
     (h : SizesAt C J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
 
+/-- Height exponent 306 with level exponent 60 via exact projections. -/
+theorem flat {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Flat J t) : ResultLevel d 60 306 J t :=
+  maxLogLevel d hc le_rfl (by decide) (by decide) h
+
+/-- Height exponent 520 with level exponent 110. -/
+theorem packed {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Packed J t) : ResultLevel d 110 520 J t :=
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
+
 /-- Height exponent 536 with level exponent 110. -/
 theorem balanced {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Balanced J t) : ResultLevel d 110 536 J t :=
-  maxLogLevel d hc le_rfl (by decide) le_rfl h
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
 
 /-- Height exponent 736 with level exponent 160. -/
 theorem swift {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Swift J t) : ResultLevel d 160 736 J t :=
-  maxLogLevel d hc (by decide) (by decide) le_rfl h
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
 
 /-- The two-step approximation with any height exponent at least 856. -/
 theorem maxLogAt {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} {C : ℕ} (hC : 856 ≤ C) (h : SizesAt C J t) : ResultAt d C J t :=
-  maxLogLevel d hc (by decide) le_rfl hC h
+  maxLogLevel d hc (by decide) le_rfl (by omega) h
 
 /-- Height exponent 856 with level exponent 190. -/
 theorem brief {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
@@ -61,6 +71,8 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
+#print axioms flat
+#print axioms packed
 #print axioms balanced
 #print axioms swift
 #print axioms brief

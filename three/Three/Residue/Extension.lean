@@ -6,7 +6,7 @@ import Three.Residue.Precision
 # The long interval step
 
 This is Project 11's fibre argument (M19989), with 32t as the
-range at the last projection and at most λ⁴t⁹⁰ as the extra cost.
+range at the last projection and at most λ⁴t⁶⁰ as the extra cost.
 The actual interval induction uses the target precision 2δ.
 -/
 

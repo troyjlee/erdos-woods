@@ -126,7 +126,7 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
         have : 1 ≤ s.lam := by linarith only [win.scale]
         gcongr <;> norm_num
       _ = _ := by ring
-  have comp : 32000 * v594492 s ^ 36 ≤ v594492 s ^ 88 := by
+  have comp : 32000 * v594492 s ^ 36 ≤ v594492 s ^ 58 := by
     calc
       _ ≤ v594492 s * v594492 s ^ 36 := by gcongr; linarith only [win.big]
       _ ≤ _ := by rw [←pow_succ']; exact pow_le_pow_right₀ win.one (by decide)
@@ -139,7 +139,7 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ 4 * factor s * (8000 * s.lam ^ 4 * v594492 s ^ 36) :=
       mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
     _ = (factor s * s.lam ^ 4) * (32000 * v594492 s ^ 36) := by ring
-    _ ≤ (factor s * s.lam ^ 4) * v594492 s ^ 88 := by gcongr
+    _ ≤ (factor s * s.lam ^ 4) * v594492 s ^ 58 := by gcongr
     _ = _ := by unfold credit; ring
 
 theorem charge_grid : credit s + credit s * v594492 s ^ 13 ≤ overhead s := by

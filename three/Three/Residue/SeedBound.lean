@@ -4,9 +4,9 @@ import Three.Residue.Harness
 # Energy iteration estimates
 
 In the balanced iteration the number of steps k is controlled by
-t⁴/(50ε²), not t⁴/(50ε³). Angular tests grow by just 2/mesh at each
-step. Bounding the perturbation in the energy by ε²λ gives the
-required control with λ = t¹¹⁰. The arithmetic estimates below
+t⁴/(50ε²). Angular tests grow by just 2/mesh at each step.
+Bounding the perturbation in the energy by ε²λ gives the
+required control with λ ≥ t⁶⁰/2. The arithmetic estimates below
 adapt Project 11's P.M09101 to this scale.
 -/
 
@@ -66,9 +66,9 @@ theorem Window.angular [v080436] {s : Sc} (h : Window s) {k : ℝ}
   rw [div_le_iff₀ h.mesh_pos]
   have ht := h.pos
   have ht' := h.steps_max e
-  have h107 : 2*k ≤ v594492 s ^ 107 := by
-    linarith only [ht',pow_nonneg ht.le 107]
-  exact h107.trans <| le_trans (pow_le_pow_right₀ h.one (by decide : 107 ≤ 56+54))
+  have h107 : 2*k ≤ v594492 s ^ 57 := by
+    linarith only [ht',pow_nonneg ht.le 57]
+  exact h107.trans <| le_trans (pow_le_pow_right₀ h.one (by decide : 57 ≤ 31+29))
     ((pow_add _ _ _).le.trans (mul_le_mul_of_nonneg_right h.deep h.mesh_pos.le))
 
 theorem Window.initial_ledger [v080436] {A : v746865} {d : v622112 A}

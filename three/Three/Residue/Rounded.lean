@@ -56,7 +56,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
   have w308795 := win.lJ
   have w376869 : 8 * v594492 s ≤ s.lam := by
     simpa only [pow_one] using win.absorb (show 8 ≤ v594492 s by linarith only [win.big])
-      (show 1 < 109 by decide)
+      (show 1 < 59 by decide)
   have hlo : 0 ≤ lo (w439130.w181769.v066965 s) s.lam := by linarith [hw.w406919]
   have e : (w170394 (w439130.w181769.v066965 s) s.lam : ℝ) = lo (w439130.w181769.v066965 s) s.lam := Real.coe_toNNReal _ hlo
   have w513829 : 1 ≤ s.J := by linarith

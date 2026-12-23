@@ -1,3 +1,7 @@
+import Three.Residue.FlatLow
+import Three.Residue.FlatSteps
+import Three.Residue.FlatSource
+import Three.Residue.FlatMove
 import Three.Residue.StepError
 import Three.Residue.BoxStep
 
@@ -35,15 +39,15 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
     (h1 : Lifted d T k (j+1)) (h0 : Lifted d T k j) :
     Lifted d T (k+1) (j+1) := by
   have w520156 : w227708 := w277482
-  have w807693 : w579417 := w674525
-  have w765590 : w040190 := w807624
+  have w807693 : ExactMove := flat_move
+  have w765590 : ExactLow := flat_low
   have hB : w561869 := w369580 w247105
-  have w100089 : w578497 := w446698 w300958 hB (w657601 w247105 hB) w524953
+  have w100089 : ExactSteps := flat_steps flat_high hB (flat_prefix w247105 hB) w524953
   have w450110 : w742529 := w659575
   have w499320 : w570073 := w622275 w200545
   have w565256 : w340348 := w261461
   have w644980 : w542658 := w515211
-  have w104071 : w863848 := w337807
+  have w104071 : ExactSource := flat_source
   obtain ⟨y, w716559, w167360, hyL⟩ := h1
   obtain ⟨y', w229982, w510323, w842990⟩ := h0
   have w006770 := hadm.numeric
@@ -53,7 +57,7 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   have w451782 := hadm.step_size
   have w463900 := hadm.size_log
   have ht := hadm.big
-  have w317992 := hadm.room (show 2 ≤ 109 by decide)
+  have w317992 := hadm.room (show 2 ≤ 59 by decide)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
   have w308795 := hadm.four
   have w038255 := hadm.one
@@ -61,15 +65,12 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   have w168213 : (1 : ℝ) ≤ rho s := by exact_mod_cast w653026
   have hε := hadm.slender_pos
   have w650868 := hadm.boost_one
-  have w732630 := Real.sqrt_nonneg (v594492 s * slender s)
-  have hσ1 : √(v594492 s * slender s) ≤ 1 := Real.sqrt_le_one.mpr hadm.slender_bound
-  have w042606 := Real.sq_sqrt (mul_nonneg w846707 hε.le)
   have w160814 := hadm.smul_scale
   have hk := lt_of_le_of_lt hkj hjn
   obtain ⟨w570428, w074350, w809400, w888237, w539055, w892391⟩ := hadm.step_room hk
   obtain ⟨n1, w533896, w211120, w002111, w282909, w829801, w861260⟩ :=
-    step_error (e := boost s ^ k * slender s * s.lam) (d := boost s ^ k * √(v594492 s * slender s) * s.lam) ht w168213
-      w989468 hε w911673 w732630 hσ1 w042606 (one_le_pow₀ w650868) (hadm.boost_room hk) rfl rfl
+    step_error (e := boost s ^ k * slender s * s.lam) ht w168213
+      w989468 hε w911673 hadm.slender_le (one_le_pow₀ w650868) (hadm.boost_room hk) rfl
   rw [← show s.w109547 1 = s.lam⁻¹ ^ 1 from rfl] at w533896 w211120
   set θ := w938979 (shadow s) s.w900349 with w606571
   have h7 : ∀ p : w353565 10 s.J, 7 ≤ (p.1 : ℕ) := fun p => (w006770 p).1.w023496
@@ -157,40 +158,21 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   refine (((w167360.v873474 w510323).v873474 w774095).v873474 w962502).mono w533896 fun p ⟨⟨⟨H1, H0⟩, Hc⟩, Hp⟩ => ⟨?_, ?_, fun E hE => (Hp E hE).trans w829801⟩
   ·
     obtain ⟨w512442, w017274, w350326⟩ := w765590 (L := T.low p) (w006770 p).1 (w006770 p).2.2.1 (w006770 p).2.1 w653026 rfl hjn
-    have w643850 := (w807693 (h7 p) w017274 (w716559 p) (w229982 p) (w962612 p) w846707 Hc.2.1).1 H1.1 H0.1
+    have w643850 := (w807693 (h7 p) w017274 (w716559 p) (w229982 p) (w962612 p)).1 H1.1 H0.1
     have r := w439130.E.w999802.w101969 w017274.w228972.1 s.w900349
     have w145241 := w439130.E.w999802.w982939 w450110 r.eqv (w439130.E.w999802.w101969 w017274.w228972.2.2 _)
       (w849039.w315389 (w962612 p).1 _) w350326 (w439130.E.w999802.w597359 w643850 (rho s))
     have lm := w644980 (w006770 p).1 hj1 (w109255 p) (w556062 p) r (w017274.le.1.smul s.w900349)
       ((w688135 p Hc.2.2).2.1 _ _ r.eqv (w017274.le.1.smul s.w900349) w145241)
-    exact w439130.E.w999802.w893235 lm (by rw [w160814]; exact w002111)
+    exact w439130.E.w999802.w893235 lm w002111
   ·
     obtain ⟨w166199, w908310, w222972, w389869⟩ := w100089 (L := T.high p) (i := j - k) (j := j) (w006770 p).1 (w006770 p).2.2.1 w653026
       (Nat.sub_le j k) hjn
     have w273917 := H1.2.1
     rw [show j + 1 - k = j - k + 1 by omega] at w273917
-    have w007433 := (w807693 (h7 p) w908310 (w716559 p) (w229982 p) (w962612 p) w846707 Hc.2.1).2 w273917 H0.2.1
-    have hR : (0 : ℝ≥0) < w999028 (shadow s) s.w900349 :=
-      lt_of_lt_of_le (by rw [← NNReal.coe_pos, w160814]; linarith) (w006770 p).1.le.2.1
-    have hcard : √(Real.log (Fintype.card (ZMod ((p.1 : ℕ) ^ (j + 1))))) ≤ v594492 s := by
-      refine w439130.E.w999802.w264680 w846707 ?_
-      rw [ZMod.card, Nat.cast_pow, Real.log_pow]
-      have hp0 : 0 ≤ Real.log ((p.1 : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast (p.1.2.one_lt).le)
-      have w971654 : ((j + 1 : ℕ) : ℝ) ≤ 2 := by exact_mod_cast hj1
-      exact (mul_le_mul_of_nonneg_right w971654 hp0).trans (w006770 p).1.w536605.1
-    have w254702 : ∀ E : w131897 → ZMod ((p.1 : ℕ) ^ (j + 1)), w369767 E →
-        w225675 (rho s • w166199 E) ≤ 2 * rho s * s.w900349 * v594492 s := fun E hE => by
-      rw [w889675, w160814]
-      have h1 := w439130.E.w999802.w917406 hR w908310.w228972.2.2 w908310.le.2.2 hE
-      have h2 : (w999028 (shadow s) s.w900349 : ℝ) ≤ 2 * s.lam := by
-        rw [← w160814]; exact_mod_cast (w006770 p).1.le.2.2
-      have h3 : w225675 (w166199 E) ≤ 2 * s.lam * v594492 s :=
-        h1.trans (mul_le_mul h2 hcard (Real.sqrt_nonneg _) (by linarith))
-      calc (rho s : ℝ) * w225675 (w166199 E) ≤ rho s * (2 * s.lam * v594492 s) :=
-            mul_le_mul_of_nonneg_left h3 (rho s).2
-        _ = _ := by ring
-    have w789637 := w104071 (w006770 p).1 hj1 (w109255 p) (w556062 p) (w439130.E.w999802.w101969 w908310.w228972.2.2 _) w653026 w254702 w222972
-      ((w688135 p Hc.2.2).2.2 w166199 _ w007433) Hp
+    have w007433 := (w807693 (h7 p) w908310 (w716559 p) (w229982 p) (w962612 p)).2 w273917 H0.2.1
+    have w789637 := w104071 (w006770 p).1 hj1 (w109255 p) (w556062 p) (w439130.E.w999802.w101969 w908310.w228972.2.2 _) w222972
+      ((w688135 p Hc.2.2).2.2 w166199 _ w007433)
     have hz : w762319 (v645221 (T.high p) (j - k) (j + 1)) := by
       rcases Nat.eq_zero_or_pos (j - k) with h | h
       · rw [h]
@@ -199,6 +181,6 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
         rw [hi]
         exact (w100089 (L := T.high p) (i := i) (j := j) (w006770 p).1 (w006770 p).2.2.1 w653026 (by omega) hjn).choose_spec.1.w228972.1
     have w285731 := w439130.E.w999802.w467160 w450110 (w556062 p).1 w222972 (w849039.w315389 hz.eqv _) w789637 w389869
-    exact w439130.E.w999802.w893235 w285731 (by rw [w160814]; exact w282909)
+    exact w439130.E.w999802.w893235 w285731 w282909
 
 end ErdosWoods.Three.Residue

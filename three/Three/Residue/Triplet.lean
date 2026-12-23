@@ -6,7 +6,7 @@ import P.M34459
 # Interpolation on three rational inputs
 
 The interpolation cost from Project 11, P.M34459, is cubic in
-the actual range. Bound it by λ⁴ using the bound 4 λ t²³ for that range.
+the actual range. The range 4 λ t²³ places it below λ⁴t⁴⁵/10.
 -/
 
 set_option autoImplicit false
@@ -25,19 +25,21 @@ include h
 theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
   (h.numeric p).2.1.w868376
 
-theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ s.lam ^ 4 := by
-  calc
-    _ = s.lam ^ 3 * (768384 * v594492 s ^ 69) := by unfold width; ring
-    _ ≤ s.lam ^ 3 * s.lam := mul_le_mul_of_nonneg_left
-      (h.absorb (by linarith only [h.big]) (by decide)) (pow_nonneg h.positive.le _)
-    _ = s.lam ^ 4 := by ring
+theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ credit s / 10 := by
+  have p := h.pos
+  have l := h.positive
+  have b : 7683840 * v594492 s ^ 24 ≤ s.lam :=
+    h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
+  unfold credit width
+  field_simp
+  linarith only [b]
 
 variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
 theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
     (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ width s) (hD : D ≤ s.J) :
-    ∃ w, IsRat d w (3 * R + 15) (3 * D + s.lam ^ 4) ∧
+    ∃ w, IsRat d w (3 * R + 15) (3 * D + credit s / 10) ∧
       w953472 (s.w109547 5) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6) ≤
           ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 13 := by

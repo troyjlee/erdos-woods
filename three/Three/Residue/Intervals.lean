@@ -7,7 +7,7 @@ import P.M92557
 `First` is approximation through thirty times the cutoff and
 `Extend` is one application of the fibre construction. The iteration
 in `enlarge` follows Project 11's LeastSymDistinct (P.M92557).
-Here one enlargement spends λ⁴t⁹⁰ beyond the principal cost, and
+Here one enlargement spends λ⁴t⁶⁰ beyond the principal cost, and
 the full iteration spends at most J. The final distance allowance
 is t⁻⁵ on each of the two residue levels.
 -/

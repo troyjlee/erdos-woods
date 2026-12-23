@@ -4,7 +4,7 @@ import Three.Volume.Calibration
 /-!
 # Gaussian volume of the 19-coordinate box
 
-There are thirteen depth-zero coordinates and nine depth-one coordinates.
+There are eleven depth-zero coordinates and eight depth-one coordinates.
 Splitting the product first avoids reducing the abstract Fintype of the
 projected chart.
 -/

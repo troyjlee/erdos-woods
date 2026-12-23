@@ -22,7 +22,7 @@ theorem Window.slender_bound [v080436] {s : Sc} (h : Window s) :
     v594492 s * slender s ≤ 1 := by
   have ht := h.pos
   rw [slender,mul_div_assoc',div_le_one (by positivity)]
-  have q : accuracy s ^ 10 ≤ 1 :=
+  have q : accuracy s ^ 5 ≤ 1 :=
     pow_le_one₀ h.epsilon.le (by linarith only [h.tol])
   rw [mul_comm]
   exact mul_le_mul_of_nonneg_right (by linarith only [q]) ht.le
@@ -62,7 +62,7 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
     nlinarith [(Nat.cast_nonneg (s.v115716 2 10 k) : (0 : ℝ) ≤ _)]
   have w308160 : 0 ≤ s.lam := by linarith
   rcases Nat.eq_zero_or_pos j with rfl | hj0
-  · have h0 : 0 ≤ √(v594492 s * slender s) * s.lam := mul_nonneg (Real.sqrt_nonneg _) w308160
+  · have h0 : 0 ≤ slender s * s.lam := mul_nonneg he0.le w308160
     refine ⟨fun _ _ => 0, fun _ g _ _ => w834850 g, w953472.v586705 (by linarith) fun p =>
       ⟨fun E E' _ => ?_, fun E E' _ => by rw [dist_self]; exact h0, fun E _ => ?_⟩,
       fun V _ _ => ⟨0, (IsRat.v665726 hA).mono (by positivity) (by positivity), w953472.v586705 (by linarith) fun p E _ => ?_⟩⟩
@@ -83,8 +83,11 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have hx : x ∘ w886509 (insert (c.name 2) I) = c.X i := rfl
   let ρ : ℝ≥0 := s.w900349 / w170394 (v066965 s) s.w900349
   have hρ : (ρ : ℝ) ≤ 2 := w439130.E.w999802.w611502 w239942 w038255
-  obtain ⟨hN2, w360284, w880662, w579747, w743545, -, -, -, hti, -⟩ :=
+  obtain ⟨-, -, w880662, w579747, w743545, -, -, -, hti, -⟩ :=
     w439130.E.w999802.w893934 (N := 2) ht (by norm_num) he0 hte w458281 hτ hρ
+  have rτ := mul_nonneg (show 0 ≤ (ρ:ℝ) from ρ.2) (le_trans (by norm_num) hadm.depth_large)
+  have hN2 : 2 * depth s + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ,hadm.depth_large]
+  have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ]
   have w393059 : (ρ : ℝ) * credit s + fund s ≤ 3 * fund s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (hadm.credit_pos.le),
       show 1000 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]

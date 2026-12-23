@@ -3,7 +3,7 @@ import Three.WeightsLift.Good
 import P.M61457
 
 /-!
-# Prime choice for the 22 columns
+# Prime choice for the 19 columns
 
 This is the conclusion of P.M61457 at length two. It requires
 only the restricted initial rows and the positive translation,

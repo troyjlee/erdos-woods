@@ -6,7 +6,7 @@ import P.M78262
 
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
 The precision is δ, the amplification is 16384 δ⁻² and the error entering
-the tower induction is δ¹⁰/(10²⁴t). The logarithmic height budget is 1000λ⁴t⁷⁵.
+the tower induction is δ⁵/(10¹²t). The logarithmic height budget is 1000λ⁴t⁴⁵.
 -/
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ variable [v080436] {A : v746865} (d : v622112 A)
 def rho (s : Sc) : ℝ≥0 := (64 * (accuracy s)⁻¹ ^ 2).toNNReal
 def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
 def boost (s : Sc) : ℝ := 16384 * (accuracy s)⁻¹ ^ 2
-def slender (s : Sc) : ℝ := accuracy s ^ 10 / (10^24 * v594492 s)
+def slender (s : Sc) : ℝ := accuracy s ^ 5 / (10^12 * v594492 s)
 def depth (s : Sc) : ℝ := slender s * s.lam / v594492 s
 def fund (s : Sc) : ℝ := 1000 * credit s
 
@@ -39,8 +39,8 @@ structure At (c : v887503 2 (size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : �
   good : w953472 ς fun p => dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ e ∧ w652623 (T.low p) c I δ (uo p)
 def Lifted (k j : ℕ) : Prop := ∃ y : ∀ p, w583508 (𝒮 p).W j, (∀ p, Eqv (y p)) ∧
   (w953472 (9 * boost s ^ k * slender s) fun p =>
-    w838105 (boost s ^ k * √(v594492 s * slender s) * s.lam) (fun E => s.w900349 • (T.low p).G j E) (y p) ∧
-    w838105 (boost s ^ k * √(v594492 s * slender s) * s.lam) (y p) (fun E => s.w900349 • v645221 (T.high p) (j - k) j E) ∧
+    w838105 (boost s ^ k * slender s * s.lam) (fun E => s.w900349 • (T.low p).G j E) (y p) ∧
+    w838105 (boost s ^ k * slender s * s.lam) (y p) (fun E => s.w900349 • v645221 (T.high p) (j - k) j E) ∧
     ∀ E, w369767 E → w225675 (w962033 (y p E)) ≤ 2 * (boost s ^ k * slender s * s.lam)) ∧
   ∀ V, w323743 s 2 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 (2 * 2 + 50 - k)) →
     ∃ u, IsRat d u (6 * boost s ^ k * s.lam * v594492 s ^ 2) (3 * boost s ^ k * fund s) ∧

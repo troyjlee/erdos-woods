@@ -1,4 +1,5 @@
 import Three.Residue.Accuracy
+import Three.Residue.Fourth
 import Three.Residue.Mean
 
 /-!
@@ -37,10 +38,10 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
   have small := h.trade hm r0 hR
   have fp : 0 ≤ fine μ := by unfold fine; positivity
   obtain ⟨θ, hθ, w948415⟩ := w953472.choice (C₀ := 10) (J := s.J) (ε' := 0)
-    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 2)
-    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 2)
-    (fun _ => sq_nonneg _) (fun _ _ => sq_nonneg _) (w791886 S w961853 hN) h.dust_pos
-    (w953472.v586705 le_rfl fun p => w791886 S ((w194888 p.1 v).2.trans_le w961853) hN)
+    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 4)
+    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 4)
+    (fun _ => by positivity) (fun _ _ => by positivity) (orbit_fourth S w961853 hN) h.dust_pos
+    (w953472.v586705 le_rfl fun p => orbit_fourth S ((w194888 p.1 v).2.trans_le w961853) hN)
   have rat : ∀ i < N, IsRat d (w341542 θ v i) R B := fun i hi => by
     rw [w341542, dite_eq_left hi]
     exact w573381.g hA _
@@ -48,10 +49,10 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
     ((le_mul_of_one_le_left r0 hm).trans hR) hB
   refine ⟨w, hw, ?_, (w610937.v873474 w948415).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (w114542 (w341542 θ v) N) (w123375 S v) ≤ fine μ :=
-      (sq_le_sq₀ dist_nonneg fp).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
+      (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 4 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
     linarith [dist_triangle w (w114542 (w341542 θ v) N) (w123375 S v)]
   · simp only [w298275] at h₁
-    have := (sq_le_sq₀ dist_nonneg fp).1 (h₂.trans small)
+    have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 4 ≠ 0)).1 (h₂.trans small)
     linarith [dist_triangle (A.w420401 p.1 w) (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v))]
 
 theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}

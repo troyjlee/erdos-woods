@@ -4,7 +4,7 @@ import Three.Residue.Scale
 # Length and price of the two enlargements
 
 The starting cutoff is the logarithm of the rounded base range.
-The expense at stage j is measured in multiples of λ⁴t⁹¹. We can
+The expense at stage j is measured in multiples of λ⁴t⁶¹. We can
 charge twice the square of the step count without exceeding J.
 -/
 
@@ -26,7 +26,7 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem base :
-    20 ≤ cutoff s ∧ cutoff s ≤ 50 * v594492 s ∧
+    20 ≤ cutoff s ∧ cutoff s ≤ 30 * v594492 s ∧
       (2 * s.J ^ 10) ^ 5 * s.J ^ 20 ≤ s.v929462 2 10 := by
   have hJ : 32 ≤ s.J := by linarith only [h.big,h.size.tJ]
   have pos := h.size.Jpos
@@ -47,7 +47,9 @@ theorem base :
     linarith only [l,j]
   · have l := Real.log_le_log (by linarith only [hi,lo]) top
     rw [Real.log_pow,Nat.cast_ofNat] at l
-    linarith only [l,h.size.twice_logJ,h.pos]
+    have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
+      ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
+    nlinarith only [l,h.size.distance.trans a, sq_nonneg (Real.log s.J),Real.log_nonneg (h.one.trans h.size.tJ)]
   · have t : (2:ℝ)^5 ≤ s.J^10 :=
       (show (2:ℝ)^5 ≤ s.J by linarith only [hJ]).trans (le_self_pow₀ (by linarith) (by decide))
     rw [mul_pow]
@@ -77,7 +79,7 @@ theorem error {j : ℕ} (hj : j ≤ 2) :
   norm_num
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (4*n+96) := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (max (4*n+66) ((22*n+5)/5)) := by
   have p : 0 ≤ cycles s ^ 2 := sq_nonneg _
   have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
   have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
@@ -88,8 +90,8 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
   have hl := h.positive
   unfold reserve credit
   calc
-    _ ≤ v594492 s * (((v594492 s ^ n)^4 * v594492 s ^ 75) * v594492 s ^ 16) := by gcongr
-    _ = v594492 s ^ (n*4+75+16+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
+    _ ≤ v594492 s * (((v594492 s ^ n)^4 * v594492 s ^ 45) * v594492 s ^ 16) := by gcongr
+    _ = v594492 s ^ (n*4+45+16+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
     _ ≤ _ := pow_le_pow_right₀ h.one (by omega)
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
@@ -115,7 +117,7 @@ theorem increment :
   have ht := h.pos
   have hl := h.positive
   have l : 2 * (cutoff s + 1) ≤ s.lam := by
-    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 109)
+    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 59)
     rw [pow_one] at a
     linarith only [h.base.2.1,a,h.one]
   have y := mul_le_mul h.cost.2 l (by linarith only [h.base.1]) hl.le

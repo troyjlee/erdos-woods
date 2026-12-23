@@ -53,8 +53,8 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
   have w094685 := h.q1
   have w038255 := h.ht.one
   have w846707 := h.ht.pos.le
-  have tuck {i : ℕ} (hi : i ≤ 26) : t^i ≤ w := (pow_le_pow_right₀ w038255 hi).trans tw
-  have w895881 : t ≤ w := by simpa using tuck (by decide : 1 ≤ 26)
+  have tuck {i : ℕ} (hi : i ≤ 15) : t^i ≤ w := (pow_le_pow_right₀ w038255 hi).trans tw
+  have w895881 : t ≤ w := by simpa using tuck (by decide : 1 ≤ 15)
   have hw1 : 1 ≤ w := w038255.trans w895881
   have qw : (Q:ℝ)^60 ≤ w := h.q60.trans (tuck (by decide))
   have w740422 : (0 : ℝ) ≤ S.lam := S.lam.2
@@ -72,7 +72,7 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
       w054410 := by decide
       w804391 := le_trans (by decide) h.hQ
       w144903 := w768266
-      w212723 := h.q60.trans ((pow_le_pow_right₀ w038255 (by decide : 3 ≤ 110)).trans w605702)
+      w212723 := h.q60.trans ((pow_le_pow_right₀ w038255 (by decide : 3 ≤ 60)).trans w605702)
       w001460 := ?_
       w598881 := ⟨h.num.w199728.1,hD⟩
       trace := ?_
@@ -122,24 +122,24 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
       _ ≤ w ^ 10 * w ^ 10 :=
         mul_le_mul_of_nonneg_right ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide))) (by positivity)
       _ = J := by rw [w607588]; ring
-  · change Q ^ 60 * (Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ) ≤ S.w128037 ∧
-      (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
-      (S.lam : ℝ) ≤ (Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ)
-    have product : (Q : ℝ) ^ 60 * ((Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ) : ℝ) ≤ w ^ 5 := calc
-      _ = (Q : ℝ) ^ 182 * (⌊t ^ 126⌋₊ : ℝ) := by push_cast; ring
-      _ ≤ t ^ 8 * t ^ 126 :=
+  · change Q ^ 60 * (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) ≤ S.w128037 ∧
+      (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
+      (S.lam : ℝ) ≤ (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ)
+    have product : (Q : ℝ) ^ 60 * ((Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) : ℝ) ≤ w ^ 5 := calc
+      _ = (Q : ℝ) ^ 182 * (⌊t ^ 68⌋₊ : ℝ) := by push_cast; ring
+      _ ≤ t ^ 8 * t ^ 68 :=
         mul_le_mul h.nodes_large (Nat.floor_le (by positivity)) (by positivity) (by positivity)
-      _ = t ^ 134 := by rw [←pow_add]
+      _ = t ^ 76 := by rw [←pow_add]
       _ ≤ w ^ 5 := h.rank.trans_eq w573381
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [h.num.w128037, w573381]
       apply Nat.le_floor
       simpa only [Nat.cast_mul,Nat.cast_pow] using product
     · rw [h.num.w710886]
-      calc (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ) * J ^ 2 ≤ w ^ 20 * J ^ 2 :=
+      calc (Q : ℝ) ^ 60 * (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) * J ^ 2 ≤ w ^ 20 * J ^ 2 :=
             mul_le_mul_of_nonneg_right (product.trans (pow_le_pow_right₀ hw1 (by decide))) (sq_nonneg _)
         _ = J ^ 3 := by rw [w607588]; ring
-    · have hc : ((⌈t ^ 110⌉₊ : ℕ) : ℝ) ≤ t ^ 126 :=
+    · have hc : ((⌈t ^ 60⌉₊ : ℕ) : ℝ) ≤ t ^ 68 :=
         h.num.lam ▸ h.lam_upper.trans (pow_le_pow_right₀ w038255 (by decide))
       rw [h.num.lam]
       refine le_trans ?_ (Nat.cast_le.mpr (Nat.le_mul_of_pos_left _ (pow_pos (by have := h.hQ; omega : 0 < Q) 122)))
@@ -233,7 +233,7 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ Q ^ 122 ∧ Q ^ 122 * ⌊t ^ 126⌋₊ ≤ (Q ^ 122 * ⌊t ^ 126⌋₊ : ℕ) ∧
+  · change 2 ≤ Q ^ 122 ∧ Q ^ 122 * ⌊t ^ 68⌋₊ ≤ (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) ∧
       ((Q ^ 122 : ℕ) : ℝ) * J ^ (3 / 2 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨(show 2 ≤ Q by have := h.hQ; omega).trans (Nat.le_self_pow (by norm_num) Q), ?_, ?_⟩

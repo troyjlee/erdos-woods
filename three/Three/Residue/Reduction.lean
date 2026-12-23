@@ -4,7 +4,8 @@ import Three.Residue.Projection
 # Good reduction on the restricted interval
 
 This version of Project 11's M90324 counts only λ^11 for the
-local polynomial term and J^5 for the full logarithmic weight.
+local polynomial term. We charge the rank directly to λ instead
+of bounding it by J to improve the rare-event threshold.
 -/
 
 set_option autoImplicit false
@@ -36,24 +37,25 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) �
       _ = s.lam ^ 12 := by ring
       _ ≤ s.lam ^ (4 * 4) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
       _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.four _
-  refine (h.signed (a := 5) (b := 3) (c := 10) (k := 5) (by intro n hn; omega) (by decide)
-    (fun p => 4 * f p) (fun p => mul_nonneg (by norm_num) (h0 _))
+  refine (h.signed (a := 5) (b := 7) (c := 10) (k := 4) (by intro n hn; omega) (by decide)
+    (fun p => 4 * f p / s.lam^4) (fun p => div_nonneg (mul_nonneg (by norm_num) (h0 _)) (pow_nonneg lp.le _))
     (fun T => ?_)).mono le_rfl fun p hp E' red x off => ?_
-  · have cr : 16 * (E.w492462 : ℝ) ≤ s.J := by
+  · have cr : 16 * (E.w492462 : ℝ) ≤ s.lam ^ 4 := by
       apply le_trans (mul_le_mul_of_nonneg_left hR (by norm_num))
-      exact h.gap (by linarith only [l2]) (by decide)
-    simp only [mul_assoc, ←Finset.mul_sum]
+      rw [show s.lam ^ 4 = s.lam * s.lam ^ 3 by ring]
+      gcongr; linarith
+    simp only [div_mul_eq_mul_div, ←Finset.sum_div, mul_assoc, ←Finset.mul_sum]
+    rw [div_le_iff₀ (pow_pos lp _), mul_comm (s.J^4)]
     calc
       _ ≤ 4 * (2 * E.w492462 * (2 * s.J ^ 4)) := by
         apply mul_le_mul_of_nonneg_left _ (by norm_num)
         exact (sum T).trans (by gcongr; linarith only [extra,hD])
       _ = (16 * E.w492462) * s.J ^ 4 := by ring
-      _ ≤ s.J * s.J ^ 4 := by gcongr
-      _ = s.J ^ 5 := by ring
+      _ ≤ s.lam ^ 4 * s.J ^ 4 := by gcongr
   · refine (pow_le_pow_iff_left₀ dist_nonneg (h.tiny 5).le two_ne_zero).1
       (((loc p.1 E' red).2 x off).trans ?_)
     rw [Sc.w109547, ←pow_mul]
-    change s.lam ^ 3 * (4 * f _) ≤ _ at hp
+    rw [show s.lam ^ 7 * (4 * f p.1 / s.lam^4) = s.lam ^ 3 * (4 * f p.1) by field_simp] at hp
     apply le_trans _ hp
     rw [←mul_assoc, mul_comm _ (4 : ℝ)]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hR (by norm_num)) (h0 _)

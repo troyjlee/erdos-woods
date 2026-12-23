@@ -38,18 +38,22 @@ theorem supply : Supply (frame S J t Q) := by
   have hJ := h.ht.Jpos
   have hJ₁ := ht.trans h.ht.tJ
   have hq := h.q100
-  have hc : (Fintype.card σ : ℝ) * 2 ≤ t ^ 7 := calc
-    _ ≤ (Q:ℝ) ^ 15 * Q :=
-      mul_le_mul (by exact_mod_cast hcard) (by linarith only [hq]) (by norm_num) (by positivity)
-    _ ≤ t ^ 7 := by
-      rw [← pow_succ]
-      exact (h.qpow (by decide)).trans (le_self_pow₀ ht (by decide))
+  have kc : (Fintype.card σ : ℝ) * 2 ≤ (Q:ℝ)^16 := by
+    rw [pow_succ]
+    exact mul_le_mul (by exact_mod_cast hcard) (by linarith only [hq]) (by norm_num) (by positivity)
+  have hc := kc.trans (h.qpow (by decide))
   set s : ℝ := ∑ x, (a x : ℝ)
   have hs₀ : 0 ≤ s := Finset.sum_nonneg fun x _ => (a x).2
   have hs : s ≤ 106*t^2 := h.space hsum
+  have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^2 := by
+    have hi : 106 ≤ (Q:ℝ)^2 := by nlinarith only [hq]
+    calc
+      _ ≤ (Q:ℝ)^16 * ((Q:ℝ)^2 * (Q:ℝ)^26) :=
+        mul_le_mul kc (hsum.trans (mul_le_mul_of_nonneg_right hi (by positivity))) hs₀ (by positivity)
+      _ = ((Q:ℝ)^22)^2 := by ring
+      _ ≤ t^2 := pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
-    weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc
-      (h.full hs)
+    weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
   let L := (S.lam:ℝ)
   let X := L^2 * J
   have hL : 0 ≤ L := S.lam.2
@@ -81,7 +85,7 @@ theorem supply : Supply (frame S J t Q) := by
       · change ((100 : ℕ) : ℝ) * J ^ (-1 / 2 : ℝ) ≤ J ^ (-1 / 3 : ℝ)
         have h100 : ((100:ℕ):ℝ) ≤ J ^ (1 / 6 : ℝ) := calc
           _ ≤ t := by norm_num; linarith only [h.huge]
-          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 26)
+          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 15)
           _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
         refine (mul_le_mul_of_nonneg_right h100 (Real.rpow_nonneg hJ.le _)).trans_eq ?_
         rw [← Real.rpow_add hJ]; norm_num
