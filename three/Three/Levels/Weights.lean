@@ -3,7 +3,7 @@ import Three.Levels.Powers
 /-!
 # Numerical estimates for the initial row
 
-The large rows have distance error λ/Q^48 and mass ≤ 106 Q^26.
+The large rows have distance error λ/Q^43 and mass ≤ 106 Q^26.
 For mass at most 106 the same calculation gives λ/Q^60.
 -/
 
@@ -50,14 +50,14 @@ theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
     4*s+(1+s)/t ≤ 512*u) (by positivity)).trans hpay
 
 theorem error {s : ℝ} (hs : s ≤ 106 * (Q:ℝ)^26) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^48 :=
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^43 :=
   h.price (one_le_pow₀ h.q1) hs (by rw [mul_assoc,← pow_add];exact h.prec)
 
 theorem small_error {s : ℝ} (hs : s ≤ 106) :
     4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^60 := by
   apply h.price (u:=1) le_rfl (by linarith)
   rw [mul_one]
-  exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.q1 (by decide : 60 ≤ 74))
+  exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.q1 (by decide : 60 ≤ 69))
     (by norm_num : (0:ℝ) ≤ 512)).trans h.prec
 
 theorem coarse {M : ℝ} (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
@@ -88,22 +88,22 @@ theorem fine {M X : ℝ} (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
     (1 + 3 / √t) * M + X / t^13 ≤ M + X / (Q:ℝ)^9 := by
   have ht := h.ht.pos
   have hq := h.q100
-  have hsq : (Q:ℝ)^12 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact h.qpow le_rfl)
-  have hpow : (Q:ℝ)^12 ≤ t^13 :=
+  have hsq : (Q:ℝ)^11 ≤ √t := Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact h.qpow (by decide))
+  have hpow : (Q:ℝ)^11 ≤ t^13 :=
     (h.qpow (by decide)).trans (le_self_pow₀ h.ht.one (by decide))
-  have h₁ : 3 / √t * M ≤ 636 * X / (Q:ℝ)^12 := by
+  have h₁ : 3 / √t * M ≤ 636 * X / (Q:ℝ)^11 := by
     calc
-      _ ≤ 3 / (Q:ℝ)^12 * (212*X) :=
+      _ ≤ 3 / (Q:ℝ)^11 * (212*X) :=
         (mul_le_mul_of_nonneg_left hM (by positivity)).trans
           (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
       _ = _ := by ring
-  have h₂ : X / t^13 ≤ X / (Q:ℝ)^12 := div_le_div_of_nonneg_left hX (by positivity) hpow
-  have hc : 637 ≤ (Q:ℝ)^3 :=
+  have h₂ : X / t^13 ≤ X / (Q:ℝ)^11 := div_le_div_of_nonneg_left hX (by positivity) hpow
+  have hc : 637 ≤ (Q:ℝ)^2 :=
     le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hq _)
-  have h₃ : 637 * X / (Q:ℝ)^12 ≤ X / (Q:ℝ)^9 := by
+  have h₃ : 637 * X / (Q:ℝ)^11 ≤ X / (Q:ℝ)^9 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     calc
-      _ ≤ (Q:ℝ)^3 * X * (Q:ℝ)^9 := by gcongr
+      _ ≤ (Q:ℝ)^2 * X * (Q:ℝ)^9 := by gcongr
       _ = _ := by ring
   rw [add_mul, one_mul, add_assoc]
   apply add_le_add le_rfl

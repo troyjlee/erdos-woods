@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic tail is bounded by its
-unlogged argument. Since kρ₀ ≤ t^131 this still fits within J.
+unlogged argument. Since kρ₀ ≤ t^132 this still fits within J.
 -/
 
 set_option autoImplicit false
@@ -33,20 +33,20 @@ theorem tail :
   let X := K.k * K.ρ₀
   have h1 := h.ht.one
   have ht := h.ht.pos
-  have hk : (K.k:ℝ) ≤ t ^ 5 := h.count
+  have hk : (K.k:ℝ) ≤ t ^ 6 := h.count
   have hρ : (K.ρ₀:ℝ) ≤ t ^ 126 := Nat.floor_le (by positivity)
-  have hX : (X:ℝ) ≤ t ^ 131 := by
+  have hX : (X:ℝ) ≤ t ^ 132 := by
     dsimp only [X]
-    rw [Nat.cast_mul, show 131 = 5 + 126 by decide, pow_add]
+    rw [Nat.cast_mul, show 132 = 6 + 126 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
   have h₁₈₆ : 186 ≤ t := by linarith only [h.huge]
   calc
     _ ≤ 186 * (X:ℝ)^2 * (2 * K.k * X) :=
       mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (by positivity)
-    _ ≤ t * (t^131)^2 * (t * t^5 * t^131) := by gcongr
-    _ = t^400 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 400 ≤ 536)).trans h.ht.height
+    _ ≤ t * (t^132)^2 * (t * t^6 * t^132) := by gcongr
+    _ = t^404 := by ring
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 404 ≤ 536)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by

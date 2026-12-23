@@ -34,7 +34,7 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
   set y : A.M.F := ((1 : ℕ) : ℝ≥0) • w560912.v777704 T
   have hy : K.w410513 y := (w444176.w342079 h 1 w601594 w795580 h.w886673
     ((w444176.w434151 h).mono h zero_le_one)).1
-  have w800729 : v288354.w836350 K.level a.frame (g⁻¹ • y) (1 / (K.Q : ℝ) ^ 15) (10 * K.π)
+  have w800729 : v288354.w836350 K.level a.frame (g⁻¹ • y) (1 / (K.Q : ℝ) ^ 14) (10 * K.π)
       ((K.Q : ℝ) ^ 10 * K.μ) := by
     refine w131692 K.level a.w024166.1 (a.w299417 z hz) ?_
     refine v288354.w348231 w464206 K.level a.frame y _ _ _ _ _ _ (w305054 1)
@@ -51,9 +51,9 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
   have w513829 := h.w705503
   have e₁ : K.w717789 10 * K.J * w225675 (g⁻¹ • y).w219048 ≤ K.w717789 10 * K.J :=
     mul_le_of_le_one_right (mul_pos (h.w978070 10) w513829).le hn
-  have e₂ : (K.Q : ℝ) ^ 11 * K.w014017 * K.J * (1 / (K.Q : ℝ) ^ 15) = K.w717789 4 * K.J := by
+  have e₂ : (K.Q : ℝ) ^ 10 * K.w014017 * K.J * (1 / (K.Q : ℝ) ^ 14) = K.w717789 4 * K.J := by
     have := (h.w108856 4).ne'
-    rw [K.w057680, show (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 11 * (K.Q : ℝ) ^ 4 by ring]
+    rw [K.w057680, show (K.Q : ℝ) ^ 14 = (K.Q : ℝ) ^ 10 * (K.Q : ℝ) ^ 4 by ring]
     field_simp
   have e₃ : K.w717789 10 + K.w717789 4 + K.w717789 40 ≤ 3 * K.w717789 4 := by
     linarith [h.w216088 (i := 4) (j := 10) (by norm_num),
@@ -87,12 +87,12 @@ theorem lower (h : K.w919035) (hs : w554842 K dep τ)
   have w795580 : ∀ g : w354531, d.deg (w620020.w861925 A g T₀) = d.deg T₀ :=
       fun g => d.act g T₀ w404670.1.1
   have w513829 := h.w705503
-  have hsum : K.w717789 4 + K.w717789 7 + K.w717789 10 ≤ 3 * K.w717789 4 := by
-    linarith [h.w216088 (i := 4) (j := 7) (by norm_num),
+  have hsum : K.w717789 4 + K.w717789 6 + K.w717789 10 ≤ 3 * K.w717789 4 := by
+    linarith [h.w216088 (i := 4) (j := 6) (by norm_num),
       h.w216088 (i := 4) (j := 10) (by norm_num),
       h.w978070 4]
   have w721790 := mul_le_mul_of_nonneg_right hsum w513829.le
-  have h7 := mul_pos (h.w978070 7) w513829
+  have h6 := mul_pos (h.w978070 6) w513829
   have w754179 := mul_pos (h.w978070 10) w513829
   change -(3 * K.w717789 4 * K.J) ≤ w620020.w653858 d a.q (a.move z • a.Λ)
       (w620020.w861925 A (a.move x.y) T₀)

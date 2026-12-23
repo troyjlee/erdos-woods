@@ -54,7 +54,7 @@ and [Apache 2.0 license](three/vendor/project-11/LICENSE) accompany them.
 
 Several files under `three/Three/` adapt proofs from Project 11 to the
 three-term parameters. The [preparation script](three/prepare.py)
-also applies [twelve module edits](three/profile_sources.py) to a
+also applies [seventeen module edits](three/profile_sources.py) to a
 separate build tree after checking the original hashes. The changes
 and the proof of the numerical conditions are described in the
 [three-term guide](three/README.md).

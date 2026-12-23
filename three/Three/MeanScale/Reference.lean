@@ -9,26 +9,26 @@ namespace MeanScaleReference
 open Real
 
 def radical : Prop :=
-  ∀ N : ℕ, 2 ≤ N → ((2:ℕ):ℝ)^5763760 ≤ log N →
+  ∀ N : ℕ, 2 ≤ N → ((2:ℕ):ℝ)^5374426 ≤ log N →
     N^2501 < ((N^3-N).primeFactors.prod id)^2500
 
 def inclusion : Prop :=
   ∀ x y : ℕ, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
-    log (y+1:ℕ) < ((2:ℕ):ℝ)^5763760
+    log (y+1:ℕ) < ((2:ℕ):ℝ)^5374426
 
 def counterexample : Prop :=
   ∀ x y : ℕ, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
-    log (y+1:ℕ) < ((2:ℕ):ℝ)^5763760 ∧
-      ((y+1:ℕ):ℝ) < exp (((2:ℕ):ℝ)^5763760)
+    log (y+1:ℕ) < ((2:ℕ):ℝ)^5374426 ∧
+      ((y+1:ℕ):ℝ) < exp (((2:ℕ):ℝ)^5374426)
 
 def centres : Prop :=
   ∀ M N : ℕ, 2 ≤ M → M < N →
     (∀ i < 3, (N-1+i).primeFactors ⊆ (M-1+i).primeFactors) →
-    log N < ((2:ℕ):ℝ)^5763760
+    log N < ((2:ℕ):ℝ)^5374426
 
 def natural : Prop :=
   ∀ x y : ℕ, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
-    y+1 < 2^(2^5763761)
+    y+1 < 2^(2^5374427)
 
 def finite : Prop :=
   {u : ℕ × ℕ | u.1 < u.2 ∧ ∀ i < 3, (u.2+i).primeFactors ⊆ (u.1+i).primeFactors}.Finite

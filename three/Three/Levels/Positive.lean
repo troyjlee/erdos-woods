@@ -96,7 +96,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
         have a1 : K.w717789 60 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 60 :=
           h.node_precision hN
-        have a2 : K.w717789 60 ≤ K.w717789 48 := hN.w216088 (by decide)
+        have a2 : K.w717789 60 ≤ K.w717789 43 := hN.w216088 (by decide)
         linarith only [a1,a2]
       · push_cast
         linarith

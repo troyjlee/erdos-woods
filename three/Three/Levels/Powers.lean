@@ -4,8 +4,8 @@ import Three.Levels.Frame
 # Power comparisons for the arithmetic construction
 
 In place of requiring Q^200 ≤ t, use the precision inequality
-512 Q^74 ≤ t^3. In particular the number Q^122 of nodes is at most
-t^5. All logarithmic comparisons use log J ≤ t.
+512 Q^69 ≤ t^3. In particular the number Q^122 of nodes is at most
+t^6. All logarithmic comparisons use log J ≤ t.
 -/
 
 set_option autoImplicit false
@@ -27,23 +27,22 @@ theorem huge : 4000 ≤ t := le_trans (by norm_num) h.ht.huge
 theorem height : 4000 ≤ J := h.huge.trans h.ht.tJ
 theorem q100 : (100:ℝ) ≤ Q := by exact_mod_cast h.hQ
 theorem q1 : (1:ℝ) ≤ Q := by linarith only [h.q100]
-theorem qpow {r : ℕ} (hr : r ≤ 24) : (Q:ℝ)^r ≤ t := by
+theorem qpow {r : ℕ} (hr : r ≤ 23) : (Q:ℝ)^r ≤ t := by
   apply le_of_pow_le_pow_left₀ (by decide : (3 : ℕ) ≠ 0) h.ht.pos.le
   rw [← pow_mul]
-  exact (pow_le_pow_right₀ h.q1 (by omega : r * 3 ≤ 74)).trans
+  exact (pow_le_pow_right₀ h.q1 (by omega : r * 3 ≤ 69)).trans
     ((le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 512)).trans h.prec)
 
-theorem nodes : (Q:ℝ)^122 ≤ t^5 := by
-  apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) (pow_nonneg h.ht.pos.le _)
-  have z : (Q:ℝ)^74 ≤ t^3 :=
-    (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 512)).trans h.prec
-  rw [← pow_mul, ← pow_mul, mul_comm 5 3, pow_mul t]
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) z 5)
-  rw [← pow_mul]
-  exact pow_le_pow_right₀ h.q1 (by decide)
+theorem nodes : (Q:ℝ)^122 ≤ t^6 :=
+  calc (Q:ℝ)^122 ≤ (Q:ℝ)^(23*6) := pow_le_pow_right₀ h.q1 (by decide)
+       _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
+
+theorem nodes_large : (Q:ℝ)^182 ≤ t^8 :=
+  calc (Q:ℝ)^182 ≤ (Q:ℝ)^(23*8) := pow_le_pow_right₀ h.q1 (by decide)
+       _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
 
 theorem q61 : (Q:ℝ)^61 ≤ t^3 :=
-  calc (Q:ℝ)^61 ≤ (Q:ℝ)^(24*3) := pow_le_pow_right₀ h.q1 (by decide)
+  calc (Q:ℝ)^61 ≤ (Q:ℝ)^(23*3) := pow_le_pow_right₀ h.q1 (by decide)
        _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow le_rfl) _
 
 theorem q60 : (Q:ℝ)^60 ≤ t^3 :=

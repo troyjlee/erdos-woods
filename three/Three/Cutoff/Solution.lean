@@ -20,16 +20,16 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 open w439130.E w357961.w075803.w700974
 
 theorem comparison (h : Levels.Parameters S J t Q) :
-    S.w199728 * (Q:ℝ) * 50 ≤ (S.lam:ℝ)/(Q:ℝ)^48 := by
-  have bound : 100 * (Q:ℝ)^49 ≤ t^2 := by
-    apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) (sq_nonneg _)
-    rw [← pow_mul t, mul_comm 2 3, pow_mul t]
-    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.prec 2)
-    rw [mul_pow,← pow_mul,mul_pow (512:ℝ),← pow_mul (Q:ℝ) 74]
-    calc
-      100^3 * (Q:ℝ)^(49*3) ≤ (512^2 * (Q:ℝ)) * (Q:ℝ)^(49*3) :=
-        mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
-      _ = 512^2 * (Q:ℝ)^(74*2) := by ring
+    S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45 := by
+  have tq : 8*(Q:ℝ)^23 ≤ t := by
+    apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
+    rw [mul_pow, ← pow_mul]
+    norm_num
+    exact h.prec
+  have bound : 64 * (Q:ℝ)^46 ≤ t^2 := by
+    apply le_trans _ (pow_le_pow_left₀ (by positivity) tq _)
+    rw [mul_pow, ← pow_mul]
+    exact mul_le_mul_of_nonneg_right (by norm_num : (64:ℝ) ≤ 8^2) (by positivity)
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
@@ -37,7 +37,7 @@ theorem comparison (h : Levels.Parameters S J t Q) :
   have qpos : 0 < (Q:ℝ) := lt_of_lt_of_le zero_lt_one h.q1
   have tpos := h.ht.pos
   refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right cp
-    (Nat.cast_nonneg _)) (by norm_num : (0:ℝ) ≤ 50)).trans ?_
+    (Nat.cast_nonneg _)) (by norm_num : (0:ℝ) ≤ 32)).trans ?_
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div,
     div_le_div_iff₀ (by positivity) (by positivity)]
   exact le_trans (by ring_nf; exact le_rfl) (mul_le_mul_of_nonneg_left bound
@@ -50,7 +50,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionSharp {C : ℕ} (hc : 536 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^74 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
@@ -64,7 +64,7 @@ theorem solutionAt {C : ℕ} (hc : 536 ≤ C) (r : Residue.SizesAt C J t)
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)
   exact solutionSharp hc r hQ ((mul_le_mul_of_nonneg_left
-    (pow_le_pow_right₀ q1 (by decide : 74 ≤ 86)) (by norm_num : (0:ℝ) ≤ 512)).trans h)
+    (pow_le_pow_right₀ q1 (by decide : 69 ≤ 86)) (by norm_num : (0:ℝ) ≤ 512)).trans h)
 
 theorem solution (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J :=

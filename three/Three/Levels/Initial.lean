@@ -69,7 +69,7 @@ theorem supply : Supply (frame S J t Q) := by
       K.w876224 Z a y (K.w717789 p) 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
-      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 126 ≤ 131))
+      exact Nat.le_mul_of_pos_left _ (pow_pos (by have := h.hQ; omega : 0 < Q) 122)
     · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
       rw [Nat.cast_one, one_mul, ← Real.rpow_two]
       exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -88,7 +88,7 @@ theorem supply : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 48 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 43 (h.error hsum),?_⟩
   · intro hsmall
     refine ⟨row 60 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc

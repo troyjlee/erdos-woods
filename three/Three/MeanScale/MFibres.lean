@@ -39,8 +39,8 @@ theorem geometry : Geometry s F m R := by
   exact MeanScale.price (W:=15) (V:=Volume.factor 121 D) (by decide)
     (by decide +kernel : 0 < z) Refine.Normal.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^5763760) := by
-  exact heightSharp (r:=15190562500) (l:=402) (C:=536) (H:=5763762) (j:=1346358) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^5374426) := by
+  exact heightTight (r:=15190562500) (l:=402) (C:=536) (H:=5374428) (j:=1255716) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate

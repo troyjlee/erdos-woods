@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{5{,}763{,}760}.$$
+$$\ln N < 2^{5{,}374{,}426}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{5{,}763{,}760}) < 2^{2^{5{,}763{,}761}}.$$
+$$N < \exp(2^{5{,}374{,}426}) < 2^{2^{5{,}374{,}427}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $5{,}763{,}760$ is a refinement developed in this Lean project.
+The exponent $5{,}374{,}426$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -44,20 +44,21 @@ The common argument factors $N^3-N$ into [six blocks](Three/Blocks/Parts.lean) a
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=2^{-22}$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{1533}$.
 4. [The polynomial parametrization](Three/Bridge/Fibres.lean) enforces both graph equations identically. For $i>0$ write $X_i=1+S h_i$ and set $B=\prod_{i>0}X_i^{w_i}$. Then $Y=B h_0$ and $X_0=h_0(Y^2-S^{110})$. Writing $V=1+S k$ also makes $T=(1-WV)/S$ a polynomial. Since the auxiliary prime avoids $N^3-N$, [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) now has eight variables with degree bounds $3,6,8,12,16,28,110,1$. [Interpolation](Three/Bridge/Interpolate.lean) uses two fifteenths of the vanishing order for each of the first seven variables and one fifteenth for the last, which requires only one Witt digit. [The expression count](Three/Rule/Leaves.lean) is below $2^{394}$.
-5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}190{,}562{,}500\cdot 2^{402}$. It uses $512 Q^{74}\le t^3$ and $J=7\ln N$. Lean checks the integer inequality
+5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}190{,}562{,}500\cdot 2^{402}$. It uses $512 Q^{69}\le t^3$ and $J=7\ln N$. Lean checks the integer inequality
 
-$$(512\cdot 15{,}190{,}562{,}500^{74})^{536}\le 2^{1{,}346{,}358}.$$
+$$(512\cdot 15{,}190{,}562{,}500^{69})^{536}\le 2^{1{,}255{,}716}.$$
 
-Since $1{,}346{,}358+402\cdot 74\cdot 536=3\cdot 5{,}763{,}762$, it suffices to have $J\ge 2^{5{,}763{,}762}$. The factor $7>4$ gives the stated exponent $5{,}763{,}760$ for $\ln N$. The radical inequality then rules out a match.
+Since $1{,}255{,}716+402\cdot 69\cdot 536=3\cdot 5{,}374{,}428$, it suffices to have $J\ge 2^{5{,}374{,}428}$. The factor $7>4$ gives the stated exponent $5{,}374{,}426$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 
-The [readable edition by Andrew V. Sutherland](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups) helps locate the corresponding arguments. This build uses the original module names. It applies explicitly checked edits to twelve modules in an isolated copy of the original Lean sources. The input checkout is untouched. The exact replacements and the individual input hashes are in `profile_sources.py`.
+The [readable edition by Andrew V. Sutherland](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups) helps locate the corresponding arguments. This build uses the original module names. It applies explicitly checked edits to seventeen modules in an isolated copy of the original Lean sources. The input checkout is untouched. The exact replacements and the individual input hashes are in `profile_sources.py`.
 
-* The comparison in `P.M14276`, `P.M20073` and `P.M88351` bounds the local error using a band of radius $\Lambda/(8Q^{32})$. The displacement is at most $\Lambda/(20 Q^{48})$. The concentration and density terms each cost at most $1/(2Q^{32})$.
-* [The initial row](Three/Levels/Initial.lean) has two bounds. For mass up to $106Q^{26}$ the [distance error](Three/Levels/Weights.lean) is at most $\Lambda/Q^{48}$. For mass at most $106$ the error is at most $\Lambda/Q^{60}$, with height error $\Lambda^2 J/Q^9$. The large row bound gives the requirement $512 Q^{74}\le t^3$.
+* The comparison in `P.M14276`, `P.M20073` and `P.M88351` bounds the local error using a band of radius $\Lambda/(6Q^{30})$. The displacement is at most $\Lambda/(15 Q^{45})$. The concentration and density terms cost at most $1/(3Q^{30})$ and $2/(3Q^{30})$, respectively.
+* [The initial row](Three/Levels/Initial.lean) has two bounds. For mass up to $106Q^{26}$ the [distance error](Three/Levels/Weights.lean) is at most $\Lambda/Q^{43}$. For mass at most $106$ the error is at most $\Lambda/Q^{60}$, with height error $\Lambda^2 J/Q^9$. The large row bound gives the requirement $512 Q^{69}\le t^3$.
 * `P.M44105` and `P.M54083` use the new precision for positive translations and prime powers. Negative translations still use exponent 60. `P.M97351` records the bounds, and `P.M70656` adapts the original height estimate. The [construction](Three/Cutoff/Ideal.lean) supplies the required representatives.
 * `P.M17789`, `P.M38777`, `P.M21430`, `P.M61457` and `P.M79862` propagate the distance bounds through the prime selection argument.
+* In `P.M19756`, bounding the integer logarithm more tightly reduces the error multiplier to $Q^{10}$. The proofs in `P.M72146`, `P.M86149`, `P.M11911` and `P.M40186` use the local error $Q^{-30}$ and the corresponding square-root estimate. [The fractional estimate](Three/MeanScale/Evaluation.lean) keeps the extra factor $\sqrt{Q}$.
 
 Lean rebuilds the downstream proofs. The target statements use only Mathlib definitions and are checked separately.
 
@@ -67,7 +68,7 @@ The project includes the 2,489 modules it uses from Project 11.
 [The original release](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/original)
 and its [notice](vendor/project-11/NOTICE) credit Levent Alpöge, an anonymous collaborator and Claude.
 The [preparation script](prepare.py) checks the imported sources against their pinned digest,
-applies [the twelve module edits](profile_sources.py) in a separate build directory, and checks a second digest.
+applies [the seventeen module edits](profile_sources.py) in a separate build directory, and checks a second digest.
 An optional argument to `prepare.py` can point to another copy of the original `Arithmetic/project-11` directory.
 
 Use Lean v4.34.1 through Elan and Python 3.11 or later. From the repository root run

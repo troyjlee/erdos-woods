@@ -208,7 +208,7 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
   have hmono := (w620020.w738696 A d a.q _ _ ts₁.1 ts₂.1).1 u _ _ hφ hG₁
   have w985744 : g * K.w338779 ≤ K.w338779 :=
     mul_le_of_le_one_left hN.w604020.le w298011
-  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 32) (by norm_num)
+  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 30) (by norm_num)
   have w038015 := hN.w402796 zero_le_one (i := 4) (j := 60) (by norm_num)
   have w308160 := hN.w355061.ne'
   have hq4 := (hN.w108856 4).ne'
