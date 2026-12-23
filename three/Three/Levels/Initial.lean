@@ -46,7 +46,7 @@ theorem supply : Supply (frame S J t Q) := by
       exact (h.qpow (by decide)).trans (le_self_pow₀ ht (by decide))
   set s : ℝ := ∑ x, (a x : ℝ)
   have hs₀ : 0 ≤ s := Finset.sum_nonneg fun x _ => (a x).2
-  have hs : s ≤ 106*t := h.space hsum
+  have hs : s ≤ 106*t^2 := h.space hsum
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
     weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc
       (h.full hs)
@@ -88,7 +88,7 @@ theorem supply : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 52 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 48 (h.error hsum),?_⟩
   · intro hsmall
     refine ⟨row 60 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc

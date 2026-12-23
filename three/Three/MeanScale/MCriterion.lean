@@ -37,7 +37,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
 
 theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
     (hc : 536 ≤ C) (hu : C ≤ 1141) (wide : 500000*C ≤ 69*H)
-    (small : (512 * r^78)^C ≤ 2^j) (sum : j+l*78*C = H*3) (ha : 810102 ≤ H) :
+    (small : (512 * r^74)^C ≤ 2^j) (sum : j+l*74*C = H*3) (ha : 810102 ≤ H) :
     Threshold.Estimate ((2:ℝ)^(H-2)) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Rule.paper_charge
   refine Balance.sharp ?_ charge ha

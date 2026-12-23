@@ -47,8 +47,8 @@ theorem estimate : Threshold.Estimate ((2:ℝ)^7761100) := by
   exact height (r:=2147488281) (l:=474) (C:=536) (H:=7761102) (j:=1433802) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
-theorem sharp : Threshold.Estimate ((2:ℝ)^7039287) := by
-  exact heightSharp (r:=2147488281) (l:=474) (C:=536) (H:=7039289) (j:=1300875) geometry below
+theorem sharp : Threshold.Estimate ((2:ℝ)^6678380) := by
+  exact heightSharp (r:=2147488281) (l:=474) (C:=536) (H:=6678382) (j:=1234410) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms sharp

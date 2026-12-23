@@ -36,7 +36,7 @@ theorem good (hN : K.w919035) (hp : K.w007501) (hs : w554842 K dep τ)
         ((A.pl P).v885041 ((m : ℝ≥0) • R.yp))
         (fun v => Function.update v (w473205 K dep x.1 ((x.2 : ℕ) + 1))
           (v (w473205 K dep x.1 ((x.2 : ℕ) + 1)) + ((P : ℕ) : ℤ) ^ m * v (w473205 K dep x.1 x.2)))
-        (K.π / (K.Q : ℝ) ^ 20) (m * K.w717789 51))
+        (K.π / (K.Q : ℝ) ^ 20) (m * K.w717789 47))
     fun x _ => by
       by_cases hx : (x.2 : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 x.1)
       · exact w845546 K.level _ _ _ _
