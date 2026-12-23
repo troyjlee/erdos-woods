@@ -56,7 +56,7 @@ theorem local_zero {O : Order R}
   exact vanish A (O.mono t nz)
 
 theorem incompatible {W : Order R} (c : Comparison p L d E τ W φ)
-    (low : 177185/700000 ≤ d) (up : d ≤ 3/7)
+    (low : 177299/700000 ≤ d) (up : d ≤ 3/7)
     (big : 1099511627776 ≤ L) (test : LowerTest p L E τ φ)
     (grid : UpperTest p L (11*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)

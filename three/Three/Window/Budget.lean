@@ -26,12 +26,12 @@ variable {N q : ℕ}
 
 def activeHeight (a : Data N) := 100000/99999 * log a.U
 
-theorem floor_U (a : Data N) : 177185 * log N ≤ 100000 * log a.U := by
-  have low : ((177185:ℕ):ℝ) * log N ≤ 100000 * log a.U := a.lower
+theorem floor_U (a : Data N) : 177299 * log N ≤ 100000 * log a.U := by
+  have low : ((177299:ℕ):ℝ) * log N ≤ 100000 * log a.U := a.lower
   simpa only [Nat.cast_ofNat] using low
 
 theorem room (a : Data N) (hn : 2 ≤ N) :
-    177185/99999 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
+    177299/99999 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
   have hp := log_nonneg (by exact_mod_cast (show 1 ≤ N by omega) : (1:ℝ) ≤ N)
   unfold activeHeight
   constructor <;> linarith only [floor_U a,a.upper hn,hp]

@@ -8,11 +8,11 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 Use the seven nonempty subset sums of three exponents. Each occurrence
 of a denomination puts the same prime into each factor in that subset.
 The weighted mean number of occurrences is at most
-1 + (113890/1000000) * (e-1). We certify all counts by integer arithmetic.
+1 + (113319/1000000) * (e-1). We certify all counts by integer arithmetic.
 -/
 
 set_option autoImplicit false
-set_option maxRecDepth 8192
+set_option maxRecDepth 16384
 set_option maxHeartbeats 0
 namespace ErdosWoods.Three.Grouped
 open Finset
@@ -48,7 +48,7 @@ def coins : Row → Coin → ℕ := ![
     ![1,4,5,15,16,19,20],
     ![1,4,5,18,19,22,23]]
 
-def copies : Row → ℕ := ![544469,113883,158351,13015,56399,76464,37419]
+def copies : Row → ℕ := ![546726,113319,160043,35548,31046,83514,29804]
 
 theorem sum_copies : (∑ k, copies k) = 1000000 := by decide +kernel
 
@@ -95,14 +95,14 @@ private def record (k : Row) (r : ℕ) (i : Coin) :=
   (code k >>> (28*r+4*i.val)) % 16
 
 private def slope (k : Row) := 5419260 / period k
-private def extra : Row → ℕ := ![4645080,8670816,12809160,22952160,23182390,15444891,17907120]
+private def extra : Row → ℕ := ![4645080,4877334,4926600,14026320,14150290,5148297,9424800]
 
 private theorem periods :
     ∀ k, 0 < period k ∧ period k ≤ 23 ∧ slope k * period k = 5419260 := by decide +kernel
 
 private theorem table : ∀ k : Row, ∀ v : Fin 69, v.val < 3*period k →
     (∑ i, coins k i * record k v.val i) = v.val ∧
-    5419260 * (∑ i, record k v.val i) ≤ slope k * v.val + extra k := by decide +kernel
+    (2 * period k ≤ v.val → 5419260 * (∑ i, record k v.val i) ≤ slope k * v.val + extra k) := by decide +kernel
 
 private def cycles (k : Row) (e : ℕ) := e / period k - 2
 private def rem (k : Row) (e : ℕ) := e - period k * cycles k e
@@ -110,8 +110,8 @@ private def rem (k : Row) (e : ℕ) := e - period k * cycles k e
 def count (k : Row) (e : ℕ) (i : Coin) :=
   record k (rem k e) i + if i = 6 then cycles k e else 0
 
-private theorem first : ∀ e : Fin 800,
-    (∑ k, copies k * ∑ i, count k e.val i) ≤ 113890 * e.val + 886110 := by
+private theorem first : ∀ e : Fin 2900,
+    (∑ k, copies k * ∑ i, count k e.val i) ≤ 113319 * e.val + 886681 := by
   decide +kernel
 
 private theorem split (k : Row) (e : ℕ) :
@@ -124,7 +124,7 @@ private theorem split (k : Row) (e : ℕ) :
 
 private theorem correct (k : Row) (e : ℕ) :
     (∑ i, coins k i * count k e i) = e ∧
-    5419260 * (∑ i, count k e i) ≤ slope k * e + extra k := by
+    (2900 ≤ e → 5419260 * (∑ i, count k e i) ≤ slope k * e + extra k) := by
   obtain ⟨eq,lt⟩ := split k e
   have cap := (periods k).2.1
   obtain ⟨val,cost⟩ := table k ⟨rem k e,by omega⟩ lt
@@ -132,6 +132,14 @@ private theorem correct (k : Row) (e : ℕ) :
     sum_ite_eq',mem_univ,ite_true,val]
   constructor
   · exact eq
+  intro large
+  -- Only the final period is needed once two copies of the period fit.
+  have lower : 2 * period k ≤ rem k e := by
+    have a := Nat.div_add_mod e (period k)
+    unfold rem cycles
+    rw [Nat.mul_sub]
+    omega
+  specialize cost lower
   change 5419260 * (∑ i, record k (rem k e) i) ≤ slope k * rem k e + extra k at cost
   have d := congrArg (slope k * ·) eq
   rw [Nat.mul_add,← Nat.mul_assoc,(periods k).2.2] at d
@@ -141,15 +149,15 @@ theorem represent (k : Row) (e : ℕ) : (∑ i, coins k i * count k e i) = e :=
   (correct k e).1
 
 theorem total (e : ℕ) :
-    (∑ k, copies k * ∑ i, count k e i) ≤ 113890 * e + 886110 := by
-  rcases lt_or_ge e 800 with h|h
+    (∑ k, copies k * ∑ i, count k e i) ≤ 113319 * e + 886681 := by
+  rcases lt_or_ge e 2900 with h|h
   · exact first ⟨e,h⟩
-  have a := sum_le_sum (s:=univ) (fun k _ => Nat.mul_le_mul_left (copies k) (correct k e).2)
+  have a := sum_le_sum (s:=univ) (fun k _ => Nat.mul_le_mul_left (copies k) ((correct k e).2 h))
   simp only [Nat.mul_left_comm (copies _) 5419260, Nat.mul_add,
     ← Nat.mul_assoc (copies _) (slope _) e] at a
   rw [← mul_sum,sum_add_distrib,← sum_mul,
-    show (∑ k, copies k * slope k) = 611910920980 by decide +kernel,
-    show (∑ k, copies k * extra k) = 9002134540922 by decide +kernel] at a
+    show (∑ k, copies k * slope k) = 613852264576 by decide +kernel,
+    show (∑ k, copies k * extra k) = 5529517604984 by decide +kernel] at a
   omega
 
 #print axioms total

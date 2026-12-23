@@ -4,7 +4,7 @@ import Three.Threshold.Lower
 # Constants for the refined local window
 
 The same 16-coordinate polynomial and the same 997005 reciprocal
-samples work. The normalized box width is based on ε = 1/216000.
+samples work. The normalized box width is based on ε = 1/205700.
 The degree cost in the rule and the degree available to the polynomial
 differ by the recovered 24ε/25.
 -/
@@ -15,9 +15,9 @@ noncomputable section
 namespace ErdosWoods.Three.Window
 variable {L d : ℝ} {p n : ℕ}
 
-def e : ℝ := 1/216000
+def e : ℝ := 1/205700
 def price : ℝ := 4999/1481246 - 742/100*e
-def gamma : ℝ := 480673 * (395070/38500000) / 1481246 + 105/100*e
+def gamma : ℝ := 480673 * (394811/38500000) / 1481246 + 105/100*e
 def credit : ℝ := gamma + 24/25*e
 def power (L : ℝ) := ⌊L/1481246⌋₊
 
@@ -62,7 +62,7 @@ theorem ordinary (big : 1099511627776 ≤ L) (pp : 0 < p)
 
 theorem weighted (big : 1099511627776 ≤ L)
     (tiny : (n:ℝ) < (201/100*e)*L*p) :
-    ((power L * (480673*p*395070) + n*38500000 : ℕ):ℝ) < credit*L*p*38500000 := by
+    ((power L * (480673*p*394811) + n*38500000 : ℕ):ℝ) < credit*L*p*38500000 := by
   have u := mul_le_mul_of_nonneg_right (power_le big) (Nat.cast_nonneg (α:=ℝ) p)
   unfold credit gamma
   push_cast
@@ -97,7 +97,7 @@ def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) :
   ∃ A : R, φ A ≠ 0 ∧ ∀ G : R, Below E.deg ((201/100*e)*L*p) G → Admitted p L E τ (A*G)
 
 theorem lower {A : R} {τ₀ : Size R} (w : Witness p E τ₀ φ A)
-    (reprice : τ.le (480673*p*395070) A) (big : 1099511627776 ≤ L) (pp : 0 < p)
+    (reprice : τ.le (480673*p*394811) A) (big : 1099511627776 ≤ L) (pp : 0 < p)
     (dom : Dominated E.deg τ) : LowerTest p L E τ φ := by
   refine ⟨A^power L, by rw [map_pow]; exact pow_ne_zero _ w.alive,?_⟩
   rintro G ⟨n,bound,tiny⟩

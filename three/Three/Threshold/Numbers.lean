@@ -26,14 +26,14 @@ theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
 def density {N : ℕ} (a : Grouped.Data N) : ℝ := log a.U / (7 * log N)
 
 theorem density_range {N : ℕ} (a : Grouped.Data N) (hn : 2 ≤ N) :
-    177185/700000 ≤ density a ∧ density a ≤ 3/7 := by
+    177299/700000 ≤ density a ∧ density a ≤ 3/7 := by
   have hn' : (1:ℝ) < N := by exact_mod_cast (show 1 < N by omega)
   have pos := log_pos hn'
   have den : 0 < 7 * log N := by positivity
   unfold density
   constructor
   · rw [le_div_iff₀ den]
-    have t : 177185 * log N ≤ 100000 * log a.U := a.lower
+    have t : 177299 * log N ≤ 100000 * log a.U := a.lower
     linarith only [t]
   rw [div_le_iff₀ den]
   linarith only [a.upper hn]
@@ -42,7 +42,7 @@ theorem e_pos : 0 < e := by unfold e;norm_num
 
 theorem price_pos : 0 < price := by unfold price e; norm_num
 
-theorem charge_pos (low : 177185/700000 ≤ d) :
+theorem charge_pos (low : 177299/700000 ≤ d) :
     101/100*e < d*price-gamma-2*e := by
   have t := mul_le_mul_of_nonneg_right low price_pos.le
   unfold price gamma e at *
@@ -53,7 +53,7 @@ theorem charge_small (up : d ≤ 3/7) : d*price < 1 := by
   unfold price e at *
   linarith only [t]
 
-theorem charge_nonneg (low : 177185/700000 ≤ d) : 0 ≤ d*price :=
+theorem charge_nonneg (low : 177299/700000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
 theorem room : 4*allowance < 101/100*e := by
