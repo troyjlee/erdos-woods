@@ -16,8 +16,8 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 open w816080 in
-private theorem prime_supply {n : ℕ} {y t : ℝ} (ht : 501 ≤ t) (hty : t^38 ≤ y) (hy : 501 ^ 2 ≤ y) (hn : y ^ 10 ≤ 2 * n) :
-    2 * t^18 * y ^ 9 ≤ (w440245 n).card := by
+private theorem prime_supply {n : ℕ} {y t : ℝ} (ht : 501 ≤ t) (hty : t^74 ≤ y) (hy : 501 ^ 2 ≤ y) (hn : y ^ 10 ≤ 2 * n) :
+    2 * t^36 * y ^ 9 ≤ (w440245 n).card := by
   have hy0 : 0 ≤ y := le_trans (by positivity) hy
   obtain ⟨u, hu0, hu⟩ : ∃ u : ℝ, 0 ≤ u ∧ u ^ 20 = 2 * n :=
     ⟨(2 * n : ℝ) ^ ((20 : ℕ) : ℝ)⁻¹, by positivity, Real.rpow_inv_natCast_pow (by positivity) (by norm_num)⟩
@@ -41,27 +41,27 @@ private theorem prime_supply {n : ℕ} {y t : ℝ} (ht : 501 ≤ t) (hty : t^38 
   by_contra hlt
   have ht0 : 0 < t := by linarith only [ht]
   have ht1 : 1 ≤ t := by linarith only [ht]
-  have ht18 : 1 ≤ t^18 := one_le_pow₀ ht1
-  have ht19 : t^19 ≤ u := le_of_pow_le_pow_left₀ (n := 2) (by decide) hu0
+  have ht18 : 1 ≤ t^36 := one_le_pow₀ ht1
+  have ht19 : t^37 ≤ u := le_of_pow_le_pow_left₀ (n := 2) (by decide) hu0
     (by rw [←pow_mul];exact hty.trans w003997)
-  have hk : ((w440245 n).card : ℝ) ≤ 2 * t^18 * u ^ 18 :=
+  have hk : ((w440245 n).card : ℝ) ≤ 2 * t^36 * u ^ 18 :=
     (not_le.1 hlt).le.trans (mul_le_mul_of_nonneg_left
       ((pow_le_pow_left₀ hy0 w003997 9).trans_eq (by ring)) (by positivity))
   have w643135 : 1 ≤ u ^ 18 := one_le_pow₀ w313712
-  have w137697 : (n : ℝ) / 3 ≤ 4 * t^18 * u ^ 18 * (20 * u) :=
+  have w137697 : (n : ℝ) / 3 ≤ 4 * t^36 * u ^ 18 * (20 * u) :=
     (w028920 w520164).trans (mul_le_mul
       (by linarith only [w643135,hk,w977415,mul_le_mul_of_nonneg_right ht18 (pow_nonneg hu0 18)]) w463900 w823810 (by positivity))
   have hu19 : 0 < u ^ 19 := by positivity
-  have mul : u ^ 19 * u ≤ u ^ 19 * (480 * t^18) := by
+  have mul : u ^ 19 * u ≤ u ^ 19 * (480 * t^36) := by
     linarith only [hu,w137697]
   have := le_of_mul_le_mul_left mul hu19
-  linarith only [this,ht19,mul_le_mul_of_nonneg_right ht (pow_nonneg ht0.le 18), ht18]
+  linarith only [this,ht19,mul_le_mul_of_nonneg_right ht (pow_nonneg ht0.le 36), ht18]
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem double_primes {C₀ : ℕ} (hp : 10 ≤ C₀) : 2 * v594492 s^18 * s.J ^ 9 ≤ w716020 C₀ s.J := by
+theorem double_primes {C₀ : ℕ} (hp : 10 ≤ C₀) : 2 * v594492 s^36 * s.J ^ 9 ≤ w716020 C₀ s.J := by
   have w513829 : (501:ℝ)^2 ≤ s.J := by linarith only [h.tl, h.lJ, h.big]
   have h1 : 1 ≤ s.J := le_trans (by norm_num) w513829
   have hx : 1 ≤ s.J ^ C₀ := one_le_pow₀ h1
@@ -77,11 +77,11 @@ theorem double_primes {C₀ : ℕ} (hp : 10 ≤ C₀) : 2 * v594492 s^18 * s.J ^
     linarith
   have w103511 : s.J ^ 10 ≤ 2 * m := by linarith [pow_le_pow_right₀ h1 hp]
   exact (prime_supply (t := v594492 s) (by linarith only [h.big])
-    ((pow_le_pow_right₀ h.one (show 38 ≤ 151 by decide)).trans h.size.height) w513829 w103511).trans (by exact_mod_cast Finset.card_le_card hsub)
+    ((pow_le_pow_right₀ h.one (show 74 ≤ 149 by decide)).trans h.size.height) w513829 w103511).trans (by exact_mod_cast Finset.card_le_card hsub)
 
 theorem primes {C₀ : ℕ} (hp : 10 ≤ C₀) : s.J ^ 9 ≤ w716020 C₀ s.J := by
   refine le_trans ?_ (h.double_primes hp)
-  exact le_mul_of_one_le_left (pow_nonneg h.size.Jpos.le _) (by linarith only [one_le_pow₀ (n:=18) h.one])
+  exact le_mul_of_one_le_left (pow_nonneg h.size.Jpos.le _) (by linarith only [one_le_pow₀ (n:=36) h.one])
 
 theorem prime_pos : 0 < w716020 10 s.J := by
   exact_mod_cast (pow_pos (show 0 < s.J by linarith only [h.large]) 9).trans_le
@@ -95,29 +95,29 @@ theorem signed {a b c k : ℕ}
   have lp := h.positive
   have jp : 0 < s.J := by linarith only [h.large]
   have tp := h.pos
-  have mass : s.lam ^ (a + b + c) ≤ v594492 s^18 * s.J ^ (9 - k) := by
+  have mass : s.lam ^ (a + b + c) ≤ v594492 s^36 * s.J ^ (9 - k) := by
     obtain ⟨n,hn,u,j⟩ := h.band
     calc
       _ ≤ (v594492 s ^ n) ^ (a + b + c) := pow_le_pow_left₀ lp.le u _
       _ ≤ v594492 s ^ ((3*n) * (9-k)) := by
         rw [←pow_mul]
         exact pow_le_pow_right₀ h.one (room n hn)
-      _ ≤ v594492 s ^ 18 * (v594492 s ^ (3*n-2)) ^ (9-k) := by
+      _ ≤ v594492 s ^ 36 * (v594492 s ^ (3*n-4)) ^ (9-k) := by
         rw [←pow_mul, ←pow_add]
         exact pow_le_pow_right₀ h.one (by
-          have : 2 * (9-k) ≤ 18 := by omega
-          nlinarith [(show 3*n ≤ (3*n-2)+2 by omega),Nat.mul_le_mul_right (9-k)
-            (show 3*n ≤ (3*n-2)+2 by omega)])
+          have : 4 * (9-k) ≤ 36 := by omega
+          nlinarith [(show 3*n ≤ (3*n-4)+4 by omega),Nat.mul_le_mul_right (9-k)
+            (show 3*n ≤ (3*n-4)+4 by omega)])
       _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) j _) (by positivity)
   refine (w953472.w215697 (ε := s.w109547 a) f h0 (h.tiny (b + c)) sum ?_).mono le_rfl
     fun p hp => ?_
   · calc
-      2 * s.J ^ k ≤ s.w109547 a * s.w109547 (b + c) * (2 * v594492 s^18 * s.J ^ 9) := by
+      2 * s.J ^ k ≤ s.w109547 a * s.w109547 (b + c) * (2 * v594492 s^36 * s.J ^ 9) := by
         rw [Sc.w109547, Sc.w109547, inv_pow, inv_pow, ←mul_inv, inv_mul_eq_div,
           le_div_iff₀ (by positivity)]
         calc
           _ = 2 * s.lam ^ (a + b + c) * s.J ^ k := by ring
-          _ ≤ 2 * (v594492 s^18 * s.J ^ (9 - k)) * s.J ^ k := by gcongr
+          _ ≤ 2 * (v594492 s^36 * s.J ^ (9 - k)) * s.J ^ k := by gcongr
           _ = _ := by rw [mul_assoc (2:ℝ),mul_assoc, ←pow_add, Nat.sub_add_cancel (by omega : k ≤ 9), ←mul_assoc]
       _ ≤ _ := mul_le_mul_of_nonneg_left (h.double_primes le_rfl) (mul_nonneg (h.tiny _).le (h.tiny _).le)
   · calc

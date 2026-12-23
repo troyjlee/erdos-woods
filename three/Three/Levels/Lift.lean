@@ -46,20 +46,22 @@ theorem absorb {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (2 * b + 18) ≤
 
 theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 100 ≤ t) (_hb : 20 ≤ b) (w513829 : 20 ≤ J) (w333658 : 0 ≤ z)
     (hz : z ≤ 2 * J) (w336326 : 0 ≤ κ) (hκ : κ ≤ 2 * t ^ 2 * t ^ (2 * b)) (hx0 : 0 ≤ x) (hx : x + 1 ≤ t)
-    (hc0 : c₀ ≤ t ^ 2) (w357838 : t ^ 5 * t ^ C ≤ t ^ b * J) (hpb : t ^ (2 * b + 18) ≤ J) :
-    (1 + 100 / t) * (x + 1) * κ * z + 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤ J ^ 2 := by
+    (hc0 : c₀ ≤ t ^ 2) (w357838 : t ^ 4 * t ^ C ≤ t ^ b * J) (hpb : t ^ (2 * b + 18) ≤ J) :
+    (1 + 100 / t) * (x + 1) * κ * z + 2 * t ^ 2 * (t ^ b * t ^ C / 4 + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤ J ^ 2 := by
   have h3 : 100 / t ≤ 1 := (div_le_one (by linarith)).mpr ht
   have e1 : (1 + 100 / t) * (x + 1) ≤ 2 * t :=
     mul_le_mul (by linarith) hx (by positivity) (by norm_num)
   have e2 := mul_le_mul e1 hκ w336326 (by positivity)
   have w694113 := mul_le_mul e2 hz w333658 (by positivity)
-  have w033666 : t ^ b * t ^ C ≤ t ^ (2*b) * J := by
+  have w033666 : t ^ b * t ^ C / 4 ≤ t ^ (2*b) * J := by
     have hv : t ^ C ≤ t ^ b * J :=
       (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by linarith : 1 ≤ t))).trans w357838
+    refine le_trans (show t ^ b * t ^ C / 4 ≤ t ^ b * t ^ C by
+      linarith only [show 0 ≤ t ^ b * t ^ C by positivity]) ?_
     exact (mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ t^b)).trans_eq (by ring)
   have w574061 : 2 * c₀ * (t ^ (b + 5)) ^ 2 ≤ 2 * t ^ 2 * (t ^ (b + 5)) ^ 2 :=
     mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
-  have w727708 : 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤
+  have w727708 : 2 * t ^ 2 * (t ^ b * t ^ C / 4 + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤
       2 * t ^ 2 * (t ^ (2*b) * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) :=
     mul_le_mul_of_nonneg_left (add_le_add w033666 w574061) (by positivity)
   have w674330 : 2 * t * (2 * t ^ 2 * t ^ (2 * b)) * (2 * J) = 8 * t ^ (2 * b + 3) * J := by ring

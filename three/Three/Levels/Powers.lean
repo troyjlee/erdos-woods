@@ -75,7 +75,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 151*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 150*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -122,18 +122,18 @@ theorem pow_root {r : ℕ} (hr : r ≤ 7) : t^r ≤ J^(1/20:ℝ) :=
 theorem lam_rpow : (S.lam:ℝ) ≤ J^(7/20:ℝ) :=
   h.lam_upper.trans h.rank
 
-theorem lam2 : (S.lam:ℝ)^2*t^3 ≤ J^(14/20:ℝ) := by
+theorem lam2 : (S.lam:ℝ)^2*(1000*t^2) ≤ J^(14/20:ℝ) := by
   have ht := h.ht.pos
   have hl : (S.lam:ℝ) ≤ 2 * t^51 := by
     rw [h.num.lam]
     linarith only [Nat.ceil_lt_add_one (show 0 ≤ t^51 by positivity),one_le_pow₀ (n:=51) h.ht.one]
-  refine le_trans (show (S.lam:ℝ)^2*t^3 ≤ 4 * t^105 by
-    refine le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (S.lam.2) hl 2) (pow_nonneg ht.le _)) ?_
+  refine le_trans (show (S.lam:ℝ)^2*(1000*t^2) ≤ 4000 * t^104 by
+    refine le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (S.lam.2) hl 2) (by positivity)) ?_
     exact le_of_eq (by ring)) ?_
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
       show (14/20:ℝ)*(20:ℕ) = (↑(14:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
-  have h4 : (4:ℝ)^20 ≤ t := (by norm_num : (4:ℝ)^20 ≤ 10^100).trans h.ht.huge
+  have h4 : (4000:ℝ)^20 ≤ t := (by norm_num : (4000:ℝ)^20 ≤ 10^100).trans h.ht.huge
   refine le_trans (mul_le_mul_of_nonneg_right h4 (by positivity)) ?_
   refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 14)
   rw [← pow_succ', ←pow_mul]

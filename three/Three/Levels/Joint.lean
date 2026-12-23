@@ -17,7 +17,7 @@ variable {A : v746865} (d : v622112 A) {n : ℕ} {J t : ℝ} {Λ : Finset ℝ} (
 open Classical in
 def OneLift (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ) (y : A.M.F) (w757149 : Finset ℕ) : Prop :=
   A.w152852 y ∧ y.v463997 = 0 ∧ y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C ∧
+    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C / 4 ∧
     (w757149.card : ℝ) ≤ t⁻¹ ^ 5 * w473136 J ∧
     ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →
       v973332.w662836 (Setoid.ker E) I → v973332.w662836 (Setoid.ker L) I → w080701.w631387 I (fun ω => E ω ≠ L ω) ≤ J⁻¹ ^ 4 →
@@ -38,7 +38,7 @@ structure JointBounds (c : ℝ) (b C : ℕ) (J t κ : ℝ) (ζ : ∀ P : Nat.Pri
   w354834 : ∀ P, 0 ≤ err P
   height : ∀ T : Finset Nat.Primes, d.D y + ∑ P ∈ T, err P * Real.log P ≤
     (1 + 100 / t) * (j + 1) * κ * z +
-      2 * t ^ 2 * (t ^ b * t ^ C + 2 * c * (t ^ (b + 5)) ^ 2)
+      2 * t ^ 2 * (t ^ b * t ^ C / 4 + 2 * c * (t ^ (b + 5)) ^ 2)
   w057403 : (w757149.card : ℝ) ≤ 2 * t⁻¹ ^ 3 * w473136 J
   red : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 → P.1 ∉ w757149 →
     ∀ E : Unit → w131897 → ZMod ((P : ℕ) ^ n), (w369767 fun ω α => E α ω) →
@@ -100,7 +100,7 @@ theorem TightLevel.combine {c : ℝ} (hA : d.w339979 c) {b : ℕ} {ζ} (h : Tigh
     linarith [Finset.abs_sum_le_sum_abs (fun l => (y₁ l).v463997) Finset.univ, w982453 zero_le_two one]
   ·
     have one : ∀ l : Λ, d.D (y₁ l) - (1 + 100 / t) * (j + 1) * (w080701.lo (v066965 t) l ^ 2 * w080701.v489123 (v066965 t)) * z ≤
-        t ^ b * t ^ C := fun l => by
+        t ^ b * t ^ C / 4 := fun l => by
       linarith [ht₁ l, mul_le_mul_of_nonneg_left (lift l).2.2.2.2.1 (hΛ l l.2).1,
         mul_le_mul_of_nonneg_right (hΛ l l.2).2 (pow_pos t₀ C).le]
     have all := w982453 (by positivity) one

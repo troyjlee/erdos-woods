@@ -39,30 +39,30 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   have ht : 2 ≤ s.lam * mesh s := by nlinarith only [hl,ll]
   have t := hs.pos
   have j := hs.size.Jpos
-  have tj : 2*v594492 s^4 ≤ s.J := (hs.absorb hs.ord (by decide)).trans hs.lJ
-  have tj' : 2*v594492 s^2 ≤ s.J :=
-    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (show 2 ≤ 4 by decide)) (by norm_num)).trans tj
+  have tj : 2*v594492 s^8 ≤ s.J := (hs.absorb hs.ord (by decide)).trans hs.lJ
+  have tj' : 2*v594492 s^4 ≤ s.J :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (show 4 ≤ 8 by decide)) (by norm_num)).trans tj
   have hx : 2*s.J⁻¹ ≤ 1 := by rw [←div_eq_mul_inv,div_le_one j]; exact hs.large
   have hJ : 0 ≤ s.J⁻¹ := by positivity
   have hH := v724198.w882061 (q := 2 * s.J⁻¹ ^ 3) (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])
-  have hsq : √(2 * s.J⁻¹ ^ 3) ≤ (s.J * v594492 s ^ 2)⁻¹ := by
+  have hsq : √(2 * s.J⁻¹ ^ 3) ≤ (s.J * v594492 s ^ 4)⁻¹ := by
     rw [Real.sqrt_le_iff]
     refine ⟨by positivity, ?_⟩
     field_simp
     exact tj
-  have hs' : 2 * s.J⁻¹ ^ 3 * s.J ≤ (s.J * v594492 s ^ 2)⁻¹ := by
+  have hs' : 2 * s.J⁻¹ ^ 3 * s.J ≤ (s.J * v594492 s ^ 4)⁻¹ := by
     field_simp
     exact tj'
-  have hy : Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J ≤ 3 * (s.J * v594492 s ^ 2)⁻¹ :=
+  have hy : Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J ≤ 3 * (s.J * v594492 s ^ 4)⁻¹ :=
     by linarith only [hH,hsq,hs']
   have hy0 : 0 ≤ Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J :=
     add_nonneg (Real.binEntropy_nonneg (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])) (by positivity)
-  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J * v594492 s^2 := by
+  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J * v594492 s^4 := by
     rw [mul_pow]
     exact le_trans (by
       convert mul_le_mul_of_nonneg_left hs.mesh_capacity (sq_nonneg s.lam) using 1 <;> ring)
       hs.cube
-  have fit : 768 * (s.lam * mesh s)^2 * (s.J * v594492 s ^ 2)⁻¹ ≤ 1 := by
+  have fit : 768 * (s.lam * mesh s)^2 * (s.J * v594492 s ^ 4)⁻¹ ≤ 1 := by
     rw [←div_eq_mul_inv,div_le_one (by positivity)]
     exact hb
   rw [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le]

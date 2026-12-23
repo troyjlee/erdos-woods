@@ -39,9 +39,25 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     ⟨b,C,c₀,J,t,hc,hs,ζ,ζ',hζ,hζ'⟩ 𝔖 h𝔖 card
   exact ⟨S,num,sizes,hc₀⟩
 
-private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb : 5 ≤ b) :
-    t ^ 5 * t ^ C ≤ t ^ b * J :=
+private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb : 4 ≤ b) :
+    t ^ 4 * t ^ C ≤ t ^ b * J :=
   mul_le_mul (pow_le_pow_right₀ h.one hb) h.height (pow_nonneg h.pos.le _) (pow_nonneg h.pos.le _)
+
+theorem scalesLyric (hs : Residue.Lyric J t) : Scales 2 51 197 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, ?_,
+    (pow_le_pow_right₀ hs.one (by decide : 2*51+18 ≤ 150)).trans hs.height⟩
+  · push_cast
+    exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+  · calc
+      _ = t ^ 51 * t ^ 150 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
+
+theorem levelsLyric (hc : d.w339979 2000) (hs : Residue.Lyric J t) (hr : Residue.ResultLevel d 51 197 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, Budget S 51 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesLyric hs) hr 𝔖 h𝔖 (by simpa using card)
 
 theorem scalesJade (hs : Residue.Jade J t) : Scales 2 51 197 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
@@ -50,7 +66,8 @@ theorem scalesJade (hs : Residue.Jade J t) : Scales 2 51 197 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 51 * t ^ 151 := by ring
+      _ = t ^ 51 * t ^ 150 := by ring
+      _ ≤ t ^ 51 * t ^ 151 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (by decide)) (pow_nonneg hs.pos.le _)
       _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
 
 theorem levelsJade (hc : d.w339979 2000) (hs : Residue.Jade J t) (hr : Residue.ResultLevel d 51 197 J t)
@@ -66,7 +83,8 @@ theorem scalesIris (hs : Residue.Iris J t) : Scales 2 51 199 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 51 * t ^ 153 := by ring
+      _ = t ^ 51 * t ^ 152 := by ring
+      _ ≤ t ^ 51 * t ^ 153 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (by decide)) (pow_nonneg hs.pos.le _)
       _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
 
 theorem levelsIris (hc : d.w339979 2000) (hs : Residue.Iris J t) (hr : Residue.ResultLevel d 51 199 J t)
@@ -82,7 +100,8 @@ theorem scalesHarp (hs : Residue.Harp J t) : Scales 2 51 201 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 51 * t ^ 155 := by ring
+      _ = t ^ 51 * t ^ 154 := by ring
+      _ ≤ t ^ 51 * t ^ 155 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (by decide)) (pow_nonneg hs.pos.le _)
       _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
 
 theorem levelsHarp (hc : d.w339979 2000) (hs : Residue.Harp J t) (hr : Residue.ResultLevel d 51 201 J t)
@@ -98,7 +117,8 @@ theorem scalesGale (hs : Residue.Gale J t) : Scales 2 53 216 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 53 * t ^ 168 := by ring
+      _ = t ^ 53 * t ^ 167 := by ring
+      _ ≤ t ^ 53 * t ^ 168 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (by decide)) (pow_nonneg hs.pos.le _)
       _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
 
 theorem levelsGale (hc : d.w339979 2000) (hs : Residue.Gale J t) (hr : Residue.ResultLevel d 53 216 J t)
@@ -123,7 +143,8 @@ theorem scalesEcho (hs : Residue.Echo J t) : Scales 2 53 248 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 53 * t ^ 200 := by ring
+      _ = t ^ 53 * t ^ 199 := by ring
+      _ ≤ t ^ 53 * t ^ 200 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (by decide)) (pow_nonneg hs.pos.le _)
       _ ≤ _ := mul_le_mul_of_nonneg_left ((pow_le_pow_right₀ hs.one (by decide : 200 ≤ 215)).trans hs.height) (pow_nonneg hs.pos.le _)
 
 theorem levelsEcho (hc : d.w339979 2000) (hs : Residue.Echo J t) (hr : Residue.ResultLevel d 53 248 J t)
@@ -248,5 +269,7 @@ theorem levels (hc : d.w339979 2000) (hs : Residue.Sizes J t) (hr : Residue.Resu
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
     ∃ S : w403962.w361980 d 2, Budget S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scales hs) hr 𝔖 h𝔖 (by simpa using card)
+
+#print axioms levelsLyric
 
 end ErdosWoods.Three.Levels

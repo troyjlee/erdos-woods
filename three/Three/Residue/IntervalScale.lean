@@ -106,21 +106,22 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+44) := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+44) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
-  have b : (8*10^172)*cycles s^(j+47) ≤ v594492 s :=
+  rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
+  have b : (32*10^172)*cycles s^(j+47) ≤ v594492 s :=
     h.poly (by norm_num) (by omega)
   unfold reserve narrow
   calc
-    _ = ((8*10^172)*cycles s^(j+47)) * (s.lam ^ 3 * v594492 s ^ 43) := by rw [pow_add]; ring
+    _ = ((32*10^172)*cycles s^(j+47)) * (s.lam ^ 3 * v594492 s ^ 43) := by rw [pow_add]; ring
     _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 43) := by gcongr
     _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
     2 * cycles s ^ j * reserve s ≤ s.lam * s.J := by
-  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 4 ≠ 0))
+  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 2 ≠ 0))
   convert h.coverage c using 1
   unfold reserve
   ring

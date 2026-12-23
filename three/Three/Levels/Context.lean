@@ -28,8 +28,8 @@ structure Scales (n b C : ℕ) (c₀ J t : ℝ) : Prop where
   w376248 : 20 ≤ b
   w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 100 ≤ t ∧ c₀ ≤ t ^ 2
   /-- A unit interpolation cost is charged with one factor of the
-  coefficient. The target height carries two, yielding the gain b−5. -/
-  allowance : t ^ 5 * t ^ C ≤ t ^ b * J
+  coefficient. The target height carries two, yielding the gain b−4. -/
+  allowance : t ^ 4 * t ^ C ≤ t ^ b * J
   w845750 : t ^ (2 * b + 18) ≤ J
 
 structure Lift {A : v746865} (d : v622112 A) (n : ℕ) where
@@ -61,7 +61,7 @@ namespace Lift
 variable {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n)
 def w690414 : ℕ := ⌊W.t ^ (W.b + 5)⌋₊
 def w676101 : ℝ := 100 / W.t
-def w513643 : ℝ := 2 * W.t ^ 2 * (W.t ^ (W.b + W.C) + 2 * W.c₀ * W.t ^ (2 * W.b + 10))
+def w513643 : ℝ := 2 * W.t ^ 2 * (W.t ^ (W.b + W.C) / 4 + 2 * W.c₀ * W.t ^ (2 * W.b + 10))
 def w302694 : ℝ := 2 * W.t ^ 2 * (3 + 2 * W.t ^ (W.b - 5))
 def w721885 : ℝ := √(2 * n) * v066965 W.t * (w682037 W.b W.t : ℝ)
 def w832852 (k : ℕ) (s : ℝ) : ℝ := v066965 W.t * (n * w927159 W.t W.Λ) +
