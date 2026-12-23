@@ -36,7 +36,7 @@ theorem main_count : w756867 main = nodeCount+2 := by
 
 def capacity : ℕ := (5*16+2)*(2*nodeCount+11)
 
-theorem capacity_small : capacity < 2^241 := by decide +kernel
+theorem capacity_small : capacity < 2^231 := by decide +kernel
 
 theorem main_small : w756867 main ≤ scale := by
   rw [main_count]
