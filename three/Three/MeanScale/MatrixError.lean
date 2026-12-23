@@ -28,47 +28,49 @@ open private w770684 from P.M86149
 
 theorem matrix_sum (h : K.w919035) (k w733626 ny : ℝ) (hk₁ : 2 * width K ≤ k)
     (hk₂ : k ≤ 3 * width K) (hnx : w733626 ≤ K.Q * K.w014017) (hny : ny ≤ w733626 + k) :
-    K.w717789 10 * ny +
-        (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k * radius K.Q + K.level.w675907)
+    K.tight 10 * ny +
+        K.normRate * K.w014017 * (K.w717789 33 + k * radius K.Q + K.level.w675907)
             +
-        K.w717789 40 + 2 * K.w717789 9 * K.w014017 + k ^ 2 / 2 +
-        K.w717789 10 * (2 * w733626 + k) + 1 / (K.Q : ℝ) ^ 60 ≤
+        K.w717789 40 + 2 * K.tight 9 * K.w014017 + k ^ 2 / 2 +
+        K.tight 10 * (2 * w733626 + k) + 1 / (K.Q:ℝ)^60 ≤
       7 * (k * width K) := by
   have w378092 := h.w355061
   have hk₀ : 0 ≤ k := by linarith only [pos h,hk₁]
-  have e₁ : (K.Q : ℝ) ^ 6 * K.w717789 33 = K.w717789 27 := h.w257874 rfl
-  have e₂ : (K.Q : ℝ)^6 * K.w014017 * (k * radius K.Q) = k * (2*width K) := by
+  have e₁ : K.normRate * K.w717789 33 ≤ K.w717789 27 :=
+    (mul_le_mul_of_nonneg_right h.rate_le (h.w978070 33).le).trans_eq (h.w257874 rfl)
+  have f₁ := mul_le_mul_of_nonneg_left e₁ h.w355061.le
+  have e₂ : K.normRate * K.w014017 * (k * radius K.Q) = k * (2*width K) := by
     rw [←radius_prod h];ring
   have e₄ : K.w014017 * K.level.w675907 ≤ K.w717789 33 := by
     refine le_trans ?_ (h.w216088 (by decide : 33 ≤ 60))
     rw [w444176.w057680, ← mul_one_div]
     exact mul_le_mul_of_nonneg_left h.trace.1 w378092.le
-  have f₂ := mul_le_mul_of_nonneg_left e₄ (h.w108856 6).le
-  have f₄ : (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k * radius K.Q +
+  have f₂ := mul_le_mul_of_nonneg_left e₄ h.rate_pos.le
+  have f₄ : K.normRate * K.w014017 * (K.w717789 33 + k * radius K.Q +
       K.level.w675907) =
-      K.w014017 * ((K.Q : ℝ) ^ 6 * K.w717789 33) +
-        (K.Q : ℝ) ^ 6 * K.w014017 * (k * radius K.Q) +
-        (K.Q : ℝ) ^ 6 * (K.w014017 * K.level.w675907) := by ring
-  have w475674 := (h.w978070 10).le
+      K.w014017 * (K.normRate * K.w717789 33) +
+        K.normRate * K.w014017 * (k * radius K.Q) +
+        K.normRate * (K.w014017 * K.level.w675907) := by ring
+  have w475674 := (h.tight_pos 10).le
   have a₁ := mul_le_mul_of_nonneg_left hny w475674
   have a₂ := mul_le_mul_of_nonneg_left hnx w475674
-  have a₃ : K.w717789 10 * (K.Q * K.w014017) = K.w717789 9 * K.w014017 := by
-    rw [← h.w716782 9]; ring
+  have a₃ : K.tight 10 * (K.Q * K.w014017) = K.tight 9 * K.w014017 := by
+    rw [← h.tight_step 9]; ring
   have a₄ := mul_le_mul_of_nonneg_left hk₂ hk₀
-  have b₁ : 1 / (K.Q : ℝ) ^ 60 ≤ K.w717789 60 := by
+  have b₁ : 1 / (K.Q:ℝ)^60 ≤ K.w717789 60 := by
     rw [w444176.w057680]; gcongr; exact h.w416030
-  have c₂ := mul_le_mul_of_nonneg_left ((h.w057182 (show 5 < 10 by decide)).trans
+  have c₂ := mul_le_mul_of_nonneg_left (((mul_le_mul_of_nonneg_left (h.tight_le 10) (by norm_num : (0:ℝ) ≤ 100)).trans (h.w057182 (show 5 < 10 by decide))).trans
     (larger h)) hk₀
-  have c₄ := mul_le_mul_of_nonneg_left (h.w057182 (by decide : 9 < 27)) w378092.le
-  have c₅ := h.w057182 (show 9 < 40 by decide)
-  have c₆ := h.w057182 (show 9 < 27 by decide)
-  have c₇ := h.w057182 (show 9 < 60 by decide)
-  have c₈ : K.w717789 9 ≤ K.w014017 * K.w717789 9 :=
-    le_mul_of_one_le_left (h.w978070 9).le h.w416030
+  have c₄ := mul_le_mul_of_nonneg_left (h.tight_room (by decide : 9 < 27)) w378092.le
+  have c₅ := h.tight_room (show 9 < 40 by decide)
+  have c₆ := h.tight_room (show 9 < 27 by decide)
+  have c₇ := h.tight_room (show 9 < 60 by decide)
+  have c₈ : K.tight 9 ≤ K.w014017 * K.tight 9 :=
+    le_mul_of_one_le_left (h.tight_pos 9).le h.w416030
   have p₁ := square K
   have p₂ := mul_le_mul_of_nonneg_right hk₁ (pos h).le
-  have p₃ : 0 ≤ K.w014017 * K.w717789 9 := mul_nonneg w378092.le (h.w978070 9).le
-  rw [f₄, e₁, e₂]
+  have p₃ : 0 ≤ K.w014017 * K.tight 9 := mul_nonneg w378092.le (h.tight_pos 9).le
+  rw [f₄, e₂]
   linarith
 
 theorem matrix (h : K.w919035) (hs : w554842 K dep τ) (ω : ι → ℝ≥0)
@@ -110,9 +112,9 @@ theorem matrix (h : K.w919035) (hs : w554842 K dep τ) (ω : ι → ℝ≥0)
     w615223.trans ((Nat.le_mul_of_pos_left _ (h.w037240 60)).trans h.low.1)
   have w108786 := w081626 d K.level.w872210.box K.level.w366885 w942730 hfin w800715.2.1
       w600426 a.w907786 hp
-    h.w705503.le (h.w978070 10).le hdist (hb y) htop w252782
+    h.w705503.le (h.tight_pos 10).le hdist (hb y) htop w252782
   have hC : K.level.w888671 * (K.level.w128037 : ℝ) * Real.log (2 * K.level.w128037) ≤
-      K.J * (1 / (K.Q : ℝ) ^ 60) := by
+      K.J * (1 / (K.Q:ℝ)^60) := by
     have hR : (1 : ℝ) ≤ K.level.w128037 := by exact_mod_cast K.level.w366885
     have w463900 : Real.log (2 * K.level.w128037) ≤ 2 * K.level.w128037 :=
       (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
@@ -120,7 +122,7 @@ theorem matrix (h : K.w919035) (hs : w554842 K dep τ) (ω : ι → ℝ≥0)
         ≤ K.level.w888671 * K.level.w128037 * (2 * K.level.w128037) :=
           mul_le_mul_of_nonneg_left w463900 (mul_nonneg K.level.w872210.nonneg (by linarith))
       _ = 2 * K.level.w888671 * (K.level.w128037 : ℝ) ^ 2 := by ring
-      _ ≤ K.J / (K.Q : ℝ) ^ 60 := h.w194281
+      _ ≤ K.J / (K.Q:ℝ)^60 := h.w194281
       _ = _ := by ring
   have hs := mul_le_mul_of_nonneg_left (matrix_sum h k _ _ hk₁ hk₂ hnx
     (w770684 y T k)) h.w705503.le

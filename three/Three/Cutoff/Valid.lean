@@ -26,7 +26,7 @@ open private w029171 w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
+theorem valid (hlarge : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
     (frame S J t Q).w919035 := by
   have w574991 := h.huge
   have w605702 := h.lam
@@ -82,7 +82,8 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.
     exact (tuck (by decide)).trans (le_self_pow₀ hw1 (by norm_num))
   refine
     { w118401 := h.hQ
-      largeQ := hlarge
+      largeQ := le_trans (by decide) hlarge
+      savingQ := hlarge
       short := le_rfl
       w054410 := by decide
       w804391 := le_trans (by decide) h.hQ

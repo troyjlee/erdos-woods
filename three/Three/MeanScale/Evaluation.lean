@@ -27,15 +27,15 @@ variable (V : a.v295377)
 
 open private w824376 from P.M86149
 
-def radius (q : ℕ) : ℝ := 2 * unitError q / (q:ℝ)^6
+def radius (q : ℕ) : ℝ := 2 * (1 / ((q:ℝ)^4 * Real.sqrt q)) / (q:ℝ)^6
 
 theorem radius_pos (h : K.w919035) : 0 < radius K.Q :=
-  div_pos (mul_pos (by norm_num) (rate_pos h)) (h.w108856 _)
+  by have := h.w955518; unfold radius; positivity
 
 theorem radius_prod (h : K.w919035) :
-    (K.Q:ℝ)^6 * K.w014017 * radius K.Q = 2*width K := by
+    K.normRate * K.w014017 * radius K.Q = 2*width K := by
   have := h.w955518
-  rw [radius,width];field_simp
+  rw [radius,width,unitError,w444176.normRate];field_simp
 
 theorem row_bound (h : K.w919035) {w : ℝ} (hw : w ≤ K.Q) :
     w * (1 / (K.Q:ℝ)^22 + 1 / (K.Q:ℝ)^60) ≤ (radius K.Q)^2 := by
@@ -43,7 +43,7 @@ theorem row_bound (h : K.w919035) {w : ℝ} (hw : w ≤ K.Q) :
   have p : 1 / (K.Q:ℝ)^60 ≤ 1 / (K.Q:ℝ)^22 :=
     one_div_le_one_div_of_le (h.w108856 _) (h.w360916 (by decide))
   have sq : (radius K.Q)^2 = 4 / (K.Q:ℝ)^21 := by
-    rw [radius,unitError,div_pow,mul_pow,div_pow,mul_pow,Real.sq_sqrt q.le]
+    rw [radius,div_pow,mul_pow,div_pow,mul_pow,Real.sq_sqrt q.le]
     field_simp
     ring
   rw [sq]

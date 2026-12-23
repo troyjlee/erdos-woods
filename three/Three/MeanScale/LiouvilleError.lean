@@ -68,7 +68,8 @@ theorem liouville (fine : Accurate V) (h : K.w919035) (hs : w554842 K dep τ) (z
     have hp := (w620020.w805959.w502595 A d a.q p w680294).1 U 1
     simp only [w620020.w680012, one_smul, NNReal.coe_one, one_mul] at hΛ hp
     have hn := mul_le_mul_of_nonneg_left (w209821 A a.q U)
-      (mul_nonneg (h.w978070 10).le w513829)
+      (mul_nonneg (h.tight_pos 10).le w513829)
+    have relax := mul_le_mul_of_nonneg_right (h.tight_le 10) w513829
     linarith
   have w974735 : ∀ U, U = S ⊔ T ∨ U = S ⊓ T →
       w620020.w653858 d a.q p U ≤ K.J * w530770 (w560912.v777704 U).w219048 y.w219048 + 7 * width K * K.J := by

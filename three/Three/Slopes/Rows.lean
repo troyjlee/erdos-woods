@@ -40,7 +40,7 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
     refine v288354.w348231 w464206 K.level a.frame y _ _ _ _ _ _ (w305054 1)
       (by norm_num) (by linarith [h.w987722.1]) ?_
     exact mul_le_mul_of_nonneg_right (h.w360916 (by norm_num)) h.w837146
-  have htop := a.top _ _ (hy.smul h g⁻¹) (by positivity) w800729
+  have htop := a.topOld h _ _ (hy.smul h g⁻¹) (by positivity) w800729
   have hΛ : (A.pl a.q).w907786 (g • a.Λ) = 0 := (A.w713460 a.q g a.Λ).1.trans a.w907786
   have w637352 := (w620020.w805959.w096544 A d a.q g a.Λ).2.2.1 _ (hy.smul h g⁻¹).1
   rw [show A.tow058570.v481252 g (g⁻¹ • y) = y from smul_inv_smul g y,

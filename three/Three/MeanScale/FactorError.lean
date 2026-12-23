@@ -148,7 +148,7 @@ theorem factor (fine : Accurate V) (hN : K.w919035) (hneg : K.w291762) (hs : w55
     (hf₀.w606910 (i := 97) hN (a.w299417 z hz)).mono hN w251242 (by norm_num) le_rfl
   have w266882 := hf₀.smul hN (a.move z)⁻¹ w651147.1
   rw [w774405] at w266882
-  have hHL := a.w741171 hN hs K.k s 0 _ w306636 hst (w266882.mono hN w634409 (by norm_num) w586426)
+  have hHL := a.lowerTight hN hs K.k s 0 _ w306636 hst (w266882.mono hN w634409 (by norm_num) w586426)
   rw [w444176.w480140 _ hf₀.1.1] at hHL
   rw [w444176.w480140 _ (V.w338160 s 0)] at w916902
   have w596599 := (w423081 s₀ w024330).w606910 (i := 97) hN (w962822 (a.w299417 z hz) _ _ 1 _)
@@ -181,20 +181,20 @@ theorem factor (fine : Accurate V) (hN : K.w919035) (hneg : K.w291762) (hs : w55
       ((f s₀).step ((c : ℝ) - ⌈g * K.w338779⌉₊ * K.k)) ≤ 5 * width K * K.J := by
     have hX := (w683092.w574378 A u (⌈g * K.w338779⌉₊ : ℝ) ((f 0).step c)
       ((f s₀).step ((c : ℝ) - ⌈g * K.w338779⌉₊ * K.k)) (Nat.cast_nonneg _)).1
-    have w578897 : (1 : ℝ) ≤ K.k * K.w717789 9 * K.w014017 :=
+    have w578897 : (1 : ℝ) ≤ K.k * K.tight 9 * K.w014017 :=
       one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le (by exact_mod_cast w306636)
-        (hN.w823120 (by norm_num))) hN.w416030
+        ((hN.w823120 (by decide : 10 ≤ 60)).trans (hN.tight_lower (by decide)))) hN.w416030
     have w513829 := le_mul_of_one_le_left hN.w705503.le w578897
     have w264636 : (K.k : ℝ) * (K.w717789 60 * K.w014017 * K.J) ≤
-        K.k * (K.w717789 9 * K.w014017 * K.J) := by
-      have := hN.w216088 (i := 9) (j := 60) (by norm_num)
+        K.k * (K.tight 9 * K.w014017 * K.J) := by
+      have := hN.tight_lower (i := 9) (j := 60) (by norm_num)
       have := hN.w355061
       have := hN.w705503
       gcongr
     have hA := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC₁ w942730.le) hX
     have hB := mul_le_mul_of_nonneg_left hD w942730.le
     have e : (K.k : ℝ) * width K * (5 * width K * K.J) =
-        5 * (K.k * K.w717789 9 * K.w014017 * K.J) := by
+        5 * (K.k * K.tight 9 * K.w014017 * K.J) := by
       linear_combination (5 * K.k * K.J) * square K
     push_cast at w916902
     refine le_of_mul_le_mul_left ?_ (mul_pos w942730 (pos hN))

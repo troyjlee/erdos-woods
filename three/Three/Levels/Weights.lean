@@ -88,30 +88,30 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
     _ = J^(34/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
-    (1 + 100 / t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^9 := by
+    (1 + 100 / t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^10 := by
   have ht := h.ht.pos
   have hq := h.q100
-  have hsq : 65536 * (Q:ℝ)^9 ≤ t := by
+  have hsq : 65536 * (Q:ℝ)^10 ≤ t := by
     have charge : (65536:ℝ) ≤ Q := by exact_mod_cast hlarge
-    exact (mul_le_mul_of_nonneg_right charge (by positivity : (0:ℝ) ≤ (Q:ℝ)^9)).trans
+    exact (mul_le_mul_of_nonneg_right charge (by positivity : (0:ℝ) ≤ (Q:ℝ)^10)).trans
       (by rw [← pow_succ']; exact h.qpow (by decide))
-  have hpow : 65536 * (Q:ℝ)^9 ≤ t^2 :=
+  have hpow : 65536 * (Q:ℝ)^10 ≤ t^2 :=
     hsq.trans (le_self_pow₀ h.ht.one (by decide))
-  have h₁ : 100 / t * M ≤ 21200 * X / (65536 * (Q:ℝ)^9) := by
+  have h₁ : 100 / t * M ≤ 21200 * X / (65536 * (Q:ℝ)^10) := by
     calc
-      _ ≤ 100 / (65536 * (Q:ℝ)^9) * (212*X) :=
+      _ ≤ 100 / (65536 * (Q:ℝ)^10) * (212*X) :=
         (mul_le_mul_of_nonneg_left hM (by positivity)).trans
           (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
       _ = _ := by ring
-  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (65536 * (Q:ℝ)^9) :=
+  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (65536 * (Q:ℝ)^10) :=
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith only [hs] : 1+s ≤ 107) hX) (sq_nonneg _)).trans
       (div_le_div_of_nonneg_left (by positivity) (by positivity) hpow)
   have hc : (21307:ℝ) ≤ 65536 := by norm_num
-  have h₃ : 21307 * X / (65536 * (Q:ℝ)^9) ≤ X / (Q:ℝ)^9 := by
+  have h₃ : 21307 * X / (65536 * (Q:ℝ)^10) ≤ X / (Q:ℝ)^10 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     calc
-      _ ≤ 65536 * X * (Q:ℝ)^9 := by gcongr
+      _ ≤ 65536 * X * (Q:ℝ)^10 := by gcongr
       _ = _ := by ring
   rw [add_mul, one_mul, add_assoc]
   apply add_le_add le_rfl

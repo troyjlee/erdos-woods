@@ -2,7 +2,7 @@ import Three.MeanScale.FineChoice
 import Three.MeanScale.Evaluation
 import P.M11911
 
-/-! # Upper and lower slopes in a window of width Λ / (Q⁴ √Q) -/
+/-! # Upper and lower slopes in a window of width Λ / (2^80 Q⁴ √Q) -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -47,12 +47,12 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
     rw [w444176.w969131 g⁻¹ hy.1, w560912.w500733, w889675]
     simpa using w197417 A a.q T
   have w513829 := h.w705503
-  have e₁ : K.w717789 10 * K.J * w225675 (g⁻¹ • y).w219048 ≤ K.w717789 10 * K.J :=
-    mul_le_of_le_one_right (mul_pos (h.w978070 10) w513829).le hn
-  have e₂ : (K.Q : ℝ)^6 * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
+  have e₁ : K.tight 10 * K.J * w225675 (g⁻¹ • y).w219048 ≤ K.tight 10 * K.J :=
+    mul_le_of_le_one_right (mul_pos (h.tight_pos 10) w513829).le hn
+  have e₂ : K.normRate * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
     rw [←radius_prod h]; ring
-  have e₃ : K.w717789 10 + 2 * width K + K.w717789 40 ≤ 3 * width K := by
-    linarith only [larger h, pos h, h.w057182 (by decide : 5 < 10), h.w057182 (by decide : 5 < 40)]
+  have e₃ : K.tight 10 + 2 * width K + K.w717789 40 ≤ 3 * width K := by
+    linarith only [larger h, pos h, h.tight_le 10, h.w057182 (by decide : 5 < 10), h.w057182 (by decide : 5 < 40)]
   have e₄ := mul_le_mul_of_nonneg_right e₃ w513829.le
   simp only [Nat.cast_one, NNReal.coe_one, one_mul] at w637352
   change w620020.w653858 d a.q (g • a.Λ) T ≤ _
@@ -82,12 +82,16 @@ theorem lower (fine : Accurate V) (h : K.w919035) (hs : w554842 K dep τ)
       fun g => d.act g T₀ w404670.1.1
   have w513829 := h.w705503
   have small : 2 * K.w717789 5 ≤ width K := by
-    have hroot : 2 * Real.sqrt (K.Q:ℝ) ≤ K.Q := by
-      have hi : (2:ℝ) ≤ Real.sqrt (K.Q:ℝ) :=
-        Real.le_sqrt_of_sq_le (by linarith only [h.w768790])
-      simpa only [← sq, Real.sq_sqrt h.w955518.le] using
-        mul_le_mul_of_nonneg_right hi (Real.sqrt_nonneg (K.Q:ℝ))
-    rw [scaled, le_div_iff₀ (Real.sqrt_pos.mpr h.w955518), mul_right_comm]
+    have hroot : 2 * (Real.sqrt (K.Q:ℝ) * 1208925819614629174706176) ≤ K.Q := by
+      have hi : 2 * 1208925819614629174706176 ≤ Real.sqrt (K.Q:ℝ) := by
+        apply Real.le_sqrt_of_sq_le
+        exact_mod_cast (show (2 * 1208925819614629174706176)^2 ≤ K.Q from le_trans (by decide) h.savingQ)
+      calc
+        _ = (2 * 1208925819614629174706176) * Real.sqrt (K.Q:ℝ) := by ring
+        _ ≤ _ := (mul_le_mul_of_nonneg_right hi (Real.sqrt_nonneg _)).trans_eq
+          ((sq _).symm.trans (Real.sq_sqrt h.w955518.le))
+    have := h.w955518
+    rw [scaled, le_div_iff₀ (by positivity), mul_right_comm]
     exact (mul_le_mul_of_nonneg_right hroot (h.w978070 _).le).trans_eq (h.w716782 4)
   have hsum : 2*width K + K.w717789 5 + K.w717789 10 ≤ 3*width K := by
     linarith only [small,h.w216088 (i:=5) (j:=10) (by decide)]

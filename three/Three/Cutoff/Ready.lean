@@ -76,7 +76,7 @@ theorem arithmetic : Rule.Arithmetic (2^31403743) (R^12) := by
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj
   obtain ⟨t,_,r,p⟩ := Arithmetic.at_cutoff hj
-  obtain ⟨A,d,K,h,hq,rfl⟩ := solution r (by decide +kernel : 1099511627776 ≤ R) le_rfl p
+  obtain ⟨A,d,K,h,hq,rfl⟩ := solution r (by decide +kernel : 1684996666696914987166688442938726917102321526408785780068975640576 ≤ R) le_rfl p
   exact ⟨r.Jpos,by simpa only [hq] using ready h hq⟩
 
 theorem estimate : Threshold.Estimate Threshold.cutoff := Rule.sharp arithmetic

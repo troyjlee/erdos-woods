@@ -13,9 +13,10 @@ with distance Λ/(512 Q^11) on large rows and Λ/(512 Q^33) on small rows. M9735
 these bounds, n ≤ 2, the label count and a logarithmic factor. M92248,
 M98938, M39455 and M24522 pass the label count through the construction.
 M17789, M38777, M21430, M61457 and M79862 propagate the distance errors.
-M60317 and M38777 bound the norm with the logarithmic factor saved.
+M60317 and M38777 bound the norm with a logarithmic factor and 2^80 saved.
 M78515 counts at most 44 Q^11 steps and budgets 512 Q^11 / 9 for their distance cost.
-M19756 uses it to reduce the error multiplier to Q^6 when Q ≥ 2^40.
+M19756 reduces the error multiplier to Q^6 / 2^80 when Q ≥ 2^220.
+M21430, M70656 and M79862 save 2^160 in the height losses.
 M72146, M86149, M11911 and M40186 propagate the local comparison and its
 square-root estimate. M70656, M98575 and M99090 use the small rows.
 M42109, M90801 and M74046 use a grid with step J/Q^11.
@@ -157,6 +158,8 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (74, 74, r'''  have w800729 : v288354.w836350 K.level a.frame (g⁻¹ • y) (1 / (K.Q : ℝ) ^ 10) (10 * K.π)
 '''),
+        (80, 80, r'''  have htop := a.topOld h _ _ (hy.smul h g⁻¹) (by positivity) w800729
+'''),
         (91, 91, r'''  have e₂ : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (1 / (K.Q : ℝ) ^ 10) = K.w717789 4 * K.J := by
 '''),
         (93, 93, r'''    rw [K.w057680, show (K.Q : ℝ) ^ 10 = (K.Q : ℝ) ^ 6 * (K.Q : ℝ) ^ 4 by ring]
@@ -168,11 +171,16 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
     ]),
     "M14276": ("4f2624ea2c113ecdd789a4d38fd5b677b8411a71642199508e64a8834f3de886", [
-        (46, 46, r'''def rowRadius (i : ℕ) : ℝ := K.w717789 i / 512
+        (46, 46, r'''def tight (i : ℕ) : ℝ := K.w717789 i / 1461501637330902918203684832716283019655932542976
+
+def normRate : ℝ := (K.Q : ℝ)^6 / 1208925819614629174706176
+
+def rowRadius (i : ℕ) : ℝ := K.w717789 i / 512
 
 def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (67, 66, r'''  largeQ : 1099511627776 ≤ K.Q
+  savingQ : 2^220 ≤ K.Q
   short : n ≤ 2
 '''),
         (73, 73, r'''  w598881 : 0 ≤ K.level.w199728 ∧
@@ -199,6 +207,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))
 '''),
         (165, 164, r'''  largeQ : 1099511627776 ≤ Q
+  savingQ : 2^220 ≤ Q
   short : n ≤ 2
 '''),
     ]),
@@ -240,7 +249,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     · have := (b _ h5).trans (Nat.pow_log_le_self 2 (by omega : K.Q ≠ 0))
       omega
     · omega
-  have hslog : 8 * (2 * (19 * (Nat.log 2 K.Q + 1))) = logFactor K.Q := by
+  have hslog : 8 * (2 * (19 * (Nat.log 2 K.Q + 1))) * 1208925819614629174706176 = logFactor K.Q := by
     unfold logFactor
     ring
   generalize 19 * (Nat.log 2 K.Q + 1) = k at hk₁ hk₂ hk₃ hslog
@@ -269,17 +278,17 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         (124, 124, r'''          div_le_div_of_nonneg_left (by have := h.w355061; have := h.w705503; positivity) (h.w108856 19) w107816
 '''),
         (129, 130, r'''  have c₁ : ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q / 2 ^ k + 2 * (K.w717789 22 * K.J) +
-      32 * K.w717789 11 * K.J) * w225675 y.w219048 ≤ K.w717789 10 * K.J * w225675 y.w219048 := by
+      32 * K.w717789 11 * K.J) * w225675 y.w219048 ≤ K.tight 10 * K.J * w225675 y.w219048 := by
     have ht : (K.Q : ℝ) ^ 6 * K.w014017 * K.J ≤ (K.Q : ℝ) ^ 8 * K.w014017 * K.J :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (h.w360916 (by decide)) h.w355061.le) h.w705503.le
     have htt := (div_le_self ha ((by norm_num : (1:ℝ) ≤ 2).trans (logFactor_two K.Q))).trans ht
     have c₀ := (div_le_div_of_nonneg_right htt (by positivity : (0:ℝ) ≤ 2^k)).trans c₀
 '''),
-        (132, 132, r'''    linarith [hE (i := 11) (j := 22) (by norm_num), w745764 (i := 10) (j := 11) (by norm_num),
+        (132, 132, r'''    linarith [hE (i := 11) (j := 22) (by norm_num), mul_le_mul_of_nonneg_right (h.tight_room (by decide : 10 < 11)) w513829.le,
 '''),
         (134, 153, r'''  have hB : 4 * ((2 * k : ℕ) : ℝ) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q +
-      2 * (K.w717789 22 * K.J)) ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J := by
-    have small : 8 * ((2 * k : ℕ) : ℝ) = logFactor K.Q := by exact_mod_cast hslog
+      2 * (K.w717789 22 * K.J)) ≤ K.normRate * K.w014017 * K.J := by
+    have small : 8 * ((2 * k : ℕ) : ℝ) * 1208925819614629174706176 = logFactor K.Q := by exact_mod_cast hslog
     have dlo := h.w057182 (i := 0) (j := 22) (by decide)
     rw [K.w346492] at dlo
     have d := mul_le_mul_of_nonneg_right dlo h.w705503.le
@@ -290,15 +299,20 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     calc _ ≤ (4 * ((2 * k : ℕ) : ℝ)) * (2 * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q)) :=
             mul_le_mul_of_nonneg_left (by linarith only [ee]) (by positivity)
          _ = (8 * ((2 * k : ℕ) : ℝ)) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q) := by ring
-         _ = (K.Q : ℝ) ^ 6 * K.w014017 * K.J := by rw [small];field_simp
+         _ = K.normRate * K.w014017 * K.J := by
+            unfold w444176.normRate
+            have zz : 8 * ((2 * k : ℕ) : ℝ) = (logFactor K.Q:ℝ) / 1208925819614629174706176 := (eq_div_iff (by norm_num)).mpr small
+            rw [zz]
+            field_simp
   have c₂ : 4 * ((2 * k : ℕ) : ℝ) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q +
       2 * (K.w717789 22 * K.J)) * K.level.w675907 ≤ K.w717789 54 * K.J :=
     calc _ ≤ 4 * ((2 * k : ℕ) : ℝ) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q +
           2 * (K.w717789 22 * K.J)) * (1 / (K.Q : ℝ) ^ 60) :=
 '''),
-        (155, 155, r'''      _ ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (1 / (K.Q : ℝ) ^ 60) :=
-'''),
-        (157, 157, r'''      _ = K.w717789 54 * K.J := by
+        (155, 157, r'''      _ ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (1 / (K.Q : ℝ) ^ 60) :=
+          mul_le_mul_of_nonneg_right (hB.trans (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right h.rate_le h.w355061.le) w513829.le)) (by positivity)
+      _ = K.w717789 54 * K.J := by
 '''),
         (161, 161, r'''  have c₃ : K.w717789 54 * K.J + K.J / (K.Q : ℝ) ^ 60 ≤ K.w717789 40 * K.J := by
 '''),
@@ -307,6 +321,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     ]),
     "M20073": ("e522f5a1ddb9b7d02dcf34b8e864838744b215b9a82b16792f21885347ccc1f9", [
         (116, 115, r'''      largeQ := h.largeQ
+      savingQ := h.savingQ
       short := h.short
 '''),
         (136, 136, r''''''),
@@ -335,7 +350,8 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
     ]),
     "M21430": ("d911ad200420b1cbd8446e9dd74c5541e938e1e5fcec08bf92eaefd0842f7318", [
-        (18, 18, r'''    ℓ * (N * K.w717789 33 * X₀ + K.rowRadius 11 * (w974918 + 2 * (N * K.w717789 33)) + 1) ≤
+        (18, 19, r'''    ℓ * (N * K.w717789 33 * X₀ + K.rowRadius 11 * (w974918 + 2 * (N * K.w717789 33)) + 1) ≤
+      N * ((K.tight 9 - 2 * K.w717789 10) * K.w014017 * K.J) := by
 '''),
         (25, 30, r'''  have w406841 : (K.Q : ℝ) ^ 8 * K.w717789 33 = K.w717789 25 := h.w257874 rfl
   have w776187 : (K.Q : ℝ) ^ 4 * K.rowRadius 22 ≤ K.w717789 18 :=
@@ -366,12 +382,12 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     have w065034 : K.w861225 ≤ K.J := div_le_self w513829.le (h.w429866 11)
     have h1 : 1 ≤ K.w717789 18 * N * K.w014017 :=
 '''),
-        (58, 60, r'''      _ ≤ K.w717789 18 * N * K.w014017 * K.J := le_mul_of_one_le_left w513829.le h1
+        (58, 64, r'''      _ ≤ K.w717789 18 * N * K.w014017 * K.J := le_mul_of_one_le_left w513829.le h1
       _ = K.w717789 18 * P := by ring
-  have hm : 2 * K.w717789 10 + 3 * K.w717789 18 ≤ K.w717789 9 := by
-'''),
-        (62, 64, r'''    have c₂ := h.w057182 (i := 17) (j := 18) (by norm_num)
-    have c₃ := h.w216088 (i := 9) (j := 17) (by norm_num)
+  have hm : 2 * K.w717789 10 + 3 * K.w717789 18 ≤ K.tight 9 := by
+    have c₁ := h.tight_room (i := 9) (j := 10) (by norm_num)
+    have c₂ := h.w057182 (i := 17) (j := 18) (by norm_num)
+    have c₃ := h.tight_lower (i := 9) (j := 17) (by norm_num)
     linarith [h.w978070 10, h.w978070 18]
 '''),
         (66, 66, r'''  have w325837 := mul_nonneg (h.w978070 18).le hP0
@@ -499,6 +515,9 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         (178, 178, r'''      (K.k * (2 * K.rowRadius 33)) 90 2 :=
 '''),
         (195, 195, r'''      (K.k * (2 * K.rowRadius 33)) 90 2 := by
+'''),
+        (226, 225, r'''    have hD := hD.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (hN.tight_le 9) hN.w355061.le) hN.w705503.le))
 '''),
         (238, 238, r'''  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 22) (by norm_num)
 '''),
@@ -696,23 +715,71 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
     ]),
     "M70656": ("082c691c6363f4df05b5ddd3442f76be21296c5147aa4dd74ca40a4a957d9fad", [
-        (17, 17, r'''    (hy : K.w876224 a.frame ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10)) :
+        (15, 15, r'''theorem topFull (h : K.w919035) (y : A.M.F) (e : ℝ) (hy : K.w410513 y) (he : 0 ≤ e)
+    (hp : v288354.w836350 K.level a.frame y e (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ)) :
+    -w620020.w680012 d a.q a.Λ y ≤ K.tight 10 * K.J * w225675 y.w219048 +
+      (K.Q : ℝ)^6 * K.w014017 * K.J * e + K.w717789 40 * K.J := by
+  refine (a.top y e hy he hp).trans (add_le_add (add_le_add le_rfl ?_) le_rfl)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right h.rate_le h.w355061.le) h.w705503.le) he
+
+theorem topOld (h : K.w919035) (y : A.M.F) (e : ℝ) (hy : K.w410513 y) (he : 0 ≤ e)
+    (hp : v288354.w836350 K.level a.frame y e (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ)) :
+    -w620020.w680012 d a.q a.Λ y ≤ K.w717789 10 * K.J * w225675 y.w219048 +
+      (K.Q : ℝ)^6 * K.w014017 * K.J * e + K.w717789 40 * K.J := by
+  refine (a.topFull h y e hy he hp).trans (add_le_add (add_le_add ?_ le_rfl) le_rfl)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (h.tight_le 10)
+    h.w705503.le) (w603083 _)
+
+theorem lowerTight (h : K.w919035) (hs : w554842 K dep τ) (N : ℕ)
+'''),
+        (17, 18, r'''    (hy : K.w876224 a.frame ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10)) :
+    N * (K.w557612 a.w683768 (G.wt dep s t) - 3 * K.tight 9 * K.w014017 * K.J) ≤
 '''),
         (21, 21, r'''  have w305054 : v288354.w836350 K.level a.frame y (N * K.w717789 33) (10 * K.π)
 '''),
-        (25, 25, r'''    (mul_nonneg N.cast_nonneg (h.w978070 33).le) w305054
+        (24, 25, r'''  have htop := a.topFull h y _ (hy.1.w921159 h le_rfl)
+    (mul_nonneg N.cast_nonneg (h.w978070 33).le) w305054
 '''),
-        (39, 40, r'''  have w778871 := h.w257874 (a := 6) (i := 27) (j := 33) rfl
+        (38, 40, r'''  have w089285 : K.Q * K.tight 10 = K.tight 9 := h.tight_step 9
+  have w778871 := h.w257874 (a := 6) (i := 27) (j := 33) rfl
   have w852873 : K.w717789 33 ≤ K.w014017 := h.w216088 (Nat.zero_le 33) |>.trans_eq
 '''),
-        (43, 43, r'''  have w773800 := h.w057182 (show 9 < 27 by norm_num)
+        (42, 45, r'''  have w564439 := h.tight_room (show 9 < 10 by norm_num)
+  have w773800 := h.tight_room (show 9 < 27 by norm_num)
+  have w785064 := h.tight_room (show 9 < 40 by norm_num)
+  have w564439 := (mul_le_mul_of_nonneg_left (h.tight_le 10) (by norm_num : (0:ℝ) ≤ 100)).trans w564439
+  have w109661 := h.tight_pos 10
+'''),
+        (47, 51, r'''  have a1 : K.tight 10 * K.J * w225675 y.w219048 ≤
+      9 / 10 * K.tight 9 * (N * K.J * K.w014017) +
+        K.tight 10 * (N * K.J * K.w014017) :=
+    calc K.tight 10 * K.J * w225675 y.w219048
+        ≤ K.tight 10 * K.J * (N * (9 / 10 * K.Q * K.w014017) + N * K.w014017) := by
+'''),
+        (54, 55, r'''      _ = 9 / 10 * (K.Q * K.tight 10) * (N * K.J * K.w014017) +
+          K.tight 10 * (N * K.J * K.w014017) := by ring
 '''),
         (57, 58, r'''  have a2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * (N * K.w717789 33) =
       K.w717789 27 * (N * K.J * K.w014017) := by
 '''),
+        (63, 63, r'''    mul_le_mul_of_nonneg_right w785064 hP, mul_nonneg (h.tight_pos 9).le hP]
+
+theorem w741171 (h : K.w919035) (hs : w554842 K dep τ) (N : ℕ)
+    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (hN : 0 < N) (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
+    (hy : K.w876224 a.frame ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10)) :
+    N * (K.w557612 a.w683768 (G.wt dep s t) - 3 * K.w717789 9 * K.w014017 * K.J) ≤
+      d.D y := by
+  refine le_trans ?_ (a.lowerTight h hs N s t y hN hst hy)
+  refine mul_le_mul_of_nonneg_left (sub_le_sub_left ?_ _) (Nat.cast_nonneg _)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (h.tight_le 9) (by norm_num)) h.w355061.le) h.w705503.le
+'''),
         (67, 67, r'''    (hx : K.w876224 a.frame w x (K.w717789 33) 100 1) (hn : w225675 x.w219048 ≤ K.Q * K.w014017)
 '''),
         (81, 81, r'''  have w305054 : v288354.w836350 K.level a.frame r (K.w717789 33) (10 * K.π)
+'''),
+        (87, 87, r'''  have htop := a.topOld h r _ (hr.w921159 h
 '''),
         (89, 89, r'''    (h.w978070 33).le w305054
 '''),
@@ -724,16 +791,24 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
         (108, 108, r'''  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 27 by norm_num)) hP
 '''),
         (132, 133, r'''      K.w876224 a.frame (G.wt dep s t) y (K.rowRadius 33) 100 1 ∧
-      d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
+      d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.tight 9 * K.w014017 * K.J ∧
+'''),
+        (135, 135, r'''      w620020.w680012 d a.q a.Λ y ≤ 2 * K.tight 9 * K.w014017 * K.J) := by
 '''),
         (157, 157, r'''  have hy' : K.w876224 a.frame (((1 : ℕ) : ℝ≥0) • G.wt dep s t) y ((1 : ℕ) * K.w717789 33) 10
 '''),
         (159, 159, r'''    simpa using hy.mono hK (hK.w216088 (show 33 ≤ 60 by norm_num)) (by norm_num)
 '''),
-        (170, 170, r'''  refine ⟨y, hy.1.1, fun _ => ⟨w181829,
+        (165, 165, r'''  have w773342 : K.w717789 60 * K.w014017 * K.J ≤ K.tight 9 * K.w014017 * K.J := by
+'''),
+        (169, 170, r'''    · exact hK.tight_lower (by norm_num)
+  refine ⟨y, hy.1.1, fun _ => ⟨w181829,
     hy.mono hK (hK.radius_high (by decide : 33 ≤ 59)) le_rfl le_rfl, hD.trans (add_le_add le_rfl w773342), ?_, ?_⟩⟩
 '''),
-        (184, 184, r'''      obtain ⟨l, hl⟩ := a.w660632 h.w322204 hs _ _ (b * K.w338779) (hy.mono h.w322204 (h.w322204.radius_le 33) le_rfl le_rfl) hn hD
+        (184, 184, r'''      have hD := hD.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (h.w322204.tight_le 9) (by norm_num : (0:ℝ) ≤ 2))
+          h.w322204.w355061.le) h.w322204.w705503.le)
+      obtain ⟨l, hl⟩ := a.w660632 h.w322204 hs _ _ (b * K.w338779) (hy.mono h.w322204 (h.w322204.radius_le 33) le_rfl le_rfl) hn hD
 '''),
     ]),
     "M72146": ("a0e0c2579d680f68dae854df6c4b133f0ada274934ecf44ff18447699c0b9708", [
@@ -850,6 +925,8 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (56, 56, r'''  have w341140 : K.w861225 * (24 * K.w014017) = 24 * K.w717789 11 * K.J := by
 '''),
+        (58, 58, r'''  have w931234 : 100 * K.w717789 11 ≤ K.tight 10 := h.tight_room (by norm_num)
+'''),
         (61, 62, r'''    linarith [(abs_le.1 hxx).2, w485201 33, pow_one (K.Q : ℝ) ▸ hQl one_pos]
   have hδ : dist (R.Θ ω).w219048 (((K.Q ^ 11 : ℕ) : ℝ≥0) • x.w219048) ≤ 24 * K.w014017 := by
 '''),
@@ -859,11 +936,12 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
         w225675 (((K.Q ^ 11 : ℕ) : ℝ≥0) • x.w219048) := dist_triangle _ _ _
 '''),
         (77, 78, r'''  have w065034 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J := h.w486559
-  have w180220 : 24 * K.w717789 11 * K.J ≤ K.w717789 10 * K.J :=
+  have w180220 : 24 * K.w717789 11 * K.J ≤ K.tight 10 * K.J :=
 '''),
         (91, 91, r'''      _ ≤ K.w861225 * ((K.Q : ℝ) ^ 11 * w225675 x.w219048 + 24 * K.w014017) :=
 '''),
-        (93, 93, r'''      _ = K.J * w225675 x.w219048 + 24 * K.w717789 11 * K.J := by rw [mul_add, w341140, ← w065034]; ring
+        (93, 94, r'''      _ = K.J * w225675 x.w219048 + 24 * K.w717789 11 * K.J := by rw [mul_add, w341140, ← w065034]; ring
+      _ ≤ K.J * (w225675 x.w219048 + K.tight 10) := by linarith
 '''),
         (122, 122, r'''        3 * (24 * K.w014017) := by
 '''),
@@ -896,6 +974,8 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
     ]),
     "M86149": ("51e94d254025b50c667baad6a8756c67ef3a1ecf613019f0e4a6d71482756359", [
+        (1, 0, r'''import P.M70656
+'''),
         (30, 30, r'''    w * (1 / q ^ 22 + 1 / q ^ 60) ≤ (1 / q ^ 10) ^ 2 := by
 '''),
         (32, 32, r'''  have h₁ : 1 / q ^ 60 ≤ 1 / q ^ 22 :=
@@ -907,7 +987,11 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (39, 39, r'''    _ ≤ (1 / q ^ 10) ^ 2 := by
 '''),
-        (71, 71, r'''        (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k / (K.Q : ℝ) ^ 10 + K.level.w675907)
+        (70, 71, r'''    K.tight 10 * ny +
+        (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k / (K.Q : ℝ) ^ 10 + K.level.w675907)
+'''),
+        (73, 74, r'''        K.w717789 40 + 2 * K.tight 9 * K.w014017 + k ^ 2 / 2 +
+        K.tight 10 * (2 * w733626 + k) + 1 / (K.Q : ℝ) ^ 60 ≤
 '''),
         (78, 82, r'''  have e₁ : (K.Q : ℝ) ^ 6 * K.w717789 33 = K.w717789 27 := h.w257874 rfl
   have e₂ : (K.Q : ℝ) ^ 6 * K.w717789 14 = K.w717789 8 := h.w257874 rfl
@@ -924,9 +1008,16 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (92, 92, r'''  have f₄ : (K.Q : ℝ) ^ 6 * K.w014017 * (K.w717789 33 + k / (K.Q : ℝ) ^ 10 +
 '''),
-        (94, 96, r'''      K.w014017 * ((K.Q : ℝ) ^ 6 * K.w717789 33) +
+        (94, 97, r'''      K.w014017 * ((K.Q : ℝ) ^ 6 * K.w717789 33) +
         (K.Q : ℝ) ^ 6 * K.w014017 * (k / (K.Q : ℝ) ^ 10) +
         (K.Q : ℝ) ^ 6 * (K.w014017 * K.level.w675907) := by ring
+  have w475674 := (h.tight_pos 10).le
+'''),
+        (100, 101, r'''  have a₃ : K.tight 10 * (K.Q * K.w014017) = K.tight 9 * K.w014017 := by
+    rw [← h.tight_step 9]; ring
+'''),
+        (106, 107, r'''  have c₂ := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left (h.tight_le 10) (by norm_num : (0:ℝ) ≤ 100)).trans (h.w057182 (show 3 < 10 by norm_num))) hk₀
+  have c₃ := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left (h.tight_le 9) (by norm_num : (0:ℝ) ≤ 100)).trans (h.w057182 (by norm_num : 8 < 9))) w378092.le
 '''),
         (109, 109, r'''  have w319233 := mul_le_mul_of_nonneg_left (h.w057182 (by norm_num : 7 < 27)) w378092.le
 '''),
@@ -940,7 +1031,10 @@ theorem w404939 (h : K.w919035) (hs : w554842 K dep τ) :
 '''),
         (173, 173, r'''  have w661166 := w546358 K.level a.frame _ _ _ _ (k / (K.Q : ℝ) ^ 10) (10 * K.π) ((K.Q : ℝ) ^ 9 * K.μ)
 '''),
-        (182, 182, r'''    (add_nonneg (add_nonneg (h.w978070 33).le (by positivity)) (Real.sqrt_nonneg _)) w800729
+        (181, 182, r'''  have htop := a.topFull h _ _ hind.2
+    (add_nonneg (add_nonneg (h.w978070 33).le (by positivity)) (Real.sqrt_nonneg _)) w800729
+'''),
+        (187, 187, r'''    h.w705503.le (h.tight_pos 10).le hdist (hb y) htop w252782
 '''),
     ]),
     "M88351": ("f31adf03efb84246e537ef8478bf5c70f7f5c1898956cb73906bf3d1946afd26", [
@@ -1176,6 +1270,33 @@ theorem radius_one {i : ℕ} (hi : i ≤ 59) : 1 ≤ K.rowRadius i :=
 theorem radius_mono {i j : ℕ} (hi : i ≤ j) : K.rowRadius j ≤ K.rowRadius i :=
   div_le_div_of_nonneg_right (h.w216088 hi) (by norm_num)
 
+theorem tight_pos (i : ℕ) : 0 < K.tight i :=
+  div_pos (h.w978070 i) (by norm_num)
+
+theorem tight_le (i : ℕ) : K.tight i ≤ K.w717789 i :=
+  div_le_self (h.w978070 _).le (by norm_num)
+
+theorem tight_step (i : ℕ) : K.Q * K.tight (i + 1) = K.tight i := by
+  unfold w444176.tight
+  rw [←mul_div_assoc,h.w716782]
+
+theorem tight_room {i j : ℕ} (hij : i < j) : 100 * K.w717789 j ≤ K.tight i := by
+  have hq : (100:ℝ) * 1461501637330902918203684832716283019655932542976 ≤ K.Q := by
+    exact_mod_cast (show 100 * 1461501637330902918203684832716283019655932542976 ≤ K.Q from le_trans (by decide) h.savingQ)
+  have he := (mul_le_mul_of_nonneg_right hq (h.w978070 (i+1)).le).trans_eq (h.w716782 i)
+  unfold w444176.tight
+  rw [le_div_iff₀ (by norm_num),mul_right_comm]
+  exact (mul_le_mul_of_nonneg_left (h.w216088 hij) (by norm_num : (0:ℝ) ≤ 100 * 1461501637330902918203684832716283019655932542976)).trans he
+
+theorem tight_lower {i j : ℕ} (hij : i < j) : K.w717789 j ≤ K.tight i :=
+  (le_mul_of_one_le_left (h.w978070 j).le (by norm_num : (1:ℝ) ≤ 100)).trans (h.tight_room hij)
+
+theorem rate_pos : 0 < K.normRate :=
+  div_pos (h.w108856 6) (by norm_num)
+
+theorem rate_le : K.normRate ≤ (K.Q:ℝ)^6 :=
+  div_le_self (h.w108856 6).le (by norm_num)
+
 theorem w026634 : 0 < K.w861225 := div_pos h.w705503 (h.w108856 11)
 theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
   mul_div_cancel₀ _ (h.w108856 11).ne'
@@ -1198,7 +1319,7 @@ theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
 '''),
         (127, 127, r'''    (m * (2 * 16 * K.w014017))
 '''),
-        (142, 142, r'''def logFactor (Q : ℕ) : ℕ := 16 * (19 * (Nat.log 2 Q + 1))
+        (142, 142, r'''def logFactor (Q : ℕ) : ℕ := 16 * (19 * (Nat.log 2 Q + 1)) * 1208925819614629174706176
 
 theorem logFactor_two (Q : ℕ) : 2 ≤ (logFactor Q : ℝ) := by
   exact_mod_cast (show 2 ≤ logFactor Q by unfold logFactor; omega)
@@ -1207,15 +1328,15 @@ theorem logFactor_pos (Q : ℕ) : 0 < (logFactor Q : ℝ) := lt_of_lt_of_le (by 
 
 variable {K} in
 theorem logFactor_small (h : K.w919035) : 64 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.Q:ℝ) := by
-  have hpow (j : ℕ) (hj : 40 ≤ j) : 64 * (16 * (19 * (j + 1))) ^ 2 ≤ 2 ^ j := by
+  have hpow (j : ℕ) (hj : 220 ≤ j) : 64 * (16 * (19 * (j + 1)) * 1208925819614629174706176) ^ 2 ≤ 2 ^ j := by
     induction j, hj using Nat.le_induction with
     | base => decide
     | succ j hj ih =>
       rw [pow_succ 2 j]
       nlinarith only [ih,hj,Nat.mul_le_mul hj hj]
   unfold logFactor
-  have hQ := h.largeQ
-  have hlog : 40 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
+  have hQ := h.savingQ
+  have hlog : 220 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
   exact_mod_cast (hpow _ hlog).trans (Nat.pow_log_le_self 2 (by omega : K.Q ≠ 0))
 
 variable {K} in
@@ -1225,15 +1346,20 @@ theorem logFactor_le (h : K.w919035) : (logFactor K.Q : ℝ) ≤ (K.Q:ℝ) := by
 def w766658 : Prop := Real.log (q : ℕ) * dist Λ v887503.o ≤
     (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q
 '''),
-        (147, 147, r'''    -w620020.w680012 d q Λ y ≤ K.w717789 10 * K.J * w225675 y.w219048 + (K.Q : ℝ) ^ 6 *
+        (147, 147, r'''    -w620020.w680012 d q Λ y ≤ K.tight 10 * K.J * w225675 y.w219048 + K.normRate *
 '''),
-        (153, 153, r'''    K.w876224 F ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10) →
+        (153, 154, r'''    K.w876224 F ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10) →
+    N * (K.w557612 w975828 (G.wt dep s t) - K.tight 9 * K.w014017 * K.J) ≤
 '''),
-        (163, 163, r'''  ∀ x : A.M.F, K.w876224 F (G.wt dep 0 fun β => ω (G.w036615.v153197 β)) x (K.w717789 33) 10 (K.Q ^ 10) →
+        (163, 165, r'''  ∀ x : A.M.F, K.w876224 F (G.wt dep 0 fun β => ω (G.w036615.v153197 β)) x (K.w717789 33) 10 (K.Q ^ 10) →
+    Real.log (q : ℕ) * dist p Λ ≤ K.J * (w225675 x.w219048 + K.tight 10) ∧ ∀ v : A.M.F,
+      Real.log (q : ℕ) * (A.pl q).b v Λ + K.J * w530770 v.w219048 x.w219048 - K.tight 10 * K.J * w225675 v.w219048 ≤
 '''),
         (234, 234, r'''    K.w876224 a.frame (G.wt dep s t) (rep s t) (K.rowRadius 33) 100 1 ∧
 '''),
-        (236, 236, r'''      K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
+        (236, 236, r'''      K.w557612 a.w683768 (G.wt dep s t) + K.tight 9 * K.w014017 * K.J ∧
+'''),
+        (238, 238, r'''    w620020.w680012 d a.q a.Λ (rep s t) ≤ 2 * K.tight 9 * K.w014017 * K.J
 '''),
     ]),
     "M98575": ("26cf977ade1bd017ee8ff6fc12d407219e078c76abbe07f386ddf6f5f4364ed1", [
@@ -1270,6 +1396,9 @@ def w766658 : Prop := Real.log (q : ℕ) * dist Λ v887503.o ≤
         (46, 46, r'''    linarith [h.w978070 33]
 '''),
         (68, 68, r'''  have hrep := (V.rep_spec 0 c fun β => ⟨zero_le, hc β⟩).2.1.mono h (h.radius_le 33) le_rfl le_rfl
+'''),
+        (82, 82, r'''      (mul_nonneg (h.tight_pos 10).le w513829)
+    have relax := mul_le_mul_of_nonneg_right (h.tight_le 10) w513829
 '''),
         (89, 89, r'''  have hgy : dist (a.move z • y) y ≤ 2 * K.w717789 33 + 1 := by
 '''),

@@ -196,6 +196,8 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
       have := hN.w705503
       gcongr
     have hA := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC₁ w942730.le) hX
+    have hD := hD.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (hN.tight_le 9) hN.w355061.le) hN.w705503.le))
     have hB := mul_le_mul_of_nonneg_left hD w942730.le
     have e : (K.k : ℝ) * (K.w717789 4 / 12) * (60 * K.w717789 5 * K.J) =
         5 * (K.k * K.w717789 9 * K.w014017 * K.J) := by

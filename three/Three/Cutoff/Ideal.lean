@@ -6,7 +6,7 @@ import Three.WeightsLift.Bounds
 # Small-weight ideal bound with distinct height and distance precisions
 
 Specialize P.M70656 to the two-level supply theorem. Closeness still
-uses the radius Λ/(512 Q^33), and only the height error uses the exponent 9.
+uses the radius Λ/(512 Q^33), and the height term uses the refined scale at exponent 9.
 -/
 
 set_option autoImplicit false
@@ -28,9 +28,9 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
     (s t : w036615 dep → ℝ≥0) :
     ∃ y : A.M.F, A.w152852 y ∧ ((∀ β, s β ≤ 1 ∧ t β ≤ 1) → K.w077889 y ∧
       K.w876224 a.frame (G.wt dep s t) y (K.rowRadius 33) 100 1 ∧
-      d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
+      d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.tight 9 * K.w014017 * K.J ∧
       w225675 y.w219048 ≤ K.Q * K.w014017 ∧
-      w620020.w680012 d a.q a.Λ y ≤ 2 * K.w717789 9 * K.w014017 * K.J) := by
+      w620020.w680012 d a.q a.Λ y ≤ 2 * K.tight 9 * K.w014017 * K.J) := by
   by_cases hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1
   swap
   · exact ⟨0,(w444176.w434151 hK).1,fun ht => absurd ht hst⟩
@@ -41,6 +41,8 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
     (fun α => ⟨(a.size α).1,w776761.2.1 a.frame a.w683768 0 a.w024166 α⟩)
     (WeightsLift.cards hK h22).2.2 sum
   obtain ⟨hy,ht⟩ := extra small
+  have ht := ht.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (hK.tight_lower (by decide : 9 < 10)) hK.w355061.le) hK.w705503.le))
   have frame := (w444176.w977628 (Z':=a.frame) hK 1 a.w024166
     (fun α => (a.size α).2) card).2.1
   have hc : 1 + 1 ≤ K.Q^59 := by

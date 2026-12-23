@@ -4,7 +4,7 @@ import Three.Balance.Separate
 /-!
 # Counting the total arithmetic error when Q is a square
 
-For Q = z² the normalized width is exactly 1/z⁹. The normalization
+For Q = z² the normalized width is exactly 1/(2^80 z⁹). The normalization
 factor and every expression count are integers.
 -/
 
@@ -26,15 +26,15 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 
 def tolerance (Q : ℕ) : ℝ := 230 * unitError Q
 
-theorem square_rate (z : ℕ) : tolerance (z^2) = 230 / (z:ℝ)^9 := by
-  rw [tolerance,unitError,Nat.cast_pow,Real.sqrt_sq (Nat.cast_nonneg z),← pow_mul,← pow_succ]
+theorem square_rate (z : ℕ) : tolerance (z^2) = 230 / ((z:ℝ)^9 * 1208925819614629174706176) := by
+  rw [tolerance,unitError,Nat.cast_pow,Real.sqrt_sq (Nat.cast_nonneg z),← pow_mul,←mul_assoc ((z:ℝ)^(2*4)),← pow_succ]
   ring
 
 theorem price {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
     (scale_eq : s.base.N = 1/W)
-    (cost : (13*W+6)*230*capacity*V*997000^2 ≤ 996999*z^9) :
+    (cost : (13*W+6)*230*capacity*V*997000^2 ≤ 996999*(z^9*1208925819614629174706176)) :
     (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*e := by
-  have h : (13*(W:ℝ)+6)*230*capacity*V*997000^2 ≤ 996999*(z:ℝ)^9 := by
+  have h : (13*(W:ℝ)+6)*230*capacity*V*997000^2 ≤ 996999*((z:ℝ)^9*1208925819614629174706176) := by
     exact_mod_cast cost
   have w : 0 < (W:ℝ) := Nat.cast_pos.mpr hw
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz

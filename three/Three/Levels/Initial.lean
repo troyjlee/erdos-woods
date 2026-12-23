@@ -100,8 +100,8 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring
     calc
-      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^9 := hD.trans (h.fine hlarge hsmall hX hM')
-      _ = K.w557612 z a + L / (Q:ℝ)^9 * L * J := by unfold X; ring
+      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^10 := hD.trans (h.fine hlarge hsmall hX hM')
+      _ = K.w557612 z a + L / (Q:ℝ)^10 * L * J := by unfold X; ring
 
 end Parameters
 

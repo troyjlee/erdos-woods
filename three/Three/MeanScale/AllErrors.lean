@@ -3,7 +3,7 @@ import Three.MeanScale.FactorError
 import Three.MeanScale.LiouvilleError
 import Three.Precision.Estimates
 
-/-! # A common error of 230 / (Q⁴ √Q) for the arithmetic queries -/
+/-! # A common error of 230 / (2^80 Q⁴ √Q) for the arithmetic queries -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
