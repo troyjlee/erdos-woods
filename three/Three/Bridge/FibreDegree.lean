@@ -1,6 +1,6 @@
 import Three.Bridge.Fibres
 
-/-! # Degrees of the seven individual parameter lines -/
+/-! # Degrees of the six individual parameter lines -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -10,7 +10,8 @@ open MvPolynomial Simultaneous Threshold Ambient
 open Grouped (Slot Row)
 
 private def active (i j : Fin 6) : ℕ := if j = i then 1 else 0
-private def dc (i : Fin 6) (j : Slot) := 6*active i 4 + active i (idx j)
+private def dc (i : Fin 6) (j : Slot) := active i 4 + active i (idx j)
+private def activeBase (i : Fin 6) := if i = 5 ∨ i = 0 then 0 else 1
 private def cost (w : Slot → ℕ) (i : Fin 6) := ∑ j, w j * dc i j
 
 private def xp (w : Slot → ℕ) (i : Fin 6) : Slot → ℕ :=
@@ -25,8 +26,8 @@ private def price (w : Slot → ℕ) (i : Fin 6) : Axis → ℕ
   | .z j => zp w i j
   | .s => active i 4
   | .y => cost (bp w) i + active i 0
-  | .T => cost (wp w) i + active i 5
-  | .V => 6*active i 4 + active i 5
+  | .T => cost (wp w) i + 5*activeBase i + active i 5
+  | .V => 5*activeBase i + 6*active i 4 + active i 5
   | .W => cost (wp w) i
 
 private theorem numeric : ∀ k i a, price (Grouped.weight k) i a ≤ axisDegree i ∧
@@ -54,7 +55,7 @@ private theorem sixth_cost : (S₀ (slice z i)^6).totalDegree ≤ 6*active i 4 :
 private theorem base_cost (j : Slot) :
     (base (slice z i) j).totalDegree ≤ dc i j := by
   refine (totalDegree_add _ _).trans (max_le (by simp) ((totalDegree_mul _ _).trans ?_))
-  exact Nat.add_le_add (sixth_cost z i) (degree z i _)
+  exact Nat.add_le_add (s_cost z i) (degree z i _)
 
 private theorem product_cost (w : Slot → ℕ) :
     (Grouped.monomial w (base (slice z i))).totalDegree ≤ cost w i := by
@@ -66,15 +67,45 @@ private theorem y_cost (w : Slot → ℕ) :
     (Y w (slice z i)).totalDegree ≤ cost (bp w) i + active i 0 :=
   (totalDegree_mul _ _).trans (Nat.add_le_add (product_cost z i (bp w)) (degree z i _))
 
-private theorem offset_cost (l : List Slot) :
-    (offset (slice z i) l).totalDegree ≤ (l.map (dc i)).sum + active i 5 := by
-  induction l with
-  | nil => simpa [offset] using degree z i 5
-  | cons j l ih =>
-    rw [offset,List.map_cons,List.sum_cons,add_assoc]
-    refine (totalDegree_sub _ _).trans (max_le ((totalDegree_mul _ _).trans
-      (Nat.add_le_add (base_cost z i _) ih)) ?_)
-    exact (degree z i _).trans ((Nat.le_add_left _ _).trans (Nat.le_add_right _ _))
+private theorem base_ok : ∀ i j, dc i j ≤ activeBase i := by decide +kernel
+
+private theorem jet_cost (n : ℕ) (l : List Slot) :
+    (jet (S₀ (slice z i)) (trim (slice z i)) n l).totalDegree ≤ n * activeBase i := by
+  induction n generalizing l with
+  | zero => simp [jet]
+  | succ n ih =>
+    induction l with
+    | nil => simp [jet]
+    | cons j l t =>
+      rw [jet,trim_apply]
+      refine (totalDegree_sub _ _).trans (max_le t ((totalDegree_mul _ _).trans ?_))
+      rw [Nat.succ_mul,add_comm (n * activeBase i)]
+      exact Nat.add_le_add ((totalDegree_mul _ _).trans
+        ((Nat.add_le_add (s_cost z i) (degree z i _)).trans (base_ok i j))) (ih _)
+
+private theorem offset_cost (n : ℕ) (l : List Slot) :
+    (offset (slice z i) n l).totalDegree ≤ (l.map (dc i)).sum + n * activeBase i := by
+  have up (j : Slot) : active i (idx j) ≤ dc i j := Nat.le_add_left ..
+  induction n generalizing l with
+  | zero =>
+    induction l with
+    | nil => simp [offset]
+    | cons j l ih =>
+      rw [offset,List.map_cons,List.sum_cons,add_assoc]
+      refine (totalDegree_sub _ _).trans (max_le ((totalDegree_mul _ _).trans
+        (Nat.add_le_add (base_cost z i _) ih)) ?_)
+      exact (degree z i _).trans ((up j).trans (Nat.le_add_right _ _))
+  | succ n ih =>
+    induction l with
+    | nil => simp [offset]
+    | cons j l t =>
+      rw [offset]
+      refine (totalDegree_sub _ _).trans (max_le ((totalDegree_mul _ _).trans ?_)
+        ((totalDegree_mul _ _).trans ?_))
+      · rw [List.map_cons,List.sum_cons,add_assoc]
+        exact Nat.add_le_add (base_cost z i _) t
+      rw [Nat.succ_mul, ← add_assoc,add_comm (_ + n * activeBase i)]
+      exact Nat.add_le_add ((degree z i _).trans ((up j).trans (base_ok i j))) (ih _)
 
 private theorem x_cost (w : Slot → ℕ) (j : Slot) :
     (coord w (slice z i) j).totalDegree ≤ xp w i j := by
@@ -108,14 +139,18 @@ private theorem site_cost (w : Slot → ℕ) (a : Axis) :
   | s => exact s_cost z i
   | y => exact y_cost z i w
   | T =>
-    change (offset u (factors (wp w))).totalDegree ≤ _
-    have h := offset_cost z i (factors (wp w))
+    change (offset u 5 (factors (wp w)) - W w u * u 5).totalDegree ≤ _
+    have h := offset_cost z i 5 (factors (wp w))
     rw [factors_sum] at h
-    simpa only [price,cost,smul_eq_mul] using h
+    refine (totalDegree_sub _ _).trans (max_le ?_ ((totalDegree_mul _ _).trans ?_))
+    · simp only [price,cost,smul_eq_mul] at *
+      exact h.trans (Nat.le_add_right ..)
+    exact Nat.add_le_add ((product_cost z i _).trans (Nat.le_add_right ..)) (degree z i _)
   | V =>
-    change (V u).totalDegree ≤ _
-    refine (totalDegree_add _ _).trans (max_le (by simp) ((totalDegree_mul _ _).trans ?_))
-    exact Nat.add_le_add (sixth_cost z i) (degree z i _)
+    change (V w u).totalDegree ≤ _
+    refine (totalDegree_add _ _).trans (max_le ?_ ((totalDegree_mul _ _).trans ?_))
+    · exact (jet_cost z i _ _).trans ((Nat.le_add_right ..).trans (Nat.le_add_right ..))
+    exact Nat.add_le_add ((sixth_cost z i).trans (Nat.le_add_left ..)) (degree z i _)
   | W => exact product_cost z i (wp w)
 
 theorem line_cost (k : Row) (a : Axis) :

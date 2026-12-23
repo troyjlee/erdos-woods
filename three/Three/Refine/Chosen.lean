@@ -23,7 +23,7 @@ def m : ℕ := size 459 D
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^2794 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^252 := by
+theorem A_upper : s.base.A ≤ 2^241 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s]) Rule.scale_big
 
@@ -31,7 +31,7 @@ theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,e]
 theorem width : s.base.N = 1/768 := by norm_num [s,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^252*s.base.N := by
+theorem N_lower : 1 ≤ 2^241*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 

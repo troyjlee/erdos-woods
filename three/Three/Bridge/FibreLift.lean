@@ -32,21 +32,26 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 
     (isUnit_of_mul_isUnit_right (y:=x 2 ^ w 2) ha)
   obtain ⟨a,he⟩ := ha.exists_right_inv
   obtain ⟨b,hf⟩ := (h1.mul h2).exists_right_inv
-  obtain ⟨r,hr⟩ := (hs.pow 6).exists_right_inv
+  obtain ⟨r,hr⟩ := hs.exists_right_inv
+  obtain ⟨f,hf₆⟩ := (hs.pow 6).exists_right_inv
   let ψ := z 0 * b
   have hψ : ψ * (x 1 * x 2) = z 0 := by unfold ψ; rw [ mul_assoc, mul_comm b, hf,mul_one]
   have hψu : IsUnit ψ := isUnit_of_mul_isUnit_left (hψ.symm ▸ hz : IsUnit (ψ * (x 1*x 2)))
   obtain ⟨c,hg⟩ := hψu.exists_right_inv
-  let u : Fin 6 → R := ![a*y,r*(x 1*c-1),r*(x 2-1),r*(ψ-1),s-1,r*(v-1)]
+  let q := jet s ![r*(x 1*c-1),r*(x 2-1),r*(ψ-1)] 5 (factors (wp w))
+  let u : Fin 6 → R := ![a*y,r*(x 1*c-1),r*(x 2-1),r*(ψ-1),s-1,f*(v-q)]
   have us : S₀ u = s := by
     change 1 + (s - 1) = s
     ring
-  have eq (k : R) : 1 + S₀ u ^ 6 * (r*(k-1)) = k := by
+  have eq (k : R) : 1 + S₀ u * (r*(k-1)) = k := by
     rw [us,← mul_assoc,hr]; ring
   have u₀ : base u 0 = x 1 * c := eq _
   have u₁ : base u 1 = x 2 := eq _
   have u₂ : base u 2 = ψ := eq _
-  have uv : V u = v := eq _
+  have uv : V w u = v := by
+    rw [V,us]
+    change q + s^6 * (f * (v-q)) = _
+    rw [← mul_assoc,hf₆]; ring
   have ub₁ : coord w u 1 = x 1 := by
     change base u 0 * base u 2 = x 1
     rw [u₀,u₂,mul_assoc,mul_comm c,hg,mul_one]

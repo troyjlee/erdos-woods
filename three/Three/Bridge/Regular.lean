@@ -35,16 +35,16 @@ theorem samples (K : Type) [Field K] [CharP K p] (hp : M+1 < p) (w : Fin 3 → �
       (∀ j, Fixed w u (v j)) ∧ (∀ j, ∃ n : ℕ, n ≤ M+1 ∧ v j 3 = n) ∧
       (∀ j, red K (base (v j) 2) ≠ 0) ∧
       Function.Injective (fun j => red K (base (v j) 2)) := by
-  let y : Fin (M+2) → ZMod (p^2) := fun j => 1 + S₀ u ^ 6 * (j.val : ZMod (p^2))
+  let y : Fin (M+2) → ZMod (p^2) := fun j => 1 + S₀ u * (j.val : ZMod (p^2))
   have inj : Function.Injective (fun j => red K (y j)) := by
     intro i j h
     simp only [y,map_add,map_mul,map_natCast,add_right_inj] at h
-    have e := ((hs.pow 6).map (red K)).mul_left_cancel h
+    have e := (hs.map (red K)).mul_left_cancel h
     exact Fin.ext (((CharP.natCast_eq_natCast K p).mp e).eq_of_lt_of_lt (by omega) (by omega))
   obtain ⟨a,ha,hx⟩ := regular _ inj
   choose v hv using fun j => adjust w hs (a j).val (red_unit (hx j))
   have e (j) : base (v j) 2 = y (a j) := by
-    change 1 + S₀ (v j) ^ 6 * v j 3 = _
+    change 1 + S₀ (v j) * v j 3 = _
     rw [(hv j).2.s,(hv j).1]
   refine ⟨v,fun j => (hv j).2,fun j => ⟨(a j).val,by have := (a j).isLt;omega,(hv j).1⟩,
     fun j => by rw [e]; exact hx j,?_⟩

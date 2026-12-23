@@ -18,8 +18,8 @@ def pair (x : Slot → R) : Slot → R :=
 def values (f : R →+* K) (w : Slot → ℕ) (u : Fin 6 → R) : Axis → K[X]
   | .z i => X^2 * C (f (pair (coord w u) i))
   | .W => C (f (base u 2 * W w u))
-  | .V => X * C (f (V u))
-  | .T => (X - C (f (base u 2 * W w u * V u))) * C ((f (S₀ u ^ 6))⁻¹)
+  | .V => X * C (f (V w u))
+  | .T => (X - C (f (base u 2 * W w u * V w u))) * C ((f (S₀ u ^ 6))⁻¹)
   | _ => 0
 
 theorem degree_values (f : R →+* K) (w : Slot → ℕ) (u : Fin 6 → R) (i : Axis) :
@@ -43,11 +43,11 @@ theorem Fixed.eval_values (h : Fixed w u v) (f : R →+* K) (hb : 2 ≤ w 1)
     change (values f w u .W).eval _ = _ * f (W w v)
     rw [values,eval_C,←map_mul,h.product hb]
   | V =>
-    change (values f w u .V).eval _ = _ * f (V v)
+    change (values f w u .V).eval _ = _ * f (V w v)
     rw [values,eval_mul,eval_X,eval_C,h.last]
   | T =>
     change (values f w u .T).eval _ = _ * f (T w v)
-    have he : base v 2 - base u 2 * W w u * V u =
+    have he : base v 2 - base u 2 * W w u * V w u =
         base v 2 * T w v * S₀ u ^ 6 := by
       rw [← h.product hb, ← h.last, ← h.s]
       linear_combination -(base v 2) * unit w v

@@ -4,7 +4,7 @@ import Three.Bridge.Fibres
 # Moving the extra factor without changing the long coordinates
 
 Fix S, Y and the three X coordinates. At any new parameter j with
-1 + S⁶j a unit, the first base can absorb the change of factor.
+1 + Sj a unit, the first base can absorb the change of factor.
 -/
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ structure Fixed (w : Slot → ℕ) (u v : Fin 6 → R) : Prop where
   s : S₀ v = S₀ u
   y : Y w v = Y w u
   x : coord w v = coord w u
-  last : V v = V u
+  last : V w v = V w u
 
 theorem Fixed.refl (w : Slot → ℕ) (u : Fin 6 → R) : Fixed w u u := ⟨rfl,rfl,rfl,rfl⟩
 
@@ -30,17 +30,20 @@ theorem Fixed.long (h : Fixed w u v) (i : Axis) (hi : depth i ≠ 1) :
   cases i <;> simp [site,assemble,depth,h.s,h.y,h.x] at *
 
 theorem adjust (w : Slot → ℕ) (hs : IsUnit (S₀ u)) (j : R)
-    (hj : IsUnit (1 + S₀ u ^ 6 * j)) :
+    (hj : IsUnit (1 + S₀ u * j)) :
     ∃ v : Fin 6 → R, v 3 = j ∧ Fixed w u v := by
-  obtain ⟨a,ha⟩ := (hs.pow 6).exists_right_inv
+  obtain ⟨a,ha⟩ := hs.exists_right_inv
+  obtain ⟨r,hr⟩ := (hs.pow 6).exists_right_inv
   obtain ⟨c,hc⟩ := hj.exists_right_inv
-  let v : Fin 6 → R := ![u 0, a * (coord w u 1 * c - 1), u 2, j, u 4, u 5]
+  let γ := a * (coord w u 1 * c - 1)
+  let z := jet (S₀ u) ![γ,u 2,j] 5 (factors (wp w))
+  let v : Fin 6 → R := ![u 0, γ, u 2, j, u 4, r*(V w u - z)]
   have hs : S₀ v = S₀ u := rfl
   have hz : base v 0 = coord w u 1 * c := by
-    change 1 + S₀ u ^ 6 * (a * (coord w u 1 * c - 1)) = _
+    change 1 + S₀ u * (a * (coord w u 1 * c - 1)) = _
     rw [← mul_assoc,ha]
     ring
-  have ht : base v 2 = 1 + S₀ u ^ 6 * j := rfl
+  have ht : base v 2 = 1 + S₀ u * j := rfl
   have hx : base v 0 * base v 2 = base u 0 * base u 2 := by
     rw [hz,ht,mul_assoc,mul_comm c,hc,mul_one]
     rfl
@@ -52,7 +55,10 @@ theorem adjust (w : Slot → ℕ) (hs : IsUnit (S₀ u)) (j : R)
     rw [e,e,hx]
     rfl
   have hy : Y w v = Y w u := by rw [Y,Y,hb]; rfl
-  refine ⟨v,rfl,hs,hy,?_,rfl⟩
+  have hv : V w v = V w u := by
+    change z + S₀ u ^ 6 * (r * (V w u - z)) = _
+    rw [← mul_assoc,hr]; ring
+  refine ⟨v,rfl,hs,hy,?_,hv⟩
   ext i
   fin_cases i
   · change X₀ w v = X₀ w u

@@ -38,7 +38,7 @@ private theorem fibreDegrees : ∀ k, ∑ i, bp (weight k) i ≤ 35 ∧ ∑ i, w
 
 private theorem bound {w : Slot → ℕ} {u : Fin 6 → ℝ} (ha : 1 ≤ A)
     (hw : ∑ i, bp w i ≤ 35 ∧ ∑ i, wp w i ≤ 35) (h : ∀ i, |u i| ≤ A)
-    (hs : 1 ≤ |S₀ u|) (s₀ : |S₀ u| ≤ A) (v₀ : |V u| ≤ A)
+    (hs : 1 ≤ |S₀ u|) (s₀ : |S₀ u| ≤ A) (v₀ : |V w u| ≤ 2*A^60)
     (hx : ∀ i, |base u i| ≤ A) (i : Axis) : |site w u i| ≤ 4*A^114 := by
   have h₀ : 0 ≤ A := by linarith
   have b : |B w u| ≤ A^35 := abs_prod ha hw.1 hx
@@ -96,13 +96,13 @@ private theorem bound {w : Slot → ℕ} {u : Fin 6 → ℝ} (ha : 1 ≤ A)
     change |T w u| ≤ _
     refine (le_mul_of_one_le_left (abs_nonneg _) (one_le_pow₀ (n:=6) hs)).trans ?_
     rw [← abs_pow,← abs_mul,eq_sub_of_add_eq (unit w u)]
-    have z := abs_sub 1 (W w u * V u)
+    have z := abs_sub 1 (W w u * V w u)
     have d' := mul_le_mul d v₀ (abs_nonneg _) (by positivity)
-    rw [← abs_mul,← pow_succ] at d'
-    change |W w u * V u| ≤ A^36 at d'
+    rw [← abs_mul,mul_left_comm,← pow_add] at d'
+    change |W w u * V w u| ≤ 2*A^95 at d'
     rw [abs_one] at z
-    linarith only [z,d',p36,c,ha]
-  | V => exact v₀.trans c'
+    linarith only [z,d',pow_le_pow_right₀ ha (by decide : 95 ≤ 114),c,ha]
+  | V => exact v₀.trans (by linarith only [pow_le_pow_right₀ ha (by decide : 60 ≤ 114),c,ha])
   | W =>
     change |W w u| ≤ _
     linarith only [d,p35,c,ha]
@@ -114,6 +114,31 @@ theorem edge_range : 1 ≤ edge ∧ edge ≤ 2^450 := by
   constructor
   · exact_mod_cast (show 1 ≤ 2*(G₀+1)^7 by decide +kernel)
   · exact_mod_cast (show 2*(G₀+1)^7 ≤ 2^450 by decide +kernel)
+
+private theorem jet_bound {s : ℝ} {z : Slot → ℝ} (ha : 2 ≤ A) (hz : ∀ i, |s * z i| ≤ A)
+    (n : ℕ) (l : List Slot) : |jet s z n l| ≤ A^(2*(n+l.length)) := by
+  have ha' : 1 ≤ A := by linarith only [ha]
+  induction n generalizing l with
+  | zero => simpa [jet] using one_le_pow₀ (n:=2*l.length) ha'
+  | succ n ih =>
+    induction l with
+    | nil => simpa [jet] using one_le_pow₀ (n:=2*(n+1)) ha'
+    | cons i l h =>
+      have b := mul_le_mul (hz i) (ih (i::l)) (abs_nonneg _) (by linarith : 0 ≤ A)
+      have e : n + (i::l).length = n+1+l.length := by simp; omega
+      rw [e,← abs_mul] at b
+      rw [jet,show 2*(n+1+(i::l).length) = 2*(n+1+l.length)+2 by simp;omega,pow_add]
+      refine (abs_sub _ _).trans ((add_le_add h b).trans ?_)
+      rw [← one_add_mul,mul_comm (1+A)]
+      exact mul_le_mul_of_nonneg_left (by nlinarith only [ha]) (by positivity)
+
+private theorem jet_length (k : Grouped.Row) : (factors (wp (weight k))).length ≤ 25 := by
+  have h (l : List Slot) : l.length = (l.map (fun _ => (1:ℕ))).sum := by
+    induction l with
+    | nil => rfl
+    | cons i l h => rw [List.length_cons,List.map_cons,List.sum_cons,add_comm,h]
+  rw [h,factors_sum]
+  exact (show ∀ m, (∑ i, wp (weight m) i • (1:ℕ)) ≤ 25 by decide +kernel) k
 
 theorem site_bound (a : Data N) (j : Box) (i : Axis) :
     |(smallSite a j i:ℝ)| ≤ 4*edge^114 := by
@@ -128,22 +153,38 @@ theorem site_bound (a : Data N) (j : Box) (i : Axis) :
     unfold S₀
     linarith only [abs_add_le 1 (u 4),abs_one (α:=ℝ),h 4]
   have lg : 1 ≤ g+1 := by linarith only [hg]
-  have key (k : Fin 6) : |1 + S₀ u ^ 6 * u k| ≤ edge := by
-    have hprod := mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) hs 6)
-      ((h k).trans (by linarith : g ≤ g+1)) (abs_nonneg _) (by positivity)
-    rw [← abs_pow,← abs_mul,← pow_succ] at hprod
-    change _ ≤ 2*(g+1)^7
-    norm_num1 at hprod
-    linarith only [one_le_pow₀ (n:=7) lg,hprod,abs_add_le 1 (S₀ u ^ 6 * u k),abs_one (α:=ℝ)]
+  have power : (g+1)^2 ≤ (g+1)^7 := pow_le_pow_right₀ lg (by decide)
+  have haveprod (k : Fin 6) : |S₀ u * u k| ≤ (g+1)^7 := by
+    rw [abs_mul]
+    exact (mul_le_mul hs ((h k).trans (by linarith : g ≤ g+1)) (abs_nonneg _) (by linarith only [lg])).trans ((sq _).symm.le.trans power)
+  have one := one_le_pow₀ (n:=7) lg
   have step : g+1 ≤ edge := by
     change _ ≤ 2*(g+1)^7
-    linarith only [le_self_pow₀ lg (show 7 ≠ 0 by decide), one_le_pow₀ (n:=7) lg]
+    linarith only [le_self_pow₀ lg (show 7 ≠ 0 by decide), one]
+  have key (j : Slot) : |base u j| ≤ edge := by
+    change |1 + S₀ u * u (idx j)| ≤ 2*(g+1)^7
+    linarith only [one,haveprod (idx j),abs_add_le 1 (S₀ u * u (idx j)),abs_one (α:=ℝ)]
+  have last : |V (weight a.row) u| ≤ 2*edge^60 := by
+    have hj (j : Slot) : |S₀ u * trim u j| ≤ edge := by
+      rw [trim_apply]
+      change _ ≤ 2*(g+1)^7
+      linarith only [one,haveprod (idx j)]
+    have large : 2 ≤ edge := by change _ ≤ 2*(g+1)^7;linarith only [one]
+    have left := (jet_bound large hj 5 (factors (wp (weight a.row)))).trans
+      (pow_le_pow_right₀ edge_range.1 (show 2*(5+(factors (wp (weight a.row))).length) ≤ 60 by
+        have := jet_length a.row;omega))
+    have right := mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) (hs.trans step) 6)
+      ((h 5).trans (by linarith only [step] : g ≤ edge)) (abs_nonneg _) (by positivity : 0 ≤ edge^6)
+    rw [← abs_pow,← abs_mul,← pow_succ] at right
+    rw [V,two_mul]
+    exact (abs_add_le _ _).trans (add_le_add left
+      (right.trans (pow_le_pow_right₀ edge_range.1 (by decide))))
   rw [smallSite,identify_graph]
   change |Int.castRingHom ℝ (site _ _ _)| ≤ _
   rw [site_map]
   refine bound edge_range.1 (fibreDegrees a.row)
     (fun k => (h k).trans (by linarith only [step])) ?_ (hs.trans step)
-    (key 5) (fun k => key (idx k)) i
+    last key i
   exact (show 1 ≤ S₀ u by simp [S₀,u,sample]).trans (le_abs_self _)
 
 theorem small_cost (a : Data N) (j : Box) (i : Axis) : v023688 (smallSite a j i) ≤ 100000 := by

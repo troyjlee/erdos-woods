@@ -1,6 +1,7 @@
 import Three.Bridge.Grid
 import Three.Bridge.Spaces
 import Three.Bridge.Short
+import Three.Bridge.Tight
 
 /-!
 # Propagation through five of the six parameters
@@ -84,8 +85,9 @@ theorem propagate (Ξ : Integral) (h : Slices Ξ)
         · rw [show edgeAt i = quota i by simp [edgeAt,ne,hj]] at bound ht
           exact short (quota i) p bound K Axis depth f (axisDegree i) Finset.univ
             ((1+3*e)*L) _ r P depth_le hdegf hpos (budget hl i) hdeg (hsh hj) ht
-        · rw [show edgeAt i = w892680 1 2 (quota i) by simp [edgeAt,ne,hj,w892680]] at bound ht
-          exact w550384 1 2 (quota i) p bound K Axis depth f (axisDegree i) Finset.univ
+        · rw [show edgeAt i = (2*quota i+1)^2 by simp [edgeAt,ne,hj]] at ht
+          exact line (quota i) p (quota_pos i) ((enough i).trans hp.le)
+            K Axis depth f (axisDegree i) Finset.univ
             ((1+3*e)*L) _ r P depth_le hdegf hpos (budget hl i) hdeg ht
       specialize out (fun _ => u i)
       rw [hf, Function.update_eq_self] at out
