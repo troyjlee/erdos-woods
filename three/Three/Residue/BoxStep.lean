@@ -76,7 +76,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
   have w := adm.width_floor
   have cost := adm.cost_small
   have sq : 10 * s.J ≤ s.J ^ 2 := by nlinarith only [show 10 ≤ s.J by linarith only [adm.big,adm.size.tJ]]
-  have six := adm.gap (show 3 ≤ s.lam by linarith only [adm.big,adm.tl]) (show 2 < 3 by decide)
+  have six := adm.gap (show 3 ≤ v594492 s by linarith only [adm.big,adm.tl]) (show 2 < 3 by decide)
   have pay : 1000 * credit s ≤ fund s := le_rfl
   have room := adm.close_radius
   obtain ⟨z, w813944, -, w216861⟩ := adm.rounded hA w573381 hv'

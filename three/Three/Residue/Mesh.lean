@@ -10,7 +10,6 @@ open w439130.E.w999802
 open w357961 w357961.w080701 w357961.w080701.w849039 w903466
 
 theorem long_step {B : ℝ} (hB : 0 < B) : LongStep B := by
-  have w294333 : SideStep B := side_step hB w919462 w856468 w203391
   have w137395 : BoxShift B := box_shift hB
   intro p _ _ W _ n k l θ R t J η δ D L q _ c I u i v hs hN hP hq w423175 hη hI hu hA hk hlk w573381 hinj
   have hsub : (c.box i).I ⊆ I := by
@@ -42,6 +41,7 @@ theorem long_step {B : ℝ} (hB : 0 < B) : LongStep B := by
     funext ω a
     simp [w927146, w104952]
   have ht : 0 < t := by linarith [hN.w536605.2.1]
+  have w294333 : SideStep (4*B/t) := side_step (by positivity) w919462 w856468 w203391
   have one := w294333 L (c := fun a => (v a : ℤ)) (y := fun a => (c.box i).g (v a) • u) i hP ht hη hk hlk
     w860387 w745764 hi' label
   have two := w294333 L (c := fun a => (v a : ℤ)) (y := fun a => (c.box i).g (v a) • u) i hP ht hη hk hlk
@@ -61,11 +61,9 @@ theorem long_step {B : ℝ} (hB : 0 < B) : LongStep B := by
         w078492 L n (w927146 E' i (v a)) ⊞₂ (c.box i).g (v a) • u) 0) ≤ δ + 1 / (2*B) := by
     rw [w903466.v039638, NNReal.coe_inv, NNReal.coe_natCast, inv_mul_le_iff₀ w532320]
     exact w994276.trans sum
-  have h2t : 2 / (t*B) ≤ 1 / (2*B) := by
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    linarith [mul_le_mul_of_nonneg_right hN.w536605.2.1 hB.le]
+  have h2t : 2 / (t*(4*B/t)) = 1 / (2*B) := by field_simp; ring
   calc _ ≤ _ := dist_triangle4 _ _ _ _
-    _ ≤ 2 / (t*B) + (δ + 1 / (2*B)) + 2 / (t*B) := add_le_add (add_le_add (by rw [dist_comm]; exact two) mid) one
+    _ ≤ 2 / (t*(4*B/t)) + (δ + 1 / (2*B)) + 2 / (t*(4*B/t)) := add_le_add (add_le_add (by rw [dist_comm]; exact two) mid) one
     _ ≤ δ + 2/B := by
       have : 2/B = 4*(1/(2*B)) := by field_simp; ring
       linarith [show 0 < 1/(2*B) by positivity]

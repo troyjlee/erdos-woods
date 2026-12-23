@@ -72,7 +72,7 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
   have room := h.triple_credit
   obtain ⟨w, hw, -, red⟩ := h.rounded hA rat ha (by linarith only [wm,hR])
     (by linarith only [wm,h.width_room]) (by linarith only [budget,room,sq_nonneg s.J,sq_nonneg s.lam,cp])
-    (by linarith only [h.power (show 2 ≤ 3 by decide),h.height_bound,sq_nonneg s.J])
+    (by linarith only [h.power (show 2 ≤ 2 by decide),h.height_bound,sq_nonneg s.J])
   refine ⟨w, hw.mono (by linarith only [h.close_radius])
     (by linarith only [room,h.cost_small,cp,sq_nonneg s.lam]), (tag.v873474 red).mono ?_ ?_⟩
   · linarith only [h.shrink (show 5 ≤ 7 by decide), h.step hi 4]

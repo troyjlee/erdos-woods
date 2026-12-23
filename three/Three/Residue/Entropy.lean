@@ -27,11 +27,7 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
   have w632629 : 0 < s.J := by linarith
   have hi : s.J⁻¹ ≤ 1 := inv_le_one_of_one_le₀ w513829
   have width : 768^2 * s.lam ^ 8 ≤ s.J ^ 3 := by
-    calc
-      _ ≤ s.lam * s.lam ^ 8 :=
-        mul_le_mul_of_nonneg_right (by linarith only [h.big,h.tl]) (by positivity)
-      _ = (s.lam ^ 3)^3 := by ring
-      _ ≤ s.J ^ 3 := pow_le_pow_left₀ (by positivity) h.cube _
+    exact le_trans (mul_le_mul_of_nonneg_right (by linarith only [h.big]) (by positivity)) h.eighth
   let d := (s.lam ^ 4)⁻¹ / 768
   have hd : s.J⁻¹ ^ 3 ≤ d ^ 2 := by
     unfold d

@@ -19,8 +19,8 @@ open scoped NNReal BigOperators
 open Filter Topology MeasureTheory
 
 def width [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 23
-def charge [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 25
-def fee [v080436] (s : Sc) (W : ℝ) := W * v594492 s ^ 2
+def charge [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 23 * friction s
+def fee [v080436] (s : Sc) (W : ℝ) := W * friction s
 def radius (s : Sc) : ℝ := 10 * s.w109547 6
 
 variable {A : v746865} {d : v622112 A} {C : ℝ}
@@ -68,13 +68,12 @@ theorem cover : 32 * width s ≤ s.lam ^ 2 := by
   exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
 
 theorem fee_le {W : ℝ} (hi : W ≤ width s) : fee s W ≤ charge s :=
-  (mul_le_mul_of_nonneg_right hi (sq_nonneg _)).trans (by unfold width charge; apply le_of_eq; ring)
+  (mul_le_mul_of_nonneg_right hi h.friction_pos.le).trans_eq (by unfold width charge; ring)
 
 theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) * Real.log (2 * (4 * W) / s.w109547 6) ≤
     fee s W := by
   have wl : 0 < W := by linarith only [lo]
   have lp := h.positive
-  have ht := h.pos
   have pos := h.tiny 6
   have cmp : 2 * (4 * W) / s.w109547 6 ≤ s.lam ^ 8 := by
     rw [Sc.w109547, inv_pow, div_inv_eq_mul, show 8 = 2+6 by decide, pow_add]
@@ -82,19 +81,24 @@ theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) *
   have log := Real.log_le_log (by positivity) cmp
   rw [Real.log_pow] at log
   norm_num at log
+  have sJ := Real.log_le_log lp h.lJ
+  have c : 64000 * Real.log s.J ≤ friction s := by
+    calc
+      _ ≤ 10^140 * cycles s := by unfold cycles; linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
+      _ ≤ _ := mul_le_mul_of_nonneg_left (le_self_pow₀ h.cycle_one (by decide)) (by norm_num)
+  unfold fee
+  linarith only [mul_le_mul_of_nonneg_left log wl.le, mul_le_mul_of_nonneg_left sJ wl.le,
+    mul_le_mul_of_nonneg_left c wl.le]
+
+theorem charge_height : charge s ≤ s.lam * v594492 s^24 := by
   calc
-    _ ≤ 2000 * (4 * W) * v594492 s := by
-      gcongr
-      linarith only [log, h.log_scale, ht]
-    _ = 8000 * (W * v594492 s) := by ring
-    _ ≤ v594492 s * (W * v594492 s) := by
-      gcongr
-      linarith only [h.big]
-    _ = fee s W := by unfold fee; ring
+    _ ≤ s.lam * v594492 s^23 * v594492 s := mul_le_mul_of_nonneg_left h.friction_small
+          (mul_nonneg h.positive.le (pow_nonneg h.pos.le _))
+    _ = _ := by ring
 
 theorem charge_le : charge s ≤ s.J := by
-  unfold charge
-  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 50 by decide)) h.positive.le) ?_
+  refine h.charge_height.trans ?_
+  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 24 ≤ 50 by decide)) h.positive.le) ?_
   rw [←sq]
   exact h.power (by decide)
 

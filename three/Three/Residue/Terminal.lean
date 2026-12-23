@@ -36,10 +36,10 @@ theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤
           (by norm_num) (by positivity)) (by positivity)
   rw [inv_mul_le_iff₀ pp]
   calc
-    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 25) := by unfold fund credit; ring
-    _ ≤ (10^32 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 25) :=
-      mul_le_mul_of_nonneg_right hs (mul_nonneg (pow_nonneg pp.le _) (pow_nonneg h.pos.le _))
-    _ = s.lam * narrow s := by unfold narrow; ring
+    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 23 * friction s) := by unfold fund credit; ring
+    _ ≤ (10^32 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 23 * friction s) :=
+      mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.friction_pos; positivity)
+    _ = s.lam * narrow s := by unfold narrow friction; ring
 
 set_option maxHeartbeats 1800000 in
 theorem Window.terminal [v080436] {s : Sc} (adm : Window s)

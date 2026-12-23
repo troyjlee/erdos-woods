@@ -74,7 +74,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 153*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 151*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -95,9 +95,18 @@ theorem root_twice : 2*t^7 ≤ J^(1/20:ℝ) := by
   exact (pow_le_pow_right₀ h.ht.one (by decide)).trans h.ht.height
 
 theorem rank : t^52 ≤ J^(7/20:ℝ) := by simpa using h.rpow20 (r:=52) (k:=7) (by decide)
-theorem tall : t^68 ≤ J^(9/20:ℝ) := by simpa using h.rpow20 (r:=68) (k:=9) (by decide)
+theorem tall : 2*t^67 ≤ J^(9/20:ℝ) := by
+  have ht := h.ht.pos
+  apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
+  rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
+      show (9/20:ℝ)*(20:ℕ) = (↑(9:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
+  have h2 : (2:ℝ)^20 ≤ t := (by norm_num : (2:ℝ)^20 ≤ 10^100).trans h.ht.huge
+  refine le_trans (mul_le_mul_of_nonneg_right h2 (by positivity)) ?_
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 9)
+  rw [← pow_succ', ←pow_mul]
+  exact pow_le_pow_right₀ h.ht.one (by decide)
 
-theorem capacity : t^72 ≤ J^(19/40:ℝ) := by
+theorem capacity : t^71 ≤ J^(19/40:ℝ) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
@@ -112,12 +121,22 @@ theorem pow_root {r : ℕ} (hr : r ≤ 7) : t^r ≤ J^(1/20:ℝ) :=
 theorem lam_rpow : (S.lam:ℝ) ≤ J^(7/20:ℝ) :=
   h.lam_upper.trans h.rank
 
-theorem lam2 : (S.lam:ℝ)^2*t^3 ≤ J^(14/20:ℝ) :=
-  calc
-    _ ≤ (t^52)^2 * t^3 := mul_le_mul_of_nonneg_right
-      (pow_le_pow_left₀ (S.lam.2) h.lam_upper 2) (pow_nonneg h.ht.pos.le _)
-    _ = t^107 := by ring
-    _ ≤ J^(14/20:ℝ) := by simpa using h.rpow20 (r:=107) (k:=14) (by decide)
+theorem lam2 : (S.lam:ℝ)^2*t^3 ≤ J^(14/20:ℝ) := by
+  have ht := h.ht.pos
+  have hl : (S.lam:ℝ) ≤ 2 * t^51 := by
+    rw [h.num.lam]
+    linarith only [Nat.ceil_lt_add_one (show 0 ≤ t^51 by positivity),one_le_pow₀ (n:=51) h.ht.one]
+  refine le_trans (show (S.lam:ℝ)^2*t^3 ≤ 4 * t^105 by
+    refine le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (S.lam.2) hl 2) (pow_nonneg ht.le _)) ?_
+    exact le_of_eq (by ring)) ?_
+  apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
+  rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
+      show (14/20:ℝ)*(20:ℕ) = (↑(14:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow, ←pow_mul]
+  have h4 : (4:ℝ)^20 ≤ t := (by norm_num : (4:ℝ)^20 ≤ 10^100).trans h.ht.huge
+  refine le_trans (mul_le_mul_of_nonneg_right h4 (by positivity)) ?_
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 14)
+  rw [← pow_succ', ←pow_mul]
+  exact pow_le_pow_right₀ h.ht.one (by decide)
 
 end Parameters
 

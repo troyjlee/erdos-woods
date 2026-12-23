@@ -52,11 +52,14 @@ theorem recover (j : ℕ) (α z ς e ε D : ℝ) (L : w131897 → ℤ)
   have pay : (samples s : ℝ) * fee s (32 * v594492 s) ≤ narrow s := by
     calc
       _ ≤ 2 * (s.lam ^ 3) * fee s (32 * v594492 s) :=
-        mul_le_mul_of_nonneg_right h.qhigh (by unfold fee; positivity)
-      _ = s.lam ^ 3 * (64 * v594492 s ^ 3) := by unfold fee; ring
-      _ ≤ s.lam ^ 3 * (v594492 s * v594492 s ^ 3) := by
+        mul_le_mul_of_nonneg_right h.qhigh (by unfold fee; have := h.friction_pos; positivity)
+      _ = s.lam ^ 3 * (64 * v594492 s * friction s) := by unfold fee; ring
+      _ ≤ s.lam ^ 3 * (v594492 s * v594492 s ^ 2) := by
+        rw [show 64 * v594492 s * friction s = v594492 s * (64 * friction s) by ring, sq]
+        have := h.friction_pos
         gcongr
-        linarith only [h.big]
+        · linarith only [h.big]
+        · exact h.friction_small
       _ ≤ narrow s := by
         refine le_trans ?_ h.narrow_floor
         rw [← pow_succ']

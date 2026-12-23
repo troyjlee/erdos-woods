@@ -41,7 +41,7 @@ def LongStep (B : ℝ) : Prop := ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : w6
   {t J η δ : ℝ} {D : v873289 W} (L : w057328 D η l) {q : ℕ → ℕ} [∀ i, NeZero (q i)] (c : v887503 n q) {I : Finset v642603}
   {u : W.M.F} (i : Fin n) (v : Fin k → ℕ), slack l J B → w626514 p n l θ R t J → w080701.w478944 p η l →
   (∀ i < n, (q (i + 1) : ℝ) * J ^ 45 ≤ q i) → (∀ i, 2 ≤ q i) → η ≤ t⁻¹ ^ 2 → (∀ i ≤ n, c.name i ∈ I) → v050344 (w886509 I) u →
-  w652623 L c I δ u → 3 ≤ k → (l : ℝ) * B ≤ k → (∀ a, (v a : ℝ) ≤ J ^ 40) → (Function.Injective fun a => (v a : ZMod p)) →
+  w652623 L c I δ u → 3 ≤ k → (l : ℝ) * (4*B/t) ≤ k → (∀ a, (v a : ℝ) ≤ J ^ 40) → (Function.Injective fun a => (v a : ZMod p)) →
   v050344 (w886509 I) ((k : ℝ≥0)⁻¹ • w512847 p (fun a => (v a : ℤ)) (fun a => (c.box i).g (v a) • u) 0) ∧
     w652623 L c I (δ + 2/B) ((k : ℝ≥0)⁻¹ • w512847 p (fun a => (v a : ℤ)) (fun a => (c.box i).g (v a) • u) 0)
 

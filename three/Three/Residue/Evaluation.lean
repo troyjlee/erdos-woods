@@ -42,7 +42,7 @@ theorem avoiding (k Q : ℕ) (hQ : 1 ≤ Q) (hk : (k : ℝ) ≤ s.lam) (w463900 
       ∀ v : Fin k, ¬ ((p.1.1 : ℕ) : ℤ) ∣ (Q : ℤ) + (v : ℕ) := by
   have hn := win.primes (show 10 ≤ 10 by decide)
   have hC : 2 * 2 + 2 ≤ s.J := by linarith only [win.big,win.size.tJ]
-  have h2 := win.power (show 2 ≤ 3 by decide)
+  have h2 := win.power (show 2 ≤ 2 by decide)
   have w308795 := win.lJ
   have hl := win.positive
   have w513829 : 1 ≤ s.J := by linarith

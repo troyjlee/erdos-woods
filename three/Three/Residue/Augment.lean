@@ -37,7 +37,8 @@ theorem fund_pos : 0 < fund s := by
   exact mul_pos (by norm_num) h.credit_pos
 
 theorem cost_small : charge s ≤ s.lam ^ 2 := by
-  rw [charge,sq]
+  refine le_trans h.charge_height ?_
+  rw [sq]
   exact mul_le_mul_of_nonneg_left (h.room (by decide)) h.positive.le
 
 theorem close_radius : radius s ≤ 1 := h.radius_bound.trans (h.tiny_one 5)
@@ -76,7 +77,7 @@ theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D :
   have hs := hF.smul hA s.w900349
   rw [h.smul_scale, ← sq] at hs
   have j2 := h.height_bound
-  have l2 := h.power (show 2 ≤ 3 by decide)
+  have l2 := h.power (show 2 ≤ 2 by decide)
   have j := h.large
   have l := h.scale
   have w := h.width_floor

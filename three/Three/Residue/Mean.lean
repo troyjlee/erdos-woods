@@ -40,7 +40,7 @@ theorem ordered {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) (u : ℕ → A.M.F
         dist (A.w420401 p.1 w) (w080701.w502595 (fun i => A.w420401 p.1 (u i)) N) ≤
           N * radius s := by
   have hrp := h.radius_pos
-  have hcp : 0 ≤ fee s W := mul_nonneg (by linarith only [lo]) (pow_nonneg h.pos.le _)
+  have hcp : 0 ≤ fee s W := mul_nonneg (by linarith only [lo]) h.friction_pos.le
   induction N with
   | zero =>
     refine ⟨0, by simpa using IsRat.v665726 hA, by simp [w080701.w502595], .v586705 (by simp) fun p => ?_⟩

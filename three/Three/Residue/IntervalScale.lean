@@ -74,7 +74,7 @@ theorem pulse_log : Real.log s.J ≤ pulse s := by
   linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
 
 theorem pulse_scale : 40 * Real.log s.lam ≤ pulse s := by
-  have hJ := Real.log_le_log h.positive ((le_self_pow₀ (by linarith only [h.scale]) (by decide)).trans h.cube)
+  have hJ := Real.log_le_log h.positive h.lJ
   unfold pulse cycles
   linarith only [hJ,Real.log_nonneg (h.one.trans h.size.tJ)]
 
@@ -106,18 +106,16 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+46) := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+44) := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
-  have b : (8*10^32)*cycles s^(j+8) ≤ v594492 s := by
-    refine le_trans ?_ h.size.window
-    change _ ≤ 2 * 10 ^ 144 * cycles s ^ 72
-    exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (pow_nonneg (by linarith) _) (by norm_num)
+  have b : (8*10^172)*cycles s^(j+47) ≤ v594492 s :=
+    h.poly (by norm_num) (by omega)
   unfold reserve narrow
   calc
-    _ = ((8*10^32)*cycles s^(j+8)) * (s.lam ^ 3 * v594492 s ^ 45) := by rw [pow_add]; ring
-    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 45) := by gcongr
+    _ = ((8*10^172)*cycles s^(j+47)) * (s.lam ^ 3 * v594492 s ^ 43) := by rw [pow_add]; ring
+    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 43) := by gcongr
     _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
@@ -133,7 +131,7 @@ theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
   have p := h.size.Jpos
   have hl := h.positive
   have large : 10 * s.lam ≤ s.J := by
-    simpa only [pow_one] using h.gap (show 10 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 3)
+    simpa only [pow_one] using h.gap (show 10 ≤ v594492 s by linarith only [h.big,h.tl]) (by decide : 1 < 3)
   have cost := h.cost
   have t : slopeCost s * i * z ≤ s.lam * 2 * (2 * s.J) := by gcongr;exact cost.2
   linarith only [t,hy,mul_le_mul_of_nonneg_right large p.le,

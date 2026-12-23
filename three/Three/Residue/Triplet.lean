@@ -6,7 +6,7 @@ import P.M34459
 # Interpolation on three rational inputs
 
 The interpolation cost from Project 11, P.M34459, is cubic in
-the actual range. The range 4 λ t²³ places it below λ⁴t³²/10.
+the actual range. The range 4 λ t²³ places it below λ⁴t²³/10.
 -/
 
 set_option autoImplicit false
@@ -28,9 +28,13 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 3841920 * v594492 s ^ 44 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 46 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
-  unfold credit width
+  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2*v594492 s^23) ≤ credit s by
+    unfold credit
+    rw [←mul_assoc _ _ (friction s)]
+    exact le_mul_of_one_le_right (by positivity) h.friction_one) (by norm_num))
+  unfold width
   field_simp
   linarith only [b]
 

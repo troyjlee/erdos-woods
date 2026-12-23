@@ -40,7 +40,7 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ ≤ t ^ (b + 9) := by
         nlinarith [show t ^ (b + 9) = t * t ^ (b + 8) by ring, pow_nonneg ht0 (b + 8)]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Iris J t) :
+theorem rank_bound {J t : ℝ} (h : Residue.Jade J t) :
     t ^ 60 ≤ J ^ (19 / 40 : ℝ) := by
   have ht := h.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.Jpos.le _)
@@ -109,7 +109,7 @@ private lemma row_height {t L J M h s : ℝ} {b : ℕ} (ht : 20 ≤ t) (hs : s �
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : Budget S 51 J t) (ht : Residue.Iris J t)
+    (hN : Budget S 51 J t) (ht : Residue.Jade J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3) :
@@ -194,7 +194,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hbound' : w340560 (expanded S J) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 51 := by linarith [one_le_pow₀ (n := 51) w038255]
     have w531709 : (t ^ 51) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 153)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 151)).trans ht.height
     exact hbound.trans (row_height w579674 ha (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
   refine ⟨y, w674138, w361177.mono (Nat.le_floor hKr), ⟨w674138, w361177.mono w907243, ?_⟩,

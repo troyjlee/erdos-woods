@@ -19,7 +19,6 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w439130.E.w999802
-open private w439130.E.w999802.w594794 from P.M30647
 
 variable [v080436] {A : v746865} {d : v622112 A}
   {s : Sc} {𝒮 : w181769.w889322 A 2 10 s}
@@ -38,14 +37,38 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   have l := hs.positive
   have ll := hs.mesh_large
   have ht : 2 ≤ s.lam * mesh s := by nlinarith only [hl,ll]
-  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J := by
+  have t := hs.pos
+  have j := hs.size.Jpos
+  have tj : 2*v594492 s^4 ≤ s.J := (hs.absorb hs.ord (by decide)).trans hs.lJ
+  have tj' : 2*v594492 s^2 ≤ s.J :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (show 2 ≤ 4 by decide)) (by norm_num)).trans tj
+  have hx : 2*s.J⁻¹ ≤ 1 := by rw [←div_eq_mul_inv,div_le_one j]; exact hs.large
+  have hJ : 0 ≤ s.J⁻¹ := by positivity
+  have hH := v724198.w882061 (q := 2 * s.J⁻¹ ^ 3) (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])
+  have hsq : √(2 * s.J⁻¹ ^ 3) ≤ (s.J * v594492 s ^ 2)⁻¹ := by
+    rw [Real.sqrt_le_iff]
+    refine ⟨by positivity, ?_⟩
+    field_simp
+    exact tj
+  have hs' : 2 * s.J⁻¹ ^ 3 * s.J ≤ (s.J * v594492 s ^ 2)⁻¹ := by
+    field_simp
+    exact tj'
+  have hy : Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J ≤ 3 * (s.J * v594492 s ^ 2)⁻¹ :=
+    by linarith only [hH,hsq,hs']
+  have hy0 : 0 ≤ Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J :=
+    add_nonneg (Real.binEntropy_nonneg (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])) (by positivity)
+  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J * v594492 s^2 := by
     rw [mul_pow]
     exact le_trans (by
       convert mul_le_mul_of_nonneg_left hs.mesh_capacity (sq_nonneg s.lam) using 1 <;> ring)
       hs.cube
-  have h := w439130.E.w999802.w594794 (s:=⟨s.J,s.lam*mesh s⟩) ht hb
-  simpa only [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le, Real.coe_toNNReal _
-    (show 0 ≤ s.lam * mesh s by linarith only [ht])] using h
+  have fit : 768 * (s.lam * mesh s)^2 * (s.J * v594492 s ^ 2)⁻¹ ≤ 1 := by
+    rw [←div_eq_mul_inv,div_le_one (by positivity)]
+    exact hb
+  rw [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le]
+  refine (pow_le_one_iff_of_nonneg (by positivity) two_ne_zero).1 ?_
+  rw [mul_pow, Real.sq_sqrt hy0]
+  linarith only [fit,mul_le_mul_of_nonneg_left hy (sq_nonneg (s.lam*mesh s))]
 
 theorem center_dist (𝒮 : w181769.w889322 A 2 10 s)
     (p : w353565 10 s.J) (u : A.M.F) (v : (𝒮 p).W.M.F) :
@@ -154,6 +177,8 @@ theorem Window.bootstrap {c : v887503 2 (w439130.E.w999802.size 2 s)} (hs : Wind
     have := hs.positive
     have := hs.pos
     have := hs.mesh_pos
+    have := hs.order_pos
+    have := hs.pulse_pos
     exact le_add_of_nonneg_right (by positivity)
 
 end ErdosWoods.Three.Residue

@@ -71,7 +71,7 @@ theorem nodeStep :
     {N : Fin k → ℤ} {π' : ℝ} (F : w954849 Z α γ y ρ k N H π') {d : v622112 A} {n : ℕ}
         (S : w361980 d n) (J t : ℝ) (a : σ × Fin n → ℝ≥0) (e p m : ℝ) (s : ℤ × ℤ),
     Budget S 51 J t → 20 ≤ t → 20 ≤ J → 2 * t ^ 7 ≤ J ^ (1 / 20 : ℝ) →
-    t ^ 68 ≤ J ^ (9 / 20 : ℝ) → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
+    2 * t ^ 67 ≤ J ^ (9 / 20 : ℝ) → 0 < n → α ≠ γ → (∀ δ, Loc (Z δ)) → A.w152852 y → w660772 S Z a y e p m →
     ∑ x, (a x : ℝ) ≤ t ^ 3 → w004246 (fun j => a (α, j)) (fun j => a (γ, j)) →
     0 < k ∧ (k : ℝ) ≤ t ^ 7 → (H : ℝ) ≤ t ^ 7 → (ρ : ℝ) ≤ t ^ 60 →
     d.D y ≤ J ^ (34 / 20 : ℝ) → F.v732368 s → ht s ≤ 3 * J →
@@ -99,8 +99,7 @@ theorem nodeStep :
     _ ≤ t ^ 7 * t ^ 60 := by gcongr
     _ = _ := by rw [← pow_add]
   have kps : 2 * ((k : ℝ) * ρ) ≤ u ^ 9 := calc
-    _ ≤ t * t ^ 67 := mul_le_mul (by linarith only [w579674]) kp (by positivity) (by positivity)
-    _ = t ^ 68 := by rw [← pow_succ']
+    _ ≤ 2 * t ^ 67 := mul_le_mul_of_nonneg_left kp (by norm_num)
     _ ≤ J ^ (9 / 20 : ℝ) := htp
     _ = u ^ 9 := by rw [← w462571]; norm_num
   have w615223 : (k : ℝ) * ρ ≤ u ^ 9 :=

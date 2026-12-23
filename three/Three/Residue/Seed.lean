@@ -66,7 +66,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   have hT : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hadm.pulse_big
   have w846707 := hadm.pulse_pos
   have hl := hadm.pulse_le.trans hadm.tl
-  have w513829 := hadm.cube
+  have w513829 := hadm.power (show 2 ≤ 2 by decide)
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ (by linarith)).trans w513829
   have w340901 : 1 ≤ s.J ^ 45 := one_le_pow₀ hJ1
   have hε0 := hadm.slender_pos

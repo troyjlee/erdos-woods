@@ -45,10 +45,9 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) �
   have extra : 2000 * E.w492462 ^ 2 * Real.log (2 * E.H * E.w492462) ≤ s.J ^ 3 := by
     calc
       _ ≤ 2000 * E.w492462 ^ 2 * s.lam ^ 2 := by gcongr
-      _ ≤ s.lam * (s.lam ^ 3) ^ 2 * s.lam ^ 2 := by gcongr
-      _ = s.lam ^ 9 := by ring
-      _ ≤ s.lam ^ (3 * 3) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
-      _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.cube _
+      _ ≤ 2000 * (s.lam ^ 3) ^ 2 * s.lam ^ 2 := by gcongr
+      _ = 2000 * s.lam ^ 8 := by ring
+      _ ≤ _ := le_trans (mul_le_mul_of_nonneg_right (by linarith only [h.big]) (by positivity)) h.eighth
   refine (h.signed (a := 5) (b := 7) (c := 6) (k := 3) (by intro n hn; omega) (by decide)
     (fun p => 4 * f p / s.lam^4) (fun p => div_nonneg (mul_nonneg (by norm_num) (h0 _)) (pow_nonneg lp.le _))
     (fun T => ?_)).mono le_rfl fun p hp E' red x off => ?_

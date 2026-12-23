@@ -82,7 +82,7 @@ theorem total {D₁ D₂ : ℝ} (h₁ : D₁ ≤ s.J ^ 2 / 2) (h₂ : D₂ ≤ s
     factor s * (D₁ + D₂ + narrow s) ≤ s.J ^ 3 := by
   have jp := win.size.Jpos
   have h3 : narrow s ≤ s.J ^ 2 := by linarith only [win.narrow_small,sq_nonneg s.J]
-  have h4 : 2 * s.lam ^ 2 ≤ s.J := win.gap win.scale (by decide)
+  have h4 : 2 * s.lam ^ 2 ≤ s.J := win.gap win.ord (by decide)
   calc
     _ ≤ factor s * (2 * s.J ^ 2) := mul_le_mul_of_nonneg_left
       (by linarith only [h₁,h₂,h3]) win.factor_pos.le
@@ -124,7 +124,7 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
         have : 1 ≤ s.lam := by linarith only [win.scale]
         gcongr <;> norm_num
       _ = _ := by ring
-  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 45 :=
+  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 43 :=
     mul_le_mul (by linarith only [win.big,win.tl]) (pow_le_pow_right₀ win.one (by decide))
       (by positivity) lp.le
   calc
@@ -133,8 +133,8 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ 4 * factor s * (8000 * s.lam ^ 2 * v594492 s ^ 36) :=
       mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
     _ = (factor s * s.lam ^ 2) * (32000 * v594492 s ^ 36) := by ring
-    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 45) := by gcongr
-    _ = factor s * (s.lam ^ 3 * v594492 s ^ 45) := by ring
+    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 43) := by gcongr
+    _ = factor s * (s.lam ^ 3 * v594492 s ^ 43) := by ring
     _ ≤ _ := by
       rw [pow_zero, mul_one]
       exact mul_le_mul_of_nonneg_left win.narrow_floor (by positivity)

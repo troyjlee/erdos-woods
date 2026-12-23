@@ -37,7 +37,7 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   have hτ : depth s * 100 = slender s * s.lam :=
     div_mul_cancel₀ _ (by norm_num)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
-  have w493113 := hadm.cube
+  have w493113 := hadm.power (show 2 ≤ 2 by decide)
   have fp := hadm.fund_pos
   have w038255 : 1 ≤ v594492 s := by nlinarith
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ w239942).trans w493113
