@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{769{,}360}.$$
+$$\ln N < 2^{753{,}940}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{769{,}360}) < 2^{2^{769{,}361}}.$$
+$$N < \exp(2^{753{,}940}) < 2^{2^{753{,}941}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $769{,}360$ is a refinement developed in this Lean project.
+The exponent $753{,}940$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -41,14 +41,14 @@ The common argument factors $N^3-N$ into [three factors](Three/Blocks/Binary.lea
 ### How the exponent decreases
 
 1. [Orthogonality under invariant translations](Three/Residue/NormalShift.lean) gives an [exact projection formula](Three/Residue/FlatProject.lean) when one component is semistable. This lets [the thinning operator](Three/Residue/FlatThin.lean) act separately on independent summands. A [recurrence for the even moments](Three/Residue/Moments.lean) gives a twenty-fourth moment bound. Both projections can use [the same sample count](Three/Residue/Sampling.lean) of $\lceil \lambda^3\rceil$. The [first sampling step](Three/Residue/First.lean) uses a [logarithmic cutoff](Three/Residue/IntervalScale.lean) of $10^7(2\ln J+4)$ for the Gaussian frequencies. A [joint exponential potential](Three/Residue/Potential.lean) handles rounding across primes and the degree. For $\lambda=\lceil t^{51}\rceil$, the [return projection](Three/Residue/Recover.lean) uses width $32t$, so the final rounded additions cost less than those for the intermediate projections. This gives an [interpolation estimate](Three/Residue/MaxLog.lean) with exponent $201$. In the [simultaneous lift](Three/Levels/Assemble.lean) the loss carries a single factor of $\lambda$ and the available height carries $\lambda^2$. The [two levels](Three/Levels/Frame.lean) have ranks $\lfloor t^{60}\rfloor$ and $\lfloor t^{67}\rfloor$. The [larger frame](Three/Levels/Powers.lean) can use rank up to $\lfloor J^{19/40}\rfloor$ and height $J^{34/20}$. These estimates give a [construction](Three/Levels/Construction.lean) with $J=t^{155}$ in place of $J=t^{1141}$.
-2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=1/1750000$ the arithmetic comparison can use an allowance of $5e$.
-3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{999}$.
-4. A [weighted table of seven rows](Three/Blocks/BinaryParts.lean) uses nonempty subset sums of $(1,b,c)$ to group the cubic as $X_0X_1^b X_2^c$. Each row picks $(b,c)$ from $(2,4),(2,7),(2,8),(2,14),(2,15),(4,15),(4,18)$. One row gives $\ln U\ge 1.77185\ln N$. The [polynomial parametrization](Three/Bridge/Fibres.lean) uses $S=1+u_4$, $\psi=1+S^6 u_3$, $X_1=\psi(1+S^6u_1)$ and $X_2=1+S^6u_2$. Setting $Y=u_0X_1^bX_2^c$ and $X_0=u_0(Y^2-S^{110})$ enforces the main equation. Separate cofactors $Z_i=\psi\prod_{j\ne i}X_j$ share the same $\psi$. Writing $V=1+S^6u_5$ gives a polynomial $T$ with $S^6T+WV=1$. The auxiliary prime avoids $N^3-N$, so [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) has six variables with degree bounds $3,9,37,10,330,1$. [Interpolation](Three/Bridge/Interpolate.lean) allocates two elevenths of the vanishing order to each of the first five variables and one eleventh to the last. [Weighting the second coordinate](Three/Orders/Scaled.lean) by $\lceil 56p/55\rceil$ keeps [the denominator cost](Three/Simultaneous/Homogeneous.lean) at most $480673p$. This gives [a degree bound](Three/Simultaneous/GraphTerms.lean) of $1481225p$ at order $4999p$. [The threshold](Three/Threshold/Numbers.lean) allows $17e$ for interpolation. The first five variables use a quota of $566178$ times the axis degree and the last uses $1132355$. The [expression count](Three/Rule/Leaves.lean) is below $2^{282}$. The [eleven axes](Three/Ambient/Axes.lean) use [sixteen Witt coordinates](Three/Volume/Coordinates.lean). The three factors, $S$ and $Y$ each take two digits. The cofactors and $T,V,W$ each take one.
-5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}327{,}060{,}570{,}441\cdot 2^{248}$. It uses $512 Q^{51}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
+2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=1/997000$ the arithmetic comparison can use an allowance of $e$.
+3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{973}$.
+4. A [weighted table of seven rows](Three/Blocks/BinaryParts.lean) uses nonempty subset sums of $(1,b,c)$ to group the cubic as $X_0X_1^b X_2^c$. Each row picks $(b,c)$ from $(2,4),(2,7),(2,8),(2,14),(2,15),(4,15),(4,18)$. One row gives $\ln U\ge 1.77185\ln N$. The [polynomial parametrization](Three/Bridge/Fibres.lean) uses $S=1+u_4$, $\psi=1+S^6 u_3$, $X_1=\psi(1+S^6u_1)$ and $X_2=1+S^6u_2$. Setting $Y=u_0X_1^bX_2^c$ and $X_0=u_0(Y^2-S^{110})$ enforces the main equation. Separate cofactors $Z_i=\psi\prod_{j\ne i}X_j$ share the same $\psi$. Writing $V=1+S^6u_5$ gives a polynomial $T$ with $S^6T+WV=1$. The auxiliary prime avoids $N^3-N$, so [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) has six variables with degree bounds $3,9,37,10,330,1$. [Interpolation](Three/Bridge/Interpolate.lean) allocates two elevenths of the vanishing order to each of the first five variables and one eleventh to the last. [Weighting the second coordinate](Three/Orders/Scaled.lean) by $\lceil 56p/55\rceil$ keeps [the denominator cost](Three/Simultaneous/Homogeneous.lean) at most $480673p$. This gives [a degree bound](Three/Simultaneous/GraphTerms.lean) of $1481225p$ at order $4999p$. [The threshold](Three/Threshold/Numbers.lean) allows $11e$ for interpolation. The [lower bound](Three/Threshold/Lower.lean) uses a strict inequality at the target. The first five variables use a quota of $498502$ times the axis degree and the last uses $997003$. The [expression count](Three/Rule/Leaves.lean) is below $2^{280}$. The [eleven axes](Three/Ambient/Axes.lean) use [sixteen Witt coordinates](Three/Volume/Coordinates.lean). The three factors, $S$ and $Y$ each take two digits. The cofactors and $T,V,W$ each take one.
+5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=16{,}985{,}476{,}366{,}336\cdot 2^{242}$. It uses $512 Q^{51}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
 
-$$(512\cdot 15{,}327{,}060{,}570{,}441^{51})^{155}\le 2^{347{,}646}.$$
+$$(512\cdot 16{,}985{,}476{,}366{,}336^{51})^{155}\le 2^{348{,}816}.$$
 
-Since $347{,}646+248\cdot 51\cdot 155=3\cdot 769{,}362$, it suffices to have $J\ge 2^{769{,}362}$. The factor $7>4$ gives the stated exponent $769{,}360$ for $\ln N$. The radical inequality then rules out a match.
+Since $348{,}816+242\cdot 51\cdot 155=3\cdot 753{,}942$, it suffices to have $J\ge 2^{753{,}942}$. The factor $7>4$ gives the stated exponent $753{,}940$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 

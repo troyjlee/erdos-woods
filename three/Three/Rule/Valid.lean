@@ -18,7 +18,7 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 
 theorem axis_card : Fintype.card Axis = 11 := by decide +kernel
 
-theorem scale_cast : (scale:ℝ) = 2^282 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
+theorem scale_cast : (scale:ℝ) = 2^280 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
 
 theorem allowance_eq : 1/(scale:ℝ) = allowance := by rw [scale_cast,allowance]
 
@@ -78,8 +78,8 @@ theorem table_ok : table.v855993 := by
   intro r hr
   obtain rfl := one_rule hr
   refine ⟨⟨⟨.s,Finset.mem_univ _⟩,?_,?_⟩,main_ok,?_⟩
-  · change 0 ≤ 6*e;unfold e;norm_num
-  · change 6*e ≤ scale;unfold e;linarith only [scale_big]
+  · change 0 ≤ 5*e;unfold e;norm_num
+  · change 5*e ≤ scale;unfold e;linarith only [scale_big]
   intro f hf
   obtain rfl := one_factor hf
   exact ⟨rfl,price_pos.le⟩
@@ -87,11 +87,11 @@ theorem table_ok : table.v855993 := by
 theorem start_ok : w522312 table start e := by
   intro r hr
   obtain rfl := one_rule hr
-  change 2*e ≤ 3*e ∧ 3*e ≤ scale ∧ 2*e ≤ 6*e ∧ main.v783589 (w714560 (2*e))
+  change 2*e ≤ 3*e ∧ 3*e ≤ scale ∧ 2*e ≤ 5*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 22*e;linarith only [e_pos]
-  · change 2*e ≤ price+6*e;linarith only [price_pos,e_pos]
+  · intro j;change 2*e ≤ 16*e;linarith only [e_pos]
+  · change 2*e ≤ price+5*e;linarith only [price_pos,e_pos]
   trivial
 
 #print axioms table_ok

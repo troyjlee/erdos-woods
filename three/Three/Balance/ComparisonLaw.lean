@@ -30,29 +30,29 @@ def Required (Q : ℕ) (J : ℝ) : Prop :=
   ∀ M : ℤ, M ≠ 0 → v023688 M ≤ scale * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
     ∀ y a, w077423 table Q J q y a → ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ q * M ∧ scale < p ∧ scale ≤ N ∧
       N ^ 3 ≤ p ∧ ∀ y', (∀ v, w093809 q ((p : ℤ) ^ 2) (y v) (a v) (y' v)) → ∃ len,
-        w877795 p depth N e scale y' len ∧ w903476 table start len (fun v l => v023688 (y v l) / J) (2 * e) (5*e)
+        w877795 p depth N e scale y' len ∧ w903476 table start len (fun v l => v023688 (y v l) / J) (2 * e) e
 
 def Law (J₀ D : ℕ) : Prop := ∀ J : ℝ, J₀ ≤ J → Required D J
 
 theorem impossible (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len)
-    (rule : w903476 table start len (ratHeight a q) (2*e) (5*e)) : False := by
+    (rule : w903476 table start len (ratHeight a q) (2*e) e) : False := by
   obtain ⟨bound,small⟩ := tested hn hq hp hl avoid ht data
   have hh := rule single (List.mem_singleton_self _)
   change ((ratHeight a q .goal .W*price+0)-gamma-2*e)*len source main ≤
-    (ratHeight a q .goal .W*price*(len source combined+len source atGoal)+0)+5*e at hh
+    (ratHeight a q .goal .W*price*(len source combined+len source atGoal)+0)+e at hh
   rw [height_W a q hn,add_zero,add_zero] at hh
   obtain ⟨lo,hi⟩ := density_range a hn
   have pos := charge_pos lo
-  have cost : 3*allowance ≤ e := by norm_num [allowance,e]
-  have contra : 6*e < e+5*e := calc
+  have cost : 3*allowance ≤ 1/100*e := by norm_num [allowance,e]
+  have contra : 101/100*e < 1/100*e+e := calc
     _ < density a*price-gamma-2*e := pos
     _ ≤ (density a*price-gamma-2*e)*len source main :=
       le_mul_of_one_le_right (by linarith only [pos,e_pos]) bound
-    _ ≤ density a*price*(len source combined+len source atGoal)+5*e := hh
-    _ ≤ density a*price*e + 5*e :=
+    _ ≤ density a*price*(len source combined+len source atGoal)+e := hh
+    _ ≤ density a*price*(1/100*e) + e :=
       add_le_add_left (mul_le_mul_of_nonneg_left (small.trans cost) (charge_nonneg lo)) _
-    _ ≤ _ := add_le_add_left (mul_le_of_le_one_left e_pos.le (charge_small hi).le) _
+    _ ≤ _ := add_le_add_left (mul_le_of_le_one_left (by have := e_pos;positivity : 0 ≤ 1/100*e) (charge_small hi).le) _
   linarith only [contra]
 
 variable {H : ℝ}

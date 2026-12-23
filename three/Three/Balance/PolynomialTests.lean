@@ -54,7 +54,7 @@ theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
   have pl : 0 < L := by linarith only [big]
   have pp : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
   have grid := upper_each data pl (grid_upper a hn hq hp pl avoid ht)
-  have last := upper_goal data pl (local_upper big (fun _ u => at_target u))
+  have last := upper_goal data pl (local_zero (fun _ u => at_target u))
   refine ⟨lower_rule data pl (lower_at a hn big pp avoid ht),?_⟩
   change len source each + len source atGoal ≤ 3*allowance
   linarith only [grid,last,allowance_pos]

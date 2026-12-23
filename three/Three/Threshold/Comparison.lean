@@ -32,9 +32,9 @@ structure Comparison (p : ℕ) (L d : ℝ) (E : Tests R) (τ : Size R) (W : Orde
   target : ℝ
   comparison : (d*price-gamma-2*e)*main ≤ d*price*(combined+target)+allowance
   subadditive : combined ≤ grid+origin
-  at_grid : UpperTest p L (17*e) E.deg E.grid φ → grid ≤ allowance
+  at_grid : UpperTest p L (11*e) E.deg E.grid φ → grid ≤ allowance
   at_origin : UpperTest p L e E.deg E.origin φ → origin ≤ allowance
-  at_target : UpperTest p L e E.deg W φ → target ≤ allowance
+  at_target : UpperTest p L 0 E.deg W φ → target ≤ allowance
   lower : LowerTest p L E τ φ → 1 ≤ main
 
 theorem local_upper {O : Order R} (big : 1099511627776 ≤ L)
@@ -47,19 +47,27 @@ theorem local_upper {O : Order R} (big : 1099511627776 ≤ L)
   have nz : 0 < n := by exact_mod_cast z
   exact vanish A (O.mono t nz)
 
+theorem local_zero {O : Order R}
+    (vanish : ∀ A, O.ge 1 A → φ A = 0) :
+    UpperTest p L 0 E.deg O φ := by
+  rintro A _ ⟨n,t,u⟩
+  have z : 0 < (n:ℝ) := lt_of_le_of_lt (by simp) u
+  have nz : 0 < n := by exact_mod_cast z
+  exact vanish A (O.mono t nz)
+
 theorem incompatible {W : Order R} (c : Comparison p L d E τ W φ)
     (low : 177185/700000 ≤ d) (up : d ≤ 3/7)
     (big : 1099511627776 ≤ L) (test : LowerTest p L E τ φ)
-    (grid : UpperTest p L (17*e) E.deg E.grid φ)
+    (grid : UpperTest p L (11*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0) : False := by
   have a := c.at_grid grid
   have b := c.at_origin (local_upper big origin)
-  have t := c.at_target (local_upper big target)
+  have t := c.at_target (local_zero target)
   have small : c.combined+c.target ≤ 3*allowance := by linarith only [c.subadditive,a,b,t]
   have left := charge_pos low
-  have pos : 0 < d*price-gamma-2*e := (by have := e_pos; positivity : (0:ℝ) < 6*e).trans left
-  have fin : 6*e < 4*allowance := calc
+  have pos : 0 < d*price-gamma-2*e := (by have := e_pos; positivity : (0:ℝ) < 101/100*e).trans left
+  have fin : 101/100*e < 4*allowance := calc
     _ < d*price-gamma-2*e := left
     _ ≤ (d*price-gamma-2*e)*c.main := le_mul_of_one_le_right pos.le (c.lower test)
     _ ≤ _ := c.comparison

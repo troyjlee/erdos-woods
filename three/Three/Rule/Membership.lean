@@ -40,10 +40,10 @@ theorem join_list {w : Label} {ws : List Label} {T : Finset Axis} {c : ℝ}
     exact h u (by simp only [List.mem_cons] at *;tauto)
 
 theorem grid_part (a : Data N) (q : ℕ) (t : ℤ) (hl : 0 < L)
-    (h : Above (filters p a).grid (22*e*L*p) (F.val : RingAt (Closed p))) :
+    (h : Above (filters p a).grid (16*e*L*p) (F.val : RingAt (Closed p))) :
     F ∈ piece p L a q t each := by
   have he := e_pos
-  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=22*e*L) (by positivity)).mp h
+  have hg := (grid_vanish (P:=F.val) (sampled p a) (L:=16*e*L) (by positivity)).mp h
   apply join_list
   intro v hv
   obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -85,7 +85,7 @@ theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   · obtain ⟨j,hj,ht⟩ := ob
     have hjp : 0 < j := by exact_mod_cast (lt_of_le_of_lt (show (0:ℝ) ≤ _ by positivity) ht)
     exact Subtype.ext (hj.resolve_left hjp.ne')
-  · exact zero_part (c:=price+6*e) (T:=flagSet) a q t (by positivity) oc
+  · exact zero_part (c:=price+5*e) (T:=flagSet) a q t (by positivity) oc
   exact height_part a q t hl hw
 
 #print axioms admit

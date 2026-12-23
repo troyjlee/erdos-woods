@@ -23,7 +23,7 @@ open ErdosWoods.Three.Grouped (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
-def scale : ℕ := 2^282
+def scale : ℕ := 2^280
 
 abbrev Closed (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
 
@@ -40,7 +40,7 @@ def Fixed : Prop :=
 
 theorem grid_upper (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     (hl : 0 < L) (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t) [CharP K p] [IsAlgClosed K] :
-    UpperTest p L (17*e) (tests (nodes p K (graph (weight a.row)))).deg
+    UpperTest p L (11*e) (tests (nodes p K (graph (weight a.row)))).deg
       (tests (nodes p K (graph (weight a.row)))).grid (atPoint (lift p K (special a q t))) := by
   obtain ⟨z,hz⟩ := exists_lift (K:=K) a hq hn avoid ht
   exact grid_test _ (graph_slices a.row)

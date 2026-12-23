@@ -32,9 +32,9 @@ theorem square_rate (z : ℕ) : tolerance (z^2) = 230 / (z:ℝ)^9 := by
 
 theorem price {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
     (scale_eq : s.base.N = 1/W)
-    (cost : (13*W+6)*230*capacity*V*1750000^2 ≤ 1749999*5*z^9) :
-    (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(5*e) := by
-  have h : (13*(W:ℝ)+6)*230*capacity*V*1750000^2 ≤ 1749999*5*(z:ℝ)^9 := by
+    (cost : (13*W+6)*230*capacity*V*997000^2 ≤ 996999*z^9) :
+    (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*e := by
+  have h : (13*(W:ℝ)+6)*230*capacity*V*997000^2 ≤ 996999*(z:ℝ)^9 := by
     exact_mod_cast cost
   have w : 0 < (W:ℝ) := Nat.cast_pos.mpr hw
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz
@@ -49,7 +49,7 @@ structure Geometry (s : Volume.Scale) (F : ℝ) (m Q : ℕ) : Prop where
   width : s.base.N ≤ 1
   enough : scale ≤ Q
   slack : 2*m ≤ Q^60
-  pay : F * Balance.error s (tolerance Q) ≤ (1-e)*(5*e)
+  pay : F * Balance.error s (tolerance Q) ≤ (1-e)*e
 
 variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 

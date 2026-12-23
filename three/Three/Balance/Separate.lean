@@ -31,7 +31,7 @@ def error (s : Volume.Scale) (ε : ℝ) : ℝ :=
 
 theorem transfer (I : Volume.Inputs s F m) (b : Bounded adjusted s.base scale)
     (hd : s.δ ≤ 1) (hn : s.base.N ≤ 1) (he : 0 ≤ ε) (hj : 0 < J)
-    (pay : F * error s ε ≤ (1-e)*(5*e))
+    (pay : F * error s ε ≤ (1-e)*e)
     (frames : Arithmetic.Frames adjusted s.base scale capacity m D J ε (graph.list s initial)) :
     Required D J := by
   have km := I.km

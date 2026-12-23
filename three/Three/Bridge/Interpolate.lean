@@ -30,7 +30,7 @@ theorem box_of_bounds (u : Params) (h : ∀ i, 0 ≤ u i ∧ u i ≤ (edgeAt i:�
   exact funext fun i => (Int.toNat_of_nonneg (h i).1).symm
 
 theorem budget (hl : 0 < L) (i : Fin 6) :
-    axisDegree i * ((1+3*e)*L) ≤ (quota i:ℝ) * ((parts i:ℝ)*(17*e*L/11)) := by
+    axisDegree i * ((1+3*e)*L) ≤ (quota i:ℝ) * ((parts i:ℝ)*(11*e*L/11)) := by
   unfold quota parts e
   split_ifs <;> push_cast <;>
     linarith only [mul_nonneg (Nat.cast_nonneg (α := ℝ) (axisDegree i)) hl.le]
@@ -39,13 +39,13 @@ variable [CharP K p] [IsAlgClosed K]
 
 theorem propagate (Ξ : Integral) (h : Slices Ξ)
     (hp : G₀ < p) (hl : 0 < L) (deg : Below (cost K (standard p)) ((1+3*e)*L*p) P)
-    (ord : Above (tests (nodes p K Ξ)).grid (17*e*L*p) P)
+    (ord : Above (tests (nodes p K Ξ)).grid (11*e*L*p) P)
     (z : Params) :
     (translated Finset.univ (lift p K (identify Ξ z))).ge 1 P := by
   have ep := e_pos
-  have eta : 0 < 17*e*L := by positivity
+  have eta : 0 < 11*e*L := by positivity
   have hg := (grid_vanish (nodes p K Ξ) eta.le).mp ord
-  let θ := 17*e*L/11
+  let θ := 11*e*L/11
   have hθ : 0 < θ := by unfold θ;positivity
   have hdeg := mem_closed ((ordinary (by positivity)).mp deg)
   have fill : ∀ I : Finset (Fin 6), ∀ u : Params,
@@ -57,7 +57,7 @@ theorem propagate (Ξ : Integral) (h : Slices Ξ)
     | empty =>
       intro u hu
       obtain ⟨j,rfl⟩ := box_of_bounds u (fun i => hu i (by simp))
-      rw [show (11-((∑ j ∈ (∅ : Finset (Fin 6)), parts j : ℕ):ℝ))*θ = 17*e*L by simp [θ];ring]
+      rw [show (11-((∑ j ∈ (∅ : Finset (Fin 6)), parts j : ℕ):ℝ))*θ = 11*e*L by simp [θ];ring]
       exact hg j
     | @insert i I hi ih =>
       intro u hu
@@ -102,7 +102,7 @@ theorem grid_test {a : Point p K} (Ξ : Integral) (h : Slices Ξ)
     (hp : G₀ < p) (hl : 0 < L) (z : Params)
     (agree : ∀ i, truncate (depth i) (a i) =
       truncate (depth i) (lift p K (identify Ξ z) i)) :
-    UpperTest p L (17*e) (tests (nodes p K Ξ)).deg
+    UpperTest p L (11*e) (tests (nodes p K Ξ)).deg
       (tests (nodes p K Ξ)).grid (atPoint a) := by
   intro A deg ord
   exact vanishing (propagate Ξ h hp hl deg ord z) (fun i _ => agree i)

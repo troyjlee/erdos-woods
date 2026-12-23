@@ -62,12 +62,12 @@ def coeff (i : Axis) : ℝ≥0 := ⟨heights i,by unfold heights;positivity⟩
 
 def source : Expr := .atom (.t .goal Finset.univ (3*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (22*e)
+def each : Expr := w213154 (.node first) others Finset.univ (16*e)
 
 
-def atGoal : Expr := .atom (.t .goal flagSet (6*e))
+def atGoal : Expr := .atom (.t .goal flagSet (5*e))
 
-def atOrigin : Expr := .atom (.t .orig flagSet (price+6*e))
+def atOrigin : Expr := .atom (.t .orig flagSet (price+5*e))
 
 def degree : Expr := .atom (.c coeff gamma)
 
@@ -81,7 +81,7 @@ def factor : w793557 Axis Label where
 def single : v922959 Axis Label where
   z := .goal
   T := Finset.univ
-  θ := 6*e
+  θ := 5*e
   ω := coeff
   γ := gamma
   pl := [factor]

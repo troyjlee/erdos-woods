@@ -35,10 +35,10 @@ theorem origin_point :
 variable {a : Data N} {len : Measure}
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
-    (h : UpperTest p L (17*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
+    (h : UpperTest p L (11*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (22*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (16*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,15 +50,15 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 22*e-3*e-2*e = 17*e by ring] at hj
+  rw [show 16*e-3*e-2*e = 11*e by ring] at hj
   exact hj
 
 theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)
-    (h : UpperTest p L e (filters p a).deg (translated flagSet (goal p a q t))
+    (h : UpperTest p L 0 (filters p a).deg (translated flagSet (goal p a q t))
       (atPoint (goal p a q t))) :
     len source atGoal ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal .goal [] flagSet Finset.univ (3*e) (6*e)
+  apply data.upper .goal .goal [] flagSet Finset.univ (3*e) (5*e)
     ⟨.W,by decide⟩ (Finset.subset_univ _)
   intro F hf ho
   have he := e_pos
@@ -67,7 +67,7 @@ theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)
   apply h F ((Bridge.ordinary (by positivity)).mpr hf)
   apply (vanish (goal p a q t) flagSet (by positivity)).mpr
   have h₀ := ho .goal (by simp)
-  rw [show 6*e-3*e-2*e = e by ring] at h₀
+  rw [show 5*e-3*e-2*e = 0 by ring] at h₀
   exact h₀
 
 #print axioms upper_each
