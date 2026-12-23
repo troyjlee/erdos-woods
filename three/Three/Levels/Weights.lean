@@ -3,8 +3,8 @@ import Three.Levels.Powers
 /-!
 # Numerical estimates for the initial row
 
-The large rows have distance error λ/Q^28 and mass ≤ 106 Q^22.
-For mass at most 106 the same calculation gives λ/Q^51.
+The large rows have distance error λ/Q^17 and mass ≤ 106 Q^22.
+For mass at most 106 the same calculation gives λ/Q^39.
 -/
 
 set_option autoImplicit false
@@ -50,14 +50,13 @@ theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
     4*s+(1+s)/t ≤ 512*u) (by positivity)).trans hpay
 
 theorem error {s : ℝ} (hs : s ≤ 106 * (Q:ℝ)^22) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^28 :=
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^17 :=
   h.price (one_le_pow₀ h.q1) hs (by
-                                     rw [mul_assoc,← pow_add]
-                                     exact (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.q1
-                                       (by decide : 22+28 ≤ 51)) (by norm_num : (0:ℝ) ≤ 512)).trans h.price_bound)
+    rw [mul_assoc, ← pow_add]
+    exact h.price_bound)
 
 theorem small_error {s : ℝ} (hs : s ≤ 106) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^51 := by
+    4*s/t^3 + (1+s)/t^4 ≤ 1/(Q:ℝ)^39 := by
   apply h.price (u:=1) le_rfl (by linarith)
   rw [mul_one]
   exact h.price_bound

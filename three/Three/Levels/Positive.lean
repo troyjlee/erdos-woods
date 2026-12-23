@@ -46,8 +46,8 @@ theorem sqrt_error :
     _ ≤ 7 * t ^ 30 * (Q : ℝ) ^ 60 :=
       mul_le_mul_of_nonneg_right (by linarith only [h63, hs]) (by positivity)
     _ = t ^ 30 * (7 * (Q : ℝ) ^ 60) := by ring
-    _ ≤ t ^ 30 * t ^ 4 := mul_le_mul_of_nonneg_left h.seven (by positivity)
-    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 30+4 ≤ 51)).trans h.lam
+    _ ≤ t ^ 30 * t ^ 5 := mul_le_mul_of_nonneg_left h.seven (by positivity)
+    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 30+5 ≤ 51)).trans h.lam
 
 theorem positive (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w007501 := by
@@ -97,9 +97,9 @@ theorem positive (hN : (frame S J t Q).w919035) :
     · refine w546358 S _ _ _ _ _ _ _ _ _ w534835 ?_ ?_ ?_
       · rw [NNReal.coe_natCast]
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-        have a1 : K.w717789 51 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 51 :=
+        have a1 : K.w717789 39 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 39 :=
           h.node_precision hN
-        have a2 : K.w717789 51 ≤ K.w717789 28 := hN.w216088 (by decide)
+        have a2 : K.w717789 39 ≤ K.w717789 17 := hN.w216088 (by decide)
         linarith only [a1,a2]
       · push_cast
         linarith

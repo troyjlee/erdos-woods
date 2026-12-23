@@ -3,8 +3,8 @@ import Three.Levels.Powers
 /-!
 # The initial-row interface
 
-The positive translation uses distance Λ/Q^28 over the full weight range.
-Small weights additionally use distance Λ/Q^51 and the refined height estimate.
+The positive translation uses distance Λ/Q^17 over the full weight range.
+Small weights additionally use distance Λ/Q^39 and the refined height estimate.
 -/
 
 set_option autoImplicit false
@@ -21,10 +21,10 @@ def Supply (K : w444176 d 2) : Prop :=
   ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → w226370) (z : σ → ℝ)
     (a : σ × Fin 2 → ℝ≥0),
     (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
-    4 * Fintype.card σ ≤ K.Q ^ 14 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 22 →
-    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 28) 100 1 ∧
+    4 * Fintype.card σ ≤ K.Q ^ 12 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 22 →
+    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 17) 100 1 ∧
       (∑ x, (a x : ℝ) ≤ 106 →
-        K.w876224 Z a y (K.w717789 51) 100 1 ∧
+        K.w876224 Z a y (K.w717789 39) 100 1 ∧
         d.D y ≤ K.w557612 z a + K.w717789 9 * K.w014017 * K.J)
 
 end ErdosWoods.Three.Levels

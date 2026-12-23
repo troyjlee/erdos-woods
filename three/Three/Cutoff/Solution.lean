@@ -23,19 +23,21 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 open w439130.E w357961.w075803.w700974
 
 theorem comparison (h : Levels.Parameters S J t Q) :
-    S.w199728 * 704 ≤ (S.lam:ℝ)/(Q:ℝ)^33 := by
-  have bound : 1408 * (Q:ℝ)^33 ≤ t^2 := by
+    S.w199728 * 792 ≤ (S.lam:ℝ)/(Q:ℝ)^23 := by
+  have bound : 1584 * (Q:ℝ)^23 ≤ t^2 := by
     apply le_trans _ (pow_le_pow_left₀ (by positivity) h.precision _)
     rw [mul_pow, ← pow_mul]
-    rw [show 17 * 2 = 33 + 1 by decide, pow_succ' _ 33, ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
+    rw [show 13 * 2 = 3 + 23 by decide, pow_add _ 3, ← mul_assoc]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    have temp : (100:ℝ)^3 ≤ (Q:ℝ)^3 := pow_le_pow_left₀ (by norm_num) h.q100 _
+    linarith only [temp]
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
   rw [two] at cp
   have qpos : 0 < (Q:ℝ) := lt_of_lt_of_le zero_lt_one h.q1
   have tpos := h.ht.pos
-  refine (mul_le_mul_of_nonneg_right cp (by norm_num : (0:ℝ) ≤ 704)).trans ?_
+  refine (mul_le_mul_of_nonneg_right cp (by norm_num : (0:ℝ) ≤ 792)).trans ?_
   rw [div_mul_eq_mul_div,
     div_le_div_iff₀ (by positivity) (by positivity)]
   exact le_trans (by ring_nf; exact le_rfl) (mul_le_mul_of_nonneg_left bound
@@ -48,7 +50,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionSharp {C : ℕ} (hc : 151 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
+    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^39 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
@@ -66,10 +68,10 @@ theorem solutionAt {C : ℕ} (hc : 151 ≤ C) (r : Residue.SizesAt C J t)
       (by exact_mod_cast hQ : (1099511627776:ℝ) ≤ Q) 2)
   apply solutionSharp hc r hQ
   calc
-    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^51 := by gcongr
+    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^39 := by gcongr
     _ ≤ 512*(Q:ℝ)^86 := by
       rw [← pow_add]
-      exact (pow_le_pow_right₀ q1 (by decide : 2+51 ≤ 86)).trans
+      exact (pow_le_pow_right₀ q1 (by decide : 2+39 ≤ 86)).trans
         (le_mul_of_one_le_left (by positivity) (by norm_num))
     _ ≤ _ := h
 

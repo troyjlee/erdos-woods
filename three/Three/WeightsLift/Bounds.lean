@@ -89,13 +89,12 @@ private theorem row_sizes (h22 : Fintype.card (w036615 dep) ≤ 22) :
   exact ⟨hI,hY,hN⟩
 
 theorem cards (h : K.w919035) (h22 : Fintype.card (w036615 dep) ≤ 22) :
-    4 * Fintype.card (w028244 K dep) ≤ K.Q ^ 14 ∧
-    4 * Fintype.card (w480783 K dep) ≤ K.Q ^ 14 ∧
-    4 * Fintype.card (w536022 dep) ≤ K.Q ^ 14 := by
+    4 * Fintype.card (w028244 K dep) ≤ K.Q ^ 12 ∧
+    4 * Fintype.card (w480783 K dep) ≤ K.Q ^ 12 ∧
+    4 * Fintype.card (w536022 dep) ≤ K.Q ^ 12 := by
   obtain ⟨hI,hY,hN⟩ := row_sizes (K := K) h22
   have h11 := h.w118401.trans (Nat.le_self_pow (by decide : 11 ≠ 0) K.Q)
-  have h14 : 100 * K.Q ^ 11 ≤ K.Q ^ 14 := by
-    refine le_trans (b:=K.Q^12) ?_ (Nat.pow_le_pow_right (by have := h.w118401; omega) (by decide))
+  have h12 : 100 * K.Q ^ 11 ≤ K.Q ^ 12 := by
     rw [pow_succ' K.Q 11]
     exact Nat.mul_le_mul_right _ h.w118401
   omega

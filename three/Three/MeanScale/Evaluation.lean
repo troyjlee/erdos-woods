@@ -4,8 +4,8 @@ import P.M86149
 /-!
 # The accuracy of a row at fractional precision
 
-For w ≤ Q, the square root of w (Q⁻²⁴ + Q⁻⁶⁰) is at most
-2 / (Q¹¹ √Q). This keeps the half power discarded in P.M86149.
+For w ≤ Q, the square root of w (Q⁻²² + Q⁻⁶⁰) is at most
+2 / (Q¹⁰ √Q). This keeps the half power discarded in P.M86149.
 -/
 
 set_option autoImplicit false

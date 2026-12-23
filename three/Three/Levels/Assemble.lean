@@ -17,6 +17,7 @@ open w357961 w357961.w075803 w903466
 open w357961.w075803.w700974 hiding v066965 w682037 w556548 w927159 w394330
 open w439130 w439130.E w439130.E.w790156
 open w439130.E.w790156.w178017
+open private w758436 from P.M33051
 
 private theorem weightedHeight (t X Y J c L : ℝ) (ht : 20 ≤ t) (hx : 0 ≤ X)
     (hy : 0 ≤ Y) (hY : t ^ 5 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
@@ -166,6 +167,9 @@ theorem supply : FinalStep := by
       w888671 := hB.w959163.2.2
       lam := ?_
       w001460 := ?_
+      coupled := fun P hP => by
+        obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
+        exact (W.w453731 P lo hi).gap
       w199728 := ?_
       w249695 := ?_
       w854715 := Nat.floor_le (pow_nonneg t0 _)
