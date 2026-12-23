@@ -57,22 +57,25 @@ private lemma derivative (x : ℝ) : HasDerivAt F₀ (T (x^2 / 2)) x := by
   · dsimp [T]
     ring
 
-private def edge : ℝ := 112713/100000
+variable {edge price : ℝ}
 
-private lemma mass :
-    740/1000 ≤ (gaussianReal 0 1).real (Ioo (-edge) edge) := by
+private def Covers (edge price : ℝ) : Prop :=
+  1 - 2*price ≤ (2507/1000:ℝ)⁻¹ * (F₀ edge - F₀ (-edge))
+
+private lemma mass (h : 0 < edge) (hp : Covers edge price) (ht : 2*price ≤ 1) :
+    1 - 2*price ≤ (gaussianReal 0 1).real (Ioo (-edge) edge) := by
   let f : ℝ → ℝ := fun x => T (x^2/2)
   have hf : IntervalIntegrable f volume (-edge) edge := by
     apply Continuous.intervalIntegrable
     unfold f T
     fun_prop
-  have hp : (∫ x in (-edge)..edge, f x) = F₀ edge - F₀ (-edge) :=
+  have hh' : (∫ x in (-edge)..edge, f x) = F₀ edge - F₀ (-edge) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => derivative x) hf
-  have hh : -edge ≤ edge := by norm_num [edge]
-  have hl : 740/1000 ≤ ∫ x in (-edge)..edge, gaussianPDFReal 0 1 x := by
+  have hh : -edge ≤ edge := by linarith
+  have hl : 1 - 2*price ≤ ∫ x in (-edge)..edge, gaussianPDFReal 0 1 x := by
     apply le_trans (b := ∫ x in (-edge)..edge, (2507/1000:ℝ)⁻¹ * f x)
-    · rw [intervalIntegral.integral_const_mul, hp]
-      norm_num [F₀,edge]
+    · rw [intervalIntegral.integral_const_mul, hh']
+      exact hp
     refine intervalIntegral.integral_mono_on hh (hf.const_mul _)
       (integrable_gaussianPDFReal 0 1).intervalIntegrable ?_
     intro x _
@@ -89,7 +92,8 @@ private lemma mass :
     ENNReal.toReal_ofReal (by linarith)]
   exact hl
 
-private lemma tail : (gaussianReal 0 1).real (Ici edge) ≤ 130/1000 := by
+private lemma tail (h : 0 < edge) (hp : Covers edge price) (ht : 2*price ≤ 1) :
+     (gaussianReal 0 1).real (Ici edge) ≤ price := by
   let μ := gaussianReal 0 1
   have hneg : Measure.map (fun x => -x) μ = μ := by
     simp [μ, gaussianReal_map_neg]
@@ -107,16 +111,16 @@ private lemma tail : (gaussianReal 0 1).real (Ici edge) ≤ 130/1000 := by
     refine disjoint_left.mpr fun x hx hy => ?_
     rcases hx with hx|hx
     · have hl : edge ≤ -edge := hy.trans hx
-      norm_num [edge] at hl
+      linarith
     · exact not_lt.mpr hy hx.2
   have hw := measureReal_mono (μ := μ) (subset_univ (Iic (-edge) ∪ Ioo (-edge) edge ∪ Ici edge))
   rw [measureReal_union h₂ measurableSet_Ici, measureReal_union h₁ measurableSet_Ioo,
     probReal_univ, ← he] at hw
   dsimp [μ] at hw
-  linarith [mass]
+  linarith [mass h hp ht]
 
-theorem tail_one {σ : ℝ} (hs : 0 < σ) :
-    residual 1 (σ^2) (112713/100000*σ) ≤ 130/1000 := by
+private lemma scaled {σ : ℝ} (hs : 0 < σ) (h : 0 < edge) (hp : Covers edge price) (ht : 2*price ≤ 1) :
+    residual 1 (σ^2) (edge*σ) ≤ price := by
   have h₁ : (2*σ^2*((1:ℕ)/((1:ℕ)+1:ℝ))).toNNReal =
       NNReal.mk (σ^2) (sq_nonneg σ) := by
     ext
@@ -125,11 +129,19 @@ theorem tail_one {σ : ℝ} (hs : 0 < σ) :
     ring
   have h₂ := gaussianReal_map_const_mul (μ := 0) (v := 1) σ
   rw [mul_zero,mul_one] at h₂
-  have he : (fun x => σ*x) ⁻¹' Ici (112713/100000*σ) = Ici edge := by
+  have he : (fun x => σ*x) ⁻¹' Ici (edge*σ) = Ici edge := by
     ext x
-    simp only [mem_preimage, mem_Ici, edge]
+    simp only [mem_preimage, mem_Ici]
     rw [mul_comm σ, mul_le_mul_iff_left₀ hs]
   rw [Volume.residual, h₁, ← h₂, map_measureReal_apply (by fun_prop) measurableSet_Ici, he]
-  exact tail
+  exact tail h hp ht
+
+theorem tail_one {σ : ℝ} (hs : 0 < σ) :
+    residual 1 (σ^2) (112713/100000*σ) ≤ 130/1000 :=
+  scaled hs (by norm_num) (by norm_num [Covers,F₀]) (by norm_num)
+
+theorem tail_tilt {σ : ℝ} (hs : 0 < σ) :
+    residual 1 (σ^2) (109822/100000*σ) ≤ 13612/100000 :=
+  scaled hs (by norm_num) (by norm_num [Covers,F₀]) (by norm_num)
 
 end ErdosWoods.Three.Refine.Normal

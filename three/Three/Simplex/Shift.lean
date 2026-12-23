@@ -41,8 +41,9 @@ theorem carry (Z : w404550 p dep) (P : w478944)
         simp only [hx, offset,h,Finset.mem_insert_self, hβ, ite_true, ite_false,
           sub_zero,add_sub_cancel_right]
       · simp [offset,t',w614340,hn]
-    change (fun i => w614340 p t' i - offset P (insert β I) i - (P.Δ + 3)) ∈ region _ _
-    simp_rw [e]
+    change w614340 p t' ∈ zone P 3 (offset P (insert β I)) (free dep)
+    change w614340 p t ∈ zone P 3 (offset P I) (free dep) at ht
+    simp only [zone,Set.mem_ofPred_eq,e]
     exact ht
 
 end ErdosWoods.Three.Simplex

@@ -24,10 +24,10 @@ theorem gross {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
     {dep : ι → ℕ} {n : ℕ} {a e σ : ℝ} {width₀ : ℝ × ℝ} (S : Chart p dep n a e σ width₀) :
     let P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
     (w733344 (w957165 dep) (σ^2)).real
-      (chamber P 6 (0 : v973332 dep → ℝ)) ≤ w553964 (S.Z.G.v121055 (lattice p P 0)) := by
+      (chamber P 6 (0 : v973332 dep → ℝ) (free dep)) ≤ w553964 (S.Z.G.v121055 (lattice p P 0)) := by
   intro P
-  set E := chamber P 6 (0 : v973332 dep → ℝ)
-  have hE : MeasurableSet E := chamber_measurable _ _ _
+  set E := chamber P 6 (0 : v973332 dep → ℝ) (free dep)
+  have hE : MeasurableSet E := chamber_measurable _ _ _ _
   have w749297 : (w733344 (w957165 dep) (σ ^ 2)).real E ≤ w553964 (S.Z.L.lift (S.X.C.cell E)) := by
     have w530496 : E ∩ P.w178482 = E :=
       Set.inter_eq_left.2 fun ω hω β => ⟨(hω.1.1 β).1, (hω.1.2 β).1⟩
@@ -43,7 +43,7 @@ theorem gross {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
     linarith
   refine w749297.trans (w168669 ((S.Z.L.lift_le _ hE).trans (S.Z.G.w020777 ?_)))
   rintro t ⟨ω, ⟨⟨-, hω⟩, -⟩, hd⟩ -
-  change w614340 p t ∈ zone P 3 0
+  change w614340 p t ∈ zone P 3 0 (free dep)
   simpa only [show (6:ℝ)-3 = 3 by norm_num] using
     (thickening (z' := w614340 p t) hω hd)
 

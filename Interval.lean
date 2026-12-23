@@ -15,7 +15,7 @@ open Real
 
 theorem ordered_interval {x y : ℕ} (lt : x < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) :
-    0 < x ∧ 2^56 < y ∧ log (y+1:ℕ) < (2:ℝ)^319128 ∧ y+1 < 2^(2^319129) := by
+    0 < x ∧ 2^56 < y ∧ log (y+1:ℕ) < (2:ℝ)^316576 ∧ y+1 < 2^(2^316577) := by
   have pos : 0 < x := by
     by_contra! hx
     obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd (show y+1 ≠ 1 by omega)
@@ -32,7 +32,7 @@ theorem ordered_interval {x y : ℕ} (lt : x < y)
 /-- The three-term assertion is equivalent to exclusion on this finite interval. -/
 theorem ordered_interval_iff :
     (∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y) ↔
-      ∀ x y : ℕ, 0 < x → x < y → 2^56 < y → y+1 < 2^(2^319129) →
+      ∀ x y : ℕ, 0 < x → x < y → 2^56 < y → y+1 < 2^(2^316577) →
         ¬ (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) := by
   refine ⟨fun h x y _ lt _ _ same => lt.ne (h x y same), ?_⟩
   intro test

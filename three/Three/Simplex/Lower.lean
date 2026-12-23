@@ -50,8 +50,8 @@ theorem lower : SumLowerStep := by
   set U := Z.G.v121055 H ⊓ Sub.w884235 f C
   have hsum : ∀ t ∈ H, ∑ β, w614340 p t β ≤ Fintype.card (v973332 dep) * (2 * P.Δ + 3) :=
       fun t ht => by
-    have h' := ht.2
-    simp only [Pi.zero_apply,sub_zero,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,
+    have h' := subset (P := P) (D := free dep) (c := 3) (z := w614340 p t) ht Finset.univ
+    simp only [Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,
       nsmul_eq_mul] at h'
     linarith only [h']
   obtain ⟨ρ⟩ := res p ι dep Z.tow404550 ⌈P.N⌉₊
@@ -63,11 +63,9 @@ theorem lower : SumLowerStep := by
   have w225853 := w061424 p ι dep n a e σ S ρ z K U hK w629422 w800715 ((Sub.w702029 f _ _).2 inf_le_right)
   have w968821 := ρ.short H U (fun t ht β => by
       have := Nat.le_ceil P.N
-      have a := (Finset.single_le_sum (s := Finset.univ)
-        (fun j _ => (local_bounds (z := w614340 p t) (c := 3) (h := 0) (P := P) ht j).1.trans'
-          (by linarith : 0 ≤ P.Δ + 3)) (Finset.mem_univ β))
+      have a := (local_bounds (z := w614340 p t) (D := free dep) (c := 3) (h := 0) (P := P) ht β).2
       simp only [Pi.zero_apply,sub_zero] at a
-      linarith [a,hsum t ht]) inf_le_left fun t ht => w225853 _ (by
+      linarith [a]) inf_le_left fun t ht => w225853 _ (by
       rw [w560388.w779380.w403251.w748904]
       have := hsum t ht
       change ∑ β, w614340 p t β < _
@@ -77,16 +75,14 @@ theorem lower : SumLowerStep := by
   have w102701 : (Z.G.v121055 H).v945542 f ≤ Z.L.lift (w185648 S.X.tow207321 P (.t z T x)) := by
     refine le_trans ?_ (w305471 p ι dep n a e σ S z T x hT).1
     refine le_sup_of_le_left (w904066.w316784 f (Z.G.w020777 fun t ht _ => ?_))
-    have hle : ∑ β ∈ v834982 dep T, (w614340 p t β - P.Δ + 6) ≤
-        ∑ β, (w614340 p t β - P.Δ + 6) := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun β _ _ => ?_
-      have hβ := ht.1 β
-      simp only [Pi.zero_apply,sub_zero] at hβ
-      linarith only [hβ]
-    refine hle.trans ?_
+    set L := v834982 dep T
+    have base := subset (P := P) (D := free dep) (c := 3) (z := w614340 p t) ht L
+    have hcard : ((L.card:ℝ)) ≤ Fintype.card (v973332 dep) := by exact_mod_cast Finset.card_le_univ _
+    change ∑ i ∈ L, (w614340 p t i - P.Δ + 6) ≤ x * P.N
     rw [Finset.sum_add_distrib,Finset.sum_sub_distrib, Finset.sum_const,Finset.sum_const,
-      Finset.card_univ,nsmul_eq_mul,nsmul_eq_mul]
-    linarith only [hsum t ht,heN,mul_le_mul_of_nonneg_right hx w595136.le]
+      nsmul_eq_mul,nsmul_eq_mul]
+    rw [Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul] at base
+    linarith only [base,hcard,heN,mul_le_mul_of_nonneg_right hx w595136.le]
   obtain ⟨hK0, w174694, -⟩ := w278090 p ι dep n a e σ S
   obtain ⟨⟨w398159, hKM⟩, -, w601594⟩ := word p ι dep n a e σ S K hK
   have w203357 : w185648 S.X.tow207321 P (.t z T x) ≤ S.X.M P := sup_le inf_le_left w174694

@@ -52,7 +52,7 @@ theorem inputs : Inputs s F m := by
   · rw [width,e]
     linarith only [h,Nat.cast_nonneg (α:=ℝ) Bridge.scale]
   refine calibrate ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _) vol ?_
-    (Volume.price 63 D) good
+    (Volume.price 60 D) good
   exact_mod_cast (by decide +kernel : 5 ≤ m)
 
 #print axioms inputs
