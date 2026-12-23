@@ -111,6 +111,6 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "TripleCutoff",
+ "name": "TripleRefined",
  "lakeDir": ".lake"
 }

@@ -69,7 +69,7 @@ theorem grid {j Q : ℕ}
   have hhf := (w482066 hA (w220366 z R hf hz) (R := R) hQ (fun _ => rfl) (fun _ => rfl)).trans
     (add_le_add_right (win.grid_cost hR) _)
   generalize (w220366 z R hf hz).v892529 (v385319 (Q, 1)) = h₀ at w371883 w775088 hhf w418967
-  change d.D h₀ ≤ ∑ v, d.D (z v) + Real.log Q * (w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048)) + factor s * (s.lam ^ 5 * v594492 s ^ 13)
+  change d.D h₀ ≤ ∑ v, d.D (z v) + Real.log Q * (w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048)) + factor s * (credit s * v594492 s ^ 13)
     at hhf
   push_cast at w371883
   have hε0 : 0 ≤ ε₁ + ε₂ := add_nonneg (v645675.w147666 U.w135209 w683593) (v645675.w147666 U.lift₂ w683593)
@@ -147,7 +147,7 @@ theorem grid {j Q : ℕ}
   · change _ ≤ factor s * _
     change _ ≤ Real.log Q * (factor s * v739766 s) at w119461
     rw [←mul_assoc] at hDz
-    change _ ≤ factor s * (D₁ + D₂ + s.lam ^ 5) at hDz
+    change _ ≤ factor s * (D₁ + D₂ + credit s) at hDz
     linarith only [hDz,w119461,mul_le_mul_of_nonneg_left win.charge_grid win.factor_pos.le]
   · refine (w305471.v873474 w418967).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
     have hkp : w124642 (v594492 s) + 2 ≤ (q.1 : ℕ) := by

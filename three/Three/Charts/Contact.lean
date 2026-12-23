@@ -56,15 +56,16 @@ private theorem perturb {c γ u v x y z x' y' z' : ℝ}
   have ex := shift (γ-c) _ (abs_le.mpr ⟨by linarith,by linarith⟩) hx
   linarith only [h,ex,shift c _ p hy,shift c _ p hz]
 
-theorem transfer (h : Bounded T s.base k) (hd : s.δ ≤ 1)
+/-- The arithmetic error bound is independent of the floor for the geometric scale. -/
+theorem transferAt {η : ℝ} (h : Bounded T s.base k) (hd : s.δ ≤ 1)
     (ho : OriginBound T a₀) (he : 0 ≤ ε) (hj : 0 < J)
     (adm : w077423 T D J q y e)
     (lift : ∀ v, w093809 q ((p:ℤ)^T.n) (y v) (e v) (y' v))
     (L : LatticeData T s.base k (costs T y J) w ε)
     (fit : L.w784696 T (a.list s a₀) (@ζ) σ X (sites T p y'))
-    (pay : 13*w*ε/s.base.N + 6*(w*ε) ≤ 1/m) :
+    (pay : 13*w*ε/s.base.N + 6*(w*ε) ≤ η) :
     w903476 T a₀ (fun x x' => w919496.rel (Volume.realize s (@ζ) X σ y' x)
-      (Volume.realize s (@ζ) X σ y' x')) (costs T y J) 0 (1/m) := by
+      (Volume.realize s (@ζ) X σ y' x')) (costs T y J) 0 η := by
   have low := w403962.w300987.w732879 T D J q y e p y' h.wf adm lift
   have close := a.distance h.wf L he low fit
   obtain ⟨_,_,_,gp,_,_,weights⟩ := w303583 T h.wf k h.k _ a.mem
@@ -78,6 +79,17 @@ theorem transfer (h : Bounded T s.base k) (hd : s.δ ≤ 1)
   subst r
   simp only [a.factor,List.map_singleton,List.sum_singleton,sub_zero]
   exact main.trans (add_le_add le_rfl pay)
+
+theorem transfer (h : Bounded T s.base k) (hd : s.δ ≤ 1)
+    (ho : OriginBound T a₀) (he : 0 ≤ ε) (hj : 0 < J)
+    (adm : w077423 T D J q y e)
+    (lift : ∀ v, w093809 q ((p:ℤ)^T.n) (y v) (e v) (y' v))
+    (L : LatticeData T s.base k (costs T y J) w ε)
+    (fit : L.w784696 T (a.list s a₀) (@ζ) σ X (sites T p y'))
+    (pay : 13*w*ε/s.base.N + 6*(w*ε) ≤ 1/m) :
+    w903476 T a₀ (fun x x' => w919496.rel (Volume.realize s (@ζ) X σ y' x)
+      (Volume.realize s (@ζ) X σ y' x')) (costs T y J) 0 (1/m) := by
+  exact a.transferAt h hd ho he hj adm lift L fit pay
 
 #print axioms transfer
 end Test

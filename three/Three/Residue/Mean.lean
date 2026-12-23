@@ -36,7 +36,7 @@ theorem ordered (u : ℕ → A.M.F) (N : ℕ) {R B : ℝ}
     (hc : N * (B + charge s) ≤ 3 * s.J ^ 2) :
     ∃ w, IsRat d w (N * (R + radius s)) (N * (B + charge s)) ∧
       dist w (w080701.w502595 u N) ≤ N * radius s ∧
-      w953472 (N * s.w109547 20) fun p : w353565 10 s.J =>
+      w953472 (N * s.w109547 12) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w080701.w502595 (fun i => A.w420401 p.1 (u i)) N) ≤
           N * radius s := by
   have hrp := h.radius_pos
@@ -68,7 +68,7 @@ theorem ordered (u : ℕ → A.M.F) (N : ℕ) {R B : ℝ}
 theorem sample (u : ℕ → A.M.F) {R B : ℝ}
     (hu : ∀ i < samples s, IsRat d (u i) R B)
     (hw : R ≤ width s) (hc : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + s.lam ^ 5) ∧
+    ∃ w, IsRat d w (R + 1) (B + credit s) ∧
       dist w (w114542 u (samples s)) ≤ dust s ∧
       w953472 (dust s) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w114542 (fun i => A.w420401 p.1 (u i)) (samples s)) ≤
@@ -83,7 +83,7 @@ theorem sample (u : ℕ → A.M.F) {R B : ℝ}
     rw [mul_add, show (a:ℝ) = (samples s : ℝ)⁻¹ by simp [a],
       mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr h.count.ne')]
   have r := h.radius_sample.trans h.dust_one
-  have c := h.charge_sample.trans (h.power (show 5 ≤ 6 by decide))
+  have c := h.charge_sample.trans h.credit_bound
   have rw0 : width s ≥ 1 := by linarith only [h.wide,h.scale]
   have c0 : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [h.large]) two_ne_zero
   obtain ⟨w, rat, near, good⟩ := h.ordered hA (fun i => a • u i) (samples s)

@@ -6,7 +6,7 @@ import Three.Residue.Local
 # Adding a frequency row and reserving room for projections
 
 We only need the reduction conclusion of P.M64302. A single
-rounded addition with the small frequency term costs at most λ⁵.
+rounded addition with the small frequency term costs at most one projection credit.
 -/
 
 set_option autoImplicit false
@@ -26,20 +26,13 @@ theorem width_room : 1000 * s.lam * v594492 s ^ 2 ≤ width s := by
 
 theorem width_floor : 10^6 ≤ width s := h.big.trans (h.tl.trans h.wide)
 
-theorem fund_room : 1000 * s.lam ^ 5 ≤ fund s := by
-  have t : 1000 ≤ v594492 s ^ 94 :=
-    (le_trans (by norm_num) h.big).trans (le_self_pow₀ h.one (by decide))
-  rw [fund, mul_comm 1000]
-  exact mul_le_mul_of_nonneg_left t (pow_nonneg h.positive.le _)
-
 theorem fund_le : 1000 * fund s ≤ s.J := by
   simpa using h.boost_fund (k:=0) (by decide)
 
 theorem fund_pos : 0 < fund s := by
   have ht := h.pos
   have hl := h.positive
-  unfold fund
-  positivity
+  exact mul_pos (by norm_num) h.credit_pos
 
 theorem cost_small : charge s ≤ s.lam ^ 2 := by
   rw [charge,sq]
@@ -72,7 +65,7 @@ include hA
 theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D : ℝ}
     (hW : w369767 W) (hq : 400 * Real.log q ≤ v594492 s ^ 2)
     (hu : IsRat d u R D) (hR : R ≤ width s) (hD : D ≤ s.J) :
-    ∃ v, IsRat d v (R + s.lam * v594492 s ^ 2 + 1) (D + s.lam ^ 5) ∧
+    ∃ v, IsRat d v (R + s.lam * v594492 s ^ 2 + 1) (D + credit s) ∧
       w953472 (s.w109547 1) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 v)
           (A.w420401 p.1 u ⊞₂ s.w900349 • w851296 (A.res p.1) W) ≤ 2 := by
@@ -81,18 +74,18 @@ theorem augment {q : ℕ} [NeZero q] (W : w131897 → ZMod q) {u : A.M.F} {R D :
   have hs := hF.smul hA s.w900349
   rw [h.smul_scale, ← sq] at hs
   have j2 := h.height_bound
-  have l2 := h.power (show 2 ≤ 6 by decide)
+  have l2 := h.power (show 2 ≤ 4 by decide)
   have j := h.large
   have l := h.scale
   have w := h.width_floor
   obtain ⟨v, hv, -, red⟩ := h.rounded hA hu hs (by linarith) (by linarith only [h.width_room,w])
     (by linarith) (by linarith)
   refine ⟨v,hv.mono (by linarith only [h.close_radius]) ?_,red.mono (h.shrink (by decide)) ?_⟩
-  · have b : 2 * s.lam ^ 2 ≤ s.lam ^ 5 := by
+  · have b : 2 * s.lam ^ 2 ≤ credit s := by
       calc
         _ ≤ s.lam * s.lam ^ 2 := by gcongr
         _ = s.lam ^ 3 := by ring
-        _ ≤ s.lam ^ 5 := pow_le_pow_right₀ (by linarith) (by decide)
+        _ ≤ credit s := (pow_le_pow_right₀ (by linarith) (by decide : 3 ≤ 4)).trans h.credit_floor
     linarith only [h.cost_small,b]
   · intro p hp
     have hn : dist (A.w420401 p.1 (s.w900349 • F))

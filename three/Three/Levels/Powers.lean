@@ -1,7 +1,7 @@
 import Three.Levels.Frame
 
 /-!
-# Power comparisons at the 1141st-root scale
+# Power comparisons at the 736th-root scale
 
 In place of requiring Q^200 ≤ t, use the precision inequality
 512 Q^86 ≤ t^3. In particular the number Q^122 of nodes is at most
@@ -49,41 +49,51 @@ theorem seven : 7*(Q:ℝ)^60 ≤ t^3 := by
   rw [pow_succ' _ 60]
   exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
 
-theorem lam : t^190 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
-theorem lam_upper : (S.lam:ℝ) ≤ t^191 := by
-  rw [h.num.lam,pow_succ _ 190]
+theorem lam : t^160 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
+theorem lam_upper : (S.lam:ℝ) ≤ t^161 := by
+  rw [h.num.lam,pow_succ _ 160]
   have ht := h.ht.one
-  have h1 : 1 ≤ t^190 := one_le_pow₀ ht
+  have h1 : 1 ≤ t^160 := one_le_pow₀ ht
   calc
-    _ ≤ t^190 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
-    _ ≤ t^190 * 2 := by linarith only [h1]
+    _ ≤ t^160 + 1 := (Nat.ceil_lt_add_one (zero_le_one.trans h1)).le
+    _ ≤ t^160 * 2 := by linarith only [h1]
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [h.huge]) (zero_le_one.trans h1)
 
 theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem root : t^55 ≤ J^(1/20:ℝ) := by
-  have hp : (t^55)^20 ≤ J := by
+theorem root : t^36 ≤ J^(1/20:ℝ) := by
+  have hp : (t^36)^20 ≤ J := by
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ h.ht.one (by decide : 55*20 ≤ 1141)).trans h.ht.height
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 36*20 ≤ 736)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    t^55 = ((t^55)^20)^((20:ℕ):ℝ)⁻¹ :=
+    t^36 = ((t^36)^20)^((20:ℕ):ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
     _ ≤ J^((20:ℕ):ℝ)⁻¹ := by gcongr
     _ = J^(1/20:ℝ) := by norm_num
 
-theorem pow_root {r : ℕ} (hr : r ≤ 55) : t^r ≤ J^(1/20:ℝ) :=
-  (pow_le_pow_right₀ h.ht.one hr).trans h.root
-
-theorem lam_rpow : (S.lam:ℝ)*t^29 ≤ J^(1/5:ℝ) := by
+theorem rank : t^184 ≤ J^(1/4:ℝ) := by
+  have hp : (t^184)^4 ≤ J := by
+    rw [← pow_mul]
+    exact (pow_le_pow_right₀ h.ht.one (by decide : 184*4 ≤ 736)).trans h.ht.height
   have ht := h.ht.pos
   calc
-    _ ≤ t^191*t^29 := mul_le_mul_of_nonneg_right h.lam_upper (by positivity)
-    _ = (t^55)^4 := by rw [← pow_add, ← pow_mul]
-    _ ≤ (J^(1/20:ℝ))^4 := pow_le_pow_left₀ (by positivity) h.root _
-    _ = _ := by rw [← Real.rpow_mul_natCast h.ht.Jpos.le]; norm_num
+    t^184 = ((t^184)^4)^((4:ℕ):ℝ)⁻¹ :=
+      (Real.pow_rpow_inv_natCast (by positivity) (by norm_num)).symm
+    _ ≤ J^((4:ℕ):ℝ)⁻¹ := by gcongr
+    _ = J^(1/4:ℝ) := by norm_num
+
+theorem pow_root {r : ℕ} (hr : r ≤ 36) : t^r ≤ J^(1/20:ℝ) :=
+  (pow_le_pow_right₀ h.ht.one hr).trans h.root
+
+theorem lam_rpow : (S.lam:ℝ)*t ≤ J^(1/4:ℝ) := by
+  have ht := h.ht.pos
+  calc
+    _ ≤ t^161*t := mul_le_mul_of_nonneg_right h.lam_upper ht.le
+    _ ≤ t^184 := by rw [← pow_succ]; exact pow_le_pow_right₀ h.ht.one (by decide)
+    _ ≤ _ := h.rank
 
 end Parameters
 

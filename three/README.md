@@ -1,18 +1,18 @@
-# An explicit upper bound for three consecutive prime supports
+# A smaller upper bound for three consecutive prime supports
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{31{,}403{,}743}.$$
+$$\ln N < 2^{12{,}661{,}406}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{31{,}403{,}743}) < 2^{2^{31{,}403{,}744}}.$$
+$$N < \exp(2^{12{,}661{,}406}) < 2^{2^{12{,}661{,}407}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
 ## Results
 
-[Main.lean](Three/Cutoff/Main.lean) contains six theorems in `ErdosWoods.Three.Cutoff`. Their full statements appear in the Mathlib-only [Reference.lean](Three/Cutoff/Reference.lean).
+[Main.lean](Three/MeanScale/Main.lean) contains six theorems in `ErdosWoods.Three.MeanScale`. Their full statements appear in the Mathlib-only [Reference.lean](Three/MeanScale/Reference.lean).
 
 | Theorem | Conclusion |
 | --- | --- |
@@ -25,16 +25,29 @@ The remaining range is finite and far too large for enumeration. Whether any cou
 
 The Lean statements about starts also allow zero, using Mathlib's convention that `Nat.primeFactors 0` is empty. The implication from the radical inequality follows because each prime dividing $N^3-N$ divides $y-x$. Their product is therefore less than $N$.
 
-## Where the constant comes from
+## The published bound and the refinement
 
-This is a Lean proof of Theorem 1 and Corollary 2 of [justin, *An explicit height threshold for the three-term Erdős–Woods problem*](https://hexagonmath.org/2612.05329v1), Hexagon 2612.05329v1 (21 December 2026). It follows the [preprint](https://hexagonmath.org/pdf/2612.05329v1), using the method of Levent Alpöge, an anonymous collaborator and Claude and the length-two Witt coordinates discussed there. The six results above include a proof of the required instance of the fixed-parameter comparison.
+Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
+The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
+The exponent $12{,}661{,}406$ is a refinement developed in this Lean project.
+Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
+Both prove the required instance of the length comparison.
 
-1. [Blocks](Three/Blocks/Parts.lean) supplies six integral factors. [GraphMap](Three/Bridge/GraphMap.lean) constructs the integral graph of degree at most 111, and [Lift](Three/Bridge/Lift.lean) matches it to the rational target.
-2. [The count](Three/Orders/Many.lean) and [the cubic expansion](Three/Orders/Roots.lean) give the two-variable polynomial. [The simultaneous count](Three/Simultaneous/Witness.lean) constructs a nonvanishing witness with three order conditions.
-3. [Interpolation](Three/Bridge/Interpolate.lean) propagates vanishing from the finite grid. [The rule](Three/Rule/Setup.lean) distinguishes the origin, the grid points and the target. [Length](Three/Rule/Length.lean) connects the upper and lower tests to the two Project 11 length conditions.
-4. [The charts](Three/Charts/Back.lean) and [the volume calculation](Three/Volume/Paper.lean) reduce the comparison to simultaneous approximation of a finite family of queries. The model has 13 coordinates and 22 columns. The two scales are $2^{600}$ and $Q=2^{960}$.
-5. [The residue estimates](Three/Residue/MaxLog.lean), [the two levels](Three/Levels/Construction.lean) and [the frame](Three/Cutoff/Solution.lean) supply the arithmetic input. [Numbers](Three/Arithmetic/Numbers.lean) uses $t^{1141}=J$ and $512Q^{86}\le t^3$. This last inequality follows from $3\cdot31{,}403{,}743=1141(9+86\cdot960)$.
-6. [The prime choice](Three/WeightsLift/Prime.lean), [the lattice representation](Three/Cutoff/Choose.lean) and [the slope bounds](Three/Slopes/Estimates.lean) give the required approximation error. [Ready](Three/Cutoff/Ready.lean) proves the arithmetic comparison and [Apply](Three/Rule/Apply.lean) gives the radical inequality.
+The common argument factors $N^3-N$ into [six blocks](Three/Blocks/Parts.lean) and represents the target using [a polynomial graph](Three/Bridge/GraphMap.lean) in length-two Witt coordinates.
+[Interpolation](Three/Bridge/Interpolate.lean) gives an upper estimate and [a simultaneous witness](Three/Simultaneous/Witness.lean) gives a lower estimate.
+[The rule](Three/Rule/Setup.lean) packages these estimates for comparison.
+[The volume argument](Three/Volume/Paper.lean) and [the arithmetic construction](Three/Cutoff/Ready.lean) prove the comparison at the scales used in the [preprint](https://hexagonmath.org/pdf/2612.05329v1).
+
+### How the exponent decreases
+
+1. [Three shears](Three/Residue/Shear.lean) send $(D,F)$ to $(F,-D)$. Projection gives a linear estimate for the distance between two rules. With [the two levels](Three/Levels/Construction.lean) this allows the choice $J=t^{736}$ in place of $J=t^{1141}$.
+2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=2^{-22}$ the arithmetic comparison can use an allowance of $5e$.
+3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [Independent choices of the two widths](Three/Refine/WideChosen.lean) and [the resulting volume bound](Three/Refine/WideInputs.lean) allow $Q=2^{600}$.
+4. [The final calculation](Three/MeanScale/MWide.lean) uses $512Q^{86}\le t^3$ and $J=7\ln N$. The identity
+
+$$3\cdot 12{,}661{,}408=736(9+86\cdot600)$$
+
+shows that $J\ge 2^{12{,}661{,}408}$ suffices. Since $7>4$, the estimate applies whenever $\ln N\ge 2^{12{,}661{,}406}$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 
@@ -43,7 +56,7 @@ The [readable edition by Andrew V. Sutherland](https://github.com/AndrewVSutherl
 * In `P.M14276`, the comparison of the two local models allows $\Lambda/Q^{54}$ in place of $\Lambda/Q^{60}$. The numerical proof in `P.M20073` and the use of the comparison in `P.M88351` are adjusted accordingly.
 * In `P.M97351`, the height estimate in the representation allows $\Lambda J/Q^9$. The distance estimate retains the exponent 60. In `P.M70656`, the original height estimate implies the revised one. [Ideal](Three/Cutoff/Ideal.lean) proves the estimate for the weights used here.
 
-Lean rebuilds the downstream proofs. The six target statements use only Mathlib definitions and are checked separately.
+Lean rebuilds the downstream proofs. The target statements use only Mathlib definitions and are checked separately.
 
 ## Rebuild and verify
 
@@ -63,6 +76,7 @@ python3 -I prepare.py
 lake exe cache get
 LEAN_NUM_THREADS=3 lake build
 lake env lean -j2 -s65536 --run Three/Cutoff/Verify.lean
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean
 ~~~
 
-The build checks all six examples in [Tests.lean](Three/Cutoff/Tests.lean). [Verify.lean](Three/Cutoff/Verify.lean) loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. The final six lines report the individual checks. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. The final six lines report the individual checks. Both the source build and kernel replay can take substantial time.

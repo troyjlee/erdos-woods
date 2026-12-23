@@ -24,17 +24,21 @@ variable {A : v746865} (d : v622112 A)
 filter associated to it plays no role in the fixed-window arguments. -/
 abbrev localScale (t : ℝ) : v080436 := ⟨2000,2004,530,t,by decide,le_rfl⟩
 
-theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} (h : Sizes J t)
+theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
+    (hb : 160 ≤ b) (hb' : b ≤ 190) (hC : 4*b+96 ≤ C) (h : SizesAt C J t)
     (inputs : letI := localScale t
       ∀ (s : Sc), Window s → ∀ B : w181769.w889322 A 2 10 s,
       (∀ p, w875686 (B p)) → First d B ∧ Extend d B) :
-    Result d J t := by
+    ResultLevel d b C J t := by
   let _ := localScale t
-  have frame : ∀ l : ℝ, t ^ 190 / 2 ≤ l → l ≤ t ^ 190 → Window ⟨J,l⟩ :=
-    fun _ lo hi => ⟨h,lo,hi⟩
+  have hc' : 736 ≤ C := by omega
+  have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
+    fun _ lo hi => ⟨h.lower hc',
+      (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,
+      b,hb',hi,(pow_le_pow_right₀ h.one hC).trans h.height⟩
   have e_t : ∀ s : Sc, v594492 s = t := fun _ => rfl
   have ht : 7 ≤ t := le_trans (by norm_num) h.huge
-  have htJ := h.tJ
+  have htJ := (h.lower hc').tJ
   intro Λ hΛ hd
   have hη : (0 : ℝ) < t⁻¹ ^ 2 := by positivity
   have hη' : t⁻¹ ^ 2 < 1 / 4 := by
@@ -45,7 +49,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} (h : Sizes J t)
     w023739 (p := p) (A.res p) 2 _ Λ hη hη' (fun l hl => by
       have a := frame l (hΛ l hl).1 (hΛ l hl).2
       have m : 2 * l ≤ J := by
-        simpa using a.gap a.scale (show 1 < 6 by decide)
+        simpa using a.gap a.scale (show 1 < 4 by decide)
       exact ⟨a.scale,m.trans (hJC.trans h₁)⟩) hd
       (by exact_mod_cast ((ht.trans htJ).trans hJC).trans h₁)
   choose 𝒥 hKN S hL hS using ex
@@ -53,9 +57,9 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} (h : Sizes J t)
   let s : Sc := ⟨J,l⟩
   have a : Window s := frame l (hΛ l l.2).1 (hΛ l l.2).2
   have hz₀ : 10 * cutoff s ≤ z := by
-    have hi : cutoff s ≤ 81 * t := a.base.2.1
-    norm_num only [Nat.cast_ofNat] at hz
-    linarith only [hi,hz,ht]
+    have hi : cutoff s ≤ 50 * t := a.base.2.1
+    have bound : (736 : ℝ) ≤ C := by exact_mod_cast hc'
+    linarith only [hi,hz,ht,mul_le_mul_of_nonneg_right bound h.pos.le]
   let B : w181769.w889322 A 2 10 s := fun p => S p.1 p.2.1 p.2.2 l
   obtain ⟨first,ext⟩ := inputs s a B (fun p => hL p.1 p.2.1 p.2.2 l)
   have hj : (j : ℕ) + 1 ≤ 2 := j.2
@@ -65,19 +69,10 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} (h : Sizes J t)
   obtain ⟨yset,card,main⟩ := hl.mono (w424522 := w485201 s 5) (e' := w485201 s 5) accuracy' accuracy'
   refine ⟨y,yset,hy.fin,hy.mean,hy.range.2 _ (by simp [e_t]), ?_, hy.ht.trans ?_, card, ?_⟩
   · exact top_le_iff.1 (hy.range.1 ▸ y.anti (by simp [e_t]))
-  · have bound : (2 * cycles s ^ (j.val+1) - 1) * s.lam ^ 6 ≤ t ^ 1141 := by
-      have z : (2 * cycles s ^ (j.val+1) - 1) * s.lam ^ 6 ≤ t * s.lam ^ 6 := by
-        have step := pow_le_pow_right₀ a.cycle_one hj
-        have dist : 5 * cycles s ^ 2 ≤ √t := h.distance
-        have v : √t ≤ t := Real.sqrt_le_iff.mpr
-          ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
-        apply mul_le_mul_of_nonneg_right _ (pow_nonneg a.positive.le _)
-        linarith only [step,dist,v,sq_nonneg (cycles s)]
-      refine z.trans ?_
-      have top : s.lam ≤ t ^ 190 := a.upper
-      have p := h.pos
-      rw [show 1141 = 190*6+1 by rfl,pow_succ' t (190*6),pow_mul]
-      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ a.positive.le top 6) p.le
+  · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s ≤ t ^ C := by
+      have nonneg : 0 ≤ reserve s := mul_nonneg a.credit_pos.le (pow_nonneg a.pos.le _)
+      have raw : 2 * cycles s ^ (j.val+1) * reserve s ≤ t ^ (4*b+96) := a.height_raw hj (hΛ l l.2).2
+      exact le_trans (by linarith only [nonneg,raw]) (pow_le_pow_right₀ h.one hC)
     simp only [v739766,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢
     exact add_le_add (le_of_eq (by ring)) bound
   · intro p h₁ h₂ hp E I hE hI hI' hpr

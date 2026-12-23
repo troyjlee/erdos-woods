@@ -5,8 +5,8 @@ import P.M78262
 # The initial short interval
 
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
-The precision is δ, the amplification is 4096 δ⁻² and the error entering
-the tower induction is δ¹²/(10²⁴t). The logarithmic height budget is λ⁵t⁹⁴.
+The precision is δ, the amplification is 16384 δ⁻² and the error entering
+the tower induction is δ¹⁰/(10²⁴t). The logarithmic height budget is 1000λ⁴t⁷⁵.
 -/
 
 set_option autoImplicit false
@@ -19,12 +19,12 @@ open w439130.E.w999802
 
 variable [v080436] {A : v746865} (d : v622112 A)
 
-def rho (s : Sc) : ℝ≥0 := (16 * (accuracy s)⁻¹ ^ 2).toNNReal
+def rho (s : Sc) : ℝ≥0 := (64 * (accuracy s)⁻¹ ^ 2).toNNReal
 def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
-def boost (s : Sc) : ℝ := 4096 * (accuracy s)⁻¹ ^ 2
-def slender (s : Sc) : ℝ := accuracy s ^ 12 / (10^24 * v594492 s)
+def boost (s : Sc) : ℝ := 16384 * (accuracy s)⁻¹ ^ 2
+def slender (s : Sc) : ℝ := accuracy s ^ 10 / (10^24 * v594492 s)
 def depth (s : Sc) : ℝ := slender s * s.lam / v594492 s
-def fund (s : Sc) : ℝ := s.lam ^ 5 * v594492 s ^ 94
+def fund (s : Sc) : ℝ := 1000 * credit s
 
 structure Towers {s : Sc} (𝒮 : w181769.w889322 A 2 10 s) where
   D : ∀ p, v873289 (𝒮 p).W

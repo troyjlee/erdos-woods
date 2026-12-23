@@ -1,4 +1,4 @@
-name = "TripleCutoff"
+name = "TripleRefined"
 version = "0.1.0"
 defaultTargets = ["Three"]
 moreLeanArgs = ["-j2", "-s65536"]

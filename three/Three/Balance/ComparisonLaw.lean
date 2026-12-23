@@ -1,0 +1,94 @@
+import Three.Balance.PolynomialTests
+
+/-!
+# The larger error allowed in the arithmetic rule
+
+The coefficient of the main length is greater than 6e. The grid,
+origin and target together cost at most e, leaving 5e for the rule.
+The original scale is unchanged in the polynomial tests.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 2000
+set_option exponentiation.threshold 2600
+noncomputable section
+open scoped NNReal
+namespace ErdosWoods.Three.Balance
+open Simultaneous Threshold Ambient Bridge Rule
+open Blocks (Slot Data weight)
+open w439130 w439130.w873140 w357961.w560388
+open w357961.w560388.w846893
+variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
+variable {a : Data N} {len : Measure}
+
+open Real w439130.E w357961 w357961.w075803
+open Refine (floorHeight)
+open private Refine.large Refine.admissible from Three.Refine.Sharp
+
+def Required (Q : ℕ) (J : ℝ) : Prop :=
+  ∀ M : ℤ, M ≠ 0 → v023688 M ≤ scale * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
+    ∀ y a, w077423 table Q J q y a → ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ q * M ∧ scale < p ∧ scale ≤ N ∧
+      N ^ 3 ≤ p ∧ ∀ y', (∀ v, w093809 q ((p : ℤ) ^ 2) (y v) (a v) (y' v)) → ∃ len,
+        w877795 p depth N e scale y' len ∧ w903476 table start len (fun v l => v023688 (y v l) / J) (2 * e) (5*e)
+
+def Law (J₀ D : ℕ) : Prop := ∀ J : ℝ, J₀ ≤ J → Required D J
+
+theorem impossible (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
+    (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len)
+    (rule : w903476 table start len (ratHeight a q) (2*e) (5*e)) : False := by
+  obtain ⟨bound,small⟩ := tested hn hq hp hl avoid ht data
+  have hh := rule single (List.mem_singleton_self _)
+  change ((ratHeight a q .goal .W*price+0)-gamma-2*e)*len source main ≤
+    (ratHeight a q .goal .W*price*(len source combined+len source atGoal)+0)+5*e at hh
+  rw [height_W a q hn,add_zero,add_zero] at hh
+  obtain ⟨lo,hi⟩ := density_range a hn
+  have pos := charge_pos lo
+  have cost : 3*allowance ≤ e := by norm_num [allowance,e]
+  have contra : 6*e < e+5*e := calc
+    _ < density a*price-gamma-2*e := pos
+    _ ≤ (density a*price-gamma-2*e)*len source main :=
+      le_mul_of_one_le_right (by linarith only [pos,e_pos]) bound
+    _ ≤ density a*price*(len source combined+len source atGoal)+5*e := hh
+    _ ≤ density a*price*e + 5*e :=
+      add_le_add_left (mul_le_mul_of_nonneg_left (small.trans cost) (charge_nonneg lo)) _
+    _ ≤ _ := add_le_add_left (mul_le_of_le_one_left e_pos.le (charge_small hi).le) _
+  linarith only [contra]
+
+variable {H : ℝ}
+
+variable {D J₀ : ℕ}
+
+private theorem no_data (law : Law J₀ D) (hd : D ≤ charge)
+    (hn : 2 ≤ N) (high : floorHeight ≤ log N) (room : J₀ ≤ 7*log N) (a : Data N) : False := by
+  have nz := Blocks.cubic_pos hn
+  obtain ⟨q,hq,away,small,choose⟩ := law (7*log N) room (Blocks.cubic N) (by exact_mod_cast nz.ne')
+    (avoidance_budget hn)
+  obtain ⟨p,hp,L,cop,big,large,_,compare⟩ :=
+    choose _ _ (Refine.admissible hd a hn high hq.one_lt small away)
+  have pq : ¬p ∣ q := by
+    intro h
+    exact cop (dvd_mul_of_dvd_left (by exact_mod_cast h : (p:ℤ) ∣ q) _)
+  have avoid : ¬p ∣ Blocks.cubic N := by
+    intro h
+    exact cop (dvd_mul_of_dvd_right (by exact_mod_cast h : (p:ℤ) ∣ Blocks.cubic N) _)
+  obtain ⟨t,ht⟩ := has_inverse pq
+  obtain ⟨len,h,r⟩ := compare (sites a q t) (congruences a ht)
+  exact impossible (a:=a) hn hq.one_lt big large avoid ht h r
+
+theorem of_arithmetic (law : Law J₀ D) (hd : D ≤ charge)
+    (h : floorHeight ≤ H) (room : J₀ ≤ 7*H) : Estimate H := by
+  apply estimate_of_exclusion (Refine.large.trans h)
+  intro n hn high a
+  exact no_data law hd hn (h.trans high) (by linarith only [room,high]) a
+
+theorem sharp {a : ℕ} (law : Law (2^a) D) (hd : D ≤ charge) (ha : 810102 ≤ a) :
+    Estimate ((2:ℝ)^(a-2)) := by
+  apply of_arithmetic law hd (pow_le_pow_right₀ (by norm_num) (by omega : 810100 ≤ a-2))
+  rw [Nat.cast_pow,Nat.cast_ofNat]
+  calc
+    (2:ℝ)^a = (2:ℝ)^2 * 2^(a-2) := by rw [←pow_add,Nat.add_sub_of_le (by omega)]
+    _ ≤ 7 * 2^(a-2) := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+
+#print axioms sharp
+end ErdosWoods.Three.Balance

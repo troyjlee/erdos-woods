@@ -3,8 +3,8 @@ import Three.Residue.Local
 /-!
 # Entropy and residue-place cardinalities
 
-For the binomial entropy contribution use the extra factor t in
-t λ^6 ≤ J. This gives a simultaneous bound on all the elementary
+The binomial entropy contribution needs only 768 λ⁴ ≤ J.
+This gives a simultaneous bound on all the elementary
 distance costs from Project 11, M84917 and M88361.
 -/
 
@@ -21,7 +21,7 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
-    √(Real.binEntropy τ + τ * N) ≤ s.w109547 3 := by
+    √(Real.binEntropy τ + τ * N) ≤ s.w109547 2 / 16 := by
   have w513829 : 1 ≤ s.J := by linarith only [h.large]
   have hl := h.positive
   have w632629 : 0 < s.J := by linarith
@@ -34,25 +34,26 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
     calc τ * N ≤ τ * s.J := by gcongr
       _ ≤ s.J⁻¹ ^ 2 * s.J := by gcongr; exact hτ.trans h32
       _ = s.J⁻¹ := by field_simp
-  refine Real.sqrt_le_iff.2 ⟨(h.tiny 3).le, le_trans (show _ ≤ 3 * s.J⁻¹ by linarith) ?_⟩
-  rw [Sc.w109547, ←pow_mul, inv_pow, ←div_eq_mul_inv, ←one_div, div_le_div_iff₀
-    w632629 (by positivity), one_mul]
-  exact (mul_le_mul_of_nonneg_right (by linarith only [h.big]) (by positivity)).trans h.margin
+  refine Real.sqrt_le_iff.2 ⟨div_nonneg (h.tiny 2).le (by norm_num),
+    le_trans (show _ ≤ 3 * s.J⁻¹ by linarith) ?_⟩
+  have width : 768 * s.lam ^ 4 ≤ s.J := (h.credit_mul (by linarith only [h.big])).trans h.credit_bound
+  rw [Sc.w109547]
+  field_simp
+  linarith only [width]
 
 theorem entropy_step {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
     8 * √(Real.binEntropy τ + τ * N) ≤ s.w109547 1 := by
   have hl : 8 ≤ s.lam := by linarith only [h.tl,h.big]
   exact (mul_le_mul_of_nonneg_left (h.entropy h0 hτ hN) (by norm_num : (0:ℝ) ≤ 8)).trans
-    ((h.step hl 2).trans (h.shrink (by decide : 1 ≤ 2)))
+    (le_trans (by linarith only [h.tiny 2] : 8 * (s.w109547 2 / 16) ≤ 8 * s.w109547 2)
+      (h.step hl 1))
 
-theorem proxy : w927159 s ≤ s.w109547 3 :=
+theorem proxy : w927159 s ≤ s.w109547 2 / 16 :=
   h.entropy (by have := h.size.Jpos; positivity) le_rfl le_rfl
 
 theorem cap : 16 * s.lam ^ 2 * w927159 s ≤ 1 := by
   have lp := h.positive
-  have hl : 16 ≤ s.lam := by linarith only [h.tl,h.big]
-  refine (mul_le_mul (mul_le_mul_of_nonneg_right hl (sq_nonneg _)) h.proxy
-    (w263417 s) (by positivity)).trans ?_
+  refine (mul_le_mul_of_nonneg_left h.proxy (show 0 ≤ 16 * s.lam ^ 2 by positivity)).trans ?_
   rw [Sc.w109547, inv_pow]
   field_simp
   exact le_rfl
@@ -65,10 +66,10 @@ theorem budget (p : w353565 10 s.J) : w181769.v037641 s 2 10 p.1 := by
   have hn : (2:ℝ) + 1 ≤ v594492 s := by linarith only [h.big]
   have hsq : v594492 s ^ 2 ≤ s.lam := h.room (by decide)
   have w976504 : s.w637976 2 10 ≤ ((2:ℝ) + 4) * 10 * v594492 s + 21 * v594492 s :=
-    by linarith only [show s.w637976 2 10 ≤ 81 * v594492 s from h.base.2.1]
+    by linarith only [h.pos, show s.w637976 2 10 ≤ 50 * v594492 s from h.base.2.1]
   have hbase := h.base.2.2
   have w463900 := (h.absorb (show (2 * (2:ℝ) + 52) * ((2+4)*10+21) ≤ v594492 s
-    by linarith only [h.big]) (show 1 < 189 by decide)).trans h.lJ
+    by linarith only [h.big]) (show 1 < 159 by decide)).trans h.lJ
   rw [pow_one] at w463900
   have hc : ((2:ℝ) + 4) * 10 + 21 ≤ v594492 s := by linarith only [h.big]
   set b : ℝ := (s.v929462 2 10 : ℝ) with hb

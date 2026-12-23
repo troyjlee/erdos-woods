@@ -40,19 +40,24 @@ theorem prime_pos : 0 < w716020 10 s.J := by
   exact_mod_cast (pow_pos (show 0 < s.J by linarith only [h.large]) 9).trans_le
     (h.primes (show 10 ≤ 10 by decide))
 
-theorem signed {a b c k : ℕ} (room : a + b + c + 1 ≤ 6 * (9 - k))
+theorem signed {a b c k : ℕ}
+    (room : ∀ n : ℕ, n ≤ 190 → n * (a + b + c) + 1 ≤ (4*n+96) * (9 - k)) (hk : k < 9)
     (f : Nat.Primes → ℝ) (h0 : ∀ p, 0 ≤ f p)
     (sum : ∀ T : Finset Nat.Primes, ∑ p ∈ T, f p * Real.log (p : ℕ) ≤ s.J ^ k) :
     w953472 (s.w109547 a) fun p : w353565 10 s.J => s.lam ^ b * f p.1 ≤ s.w109547 c := by
   have lp := h.positive
   have jp : 0 < s.J := by linarith only [h.large]
   have mass : 2 * s.lam ^ (a + b + c) ≤ s.J ^ (9 - k) := by
+    obtain ⟨n,hn,u,j⟩ := h.band
     calc
-      _ ≤ s.lam * s.lam ^ (a + b + c) :=
-        mul_le_mul_of_nonneg_right h.scale (pow_nonneg lp.le _)
-      _ = s.lam ^ (a + b + c + 1) := (pow_succ' ..).symm
-      _ ≤ s.lam ^ (6 * (9 - k)) := pow_le_pow_right₀ (by linarith only [h.scale]) room
-      _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.six _
+      _ ≤ v594492 s * (v594492 s ^ n) ^ (a + b + c) :=
+        mul_le_mul h.ord (pow_le_pow_left₀ lp.le u _) (by positivity) h.pos.le
+      _ ≤ v594492 s ^ ((4*n+96) * (9-k)) := by
+        rw [←pow_mul, ←pow_succ']
+        exact pow_le_pow_right₀ h.one (room n hn)
+      _ ≤ _ := by
+        rw [pow_mul]
+        exact pow_le_pow_left₀ (pow_nonneg h.pos.le _) j _
   refine (w953472.w215697 (ε := s.w109547 a) f h0 (h.tiny (b + c)) sum ?_).mono le_rfl
     fun p hp => ?_
   · calc

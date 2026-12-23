@@ -3,7 +3,7 @@ import Three.Residue.Projection
 /-!
 # Good reduction on the restricted interval
 
-This version of Project 11's M90324 counts only λ^15 for the
+This version of Project 11's M90324 counts only λ^11 for the
 local polynomial term and J^5 for the full logarithmic weight.
 -/
 
@@ -19,7 +19,7 @@ variable [v080436] {s : Sc} (h : Window s)
   {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include h hA
 
-theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) ≤ s.lam ^ 5)
+theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) ≤ s.lam ^ 3)
     (hlog : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 5) (hD : ∑ v, d.D (E.z v) ≤ s.J ^ 4) :
     w953472 (s.w109547 5) fun p : w353565 10 s.J =>
       ∀ E' : w904492.v999155 (A.res p.1).M k, E.w540751 p.1 E' →
@@ -32,24 +32,31 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) �
   have extra : 2000 * E.w492462 ^ 2 * Real.log (2 * E.H * E.w492462) ≤ s.J ^ 4 := by
     calc
       _ ≤ 2000 * E.w492462 ^ 2 * s.lam ^ 5 := by gcongr
-      _ ≤ s.lam * (s.lam ^ 5) ^ 2 * s.lam ^ 5 := by gcongr
-      _ = s.lam ^ 16 := by ring
-      _ ≤ s.lam ^ (6 * 4) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
-      _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.six _
-  refine (h.signed (a := 5) (b := 6) (c := 10) (k := 5) (by decide) f h0
-    (fun T => (sum T).trans ?_)).mono le_rfl fun p hp E' red x off => ?_
-  · calc
-      _ ≤ 2 * E.w492462 * (2 * s.J ^ 4) := by gcongr; linarith only [extra,hD]
-      _ = 4 * E.w492462 * s.J ^ 4 := by ring
-      _ ≤ s.J * s.J ^ 4 := by gcongr; linarith only [hR,h.gap (show 4 ≤ s.lam by linarith only [l2]) (show 5 < 6 by decide)]
+      _ ≤ s.lam * (s.lam ^ 3) ^ 2 * s.lam ^ 5 := by gcongr
+      _ = s.lam ^ 12 := by ring
+      _ ≤ s.lam ^ (4 * 4) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
+      _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.four _
+  refine (h.signed (a := 5) (b := 3) (c := 10) (k := 5) (by intro n hn; omega) (by decide)
+    (fun p => 4 * f p) (fun p => mul_nonneg (by norm_num) (h0 _))
+    (fun T => ?_)).mono le_rfl fun p hp E' red x off => ?_
+  · have cr : 16 * (E.w492462 : ℝ) ≤ s.J := by
+      apply le_trans (mul_le_mul_of_nonneg_left hR (by norm_num))
+      exact h.gap (by linarith only [l2]) (by decide)
+    simp only [mul_assoc, ←Finset.mul_sum]
+    calc
+      _ ≤ 4 * (2 * E.w492462 * (2 * s.J ^ 4)) := by
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact (sum T).trans (by gcongr; linarith only [extra,hD])
+      _ = (16 * E.w492462) * s.J ^ 4 := by ring
+      _ ≤ s.J * s.J ^ 4 := by gcongr
       _ = s.J ^ 5 := by ring
   · refine (pow_le_pow_iff_left₀ dist_nonneg (h.tiny 5).le two_ne_zero).1
       (((loc p.1 E' red).2 x off).trans ?_)
     rw [Sc.w109547, ←pow_mul]
-    refine le_trans (mul_le_mul_of_nonneg_right ?_ (h0 _)) hp
-    rw [pow_succ']
-    gcongr
-    all_goals linarith only [l2]
+    change s.lam ^ 3 * (4 * f _) ≤ _ at hp
+    apply le_trans _ hp
+    rw [←mul_assoc, mul_comm _ (4 : ℝ)]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hR (by norm_num)) (h0 _)
 
 end Window
 end ErdosWoods.Three.Residue

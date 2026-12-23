@@ -17,9 +17,13 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Sizes s.J (v594492 s)
-  lower : v594492 s ^ 190 / 2 ≤ s.lam
-  upper : s.lam ≤ v594492 s ^ 190
+  size : Swift s.J (v594492 s)
+  lower : v594492 s ^ 160 / 2 ≤ s.lam
+  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (4*n+96) ≤ s.J
+
+/-- The cost of one projection. Precision is paid separately from
+the four powers of the local scale. -/
+def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 75
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -30,42 +34,67 @@ theorem one : 1 ≤ v594492 s := h.size.one
 theorem big : (10 : ℝ)^6 ≤ v594492 s := le_trans (by norm_num) h.size.huge
 theorem ord : 2 ≤ v594492 s := le_trans (by norm_num) h.big
 
-theorem span : v594492 s ^ 189 ≤ s.lam := by
+theorem upper : s.lam ≤ v594492 s ^ 190 := by
+  obtain ⟨n,hn,u,_⟩ := h.band
+  exact u.trans (pow_le_pow_right₀ h.one hn)
+
+theorem span : v594492 s ^ 159 ≤ s.lam := by
   refine le_trans ?_ h.lower
-  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 189]
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 159]
   exact mul_le_mul_of_nonneg_left h.ord (pow_nonneg h.pos.le _)
 
-theorem room {u : ℕ} (hu : u ≤ 189) : v594492 s ^ u ≤ s.lam :=
+theorem room {u : ℕ} (hu : u ≤ 159) : v594492 s ^ u ≤ s.lam :=
   (pow_le_pow_right₀ h.one hu).trans h.span
 
-theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 189) :
+theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 159) :
     a * v594492 s ^ u ≤ s.lam := by
   refine le_trans (mul_le_mul_of_nonneg_right ha (pow_nonneg h.pos.le _)) ?_
   rw [← pow_succ']
   exact h.room hu
 
-theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 189 by decide)
+theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 159 by decide)
 theorem scale : 2 ≤ s.lam := h.ord.trans h.tl
 theorem positive : 0 < s.lam := h.pos.trans_le h.tl
 
-theorem margin : v594492 s * s.lam ^ 6 ≤ s.J := by
+theorem credit_pos : 0 < credit s :=
+  mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
+
+theorem margin : v594492 s ^ 21 * credit s ≤ s.J := by
+  obtain ⟨n,_,u,j⟩ := h.band
   have ht := h.pos
-  refine le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h.positive.le h.upper 6)
-    ht.le) ?_
-  rw [←pow_mul,←pow_succ']
-  exact h.size.height
+  calc
+    _ ≤ v594492 s ^ 21 * ((v594492 s ^ n)^4 * v594492 s ^ 75) := by
+      unfold credit
+      have hl := h.positive
+      gcongr
+    _ = v594492 s ^ (21 + (n*4+75)) := by rw [←pow_mul,←pow_add,←pow_add]
+    _ = v594492 s ^ (4*n+96) := by congr 1; omega
+    _ ≤ _ := j
 
-theorem six : s.lam ^ 6 ≤ s.J :=
-  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) h.one).trans h.margin
+theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 21) : c * credit s ≤ s.J :=
+  (mul_le_mul_of_nonneg_right hc h.credit_pos.le).trans h.margin
 
-theorem power {n : ℕ} (hn : n ≤ 6) : s.lam ^ n ≤ s.J :=
-  (pow_le_pow_right₀ (by linarith only [h.scale]) hn).trans h.six
+theorem credit_bound : credit s ≤ s.J := by
+  simpa using h.coverage (one_le_pow₀ h.one)
 
-theorem lJ : s.lam ≤ s.J := by simpa using h.power (show 1 ≤ 6 by decide)
+theorem credit_mul {c : ℝ} (hc : c ≤ v594492 s) : c * s.lam ^ 4 ≤ credit s := by
+  rw [mul_comm]
+  exact mul_le_mul_of_nonneg_left (hc.trans (le_self_pow₀ h.one (by decide)))
+    (pow_nonneg h.positive.le _)
+
+theorem credit_floor : s.lam ^ 4 ≤ credit s := by
+  simpa using h.credit_mul h.one
+
+theorem four : s.lam ^ 4 ≤ s.J := h.credit_floor.trans h.credit_bound
+
+theorem power {n : ℕ} (hn : n ≤ 4) : s.lam ^ n ≤ s.J :=
+  (pow_le_pow_right₀ (by linarith only [h.scale]) hn).trans h.four
+
+theorem lJ : s.lam ≤ s.J := by simpa using h.power (show 1 ≤ 4 by decide)
 
 theorem large : 2 ≤ s.J := h.scale.trans h.lJ
 
-theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ s.lam) (hn : n < 6) :
+theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ s.lam) (hn : n < 4) :
     c * s.lam ^ n ≤ s.J := by
   refine le_trans (mul_le_mul_of_nonneg_right hc (pow_nonneg h.positive.le _)) ?_
   rw [← pow_succ']

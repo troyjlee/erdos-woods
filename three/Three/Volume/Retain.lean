@@ -19,16 +19,13 @@ open w357961.w560388.w779380 (w646443 w478944 w207321 w957165 w733344)
 open w357961.w560388.w846893 (v973332)
 open private w045199 w546481 from P.M43350
 
-theorem retain : RetentionStep := by
-  intro _ box block p _ ι _ _ dep n a e σ S
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
-  obtain ⟨v, w573381, w357609, w421000, htail⟩ := box ι dep n a e σ P (fun l => (S.depth l).2) S.sizes rfl
-  have hv₀ : 0 ≤ v := by
-    refine le_trans ?_ w573381
-    have : 0 ≤ quarter dep n a e := by
-      unfold quarter
-      exact div_nonneg (Finset.prod_nonneg fun _ _ => by positivity) (by norm_num)
-    linarith
+theorem Chart.gross {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
+    {dep : ι → ℕ} {n : ℕ} {a e σ : ℝ} {width₀ : ℝ × ℝ} (S : Chart p dep n a e σ width₀) :
+    let P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
+    (w733344 (w957165 dep) (σ^2)).real (P.w682062 ∩
+      {ω | ∀ β, P.Δ + 6 ≤ P.y ω β ∧ P.y ω β < 2 * P.Δ})
+      ≤ w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) := by
+  intro P
   set E := P.w682062 ∩ {ω | ∀ β, P.Δ + 6 ≤ P.y ω β ∧ P.y ω β < 2 * P.Δ}
   have hE : MeasurableSet E := by
     have := P.w880542 (B := v973332 dep)
@@ -47,12 +44,27 @@ theorem retain : RetentionStep := by
       ← S.X.C.w391559 _ _ hE (P.w352401.diff P.w041753), w530496, w461796,
       S.X.C.w476128, w629957, sub_zero, cell] at len
     linarith
-  have w627466 : v ≤ w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) := by
-    refine w357609.trans (w749297.trans (w168669 ((S.Z.L.lift_le _ hE).trans (S.Z.G.w020777 ?_))))
-    rintro t ⟨ω, ⟨⟨-, hω⟩, -⟩, hd⟩ - β
-    have w305471 := abs_le.1 (hd β)
-    have w686399 := hω β
-    constructor <;> linarith
+  refine w749297.trans (w168669 ((S.Z.L.lift_le _ hE).trans (S.Z.G.w020777 ?_)))
+  rintro t ⟨ω, ⟨⟨-, hω⟩, -⟩, hd⟩ - β
+  have w305471 := abs_le.1 (hd β)
+  have w686399 := hω β
+  constructor <;> linarith
+
+theorem retain : RetentionStep := by
+  intro _ box block p _ ι _ _ dep n a e σ S hx
+  unfold TailBudget at hx
+  unfold Chart.retains
+  dsimp only
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  obtain ⟨v, w573381, w357609, w421000, htail⟩ := box ι dep n a e σ P (fun l => (S.depth l).2) S.sizes rfl
+  have hv₀ : 0 ≤ v := by
+    refine le_trans ?_ w573381
+    have : 0 ≤ quarter dep n a e := by
+      unfold quarter
+      exact div_nonneg (Finset.prod_nonneg fun _ _ => by positivity) (by norm_num)
+    linarith
+  have w627466 : v ≤ w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) :=
+    w357609.trans S.gross
   let V : Finset (v973332 dep) → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 {t | ∀ β',
     w614340 p t β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)}
   let c := Real.exp (-(a - 1/100) ^ 2 / 4) * (Real.exp (1/2) * v) +
@@ -61,7 +73,7 @@ theorem retain : RetentionStep := by
       w553964 (V I ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥) ≤ c :=
     fun I β hβ => (block p ι dep n a e σ S I β hβ).trans
       (add_le_add (add_le_add
-        (mul_le_mul_of_nonneg_left (w421000 I) (Real.exp_pos _).le) le_rfl) le_rfl)
+        (mul_le_mul_of_nonneg_left (w421000 rfl I) (Real.exp_pos _).le) le_rfl) le_rfl)
   have chain := (w045199 V (fun β => S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) c short
     (fun I β hβ => w546481 S.Z.tow404550 _ _ _ I β hβ) _
     (Finset.nodup_toList Finset.univ) ∅ (by simp)).1
@@ -72,7 +84,6 @@ theorem retain : RetentionStep := by
       simpa using ht β'
     refine (w168669 (inf_le_inf_right _ w205863)).trans (chain.trans_eq ?_)
     rw [Finset.length_toList, Finset.card_univ]
-  have hx := S.sizes.tail.2
   have hb : (0 : ℝ) ≤ Fintype.card (v973332 dep) := Nat.cast_nonneg _
   have h₁ : (Fintype.card (v973332 dep) : ℝ) * (Real.exp (-(a - 1/100) ^ 2 / 4) * (Real.exp (1/2) * v)) ≤ 3 * v / 4 := by
     nlinarith [mul_le_mul_of_nonneg_right hx hv₀]

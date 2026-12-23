@@ -25,7 +25,7 @@ include h hA
 
 theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B : ℝ}
     (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + s.lam ^ 5) ∧
+    ∃ w, IsRat d w (R + 1) (B + credit s) ∧
       dist w (w123375 S v) ≤ fine μ + dust s ∧
       w953472 (dust s + dust s) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (w123375 S (A.w420401 p.1 v)) ≤ fine μ + dust s := by
@@ -58,7 +58,7 @@ theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
     (Z : w131897 → Γ) {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
     (w512847 : Loc Z) (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hl : μ ≤ s.lam)
     (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
-    ∃ w, IsRat d w (R + 1) (B + s.lam ^ 5) ∧ dist w (w831599 Z v) ≤ loss μ ∧
+    ∃ w, IsRat d w (R + 1) (B + credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
       w953472 (loss s.lam) fun p =>
         dist (A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 Z (w170323 p))) ≤
           dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + loss μ := by

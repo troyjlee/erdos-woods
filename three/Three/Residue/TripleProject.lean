@@ -36,7 +36,7 @@ theorem triple_project (𝒮 : w181769.w889322 A 2 10 s)
     (w536605 : Real.log q + Real.log q' ≤ v594492 s ^ 2) (hz : IsRat d z R D)
     (hR : 4 * R ≤ width s) (hD : D ≤ s.J)
     (fix : ∀ p, v050344 (v908891 B.X B.Y) (w226452 p)) (hθ : (θ : ℝ) ≤ 2 * s.lam) :
-    ∃ w, IsRat d w (3 * R + 3 * s.lam * v594492 s ^ 2) (3 * D + 3 * s.lam ^ 5) ∧
+    ∃ w, IsRat d w (3 * R + 3 * s.lam * v594492 s ^ 2) (3 * D + 3 * credit s) ∧
       w953472 (s.w109547 1 / 2) fun p =>
         dist (B.g 6 • A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 B.w864864 (w430135 θ B (w226452 p)))) ≤
             3 * dist (A.w420401 p.1 z) ((𝒮 p).v133105 (w226452 p)) + 20 ∧
@@ -46,7 +46,7 @@ theorem triple_project (𝒮 : w181769.w889322 A 2 10 s)
   have w023496 := h.at_least_seven
   have e : loss 1 ≤ 1 := by norm_num [loss]
   have low := h.product_floor
-  have hp : 0 < s.lam ^ 5 := pow_pos h.positive 5
+  have hp : 0 < credit s := h.credit_pos
   have range : 3 * R + 3 * s.lam * v594492 s ^ 2 ≤ width s := by
     linarith only [hR,h.width_room,h.width_floor]
   have height := h.sum_budget hD

@@ -20,11 +20,11 @@ open w357961.w560388.w846893 (v174850 v973332 v129527 w722469 w461399 w181772 w9
 open private w062616 w173951 w058274 w724769 w602300 w709932 w344028 w829802 from P.M79791
 
 theorem coefficients : CoefficientStep := by
-  intro scale w278090 p _ ι _ _ dep n a e σ S ρ z K U hK w629422 hU hUK c hc
+  intro scale w278090 p _ ι _ _ dep n a e σ width₀ S ρ z K U hK w629422 hU hUK c hc
   obtain ⟨h80, w376869, h2, w777271, -, -, w850987, -⟩ := scale _ n a e σ _ S.sizes rfl
   obtain ⟨-, -, -, hO, w469651⟩ := w278090 p ι dep n a e σ S
   obtain ⟨π, hd⟩ := S.dist
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast S.sizes.order
   have he := S.sizes.tolerance

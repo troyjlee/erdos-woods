@@ -7,7 +7,8 @@ import P.M98521
 
 Adapted from the fixed-prime and rational-box argument in
 Project 11 (P.M46881). The logarithmic error and bad-prime
-counts need only λ⁶ ≤ J, including good reduction.
+counts need only λ⁴ ≤ J. We evaluate the interpolation charge
+as λ³t⁶ instead of replacing the last t power by λ.
 -/
 
 set_option autoImplicit false
@@ -28,11 +29,28 @@ open private w439130.E.w999802.w282232.w559988 from P.M46881
 open private w439130.E.w999802.w282232.w275205 from P.M46881
 open private w439130.E.w999802.w282232.v630472 from P.M46881
 open private w439130.E.w999802.w282232.w871998 from P.M46881
-open private w439130.E.w999802.w282232.w447727 from P.M46881
 open private w439130.E.w999802.w282232.w134043 from P.M46881
 open private w439130.E.w999802.w282232.w685912 from P.M46881
 
-private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 6 ≤ J)
+def energyFee [v080436] (s : Sc) : ℝ := s.lam ^ 3 * v594492 s ^ 6
+
+private theorem energy_fee {C t l k R₀ X : ℝ} (C0 : 0 ≤ C) (hC : 198 * C ≤ t)
+    (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l)
+    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
+    (hX : Real.log X ≤ 11 * t) :
+    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 6) := by
+  have t0 : 0 ≤ t := by linarith
+  have w702372 : 0 ≤ l := le_trans (by positivity) w344057
+  calc
+    _ ≤ C * (k * R₀) ^ 2 * (11 * t) := mul_le_mul_of_nonneg_left hX (by positivity)
+    _ = k * (11 * C * (k * R₀ ^ 2 * t)) := by ring
+    _ ≤ k * (11 * C * ((2 * l) * (3 * l * t ^ 2) ^ 2 * t)) := by
+      gcongr
+    _ = k * ((198 * C) * (l ^ 3 * t ^ 5)) := by ring
+    _ ≤ k * (t * (l ^ 3 * t ^ 5)) := by gcongr
+    _ = _ := by ring
+
+private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 4 ≤ J)
     (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have t0 : 0 ≤ t := by linarith
@@ -46,14 +64,13 @@ private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 6 �
   have w285968 : 108 * l ^ 3 ≤ J := by
     calc 108 * l ^ 3 ≤ l * l ^ 3 := by gcongr; linarith
       _ = l ^ 4 := by ring
-      _ ≤ l ^ 6 := pow_le_pow_right₀ (by linarith) (by norm_num)
       _ ≤ J := w446294
   calc 2 * H * (k * R₀) ≤ 2 * (9 * J ^ 10) * (6 * l ^ 3) := by gcongr
     _ = J ^ 10 * (108 * l ^ 3) := by ring
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
-private theorem w690882 {t l J N : ℝ} (w344057 : t ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 6 ≤ J) (w479897 : Real.log J ≤ t)
+private theorem w690882 {t l J N : ℝ} (w344057 : t ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : l ^ 4 ≤ J) (w479897 : Real.log J ≤ t)
     (hN : J ^ 9 ≤ N) : 2 * Real.log (J ^ 11) ≤ l⁻¹ ^ 7 * N := by
   have w702372 : 0 < l := by linarith
   have w585370 : 1 ≤ J := (one_le_pow₀ (by linarith)).trans w446294
@@ -75,7 +92,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     {uo : ∀ p, (𝒮 p).W.M.F} {R B ς e δ : ℝ} : At d T c I u uo R B ς e δ →
     R ≤ 2 * s.lam * v594492 s ^ 2 → B ≤ s.J → w225675 u ≤ 3 / 2 * s.lam * v594492 s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
-    At d T c (insert (c.name 2) I) u' w115439 (R + 4) (B + s.lam ^ 4) (ς + 2 * s.w109547 3) (e + 5) (δ + 2) ∧
+    At d T c (insert (c.name 2) I) u' w115439 (R + 4) (B + energyFee s) (ς + 2 * s.w109547 3) (e + 5) (δ + 2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * v594492 s ^ 2 ∧
     w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * e + 5 := by
   intro st hR hB hu hn i
@@ -84,8 +101,8 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w796676 : w548929 := w156080 (w047168 w919462 w856468 w203391) w374683
   have w240261 := hs.step_size
   have w673434 := hs.big
-  have w344057 := hs.room (show 57 ≤ 189 by decide)
-  have w446294 := hs.six
+  have w344057 := hs.room (show 57 ≤ 159 by decide)
+  have w446294 := hs.four
   have w479897 := hs.size.logJ
   have hC : 198 * (2000:ℝ) ≤ v594492 s := by linarith only [hs.big]
   have C0 : 0 ≤ (2000:ℝ) := hA.nonneg
@@ -97,14 +114,14 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w568345 : (10 : ℝ) ^ 6 ≤ s.lam := w673434.trans w562294
   have w702372 : 0 < s.lam := by linarith only [w568345]
   have l1 : (1 : ℝ) ≤ s.lam := by linarith only [w568345]
-  have w153494 : s.lam ^ 6 ≤ s.J := (pow_le_pow_right₀ l1 (by norm_num)).trans w446294
+  have w153494 := w446294
   have w585370 : (1 : ℝ) ≤ s.J := (one_le_pow₀ l1).trans w153494
   have w424531 : s.lam ≤ s.J := (le_self_pow₀ l1 (by norm_num)).trans w153494
   have hJ2 : 2 * s.lam ≤ s.J := by
-    have : 2 * s.lam ≤ s.lam ^ 6 := by
+    have : 2 * s.lam ≤ s.lam ^ 4 := by
       calc 2 * s.lam ≤ s.lam * s.lam := by gcongr; linarith only [w568345]
         _ = s.lam ^ 2 := by ring
-        _ ≤ s.lam ^ 6 := pow_le_pow_right₀ l1 (by norm_num)
+        _ ≤ s.lam ^ 4 := pow_le_pow_right₀ l1 (by norm_num)
     exact this.trans w153494
   have w236583 : s.J ≤ s.J ^ 10 := le_self_pow₀ w585370 (by norm_num)
   have w669257 : 0 ≤ R := v155653.IsRat.w046131 st.rat
@@ -157,24 +174,23 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     exact w457787
   have hX := w216896 t1 w954714 w568345 w153494 hH (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
-  have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * s.lam ^ 4 :=
-    w439130.E.w999802.w282232.w447727 C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
+  have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
+    energy_fee C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
   have w480155 : (Z.w492462 : ℝ) = k * R₀ := by simp [w904492.v999155.w492462, Z, w439130.E.w999802.w282232.w444893, w120792]
-  obtain ⟨w617307, mean'⟩ := w439130.E.w999802.w282232.w559988 hA w450000 Z w479898 (fun a => w120792 a) (B := B) (L := s.lam ^ 4) (μ := w.v463997)
+  obtain ⟨w617307, mean'⟩ := w439130.E.w999802.w282232.w559988 hA w450000 Z w479898 (fun a => w120792 a) (B := B) (L := energyFee s) (μ := w.v463997)
     (fun a => by show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640)
     (fun a => by show (E.z a).v463997 = w.v463997; rw [w081051]; exact (w099116 _ _).2) (by linarith only [w352493]) hL
 
   set y := (k : ℝ≥0)⁻¹ • Z.v892529 (v385319 (0, 1)) with hy
-  have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 5 := by
+  have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
     calc (k : ℝ) * R₀ ≤ (2 * s.lam) * (3 * s.lam * v594492 s ^ 2) :=
           mul_le_mul hku w870891 (Nat.cast_nonneg _) (by positivity)
       _ = 6 * s.lam ^ 2 * v594492 s ^ 2 := by ring
-      _ ≤ s.lam * s.lam ^ 2 * s.lam := by
-          gcongr
-          linarith only [w568345]
-      _ = s.lam ^ 4 := by ring
-      _ ≤ s.lam ^ 5 := pow_le_pow_right₀ l1 (by norm_num)
+      _ = (6 * v594492 s ^ 2) * s.lam ^ 2 := by ring
+      _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right
+        (hs.absorb (by linarith only [hs.big]) (by decide)) (sq_nonneg _)
+      _ = s.lam ^ 3 := by ring
   have w700731 : Real.log (2 * Z.H * Z.w492462) ≤ s.lam ^ 5 := by
     rw [w480155]
     exact w764872.trans (t11.trans (le_self_pow₀ l1 (by norm_num)))

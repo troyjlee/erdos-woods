@@ -54,13 +54,11 @@ theorem coarse {M : ℝ} (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * t) :
   have ht := h.ht.pos
   have ht₁ := h.ht.one
   have hJ := h.ht.Jpos
-  have hJ₁ := ht₁.trans h.ht.tJ
   let L := (S.lam:ℝ)
   have hL : 0 ≤ L := S.lam.2
   let X := L^2 * J
   have hX : 0 ≤ X := by unfold X; positivity
-  have hw : L * t ≤ J ^ (1/5:ℝ) :=
-    (mul_le_mul_of_nonneg_left (le_self_pow₀ ht₁ (by decide : 29 ≠ 0)) hL).trans h.lam_rpow
+  have hw : L * t ≤ J ^ (1/4:ℝ) := h.lam_rpow
   have hs : 3 ≤ √t := Real.le_sqrt_of_sq_le (by linarith only [h.huge])
   have he : 1 + 3 / √t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
   calc
@@ -70,9 +68,8 @@ theorem coarse {M : ℝ} (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * t) :
     _ = (4*t+1)*X := by ring
     _ ≤ t^2 * X := mul_le_mul_of_nonneg_right (by nlinarith only [h.huge]) hX
     _ = (L*t)^2 * J := by unfold X; ring
-    _ ≤ (J^(1/5:ℝ))^2 * J := by gcongr
-    _ = J^(7/5:ℝ) := by rw [← Real.rpow_mul_natCast hJ.le, ← Real.rpow_add_one hJ.ne']; norm_num
-    _ ≤ J^(3/2:ℝ) := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
+    _ ≤ (J^(1/4:ℝ))^2 * J := by gcongr
+    _ = J^(3/2:ℝ) := by rw [← Real.rpow_mul_natCast hJ.le, ← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine {M X : ℝ} (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
     (1 + 3 / √t) * M + X / t^13 ≤ M + X / (Q:ℝ)^9 := by

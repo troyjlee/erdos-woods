@@ -6,12 +6,15 @@ from pathlib import Path
 from hashlib import sha256
 import re
 import runpy
+
+PROOF_ROOT = "MeanScale"
 IMPORT = re.compile(r"^[ \t]*(?:(?:public|private|meta) +)*import +(?:all +)?([\w.']+)", re.M)
 
-def collect(project, proof):
+def collect(project, proof, package=PROOF_ROOT):
     roots = {"P": project, "Q": project, "Three": proof}
     src = {}
-    pending = ["Three.Cutoff.Tests", "Three.Cutoff.Verify"]
+    packages = {"Cutoff", package}
+    pending = [f"Three.{p}.{part}" for p in sorted(packages) for part in ("Tests", "Verify")]
     while pending:
         name = pending.pop()
         if name in src:

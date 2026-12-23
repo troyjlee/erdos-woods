@@ -3,7 +3,7 @@ import P.M40786
 /-!
 # Fixed scales for length-two residue approximation
 
-These are the numerical hypotheses in §9 of justin,
+The reference specialization C = 1141 is the numerical hypothesis in §9 of justin,
 *An explicit height threshold for the three-term Erdős–Woods problem*,
 Hexagon 2612.05329v1. We keep Project 11's residue approximation
 conclusion (`w370106`) including its choice of good prime sets.
@@ -15,20 +15,28 @@ noncomputable section
 namespace ErdosWoods.Three.Residue
 open w439130 w357961 w357961.w080701
 
-structure Sizes (J t : ℝ) : Prop where
+structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   pos : 0 < t
-  large : 18000 ≤ Real.log t
-  height : t ^ 1141 ≤ J
+  large : 1000 ≤ Real.log t
+  height : t ^ C ≤ J
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
+abbrev Swift := SizesAt 736
+abbrev Brief := SizesAt 856
+abbrev Compact := SizesAt 971
+
 /-- The length-two specialization of the approximation statement. -/
-abbrev Result {A : v746865} (d : v622112 A) (J t : ℝ) : Prop :=
-  w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 190 1141 J t
+abbrev ResultLevel {A : v746865} (d : v622112 A) (b C : ℕ) (J t : ℝ) : Prop :=
+  w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
 
-namespace Sizes
+abbrev ResultAt {A : v746865} (d : v622112 A) := ResultLevel d 190
 
-variable {J t : ℝ} (h : Sizes J t)
+abbrev Result {A : v746865} (d : v622112 A) := ResultAt d 1141
+
+namespace SizesAt
+
+variable {C : ℕ} {J t : ℝ} (h : SizesAt C J t)
 include h
 
 theorem huge : (10 : ℝ) ^ 100 ≤ t := by
@@ -38,15 +46,45 @@ theorem huge : (10 : ℝ) ^ 100 ≤ t := by
 
 theorem one : 1 ≤ t := le_trans (by norm_num) h.huge
 
-theorem tJ : t ≤ J := (le_self_pow₀ h.one (by decide : 1141 ≠ 0)).trans h.height
+theorem lower {D : ℕ} (hd : D ≤ C) : SizesAt D J t :=
+  ⟨h.pos,h.large,(pow_le_pow_right₀ h.one hd).trans h.height,h.window,h.distance⟩
+
+variable [NeZero C]
+
+theorem tJ : t ≤ J := (le_self_pow₀ h.one (NeZero.ne C)).trans h.height
 
 theorem Jpos : 0 < J := h.pos.trans_le h.tJ
 
-theorem logJ : Real.log J ≤ t := by
+theorem twice_logJ : 2 * Real.log J ≤ t := by
   have p := Real.log_nonneg (h.one.trans h.tJ)
   have l := Real.sqrt_le_iff.mpr
     ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
   nlinarith only [h.distance.trans l,p,sq_nonneg (Real.log J)]
+
+theorem logJ : Real.log J ≤ t := by linarith only [h.twice_logJ,h.pos]
+
+end SizesAt
+
+/-- The reference numerical hypothesis at exponent 1141. -/
+structure Sizes (J t : ℝ) : Prop where
+  pos : 0 < t
+  large : 18000 ≤ Real.log t
+  height : t ^ 1141 ≤ J
+  window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
+  distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
+
+namespace Sizes
+variable {J t : ℝ} (h : Sizes J t)
+include h
+
+theorem toAt : SizesAt 1141 J t :=
+  ⟨h.pos,le_trans (by norm_num) h.large,h.height,h.window,h.distance⟩
+
+theorem huge : (10 : ℝ) ^ 100 ≤ t := h.toAt.huge
+theorem one : 1 ≤ t := h.toAt.one
+theorem tJ : t ≤ J := h.toAt.tJ
+theorem Jpos : 0 < J := h.toAt.Jpos
+theorem logJ : Real.log J ≤ t := h.toAt.logJ
 
 end Sizes
 end ErdosWoods.Three.Residue

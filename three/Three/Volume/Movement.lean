@@ -21,18 +21,18 @@ open private w635289 w288301 w073283 w665234 w897555 from P.M83101
 
 variable {p : ℕ} {ι : Type} [Fintype ι] {dep : ι → ℕ}
 
-private theorem w658876 [Fact p.Prime] [DecidableEq ι] {n : ℕ} {a e σ : ℝ} (scale : Bounds)
-    (S : Chart p dep n a e σ) :
+private theorem w658876 [Fact p.Prime] [DecidableEq ι] {n : ℕ} {a e σ : ℝ} {width₀ : ℝ × ℝ} (scale : Bounds)
+    (S : Chart p dep n a e σ width₀) :
     3 * (Fintype.card (v973332 dep) : ℝ) +
-        Fintype.card (v973332 dep) * (parameters (Fintype.card (v973332 dep)) n a e σ).Δ ≤
-      e * (parameters (Fintype.card (v973332 dep)) n a e σ).N ∧
-    0 ≤ (Fintype.card (v973332 dep) : ℝ) * (parameters (Fintype.card (v973332 dep)) n a e σ).Δ ∧
-    (parameters (Fintype.card (v973332 dep)) n a e σ).N ≤ (parameters (Fintype.card (v973332 dep)) n a e σ).R := by
+        Fintype.card (v973332 dep) * (parameters (Fintype.card (v973332 dep)) n a e σ width₀).Δ ≤
+      e * (parameters (Fintype.card (v973332 dep)) n a e σ width₀).N ∧
+    0 ≤ (Fintype.card (v973332 dep) : ℝ) * (parameters (Fintype.card (v973332 dep)) n a e σ width₀).Δ ∧
+    (parameters (Fintype.card (v973332 dep)) n a e σ width₀).N ≤ (parameters (Fintype.card (v973332 dep)) n a e σ width₀).R := by
   obtain ⟨h80, -, h2, w777271, -, -, w850987, -⟩ := scale _ n a e σ _ S.sizes rfl
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast S.sizes.order
-  have hR : (parameters (Fintype.card (v973332 dep)) n a e σ).R = σ ^ 2 := rfl
-  have hΔ : 3 ≤ (parameters (Fintype.card (v973332 dep)) n a e σ).Δ := by linarith
+  have hR : (parameters (Fintype.card (v973332 dep)) n a e σ width₀).R = σ ^ 2 := rfl
+  have hΔ : 3 ≤ (parameters (Fintype.card (v973332 dep)) n a e σ width₀).Δ := by linarith
   have hσ : 1 ≤ σ := by nlinarith [one_le_mul_of_one_le_of_one_le hb hn]
   refine ⟨?_, by positivity, ?_⟩
   · nlinarith [mul_le_mul_of_nonneg_left hΔ (by linarith : (0 : ℝ) ≤ Fintype.card (v973332 dep))]
@@ -40,10 +40,10 @@ private theorem w658876 [Fact p.Prime] [DecidableEq ι] {n : ℕ} {a e σ : ℝ}
     nlinarith
 
 theorem move : MovementStep := by
-  intro scale p _ ι _ _ dep n a e σ S
+  intro scale p _ ι _ _ dep n a e σ width₀ S
   obtain ⟨w328243, w241705, w751008⟩ := w658876 scale S
   have he := S.sizes.tolerance.1
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   have hO : ∀ {t : v973332 dep → ℕ} {ω : v080436 (v973332 dep)}, ω ∈ P.w179815 → ω ∈ P.w682062 →
       (∀ β, |P.y ω β - w614340 p t β| ≤ 3) → (1 - e) * P.N ≤ w404436 p 1 t :=
     fun hO hg hω => by linarith [w897555 (p := p) hO hg hω]

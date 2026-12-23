@@ -37,11 +37,13 @@ for a possible counterexample. For starts $x<y$ with matching prime
 sets at offsets $0,1,2$, the larger middle term $N=y+1$ satisfies
 
 $$
-\ln N < 2^{31{,}403{,}743}.
+\ln N < 2^{12{,}661{,}406}.
 $$
 
-This is the cutoff in [justin’s three-term preprint](https://hexagonmath.org/2612.05329v1).
-[The Lean statement](three/Three/Cutoff/Main.lean) also covers one-sided
+The [published cutoff](three/Three/Cutoff/Main.lean) from
+[justin’s three-term preprint](https://hexagonmath.org/2612.05329v1)
+has exponent $31{,}403{,}743$. The smaller exponent above was derived
+in this project. [The Lean statement](three/Three/MeanScale/Main.lean) also covers one-sided
 inclusion of the larger triple’s prime sets in the smaller triple’s.
 The bound leaves a finite range far beyond direct search.
 The [reproduction instructions](three/README.md#rebuild-and-verify)

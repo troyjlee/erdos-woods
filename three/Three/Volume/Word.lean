@@ -20,7 +20,7 @@ open w357961.w560388.w846893 (v973332)
 open private w725146 w191230 w385863 from P.M83716
 
 theorem word : WordStep := by
-  intro _ len w278090 w305471 p _ ι _ _ dep n a e σ S K hK
+  intro _ len w278090 w305471 p _ ι _ _ dep n a e σ width₀ S K hK
   obtain ⟨hK0, w174694, -⟩ := w278090 p ι dep n a e σ S
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
   have hσ : 0 < σ := by
@@ -32,7 +32,7 @@ theorem word : WordStep := by
     have : (0 : ℝ) < n := by linarith
     have : (0 : ℝ) < a := by linarith
     positivity
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   set b : ℝ := (Fintype.card (v973332 dep) : ℝ)
   set η : ℝ := 1 / (4 * σ)
   set e₀ : ℝ := (18 / 5 * b + 3 / 4) / σ

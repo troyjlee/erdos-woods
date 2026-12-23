@@ -39,10 +39,10 @@ theorem Window.correct [v080436] {s : Sc} (hs : Window s)
   have wm := hs.width_floor
   have wl := hs.width_room
   have fl := hs.fund_le
-  have fs := hs.fund_room
+  have fs : 1000 * credit s ≤ fund s := le_rfl
   have fp := hs.fund_pos
   have h3 : R + s.lam * v594492 s ^ 2 + 2 ≤ width s := by linarith only [hR,wm,wl]
-  have sm := hs.shrink (by decide : 1 ≤ 20)
+  have sm := hs.shrink (by decide : 1 ≤ 12)
   have lo := hs.close_loss
   have lr : loss 1 ≤ 1 := by norm_num [loss]
   have hr : 1 ≤ s.lam := by linarith only [hs.scale]

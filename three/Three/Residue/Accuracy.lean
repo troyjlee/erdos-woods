@@ -27,14 +27,12 @@ theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width
   have lp := h.positive
   have tp := h.pos
   have np := h.count
-  have g : 3 * 1000^2 ≤ v594492 s ^ 48 := by
-    have h₁ := le_self_pow₀ h.one (show 48 ≠ 0 by decide)
-    linarith only [h₁, h.size.huge]
+  have g : 3 * 1000^2 ≤ v594492 s := by linarith only [h.size.huge]
   have q : (1000 * μ)^2 * 3 * R^2 * (s.lam * v594492 s) ≤ (samples s : ℝ) :=
     calc
       _ = (3 * 1000^2) * (μ * R)^2 * (s.lam * v594492 s) := by ring
-      _ ≤ v594492 s ^ 48 * (width s)^2 * (s.lam * v594492 s) := by gcongr
-      _ = s.lam ^ 3 * v594492 s ^ 95 := by unfold width; ring
+      _ ≤ v594492 s * (width s)^2 * (s.lam * v594492 s) := by gcongr
+      _ = s.lam ^ 3 * v594492 s ^ 48 := by unfold width; ring
       _ ≤ samples s := qlow
   unfold dust fine
   field_simp

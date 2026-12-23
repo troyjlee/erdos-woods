@@ -6,7 +6,7 @@ import Three.Residue.Precision
 # The long interval step
 
 This is Project 11's fibre argument (M19989), with 32t as the
-range at the last projection and at most λ⁵t²⁴ as the extra cost.
+range at the last projection and at most λ⁴t⁹⁰ as the extra cost.
 The actual interval induction uses the target precision 2δ.
 -/
 
@@ -65,7 +65,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have high : overhead s ≤ s.J := by
     unfold overhead
     rw [mul_comm]
-    exact win.gap (win.room (by decide)) (by decide)
+    exact win.coverage (pow_le_pow_right₀ win.one (by decide))
   have active := win.affordable (i:=1) (z:=Real.log (w288375 z)) zero_le_one one_le_two
     (Real.log_natCast_nonneg _) (by linarith only [w463900,hzJ,win.size.Jpos]) high
   rw [mul_one] at active

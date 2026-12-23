@@ -40,7 +40,7 @@ theorem recover (j : ℕ) (α z ς e ε D : ℝ) (L : w131897 → ℤ)
     (hl : w953472 ς fun p => dist (A.w420401 p.1 w) ((𝒮 p).v133105 (u p)) ≤ e)
     (hu : ∀ p E, w648824 s E L → dist (w831599 L (u p)) ((𝒮 p).T.w950745 j α E) ≤ s.w109547 1)
     (hς : ς + s.w109547 1 ≤ ε) (he : e + 4 * s.w109547 1 ≤ ε) (hε : ε ≤ 1 / 2) :
-    w181769.w978549 d 𝒮 (fun p => (𝒮 p).T.w950745 j α) z ε (D + s.lam ^ 5) := by
+    w181769.w978549 d 𝒮 (fun p => (𝒮 p).T.w950745 j α) z ε (D + credit s) := by
   have l1 : 1 ≤ s.lam := by linarith only [h.scale]
   have p1 := h.tiny 1
   have tiny : loss s.lam ≤ s.w109547 1 := by

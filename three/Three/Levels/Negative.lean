@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic tail is bounded by its
-unlogged argument. Since kρ₀ ≤ t^211 this still fits within J.
+unlogged argument. Since kρ₀ ≤ t^181 this still fits within J.
 -/
 
 set_option autoImplicit false
@@ -34,19 +34,19 @@ theorem tail :
   have h1 := h.ht.one
   have ht := h.ht.pos
   have hk : (K.k:ℝ) ≤ t ^ 5 := h.count
-  have hρ : (K.ρ₀:ℝ) ≤ t ^ 206 := Nat.floor_le (by positivity)
-  have hX : (X:ℝ) ≤ t ^ 211 := by
+  have hρ : (K.ρ₀:ℝ) ≤ t ^ 176 := Nat.floor_le (by positivity)
+  have hX : (X:ℝ) ≤ t ^ 181 := by
     dsimp only [X]
-    rw [Nat.cast_mul, show 211 = 5 + 206 by decide, pow_add]
+    rw [Nat.cast_mul, show 181 = 5 + 176 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
   have h₁₈₆ : 186 ≤ t := by linarith only [h.huge]
   calc
     _ ≤ 186 * (X:ℝ)^2 * (2 * K.k * X) :=
       mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (by positivity)
-    _ ≤ t * (t^211)^2 * (t * t^5 * t^211) := by gcongr
-    _ = t^640 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 640 ≤ 1141)).trans h.ht.height
+    _ ≤ t * (t^181)^2 * (t * t^5 * t^181) := by gcongr
+    _ = t^550 := by ring
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 550 ≤ 736)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by
@@ -55,12 +55,11 @@ theorem negative (hN : (frame S J t Q).w919035) :
     -⟩ := w982958.w485728
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 206 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 176 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
   have w306636 : 0 < K.k := by omega
-  have hk9 : (K.k : ℝ) ≤ t ^ 9 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
   have hk10 : (K.k : ℝ) ≤ t ^ 10 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
   have w798810 : 9 ≤ J := by linarith only [hJ20]
   intro σ _ _ Z z α γ a y w660186
@@ -78,9 +77,9 @@ theorem negative (hN : (frame S J t Q).w919035) :
     have hsum : ∑ x, (a x : ℝ) ≤ t ^ 3 :=
       w660186.sum_le.trans ((h.qpow le_rfl).trans (le_self_pow₀ h.ht.one (by decide)))
     obtain ⟨-, hD, -, hrep⟩ :=
-      nodeStep F S J t a _ _ _ (-(s : ℤ), 1) h.num ht20 hJ20 h.root (by decide)
+      nodeStep F S J t a _ _ _ (-(s : ℤ), 1) h.num ht20 hJ20 h.root h.rank (by decide)
         w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596
-        ⟨w306636, hk9⟩ hk10 hρ w660186.w456294.2 (w112801 s) (w793450 w798810 s hs)
+        ⟨w306636, h.count⟩ hk10 hρ w660186.w456294.2 (w112801 s) (w793450 w798810 s hs)
     have fib := w674138 F S (-(s : ℤ), 1) hfin (w112801 s)
     have w534835 := w946861 S _ _ _ _ _ _ (K.k : ℝ≥0) hrep
     rw [smul_inv_smul₀ (by exact_mod_cast w306636.ne' : (K.k : ℝ≥0) ≠ 0)] at w534835

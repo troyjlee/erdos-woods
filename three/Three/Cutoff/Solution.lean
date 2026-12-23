@@ -47,14 +47,19 @@ structure Solution (K : w444176 d 2) : Prop where
   pos : K.w007501
   neg : K.w291762
 
-theorem solution (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+theorem solutionAt {C : ℕ} (hc : 736 ≤ C) (r : Residue.SizesAt C J t)
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
   obtain ⟨d⟩ := w378748 A
-  obtain ⟨S,p⟩ := parameters d (w403962.w233010.w619976.w196616 d) r hQ h
+  obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r hQ h
   have hn := p.valid (comparison p)
   exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply,p.positive hn,p.negative hn⟩,rfl,rfl⟩
+
+theorem solution (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+    ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J :=
+  solutionAt (by decide) r.toAt hQ h
 
 #print axioms solution
 end ErdosWoods.Three.Cutoff

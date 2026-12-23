@@ -7,7 +7,7 @@ import P.M92557
 `First` is approximation through thirty times the cutoff and
 `Extend` is one application of the fibre construction. The iteration
 in `enlarge` follows Project 11's LeastSymDistinct (P.M92557).
-Here one enlargement spends λ⁵t²⁴ beyond the principal cost, and
+Here one enlargement spends λ⁴t⁹⁰ beyond the principal cost, and
 the full iteration spends at most J. The final distance allowance
 is t⁻⁵ on each of the two residue levels.
 -/
@@ -27,7 +27,7 @@ variable [v080436] {A : v746865} {s : Sc}
 abbrev Approx (j : ℕ) := w181769.w978549 d B (fun p => (B p).T.G j)
 
 def First : Prop := ∀ j ≤ 2, ∀ z : ℝ, cutoff s ≤ z → z ≤ 30 * cutoff s →
-    Approx d B j z (2 * accuracy s) (s.lam ^ 6)
+    Approx d B j z (2 * accuracy s) (reserve s)
 
 def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
     30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 5 → ε₂ ≤ w485201 s 5 →
@@ -39,7 +39,7 @@ def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
 
 def Enlarged : Prop := ∀ j ≤ 2, ∀ z : ℝ, 10 * cutoff s ≤ z → z ≤ 2 * s.J →
     Approx d B j z ((5 * cycles s ^ j - 4) * (2 * accuracy s))
-      (v739766 s * j * z + (2 * cycles s ^ j - 1) * s.lam ^ 6)
+      (v739766 s * j * z + (2 * cycles s ^ j - 1) * reserve s)
 
 private theorem zero (hc : d.w339979 2000) (h : Window s) (z e D : ℝ)
     (he : 0 ≤ e) (hD : 0 ≤ D) : Approx d B 0 z e D := by
@@ -56,8 +56,8 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
   have hΔ := h.base.1
   have hσ := h.increment
   have σ₀ := h.cost.1
-  set L := s.lam ^ 6
-  have hL : 0 ≤ L := pow_nonneg h.positive.le _
+  set L := reserve s
+  have hL : 0 ≤ L := mul_nonneg h.credit_pos.le (pow_nonneg h.pos.le _)
   set R := cycles s
   have hR : 1 ≤ R := h.cycle_one
   set N := ⌊2 * Real.log s.J + 3⌋₊

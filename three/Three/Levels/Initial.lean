@@ -67,10 +67,7 @@ theorem supply : Supply (frame S J t Q) := by
     hD.trans (h.coarse (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
   refine ⟨y, ⟨rnk, hy⟩, ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩, ?_⟩
   · rw [one_mul]
-    exact Nat.floor_le_floor ((pow_le_pow_right₀ ht (by decide : 206 ≤ 219)).trans
-      ((by rw [show 219 = 190+29 by decide, pow_add]
-           exact mul_le_mul_of_nonneg_right h.lam (by positivity) :
-          t ^ 219 ≤ L * t ^ 29).trans h.lam_rpow))
+    exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 176 ≤ 181))
   · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
     rw [Nat.cast_one, one_mul, ← Real.rpow_two]
     exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -82,7 +79,7 @@ theorem supply : Supply (frame S J t Q) := by
     · change ((100 : ℕ) : ℝ) * J ^ (-1 / 2 : ℝ) ≤ J ^ (-1 / 3 : ℝ)
       have h100 : ((100:ℕ):ℝ) ≤ J ^ (1 / 6 : ℝ) := calc
         _ ≤ t := by norm_num; linarith only [h.huge]
-        _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 55)
+        _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 36)
         _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
       refine (mul_le_mul_of_nonneg_right h100 (Real.rpow_nonneg hJ.le _)).trans_eq ?_
       rw [← Real.rpow_add hJ]; norm_num

@@ -21,9 +21,9 @@ open w357961.w560388.w779380.w602720 (w847327 w336172 w949993
 open private w668826 w064260 w170257 from P.M16142
 
 theorem first_lift : FirstStep := by
-  intro _ shift len w721853 w278090 p _ ι _ _ dep n a e σ S z T θ hT
+  intro _ shift len w721853 w278090 p _ ι _ _ dep n a e σ width₀ S z T θ hT
   set b := Fintype.card (w560388.w846893.v973332 dep)
-  set P := parameters b n a e σ
+  set P := parameters b n a e σ width₀
   obtain ⟨w458523, w174694, -⟩ := w278090 p ι dep n a e σ S
   have hKM : S.X.v436134 P ≤ S.X.M P := w458523.trans w174694
   have hσ : 0 < σ := by

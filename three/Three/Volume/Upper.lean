@@ -20,8 +20,8 @@ open w357961.w560388.w846893 (v174850 v973332 v129527 w935783 w582451 w807993 w5
 open private w520281 w837784 w766450 w843908 w792762 w005429 from P.M76110
 
 theorem upper : UpperStep := by
-  intro scale shift len w278090 w305471 word point p _ ι _ _ dep n a e σ S z w ws T T' x x' hT hTT' hz
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  intro scale shift len w278090 w305471 word point p _ ι _ _ dep n a e σ width₀ S z w ws T T' x x' hT hTT' hz
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   obtain ⟨hΔ, w262005, heN, w654005, -, -, hσ, -⟩ := scale _ n a e σ P S.sizes rfl
   set b : ℝ := (Fintype.card (v973332 dep) : ℝ) with hb
   have hb1 : (1 : ℝ) ≤ b := by

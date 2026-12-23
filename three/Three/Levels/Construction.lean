@@ -39,6 +39,45 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     ⟨b,C,c₀,J,t,hc,hs,ζ,ζ',hζ,hζ'⟩ 𝔖 h𝔖 card
   exact ⟨S,num,sizes,hc₀⟩
 
+theorem scalesSwift (hs : Residue.Swift J t) : Scales 2 160 736 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+    (pow_le_pow_right₀ hs.one (by decide : 2*160+18 ≤ 736)).trans hs.height⟩
+  push_cast
+  exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+
+theorem levelsSwift (hc : d.w339979 2000) (hs : Residue.Swift J t) (hr : Residue.ResultLevel d 160 736 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, w403962.w222001 S 160 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesSwift hs) hr 𝔖 h𝔖 (by simpa using card)
+
+theorem scalesBrief (hs : Residue.Brief J t) : Scales 2 190 856 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+    (pow_le_pow_right₀ hs.one (by decide : 2*190+18 ≤ 856)).trans hs.height⟩
+  push_cast
+  exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+
+theorem levelsBrief (hc : d.w339979 2000) (hs : Residue.Brief J t) (hr : Residue.ResultAt d 856 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, w403962.w222001 S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesBrief hs) hr 𝔖 h𝔖 (by simpa using card)
+
+theorem scalesCompact (hs : Residue.Compact J t) : Scales 2 190 971 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+    (pow_le_pow_right₀ hs.one (by decide : 2*190+18 ≤ 971)).trans hs.height⟩
+  push_cast
+  exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+
+theorem levelsCompact (hc : d.w339979 2000) (hs : Residue.Compact J t) (hr : Residue.ResultAt d 971 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, w403962.w222001 S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesCompact hs) hr 𝔖 h𝔖 (by simpa using card)
+
 theorem scales (hs : Residue.Sizes J t) : Scales 2 190 1141 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
   refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,

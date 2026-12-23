@@ -32,7 +32,7 @@ theorem tests : Upper ∧ Lower := by
   have lifted := word bounds w923424 fixed one
   exact ⟨upper bounds w227058 w923424 fixed one lifted w221840,
     lower bounds w227058 w923424 fixed w295783 one lifted
-      (retain bounds (gaussian bounds) (tails bounds w923424)) (coefficients bounds fixed)⟩
+      (coefficients bounds fixed)⟩
 
 end Two
 
@@ -44,7 +44,7 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   let b := Fintype.card (G.w036615 depth)
   let P := parameters b 2 4 e σ
   have hs := admissible σ hσ
-  have q := bounds b 2 4 e σ P hs rfl
+  have q := bounds b 2 4 e σ P hs.geometryOnly rfl
   refine ⟨P,?_,?_,?_,?_,q.2.2.2.2.2.2.2,?_⟩
   · norm_num [P,parameters,s]
   · rw [width]
@@ -53,8 +53,10 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
     ring
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
   · intro p _ hp Ω Y π E hd Z
-    let S : Two.Chart p depth 2 4 e σ := ⟨coordinates,hs,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
-    exact ⟨tests.1 p Axis depth 2 4 e σ S, tests.2 p Axis depth 2 4 e σ S⟩
+    let S : Two.Chart p depth 2 4 e σ := ⟨coordinates,hs.geometryOnly,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
+    have kept := retain bounds (gaussian bounds) (tails bounds w923424)
+      p Axis depth 2 4 e σ S hs.tail.2
+    exact ⟨tests.1 p Axis depth 2 4 e σ S, tests.2 p Axis depth 2 4 e σ S _ kept⟩
 
 theorem inputs : Inputs s F m :=
   box_inputs gaussian_cost (by decide +kernel : 0 < D) rfl mass.le N_lower m_lower good

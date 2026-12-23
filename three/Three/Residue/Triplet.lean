@@ -59,13 +59,12 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
   obtain ⟨range, w263706, w463197⟩ := w978658 int fin
   have w492462 := w724315 int fin
   have w008486 : ((3 * ρ : ℕ) : ℝ) ≤ 4 * width s := by push_cast; linarith
-  have up : 18 * (4 * width s) ≤ s.lam ^ 5 := by
+  have up : 18 * (4 * width s) ≤ s.lam ^ 3 := by
     have h₁ : 32 * width s ≤ s.lam ^ 2 := h.cover
-    have h₂ : 3 * s.lam ^ 2 ≤ s.lam ^ 5 := by
+    have h₂ : 3 * s.lam ^ 2 ≤ s.lam ^ 3 := by
       calc
         _ ≤ s.lam * s.lam ^ 2 := by gcongr; linarith
         _ = s.lam ^ 3 := by ring
-        _ ≤ s.lam ^ 5 := pow_le_pow_right₀ (by linarith) (by decide)
     linarith only [h₁,h₂,ww]
   have w830506 : ∑ v, d.D (z v) ≤ 3 * D := by
     rw [Fin.sum_univ_three]
@@ -84,7 +83,7 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
       refine (Real.log_le_self (by positivity)).trans ?_
       rw [w492462, show E.H = 3 from rfl]
       push_cast at w008486 ⊢
-      linarith
+      linarith [pow_le_pow_right₀ (show 1 ≤ s.lam by linarith only [hl]) (by decide : 3 ≤ 5)]
     have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := w830506.trans (by nlinarith [pow_le_pow_left₀ (by norm_num) w513829 3])
     refine (h.reduction hA E (by rw [w492462]; linarith) log htJ).mono le_rfl fun p hp yb => ?_
     obtain ⟨E', red, w566051, e⟩ := w921144 p.1 (w023496 p) int fin

@@ -19,8 +19,8 @@ open w357961.w560388.w846893 (v973332)
 open private w372844 w558828 w050437 w447165 w029942 w643849 w430921 from P.M38660
 
 theorem gaussian : GaussianStep := by
-  intro scale ι _ _ dep n a e σ P w578199 w240261 hP
-  obtain ⟨h80, w376869, -, w777271, h3, hAN, w850987, -⟩ := scale _ _ _ _ _ _ w240261 hP
+  intro scale ι _ _ dep n a e σ P width₀ w578199 w240261 hP
+  obtain ⟨h80, w376869, -, w777271, h3, -, w850987, -⟩ := scale _ _ _ _ _ _ w240261 hP
   set b := Fintype.card (v973332 dep) with hb
   have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast w240261.blocks
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast w240261.order
@@ -35,7 +35,7 @@ theorem gaussian : GaussianStep := by
     linarith
   have hA : P.A = n * a * σ := by subst hP; rfl
   have hR : P.R = σ ^ 2 := by subst hP; rfl
-  have hΔ : P.Δ = radius b n a e * σ := by subst hP; rfl
+  have hΔ : P.Δ = radius b n a e width₀ * σ := by subst hP; rfl
   have w028128 : 80 ≤ P.Δ := by nlinarith
   have w595136 : 0 ≤ P.N := by linarith
   have w752557 : P.Δ ≤ P.A := by linarith
@@ -57,11 +57,11 @@ theorem gaussian : GaussianStep := by
     (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top _ _)).1
       (w558828 (w961853 β) (by linarith) w752557 w593804)
   refine ⟨(w733344 (w957165 dep) (σ ^ 2)).real
-    (P.w682062 ∩ {ω | ∀ β, P.Δ + 6 ≤ P.y ω β ∧ P.y ω β < 2 * P.Δ}), ?_, le_rfl, fun I => ?_, ?_⟩
+    (P.w682062 ∩ {ω | ∀ β, P.Δ + 6 ≤ P.y ω β ∧ P.y ω β < 2 * P.Δ}), ?_, le_rfl, fun hw I => ?_, ?_⟩
   · rw [w430921 P (fun _ y => P.Δ + 6 ≤ y ∧ y < 2 * P.Δ), w643849]
-    have h2 : 4 * quarter dep n a e = ∏ β : v973332 dep,
+    have h2 : 4 * quarter dep n a e width₀ = ∏ β : v973332 dep,
         Real.exp (-(n * a) ^ 2 / (2 * (β.1.2 + 1))) *
-          radius b n a e ^ 2 / (8 * (β.1.2 + 1)) := by
+          radius b n a e width₀ ^ 2 / (8 * (β.1.2 + 1)) := by
       unfold quarter
       ring
     rw [h2]
@@ -72,6 +72,15 @@ theorem gaussian : GaussianStep := by
   · rw [w430921 P
       (fun β y => y - (if β ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Icc P.Δ (2 * P.Δ + 6)),
       w430921 P (fun _ y => P.Δ + 6 ≤ y ∧ y < 2 * P.Δ), w643849, w643849]
+    have hAN : 8 * b * (P.A * P.N) ≤ σ ^ 2 := by
+      have hb₀ : (0 : ℝ) < b := by linarith
+      have hn₀ : (0 : ℝ) < n := by linarith
+      have ha₀ : 0 < a := by linarith
+      rw [hP, hw]
+      change 8 * (b:ℝ) * (n*a*σ * (lengthScale b n a * σ)) ≤ σ^2
+      unfold lengthScale
+      field_simp
+      exact le_rfl
     have w974735 : ∀ β : v973332 dep,
         ((gaussianReal 0 (((w957165 dep β : ℝ) + 1) * σ ^ 2).toNNReal).prod
           (gaussianReal 0 (((w957165 dep β : ℝ) + 1) * σ ^ 2).toNNReal)).real

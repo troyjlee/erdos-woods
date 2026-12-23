@@ -19,13 +19,23 @@ open w357961.w560388.w779380 (w646443 v080436 w733344 w420888 w207321 w478944 w9
 open w357961.w560388.w846893 (v973332)
 open private w870226 w750709 w416304 w841902 w877779 w229621 from P.M28370
 
-theorem tails : TailStep := by
-  intro scale len p _ ι _ _ dep n a e σ S I β hβ
+/-- The permitted separation depends on the depth of the displaced
+coordinate, even when the box is defined with a single common amplitude. -/
+def DepthTail : Prop := EveryChart fun p _ _ _ _ dep n a _ σ _ S _ P =>
+  ∀ (I : Finset (v973332 dep)), ∀ β ∉ I, ∀ r δ : ℝ, 0 ≤ r →
+    (β.1.2 + 1) * (r + δ) ≤ (n:ℝ) * a → 4 * P.Δ + P.N + 24 ≤ δ * σ →
+  w553964 (S.Z.G.v121055 {t | ∀ β', w614340 p t β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)} ⊓
+           Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥) ≤
+    Real.exp (-r ^ 2 / 4) * (w733344 (w957165 dep) (σ ^ 2)).real (P.w682062 ∩ {ω | ∀ β',
+      P.y ω β' - (if β' ∈ I then (⌈P.N⌉₊ : ℝ) else 0) ∈ Set.Icc P.Δ (2 * P.Δ + 6)}) +
+    (w733344 (w957165 dep) (σ ^ 2)).real {ω | ∃ β', P.R ≤ (ω β').2} + 1 / (2 * σ)
+
+theorem depth_tail : Bounds → w093435 → DepthTail := by
+  intro scale len p _ ι _ _ dep n a e σ width₀ S I β hβ r δ hr width gap
   set b := Fintype.card (v973332 dep)
-  set P := parameters b n a e σ
+  set P := parameters b n a e σ width₀
   obtain ⟨w484094, w262005, -, w124770, -, -, -, -⟩ := scale b n a e σ P S.sizes rfl
   have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast S.sizes.blocks
-  have ha : 3 ≤ a := S.sizes.tail.1
   have hA : P.A = n * a * σ := rfl
   set h := ⌈P.N⌉₊
   have hhN : (h : ℝ) < P.N + 1 := Nat.ceil_lt_add_one (by linarith)
@@ -166,7 +176,7 @@ theorem tails : TailStep := by
     have w321962 := w168669 w454247
     linarith
   have w274230 : w553964 (w117843 ⊓ S.Z.G.v121055 H) ≤
-      Real.exp (-(a - 1/100) ^ 2 / 4) * (w733344 (w957165 dep) (σ ^ 2)).real w277572 + 1 / (4 * σ) := by
+      Real.exp (-r ^ 2 / 4) * (w733344 (w957165 dep) (σ ^ 2)).real w277572 + 1 / (4 * σ) := by
     have w815617 : S.Z.G.v121055 H ≤ S.Z.L.lift (S.X.C.cell w277572) := by
       refine S.Z.G.v796781 fun t ht => (S.Z.L.le_lift t).trans (S.Z.L.mono (S.X.C.w872841
         (w621811 _) w396022 (LE.le.eventuallySubset fun ω hω => ⟨hω.1, fun β' => ?_⟩)))
@@ -185,7 +195,7 @@ theorem tails : TailStep := by
         (sup_le (inf_le_left.trans (le_sup_left.trans le_sup_left))
           (w601332.trans (le_sup_right.trans le_sup_left)))
     rw [w629957, add_zero] at h₃
-    have h₄ := S.X.tail β w277572 (a₀ + a') ((a - 1/100) * σ) w396022 (mul_nonneg (by linarith) hσ.le)
+    have h₄ := S.X.tail β w277572 (a₀ + a') (r * σ) w396022 (mul_nonneg (by linarith) hσ.le)
       fun ω hω => by
       obtain ⟨w073579, hy⟩ := hω
       have w928946 := hy β
@@ -196,22 +206,21 @@ theorem tails : TailStep := by
       rw [w513829]
       have w632629 : (0 : ℝ) ≤ β.1.2 := Nat.cast_nonneg _
       have hJ1 : (0 : ℝ) < β.1.2 + 1 := by linarith
-      suffices (β.1.2 * (ω β).1 + (ω β).2) / (β.1.2 + 1) ≤ a₀ + a' - (a - 1/100) * σ - (ω β).1 by
+      suffices (β.1.2 * (ω β).1 + (ω β).2) / (β.1.2 + 1) ≤ a₀ + a' - r * σ - (ω β).1 by
         linarith
       rw [div_le_iff₀ hJ1]
-      have gap : 4*P.Δ + P.N + 24 ≤ σ/100 := S.sizes.gap
-      have hQ : 0 ≤ 2 * P.Δ + h + 15 + (a - 1/100) * σ := by
-        linarith [mul_nonneg (by linarith : (0 : ℝ) ≤ a - 1/100) hσ.le]
-      have p₁ : 0 ≤ (n - (β.1.2 + 1)) * (2 * P.Δ + h + 15 + (a - 1/100) * σ) :=
-        mul_nonneg (by linarith) hQ
-      have p₂ : 0 ≤ (n - 1) * (σ/100 - 2 * P.Δ - h - 15) := mul_nonneg (by linarith) (by linarith)
+      change 4 * P.Δ + P.N + 24 ≤ δ * σ at gap
+      have p₁ : 0 ≤ n*a*σ - (β.1.2+1)*(r+δ)*σ :=
+        sub_nonneg.mpr (mul_le_mul_of_nonneg_right width hσ.le)
+      have p₂ : 0 ≤ (β.1.2:ℝ) * (δ*σ - 2 * P.Δ - h - 15) :=
+        mul_nonneg w632629 (by linarith)
       have p₃ : 0 ≤ (2 * β.1.2 + 1) * (n * a * σ - (ω β).1) :=
         mul_nonneg (by linarith) (by linarith)
-      have lin : (ω β).2 ≤ σ/100 - 2 * P.Δ - h - 15 := by linarith
+      have lin : (ω β).2 ≤ δ*σ - 2 * P.Δ - h - 15 := by linarith
       rw [ha₀, ha', hA]
       linear_combination p₁ + p₂ + p₃ + lin
     rw [S.X.law] at h₄
-    have w354342 : -((a - 1/100) * σ) ^ 2 / (4 * σ ^ 2) = -(a - 1/100) ^ 2 / 4 := by
+    have w354342 : -(r * σ) ^ 2 / (4 * σ ^ 2) = -r ^ 2 / 4 := by
       have := hσ.ne'
       field_simp
     rw [w354342] at h₄
@@ -234,5 +243,19 @@ theorem tails : TailStep := by
   have e₆ := w847496 (W ⊓ w117843 ⊓ Sub.w884235 (S.Z.G.v780494 H) ⊥)
   rw [step₁]
   linarith
+
+theorem tails : TailStep := by
+  intro scale len p _ ι _ _ dep n a e σ S I β hβ
+  have ha := S.sizes.tail.1
+  have hn : (β.1.2 : ℝ) + 1 ≤ n := by
+    have h₁ := β.2
+    have h₂ := (S.depth β.1.1).2
+    exact_mod_cast (by omega : β.1.2 + 1 ≤ n)
+  refine depth_tail scale len p ι dep n a e σ S I β hβ (a-1/100) (1/100)
+    (by linarith only [ha]) ?_ ?_
+  · rw [sub_add_cancel]
+    exact mul_le_mul_of_nonneg_right hn (by linarith only [ha])
+  · rw [one_div, inv_mul_eq_div]
+    exact S.sizes.gap rfl
 
 end ErdosWoods.Three.Volume.Two

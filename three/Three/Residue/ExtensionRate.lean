@@ -22,7 +22,7 @@ open v645675 w439130.E.w969710
 def stages [v080436] (s : Sc) : ℕ := w124642 (v594492 s) + 2
 def factor [v080436] (s : Sc) : ℝ :=
   (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam
-def overhead [v080436] (s : Sc) : ℝ := s.lam ^ 5 * v594492 s ^ 14
+def overhead [v080436] (s : Sc) : ℝ := credit s * v594492 s ^ 14
 
 namespace Window
 variable [v080436] {s : Sc} (win : Window s)
@@ -79,9 +79,9 @@ theorem normalized_range (R : ℕ) (h : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ _ := by linarith only [mul_pos fp ht]
 
 theorem total {D₁ D₂ : ℝ} (h₁ : D₁ ≤ s.J ^ 2 / 2) (h₂ : D₂ ≤ s.J ^ 2 / 2) :
-    factor s * (D₁ + D₂ + s.lam ^ 5) ≤ s.J ^ 4 := by
+    factor s * (D₁ + D₂ + credit s) ≤ s.J ^ 4 := by
   have jp := win.size.Jpos
-  have h3 : s.lam ^ 5 ≤ s.J ^ 2 := (win.power (by decide)).trans
+  have h3 : credit s ≤ s.J ^ 2 := win.credit_bound.trans
     (le_self_pow₀ (by linarith only [win.large]) two_ne_zero)
   have h4 : 2 * s.lam ^ 2 ≤ s.J ^ 2 := (win.gap win.scale (by decide)).trans
     (le_self_pow₀ (by linarith only [win.large]) two_ne_zero)
@@ -94,44 +94,71 @@ theorem total {D₁ D₂ : ℝ} (h₁ : D₁ ≤ s.J ^ 2 / 2) (h₂ : D₂ ≤ s
 
 theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     ((stages s:ℝ) + 1) * w023137 2000 (stages s) R (stages s) ≤
-      factor s * (s.lam ^ 5 * v594492 s ^ 13) := by
+      factor s * (credit s * v594492 s ^ 13) := by
   have lp := win.positive
   have ht := win.pos
   have fp := win.factor_pos
-  have hm := le_mul_of_one_le_right lp.le (one_le_pow₀ (n:=2) win.one)
-  have h1 : 1 ≤ s.lam * v594492 s ^ 2 := by linarith only [hm,win.scale]
+  have step : (stages s:ℝ) ≤ v594492 s ^ 8 := by
+    have hc : (w124642 (v594492 s) : ℝ) < v594492 s ^ 7 + 1 :=
+      Nat.ceil_lt_add_one (by positivity)
+    have hy := one_le_pow₀ win.one (n := 7)
+    have hy' := mul_le_mul_of_nonneg_right (show 4 ≤ v594492 s by linarith only [win.big])
+      (pow_nonneg ht.le 7)
+    unfold stages
+    push_cast
+    rw [pow_succ' _ 7]
+    linarith only [hc,hy,hy']
+  have raw : w023137 2000 (stages s) R (stages s) ≤ 8000 * s.lam ^ 3 * v594492 s ^ 36 := by
+    have hw := win.range R hR
+    have lk := Real.log_le_self (show 0 ≤ 2 * (stages s : ℝ) by positivity)
+    have lr := Real.log_le_self (show 0 ≤ 2 * (stages s : ℝ) * (R : ℝ) by positivity)
+    unfold w023137
+    calc
+      _ ≤ 2000 * (stages s : ℝ)^3 * R^2 * (2 * (stages s:ℝ)) +
+          2000 * ((stages s:ℝ) * R)^2 * (2 * (stages s:ℝ) * R) := by
+        gcongr
+      _ ≤ 2000 * (v594492 s ^ 8)^3 * (s.lam * v594492 s ^ 2)^2 * (2 * v594492 s ^ 8) +
+          2000 * (v594492 s ^ 8 * (s.lam * v594492 s ^ 2))^2 *
+          (2 * v594492 s ^ 8 * (s.lam * v594492 s ^ 2)) := by gcongr
+      _ = 4000 * s.lam ^ 2 * v594492 s ^ 36 + 4000 * s.lam ^ 3 * v594492 s ^ 30 := by ring
+      _ ≤ 4000 * s.lam ^ 3 * v594492 s ^ 36 + 4000 * s.lam ^ 3 * v594492 s ^ 36 := by
+        have := win.one
+        have : 1 ≤ s.lam := by linarith only [win.scale]
+        gcongr <;> norm_num
+      _ = _ := by ring
+  have comp : 32000 * v594492 s ^ 36 ≤ v594492 s ^ 88 := by
+    calc
+      _ ≤ v594492 s * v594492 s ^ 36 := by gcongr; linarith only [win.big]
+      _ ≤ _ := by rw [←pow_succ']; exact pow_le_pow_right₀ win.one (by decide)
   calc
-    _ ≤ ((stages s:ℝ) + 1) * (4 * 2000 * (s.lam * v594492 s ^ 2) ^ 6) :=
-      mul_le_mul_of_nonneg_left
-        (w537286 (by norm_num) h1 (win.steps.trans hm) (win.range _ hR)) (by positivity)
-    _ = ((stages s:ℝ) + 1) * s.lam * (8000 * (s.lam ^ 5 * v594492 s ^ 12)) := by ring
-    _ ≤ 4 * factor s * (8000 * (s.lam ^ 5 * v594492 s ^ 12)) := by
-      exact mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
-    _ = 32000 * (factor s * (s.lam ^ 5 * v594492 s ^ 12)) := by ring
-    _ ≤ v594492 s * (factor s * (s.lam ^ 5 * v594492 s ^ 12)) := by
-      gcongr
-      linarith only [win.big]
-    _ = _ := by ring
+    _ ≤ ((stages s:ℝ) + 1) * (8000 * s.lam ^ 3 * v594492 s ^ 36) := by gcongr
+    _ ≤ ((stages s:ℝ) + 1) * (8000 * s.lam ^ 5 * v594492 s ^ 36) := by
+      have : 1 ≤ s.lam := by linarith only [win.scale]
+      gcongr; norm_num
+    _ = ((stages s:ℝ) + 1) * s.lam * (8000 * s.lam ^ 4 * v594492 s ^ 36) := by ring
+    _ ≤ 4 * factor s * (8000 * s.lam ^ 4 * v594492 s ^ 36) :=
+      mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
+    _ = (factor s * s.lam ^ 4) * (32000 * v594492 s ^ 36) := by ring
+    _ ≤ (factor s * s.lam ^ 4) * v594492 s ^ 88 := by gcongr
+    _ = _ := by unfold credit; ring
 
-theorem charge_grid : s.lam ^ 5 + s.lam ^ 5 * v594492 s ^ 13 ≤ overhead s := by
+theorem charge_grid : credit s + credit s * v594492 s ^ 13 ≤ overhead s := by
   have ht := win.pos
   have lp := win.positive
   have u := mul_le_mul_of_nonneg_right win.ord (pow_nonneg ht.le 13)
   have v := one_le_pow₀ (n:=13) win.one
   unfold overhead
-  linarith only [mul_le_mul_of_nonneg_left u (pow_nonneg lp.le 5),
-    mul_le_mul_of_nonneg_left v (pow_nonneg lp.le 5)]
+  linarith only [mul_le_mul_of_nonneg_left u win.credit_pos.le,
+    mul_le_mul_of_nonneg_left v win.credit_pos.le]
 
-theorem reserve_grid : overhead s + s.lam ^ 5 ≤ toll s := by
+theorem reserve_grid : overhead s + credit s ≤ toll s := by
   have ht := win.pos
   have lp := win.positive
   have u := mul_le_mul_of_nonneg_right win.ord (pow_nonneg ht.le 14)
   have v := one_le_pow₀ (n:=14) win.one
-  have w := pow_le_pow_right₀ win.one (show 15 ≤ 24 by decide)
   unfold overhead toll
-  linarith only [mul_le_mul_of_nonneg_left u (pow_nonneg lp.le 5),
-    mul_le_mul_of_nonneg_left v (pow_nonneg lp.le 5),
-    mul_le_mul_of_nonneg_left w (pow_nonneg lp.le 5)]
+  linarith only [mul_le_mul_of_nonneg_left u win.credit_pos.le,
+    mul_le_mul_of_nonneg_left v win.credit_pos.le]
 
 end Window
 end ErdosWoods.Three.Residue

@@ -83,7 +83,7 @@ theorem rat (x : w142571 v642603) (hx : x.v818032)
     (norm : w225675 (A.F x) ^ 2 ≤ v594492 s ^ 2) :
     ∃ w, IsRat d w (v594492 s ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
   have ht := h.big
-  have hl := h.room (show 2 ≤ 189 by decide)
+  have hl := h.room (show 2 ≤ 159 by decide)
   have hC : 2 * 2000 * v594492 s ^ 1 ≤ s.lam :=
     h.absorb (by linarith only [ht]) (by decide)
   have hl₁ : 1 ≤ s.lam := by linarith only [h.scale]

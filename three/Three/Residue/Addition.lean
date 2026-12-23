@@ -90,7 +90,7 @@ theorem payment : 2000 * (4 * width s) * Real.log (2 * (4 * width s) / s.w109547
 
 theorem charge_le : charge s ≤ s.J := by
   unfold charge
-  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 189 by decide)) h.positive.le) ?_
+  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 159 by decide)) h.positive.le) ?_
   rw [←sq]
   exact h.power (by decide)
 
@@ -107,7 +107,7 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
     (hB : B ≤ 3 * s.J ^ 2) (hB' : B' ≤ 3 * s.J ^ 2) :
     ∃ w, IsRat d w (R + R' + radius s) (B + B' + charge s) ∧
       dist w (y ⊞₂ z) ≤ radius s ∧
-      w953472 (s.w109547 20) fun p : w353565 10 s.J =>
+      w953472 (s.w109547 12) fun p : w353565 10 s.J =>
         dist (A.w420401 p.1 w) (A.w420401 p.1 y ⊞₂ A.w420401 p.1 z) ≤ radius s := by
   have hδ := h.tiny 6
   have w1 : 2 ≤ width s := h.scale.trans h.wide
@@ -118,9 +118,9 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
     have jl : 7 ≤ s.J := by linarith only [h.tl, h.big, h.lJ]
     have js : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [jl]) two_ne_zero
     linarith only [hB,hB',h.charge_le,js,mul_le_mul_of_nonneg_right jl (sq_nonneg s.J)]
-  have outside := h.signed (a := 20) (b := 2) (c := 12) (k := 3) (by decide) f f₀
+  have outside := h.signed (a := 12) (b := 2) (c := 12) (k := 3) (by intro n hn; omega) (by decide) f f₀
     (fun T => by linarith only [sum T,h.payment,total])
-  have reduced : w953472 (s.w109547 20) fun p : w353565 10 s.J =>
+  have reduced : w953472 (s.w109547 12) fun p : w353565 10 s.J =>
       dist (A.w420401 p.1 (y' ⊞₂ z')) (A.w420401 p.1 y' ⊞₂ A.w420401 p.1 z') ≤
         s.w109547 6 := by
     refine outside.mono le_rfl fun p hp =>

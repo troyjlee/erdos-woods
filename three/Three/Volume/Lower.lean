@@ -19,8 +19,8 @@ open w357961.w560388.w779380 (w756867 v834982)
 open private w418289 from P.M68730
 
 theorem lower : LowerStep := by
-  intro scale _ len w278090 res w305471 word kernel w061424 p _ ι _ _ dep n a e σ S z T x K hT hx hK w629422
-  set P := parameters (Fintype.card (v973332 dep)) n a e σ
+  intro scale _ len w278090 res w305471 word w061424 p _ ι _ _ dep n a e σ width₀ S v kernel z T x K hT hx hK w629422
+  set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   obtain ⟨hΔ, hN, heN, w124770, -⟩ := scale _ n a e σ P S.sizes rfl
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
   have he := S.sizes.tolerance
@@ -53,8 +53,8 @@ theorem lower : LowerStep := by
       have := hsum t ht
       change ∑ β, w614340 p t β < _
       linarith)
-  have w046396 : quarter dep n a e - 3 / 2 * (Fintype.card (v973332 dep) : ℝ) / σ ≤
-      w553964 (Z.G.v121055 H) - w553964 (Z.G.v121055 H ⊓ Z.kernel ⌈P.N⌉₊) := kernel p ι dep n a e σ S
+  have w046396 : v - 3 / 2 * (Fintype.card (v973332 dep) : ℝ) / σ ≤
+      w553964 (Z.G.v121055 H) - w553964 (Z.G.v121055 H ⊓ Z.kernel ⌈P.N⌉₊) := kernel
   have w102701 : (Z.G.v121055 H).v945542 f ≤ Z.L.lift (w185648 S.X.tow207321 P (.t z T x)) := by
     refine le_trans ?_ (w305471 p ι dep n a e σ S z T x hT).1
     refine le_sup_of_le_left (w904066.w316784 f (Z.G.w020777 fun t ht _ => ?_))

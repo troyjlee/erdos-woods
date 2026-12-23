@@ -57,7 +57,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
   have h : (1267650600228229401496703205376:ℝ) ≤ σ := by
     simpa only [show (2:ℝ)^100 = 1267650600228229401496703205376 by norm_num] using h100.trans hσ
   rw [coordinate_count]
-  refine ⟨by decide,by decide,⟨e_pos,e_small⟩,⟨by norm_num,by push_cast; exact tail⟩,?_,?_,?_⟩
+  refine ⟨by decide,by decide,⟨e_pos,e_small⟩,⟨by norm_num,by unfold TailBudget; push_cast; exact tail⟩,?_,?_,?_⟩
   · exact le_trans (by norm_num [e]) h
   · have h1 : 100 ≤ σ := by linarith only [h]
     have h2 := mul_le_mul_of_nonneg_right h1 (by linarith only [h1] : 0 ≤ σ)

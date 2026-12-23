@@ -43,7 +43,7 @@ private theorem w985891 (h : At d T c I u uo R B ς e δ) (hc : ∀ i < 2, c'.id
 
 private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
   ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
-    At d T c I u uo (s.lam * v594492 s ^ 2 + 4 * k) (s.lam ^ 2 + k * s.lam ^ 4) (2 * k * s.w109547 3) (1 + 5 * k) (2 * k) ∧
+    At d T c I u uo (s.lam * v594492 s ^ 2 + 4 * k) (s.lam ^ 2 + k * energyFee s) (2 * k * s.w109547 3) (1 + 5 * k) (2 * k) ∧
     c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * v594492 s / 10) ^ 2
 end w075883
 
@@ -52,12 +52,32 @@ theorem Window.slender_le [v080436] {s : Sc} (h : Window s) : slender s ≤ 1 :=
   exact (pow_le_one₀ h.epsilon.le (show accuracy s ≤ 1 by linarith only [h.tol])).trans
     (one_le_mul_of_one_le_of_one_le (by norm_num) h.one)
 
+theorem Window.seed_fee [v080436] {s : Sc} (h : Window s)
+    {k : ℝ} (hk : 4*k ≤ s.lam * v594492 s ^ 2) :
+    s.lam ^ 2 + k * energyFee s ≤ credit s := by
+  have hl := h.positive
+  have ht := h.pos
+  have hu : k ≤ s.lam * v594492 s ^ 2 := by
+    linarith only [hk, mul_nonneg hl.le (sq_nonneg (v594492 s))]
+  have low : s.lam ^ 2 ≤ s.lam ^ 4 * v594492 s ^ 8 :=
+    (pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 4)).trans
+      (le_mul_of_one_le_right (by positivity) (one_le_pow₀ h.one))
+  unfold energyFee credit
+  calc
+    _ ≤ s.lam ^ 4 * v594492 s ^ 8 + (s.lam * v594492 s ^ 2) * (s.lam ^ 3 * v594492 s ^ 6) :=
+      add_le_add low (mul_le_mul_of_nonneg_right hu (by positivity))
+    _ = s.lam ^ 4 * (2 * v594492 s ^ 8) := by ring
+    _ ≤ s.lam ^ 4 * (v594492 s * v594492 s ^ 8) := by gcongr; exact h.ord
+    _ ≤ _ := by
+      rw [←pow_succ']
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.one (by decide)) (by positivity)
+
 set_option maxHeartbeats 1800000 in
 theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     {A : v746865} {d : v622112 A} (hd : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) :
     ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
-    At d T c I u uo (2 * s.lam * v594492 s ^ 2) (s.lam ^ 5) (slender s) (depth s) (depth s) ∧ c.name 2 ∉ I ∧
+    At d T c I u uo (2 * s.lam * v594492 s ^ 2) (credit s) (slender s) (depth s) (depth s) ∧ c.name 2 ∉ I ∧
     w953472 (slender s) fun p => ∀ i, dist ((c.box i).g p.1 • uo p) (uo p) ≤ 6 * depth s := by
   have w694053 : w204106 := w206512
   have w911673 := hadm.slender_room
@@ -66,7 +86,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   have hT := hadm.big
   have w846707 := hadm.pos
   have hl := hadm.tl
-  have w513829 := hadm.power (show 5 ≤ 6 by decide)
+  have w513829 := hadm.four
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ (by linarith)).trans w513829
   have w340901 : 1 ≤ s.J ^ 45 := one_le_pow₀ hJ1
   have hε0 := hadm.slender_pos
@@ -169,7 +189,9 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   · rw [le_div_iff₀ (by positivity)]
     linarith [bound k hk]
   obtain ⟨c, I, u, uo, hS, w243059, hN⟩ := hk
-  obtain ⟨hR, hB, hΨ, hτ, w772462, w423365, -⟩ := hnum k (bound k ⟨c, I, u, uo, hS, w243059, hN⟩)
+  obtain ⟨hR, -, hΨ, hτ, w772462, w423365, -⟩ := hnum k (bound k ⟨c, I, u, uo, hS, w243059, hN⟩)
+  have hB := hadm.seed_fee hR
+  have cap := hadm.credit_bound
   rw [← w240723] at hΨ hτ
   rw [← hti] at w772462 w423365
   have w532320 : (0 : ℝ) ≤ k := Nat.cast_nonneg k

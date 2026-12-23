@@ -28,21 +28,31 @@ variable {A : v746865} {d : v622112 A}
 variable {K : w444176 d T.n} {a : v235887 K T.dep T.τ}
 variable {y : T.V → T.ι → ℤ} {e : T.V → T.ι → ℕ}
 
-
-
 variable {xs : List (Query T)}
 
-theorem select_with (K : w444176 d T.n) (limits : K.w919035)
-    (hs : w403962.w816080.w554842 K T.dep T.τ) (cnt : T.rules.length ≤ K.Q)
+
+/-- Simultaneous reduction for all lists within the query budget. -/
+def Reduces {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
+    {dep : ι → ℕ} {τ : ι → ℝ≥0} {K : w444176 d n} {a : v235887 K dep τ}
+    (V : a.v295377) (δ : ℝ) : Prop :=
+  ∀ (𝒲 : List (w689164 (G.v995607 dep (ι → ℤ)))) (M : ℤ), (∀ x ∈ 𝒲, x.v783589 a.w736792) →
+    (𝒲.map w756867).sum ≤ K.Q → M ≠ 0 → |(M:ℝ)| ≤ Real.exp (K.Q*K.J) →
+    ∃ P ∈ K.level.w473136, P ≠ a.q ∧ ¬ ((P : ℕ) : ℤ) ∣ M ∧
+      ∃ E : G.w536022 dep → w080701.w131897 → ZMod ((P : ℕ) ^ n), w080701.w369767 (fun ω α => E α ω) ∧ ∀ x ∈ 𝒲,
+        |w919496.val (x.eval V.w130487) -
+          w919496.val (x.eval fun i => a.w696550 i.y i.s i.t (i.β * K.w338779) P E)| ≤
+            w756867 x * δ
+
+theorem select_reducing {δ : ℝ} (K : w444176 d T.n) (limits : K.w919035)
+    (cnt : T.rules.length ≤ K.Q)
     (cap : T.k ≤ K.Q) (size : (xs.map w756867).sum ≤ K.Q)
     (small : ∀ x ∈ xs, x.v783589 (Allowed T k))
-    (budget : K.Q^12 ≤ D) (slack : 2*m ≤ K.Q^60) (err : 6/(K.Q:ℝ)^4 ≤ ε)
+    (budget : K.Q^12 ≤ D) (slack : 2*m ≤ K.Q^60) (err : δ ≤ ε)
     (prime : ∀ (M : ℤ), (T.rules.map (·.ω)).length ≤ K.Q → M ≠ 0 →
       |(M:ℝ)| ≤ Real.exp (K.Q*K.J) → ∃ a : v235887 K T.dep T.τ, ¬ ((a.q:ℕ):ℤ) ∣ M ∧
         ∀ ω ∈ T.rules.map (·.ω), (∀ l, ω l = T.τ l ∨ ω l = 0) → a.w655499 ω)
-    (choice : ∀ a : v235887 K T.dep T.τ, Nonempty a.v295377)
-    (fits : ∀ (a : v235887 K T.dep T.τ) (V : a.v295377) y e,
-      w077423 T D K.J a.q y e → (∀ r ∈ T.rules, a.w655499 r.ω) → FitsFrame a V s k w ε y e) :
+    (choice : ∀ a : v235887 K T.dep T.τ, ∃ V : a.v295377, Reduces V δ ∧
+      ∀ y e, w077423 T D K.J a.q y e → (∀ r ∈ T.rules, a.w655499 r.ω) → FitsFrame a V s k w ε y e) :
     Frames T s k w m D K.J ε xs := by
   intro M hm hM
   have sizeM : |(M:ℝ)| ≤ Real.exp (K.Q*K.J) :=
@@ -53,12 +63,12 @@ theorem select_with (K : w444176 d T.n) (limits : K.w919035)
   refine ⟨a.q,a.q.property,hq,(limits.w599225 a.q a.mem).2,?_⟩
   intro y e adm
   obtain ⟨le,all,_,_⟩ := w193822 T a D y e limits budget adm
-  obtain ⟨V⟩ := choice a
-  obtain ⟨B,hB⟩ := fits a V y e adm (by
+  obtain ⟨V,reduce,fits⟩ := choice a
+  obtain ⟨B,hB⟩ := fits y e adm (by
     intro r hr
     exact works r.ω (List.mem_map.mpr ⟨r,hr,rfl⟩) (fun l => (adm.wt r hr l).imp_right And.left))
   obtain ⟨P,hP,neq,avoids,X,uniform,close⟩ :=
-    V.w756131 limits hs (xs.map (·.map (send a y e))) M
+    reduce (xs.map (·.map (send a y e))) M
       (send_valid small all) (send_width size) hm sizeM
   have : Fact (P:ℕ).Prime := ⟨P.property⟩
   have : NeZero (P:ℕ) := ⟨P.property.ne_zero⟩
@@ -78,6 +88,23 @@ theorem select_with (K : w444176 d T.n) (limits : K.w919035)
   rw [w935253,framed_eval X unit le lift x] at bound
   rw [hB x]
   exact bound
+
+theorem select_with (K : w444176 d T.n) (limits : K.w919035)
+    (hs : w403962.w816080.w554842 K T.dep T.τ) (cnt : T.rules.length ≤ K.Q)
+    (cap : T.k ≤ K.Q) (size : (xs.map w756867).sum ≤ K.Q)
+    (small : ∀ x ∈ xs, x.v783589 (Allowed T k))
+    (budget : K.Q^12 ≤ D) (slack : 2*m ≤ K.Q^60) (err : 6/(K.Q:ℝ)^4 ≤ ε)
+    (prime : ∀ (M : ℤ), (T.rules.map (·.ω)).length ≤ K.Q → M ≠ 0 →
+      |(M:ℝ)| ≤ Real.exp (K.Q*K.J) → ∃ a : v235887 K T.dep T.τ, ¬ ((a.q:ℕ):ℤ) ∣ M ∧
+        ∀ ω ∈ T.rules.map (·.ω), (∀ l, ω l = T.τ l ∨ ω l = 0) → a.w655499 ω)
+    (choice : ∀ a : v235887 K T.dep T.τ, Nonempty a.v295377)
+    (fits : ∀ (a : v235887 K T.dep T.τ) (V : a.v295377) y e,
+      w077423 T D K.J a.q y e → (∀ r ∈ T.rules, a.w655499 r.ω) → FitsFrame a V s k w ε y e) :
+    Frames T s k w m D K.J ε xs := by
+  refine select_reducing K limits cnt cap size small budget slack err prime ?_
+  intro a
+  obtain ⟨V⟩ := choice a
+  exact ⟨V,V.w756131 limits hs,fits a V⟩
 
 theorem select_frames (K : w444176 d T.n) (hK : K.w141924)
     (hs : w403962.w816080.w554842 K T.dep T.τ) (cnt : T.rules.length ≤ K.Q)
