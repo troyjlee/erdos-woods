@@ -17,7 +17,6 @@ variable {T : w673368} {s : w816080} {k u m w D : ℕ} {ε J : ℝ}
 variable {dp : T.V → T.ι → ℝ} {a₀ : T.V → ℝ}
 
 open Bridge (scale)
-open Rule (coeff_le)
 open Arithmetic (OriginBound Bounded)
 variable {F : ℝ} {J₀ : ℕ}
 

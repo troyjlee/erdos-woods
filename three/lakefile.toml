@@ -13,12 +13,12 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "P"
-srcDir = ".lake/project-11-f9402cff7f04cd82"
+srcDir = ".lake/project-11-e81c30374959f390"
 leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3}
 
 [[lean_lib]]
 name = "Q"
-srcDir = ".lake/project-11-f9402cff7f04cd82"
+srcDir = ".lake/project-11-e81c30374959f390"
 leanOptions = {autoImplicit = true, relaxedAutoImplicit = true}
 
 [[lean_lib]]

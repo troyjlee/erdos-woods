@@ -4,7 +4,7 @@ import Three.Rule.Length
 /-!
 # Applying the refined tests
 
-After a change of length by a factor 100001/100000, the existing
+After a change of length by a factor 100002/100000, the existing
 reciprocal interpolation theorem suffices. The full grid test uses no
 gap and the one-axis flag uses 101ε/100. In the lower test only the
 coefficient cut changes upon recovering the rounding margin.
@@ -20,8 +20,8 @@ open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
-open Rule (Label Expr Atom Measure coeff first others mem_nodes sites filters goal sampled allowance_eq
-  scale_big coeff_ok coeff_le count_list others_length Valid)
+open Rule (Label Expr Atom Measure first others mem_nodes sites filters goal sampled allowance_eq
+  scale_big count_list others_length Valid)
 open Threshold (Below Above allowance)
 
 open Rule (Cut piece join_list zero_part)
@@ -32,11 +32,11 @@ abbrev Family (p : ℕ) [Fact p.Prime] (L : ℝ) (a : Data N) (q : ℕ) (t : ℤ
   Volume.Tuned p depth L e scale (sites a q t) len
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
-    (h : Threshold.UpperTest p (100001/100000*L) (11*Threshold.e)
+    (h : Threshold.UpperTest p (100002/100000*L) (11*Threshold.e)
       (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (201/100*e) (803/125*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (201/100*e) (2197/500*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,8 +50,8 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 803/125*e-201/100*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
-      2207/500*e by simp [Volume.fee];ring] at hj
+  rw [show 2197/500*e-201/100*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
+      298/125*e by simp [Volume.fee];ring] at hj
   apply w230301.mpr
   intro u hu
   apply lt_of_le_of_lt _ (w230301.mp hj u hu)

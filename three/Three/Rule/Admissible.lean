@@ -92,7 +92,12 @@ theorem admissible {D : ℕ} (hd : D ≤ charge) (a : Data N) (hn : 2 ≤ N) (hi
   refine ⟨?_,List.pairwise_singleton _ factor⟩
   intro f hf
   obtain rfl := one_factor hf
-  exact factor_budget a hn high avoid
+  obtain ⟨pos,away,_⟩ := factor_budget a hn high avoid
+  refine ⟨pos,away,?_⟩
+  have nz := Nat.pos_of_dvd_of_pos a.dvd (Blocks.cubic_pos hn)
+  change v023688 (num a q .W) ≤ 7*log N
+  rw [num,intHeight_nat nz]
+  linarith only [a.upper hn,cutoff_large.trans high]
 
 theorem paper_charge : R^12 ≤ charge := by decide +kernel
 

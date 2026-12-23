@@ -12,8 +12,8 @@ open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
-open Rule (Label Expr Atom Measure coeff first others mem_nodes sites filters goal sampled allowance_eq
-  scale_big coeff_ok coeff_le count_list others_length Valid)
+open Rule (Label Expr Atom Measure first others mem_nodes sites filters goal sampled allowance_eq
+  scale_big count_list others_length Valid)
 open Threshold (Below Above allowance)
 
 open Rule (Cut piece join_list zero_part)
@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (803/125*e) : Expr).map (Volume.refund e) =
-      w213154 (.node first) ws Finset.univ (803/125*e) := by
+    (w213154 (.node first) ws Finset.univ (2197/500*e) : Expr).map (Volume.refund e) =
+      w213154 (.node first) ws Finset.univ (2197/500*e) := by
   induction ws with
   | nil => rfl
   | cons v ws ih =>
@@ -30,7 +30,7 @@ private theorem refund_grid (ws : List Label) :
     exact congrArg (w689164.sup _) ih
 
 private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
-    (h : Admitted p L (filters p a) (cost (Closed p) (tau p)) U) :
+    (h : Admitted p L (filters p a) (cost (Closed p) (prices p)) U) :
     ∃ u : U ∈ Cut p L, (⟨U,u⟩ : Cut p L) ∈ piece p L a q t (main.map (Volume.refund e)) := by
   obtain ⟨hu,hw,A,B,C,rfl,ha,hb,hc,oa,ob,oc⟩ := h
   have he := e_pos
@@ -40,7 +40,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=803/125*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=2197/500*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -54,15 +54,15 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (803/125*e)).map (Volume.refund e)
+    (((w213154 (.node first) others Finset.univ (2197/500*e)).map (Volume.refund e)
       ⊓ atOrigin) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩
   have pos : 0 < credit := by unfold credit gamma e;norm_num
-  exact (Bridge.weighted (P:=A+B+C) (mul_pos pos hl)).mp hw
+  exact (weighted_cost (P:=A+B+C) (mul_pos pos hl)).mp hw
 
 theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
-    (h : LowerTest p L (filters p a) (cost (Closed p) (tau p)) (atPoint (goal p a q t))) :
+    (h : LowerTest p L (filters p a) (cost (Closed p) (prices p)) (atPoint (goal p a q t))) :
     1 ≤ len source main := by
   obtain ⟨F,hf,works⟩ := h
   refine data.lower .goal Finset.univ (201/100*e) main F
@@ -77,7 +77,7 @@ open MvPolynomial ErdosWoods.Three.Witt
 
 theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
     (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) :
-    LowerTest p L (filters p a) (cost (Closed p) (tau p)) (atPoint (goal p a q t)) := by
+    LowerTest p L (filters p a) (cost (Closed p) (prices p)) (atPoint (goal p a q t)) := by
   obtain ⟨s,m,b⟩ := Grouped.valid a.row
   have pos : ∀ i, 1 ≤ weight a.row i := fun i => s.ge.trans (m.monotone (Fin.zero_le i))
   let φ := atPoint (goal p a q t)
@@ -95,7 +95,7 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
   have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)
   obtain ⟨A,w⟩ := Chart.witness hp pos b (plain p (Closed p)) localOrders
     (weights p (Closed p)) (cost_const _) (cost_const _) nz val (Threshold.outside (Closed p) hn avoid)
-  exact lower w big (by omega) (dom p (Closed p))
+  exact lower w (revalue w.weighted) big (by omega) (standard_cost p (Closed p))
 
 theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len) :

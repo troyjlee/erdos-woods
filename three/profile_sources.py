@@ -3,6 +3,8 @@
 The inputs are unchanged. The build script checks every source digest before
 writing a separate tree, and Lean checks all proofs in the tree.
 
+M44363 asks that each factor have logarithmic height at most J, which is
+the hypothesis used in M72925. The local admissibility proofs supply it.
 M11504, M62188 and M06879 track the Gaussian translation error through
 the mesh and its transport. M14276, M20073 and M88351 support two ways
 to obtain local error Q^(-22). The coupled case uses a Gaussian tail and
@@ -513,6 +515,10 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
 '''),
         (135, 134, r'''  have w032394 : K.w717789 12 + 1 + K.w014017 * √(n / K.k) ≤ 2 * K.w717789 12 := by
     linarith [hN.w216088 (show 12 ≤ 60 by decide)]
+'''),
+    ]),
+    "M44363": ("58de7c06917bb34e5f211259c41301631eec93d1121749ea105d4d29ff079e20", [
+        (20, 20, r'''          w439130.v023688 (y r.z f.ϖ) ≤ J) ∧
 '''),
     ]),
     "M54083": ("de1a69cc617fd268f32f55ceb26801b2430e5f40f6e95857421f83182417674e", [

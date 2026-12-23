@@ -26,21 +26,6 @@ open Bridge (scale)
 open Arithmetic (Bounded)
 variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 
-private theorem compatible {q : ℕ} {y : Rule.table.V → Rule.table.ι → ℤ}
-    {a : Rule.table.V → Rule.table.ι → ℕ} (h : w077423 Rule.table D J q y a) :
-    w077423 table D J q y a := by
-  obtain ⟨hz,ha,hs,_,hp⟩ := h
-  refine ⟨hz,ha,hs,?_,?_⟩
-  · intro r hr i
-    obtain rfl := one_rule hr
-    exact .inl rfl
-  intro r hr
-  obtain rfl := one_rule hr
-  refine ⟨?_, List.pairwise_singleton _ factor⟩
-  intro f hf
-  obtain rfl := one_factor hf
-  exact (hp Rule.single (List.mem_singleton_self _)).1 Rule.factor (List.mem_singleton_self _)
-
 /-- The only cost for undoing the contraction is e/(1-e) per rounding. -/
 private theorem rate {T : w673368} {w441847 : T.V → ℝ} {e : ℝ}
     {len : w689164 (w667447 T.ι T.V) → w689164 (w667447 T.ι T.V) → ℝ} {dp : T.V → T.ι → ℝ} {F η η' : ℝ}
@@ -76,7 +61,7 @@ private theorem rate {T : w673368} {w441847 : T.V → ℝ} {e : ℝ}
 
 theorem transfer (I : Inputs s F m) (b : Bounded adjusted s.base scale)
     (hd : s.δ ≤ 1) (hn : s.base.N ≤ 1) (he : 0 ≤ ε) (hj : 0 < J)
-    (pay : F * error s ε ≤ (1-e)*(e/12))
+    (pay : F * error s ε ≤ (1-e)*(e/5))
     (frames : Arithmetic.Frames adjusted s.base scale capacity m D J ε (graph.list s initial)) :
     Required D J := by
   have km := I.km
@@ -85,7 +70,7 @@ theorem transfer (I : Inputs s F m) (b : Bounded adjusted s.base scale)
   intro M hM hM'
   obtain ⟨q,hq,hqM,cap,hy⟩ := frames M hM hM'
   refine ⟨q,hq,hqM,cap,fun y a hV => ?_⟩
-  have ad := w407216 (e:=e) (compatible hV)
+  have ad := w407216 (e:=e) hV
   obtain ⟨B,p,hp,hp0,W,ζ,σ,X,away,ex,un,floor,bound,ok⟩ := hy y a ad
   have pσ : 0 < σ := pm.trans_le floor
   have σ1 : 1 ≤ σ := (show (1:ℝ) ≤ m from by exact_mod_cast (show 1 ≤ m by omega)).trans floor

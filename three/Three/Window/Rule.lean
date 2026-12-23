@@ -1,4 +1,5 @@
 import Three.Window.Numbers
+import Three.Window.Units
 import Three.Rule.UpperRule
 import Three.Volume.Window
 
@@ -14,13 +15,13 @@ open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
-open Rule (Label Expr Atom Measure coeff first others mem_nodes sites filters goal sampled allowance_eq
-  scale_big coeff_ok coeff_le count_list others_length Valid)
+open Rule (Label Expr Atom Measure first others mem_nodes sites filters goal sampled allowance_eq
+  scale_big count_list others_length Valid)
 open Threshold (Below Above allowance)
 
 def source : Expr := .atom (.t .goal Finset.univ (201/100*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (803/125*e)
+def each : Expr := w213154 (.node first) others Finset.univ (2197/500*e)
 
 def atGoal : Expr := .atom (.t .goal flagSet (151/50*e))
 
@@ -74,7 +75,7 @@ theorem main_small : w756867 main ≤ scale := by
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (803/125*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (2197/500*e)))
     (flag : P (.t .orig flagSet (price+151/50*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _
@@ -107,8 +108,8 @@ theorem main_ok : main.v783589 (fun a => Valid a ∧ Small a) := by
       (show Label.orig ≠ .goal from by intro h;cases h)⟩
   refine ⟨⟨coeff_le,⟨.W,?_⟩,d⟩,True.intro⟩
   apply NNReal.coe_le_coe.mp
-  change (((1/2:ℝ≥0)):ℝ) ≤ heights .W
-  norm_num [heights,scaled]
+  change (((1/2:ℝ≥0)):ℝ) ≤ rowPrice .W
+  norm_num [rowPrice,unit]
 
 theorem main_valid : main.v783589 (w667447.v364617 scale) :=
   w689164.v783589.mono (fun _ h => h.1) main_ok
@@ -140,7 +141,7 @@ theorem start_ok : w522312 table start e := by
   change 2*e ≤ 201/100*e ∧ 201/100*e ≤ scale ∧ 2*e ≤ 151/50*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 803/125*e;linarith only [e_pos]
+  · intro j;change 2*e ≤ 2197/500*e;linarith only [e_pos]
   · change 2*e ≤ price+151/50*e;linarith only [price_pos,e_pos]
   trivial
 

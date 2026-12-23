@@ -4,7 +4,7 @@ import Three.Threshold.Lower
 # Constants for the refined local window
 
 The same 16-coordinate polynomial and the same 997005 reciprocal
-samples work. The normalized box width is based on ε = 1/400000.
+samples work. The normalized box width is based on ε = 1/216000.
 The degree cost in the rule and the degree available to the polynomial
 differ by the recovered 24ε/25.
 -/
@@ -15,36 +15,36 @@ noncomputable section
 namespace ErdosWoods.Three.Window
 variable {L d : ℝ} {p n : ℕ}
 
-def e : ℝ := 1/400000
-def price : ℝ := 4999/1481237 - 945/100*e
-def gamma : ℝ := 480673 * (100001/38500000) / 1481237 + 105/100*e
+def e : ℝ := 1/216000
+def price : ℝ := 4999/1481246 - 742/100*e
+def gamma : ℝ := 480673 * (395070/38500000) / 1481246 + 105/100*e
 def credit : ℝ := gamma + 24/25*e
-def power (L : ℝ) := ⌊L/1481237⌋₊
+def power (L : ℝ) := ⌊L/1481246⌋₊
 
 theorem e_pos : 0 < e := by unfold e;norm_num
 
 theorem price_pos : 0 < price := by unfold price e; norm_num
 
-theorem charge_pos (low : 177185/700000 ≤ d) :
-    1/10*e < d*price-gamma-1001/1000*e := by
+theorem charge_pos (low : 99999/100000 ≤ d) :
+    21/100*e < d*price-gamma-1001/1000*e := by
   have t := mul_le_mul_of_nonneg_right low price_pos.le
   unfold price gamma e at *
   linarith only [t]
 
-theorem charge_small (up : d ≤ 3/7) : d*price < 1 := by
+theorem charge_small (up : d ≤ 1) : d*price < 1 := by
   have t := mul_le_mul_of_nonneg_right up price_pos.le
   unfold price e at *
   linarith only [t]
 
-theorem charge_nonneg (low : 177185/700000 ≤ d) : 0 ≤ d*price :=
+theorem charge_nonneg (low : 99999/100000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
-theorem power_le (big : 1099511627776 ≤ L) : (power L:ℝ) ≤ L/1481237 :=
+theorem power_le (big : 1099511627776 ≤ L) : (power L:ℝ) ≤ L/1481246 :=
   Nat.floor_le (by linarith only [big])
 
 theorem available (big : 1099511627776 ≤ L) :
-    (803/125*e)*L + (0*e)*L + (price+151/50*e)*L < 4999 * (power L:ℝ) := by
-  have t := Nat.lt_floor_add_one (L/1481237)
+    (2197/500*e)*L + (0*e)*L + (price+151/50*e)*L < 4999 * (power L:ℝ) := by
+  have t := Nat.lt_floor_add_one (L/1481246)
   unfold power price e
   linarith only [t,big]
 
@@ -62,18 +62,18 @@ theorem ordinary (big : 1099511627776 ≤ L) (pp : 0 < p)
 
 theorem weighted (big : 1099511627776 ≤ L)
     (tiny : (n:ℝ) < (201/100*e)*L*p) :
-    ((power L * (480673*p*100001) + n*38500000 : ℕ):ℝ) < credit*L*p*38500000 := by
+    ((power L * (480673*p*395070) + n*38500000 : ℕ):ℝ) < credit*L*p*38500000 := by
   have u := mul_le_mul_of_nonneg_right (power_le big) (Nat.cast_nonneg (α:=ℝ) p)
   unfold credit gamma
   push_cast
   linarith only [u,tiny]
 
 theorem order_room (big : 1099511627776 ≤ L) (pp : 0 < p) :
-    ⌊(803/125*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+151/50*e)*L*p⌋₊ < power L * (4999*p) := by
+    ⌊(2197/500*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+151/50*e)*L*p⌋₊ < power L * (4999*p) := by
   have lp : 0 < L := by linarith only [big]
   have ep := e_pos
   have pr := price_pos
-  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (803/125*e)*L*p)
+  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (2197/500*e)*L*p)
   have b := Nat.floor_le (by positivity : (0:ℝ) ≤ (0*e)*L*p)
   have c := Nat.floor_le (by positivity : (0:ℝ) ≤ (price+151/50*e)*L*p)
   have u := mul_lt_mul_of_pos_right (available big) (by exact_mod_cast pp : (0:ℝ) < p)
@@ -90,20 +90,21 @@ def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
   Below E.deg (L*p) U ∧ Below τ (credit*L*p*38500000) U ∧
     ∃ A B C : R, U = A+B+C ∧
       Below E.deg (L*p) A ∧ Below E.deg (L*p) B ∧ Below E.deg (L*p) C ∧
-      Above E.grid ((803/125*e)*L*p) A ∧ Above E.origin ((0*e)*L*p) B ∧
+      Above E.grid ((2197/500*e)*L*p) A ∧ Above E.origin ((0*e)*L*p) B ∧
       Above E.flag ((price+151/50*e)*L*p) C
 
 def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) : Prop :=
   ∃ A : R, φ A ≠ 0 ∧ ∀ G : R, Below E.deg ((201/100*e)*L*p) G → Admitted p L E τ (A*G)
 
-theorem lower {A : R} (w : Witness p E τ φ A) (big : 1099511627776 ≤ L) (pp : 0 < p)
+theorem lower {A : R} {τ₀ : Size R} (w : Witness p E τ₀ φ A)
+    (reprice : τ.le (480673*p*395070) A) (big : 1099511627776 ≤ L) (pp : 0 < p)
     (dom : Dominated E.deg τ) : LowerTest p L E τ φ := by
   refine ⟨A^power L, by rw [map_pow]; exact pow_ne_zero _ w.alive,?_⟩
   rintro G ⟨n,bound,tiny⟩
   have lim := ordinary big pp tiny
   have terms := (w.terms.pow (power L)).mul (Pieces.small (E:=E) bound)
   rw [Nat.add_zero] at terms
-  have cost := τ.mul (τ.pow w.weighted (power L)) (dom bound)
+  have cost := τ.mul (τ.pow reprice (power L)) (dom bound)
   obtain ⟨U,V,W,eq,u,v,z,gu,ov,fw⟩ := terms.separate (order_room big pp)
   exact ⟨⟨_,terms.cost,lim⟩,⟨_,cost,weighted big tiny⟩,U,V,W,eq,⟨_,u,lim⟩,
     ⟨_,v,lim⟩,⟨_,z,lim⟩,⟨_,gu,by rw [Nat.cast_add,Nat.cast_one];exact Nat.lt_floor_add_one _⟩,
