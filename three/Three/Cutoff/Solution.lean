@@ -27,10 +27,8 @@ theorem comparison (h : Levels.Parameters S J t Q) :
   have bound : 1584 * (Q:ℝ)^23 ≤ t^2 := by
     apply le_trans _ (pow_le_pow_left₀ (by positivity) h.precision _)
     rw [mul_pow, ← pow_mul]
-    rw [show 13 * 2 = 3 + 23 by decide, pow_add _ 3, ← mul_assoc]
-    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-    have temp : (100:ℝ)^3 ≤ (Q:ℝ)^3 := pow_le_pow_left₀ (by norm_num) h.q100 _
-    linarith only [temp]
+    rw [show 12 * 2 = 1 + 23 by decide, pow_add _ 1, pow_one, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (by linarith only [h.q100]) (by positivity)
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
@@ -50,7 +48,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionSharp {C : ℕ} (hc : 151 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^39 ≤ t^3) :
+    (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^36 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
@@ -68,10 +66,10 @@ theorem solutionAt {C : ℕ} (hc : 151 ≤ C) (r : Residue.SizesAt C J t)
       (by exact_mod_cast hQ : (1099511627776:ℝ) ≤ Q) 2)
   apply solutionSharp hc r hQ
   calc
-    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^39 := by gcongr
+    _ ≤ (Q:ℝ)^2 * (Q:ℝ)^36 := by gcongr
     _ ≤ 512*(Q:ℝ)^86 := by
       rw [← pow_add]
-      exact (pow_le_pow_right₀ q1 (by decide : 2+39 ≤ 86)).trans
+      exact (pow_le_pow_right₀ q1 (by decide : 2+36 ≤ 86)).trans
         (le_mul_of_one_le_left (by positivity) (by norm_num))
     _ ≤ _ := h
 

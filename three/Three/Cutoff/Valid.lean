@@ -4,7 +4,7 @@ import Three.Levels.Powers
 # Frame admissibility
 
 Adapted from P.M20073, using the new exponents for dimension, height,
-and precision. The discrepancy hypothesis uses the exponent 39
+and precision. The discrepancy hypothesis uses the exponent 36
 in the scoped build of P.M14276.
 -/
 
@@ -221,9 +221,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t := by
-          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 13))
-          rw [pow_succ' _ 12]
-          exact mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
+          exact (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 8) (by positivity)).trans h.precision
         calc 2 * t ^ 2 * (Q : ℝ) ^ 12 = t ^ 2 * (2 * (Q : ℝ) ^ 12) := by ring
           _ ≤ t ^ 2 * t ^ 2 := by gcongr; exact h12.trans (le_self_pow₀ w038255 two_ne_zero)
           _ = t ^ 4 := by ring
@@ -246,21 +244,21 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ 200 * Q ^ 78 ∧ 200 * Q ^ 78 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 66⌋₊ ∧
-      ((200 * Q ^ 78 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
+  · change 2 ≤ 200 * Q ^ 72 ∧ 200 * Q ^ 72 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 66⌋₊ ∧
+      ((200 * Q ^ 72 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨?_, ?_, ?_⟩
-    · have hq : 1 ≤ Q ^ 78 := one_le_pow₀ (by have := h.hQ; omega)
+    · have hq : 1 ≤ Q ^ 72 := one_le_pow₀ (by have := h.hQ; omega)
       omega
     · apply Nat.le_floor
       push_cast
-      calc 200 * (Q : ℝ) ^ 78 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^6 * t ^ 60 := by
+      calc 200 * (Q : ℝ) ^ 72 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^6 * t ^ 60 := by
             gcongr
             exact Nat.floor_le (by positivity)
         _ = t ^ 66 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc 200 * (Q : ℝ) ^ 78 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
+      calc 200 * (Q : ℝ) ^ 72 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring

@@ -51,7 +51,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ (Q:ℝ)^12 * ((Q:ℝ)^2 * (Q:ℝ)^22) :=
         mul_le_mul kc (hsum.trans (mul_le_mul_of_nonneg_right hi (by positivity))) hs₀ (by positivity)
       _ = (Q:ℝ)^36 := by ring
-      _ ≤ ((Q:ℝ)^13)^3 := by rw [←pow_mul]; exact pow_le_pow_right₀ h.q1 (by decide)
+      _ ≤ ((Q:ℝ)^12)^3 := by rw [←pow_mul]
       _ ≤ t^3 := pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
     weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
@@ -93,9 +93,9 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 17 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 14 (h.error hsum),?_⟩
   · intro hsmall
-    refine ⟨row 39 (h.small_error hsmall),?_⟩
+    refine ⟨row 36 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring

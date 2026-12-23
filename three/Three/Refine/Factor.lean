@@ -100,12 +100,12 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
   have hφ : 0 ≤ g * K.w338779 := mul_nonneg hg hN.w604020.le
   have w857813 : 100 ≤ K.w717789 4 := by
     linarith only [hN.w057182 (i := 4) (j := 5) (by norm_num), hN.w823120 (i := 5) (by norm_num)]
-  have w251242 : (K.k : ℝ) * (2 * K.w717789 39) ≤ K.k * K.w717789 38 := by
-    have := hN.w057182 (i := 38) (j := 39) (by norm_num)
-    have := hN.w978070 39
+  have w251242 : (K.k : ℝ) * (2 * K.w717789 36) ≤ K.k * K.w717789 35 := by
+    have := hN.w057182 (i := 35) (j := 36) (by norm_num)
+    have := hN.w978070 36
     gcongr
     linarith
-  have w634409 : (K.k : ℝ) * (2 * K.w717789 39) ≤ K.k * K.w717789 38 :=
+  have w634409 : (K.k : ℝ) * (2 * K.w717789 36) ≤ K.k * K.w717789 35 :=
     w251242
   have w586426 : 2 ≤ K.Q ^ 10 := by
     have := hN.w811410 (i := 0) (j := 10) (by norm_num)
@@ -150,7 +150,7 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
   have hf₀ := w423081 0 (by rw [Nat.cast_zero]; positivity)
   simp only [Nat.cast_zero, neg_zero, w540759] at hf₀
   have w253253 : K.w876224 (G.v099498 dep z a.frame) ((K.k : ℝ≥0) • G.wt dep s 0) (f 0)
-      (K.k * K.w717789 38) 90 2 :=
+      (K.k * K.w717789 35) 90 2 :=
     (hf₀.w606910 (i := 97) hN (a.w299417 z hz)).mono hN w251242 (by norm_num) le_rfl
   have w266882 := hf₀.smul hN (a.move z)⁻¹ w651147.1
   rw [w774405] at w266882
@@ -167,7 +167,7 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
     · left
       simp [w721173, hβ]
   have w267843 : K.w876224 (G.v099498 dep (0 : ι → ℤ) a.frame) ((K.k : ℝ≥0) • G.wt dep s 0) (f s₀)
-      (K.k * K.w717789 38) 90 2 := by
+      (K.k * K.w717789 35) 90 2 := by
     rw [w444176.w067947 a.frame (0 : ι → ℤ) s 0 _ _ _ _ _ fun _ => Or.inr rfl]
     rw [w444176.w067947 a.frame (Function.update z l 0) s 0 _ _ _ _ _ w500537] at w596599
     exact w596599.mono hN w251242 (by norm_num) le_rfl

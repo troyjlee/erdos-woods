@@ -28,14 +28,14 @@ open private w227047 w209821 from P.M99090
 
 private theorem liouville_errors (h : K.w919035) :
     4 + 2 * (4 * K.w717789 4 * K.J) + 2 * (K.w717789 10 * K.J) + K.w717789 10 * K.J +
-      K.J * (2 * K.w717789 39 + 1 + 2 * K.w717789 10) + 2 * K.w717789 4 * K.J ≤
+      K.J * (2 * K.w717789 36 + 1 + 2 * K.w717789 10) + 2 * K.w717789 4 * K.J ≤
         11 * K.w717789 4 * K.J := by
   have hJ := h.w388164
-  have hD := h.w823120 (i := 39) (by decide)
-  have hsum : 10 * K.w717789 4 + 5 * K.w717789 10 + 7 * K.w717789 39 ≤
+  have hD := h.w823120 (i := 36) (by decide)
+  have hsum : 10 * K.w717789 4 + 5 * K.w717789 10 + 7 * K.w717789 36 ≤
       11 * K.w717789 4 := by
     linarith only [h.w057182 (i := 4) (j := 10) (by decide),
-      h.w057182 (i := 10) (j := 39) (by decide), h.w978070 39]
+      h.w057182 (i := 10) (j := 36) (by decide), h.w978070 36]
   nlinarith only [mul_le_mul_of_nonneg_right hsum h.w705503.le, hJ,
     mul_nonneg (sub_nonneg.2 hD) h.w705503.le]
 
@@ -78,11 +78,11 @@ theorem liouville (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ) (ω :
     rintro U (rfl | rfl)
     · exact matrix V h hs ω p (x ⊔ x') hω w680294 w500177 ⟨hx, hx'⟩ hw
     · exact matrix V h hs ω p (x ⊓ x') hω w680294 w500177 ⟨hx, hx'⟩ hw
-  have hgy : dist (a.move z • y) y ≤ 2 * K.w717789 39 + 1 := by
+  have hgy : dist (a.move z • y) y ≤ 2 * K.w717789 36 + 1 := by
     have w621592 := (hrep.smul h (a.move z) a.w024166.1).w606910 h (a.w299417 z hz)
-    have hframe : K.w876224 a.frame (G.wt dep 0 c) (a.move z • y) (K.w717789 39) 99 1 := by
+    have hframe : K.w876224 a.frame (G.wt dep 0 c) (a.move z • y) (K.w717789 36) 99 1 := by
       have := (w444176.w067947 (K := K) a.frame z 0 c 1 (a.move z • y)
-        (K.w717789 39) 99 1 fun β => Or.inl zero_le).1
+        (K.w717789 36) 99 1 fun β => Or.inl zero_le).1
         (by rwa [one_smul])
       rwa [one_smul] at this
     have w887369 := (w444176.w977628 h (Z' := a.frame) 1 a.w024166 (fun α => (a.size α).2)

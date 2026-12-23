@@ -37,7 +37,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
 
 theorem heightTight (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
     (hc : 151 ≤ C) (hu : C ≤ 1141) (wide : 220000*C ≤ 69*H)
-    (small : (512 * r^39)^C ≤ 2^j) (sum : j+l*39*C = H*3) (ha : 11622 ≤ H) :
+    (small : (512 * r^36)^C ≤ 2^j) (sum : j+l*36*C = H*3) (ha : 11622 ≤ H) :
     Threshold.Estimate ((2:ℝ)^(H-2)) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Refine.smallPaperCharge
   refine Balance.sharp ?_ charge ha
@@ -68,10 +68,10 @@ theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
       have q0 := zero_le_one.trans q1
       refine le_trans ?_ prec
       calc
-        _ ≤ (↑(r*2^l:ℕ):ℝ)^2 * (↑(r*2^l:ℕ):ℝ)^39 := mul_le_mul_of_nonneg_right q2 (pow_nonneg q0 _)
+        _ ≤ (↑(r*2^l:ℕ):ℝ)^2 * (↑(r*2^l:ℕ):ℝ)^36 := mul_le_mul_of_nonneg_right q2 (pow_nonneg q0 _)
         _ ≤ _ := by
           rw [← pow_add]
-          exact (pow_le_pow_right₀ q1 (by decide : 2+39 ≤ 74)).trans
+          exact (pow_le_pow_right₀ q1 (by decide : 2+36 ≤ 74)).trans
             (le_mul_of_one_le_left (pow_nonneg q0 74) (by norm_num : (1:ℝ) ≤ (↑(512:ℕ):ℝ))))
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h

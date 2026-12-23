@@ -6,7 +6,7 @@ import Three.WeightsLift.Bounds
 # Small-weight ideal bound with distinct height and distance precisions
 
 Specialize P.M70656 to the two-level supply theorem. Closeness still
-uses the exponent 39, and only the height error uses the exponent 9.
+uses the exponent 36, and only the height error uses the exponent 9.
 -/
 
 set_option autoImplicit false
@@ -27,7 +27,7 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
     (h22 : Fintype.card (w036615 dep) ≤ 22) (supply : Levels.Supply K)
     (s t : w036615 dep → ℝ≥0) :
     ∃ y : A.M.F, A.w152852 y ∧ ((∀ β, s β ≤ 1 ∧ t β ≤ 1) → K.w077889 y ∧
-      K.w876224 a.frame (G.wt dep s t) y (K.w717789 39) 100 1 ∧
+      K.w876224 a.frame (G.wt dep s t) y (K.w717789 36) 100 1 ∧
       d.D y ≤ K.w557612 a.w683768 (G.wt dep s t) + K.w717789 9 * K.w014017 * K.J ∧
       w225675 y.w219048 ≤ K.Q * K.w014017 ∧
       w620020.w680012 d a.q a.Λ y ≤ 2 * K.w717789 9 * K.w014017 * K.J) := by
@@ -51,12 +51,12 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
   have range : w982958.w530450 K.level (G.wt dep s t) 0 ≤ 9/10*K.Q*K.w014017 := by
     simpa using (w255425 hK hs 1 s t hst).1
   have hy' : K.w876224 a.frame (((1:ℕ):ℝ≥0) • G.wt dep s t) y
-      ((1:ℕ)*K.w717789 38) 10 (K.Q^10) := by
-    simpa using hy.mono hK (hK.w216088 (by decide : 38 ≤ 39)) (by decide) (hK.w037240 10)
+      ((1:ℕ)*K.w717789 35) 10 (K.Q^10) := by
+    simpa using hy.mono hK (hK.w216088 (by decide : 35 ≤ 36)) (by decide) (hK.w037240 10)
   have slope := a.w464261 1 s t y one_pos hst hy'
   simp only [Nat.cast_one,one_mul] at slope
-  have gap : K.w717789 39 ≤ K.w014017 :=
-    (hK.w216088 (Nat.zero_le 39)).trans_eq K.w346492
+  have gap : K.w717789 36 ≤ K.w014017 :=
+    (hK.w216088 (Nat.zero_le 36)).trans_eq K.w346492
   refine ⟨y,hy.1.1,fun _ => ⟨regular,hy,ht,?_,?_⟩⟩
   · nlinarith only [norm,range,gap,hK.w768790,hK.w355061]
   · unfold w620020.w680012
