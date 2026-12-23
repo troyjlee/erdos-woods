@@ -6,7 +6,7 @@ import P.M81101
 # A weighted elementary lift at length two
 
 This is the second conclusion of P.M81101, adapted from P.M87778.
-The rank is bounded by t^60. The rank budget is J^(19/40)
+The rank is bounded by t^59. The rank budget is J^(19/40)
 for the unshifted and shifted rows alike.
 -/
 
@@ -26,22 +26,21 @@ open private w547209 w957093 w603958 w266498 from P.M87778
 /-- Bound the product of the support size and the total mass directly.
 This avoids rounding the weight and the number of rows up to powers of t separately. -/
 private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K : ℝ) ≤ t)
-    (hw : 0 ≤ w) (hKw : (K : ℝ) * w ≤ t ^ 3)
-    (hρ : (ρ : ℝ) ≤ t ^ (b + 5)) : ((K * (⌈w * ρ⌉₊ + 1) : ℕ) : ℝ) ≤ t ^ (b + 9) := by
+    (hw : 0 ≤ w) (hKw : (K : ℝ) * w ≤ t ^ 3 / 2)
+    (hρ : (ρ : ℝ) ≤ t ^ (b + 5)) : ((K * (⌈w * ρ⌉₊ + 1) : ℕ) : ℝ) ≤ t ^ (b + 8) := by
   have ht0 : 0 ≤ t := by linarith
   have h1 := Nat.ceil_lt_add_one (by positivity : 0 ≤ w * (ρ : ℝ))
-  have h7 : t ≤ t ^ (b + 8) := le_self_pow₀ (by linarith) (by omega)
+  have h7 : t ^ 2 ≤ t ^ (b + 8) := pow_le_pow_right₀ (by linarith) (by omega)
   push_cast
   calc (K : ℝ) * (⌈w * ρ⌉₊ + 1) ≤ K * (w * (ρ : ℝ) + 2) :=
         mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
     _ = (K * w) * ρ + 2 * K := by ring
-    _ ≤ t^3 * t^(b+5) + 2*t := by gcongr
-    _ = t ^ (b + 8) + 2 * t := by ring
-    _ ≤ t ^ (b + 9) := by
-        nlinarith [show t ^ (b + 9) = t * t ^ (b + 8) by ring, pow_nonneg ht0 (b + 8)]
+    _ ≤ t^3/2 * t^(b+5) + 2*t := by gcongr
+    _ = t ^ (b + 8)/2 + 2 * t := by ring
+    _ ≤ t ^ (b + 8) := by nlinarith only [h7,ht]
 
 theorem rank_bound {J t : ℝ} (h : Residue.Lyric J t) :
-    t ^ 60 ≤ J ^ (19 / 40 : ℝ) := by
+    t ^ 59 ≤ J ^ (19 / 40 : ℝ) := by
   have ht := h.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.Jpos.le, show (19/40:ℝ) * (40:ℕ) = (↑(19:ℕ):ℝ) by norm_num,
@@ -112,8 +111,8 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     (hN : Budget S 51 J t) (ht : Residue.Lyric J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
-    (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3) :
-    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 60⌋₊ ∧ (expanded S J).w623600 y ∧
+    (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3 / 2) :
+    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 59⌋₊ ∧ (expanded S J).w623600 y ∧
       d.D y ≤ (1 + 100 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
             (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ^ 2 ∧

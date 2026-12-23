@@ -33,7 +33,7 @@ theorem tail :
   have h1 := h.ht.one
   have ht := h.ht.pos
   have hk : (K.k:ℝ) ≤ t ^ 7 := h.count
-  have hρ : (K.ρ₀:ℝ) ≤ t ^ 60 := Nat.floor_le (by positivity)
+  have hρ : (K.ρ₀:ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have hX : (X:ℝ) ≤ t ^ 67 := by
     dsimp only [X]
     rw [Nat.cast_mul, show 67 = 7 + 60 by decide, pow_add]
@@ -65,7 +65,7 @@ theorem negative (hN : (frame S J t Q).w919035) :
     -⟩ := w982958.w485728
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 60 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1

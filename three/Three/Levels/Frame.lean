@@ -7,7 +7,7 @@ import Three.Residue.Sizes
 
 This specializes the frame of §11 of Hexagon 2612.05329v1. Compared to
 P.M14276 in Project 11, the dimension and height of the large level
-are now ⌊t^66⌋ and J^(34/20).
+are now ⌊t^65⌋ and J^(34/20).
 -/
 
 set_option autoImplicit false
@@ -36,9 +36,9 @@ def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
   D₁ := J ^ (34 / 20 : ℝ)
   w544112 := t ^ 2
   w070873 := w227886 J t Q
-  ρ := ⌊t ^ 66⌋₊
-  ρ₀ := ⌊t ^ 60⌋₊
-  k := 200 * Q ^ 70
+  ρ := ⌊t ^ 65⌋₊
+  ρ₀ := ⌊t ^ 59⌋₊
+  k := 200 * Q ^ 68
 
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
@@ -47,6 +47,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Lyric J t
   hQ : 100 ≤ Q
-  prec : 512 * (Q : ℝ)^35 ≤ t^3
+  prec : 512 * (Q : ℝ)^34 ≤ t^3
 
 end ErdosWoods.Three.Levels

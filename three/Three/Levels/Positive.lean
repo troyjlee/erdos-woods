@@ -33,7 +33,7 @@ theorem sqrt_error :
   have ht0 := h.ht.pos
   have h63 : 1 ≤ t ^ 30 := one_le_pow₀ ht
   have h126 : 1 ≤ t ^ 60 := one_le_pow₀ ht
-  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 60 := Nat.floor_le (by positivity)
+  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have hs : √(12 * ((frame S J t Q).ρ₀ : ℝ) + 8) ≤ 5 * t ^ 30 := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rw [mul_pow, ← pow_mul]
@@ -57,7 +57,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   obtain ⟨-, -, -, -, -, -, -, w645205, -, -, -, -, w644084, -⟩ := w464206
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 60 := Nat.floor_le (pow_nonneg h.ht.pos.le _)
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
@@ -97,9 +97,9 @@ theorem positive (hN : (frame S J t Q).w919035) :
     · refine w546358 S _ _ _ _ _ _ _ _ _ w534835 ?_ ?_ ?_
       · rw [NNReal.coe_natCast]
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-        have a1 : K.w717789 35 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 35 :=
+        have a1 : K.w717789 34 + 1 + (S.lam:ℝ) * √(((2:ℕ):ℝ) / K.k) ≤ 2*K.w717789 34 :=
           h.node_precision hN
-        have a2 : K.w717789 35 ≤ K.w717789 13 := hN.w216088 (by decide)
+        have a2 : K.w717789 34 ≤ K.w717789 12 := hN.w216088 (by decide)
         linarith only [a1,a2]
       · push_cast
         linarith

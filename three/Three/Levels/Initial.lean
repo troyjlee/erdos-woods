@@ -40,22 +40,26 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   have hJ₁ := ht.trans h.ht.tJ
   have hq := h.q100
   have hc : (Fintype.card σ : ℝ) * 2 ≤ t := by
-    linarith only [hc₄,h.precision,Nat.cast_nonneg (α := ℝ) (Fintype.card σ)]
+    have h100 : 100 * (Q:ℝ)^11 ≤ t := by
+      apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
+      refine le_trans ?_ h.prec
+      rw [mul_pow, ←pow_mul, show 34 = 1+11*3 by decide,pow_add,pow_one,←mul_assoc]
+      have H : (65536:ℝ) ≤ Q := by exact_mod_cast hlarge
+      exact mul_le_mul_of_nonneg_right (by linarith only [H]) (by positivity)
+    linarith only [h100,hc₄,Nat.cast_nonneg (α := ℝ) (Fintype.card σ)]
   set s : ℝ := ∑ x, (a x : ℝ)
   have hs₀ : 0 ≤ s := Finset.sum_nonneg fun x _ => (a x).2
   have hs : s ≤ 106*t^2 := h.space hsum
-  have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^3 := by
+  have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^3 / 2 := by
     have kc : (Fintype.card σ : ℝ) * 2 ≤ 100 * (Q:ℝ)^11 := by
       linarith only [hc₄,Nat.cast_nonneg (α := ℝ) (Fintype.card σ)]
     calc
       _ ≤ (100 * (Q:ℝ)^11) * (106 * (Q:ℝ)^22) := mul_le_mul kc hsum hs₀ (by positivity)
       _ = 10600 * (Q:ℝ)^33 := by ring
-      _ ≤ 512 * (Q:ℝ)^35 := by
-        rw [show 35 = 2 + 33 by decide,pow_add _ 2,←mul_assoc]
-        exact mul_le_mul_of_nonneg_right (le_trans (by norm_num : (10600:ℝ) ≤ 512*100^2)
-          (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hq 2) (by positivity)))
-          (by positivity)
-      _ ≤ t^3 := h.prec
+      _ ≤ 512 * (Q:ℝ)^34 / 2 := by
+        rw [show 34 = 1 + 33 by decide,pow_add _ 1,pow_one,←mul_assoc,mul_div_right_comm]
+        exact mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
+      _ ≤ t^3 / 2 := div_le_div_of_nonneg_right h.prec (by norm_num)
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
     weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
   let L := (S.lam:ℝ)
@@ -77,7 +81,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       K.w876224 Z a y (K.w717789 p) 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
-      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 60 ≤ 66))
+      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 59 ≤ 65))
     · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
       rw [Nat.cast_one, one_mul, ← Real.rpow_two]
       exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -96,9 +100,9 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 13 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 12 (h.error hsum),?_⟩
   · intro hsmall
-    refine ⟨row 35 (h.small_error hsmall),?_⟩
+    refine ⟨row 34 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring
