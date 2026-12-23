@@ -31,7 +31,7 @@ theorem choose : CanChoose := by
   have hC : (W.C : ℝ) * W.t ≤ z := by linarith
   have w632629 : (0 : ℝ) ≤ W.J := by linarith [hB.w310904]
   have w333658 : 0 ≤ z := by nlinarith
-  exact W.w647818.w119324 W.hA j hC hz' (w080701.w355114 w632629 w333658 0)
+  exact W.w647818.combine W.hA j hC hz' (w080701.w355114 w632629 w333658 0)
 
 theorem absorb {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (2 * b + 18) ≤ J) (k : ℕ)
     (hk : k + 4 ≤ 2 * b + 18) : 16 * t ^ k ≤ J := by
@@ -44,16 +44,12 @@ theorem absorb {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (2 * b + 18) ≤
     _ ≤ t ^ (2 * b + 18) := pow_le_pow_right₀ (by linarith) hk
     _ ≤ J := hpb
 
-theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (_hb : 20 ≤ b) (w513829 : 20 ≤ J) (w333658 : 0 ≤ z)
+theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 100 ≤ t) (_hb : 20 ≤ b) (w513829 : 20 ≤ J) (w333658 : 0 ≤ z)
     (hz : z ≤ 2 * J) (w336326 : 0 ≤ κ) (hκ : κ ≤ 2 * t ^ 2 * t ^ (2 * b)) (hx0 : 0 ≤ x) (hx : x + 1 ≤ t)
     (hc0 : c₀ ≤ t ^ 2) (w357838 : t ^ 5 * t ^ C ≤ t ^ b * J) (hpb : t ^ (2 * b + 18) ≤ J) :
-    (1 + 3 / √t) * (x + 1) * κ * z + 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤ J ^ 2 := by
-  have w004267 : (3 : ℝ) ≤ √t := by
-    have : √(9 : ℝ) ≤ √t := Real.sqrt_le_sqrt (by linarith)
-    rwa [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] at this
-  have h3 : 3 / √t ≤ 1 := by
-    rw [div_le_one (by linarith)]; exact w004267
-  have e1 : (1 + 3 / √t) * (x + 1) ≤ 2 * t :=
+    (1 + 100 / t) * (x + 1) * κ * z + 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤ J ^ 2 := by
+  have h3 : 100 / t ≤ 1 := (div_le_one (by linarith)).mpr ht
+  have e1 : (1 + 100 / t) * (x + 1) ≤ 2 * t :=
     mul_le_mul (by linarith) hx (by positivity) (by norm_num)
   have e2 := mul_le_mul e1 hκ w336326 (by positivity)
   have w694113 := mul_le_mul e2 hz w333658 (by positivity)
@@ -70,9 +66,9 @@ theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (_hb : 20 ≤ b
   have w399631 : 2 * t ^ 2 * (t ^ (2*b) * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) =
       2 * t ^ (2*b + 2) * J + 4 * t ^ (2 * b + 14) := by ring
   have w632629 : (0 : ℝ) ≤ J := by linarith
-  have w456038 := mul_le_mul_of_nonneg_right (absorb ht hpb (2 * b + 3) (by omega)) w632629
-  have w475049 := mul_le_mul_of_nonneg_right (absorb ht hpb (2*b + 2) (by omega)) w632629
-  have w303567 := absorb ht hpb (2 * b + 14) (by omega)
+  have w456038 := mul_le_mul_of_nonneg_right (absorb (le_trans (by norm_num) ht) hpb (2 * b + 3) (by omega)) w632629
+  have w475049 := mul_le_mul_of_nonneg_right (absorb (le_trans (by norm_num) ht) hpb (2*b + 2) (by omega)) w632629
+  have w303567 := absorb (le_trans (by norm_num) ht) hpb (2 * b + 14) (by omega)
   have w303204 : 4 * J ≤ J ^ 2 := by nlinarith
   have hsq : J ^ 2 = J * J := sq J
   linarith
@@ -85,7 +81,7 @@ theorem tail {t J e : ℝ} {b : ℕ} (ht : 20 ≤ t) (hb : 20 ≤ b) (hpb : t ^ 
     have : t ^ b = t ^ (b - 5) * t ^ 5 := by rw [← pow_add, Nat.sub_add_cancel (by omega)]
     rw [this]
     field_simp
-  have w824431 := absorb ht hpb (b + 5) (by omega)
+  have w824431 := absorb (le_trans (by norm_num) ht) hpb (b + 5) (by omega)
   have hp1 : (1 : ℝ) ≤ t ^ (b + 5) := one_le_pow₀ (by linarith)
   have w513829 : 1 ≤ J := by linarith
   have w303204 : J ≤ J ^ 2 := by nlinarith
@@ -113,7 +109,7 @@ theorem simultaneous : Simultaneous := by
   have hj : ((j : ℕ) : ℝ) + 1 ≤ W.t := by
     have : ((j : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt j.isLt
     linarith [hB.w959163.2.1]
-  have hH := cost w579674 hB.w376248 hB.w310904 w333658 hz' hκ.1 hκ.2 (Nat.cast_nonneg _) hj hB.w959163.2.2
+  have hH := cost (by linarith only [hB.w959163.2.1,w143865]) hB.w376248 hB.w310904 w333658 hz' hκ.1 hκ.2 (Nat.cast_nonneg _) hj hB.w959163.2.2
     hB.allowance hB.w845750
   have hD := d.w285291 fin
   have hsum : ∑ P ∈ w403962.w515762 W.J, err P * Real.log ((P : ℕ) : ℝ) ≤ W.J ^ 2 := by
@@ -154,7 +150,7 @@ theorem simultaneous : Simultaneous := by
     have h2 : ((P : ℕ) : ℝ) ≤ 2 * W.J ^ 10 := (Nat.le_floor_iff (by positivity)).1 w903072.2
     have : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
     obtain ⟨E, w904687, w655835⟩ := w651118 z ((P : ℕ) ^ n)
-    have w441161 := (w655835 w333658).trans (w902308 hB.w310904 hB.w115411 hB.w959163.2.1 hz h2)
+    have w441161 := (w655835 w333658).trans (w902308 hB.w310904 hB.w115411 (by linarith only [hB.w959163.2.1]) hz h2)
     refine ⟨E, by unfold w403962.w239044; exact ⟨w904687, w441161⟩, ?_⟩
     exact (sl.red P h1 h2 hnot.1 E w904687 w441161).trans
       (tail w579674 hB.w376248 hB.w845750 (sl.w354834 P) hnot.2)

@@ -37,7 +37,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
 
 theorem heightTight (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
     (hc : 155 ≤ C) (hu : C ≤ 1141) (wide : 220000*C ≤ 69*H)
-    (small : (1152921504606846976 * r^54)^C ≤ 2^j) (sum : j+l*54*C = H*3) (ha : 810102 ≤ H) :
+    (small : (54872 * r^54)^C ≤ 2^j) (sum : j+l*54*C = H*3) (ha : 810102 ≤ H) :
     Threshold.Estimate ((2:ℝ)^(H-2)) := by
   have charge := (Nat.pow_le_pow_left below 12).trans Rule.paper_charge
   refine Balance.sharp ?_ charge ha
@@ -60,7 +60,7 @@ theorem heightSharp (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
   have hq : 1099511627776 ≤ r*2^l := le_trans (by decide +kernel : 1099511627776 ≤ scale) g.enough
   have q1 : (1:ℝ) ≤ (↑(r*2^l:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ r*2^l by omega)
-  have q2 : (1152921504606846976:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)^2 := by
+  have q2 : (54872:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)^2 := by
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num)
       (by exact_mod_cast hq : (1099511627776:ℝ) ≤ (↑(r*2^l:ℕ):ℝ)) 2)
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionSharp hc sizes hq

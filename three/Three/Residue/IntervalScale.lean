@@ -130,19 +130,19 @@ theorem height {j : ℕ} (hj : j ≤ 2) :
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
     (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.lam * s.J) :
-    v739766 s * i * z + y ≤ s.J ^ 2 / 2 := by
+    slopeCost s * i * z + y ≤ s.J ^ 2 / 2 := by
   have p := h.size.Jpos
   have hl := h.positive
   have large : 10 * s.lam ≤ s.J := by
     simpa only [pow_one] using h.gap (show 10 ≤ s.lam by linarith only [h.big,h.tl]) (by decide : 1 < 3)
   have cost := h.cost
-  have t : v739766 s * i * z ≤ s.lam * 2 * (2 * s.J) := by gcongr;exact cost.2
+  have t : slopeCost s * i * z ≤ s.lam * 2 * (2 * s.J) := by gcongr;exact cost.2
   linarith only [t,hy,mul_le_mul_of_nonneg_right large p.le,
     mul_le_mul_of_nonneg_right h.positive.le p.le,
     mul_le_mul_of_nonneg_right h.scale p.le,sq_nonneg s.J]
 
 theorem increment :
-    toll s + v739766 s * ((2:ℝ) * (cutoff s + 1)) ≤ reserve s := by
+    toll s + slopeCost s * ((2:ℝ) * (cutoff s + 1)) ≤ reserve s := by
   have ht := h.pos
   have hl := h.positive
   have l : 2 * (cutoff s + 1) ≤ s.lam := by

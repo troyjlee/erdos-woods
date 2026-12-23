@@ -34,7 +34,7 @@ theorem fibre {j Q : ℕ}
     (w204204 : ∀ p, w875686 (𝒮 p)) (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
     (he₁ : ε₁ ≤ w485201 s 5) (he₂ : ε₂ ≤ w485201 s 5) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
-    ∃ w, IsRat d w (32 * v594492 s) (D₁ + D₂ + v739766 s * Real.log Q + overhead s) ∧
+    ∃ w, IsRat d w (32 * v594492 s) (D₁ + D₂ + slopeCost s * Real.log Q + overhead s) ∧
       w953472 (ε₁ + ε₂ + 3 * s.w109547 1) fun p => dist (A.w420401 p.1 w) ((𝒮 p).v133105
         ((𝒮 p).T.w950745 j 1 (v642264 (U.E₁ p) (U.E₂ p) Q) ⊞₂ (𝒮 p).T.G j (U.E₂ p))) ≤
           ε₁ + ε₂ + 7 / 2 * w349483 (v594492 s) := by

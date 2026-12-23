@@ -1,3 +1,4 @@
+import Three.Levels.Joint
 import Three.Levels.Budget
 import P.M77876
 import Three.Residue.Sizes
@@ -25,7 +26,7 @@ structure Scales (n b C : ℕ) (c₀ J t : ℝ) : Prop where
   w115411 : Real.log J ≤ t
   w310904 : 20 ≤ J
   w376248 : 20 ≤ b
-  w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 20 ≤ t ∧ c₀ ≤ t ^ 2
+  w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 100 ≤ t ∧ c₀ ≤ t ^ 2
   /-- A unit interpolation cost is charged with one factor of the
   coefficient. The target height carries two, yielding the gain b−5. -/
   allowance : t ^ 5 * t ^ C ≤ t ^ b * J
@@ -41,7 +42,7 @@ structure Lift {A : v746865} (d : v622112 A) (n : ℕ) where
   scales : Scales n b C c₀ J t
   ζ : ∀ P : Nat.Primes, w745122 (p := P) (A.res P) n
   ζ' : ∀ P : Nat.Primes, w745122 (p := P) (A.res P) n
-  w647818 : w556548 d b C J t (w757148 (1 / 2) (v066965 t) (t ^ b)) ζ
+  w647818 : TightLevel d b C J t (w757148 (1 / 2) (v066965 t) (t ^ b)) ζ
   w453731 : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
     w560388.w480668.w703644 (v066965 t) (w757148 (1 / 2) (v066965 t) (t ^ b)) (w682037 b t) (ζ' P) (ζ P)
 
@@ -49,7 +50,7 @@ def Lift.Λ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n) : Finset ℝ 
 
 def CanChoose : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n) (j : Fin n) (z : ℝ),
   W.t ^ 2 ≤ z → z ≤ 2 * W.J → ∃ (y : A.M.F) (w757149 : Finset ℕ) (err : Nat.Primes → ℝ),
-    (A.w152852 y ∧ w904492.w327685 y ⌊W.t ^ (W.b + 5)⌋₊) ∧ w381683 d W.c₀ W.b W.C W.J W.t (w927159 W.t W.Λ) W.ζ j z (w080701.v339805 z 0) y w757149 err
+    (A.w152852 y ∧ w904492.w327685 y ⌊W.t ^ (W.b + 5)⌋₊) ∧ JointBounds d W.c₀ W.b W.C W.J W.t (w927159 W.t W.Λ) W.ζ j z (w080701.v339805 z 0) y w757149 err
 
 def Covariance : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n),
   ((w682037 W.b W.t : ℕ) : ℝ) ^ 2 / 3 ≤ w927159 W.t W.Λ ∧ w927159 W.t W.Λ ≤ w560388.w262536 (v066965 W.t) W.Λ ∧
@@ -59,7 +60,7 @@ def Covariance : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d
 namespace Lift
 variable {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n)
 def w690414 : ℕ := ⌊W.t ^ (W.b + 5)⌋₊
-def w676101 : ℝ := 3 / √W.t
+def w676101 : ℝ := 100 / W.t
 def w513643 : ℝ := 2 * W.t ^ 2 * (W.t ^ (W.b + W.C) + 2 * W.c₀ * W.t ^ (2 * W.b + 10))
 def w302694 : ℝ := 2 * W.t ^ 2 * (3 + 2 * W.t ^ (W.b - 5))
 def w721885 : ℝ := √(2 * n) * v066965 W.t * (w682037 W.b W.t : ℝ)

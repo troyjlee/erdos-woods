@@ -35,11 +35,11 @@ def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
     Approx d B (j + 1) (z / 2 + cutoff s) ε₁ D₁ →
     Approx d B j (z - Real.log (w288375 z)) ε₂ D₂ →
     Approx d B (j + 1) z (ε₁ + ε₂ + 4 * (2 * accuracy s))
-      (D₁ + D₂ + v739766 s * Real.log (w288375 z) + toll s)
+      (D₁ + D₂ + slopeCost s * Real.log (w288375 z) + toll s)
 
 def Enlarged : Prop := ∀ j ≤ 2, ∀ z : ℝ, 10 * cutoff s ≤ z → z ≤ 2 * s.J →
     Approx d B j z ((5 * cycles s ^ j - 4) * (2 * accuracy s))
-      (v739766 s * j * z + (2 * cycles s ^ j - 1) * reserve s)
+      (slopeCost s * j * z + (2 * cycles s ^ j - 1) * reserve s)
 
 private theorem zero (hc : d.w339979 2000) (h : Window s) (z e D : ℝ)
     (he : 0 ≤ e) (hD : 0 ≤ D) : Approx d B 0 z e D := by
@@ -81,7 +81,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     have hj' : (j : ℝ) + 1 ≤ 2 := by exact_mod_cast hj
     let P : ℕ → ℝ → ℝ → Prop := fun r _ w => Approx d B (j + 1) w
       (u + r * ((5 * R ^ j - 4) * u + 4 * u))
-      (v739766 s * ((j : ℝ) + 1) * w + L + r * ((2 * R ^ j - 1) * L + L))
+      (slopeCost s * ((j : ℝ) + 1) * w + L + r * ((2 * R ^ j - 1) * L + L))
     have hE : ∀ r : ℕ, r ≤ N → u + r * ((5 * R ^ j - 4) * u + 4 * u) ≤
         (5 * R ^ (j + 1) - 4) * u := fun r hr => by
       rw [pow_succ, mul_comm _ R]
@@ -98,7 +98,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
         linarith
       · have : 0 ≤ (r : ℝ) * ((2 * R ^ j - 1) * L + L) :=
           mul_nonneg r.cast_nonneg (by nlinarith)
-        have : 0 ≤ v739766 s * ((j : ℝ) + 1) * w := mul_nonneg (by positivity) (by linarith)
+        have : 0 ≤ slopeCost s * ((j : ℝ) + 1) * w := mul_nonneg (by positivity) (by linarith)
         linarith
     have step : ∀ r < N, ∀ (α w : ℝ), 30 * cutoff s ≤ w → w ≤ 2 * s.J → 1 - r * 0 ≤ α → α ≤ 1 →
         P r α (w / 2 + cutoff s) → P (r + 1) (α - 0) w := by
@@ -123,8 +123,8 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
         (by linarith) (by linarith) (by linarith)
       have D := extend (j := j) w (u + r * ((5 * R ^ j - 4) * u + 4 * u))
         ((5 * R ^ j - 4) * u)
-        (v739766 s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + L + r * ((2 * R ^ j - 1) * L + L))
-        (v739766 s * j * (w - Real.log (w288375 w)) + (2 * R ^ j - 1) * L)
+        (slopeCost s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + L + r * ((2 * R ^ j - 1) * L + L))
+        (slopeCost s * j * (w - Real.log (w288375 w)) + (2 * R ^ j - 1) * L)
         (by omega) h₁ h₂ (by linarith) (by linarith) (by linarith) a₂ H H₂
       refine w181769.w603088 D (le_of_eq (by push_cast; ring)) ?_
       have weight := mul_le_mul_of_nonneg_left

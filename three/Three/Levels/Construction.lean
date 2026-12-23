@@ -21,7 +21,7 @@ variable {A : v746865} {d : v622112 A} {J t : ℝ}
 the lift from that required by residue approximation. -/
 theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     (hs : Scales n b C c₀ J t)
-    (hr : w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 b C J t)
+    (hr : w181769.TightResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 b C J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(n:ℝ)*𝔖.card ≤ t^3) :
     ∃ S : w403962.w361980 d n, Budget S b J t ∧ S.sizes = 𝔖 ∧ S.w888671 = c₀ := by
@@ -32,7 +32,7 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     linarith
   have range := (pow_le_pow_right₀ (show 1 ≤ t by linarith)
     (show b ≤ 2*b+18 by omega)).trans hs.w845750
-  obtain ⟨ζ,ζ',hζ,hζ'⟩ := w381021 (θ:=1/2) le_rfl (by norm_num)
+  obtain ⟨ζ,ζ',hζ,hζ'⟩ := selectTight (θ:=1/2) le_rfl (by norm_num)
     (by linarith only [hs.w376248]) (by linarith) small range (by linarith only [hs.w310904]) hr
   obtain ⟨S,num,sizes,hc₀,-⟩ := supply (w403962.w017515 w403962.w071703)
     (simultaneous choose) (accuracy w403962.w829716) counted covariance

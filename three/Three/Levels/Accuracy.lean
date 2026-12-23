@@ -54,7 +54,7 @@ theorem accuracy : AccuracyStep := by
     rw [e]
     exact sub_le_sub_left (add_le_add le_rfl w157548) _
   · intro k s hk hs0 hs
-    have ht : 11 * (n : ℝ) + 20 ≤ W.t := hB.w959163.2.1
+    have ht : 11 * (n : ℝ) + 20 ≤ W.t := by linarith only [hB.w959163.2.1]
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     have w579674 : (20 : ℝ) ≤ W.t := by linarith
     have w400511 : W.t ^ 7 ≤ W.J :=

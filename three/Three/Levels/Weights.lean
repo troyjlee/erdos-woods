@@ -60,7 +60,7 @@ theorem small_error {s : ℝ} (hs : s ≤ 106) :
   exact h.price_bound
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
-    (1 + 3 / √t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (34/20:ℝ) := by
+    (1 + 100 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (34/20:ℝ) := by
   have ht := h.ht.pos
   have ht₁ := h.ht.one
   have hJ := h.ht.Jpos
@@ -70,8 +70,8 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
   have hX : 0 ≤ X := by unfold X; positivity
   have hw : L^2 * t^3 ≤ J ^ (14/20:ℝ) := h.lam2
   have t2 : 4000 ≤ t^2 := h.huge.trans (le_self_pow₀ h.ht.one (by decide))
-  have hs : 3 ≤ √t := Real.le_sqrt_of_sq_le (by linarith only [h.huge])
-  have he : 1 + 3 / √t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
+  have hs : 100 ≤ t := by linarith only [h.huge]
+  have he : 1 + 100 / t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
   have hh : (1+s) * X / t^2 ≤ 107 * X := by
     rw [div_le_iff₀ (by positivity),mul_right_comm (107:ℝ)]
     exact mul_le_mul_of_nonneg_right (by linarith only [hsum,t2]) hX
@@ -87,31 +87,30 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
     _ = J^(34/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
-    (1 + 3 / √t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^9 := by
+    (1 + 100 / t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^9 := by
   have ht := h.ht.pos
   have hq := h.q100
-  have hsq : 1024 * (Q:ℝ)^9 ≤ √t := by
-    apply Real.le_sqrt_of_sq_le
-    rw [mul_pow,← pow_mul]
-    norm_num
-    exact h.precision
-  have hpow : 1024 * (Q:ℝ)^9 ≤ t^2 :=
-    hsq.trans (Real.sqrt_le_iff.mpr ⟨sq_nonneg _, by rw [← pow_mul];exact le_self_pow₀ h.ht.one (by decide)⟩)
-  have h₁ : 3 / √t * M ≤ 636 * X / (1024 * (Q:ℝ)^9) := by
+  have hsq : 65536 * (Q:ℝ)^9 ≤ t := by
+    have charge : (65536:ℝ) ≤ Q := by exact_mod_cast hlarge
+    exact (mul_le_mul_of_nonneg_right charge (by positivity : (0:ℝ) ≤ (Q:ℝ)^9)).trans
+      (by rw [← pow_succ']; exact h.qpow (by decide))
+  have hpow : 65536 * (Q:ℝ)^9 ≤ t^2 :=
+    hsq.trans (le_self_pow₀ h.ht.one (by decide))
+  have h₁ : 100 / t * M ≤ 21200 * X / (65536 * (Q:ℝ)^9) := by
     calc
-      _ ≤ 3 / (1024 * (Q:ℝ)^9) * (212*X) :=
+      _ ≤ 100 / (65536 * (Q:ℝ)^9) * (212*X) :=
         (mul_le_mul_of_nonneg_left hM (by positivity)).trans
           (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
       _ = _ := by ring
-  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (1024 * (Q:ℝ)^9) :=
+  have h₂ : (1+s) * X / t^2 ≤ 107 * X / (65536 * (Q:ℝ)^9) :=
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith only [hs] : 1+s ≤ 107) hX) (sq_nonneg _)).trans
       (div_le_div_of_nonneg_left (by positivity) (by positivity) hpow)
-  have hc : (743:ℝ) ≤ 1024 := by norm_num
-  have h₃ : 743 * X / (1024 * (Q:ℝ)^9) ≤ X / (Q:ℝ)^9 := by
+  have hc : (21307:ℝ) ≤ 65536 := by norm_num
+  have h₃ : 21307 * X / (65536 * (Q:ℝ)^9) ≤ X / (Q:ℝ)^9 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     calc
-      _ ≤ 1024 * X * (Q:ℝ)^9 := by gcongr
+      _ ≤ 65536 * X * (Q:ℝ)^9 := by gcongr
       _ = _ := by ring
   rw [add_mul, one_mul, add_assoc]
   apply add_le_add le_rfl

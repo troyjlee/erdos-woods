@@ -3,7 +3,7 @@ import P.M75696
 import P.M46390
 import P.M40305
 import P.M22820
-import P.M75567
+import Three.Residue.Quadratic
 
 /-!
 # Height comparison for one extension
@@ -36,13 +36,13 @@ theorem grid {j Q : ℕ}
     (he₁ : ε₁ ≤ w485201 s 5) (he₂ : ε₂ ≤ w485201 s 5) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ h, IsRat d h (factor s * (32 * v594492 s))
-        (factor s * (D₁ + D₂ + v739766 s * Real.log Q + overhead s)) ∧
+        (factor s * (D₁ + D₂ + slopeCost s * Real.log Q + overhead s)) ∧
       w953472 (ε₁ + ε₂ + 3 * s.w109547 1) fun p => dist (A.w420401 p.1 h)
         ((𝒮 p).v133105 (w512847 p.1 (v272779 _) (fun v => v467792 v • U.x p v) Q)) ≤
           v333875 (v594492 s) * (lo (v066965 s) s.lam * (ε₁ + ε₂) + 14) := by
   have lines : w850933 := v094498
   have w316019 : w937330 := w144272 w108575 w775235
-  have w898510 : w336028 := w621397
+  have w898510 : QuadraticLoss := quadraticLoss
   have ht := win.big
   have hl : v594492 s ^ 20 ≤ s.lam := win.room (by decide)
   have t1 := win.one
@@ -134,18 +134,18 @@ theorem grid {j Q : ℕ}
     have := w657519 w152520 (show r ≤ w771743 (v066965 s) s.lam j + lo (v066965 s) s.lam * (ε₁ + ε₂) + 5 by linarith)
     linarith
   have w721472 : 0 ≤ v489123 (v066965 s) := by linarith [hw.w622578, hw.pos]
-  have w784412 : (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam * v739766 s =
-      v333875 (v594492 s) * ((1 + 3 / √(v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
-    rw [w439130.w181769.v739766]
+  have w784412 : (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam * slopeCost s =
+      v333875 (v594492 s) * ((1 + 100 / (v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
+    rw [slopeCost]
     ring
-  have hfac : w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048) ≤ v333875 (v594492 s) * lo (v066965 s) s.lam * v739766 s := by
+  have hfac : w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048) ≤ v333875 (v594492 s) * lo (v066965 s) s.lam * slopeCost s := by
     rw [w784412]
     refine w965740 dist_nonneg hT (by have := mul_nonneg w971163 hε0; linarith) hX hdiff w728137 (by positivity)
   have w119461 := mul_le_mul_of_nonneg_left hfac (Real.log_natCast_nonneg Q)
   refine ⟨h₀.w219048, w775088.mono ?_ (hhf.trans ?_), ?_⟩
   · exact win.normalized_range R hR
   · change _ ≤ factor s * _
-    change _ ≤ Real.log Q * (factor s * v739766 s) at w119461
+    change _ ≤ Real.log Q * (factor s * slopeCost s) at w119461
     rw [←mul_assoc] at hDz
     change _ ≤ factor s * (D₁ + D₂ + narrow s) at hDz
     linarith only [hDz,w119461,mul_le_mul_of_nonneg_left (Window.charge_grid (s:=s)) win.factor_pos.le]

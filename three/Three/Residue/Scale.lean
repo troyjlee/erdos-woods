@@ -16,6 +16,9 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
+def slopeCost [v080436] (s : Sc) : ℝ :=
+  (1 + 100 / (v594492 s)) * lo (v066965 s) s.lam * v489123 (v066965 s)
+
 structure Window [v080436] (s : Sc) : Prop where
   size : Harp s.J (v594492 s)
   lower : v594492 s ^ 51 / 2 ≤ s.lam
@@ -149,14 +152,14 @@ theorem eta : 0 < v066965 s ∧ v066965 s < 1/4 := by
 theorem window : v645675.w875043 (v066965 s) s.lam :=
   v645675.w247121 h.eta.1 h.eta.2 h.positive.le
 
-theorem cost : 0 ≤ v739766 s ∧ v739766 s ≤ s.lam := by
+theorem cost : 0 ≤ slopeCost s ∧ slopeCost s ≤ s.lam := by
   have u := h.window
   have p := h.positive
-  have h₁ : 1 ≤ √(v594492 s) := Real.one_le_sqrt.2 h.one
-  have h₂ : 3 / √(v594492 s) ≤ 3 := div_le_self (by norm_num) h₁
+  have h₁ := h.pos
+  have h₂ : 100 / (v594492 s) ≤ 3 := by rw [div_le_iff₀ h₁];linarith only [h.big]
   have h₃ : 0 ≤ lo (v066965 s) s.lam := by linarith only [u.w406919,h.positive]
   have h₄ : 0 ≤ v489123 (v066965 s) := by linarith only [u.w622578,u.pos]
-  unfold v739766
+  unfold slopeCost
   refine ⟨by positivity, ?_⟩
   calc
     _ ≤ (1 + 3) * s.lam * (1 / 4) := by

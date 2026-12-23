@@ -47,6 +47,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Harp J t
   hQ : 100 ≤ Q
-  prec : 1152921504606846976 * (Q : ℝ)^54 ≤ t^3
+  prec : 54872 * (Q : ℝ)^54 ≤ t^3
 
 end ErdosWoods.Three.Levels

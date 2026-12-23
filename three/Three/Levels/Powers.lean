@@ -4,7 +4,7 @@ import Three.Levels.Frame
 # Power comparisons for the arithmetic construction
 
 In place of requiring Q^200 ≤ t, use the precision inequality
-2^60 Q^54 ≤ t^3. In particular the number Q^122 of nodes is at most
+54872 Q^54 ≤ t^3. In particular the number Q^122 of nodes is at most
 t^7. All logarithmic comparisons use log J ≤ t.
 -/
 
@@ -27,19 +27,19 @@ theorem huge : 4000 ≤ t := le_trans (by norm_num) h.ht.huge
 theorem height : 4000 ≤ J := h.huge.trans h.ht.tJ
 theorem q100 : (100:ℝ) ≤ Q := by exact_mod_cast h.hQ
 theorem q1 : (1:ℝ) ≤ Q := by linarith only [h.q100]
-theorem precision : 1048576 * (Q:ℝ)^18 ≤ t := by
+theorem precision : 38 * (Q:ℝ)^18 ≤ t := by
   apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
   rw [mul_pow, ← pow_mul]
   norm_num
   exact h.prec
 
 theorem price_bound : 512 * (Q:ℝ)^54 ≤ t^3 :=
-  (mul_le_mul_of_nonneg_right (by norm_num : (512:ℝ) ≤ 1152921504606846976)
+  (mul_le_mul_of_nonneg_right (by norm_num : (512:ℝ) ≤ 54872)
     (by positivity : (0:ℝ) ≤ (Q:ℝ)^54)).trans h.prec
 
 theorem qpow {r : ℕ} (hr : r ≤ 18) : (Q:ℝ)^r ≤ t :=
   (pow_le_pow_right₀ h.q1 hr).trans ((le_mul_of_one_le_left (by positivity)
-    (by norm_num : (1:ℝ) ≤ 1048576)).trans h.precision)
+    (by norm_num : (1:ℝ) ≤ 38)).trans h.precision)
 
 theorem nodes : (Q:ℝ)^122 ≤ t^7 :=
   calc (Q:ℝ)^122 ≤ (Q:ℝ)^(18*7) := pow_le_pow_right₀ h.q1 (by decide)

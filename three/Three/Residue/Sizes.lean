@@ -1,4 +1,4 @@
-import P.M40786
+import Three.Residue.HeightLaw
 
 /-!
 # Fixed scales for length-two residue approximation
@@ -7,7 +7,7 @@ The reference specialization C = 1141 is the numerical hypothesis in §9 of just
 *An explicit height threshold for the three-term Erdős–Woods problem*,
 Hexagon 2612.05329v1. We keep Project 11's residue approximation
 conclusion (`w370106`) including its choice of good prime sets.
-Only the powers in the input and the two height allowances change.
+Here the relative height loss falls from 3/√t to 100/t.
 -/
 
 set_option autoImplicit false
@@ -37,7 +37,7 @@ abbrev Compact := SizesAt 971
 
 /-- The length-two specialization of the approximation statement. -/
 abbrev ResultLevel {A : v746865} (d : v622112 A) (b C : ℕ) (J t : ℝ) : Prop :=
-  w181769.w370106 d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
+  w181769.TightResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
 
 abbrev ResultAt {A : v746865} (d : v622112 A) := ResultLevel d 190
 

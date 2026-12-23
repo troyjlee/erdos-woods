@@ -73,7 +73,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
       have nonneg : 0 ≤ reserve s := mul_nonneg (by norm_num) a.narrow_pos.le
       have raw : 2 * cycles s ^ (j.val+1) * reserve s ≤ t ^ (3*b+48) := a.height_raw hj (hΛ l l.2).2
       exact le_trans (by linarith only [nonneg,raw]) (pow_le_pow_right₀ h.one hC)
-    simp only [v739766,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢
+    simp only [slopeCost,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢
     exact add_le_add (le_of_eq (by ring)) bound
   · intro p h₁ h₂ hp E I hE hI hI' hpr
     have hdep : DependsOn (fun ω => E ω ≠ w398963 _ L ω) (I : Set v642603) :=

@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{817{,}224}.$$
+$$\ln N < 2^{814{,}937}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{817{,}224}) < 2^{2^{817{,}225}}.$$
+$$N < \exp(2^{814{,}937}) < 2^{2^{814{,}938}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $817{,}224$ is a refinement developed in this Lean project.
+The exponent $814{,}937$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -44,18 +44,18 @@ The common argument factors $N^3-N$ into [three factors](Three/Blocks/Binary.lea
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=1/1750000$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{999}$.
 4. A [weighted table of seven rows](Three/Blocks/BinaryParts.lean) uses nonempty subset sums of $(1,b,c)$ to group the cubic as $X_0X_1^b X_2^c$. Each row picks $(b,c)$ from $(2,4),(2,7),(2,8),(2,14),(2,15),(4,15),(4,18)$. One row gives $\ln U\ge 1.77185\ln N$. The [polynomial parametrization](Three/Bridge/Fibres.lean) uses $S=1+u_4$, $\psi=1+S^6 u_3$, $X_1=\psi(1+S^6u_1)$ and $X_2=1+S^6u_2$. Setting $Y=u_0X_1^bX_2^c$ and $X_0=u_0(Y^2-S^{110})$ enforces the main equation. Separate cofactors $Z_i=\psi\prod_{j\ne i}X_j$ share the same $\psi$. Writing $V=1+S^6u_5$ gives a polynomial $T$ with $S^6T+WV=1$. The auxiliary prime avoids $N^3-N$, so [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) has six variables with degree bounds $3,9,37,10,330,1$. [Interpolation](Three/Bridge/Interpolate.lean) allocates two elevenths of the vanishing order to each of the first five variables and one eleventh to the last. [Weighting the second coordinate](Three/Orders/Scaled.lean) by $\lceil 56p/55\rceil$ keeps [the denominator cost](Three/Simultaneous/Homogeneous.lean) at most $480673p$. This gives [a degree bound](Three/Simultaneous/GraphTerms.lean) of $1481225p$ at order $4999p$. [The threshold](Three/Threshold/Numbers.lean) allows $17e$ for interpolation. The first five variables use a quota of $566178$ times the axis degree and the last uses $1132355$. The [expression count](Three/Rule/Leaves.lean) is below $2^{282}$. The [eleven axes](Three/Ambient/Axes.lean) use [sixteen Witt coordinates](Three/Volume/Coordinates.lean). The three factors, $S$ and $Y$ each take two digits. The cofactors and $T,V,W$ each take one.
-5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}327{,}060{,}570{,}441\cdot 2^{248}$. It uses $2^{60} Q^{54}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
+5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}327{,}060{,}570{,}441\cdot 2^{248}$. It uses $54872 Q^{54}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
 
-$$(2^{60}\cdot 15{,}327{,}060{,}570{,}441^{54})^{155}\le 2^{375{,}918}.$$
+$$(54872\cdot 15{,}327{,}060{,}570{,}441^{54})^{155}\le 2^{369{,}057}.$$
 
-Since $375{,}918+248\cdot 54\cdot 155=3\cdot 817{,}226$, it suffices to have $J\ge 2^{817{,}226}$. The factor $7>4$ gives the stated exponent $817{,}224$ for $\ln N$. The radical inequality then rules out a match.
+Since $369{,}057+248\cdot 54\cdot 155=3\cdot 814{,}939$, it suffices to have $J\ge 2^{814{,}939}$. The factor $7>4$ gives the stated exponent $814{,}937$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 
 The [readable edition by Andrew V. Sutherland](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups) helps locate the corresponding arguments. This build uses the original module names. It applies explicitly checked edits to twenty-five modules in an isolated copy of the original Lean sources. The input checkout is untouched. The exact replacements and the individual input hashes are in `profile_sources.py`.
 
 * The comparison in `P.M14276`, `P.M20073` and `P.M88351` uses a band of radius $\Lambda/(6Q^{24})$. A bound of $22$ labels gives total weight at most $44$ and displacement at most $\Lambda/(15 Q^{36})$. The concentration and density terms cost at most $1/(3Q^{24})$ and $2/(3Q^{24})$, respectively.
-* [The initial row](Three/Levels/Initial.lean) has two bounds. For mass up to $106Q^{26}$ the [distance error](Three/Levels/Weights.lean) is at most $\Lambda/Q^{28}$. For mass at most $106$ the error is at most $\Lambda/Q^{54}$, with height error $\Lambda^2 J/Q^9$. [The label count](Three/WeightsLift/Bounds.lean) also bounds the number of columns by $Q^{14}/4$. The initial lift and the row estimates share the requirement $2^{60} Q^{54}\le t^3$. Its cube root gives $2^{20}Q^{18}\le t$ and hence $1024Q^9\le\sqrt{t}$.
+* [The initial row](Three/Levels/Initial.lean) has two bounds. For mass up to $106Q^{26}$ the [distance error](Three/Levels/Weights.lean) is at most $\Lambda/Q^{28}$. For mass at most $106$ the error is at most $\Lambda/Q^{54}$, with height error $\Lambda^2 J/Q^9$. [The label count](Three/WeightsLift/Bounds.lean) also bounds the number of columns by $Q^{14}/4$. The initial lift and the row estimates share the requirement $54872 Q^{54}\le t^3$. The [quadratic estimate](Three/Residue/Quadratic.lean) uses $u=1/\sqrt t$ and bounds the largest quadratic contribution by $72u^2$ times the main term. This gives a [relative height loss](Three/Residue/HeightLaw.lean) of $100/t$ in place of $3/\sqrt t$. The [row calculation](Three/Levels/Weights.lean) now needs $65536Q^9\le t$. Taking cube roots gives $38Q^{18}\le t$, enough for this and for [the displacement bound](Three/Cutoff/Solution.lean) since $38^2\ge 1408$.
 * `P.M44105`, `P.M54083` and `P.M04019` use this precision for positive translations, prime powers and negative translations. `P.M97351` records the bounds and the label count. [The construction](Three/Cutoff/Ideal.lean) supplies the required representatives. `P.M70656`, `P.M98575` and `P.M99090` use the small rows.
 * `P.M17789`, `P.M38777`, `P.M21430`, `P.M61457` and `P.M79862` propagate the distance bounds through the prime selection argument. `P.M92248`, `P.M98938`, `P.M39455` and `P.M24522` pass the label count through the construction.
 * Write $L=16\cdot19(1+\lfloor\log_2 Q\rfloor)$. For $Q\ge 2^{40}$, Lean proves $64L^2\le Q$. The norm estimate in `P.M60317` and `P.M38777` uses $n\le 2$ and at most $22$ labels to bound the Lipschitz constant by $Q^7\Lambda J/L$. This absorbs the logarithmic loss in `P.M19756`. The proofs in `P.M72146`, `P.M86149`, `P.M11911` and `P.M40186` use local error $Q^{-24}$, and [the fractional estimate](Three/MeanScale/Evaluation.lean) gives radius $2/(Q^{11}\sqrt{Q})$ for a row of weight at most $Q$.

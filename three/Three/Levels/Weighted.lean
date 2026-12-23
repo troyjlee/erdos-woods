@@ -114,7 +114,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3) :
     ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 60⌋₊ ∧ (expanded S J).w623600 y ∧
-      d.D y ≤ (1 + 3 / √t) * ∑ α,
+      d.D y ≤ (1 + 100 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
             (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ^ 2 ∧
       w660772 S Z a y (S.lam * (4 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
@@ -171,10 +171,10 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   obtain ⟨y, w674138, w361177, hD, w188411⟩ := w458137 (expanded S J) Z z (max π 0)
     (J ^ (-1 / 3 : ℝ)) a _
     (fun α => ⟨(hz α).1, (hz α).2.1, (hz α).2.2.trans (le_max_left _ _)⟩) hr w907243 (w094685.trans w216166)
-  have hsq : 3 ≤ √t := Real.le_sqrt_of_sq_le (by nlinarith)
+  have hsq : 100 ≤ t := le_trans (by norm_num) ht.huge
   have hbound : w340560 (expanded S J) z a ≤
-      (1 + 3 / √t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + (1+w) * (L ^ 2 * J) / t ^ 2 := by
-    rw [w603958, show (expanded S J).w355152 = 3 / √t from hN.w355152, add_assoc]
+      (1 + 100 / t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + (1+w) * (L ^ 2 * J) / t ^ 2 := by
+    rw [w603958, show (expanded S J).w355152 = 100 / t from hN.w355152, add_assoc]
     refine add_le_add le_rfl ?_
     exact row_fee w579674 ((w064040 (by decide : 20 ≤ 51)).trans w831488) w632629.le hN.w192396.2 ha0
       (Nat.cast_nonneg _) hK hN.w888671 w037866
