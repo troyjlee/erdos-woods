@@ -86,7 +86,7 @@ theorem site_bound (a : Data N) (j : Box) (i : Axis) :
     |(smallSite a j i:ℝ)| ≤ 4*edge^111 := by
   have h (u : Fin 10) : |(sample j u:ℝ)| ≤ edge := by
     rw [sample,Int.cast_natCast,abs_of_nonneg (by positivity),edge]
-    exact_mod_cast (j u).isLt.le
+    exact_mod_cast (j u).isLt.le.trans (Nat.add_le_add_right (edge_le u) 1)
   rw [smallSite,identify_graph]
   change |Int.castRingHom ℝ (assemble _ _ _ _ _ _ _)| ≤ _
   rw [assemble_map]

@@ -23,7 +23,7 @@ open Blocks (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
-def scale : ℕ := 2^600
+def scale : ℕ := 2^505
 
 abbrev Closed (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
 
@@ -43,7 +43,8 @@ theorem grid_upper (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     UpperTest p L (25*e) (tests (nodes p K (graph (weight a.row)))).deg
       (tests (nodes p K (graph (weight a.row)))).grid (atPoint (lift p K (special a q t))) := by
   obtain ⟨z,hz⟩ := exists_lift (K:=K) a hq hn ht
-  exact grid_test _ (graph_degree (Blocks.valid a.row).2.2) (grid_small.trans hp) hl z hz
+  exact grid_test _ (graph_slices a.row)
+    ((grid_small.trans_le (by decide +kernel : 2^60 ≤ scale)).trans hp) hl z hz
 
 theorem exclude (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     (hl : scale ≤ L) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t)

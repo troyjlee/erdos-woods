@@ -48,12 +48,12 @@ theorem mem_nodes (v : Label) :
   · exact .inl (congrArg Label.node h)
   exact .inr ⟨j,h,rfl⟩
 
-theorem box_card : Fintype.card Box = (G₀+1)^10 := by
-  rw [Fintype.card_fun,Fintype.card_fin,Fintype.card_fin]
+theorem box_card : Fintype.card Box = nodeCount := by
+  simp only [Box,Fintype.card_pi,Fintype.card_fin,nodeCount]
 
-theorem box_small : (G₀+1)^10 < 2^590 := by decide +kernel
+theorem box_small : nodeCount < 2^497 := by decide +kernel
 
-theorem others_length : others.length + 1 = (G₀+1)^10 := by
+theorem others_length : others.length + 1 = nodeCount := by
   rw [others,List.length_map,Finset.length_toList,
     Finset.card_erase_of_mem (Finset.mem_univ first),Finset.card_univ,box_card]
   exact Nat.sub_add_cancel (by decide +kernel)

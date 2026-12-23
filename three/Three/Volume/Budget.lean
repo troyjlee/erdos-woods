@@ -53,7 +53,7 @@ structure Inputs (s : Scale) (F : ℝ) (m : ℕ) : Prop where
 
 theorem box_inputs {s : Scale} {A d v : ℝ} {D u : ℕ}
     (hu : 35*A^2/4 ≤ u*Real.log 2) (hD : 0 < D) (hd : d = 1/D) (hv : box A d/4 ≤ v)
-    (hn' : 1 ≤ 2^600*s.base.N)
+    (hn' : 1 ≤ 2^505*s.base.N)
     (hm : 2^1201 ≤ size u D)
     (good : ∀ σ : ℝ, size u D ≤ σ → ∃ P, Good depth s e σ v P) :
     Inputs s (factor u D) (size u D) := by

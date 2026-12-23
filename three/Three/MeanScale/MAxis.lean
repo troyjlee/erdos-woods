@@ -1,7 +1,7 @@
 import Three.MeanScale.MCriterion
 import Three.Refine.WideInputs
 
-/-! # The reduced cutoff with two independently chosen widths -/
+/-! # The reduced cutoff with separate interpolation along each axis -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -18,11 +18,11 @@ open Arithmetic (Bounded adjusted initial)
 open Charts (graph)
 open Rule (capacity table start)
 
-namespace Broad
+namespace PerAxis
 open Refine.Wide
 
-def z : ℕ := 2^300
-def R : ℕ := 1 * 2^600
+def z : ℕ := 117957 * 2^265
+def R : ℕ := 13913853849 * 2^530
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -39,10 +39,10 @@ theorem geometry : Geometry s F m R := by
   exact MeanScale.price (W:=54) (V:=Volume.factor 502 D) (by decide)
     (by decide +kernel : 0 < z) Refine.Wide.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^12661406) := by
-  exact height (r:=1) (l:=600) (C:=736) (H:=12661408) (j:=6624) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^11895436) := by
+  exact height (r:=13913853849) (l:=530) (C:=736) (H:=11895438) (j:=2139434) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate
-end Broad
+end PerAxis
 end ErdosWoods.Three.MeanScale

@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 # Constants for the three-order test
 
 These bounds apply already at L ≥ 2^32. The comparison hypotheses in
-the preprint use a larger lower bound of 2^600.
+the preprint use 2^600. The coordinate grid here permits 2^505.
 -/
 
 set_option autoImplicit false
@@ -18,7 +18,7 @@ variable {L r d : ℝ} {p j n : ℕ}
 def e : ℝ := 1/4194304
 def price : ℝ := 499/412000 - 43*e
 def gamma : ℝ := 48520 * (100001/38500000) / 412000 + 3*e
-def allowance : ℝ := 1/(2:ℝ)^600
+def allowance : ℝ := 1/(2:ℝ)^505
 def power (L : ℝ) := ⌊L/412000⌋₊
 
 theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
@@ -57,18 +57,18 @@ theorem charge_nonneg (low : 179963/700000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
 theorem room : 4*allowance < 6*e := by
-  have u : (2:ℝ)^32 ≤ 2^600 := by
+  have u : (2:ℝ)^32 ≤ 2^505 := by
     apply pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
     decide
   have v := one_div_le_one_div_of_le (by positivity : (0:ℝ) < 2^32) u
   unfold allowance e
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left v (by norm_num : (0:ℝ) ≤ 4)) (by norm_num)
 
-theorem scale_ok (h : (2:ℝ)^600 ≤ L) : 4294967296 ≤ L := by
+theorem scale_ok (h : (2:ℝ)^505 ≤ L) : 4294967296 ≤ L := by
   apply le_trans _ h
   calc
     _ = (2:ℝ)^32 := by norm_num
-    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 32 ≤ 600)
+    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 32 ≤ 505)
 
 theorem power_le (big : 4294967296 ≤ L) : (power L:ℝ) ≤ L/412000 :=
   Nat.floor_le (by linarith only [big])

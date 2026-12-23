@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{12{,}661{,}406}.$$
+$$\ln N < 2^{11{,}895{,}436}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{12{,}661{,}406}) < 2^{2^{12{,}661{,}407}}.$$
+$$N < \exp(2^{11{,}895{,}436}) < 2^{2^{11{,}895{,}437}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $12{,}661{,}406$ is a refinement developed in this Lean project.
+The exponent $11{,}895{,}436$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -43,11 +43,12 @@ The common argument factors $N^3-N$ into [six blocks](Three/Blocks/Parts.lean) a
 1. [Three shears](Three/Residue/Shear.lean) send $(D,F)$ to $(F,-D)$. Projection gives a linear estimate for the distance between two rules. With [the two levels](Three/Levels/Construction.lean) this allows the choice $J=t^{736}$ in place of $J=t^{1141}$.
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=2^{-22}$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [Independent choices of the two widths](Three/Refine/WideChosen.lean) and [the resulting volume bound](Three/Refine/WideInputs.lean) allow $Q=2^{600}$.
-4. [The final calculation](Three/MeanScale/MWide.lean) uses $512Q^{86}\le t^3$ and $J=7\ln N$. The identity
+4. [The grid](Three/Bridge/Grid.lean) uses ten degree bounds $1,3,4,6,8,14,110,3,1,1$. [Successive one-variable interpolation](Three/Bridge/Interpolate.lean) spends one tenth of the available vanishing order per coordinate. [The expression count](Three/Rule/Leaves.lean) is below $2^{505}$.
+5. [The final calculation](Three/MeanScale/MAxis.lean) takes $Q=13{,}913{,}853{,}849\cdot 2^{530}$. It uses $512 Q^{86}\le t^3$ and $J=7\ln N$. Lean checks the integer inequality
 
-$$3\cdot 12{,}661{,}408=736(9+86\cdot600)$$
+$$(512\cdot 13{,}913{,}853{,}849^{86})^{736}\le 2^{2{,}139{,}434}.$$
 
-shows that $J\ge 2^{12{,}661{,}408}$ suffices. Since $7>4$, the estimate applies whenever $\ln N\ge 2^{12{,}661{,}406}$. The radical inequality then rules out a match.
+Since $2{,}139{,}434+530\cdot 86\cdot 736=3\cdot 11{,}895{,}438$, it suffices to have $J\ge 2^{11{,}895{,}438}$. The factor $7>4$ gives the stated exponent $11{,}895{,}436$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 

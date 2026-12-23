@@ -25,20 +25,20 @@ theorem count_list (w : Label) (ws : List Label) (T : Finset Axis) (c : ℝ) :
     rw [ih,List.length_cons]
     omega
 
-theorem each_count : w756867 each = (G₀+1)^10 := by
+theorem each_count : w756867 each = nodeCount := by
   rw [each,count_list,others_length]
 
-theorem combined_count : w756867 combined = (G₀+1)^10+1 := by
+theorem combined_count : w756867 combined = nodeCount+1 := by
   change w756867 each + 1 = _
   rw [each_count]
 
-theorem main_count : w756867 main = (G₀+1)^10+3 := by
+theorem main_count : w756867 main = nodeCount+3 := by
   change w756867 combined + 1 + 1 = _
   rw [combined_count]
 
-def capacity : ℕ := (5*22+2)*(2*(G₀+1)^10+13)
+def capacity : ℕ := (5*22+2)*(2*nodeCount+13)
 
-theorem capacity_small : capacity < 2^598 := by decide +kernel
+theorem capacity_small : capacity < 2^505 := by decide +kernel
 
 theorem main_small : w756867 main ≤ scale := by
   rw [main_count]
