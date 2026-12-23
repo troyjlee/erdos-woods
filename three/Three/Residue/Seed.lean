@@ -48,7 +48,7 @@ private theorem w985891 (h : Tally d T c I u uo R ς δ B) (hc : ∀ i < 2, c'.i
 
 private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
   ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
-    Tally d T c I u uo (s.lam * pulse s ^ 2 + 4 * k) (2 * k * s.w109547 3) (2 * k / mesh s) (cap s k) ∧
+    Tally d T c I u uo (s.lam * pulse s ^ 2 + 4 * k) (2 * k * s.w109547 3) (2 * k / rim s) (cap s k) ∧
     c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * pulse s / 10) ^ 2
 end w075883
 

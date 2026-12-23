@@ -213,7 +213,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * Real.sqrt Q
       calc (t ^ 2 + 11 * t) * (Q : ℝ) ^ 60 ≤ t ^ 3 * t ^ 6 := by
             gcongr; exact h.q60
         _ = t ^ 9 := by ring
-        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 150)).trans h.ht.height
+        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 149)).trans h.ht.height
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t^2 := by

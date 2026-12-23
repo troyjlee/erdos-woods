@@ -18,8 +18,8 @@ open scoped NNReal BigOperators
 
 open Filter Topology MeasureTheory
 
-def width [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 23
-def charge [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 23 * friction s
+def width [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 22 * spread s
+def charge [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 22 * tariff s
 def fee [v080436] (s : Sc) (W : ℝ) := W * friction s
 def radius (s : Sc) : ℝ := 10 * s.w109547 6
 
@@ -60,15 +60,23 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
+theorem width_floor22 : s.lam * v594492 s ^ 22 ≤ width s :=
+  le_mul_of_one_le_right (mul_nonneg h.positive.le (pow_nonneg h.pos.le _)) h.spread_one
+
 theorem wide : s.lam ≤ width s :=
-  le_mul_of_one_le_right h.positive.le (one_le_pow₀ h.one)
+  (le_mul_of_one_le_right h.positive.le (one_le_pow₀ h.one)).trans h.width_floor22
+
+theorem width23 : width s ≤ s.lam * v594492 s ^ 23 :=
+  (mul_le_mul_of_nonneg_left h.spread_small
+    (mul_nonneg h.positive.le (pow_nonneg h.pos.le 22))).trans_eq (by ring)
 
 theorem cover : 32 * width s ≤ s.lam ^ 2 := by
-  rw [width, mul_left_comm, sq]
+  refine (mul_le_mul_of_nonneg_left h.width23 (by norm_num : (0:ℝ)≤32)).trans ?_
+  rw [mul_left_comm, sq]
   exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
 
 theorem fee_le {W : ℝ} (hi : W ≤ width s) : fee s W ≤ charge s :=
-  (mul_le_mul_of_nonneg_right hi h.friction_pos.le).trans_eq (by unfold width charge; ring)
+  (mul_le_mul_of_nonneg_right hi h.friction_pos.le).trans_eq (by unfold width charge tariff; ring)
 
 theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) * Real.log (2 * (4 * W) / s.w109547 6) ≤
     fee s W := by
@@ -84,21 +92,21 @@ theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) *
   have sJ := Real.log_le_log lp h.lJ
   have c : 64000 * Real.log s.J ≤ friction s := by
     calc
-      _ ≤ 10^140 * cycles s := by unfold cycles; linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
+      _ ≤ 10^105 * cycles s := by unfold cycles; linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
       _ ≤ _ := mul_le_mul_of_nonneg_left (le_self_pow₀ h.cycle_one (by decide)) (by norm_num)
   unfold fee
   linarith only [mul_le_mul_of_nonneg_left log wl.le, mul_le_mul_of_nonneg_left sJ wl.le,
     mul_le_mul_of_nonneg_left c wl.le]
 
-theorem charge_height : charge s ≤ s.lam * v594492 s^24 := by
+theorem charge_height : charge s ≤ s.lam * v594492 s^23 := by
   calc
-    _ ≤ s.lam * v594492 s^23 * v594492 s := mul_le_mul_of_nonneg_left h.friction_small
+    _ ≤ s.lam * v594492 s^22 * v594492 s := mul_le_mul_of_nonneg_left h.tariff_small
           (mul_nonneg h.positive.le (pow_nonneg h.pos.le _))
     _ = _ := by ring
 
 theorem charge_le : charge s ≤ s.J := by
   refine h.charge_height.trans ?_
-  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 24 ≤ 50 by decide)) h.positive.le) ?_
+  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 23 ≤ 50 by decide)) h.positive.le) ?_
   rw [←sq]
   exact h.power (by decide)
 
@@ -137,8 +145,8 @@ theorem roundedAt {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) {y z : A.M.F} {R
       (pow_le_pow_iff_left₀ dist_nonneg hδ.le two_ne_zero).1 ((loc p.1).1.trans ?_)
     rw [Sc.w109547, ←pow_mul]
     have pay : 7 * (8 * (4 * W)) ≤ s.lam ^ 2 := by
-      apply le_trans (show 7*(8*(4*W)) ≤ 7*(8*(4*width s)) by gcongr)
-      rw [width,sq,show 7 * (8 * (4 * (s.lam * v594492 s ^ 23))) =
+      apply le_trans (show 7*(8*(4*W)) ≤ 7*(8*(4*(s.lam * v594492 s ^ 23))) by gcongr;exact hi.trans h.width23)
+      rw [sq,show 7 * (8 * (4 * (s.lam * v594492 s ^ 23))) =
         s.lam * (224 * v594492 s ^ 23) by ring]
       exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
     unfold Sc.w109547 at hp

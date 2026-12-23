@@ -22,6 +22,7 @@ structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
+abbrev Minuet := SizesAt 149
 abbrev Lyric := SizesAt 150
 abbrev Jade := SizesAt 151
 abbrev Iris := SizesAt 153

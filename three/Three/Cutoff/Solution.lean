@@ -54,7 +54,7 @@ structure Solution (K : w444176 d 2) : Prop where
   pos : K.w007501
   neg : K.w291762
 
-theorem solutionSharp {C : ℕ} (hc : 150 ≤ C) (r : Residue.SizesAt C J t)
+theorem solutionSharp {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^34 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
@@ -64,7 +64,7 @@ theorem solutionSharp {C : ℕ} (hc : 150 ≤ C) (r : Residue.SizesAt C J t)
   have hn := p.valid hQ (comparison p hQ)
   exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
 
-theorem solutionAt {C : ℕ} (hc : 150 ≤ C) (r : Residue.SizesAt C J t)
+theorem solutionAt {C : ℕ} (hc : 149 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 1099511627776 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)

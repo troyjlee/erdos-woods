@@ -84,14 +84,14 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
     R ≤ 2 * s.lam * pulse s ^ 2 → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
-    Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/mesh s) (a + 129/(mesh s)^2) ∧
+    Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 129/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * pulse s ^ 2 ∧
     w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * depth s + 5 := by
   intro st hR ha hu hn i
   let e := depth s
   classical
   have w085638 : w462640 := w907149
-  have w796676 : LongStep (mesh s) := long_step hs.mesh_pos
+  have w796676 : LongStep (rim s) := long_step hs.rim_pos
   have w240261 := hs.step_size
   have w673434 : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hs.pulse_big
   have w344057 := hs.pulse_room (show 32 ≤ 50 by decide)
@@ -375,12 +375,12 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have h3 : 3 ≤ k := by exact_mod_cast (show (3 : ℝ) ≤ k by linarith only [w794563, w568345])
   have hlk : (s.w900349 : ℝ) * order s ≤ k := by rw [Sc.w900349, Real.coe_toNNReal _ w702372.le]; exact hlk'
   have w253514 : ∀ a, (v a : ℝ) ≤ s.J ^ 40 := fun a => (w087302 a).trans (pow_le_pow_right₀ w585370 (by norm_num))
-  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' (δ + 2/mesh s) (w115439 p) := fun p hq => by
+  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' (δ + 2/rim s) (w115439 p) := fun p hq => by
     simp only [w427218, hq, ↓reduceIte]
     have num := hs.numeric p
     have hinj : Function.Injective fun a => ((v a : ℕ) : ZMod (p.1 : ℕ)) := fun a b h =>
       w439130.E.w999802.w282232.w068215 (K := ZMod (p.1 : ℕ)) (p.1 : ℕ) hq.1.1 (by simpa using h)
-    exact w796676 (T.low p) c i v hs.slack num.1 num.2.1 w425939 w423175 le_rfl hmem
+    exact w796676 (T.low p) c i v hs.rim_slack num.1 num.2.1 w425939 w423175 le_rfl hmem
       ((st.fix p).mono (w114564.w945478 sub))
       (fun E hE hind => hq.2 E hE (hind.mono (fun _ _ h => h) (w114564.w945478 sub))) h3 hlk w253514 hinj
   have hnorm : w225675 y.w219048 ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * pulse s ^ 2 := by

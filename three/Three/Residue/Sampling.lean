@@ -39,13 +39,13 @@ theorem dust_one : dust s ≤ 1 := inv_le_one_of_one_le₀
 theorem charge_sample : (samples s : ℝ) * charge s ≤ credit s := by
   have lp := h.positive
   have ht := h.pos
-  have := h.friction_pos
+  have := h.tariff_pos
   unfold charge
   calc
-    _ ≤ 2 * (s.lam ^ 3) * (s.lam * v594492 s ^ 23 * friction s) := by
+    _ ≤ 2 * (s.lam ^ 3) * (s.lam * v594492 s ^ 22 * tariff s) := by
       gcongr
       exact h.qhigh
-    _ = s.lam ^ 4 * (2 * v594492 s ^ 23 * friction s) := by ring
+    _ = s.lam ^ 4 * (2 * v594492 s ^ 22 * tariff s) := by ring
     _ = credit s := rfl
 
 theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by

@@ -70,6 +70,11 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   rw [mul_pow, Real.sq_sqrt hy0]
   linarith only [fit,mul_le_mul_of_nonneg_left hy (sq_nonneg (s.lam*mesh s))]
 
+theorem Window.rim_slack (hs : Window s) : Residue.slack s.w900349 s.J (rim s) := by
+  refine le_trans ?_ hs.slack
+  gcongr
+  exact hs.rim_le
+
 theorem center_dist (𝒮 : w181769.w889322 A 2 10 s)
     (p : w353565 10 s.J) (u : A.M.F) (v : (𝒮 p).W.M.F) :
     dist (A.w420401 p.1 u.w219048) ((𝒮 p).v133105 v.w219048) ≤

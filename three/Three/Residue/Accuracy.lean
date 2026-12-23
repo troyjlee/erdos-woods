@@ -44,8 +44,8 @@ theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width
       (samples s : ℝ)^12 :=
     calc
       _ = (3*1000^12*1000^24) * (μ * R)^24 * (s.lam * v594492 s) := by ring
-      _ ≤ (3*1000^12*1000^24) * (width s)^24 * (s.lam * v594492 s) := by gcongr
-      _ = (3*1000^12*1000^24 * v594492 s ^ 553) * s.lam ^ 25 := by unfold width; ring
+      _ ≤ (3*1000^12*1000^24) * (s.lam * v594492 s ^ 23)^24 * (s.lam * v594492 s) := by gcongr ?_ * _; exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg mp.le hr) (hu.trans h.width23) 24) (by positivity)
+      _ = (3*1000^12*1000^24 * v594492 s ^ 553) * s.lam ^ 25 := by ring
       _ ≤ s.lam^11 * s.lam ^ 25 := mul_le_mul_of_nonneg_right g (by positivity)
       _ = (s.lam ^ 3)^12 := by ring
       _ ≤ (samples s : ℝ)^12 := by gcongr; exact qlow
@@ -70,12 +70,12 @@ theorem dust_bad : dust s + dust s ≤ loss s.lam := by
   linarith only [h.dust_loss (by linarith only [h.scale]) le_rfl,p]
 
 theorem high : s.lam * (32 * v594492 s) ≤ width s := by
-  unfold width
+  refine le_trans ?_ h.width_floor22
   refine mul_le_mul_of_nonneg_left ?_ h.positive.le
-  rw [show 23 = 22 + 1 by decide,pow_succ]
+  rw [show 22 = 21 + 1 by decide,pow_succ]
   exact mul_le_mul_of_nonneg_right
     ((show 32 ≤ v594492 s by linarith only [h.big]).trans
-      (le_self_pow₀ h.one (show 22 ≠ 0 by decide))) h.pos.le
+      (le_self_pow₀ h.one (show 21 ≠ 0 by decide))) h.pos.le
 
 end Window
 end ErdosWoods.Three.Residue

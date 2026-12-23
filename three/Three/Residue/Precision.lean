@@ -17,10 +17,10 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem cycle_bound : 100 * cycles s ^ 2 ≤ √(v594492 s) := by
+theorem cycle_bound : 10 * cycles s ^ 2 ≤ √(v594492 s) := by
   refine Real.le_sqrt_of_sq_le ?_
   calc
-    _ = 10 ^ 4 * cycles s ^ 4 := by ring
+    _ = 10 ^ 2 * cycles s ^ 4 := by ring
     _ ≤ 2 * 10 ^ 144 * cycles s ^ 72 := by
       have p : 1 ≤ cycles s := h.cycle_one
       gcongr <;> norm_num

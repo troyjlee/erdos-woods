@@ -57,9 +57,9 @@ theorem start_score {L a : ℝ} (hL : 10 ≤ L) (ha : 0 ≤ a) (ha' : a ≤ 1) :
   nlinarith only [h,hL,mul_le_mul_of_nonneg_right Real.log_two_gt_d9.le hl.le]
 
 theorem Window.angular [v080436] {s : Sc} (h : Window s) {k : ℝ}
-    (e : 50 * slender s ^ 2 * k ≤ 10000 * pulse s ^ 2) : 2*k / mesh s ≤ depth s := by
-  refine le_trans ?_ h.mesh_depth
-  rw [div_le_iff₀ h.mesh_pos]
+    (e : 50 * slender s ^ 2 * k ≤ 10000 * pulse s ^ 2) : 2*k / rim s ≤ depth s := by
+  rw [div_le_iff₀ h.rim_pos]
+  refine le_trans ?_ h.rim_capacity
   linarith only [h.steps_max e,sq_nonneg (mesh s)]
 
 theorem Window.initial_ledger [v080436] {A : v746865} {d : v622112 A}

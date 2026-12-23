@@ -27,14 +27,18 @@ structure Window [v080436] (s : Sc) : Prop where
 def cycles (s : Sc) := 2 * Real.log s.J + 4
 
 /-- Polylogarithmic allowance for a scalar projection. -/
-def friction (s : Sc) := 10^140 * cycles s^39
+def friction (s : Sc) := 10^105 * cycles s^53
 
-def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * (2 * v594492 s ^ 23 * friction s)
+def spread (s : Sc) := 10^20 * cycles s^8
+
+def tariff (s : Sc) := spread s * friction s
+
+def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * (2 * v594492 s ^ 22 * tariff s)
 
 /-- The terminal rows are divided by λ. After this division the small
 width 32t allows a separate allowance for projection back to the chosen
 representative. -/
-def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 43 * (10^172 * cycles s^47))
+def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 42 * (10^142 * cycles s^69))
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -75,22 +79,17 @@ theorem cycle_big : 1000 ≤ cycles s := by
   unfold cycles
   linarith only [Real.log_le_log h.pos h.size.tJ, h.size.large]
 
-theorem poly {a : ℝ} {j : ℕ} (ha : a ≤ 10^174) (hj : j ≤ 62) :
+theorem poly {a : ℝ} {j : ℕ} (ha : a ≤ 10^144) (hj : j ≤ 72) :
     a * cycles s ^ j ≤ v594492 s := by
   have hz := h.cycle_one
   refine le_trans ?_ h.size.window
   change _ ≤ 2 * 10 ^ 144 * cycles s ^ 72
-  calc
-    _ ≤ 10^174 * cycles s ^ 62 := mul_le_mul ha (pow_le_pow_right₀ hz hj)
-        (pow_nonneg (by linarith only [hz]) _) (by norm_num)
-    _ ≤ (2 * 10 ^ 144 * cycles s ^ 10) * cycles s ^ 62 := by
-      have h1 : (1000:ℝ)^10 ≤ cycles s ^ 10 := pow_le_pow_left₀ (by norm_num) h.cycle_big _
-      exact mul_le_mul_of_nonneg_right (by linarith only [h1]) (by positivity)
-    _ = _ := by ring
+  exact mul_le_mul (by linarith only [ha]) (pow_le_pow_right₀ hz hj)
+    (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem friction_floor : 10^6 ≤ friction s := by
   unfold friction
-  exact le_trans (by norm_num) (le_mul_of_one_le_right (by norm_num : (0:ℝ) ≤ 10^140)
+  exact le_trans (by norm_num) (le_mul_of_one_le_right (by norm_num : (0:ℝ) ≤ 10^105)
     (one_le_pow₀ h.cycle_one))
 
 theorem friction_one : 1 ≤ friction s := le_trans (by norm_num) h.friction_floor
@@ -99,19 +98,33 @@ theorem friction_pos : 0 < friction s := zero_lt_one.trans_le h.friction_one
 
 theorem friction_small : friction s ≤ v594492 s := h.poly (by norm_num) (by decide)
 
+theorem spread_one : 1 ≤ spread s :=
+  one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
+
+theorem spread_small : spread s ≤ v594492 s := h.poly (by norm_num) (by decide)
+
+theorem tariff_one : 1 ≤ tariff s := one_le_mul_of_one_le_of_one_le h.spread_one h.friction_one
+
+theorem tariff_pos : 0 < tariff s := zero_lt_one.trans_le h.tariff_one
+
+theorem tariff_small : tariff s ≤ v594492 s := by
+  convert h.poly (a:=10^125) (j:=61) (by norm_num) (by decide) using 1
+  unfold tariff spread friction
+  ring
+
 theorem credit_pos : 0 < credit s := by
   have := h.positive
   have := h.pos
-  have := h.friction_pos
+  have := h.tariff_pos
   unfold credit
   positivity
 
-theorem narrow_floor : s.lam ^ 3 * v594492 s ^ 43 ≤ narrow s := by
-  have a : 1 ≤ 10^172 * cycles s^47 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
+theorem narrow_floor : s.lam ^ 3 * v594492 s ^ 42 ≤ narrow s := by
+  have a : 1 ≤ 10^142 * cycles s^69 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
   exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (pow_nonneg h.pos.le _) a) (pow_nonneg h.positive.le _)
 
 theorem narrow_pos : 0 < narrow s :=
-  (mul_pos (pow_pos h.positive 3) (pow_pos h.pos 43)).trans_le h.narrow_floor
+  (mul_pos (pow_pos h.positive 3) (pow_pos h.pos 42)).trans_le h.narrow_floor
 
 theorem cube : s.lam ^ 3 ≤ s.J * v594492 s^4 := by
   obtain ⟨n,_,u,j⟩ := h.band
@@ -142,17 +155,17 @@ theorem eighth : v594492 s * s.lam^8 ≤ s.J^3 := by
     _ ≤ s.J^2 * s.J := mul_le_mul_of_nonneg_left h.parent (sq_nonneg _)
     _ = _ := by ring
 
-theorem margin : v594492 s ^ 2 * narrow s ≤ s.lam * s.J := by
+theorem margin : v594492 s ^ 3 * narrow s ≤ s.lam * s.J := by
   have ht := h.pos
   have hl := h.positive
-  have a : 10^172 * cycles s^47 ≤ v594492 s := h.poly (by norm_num) (by decide)
+  have a : 10^142 * cycles s^69 ≤ v594492 s := h.poly (by norm_num) (by decide)
   calc
-    _ = (v594492 s ^ 45 * (10^172 * cycles s^47)) * s.lam ^ 3 := by unfold narrow; ring
+    _ = (v594492 s ^ 45 * (10^142 * cycles s^69)) * s.lam ^ 3 := by unfold narrow; ring
     _ ≤ (v594492 s ^ 45 * v594492 s) * s.lam ^ 3 := by gcongr
     _ = s.lam * (s.lam^2 * v594492 s^46) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h.parent hl.le
 
-theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 2) : c * narrow s ≤ s.lam * s.J :=
+theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 3) : c * narrow s ≤ s.lam * s.J :=
   (mul_le_mul_of_nonneg_right hc h.narrow_pos.le).trans h.margin
 
 theorem narrow_bound : narrow s ≤ s.lam * s.J := by
@@ -161,7 +174,7 @@ theorem narrow_bound : narrow s ≤ s.lam * s.J := by
 theorem credit_mul {c : ℝ} (hc : c ≤ v594492 s) : c * s.lam ^ 4 ≤ credit s := by
   rw [mul_comm]
   refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg h.positive.le _)
-  refine le_trans ?_ (le_mul_of_one_le_right (by have := h.pos; positivity) h.friction_one)
+  refine le_trans ?_ (le_mul_of_one_le_right (by have := h.pos; positivity) h.tariff_one)
   exact (hc.trans (le_self_pow₀ h.one (by decide))).trans
     (le_mul_of_one_le_left (pow_nonneg h.pos.le _) (by norm_num))
 
@@ -195,19 +208,19 @@ theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
   have ht := h.pos
   have hl := h.positive
   have hJ := h.size.Jpos
-  have := h.friction_pos
-  have b : 2000 * v594492 s ^ 44 * friction s ≤ (v594492 s^46)^2 := by
+  have := h.tariff_pos
+  have b : 2000 * v594492 s ^ 43 * tariff s ≤ (v594492 s^46)^2 := by
     calc
-      _ ≤ v594492 s * v594492 s ^ 44 * v594492 s := by
+      _ ≤ v594492 s * v594492 s ^ 43 * v594492 s := by
         gcongr
         · linarith only [h.big]
-        · exact h.friction_small
+        · exact h.tariff_small
       _ ≤ _ := by
         rw [←pow_succ', ←pow_succ, ←pow_mul]
         exact pow_le_pow_right₀ h.one (by decide)
   rw [le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
   calc
-    _ = s.lam ^ 4 * (2000 * v594492 s ^ 44 * friction s) := by unfold credit; ring
+    _ = s.lam ^ 4 * (2000 * v594492 s ^ 43 * tariff s) := by unfold credit; ring
     _ ≤ s.lam ^ 4 * (v594492 s^46)^2 := by gcongr
     _ = (s.lam ^ 2 * v594492 s^46)^2 := by ring
     _ ≤ _ := pow_le_pow_left₀ (by positivity) h.parent _

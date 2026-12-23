@@ -70,7 +70,7 @@ theorem boost_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
   have r := mul_le_mul_of_nonneg_right h.boost_lower
     (mul_nonneg (pow_nonneg (zero_le_one.trans h.boost_one) k) (sq_nonneg (v594492 s)))
   have q : 1000 * (boost s ^ k * boost s) * v594492 s ^ 2 ≤ v594492 s ^ 23 :=
-    le_of_mul_le_mul_left (by unfold width at w; linarith only [w]) h.positive
+    le_of_mul_le_mul_left (by linarith only [w.trans h.width23]) h.positive
   have l : 0 ≤ (rho s : ℝ) * boost s ^ k * v594492 s ^ 2 :=
     mul_nonneg (mul_nonneg (rho s).2 (pow_nonneg (zero_le_one.trans h.boost_one) _)) (sq_nonneg _)
   linarith only [q,l,r,h.room (show 23 ≤ 50 by decide)]

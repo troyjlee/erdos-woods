@@ -98,7 +98,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 150*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 149*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -128,17 +128,19 @@ theorem tall : 2*t^67 ≤ J^(9/20:ℝ) := by
   refine le_trans (mul_le_mul_of_nonneg_right h2 (by positivity)) ?_
   refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 9)
   rw [← pow_succ', ←pow_mul]
-  exact pow_le_pow_right₀ h.ht.one (by decide)
 
 theorem capacity : (Q:ℝ)^60 * t^65 ≤ J^(19/40:ℝ) := by
   have ht := h.ht.pos
-  refine (mul_le_mul_of_nonneg_right h.q60 (show 0 ≤ t^65 by positivity)).trans ?_
-  rw [←pow_add]
-  apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
+  have bound : ((Q:ℝ)^60)^3 ≤ t^16 :=
+    (pow_le_pow_left₀ (by positivity) (le_mul_of_one_le_left
+      (by positivity) (by norm_num : (1:ℝ) ≤ 7)) 3).trans h.seven3
+  apply le_of_pow_le_pow_left₀ (by decide : (120:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-      show (19/40:ℝ)*(40:ℕ) = (↑(19:ℕ):ℝ) by norm_num, Real.rpow_natCast]
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 19)
-  rw [← pow_mul, ← pow_mul]
+      show (19/40:ℝ)*(120:ℕ) = (↑(57:ℕ):ℝ) by norm_num, Real.rpow_natCast,
+      mul_pow, show ((Q:ℝ)^60)^120 = (((Q:ℝ)^60)^3)^40 by rw [←pow_mul _ 3 40]]
+  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) bound 40) (by positivity)).trans ?_
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 57)
+  rw [← pow_mul, ← pow_mul, ← pow_add, ← pow_mul]
   exact pow_le_pow_right₀ h.ht.one (by decide)
 
 theorem pow_root {r : ℕ} (hr : r ≤ 7) : t^r ≤ J^(1/20:ℝ) :=

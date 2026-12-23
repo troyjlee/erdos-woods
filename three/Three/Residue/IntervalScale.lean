@@ -17,8 +17,8 @@ open scoped NNReal BigOperators
 
 def cutoff (s : Sc) := s.w637976 2 10
 /-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
-def pulse (s : Sc) := 10^7 * cycles s
-def accuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
+def pulse (s : Sc) := 100 * cycles s
+def accuracy [v080436] (s : Sc) := (10 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
 
@@ -58,15 +58,18 @@ theorem base :
       _ ≤ s.J ^ 10 * (s.J ^ 10) ^ 5 * s.J ^ 20 := by gcongr
       _ = s.J ^ 80 := by ring
 
-theorem pulse_big : (10:ℝ)^7 ≤ pulse s :=
-  le_mul_of_one_le_right (by norm_num) h.cycle_one
+theorem pulse_big : (10:ℝ)^7 ≤ pulse s := by
+  have a := Real.log_le_log (pow_pos h.pos 149) h.size.height
+  rw [Real.log_pow,Nat.cast_ofNat] at a
+  unfold pulse cycles
+  linarith only [a,h.size.large]
 
 theorem pulse_pos : 0 < pulse s := lt_of_lt_of_le (by norm_num) h.pulse_big
 
 theorem pulse_le : pulse s ≤ v594492 s := by
   have q := h.cycle_one
   refine le_trans ?_ h.size.window
-  change 10^7 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
+  change 100 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
   exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
 
 theorem pulse_log : Real.log s.J ≤ pulse s := by
@@ -106,22 +109,22 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+44) / 4 := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+43) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
   rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^172)*cycles s^(j+47) ≤ v594492 s :=
+  have b : (32*10^142)*cycles s^(j+69) ≤ v594492 s :=
     h.poly (by norm_num) (by omega)
   unfold reserve narrow
   calc
-    _ = ((32*10^172)*cycles s^(j+47)) * (s.lam ^ 3 * v594492 s ^ 43) := by rw [pow_add]; ring
-    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 43) := by gcongr
+    _ = ((32*10^142)*cycles s^(j+69)) * (s.lam ^ 3 * v594492 s ^ 42) := by rw [pow_add]; ring
+    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 42) := by gcongr
     _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
     2 * cycles s ^ j * reserve s ≤ s.lam * s.J := by
-  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 2 ≠ 0))
+  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 3 ≠ 0))
   convert h.coverage c using 1
   unfold reserve
   ring

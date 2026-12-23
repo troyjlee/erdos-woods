@@ -23,11 +23,11 @@ open private w439130.E.w999802.w993482 from P.M56764
 theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) :
     s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
   have pp := h.positive
-  have hs : 6000 * boost s ^ j ≤ 10^32 * cycles s ^ 8 * v594492 s ^ 20 := by
+  have hs : 6000 * boost s ^ j ≤ 10^17 * cycles s ^ 8 * v594492 s ^ 20 := by
     calc
       _ ≤ 6000 * boost s ^ 2 := by
         exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.boost_one hj) (by norm_num)
-      _ = (6000 * 16384 ^ 2 * 100 ^ 4) * cycles s ^ 8 * v594492 s ^ 20 := by
+      _ = (6000 * 16384 ^ 2 * 10 ^ 4) * cycles s ^ 8 * v594492 s ^ 20 := by
         rw [boost,accuracy,inv_inv]
         ring
       _ ≤ _ := by
@@ -36,10 +36,10 @@ theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤
           (by norm_num) (by positivity)) (by positivity)
   rw [inv_mul_le_iff₀ pp]
   calc
-    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 23 * friction s) := by unfold fund credit; ring
-    _ ≤ (10^32 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 23 * friction s) :=
-      mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.friction_pos; positivity)
-    _ = s.lam * narrow s := by unfold narrow friction; ring
+    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 22 * tariff s) := by unfold fund credit; ring
+    _ ≤ (10^17 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 22 * tariff s) :=
+      mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.tariff_pos; positivity)
+    _ = s.lam * narrow s := by unfold narrow tariff spread friction; ring
 
 set_option maxHeartbeats 1800000 in
 theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
