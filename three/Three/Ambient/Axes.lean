@@ -2,7 +2,7 @@ import Three.Ambient.Filtration
 import Mathlib.Tactic.DeriveFintype
 
 /-!
-# The polynomial ring of the 22 components of the graph
+# The polynomial ring of the 19 components of the graph
 
 The index is a coordinate and an integer strictly below its Witt
 length. This agrees with the depth convention of project 11.
@@ -16,12 +16,12 @@ open MvPolynomial Simultaneous ErdosWoods.Three.Witt
 open Blocks (Slot)
 
 inductive Axis
-  | s | y | x (i : Slot) | r | T | V | W | v
+  | s | y | x (i : Slot) | T | V | W
   deriving DecidableEq, Fintype
 
 def depth : Axis → ℕ
-  | .s | .y | .x _ | .r => 2
-  | .T | .V | .W | .v => 1
+  | .s | .y | .x _ => 2
+  | .T | .V | .W => 1
 
 theorem depth_pos (i : Axis) : 0 < depth i := by cases i <;> simp [depth]
 
@@ -73,11 +73,11 @@ def chart : Chart p (RingAt K) where
   s := point p K .s
   y := point p K .y
   X i := point p K (.x i)
-  r := point p K .r
+  r := 0
   T := lo (point p K .T)
   V := lo (point p K .V)
   W := lo (point p K .W)
-  v := lo (point p K .v)
+  v := 0
 
 theorem long (a : Axis) (h : depth a = 2) :
     PairCost (cost K (standard p)) 1 (point p K a) := by
@@ -93,8 +93,10 @@ theorem short (a : Axis) (h : depth a = 1) :
   simpa [standard,fst,h] using cost_X K (standard p) (fst a)
 
 theorem plain : (chart p K).Costs (cost K (standard p)) :=
-  ⟨long p K .s rfl,long p K .y rfl,fun i => long p K (.x i) rfl,long p K .r rfl,
-    short p K .T rfl,short p K .V rfl,short p K .W rfl,short p K .v rfl⟩
+  ⟨long p K .s rfl,long p K .y rfl,fun i => long p K (.x i) rfl,
+    ⟨by simp only [chart,map_zero];exact Size.zero_at _ _,
+      by simp only [chart,hi_zero];exact Size.zero_at _ _⟩,
+    short p K .T rfl,short p K .V rfl,short p K .W rfl,Size.zero_at _ _⟩
 
 theorem scaled_long (a : Axis) (h : depth a = 2) :
     PairCost (cost K (tau p)) (scaled a) (point p K a) := by

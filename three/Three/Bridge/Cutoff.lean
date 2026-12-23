@@ -53,8 +53,8 @@ theorem exclude (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     apply le_trans _ hl
     exact_mod_cast (show 4294967296 ≤ scale by decide +kernel)
   have large : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
-  exact exclude_at a hn big large avoid (on_nodes _) (low_s a ht) (ratio a q t)
-    (r_zero a q t) (v_zero a q t) (grid_upper a hn hq hp (by linarith only [big]) avoid ht) cmp
+  exact exclude_at a hn big large avoid (on_nodes _ (Blocks.valid a.row).1) (low_s a ht) (ratio a q t)
+    (grid_upper a hn hq hp (by linarith only [big]) avoid ht) cmp
 
 theorem estimate (fixed : Fixed) : Estimate cutoff := by
   apply estimate_of_exclusion cutoff_large

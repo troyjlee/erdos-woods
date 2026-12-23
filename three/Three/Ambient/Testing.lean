@@ -14,13 +14,29 @@ variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {a b : Point p K} {P : Ri
 
 variable {J : Type} {g : J → Point p K} {w : Slot → ℕ}
 
-def originSet : Finset Axis := {.r,.v}
+/-- The residuals r and v vanish identically on the parametrized nodes.
+A positive-order condition on their empty coordinate set forces zero. -/
+def residualOrder (R : Type) [CommRing R] : Order R where
+  ge n x := n = 0 ∨ x = 0
+  trivial _ := .inl rfl
+  zero _ := .inr rfl
+  neg := by rintro n x (h|h); exact .inl h; simp [h]
+  add := by
+    rintro n x y (h|h) (k|k)
+    · exact .inl h
+    · exact .inl h
+    · exact .inl k
+    simp [h,k]
+  mul := by
+    rintro n m x y (h|h) (k|k) <;> simp [h,k]
+  mono := by rintro n m x (h|h) hm; exact .inl (by omega); exact .inr h
+
 def flagSet : Finset Axis := {.W}
 
 def tests (g : J → Point p K) : Tests (RingAt K) where
   deg := cost K (standard p)
   grid := allOrders (fun j => translated Finset.univ (g j))
-  origin := translated originSet (0 : Point p K)
+  origin := residualOrder _
   flag := translated flagSet (0 : Point p K)
 
 theorem all_weights (p : ℕ) : onSet p Finset.univ = standard p := by
@@ -35,7 +51,8 @@ variable [CharP K p]
 
 theorem low_high (h : OnGraph w a) :
     Small (order K (standard p)) (WittVector.map (translate a) ((chart p K).diff w)) := by
-  change Small _ (WittVector.map (translate a) (eqMain w (point p K)))
+  have hx : (chart p K).diff w = eqMain w (point p K) := sub_zero _
+  rw [hx]
   rw [main_map]
   exact main_order h
 
@@ -56,18 +73,17 @@ theorem local_tests (h : ∀ j, OnGraph w (g j)) : (chart p K).Local w (tests g)
     exact repeat_order (h j)
   · rw [grid_order]
     intro j
-    change (order K (standard p)).ge p (translate (g j) (eqUnit (point p K)))
+    have hx : (chart p K).inverse = eqUnit (point p K) := sub_zero _
+    rw [hx]
     rw [unit_map]
     exact unit_order (h j)
-  · change (translated originSet (0:Point p K)).ge 1 (lo (point p K .r))
-    rw [lo_point]
-    exact local_zero K p (fst .r) (by decide)
-  · change (translated originSet (0:Point p K)).ge p (hi (point p K .r))
-    rw [hi_point p K .r rfl]
-    exact local_zero K p (snd .r rfl) (by decide)
-  · change (translated originSet (0:Point p K)).ge p (lo (point p K .v))
-    rw [lo_point]
-    exact local_zero K p (fst .v) (by decide)
+  · show (residualOrder _).ge 1 (lo (0 : WittVector p (RingAt K)))
+    rw [map_zero]
+    exact Order.zero _ _
+  · show (residualOrder _).ge p (hi (0 : WittVector p (RingAt K)))
+    rw [hi_zero]
+    exact Order.zero _ _
+  · exact Order.zero _ _
   · change (translated flagSet (0:Point p K)).ge p (lo (point p K .W))
     rw [lo_point]
     exact local_zero K p (fst .W) (by decide)
@@ -86,18 +102,13 @@ theorem exclude_at {N : ℕ} (data : Blocks.Data N) (hn : 2 ≤ N) {L : ℝ}
     (big : 4294967296 ≤ L) (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N)
     (h : ∀ j, OnGraph (Blocks.weight data.row) (g j))
     (nz : lo (a .s) ≠ 0) (ratio : lo (a .y) = lo (a .s)^55 * (N:K))
-    (r : a .r = 0) (v : a .v = 0)
     (grid : UpperTest p L (25*e) (tests g).deg (tests g).grid (atPoint a))
     (cmp : Comparison p L (density data) (tests g) (cost K (tau p))
       (translated flagSet a) (atPoint a)) : False := by
   have origin : ∀ P, (tests g).origin.ge 1 P → atPoint a P = 0 := by
     intro P t
-    apply vanishing (T:=originSet) (a:=0) t
-    intro i hi
-    simp only [originSet,Finset.mem_insert,Finset.mem_singleton] at hi
-    rcases hi with rfl|rfl
-    · rw [r,Pi.zero_apply]
-    rw [v,Pi.zero_apply]
+    have hz : P = 0 := t.resolve_left (by decide)
+    rw [hz,map_zero]
   refine Threshold.exclude (K:=K) (f:=C) data hn big hp avoid
     (plain p K) (weights p K) (cost_const _) (cost_const _) (dom p K)
     (local_tests h) ?_ ?_ grid origin (fun _ u => at_target u) cmp

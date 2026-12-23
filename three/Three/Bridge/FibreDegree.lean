@@ -20,7 +20,6 @@ private def price (w : Slot → ℕ) (i : Fin 8) : Axis → ℕ
   | .y => cost w i + active i 0
   | .T => cost (fun j => w j-1) i + active i 7
   | .V => active i 6 + active i 7
-  | .r | .v => 0
   | .W => cost (fun j => w j-1) i
 
 private theorem numeric : ∀ k i a, price (Blocks.weight k) i a ≤ axisDegree i ∧
@@ -92,12 +91,10 @@ private theorem site_cost (w : Slot → ℕ) (hw : w 0 = 1) (a : Axis) :
     change (V u).totalDegree ≤ _
     refine (totalDegree_add _ _).trans (max_le (by simp) ((totalDegree_mul _ _).trans ?_))
     exact Nat.add_le_add (s_cost z i) (degree z i _)
-  | r => rw [(vanishes w hw _).1,totalDegree_zero]; exact Nat.zero_le _
   | W =>
     change (Blocks.monomial (fun i => w i-1) (coord w u)).totalDegree ≤ _
     rw [power w hw]
     exact b_cost z i (fun j => w j - 1)
-  | v => rw [(vanishes w hw _).2,totalDegree_zero]; exact Nat.zero_le _
 
 theorem line_cost (k : Row) (a : Axis) :
     (site (Blocks.weight k) (slice z i) a).totalDegree ≤ axisDegree i :=

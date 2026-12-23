@@ -4,7 +4,7 @@ import Three.Volume.Budget
 /-!
 # Parameters for the exact Gaussian comparison
 
-The physical widths are N/σ = 1/15 and Δ/σ = 1/1385000000.
+The physical widths are N/σ = 1/15 and Δ/σ = 1/1196000000.
 The denominator D used in the final cost is slightly smaller.
 The Gaussian density estimate below will pay for that difference.
 -/
@@ -16,17 +16,17 @@ open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
 def a : ℝ := 1548/1000
-def W : ℕ := 1385000000
+def W : ℕ := 1196000000
 def apertures : ℝ × ℝ := (1/15,15/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/15,by norm_num [a],by norm_num [a]⟩,15/W,by norm_num [W]⟩
-def D : ℕ := 1330000000
-def F : ℝ := factor 121 D
-def m : ℕ := size 121 D
+def D : ℕ := 1082000000
+def F : ℝ := factor 104 D
+def m : ℕ := size 104 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
-theorem m_upper : m < 2^2140 := by decide +kernel
+theorem m_upper : m < 2^1920 := by decide +kernel
 
 theorem A_upper : s.base.A ≤ 2^394 := by
   rw [← Rule.scale_cast]
@@ -40,9 +40,9 @@ theorem N_lower : 1 ≤ 2^394*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
-theorem F_upper : F < 2^1533 := by
+theorem F_upper : F < 2^1313 := by
   unfold F
-  exact_mod_cast (show factor 121 D < 2^1533 by decide +kernel)
+  exact_mod_cast (show factor 104 D < 2^1313 by decide +kernel)
 
 theorem huge (σ : ℝ) (hσ : m ≤ σ) : 1267650600228229401496703205376 ≤ σ := by
   have h100 : (2:ℝ)^100 ≤ m := by exact_mod_cast (by decide +kernel : 2^100 ≤ m)
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def credit : ℝ := (5/4)^22 * box (2*a) (1/W)/90
+def credit : ℝ := (5/4)^19 * box (2*a) (1/W)/6
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,12 +73,12 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^22/4 ≤ (5/4)^22 * (((1:ℝ)/W)^2/8)^22/90 := by
+  have rat : (((1:ℝ)/D)^2/8)^19/4 ≤ (5/4)^19 * (((1:ℝ)/W)^2/8)^19/6 := by
     norm_num [D,W]
-  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-35*(2*a)^2/4)).le
+  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-30*(2*a)^2/4)).le
   linarith only [z]
 
-theorem gaussian_cost : 35*(2*a)^2/4 ≤ ((121:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 30*(2*a)^2/4 ≤ ((104:ℕ):ℝ)*Real.log 2 := by
   norm_num [a]
   linarith only [Real.log_two_gt_d9]
 

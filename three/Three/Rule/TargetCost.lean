@@ -30,7 +30,6 @@ theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
   | y =>
     have yy : N ≤ N*q^55 := Nat.le_mul_of_pos_right _ (pow_pos (by omega) _)
     exact ⟨N,rfl,(yy.trans (Blocks.lower_level hq N)).trans (more _)⟩
-  | r | v => exact ⟨0,by simp [num],Nat.zero_le _⟩
   | T => exact ⟨_,rfl,(a.t_fit hq hn).le.trans (more _)⟩
   | V => exact ⟨_,rfl,by rw [pow_add];exact a.v_fit hq⟩
   | W => exact ⟨_,rfl,(a.repeated_bounds hq).1.trans (more _)⟩

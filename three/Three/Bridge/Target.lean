@@ -30,14 +30,12 @@ def num (a : Data N) (q : ℕ) : Axis → ℤ
   | .T => a.tNum q
   | .V => a.vNum q
   | .W => a.U
-  | .r | .v => 0
 
 def den (a : Data N) (q : ℕ) : Axis → ℕ
   | .x i => a.exponent q i
   | .s | .V => level q N
   | .y => 55*level q N
   | .T | .W => a.mass q
-  | .r | .v => 0
 
 def special (a : Data N) (q : ℕ) (t : ℤ) (i : Axis) : ℤ :=
   num a q i * t^(den a q i)
@@ -83,13 +81,5 @@ theorem ratio (a : Data N) (q : ℕ) (t : ℤ) :
   simp only [special,num,den,one_mul,Int.cast_mul,Int.cast_pow,
     Int.cast_natCast,← pow_mul]
   rw [Nat.mul_comm 55,mul_comm]
-
-omit [CharP K p] in
-theorem r_zero (a : Data N) (q : ℕ) (t : ℤ) : lift p K (special a q t) .r = 0 := by
-  simp [lift,special,num]
-
-omit [CharP K p] in
-theorem v_zero (a : Data N) (q : ℕ) (t : ℤ) : lift p K (special a q t) .v = 0 := by
-  simp [lift,special,num]
 
 end ErdosWoods.Three.Bridge

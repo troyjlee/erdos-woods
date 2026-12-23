@@ -21,8 +21,8 @@ open Rule (capacity table start)
 namespace FibreBound
 open Refine.Normal
 
-def z : ℕ := 123250 * 2^201
-def R : ℕ := 15190562500 * 2^402
+def z : ℕ := 1 * 2^197
+def R : ℕ := 1 * 2^394
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -36,11 +36,11 @@ theorem bounded : Bounded adjusted s.base scale := by
 theorem geometry : Geometry s F m R := by
   refine ⟨inputs,bounded,δ_upper,N_upper,by decide +kernel,by decide +kernel,?_⟩
   rw [eq]
-  exact MeanScale.price (W:=15) (V:=Volume.factor 121 D) (by decide)
+  exact MeanScale.price (W:=15) (V:=Volume.factor 104 D) (by decide)
     (by decide +kernel : 0 < z) Refine.Normal.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^5374426) := by
-  exact heightTight (r:=15190562500) (l:=402) (C:=536) (H:=5374428) (j:=1255716) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^4858838) := by
+  exact heightTight (r:=1) (l:=394) (C:=536) (H:=4858840) (j:=4824) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate

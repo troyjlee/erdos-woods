@@ -53,22 +53,6 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   rw [show 30*e-3*e-2*e = 25*e by ring] at hj
   exact hj
 
-theorem upper_orig (data : Family p L a q t len) (hl : 0 < L)
-    (h : UpperTest p L e (filters p a).deg (filters p a).origin (atPoint (goal p a q t))) :
-    len source origin ≤ allowance := by
-  rw [← allowance_eq]
-  apply data.upper .goal .orig [] originSet Finset.univ (3*e) (6*e)
-    ⟨.r,by decide⟩ (Finset.subset_univ _)
-  intro F hf ho
-  have he := e_pos
-  change ev (Closed p) depth (goal p a q t) F = 0
-  refine (ev_eq (goal p a q t) F).trans ?_
-  apply h F ((Bridge.ordinary (by positivity)).mpr hf)
-  apply (vanish (0:Point p (Closed p)) originSet (by positivity)).mpr
-  have h₀ := ho .orig (by simp)
-  rw [sites,origin_point,show 6*e-3*e-2*e = e by ring] at h₀
-  exact h₀
-
 theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)
     (h : UpperTest p L e (filters p a).deg (translated flagSet (goal p a q t))
       (atPoint (goal p a q t))) :
@@ -87,6 +71,5 @@ theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)
   exact h₀
 
 #print axioms upper_each
-#print axioms upper_orig
 #print axioms upper_goal
 end ErdosWoods.Three.Rule

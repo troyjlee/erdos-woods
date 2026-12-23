@@ -21,7 +21,7 @@ def apertures : ℝ × ℝ := (1/54,54/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/54,by norm_num [a],by norm_num [a]⟩,54/W,by norm_num [W]⟩
-def D : ℕ := 4840000000
+def D : ℕ := 4970000000
 def F : ℝ := factor 502 D
 def m : ℕ := size 502 D
 
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def credit : ℝ := (5/4)^22 * box (2*a) (1/W)/125
+def credit : ℝ := (5/4)^19 * box (2*a) (1/W)/125
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,12 +73,12 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^22/4 ≤ (5/4)^22 * (((1:ℝ)/W)^2/8)^22/125 := by
+  have rat : (((1:ℝ)/D)^2/8)^19/4 ≤ (5/4)^19 * (((1:ℝ)/W)^2/8)^19/125 := by
     norm_num [D,W]
-  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-35*(2*a)^2/4)).le
+  have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-30*(2*a)^2/4)).le
   linarith only [z]
 
-theorem gaussian_cost : 35*(2*a)^2/4 ≤ ((502:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 30*(2*a)^2/4 ≤ ((502:ℕ):ℝ)*Real.log 2 := by
   norm_num [a]
   linarith only [Real.log_two_gt_d9]
 

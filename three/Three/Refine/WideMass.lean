@@ -4,7 +4,7 @@ import Three.Refine.WideFees
 # Recovering mass at the center of the box
 
 At the present scale the denominator 8 in P.M38660.w029942 can be
-replaced by 32/5. The gain 5/4 is raised to the twenty-second power.
+replaced by 32/5. The gain 5/4 is raised to the nineteenth power.
 -/
 
 set_option autoImplicit false
@@ -20,7 +20,7 @@ open Box (Labels count)
 open private w558828 w430921 w643849 from P.M38660
 
 private theorem improved {v : ℝ≥0} {A Δ σ m d i : ℝ} (hσ : 0 < σ) (hi : 1 ≤ i)
-    (w573381 : (v : ℝ) = i * σ ^ 2) (hA : A = m * σ) (hd : d = Δ / σ) (h80 : 1600 ≤ Δ)
+    (w573381 : (v : ℝ) = i * σ ^ 2) (hA : A = m * σ) (hd : d = Δ / σ) (h80 : 1200 ≤ Δ)
     (w151939 : 192 * Δ ≤ σ) :
     Real.exp (-m ^ 2 / (2 * i)) * d ^ 2 / (32 / 5 * i) ≤
       (Δ - 6) * gaussianPDFReal 0 v A * (Δ * gaussianPDFReal 0 v (2 * Δ)) := by
@@ -62,7 +62,7 @@ private theorem improved {v : ℝ≥0} {A Δ σ m d i : ℝ} (hσ : 0 < σ) (hi 
 theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
     (h : Admissible (Fintype.card Labels) 2 a e σ True apertures) :
     let P := parameters (Fintype.card Labels) 2 a e σ apertures
-    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ Box.origin P σ ∧
+    (5/4)^19 * (4 * quarter depth 2 a e apertures) ≤ Box.origin P σ ∧
       (w733344 (w957165 depth) (σ^2)).real {ω | ∃ β : Labels, P.R ≤ (ω β).2} ≤ 1/σ := by
   intro P
   obtain ⟨_,_,_,_,far⟩ := gaussian bounds Axis depth 2 a e σ P depth_le h rfl
@@ -73,7 +73,7 @@ theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
   rw [count] at hΔ large
   norm_num at hΔ large
   have hσ : 0 < σ := by linarith only [large]
-  have hd : 1600 ≤ P.Δ := by linarith only [hΔ]
+  have hd : 1200 ≤ P.Δ := by linarith only [hΔ]
   have hr : 2*P.Δ ≤ P.R := by
     change 2*P.Δ ≤ σ^2
     nlinarith only [b,c,large]
@@ -82,7 +82,7 @@ theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
   rw [w430921 P (fun _ y => P.Δ+6 ≤ y ∧ y < 2*P.Δ),w643849]
   let f := fun β : Labels => Real.exp (-(((2:ℕ):ℝ)*a)^2/(2*(β.1.2+1))) *
     radius (Fintype.card Labels) 2 a e apertures ^ 2 / (8*(β.1.2+1))
-  have price : (5/4)^22 * (4 * quarter depth 2 a e apertures) =
+  have price : (5/4)^19 * (4 * quarter depth 2 a e apertures) =
       ∏ β, (5/4) * f β := by
     rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,count]
     unfold quarter f
@@ -106,7 +106,7 @@ theorem origin_bound {σ a : ℝ} {apertures : ℝ × ℝ}
   ring_nf
 
 theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
-    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
+    (5/4)^19 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
   origin_bound (admissible σ h)
 
 end ErdosWoods.Three.Refine.Wide

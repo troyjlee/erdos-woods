@@ -25,19 +25,22 @@ structure Test (T : w673368) (w : ℕ) where
   f : w793557 T.ι T.V
   single : T.rules = [r]
   factor : r.pl = [f]
-  card : Fintype.card (G.w036615 T.dep) = 22
-  budget : 112*(2*w756867 f.P+11) ≤ w
+  card : Fintype.card (G.w036615 T.dep) = 19
+  budget : 97*(2*w756867 f.P+11) ≤ w
   price : f.g ≤ 1
   cost : r.γ ≤ 1
 
 namespace Test
 variable (a : Test T w)
 
+theorem card22 (t : Test T w) : Fintype.card (G.w036615 T.dep) ≤ 22 :=
+  t.card.le.trans (by decide)
+
 theorem mem : a.r ∈ T.rules := by simp only [a.single,List.mem_singleton]
 
 theorem fmem : a.f ∈ a.r.pl := by simp only [a.factor,List.mem_singleton]
 
-theorem width (a : Test T w) : 112 ≤ w := by have := a.budget; omega
+theorem width (a : Test T w) : 97 ≤ w := by have := a.budget; omega
 
 def src (a₀ : T.V → ℝ) : Expr T := v466245 a₀ a.r
 def target : Expr T := a.r.K T.o

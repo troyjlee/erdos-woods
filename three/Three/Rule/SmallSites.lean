@@ -84,8 +84,6 @@ private theorem bound {w : Slot → ℕ} {u : Fin 8 → ℝ} (ha : 1 ≤ A)
   | W =>
     rw [site,assemble,power w hw₀]
     linarith only [d,p35,c,ha]
-  | r => rw [(vanishes w hw₀ u).1,abs_zero]; positivity
-  | v => rw [(vanishes w hw₀ u).2,abs_zero]; positivity
 
 def edge : ℝ := 2*((G₀:ℝ)+1)^2
 

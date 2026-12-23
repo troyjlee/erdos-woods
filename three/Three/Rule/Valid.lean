@@ -16,7 +16,7 @@ open w357961.w560388.w779380 (w756867)
 variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 
 
-theorem axis_card : Fintype.card Axis = 13 := by decide +kernel
+theorem axis_card : Fintype.card Axis = 11 := by decide +kernel
 
 theorem scale_cast : (scale:ℝ) = 2^394 := by rw [scale,Nat.cast_pow,Nat.cast_ofNat]
 
@@ -52,8 +52,6 @@ theorem main_ok : main.v783589 (fun a => Valid a ∧ Small a) := by
   · intro j
     exact ⟨⟨⟨.s,Finset.mem_univ _⟩,by unfold e;norm_num,by unfold e;linarith only [scale_big]⟩,
       (show Label.node j ≠ .goal from by intro h;cases h)⟩
-  · exact ⟨⟨⟨.r,by decide⟩,by unfold e;norm_num,by unfold e;linarith only [scale_big]⟩,
-      (show Label.orig ≠ .goal from by intro h;cases h)⟩
   · exact ⟨⟨⟨.W,by decide⟩,by unfold price e;norm_num,
       by unfold price e;linarith only [scale_big]⟩,
       (show Label.orig ≠ .goal from by intro h;cases h)⟩
@@ -93,7 +91,6 @@ theorem start_ok : w522312 table start e := by
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
   · intro j;change 2*e ≤ 30*e;linarith only [e_pos]
-  · change 2*e ≤ 6*e;linarith only [e_pos]
   · change 2*e ≤ price+6*e;linarith only [price_pos,e_pos]
   trivial
 

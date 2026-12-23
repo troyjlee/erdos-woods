@@ -37,7 +37,7 @@ theorem gap {σ : ℝ} (h : m ≤ σ) :
   linarith only [huge σ h]
 
 theorem fee_all (I : Finset Labels) :
-    (∏ β, Real.exp (fee I β)) ≤ Real.exp (44/100000 + 35*(5839/100000)) := by
+    (∏ β, Real.exp (fee I β)) ≤ Real.exp (38/100000 + 30*(5839/100000)) := by
   let f := fun j => 2/100000 + surcharge j
   calc
     _ ≤ ∏ β : G.w036615 depth, Real.exp (f β.1.2) := by
@@ -51,7 +51,7 @@ theorem fee_all (I : Finset Labels) :
       norm_num [f,surcharge]
 
 theorem fee_prefix (I : Finset Labels) (hI : upperOnly I) :
-    (∏ β, Real.exp (fee I β)) ≤ Real.exp (44/100000 + (I.card:ℝ)*(5839/100000)) := by
+    (∏ β, Real.exp (fee I β)) ≤ Real.exp (38/100000 + (I.card:ℝ)*(5839/100000)) := by
   have eq : ∀ β, fee I β = 2/100000 + if β ∈ I then 5839/100000 else 0 := by
     intro β
     by_cases hβ : β ∈ I

@@ -15,13 +15,13 @@ variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {a b : Point p K} {P : Ri
 variable {R S : Type} [CommRing R] [CommRing S] {w : Slot → ℕ}
 
 def eqMain (w : Slot → ℕ) (x : Point p R) :=
-  norm (x .s) (x .y) - Q w (fun i => x (.x i)) - x .r
+  norm (x .s) (x .y) - Q w (fun i => x (.x i))
 
 def eqRepeat (w : Slot → ℕ) (x : Point p R) :=
   repeatPart w (fun i => x (.x i))^p - lo (x .W)
 
 def eqUnit (x : Point p R) :=
-  lo (x .s)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1 - lo (x .v)
+  lo (x .s)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
 
 structure OnGraph (w : Slot → ℕ) (x : Point p R) : Prop where
   main : eqMain w x = 0
@@ -53,12 +53,11 @@ variable [CharP K p]
 theorem main_order (h : OnGraph w a) : Small (order K (standard p)) (eqMain w (shifted a)) := by
   have u := shifted_long a .y rfl
   have t := shifted_long a .s rfl
-  have v := shifted_long a .r rfl
   have m : Close (order K (standard p)) (Q w (fun i => shifted a (.x i)))
       (Q w (fun i => base a (.x i))) :=
     Close.prod fun i _ => (shifted_long a (.x i) rfl).pow (w i)
   have d : Close (order K (standard p)) (eqMain w (shifted a)) (eqMain w (base a)) :=
-    (((u.pow 3).sub (u.mul (t.pow 110))).sub m).sub v
+    ((u.pow 3).sub (u.mul (t.pow 110))).sub m
   rwa [Close,(constant h).main,sub_zero] at d
 
 theorem frob_diff {O : Order R} [CharP R p] {x y : WittVector p R} (h : Close O x y) :
@@ -87,7 +86,7 @@ theorem unit_order (h : OnGraph w a) :
   have x := diff_mul (frob_diff (shifted_long a .s rfl)) (shifted_short a .T rfl)
   have y := diff_mul (shifted_short a .W rfl) (shifted_short a .V rfl)
   let O := order K (standard p)
-  have d := O.sub (O.add x y) (shifted_short a .v rfl)
+  have d := O.add x y
   rw [← sub_zero (eqUnit (shifted a)),← (constant h).unit]
   unfold eqUnit
   convert d using 1

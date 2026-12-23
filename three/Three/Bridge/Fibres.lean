@@ -28,9 +28,7 @@ def assemble (w : Slot → ℕ) (x : Slot → R) (s y T V : R) : Axis → R
   | .y => y
   | .T => T
   | .V => V
-  | .r => y^3 - y*s^110 - Blocks.monomial w x
   | .W => Blocks.monomial (fun i => w i - 1) x
-  | .v => s*T + Blocks.monomial (fun i => w i - 1) x * V - 1
 
 theorem assemble_map (f : R →+* S) (w : Slot → ℕ) (x : Slot → R) (s y T V : R)
     (i : Axis) :
@@ -111,11 +109,12 @@ theorem power (w : Slot → ℕ) (hw : w 0 = 1) (u : Fin 8 → R) :
   exact Finset.prod_congr rfl fun i hi => by simp [coord,(Finset.mem_erase.mp hi).1]
 
 theorem vanishes (w : Slot → ℕ) (hw : w 0 = 1) (u : Fin 8 → R) :
-    site w u .r = 0 ∧ site w u .v = 0 := by
+    Y w u^3 - Y w u * S₀ u^110 - Blocks.monomial w (coord w u) = 0 ∧
+    S₀ u * T w u + Blocks.monomial (fun i => w i-1) (coord w u) * V u - 1 = 0 := by
   constructor
-  · rw [site,assemble,primary w hw,X₀,Y]
+  · rw [primary w hw,X₀,Y]
     ring
-  rw [site,assemble,power w hw,unit,sub_self]
+  rw [power w hw,unit,sub_self]
 
 theorem offset_map (f : R →+* S) (u : Fin 8 → R) (l : List Slot) :
     f (offset u l) = offset (f ∘ u) l := by

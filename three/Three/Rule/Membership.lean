@@ -64,11 +64,11 @@ theorem height_part (a : Data N) (q : ℕ) (t : ℤ) (hl : 0 < L)
 
 theorem sum_part (A B C : Cut p L)
     (ha : A ∈ piece p L a q t each)
-    (hb : B ∈ piece p L a q t origin)
+    (hb : B = 0)
     (hc : C ∈ piece p L a q t atOrigin)
     (hd : A+B+C ∈ piece p L a q t degree) :
     A+B+C ∈ piece p L a q t main := by
-  have hab : A+B ∈ piece p L a q t combined := Submodule.add_mem_sup ha hb
+  have hab : A+B ∈ piece p L a q t combined := by rw [hb,add_zero];exact ha
   exact ⟨Submodule.add_mem_sup hab hc,hd⟩
 
 theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
@@ -82,7 +82,9 @@ theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,sum_part A' B' C' ?_ ?_ ?_ ?_⟩
   · exact grid_part a q t hl oa
-  · exact zero_part (c:=6*e) (T:=originSet) a q t (by positivity) ob
+  · obtain ⟨j,hj,ht⟩ := ob
+    have hjp : 0 < j := by exact_mod_cast (lt_of_le_of_lt (show (0:ℝ) ≤ _ by positivity) ht)
+    exact Subtype.ext (hj.resolve_left hjp.ne')
   · exact zero_part (c:=price+6*e) (T:=flagSet) a q t (by positivity) oc
   exact height_part a q t hl hw
 

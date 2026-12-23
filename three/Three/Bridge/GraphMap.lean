@@ -38,19 +38,20 @@ variable [CharP K p]
 theorem frob_int (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (z : ℤ) :
     (z:K)^p = z := by rw [← frobenius_def,map_intCast]
 
-theorem on_graph (w : Slot → ℕ) (u : Params) :
+theorem on_graph (w : Slot → ℕ) (hw : w 0 = 1) (u : Params) :
     OnGraph w (lift p K (identify (graph w) u)) := by
   rw [identify_graph,site]
   constructor
-  · simp [eqMain,Witt.norm,Q,lift,assemble,Blocks.monomial,Int.cast_prod]
+  · simpa [eqMain,Witt.norm,Q,lift,assemble,Blocks.monomial,Int.cast_prod]
+      using congrArg (Int.cast : ℤ → WittVector p K) (vanishes w hw u).1
   · simp only [eqRepeat,repeatPart,lift,assemble,Blocks.monomial,map_intCast]
     rw [← frobenius_def p,map_prod]
     simp only [map_pow,map_intCast,Int.cast_prod,Int.cast_pow,sub_self]
   simp only [eqUnit,lift,assemble,map_intCast,frob_int]
-  simp only [Int.cast_sub,Int.cast_add,Int.cast_mul,Int.cast_one,sub_self]
+  simpa [Blocks.monomial,Int.cast_prod] using congrArg (Int.cast : ℤ → K) (vanishes w hw u).2
 
-theorem on_nodes (w : Slot → ℕ) (j : Box) : OnGraph w (nodes p K (graph w) j) :=
-  on_graph w (sample j)
+theorem on_nodes (w : Slot → ℕ) (hw : w 0 = 1) (j : Box) : OnGraph w (nodes p K (graph w) j) :=
+  on_graph w hw (sample j)
 
 #print axioms on_nodes
 #print axioms graph_slices

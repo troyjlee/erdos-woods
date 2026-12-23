@@ -4,7 +4,7 @@ import Three.Volume.Budget
 /-!
 # Parameters for the differentiated volume comparison
 
-The actual Gaussian cutoff is A=6. The enlarged value 241/40=6.025
+The actual Gaussian cutoff is A=6. The enlarged value 603/100=6.03
 only accounts for retaining 1/50 of the box as opposed to 1/4.
 -/
 
@@ -15,8 +15,8 @@ open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
 def s : Scale :=
-  ⟨⟨6,6/1056,by norm_num,by norm_num⟩,e/44,by have := e_pos; positivity⟩
-def D : ℕ := 44 * 4194304 * 1056
+  ⟨⟨6,6/912,by norm_num,by norm_num⟩,e/38,by have := e_pos; positivity⟩
+def D : ℕ := 38 * 4194304 * 912
 def F : ℝ := factor 459 D
 def m : ℕ := size 459 D
 
@@ -29,7 +29,7 @@ theorem A_upper : s.base.A ≤ 2^394 := by
 
 theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,e]
-theorem width : s.base.N = 1/1056 := by norm_num [s,w560388.w816080.N]
+theorem width : s.base.N = 1/912 := by norm_num [s,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
 theorem N_lower : 1 ≤ 2^394*s.base.N := by
   rw [← Rule.scale_cast,width]
@@ -67,9 +67,9 @@ theorem quarter_price : 4 * quarter depth 2 3 e = box 6 (1/D) := by
   rw [d,a,mul_div_cancel₀ _ (by norm_num : (4:ℝ) ≠ 0)]
   rfl
 
-private theorem density : Real.exp (-35*(241/40)^2/4) / 4 ≤
-    Real.exp (-35*(6:ℝ)^2/4) / 50 := by
-  have lb : 50/4 ≤ Real.exp (35*(241/40)^2/4 - 35*6^2/4) := by
+private theorem density : Real.exp (-30*(603/100)^2/4) / 4 ≤
+    Real.exp (-30*(6:ℝ)^2/4) / 50 := by
+  have lb : 50/4 ≤ Real.exp (30*(603/100)^2/4 - 30*6^2/4) := by
     calc
       (50:ℝ)/4 ≤ (271/100)^2 * (1+31/100)^2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 * Real.exp (31/100)^2 := by
@@ -77,17 +77,17 @@ private theorem density : Real.exp (-35*(241/40)^2/4) / 4 ≤
         · linarith only [Real.exp_one_gt_d9]
         · linarith only [Real.add_one_le_exp (31/100)]
       _ ≤ _ := by rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]; norm_num
-  rw [show 35*(241/40:ℝ)^2/4 - 35*6^2/4 = -35*6^2/4 - (-35*(241/40:ℝ)^2/4) by ring,
+  rw [show 30*(603/100:ℝ)^2/4 - 30*6^2/4 = -30*6^2/4 - (-30*(603/100:ℝ)^2/4) by ring,
     Real.exp_sub, le_div_iff₀ (Real.exp_pos _)] at lb
   linarith only [lb]
 
-theorem mass : box (241/40) (1/D)/4 ≤ credit := by
+theorem mass : box (603/100) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have z := mul_le_mul_of_nonneg_right density (by positivity : 0 ≤ (((1:ℝ)/D)^2/8)^22)
+  have z := mul_le_mul_of_nonneg_right density (by positivity : 0 ≤ (((1:ℝ)/D)^2/8)^19)
   linarith only [z]
 
-theorem gaussian_cost : 35*(241/40:ℝ)^2/4 ≤ ((459:ℕ):ℝ)*Real.log 2 := by
+theorem gaussian_cost : 30*(603/100:ℝ)^2/4 ≤ ((459:ℕ):ℝ)*Real.log 2 := by
   push_cast
   linarith only [Real.log_two_gt_d9]
 

@@ -55,12 +55,6 @@ private theorem represented (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
   change _ = Int.castRingHom R (Fibre.site w z i)
   rw [Fibre.site_map,hz,h]
   cases i with
-  | r =>
-    rw [assemble,h₁,add_sub_cancel_left,sub_self]
-    simp [special,num]
-  | v =>
-    rw [assemble,h₂,sub_self]
-    simp [special,num]
   | W =>
     rw [assemble,show Blocks.monomial (fun i => w i - 1) (a.X q y) = a.W q y from a.repeated_eq q y]
     simp [special,num,den,W,y,R]

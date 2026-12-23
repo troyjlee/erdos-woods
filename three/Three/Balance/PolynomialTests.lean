@@ -3,7 +3,7 @@ import Three.Refine.Sharp
 /-!
 # The polynomial tests with independent error terms
 
-We keep the large geometric scale for all four tests. Their conclusions
+We keep the large geometric scale for the upper and lower tests. Their conclusions
 do not require the arithmetic error to be the reciprocal of that scale.
 -/
 
@@ -40,7 +40,7 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 4294967296 ≤ L)
       atPoint (goal p a q t) (lo (point p (Closed p) .s))^55 * (N:Closed p)
     rw [at_low,at_low]
     exact ratio a q t
-  have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes _)
+  have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes _ s)
   obtain ⟨A,w⟩ := Chart.witness hp pos b (plain p (Closed p)) localOrders
     (weights p (Closed p)) (cost_const _) (cost_const _) nz val (outside (Closed p) hn avoid)
   exact Threshold.lower w big (by omega) (dom p (Closed p))
@@ -53,21 +53,11 @@ theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     exact_mod_cast (show 4294967296 ≤ scale by decide +kernel)
   have pl : 0 < L := by linarith only [big]
   have pp : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
-  have orig : ∀ P, (filters p a).origin.ge 1 P → atPoint (goal p a q t) P = 0 := by
-    intro P h
-    apply vanishing (T:=originSet) (a:=0) h
-    intro i hi
-    simp only [originSet,Finset.mem_insert,Finset.mem_singleton] at hi
-    rcases hi with rfl|rfl
-    · simp only [goal, r_zero, Pi.zero_apply]
-    simp only [goal, v_zero, Pi.zero_apply]
   have grid := upper_each data pl (grid_upper a hn hq hp pl avoid ht)
-  have zero := upper_orig data pl (local_upper big orig)
   have last := upper_goal data pl (local_upper big (fun _ u => at_target u))
   refine ⟨lower_rule data pl (lower_at a hn big pp avoid ht),?_⟩
-  have sub : len source combined ≤ len source each + len source origin :=
-    data.inf_le source each origin
-  linarith only [grid,zero,last,sub]
+  change len source each + len source atGoal ≤ 3*allowance
+  linarith only [grid,last,allowance_pos]
 
 #print axioms tested
 end ErdosWoods.Three.Balance

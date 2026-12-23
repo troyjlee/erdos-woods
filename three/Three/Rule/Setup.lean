@@ -64,7 +64,6 @@ def source : Expr := .atom (.t .goal Finset.univ (3*e))
 
 def each : Expr := w213154 (.node first) others Finset.univ (30*e)
 
-def origin : Expr := .atom (.t .orig originSet (6*e))
 
 def atGoal : Expr := .atom (.t .goal flagSet (6*e))
 
@@ -72,7 +71,7 @@ def atOrigin : Expr := .atom (.t .orig flagSet (price+6*e))
 
 def degree : Expr := .atom (.c coeff gamma)
 
-def combined : Expr := each ⊓ origin
+def combined : Expr := each
 
 def factor : w793557 Axis Label where
   ϖ := .W

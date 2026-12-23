@@ -42,15 +42,15 @@ theorem framesFor {s : Volume.Scale} {m : ℕ} (bounded : Bounded adjusted s.bas
       (graph.list s initial) := by
   have big : 22 ≤ K.Q := le_trans (by decide +kernel : 22 ≤ scale) large
   have hs : w554842 K adjusted.dep adjusted.τ :=
-    ⟨bounded.wf.dep,bounded.tau,graph.card.le.trans big⟩
+    ⟨bounded.wf.dep,bounded.tau,graph.card22.trans big⟩
   have cnt : adjusted.rules.length ≤ K.Q := (show 1 ≤ 22 by decide).trans big
   have small := graph.admitted bounded δ_upper Arithmetic.origin
   have control := controlled graph bounded
   have sum := graph.sizes s initial bounded.wf
   exact Arithmetic.select_with (T:=adjusted) (s:=s.base) (k:=scale) (w:=capacity) (m:=m)
     (D:=K.Q^12) (ε:=ε) (xs:=graph.list s initial) K h.num hs cnt large (sum.trans cap) small le_rfl slack err
-    (WeightsLift.prime h.num h.supply h.pos hs graph.card.le (adjusted.rules.map (·.ω)))
-    (fun a => choose_frame a h.num hs graph.card.le h.supply)
+    (WeightsLift.prime h.num h.supply h.pos hs graph.card22 (adjusted.rules.map (·.ω)))
+    (fun a => choose_frame a h.num hs graph.card22 h.supply)
     (fun _ V _ _ => fits (T:=adjusted) V h.num (bound V hs) control cap le_rfl)
 
 theorem frames {K : w444176 d 2} (h : Solution K)

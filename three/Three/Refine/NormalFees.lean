@@ -4,8 +4,8 @@ import Three.Refine.WideMass
 /-!
 # Per-coordinate fees in the wider box
 
-Only the nine depth-one shifts have a nonzero Gaussian loss.
-Each encounters at most eight previous shifts of depth one, and
+Only the eight depth-one shifts have a nonzero Gaussian loss.
+Each encounters at most seven previous shifts of depth one, and
 each of these costs a factor at most exp(0.10321).
 -/
 
@@ -37,7 +37,7 @@ theorem gap {σ : ℝ} (h : m ≤ σ) :
   linarith only [huge σ h]
 
 theorem fee_prefix (I : Finset Labels) (hI : upperOnly I) :
-    (∏ β, Real.exp (fee I β)) ≤ Real.exp (44/100000 + (I.card:ℝ)*(10321/100000)) := by
+    (∏ β, Real.exp (fee I β)) ≤ Real.exp (38/100000 + (I.card:ℝ)*(10321/100000)) := by
   have eq : ∀ β, fee I β = 2/100000 + if β ∈ I then 10321/100000 else 0 := by
     intro β
     by_cases hβ : β ∈ I
@@ -84,7 +84,7 @@ theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels}
   · linarith only [b,hd]
 
 theorem mass_bounds {σ : ℝ} (h : m ≤ σ) :
-    (5/4)^22 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
+    (5/4)^19 * (4 * quarter depth 2 a e apertures) ≤ home σ ∧ outlier σ ≤ 1/σ :=
   Wide.origin_bound (admissible σ h)
 
 end ErdosWoods.Three.Refine.Normal

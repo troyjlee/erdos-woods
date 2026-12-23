@@ -26,10 +26,8 @@ def graph : Test adjusted Rule.capacity where
   factor := rfl
   card := Volume.coordinate_count
   budget := by
-    change 112*(2*w756867 (Rule.combined.map (w300223 e))+11) ≤ Rule.capacity
+    change 97*(2*w756867 (Rule.combined.map (w300223 e))+11) ≤ Rule.capacity
     rw [w935253, Rule.combined_count]
-    unfold Rule.capacity
-    ring_nf
     exact le_rfl
   price := by
     change (1-e)*price ≤ 1

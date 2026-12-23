@@ -63,12 +63,12 @@ def lengths (hn : 2 ≤ N) (hl : 0 < L) (data : Family p L a q t len)
   main := len source main
   combined := len source combined
   grid := len source each
-  origin := len source origin
+  origin := 0
   target := len source atGoal
   comparison := inequality hn rule
-  subadditive := data.inf_le source each origin
+  subadditive := le_of_eq (add_zero _).symm
   at_grid := upper_each data hl
-  at_origin := upper_orig data hl
+  at_origin := fun _ => allowance_pos.le
   at_target := upper_goal data hl
   lower := lower_rule data hl
 

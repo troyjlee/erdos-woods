@@ -48,7 +48,7 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (x : Slot → R) (s y t v : R)
     · subst i
       apply ha.mul_right_cancel
       have hz := (vanishes w hw u).1
-      rw [site,assemble,uy,us,primary w hw,ub] at hz
+      rw [uy,us,primary w hw,ub] at hz
       rw [show coord w u 0 = X₀ w u by simp [coord]]
       exact (sub_eq_zero.mp hz).symm.trans
         (sub_eq_iff_eq_add'.mpr h₁)
@@ -56,7 +56,7 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (x : Slot → R) (s y t v : R)
   have ut : T w u = t := by
     apply hs.mul_left_cancel
     have hz := (vanishes w hw u).2
-    rw [site,assemble,us,uv,uk,sub_eq_zero] at hz
+    rw [us,uv,uk,sub_eq_zero] at hz
     exact add_right_cancel (hz.trans h₂.symm)
   exact ⟨u,by rw [site,uk,us,uy,ut,uv]⟩
 

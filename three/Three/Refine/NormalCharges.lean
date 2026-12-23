@@ -58,7 +58,7 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
 
 theorem sum_price (h : m ≤ σ) :
     (∑ β : Labels, price σ β) + (∑ i ∈ Finset.range (Fintype.card Labels), step σ i) ≤
-      89/90 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      5/6 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   have pay := mul_le_mul_of_nonneg_right rate (by exact measureReal_nonneg : 0 ≤ home σ)
   have tail := mul_le_mul_of_nonneg_left (mass_bounds h).2
     (Nat.cast_nonneg (α := ℝ) (Fintype.card Labels))
@@ -71,7 +71,7 @@ theorem sum_price (h : m ≤ σ) :
 theorem removed (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) :
     let P := params σ
     w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ⊓ S.Z.kernel ⌈P.N⌉₊) ≤
-      89/90 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      5/6 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   intro P
   let V : Finset Labels → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 {t | ∀ β,
     w614340 p t β - shift σ I β ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)}
