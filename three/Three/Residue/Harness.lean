@@ -1,4 +1,4 @@
-import Three.Residue.Reserve
+import Three.Residue.Taper
 import Three.Residue.Mesh
 import P.M98400
 import P.M99878
@@ -39,30 +39,30 @@ theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
   have ht : 2 ≤ s.lam * mesh s := by nlinarith only [hl,ll]
   have t := hs.pos
   have j := hs.size.Jpos
-  have tj : 2*v594492 s^8 ≤ s.J := (hs.absorb hs.ord (by decide)).trans hs.lJ
-  have tj' : 2*v594492 s^4 ≤ s.J :=
-    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (show 4 ≤ 8 by decide)) (by norm_num)).trans tj
+  have tj : 2*v594492 s^30 ≤ s.J := (hs.absorb hs.ord (by decide)).trans hs.lJ
+  have tj' : 2*v594492 s^15 ≤ s.J :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hs.one (show 15 ≤ 30 by decide)) (by norm_num)).trans tj
   have hx : 2*s.J⁻¹ ≤ 1 := by rw [←div_eq_mul_inv,div_le_one j]; exact hs.large
   have hJ : 0 ≤ s.J⁻¹ := by positivity
   have hH := v724198.w882061 (q := 2 * s.J⁻¹ ^ 3) (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])
-  have hsq : √(2 * s.J⁻¹ ^ 3) ≤ (s.J * v594492 s ^ 4)⁻¹ := by
+  have hsq : √(2 * s.J⁻¹ ^ 3) ≤ (s.J * v594492 s ^ 15)⁻¹ := by
     rw [Real.sqrt_le_iff]
     refine ⟨by positivity, ?_⟩
     field_simp
     exact tj
-  have hs' : 2 * s.J⁻¹ ^ 3 * s.J ≤ (s.J * v594492 s ^ 4)⁻¹ := by
+  have hs' : 2 * s.J⁻¹ ^ 3 * s.J ≤ (s.J * v594492 s ^ 15)⁻¹ := by
     field_simp
     exact tj'
-  have hy : Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J ≤ 3 * (s.J * v594492 s ^ 4)⁻¹ :=
+  have hy : Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J ≤ 3 * (s.J * v594492 s ^ 15)⁻¹ :=
     by linarith only [hH,hsq,hs']
   have hy0 : 0 ≤ Real.binEntropy (2 * s.J⁻¹ ^ 3) + 2 * s.J⁻¹ ^ 3 * s.J :=
     add_nonneg (Real.binEntropy_nonneg (by positivity) (by nlinarith [pow_two_nonneg s.J⁻¹])) (by positivity)
-  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J * v594492 s^4 := by
+  have hb : 768 * (s.lam * mesh s)^2 ≤ s.J * v594492 s^15 := by
     rw [mul_pow]
     exact le_trans (by
       convert mul_le_mul_of_nonneg_left hs.mesh_capacity (sq_nonneg s.lam) using 1 <;> ring)
       hs.cube
-  have fit : 768 * (s.lam * mesh s)^2 * (s.J * v594492 s ^ 4)⁻¹ ≤ 1 := by
+  have fit : 768 * (s.lam * mesh s)^2 * (s.J * v594492 s ^ 15)⁻¹ ≤ 1 := by
     rw [←div_eq_mul_inv,div_le_one (by positivity)]
     exact hb
   rw [Residue.slack,Sc.w900349, Real.coe_toNNReal _ l.le]
@@ -103,6 +103,24 @@ theorem center_local (T : Towers 𝒮) (p : w353565 10 s.J) {I : Finset v642603}
     w903466.w661912 v,w903466.w661912 v]
   exact h E hE hI
 
+theorem center_scaled (T : Towers 𝒮) (p : w353565 10 s.J) {I : Finset v642603}
+    {c : v887503 2 (size 2 s)} {δ : ℝ} {v : (𝒮 p).W.M.F} {M : ℝ≥0} (hm : 1 ≤ M)
+    (h : w652623 (T.low p) c I δ (M • v)) :
+    w652623 (T.low p) c I δ (M • v.w219048) := by
+  intro E hE hI
+  have mp := lt_of_lt_of_le zero_lt_one hm
+  have same : ∀ a b : (𝒮 p).W.M.F,
+      dist (a ⊞₂ M • v.w219048) (b ⊞₂ M • v.w219048) = dist (a ⊞₂ M • v) (b ⊞₂ M • v) := by
+    intro a b
+    apply mul_left_cancel₀ (NNReal.coe_pos.mpr (inv_pos.mpr mp)).ne'
+    simp only [← w903466.v039638,w658576,inv_smul_smul₀ mp.ne']
+    unfold w560912.w219048
+    rw [w903466.w661912 _ (v.v933416 _), w560912.w861523,
+      w903466.w661912 _ (v.v933416 _), w560912.w861523, w560912.w600814,
+      w903466.w661912 v,w903466.w661912 v]
+  rw [same]
+  exact h E hE hI
+
 def ledger (d : v622112 A) (𝒮 : w181769.w889322 A 2 10 s)
     (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F) (Z : Finset (w353565 10 s.J)) :=
   balance d (fun p : w353565 10 s.J => p.1) (fun p => (𝒮 p).v133105 (uo p))
@@ -115,8 +133,8 @@ structure Tally (d : v622112 A) (T : Towers 𝒮) (c : v887503 2 (size 2 s))
   mem : ∀ i < 2, c.name i ∈ I
   fix : ∀ p, v050344 (w886509 I) (uo p)
   centered : ∀ p, (uo p).v463997 = 0
-  small : ∃ Z : Finset (w353565 10 s.J), w953472 ς (fun p => p ∈ Z) ∧
-    (∀ p ∈ Z, w652623 (T.low p) c I δ (uo p)) ∧ ledger d 𝒮 u uo Z ≤ a * countSites s
+  small : ∃ M : ℝ≥0, 1 ≤ M ∧ (M:ℝ) ≤ 1 + a/100 ∧ ∃ Z : Finset (w353565 10 s.J), w953472 ς (fun p => p ∈ Z) ∧
+    (∀ p ∈ Z, w652623 (T.low p) c I (M*δ) (M • uo p)) ∧ ledger d 𝒮 u uo Z ≤ a * countSites s
 
 
 variable {T : Towers 𝒮} {c : v887503 2 (size 2 s)} {I : Finset v642603}
@@ -141,18 +159,40 @@ private theorem balance_hit {ι : Type} (P : ι → Nat.Primes)
   unfold balance at hb
   linarith only [h,hb,mul_le_mul_of_nonneg_right ha hN.le,mul_nonneg hβ (d.w285291 fin)]
 
-theorem Window.close_site (hs : Window s) (fin : A.w152852 u)
+theorem Window.close_half (hs : Window s) (fin : A.w152852 u)
     (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) :
-    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s := by
+    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s/2 := by
   intro p hp
   exact hs.score_bound <| balance_hit (fun p : w353565 10 s.J => p.1)
     (fun p => (𝒮 p).v133105 (uo p)) Z hs.rate_pos.le hs.sites_pos fin bill ha p hp
 
-theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a ≤ 8) :
-    At d T c I u uo R (credit s) ς (depth s) δ := by
-  obtain ⟨Z,hZ,stable,bill⟩ := st.small
-  exact ⟨st.rat,st.mem,st.fix,hZ.mono le_rfl fun p hp =>
-    ⟨hs.close_site st.rat.fin bill ha p hp,stable p hp⟩⟩
+theorem Window.close_site (hs : Window s) (fin : A.w152852 u)
+    (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) :
+    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s := by
+  intro p hp
+  linarith only [hs.close_half fin bill ha p hp,hs.depth_large]
+
+theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a ≤ 7)
+    (hd : d.w339979 2000) (hδ : δ ≤ depth s/2) :
+    ∃ M : ℝ≥0, (M:ℝ) ≤ 107/100 ∧
+      At d T c I (M • u) (fun p => M • uo p) (M * R) (credit s) ς (depth s) (depth s) := by
+  obtain ⟨M,hm,hM,Z,hZ,stable,bill⟩ := st.small
+  have b : chargeRate s * d.D u ≤ a * countSites s :=
+    (le_add_of_nonneg_right (Finset.sum_nonneg (s:=Z) fun p _ =>
+      (score_pos (mesh s) (dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)))).le)).trans bill
+  have paid := hs.reserve_taper b ha hM
+  have rat' : IsRat d u R (d.D u) := ⟨st.rat.fin,st.rat.mean,st.rat.range,le_rfl⟩
+  have scale : ∀ t : ℝ, t ≤ depth s/2 → (M:ℝ) * t ≤ depth s := by
+    intro t ht
+    have t' := mul_le_mul_of_nonneg_left ht (NNReal.coe_nonneg M)
+    have m' := mul_le_mul_of_nonneg_right (le_trans hM
+      (by linarith only [ha] : 1+a/100 ≤ 2)) (show 0 ≤ depth s by linarith only [hs.depth_large])
+    linarith only [t',m']
+  refine ⟨M,by linarith only [hM,ha],((rat'.smul hd M).mono le_rfl paid),st.mem,
+    fun p => (w140289 _).1.smul M _ (st.fix p),hZ.mono le_rfl fun p hp => ⟨?_,?_⟩⟩
+  · rw [v746865.w817772, w379801.w460046, w903466.v039638]
+    exact scale _ (hs.close_half st.rat.fin bill (by linarith only [ha]) p hp)
+  · exact fun E hE hI => (stable p hp E hE hI).trans (scale _ hδ)
 
 def Interpolates (d : v622112 A) (𝒮 : w181769.w889322 A 2 10 s)
     (v : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F) (Z : Finset (w353565 10 s.J)) (a : ℝ) :=

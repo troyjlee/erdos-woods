@@ -28,16 +28,16 @@ variable [v080436] {A : v746865} {d : v622112 A} {s : Sc} {𝒮 : w181769.w88932
 private theorem w786642 (h : Tally d T c I u uo R ς δ B) {R' B' ς' δ' : ℝ} (hR : R ≤ R')
     (hς : ς ≤ ς') (hδ : δ ≤ δ') (hB : B ≤ B') (hN : 0 < countSites s) :
     Tally d T c I u uo R' ς' δ' B' := by
-  obtain ⟨Z,hZ,stable,bill⟩ := h.small
-  exact ⟨h.rat.mono hR le_rfl,h.mem,h.fix,h.centered, Z,
-    hZ.mono hς (fun _ h => h),fun p hp E hE hI => (stable p hp E hE hI).trans hδ,
+  obtain ⟨M,hm,hM,Z,hZ,stable,bill⟩ := h.small
+  exact ⟨h.rat.mono hR le_rfl,h.mem,h.fix,h.centered, M,hm,hM.trans (by linarith only [hB]), Z,
+    hZ.mono hς (fun _ h => h),fun p hp E hE hI => (stable p hp E hE hI).trans (mul_le_mul_of_nonneg_left hδ (NNReal.coe_nonneg M)),
     bill.trans (mul_le_mul_of_nonneg_right hB hN.le)⟩
 
 private theorem w985891 (h : Tally d T c I u uo R ς δ B) (hc : ∀ i < 2, c'.idx i = c.idx i) :
     Tally d T c' I u uo R ς δ B := by
-  obtain ⟨Z,hZ,stable,bill⟩ := h.small
+  obtain ⟨M,hm,hM,Z,hZ,stable,bill⟩ := h.small
   have mem := h.mem
-  refine ⟨h.rat, fun i hi => ?_, h.fix,h.centered,Z,hZ,fun p hp E hE hI => ?_,bill⟩
+  refine ⟨h.rat, fun i hi => ?_, h.fix,h.centered,M,hm,hM,Z,hZ,fun p hp E hE hI => ?_,bill⟩
   · simpa only [v887503.name, hc i hi] using mem i hi
   · have key : (fun ω (i : Fin 2) => E ω i + w398963 _ (w136914 (c'.X i)) ω) = fun ω i => E ω i + w398963 _ (w136914 (c.X i)) ω := by
       funext ω i
@@ -136,13 +136,12 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     let _ := Fintype.ofFinite (w353565 10 s.J)
     refine ⟨c₁, I₁, ℓ • w, fun p => ℓ • w851296 (𝒮 p).W Z,
       ⟨startRat.mono le_rfl ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 4 by decide)).trans hadm.credit_floor),
-        mem₁, fun p g hg => ?_, fun p => ?_,Finset.univ,w953472.v586705 (by simp) (fun p => Finset.mem_univ _),
+        mem₁, fun p g hg => ?_, fun p => ?_,1,le_rfl,(by norm_num [cap]),Finset.univ,w953472.v586705 (by simp) (fun p => Finset.mem_univ _),
         fun p _ => ?_, ?_⟩, w340821, ?_⟩
     · rw [smul_comm, (w866599 w512847).mono (w439130.E.w999802.w077078 mem₁) g hg]
     · exact ((w386961 (W := (𝒮 p).W) w512847).smul ℓ).v463997
     · have := w694053 (T.low p) c₁ (hadm.numeric p).1 (hadm.numeric p).2.1 w424931 w423175 mem₁
-      convert this using 2
-      simp
+      simpa using this
     · refine hadm.initial_ledger startRat.ht (fun p => ?_) _
       · rw [v746865.w817772, w379801.w460046, w379801.w740514 _ w512847, ← w405871 p.1 w512847, w903466.v039638]
         have h1 := (w586893 p.1 w _).trans w631577
@@ -205,12 +204,22 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   · left
     have w740289 : ∀ i, Ψ i ≤ depth s ^ 2 := fun i => not_lt.1 fun h => w619423 ⟨i, h⟩
     have w551961 : 0 ≤ depth s := by linarith
-    have hR : 2 * s.lam * pulse s ^ 2 ≤ 2 * s.lam * v594492 s ^ 2 :=
-      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hadm.pulse_pos.le hadm.pulse_le 2) (by linarith)
-    refine ⟨c, I, u, uo, (w786642 hS (le_trans (by linarith) hR) w423365 angular le_rfl hadm.sites_pos).result hadm
-        (by linarith only [capGood]), w243059,
-      (w953472.w104199 hper).mono w772462 fun p hp i => (hp i).trans ?_⟩
-    have := (Real.sqrt_le_sqrt (w740289 i)).trans_eq (Real.sqrt_sq w551961)
-    linarith
+    have prelim := w786642 hS (show s.lam * pulse s ^ 2 + 4 * k ≤ 2 * s.lam * pulse s ^ 2 by
+      linarith only [hR]) w423365 le_rfl le_rfl hadm.sites_pos
+    obtain ⟨M,hM,done⟩ := prelim.result hadm capGood hd angular
+    have fit : (M:ℝ) * (2 * s.lam * pulse s ^ 2) ≤ 2 * s.lam * v594492 s ^ 2 := by
+      have s1 := mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (show 0 ≤ 2 * pulse s by linarith only [hadm.pulse_big]) hadm.pulse_half 2)
+        hadm.positive.le
+      have s2 := mul_le_mul_of_nonneg_right hM
+        (show 0 ≤ 2 * s.lam * pulse s ^ 2 by have := hadm.positive; positivity)
+      linarith only [s1,s2,mul_nonneg hadm.positive.le (sq_nonneg (pulse s))]
+    refine ⟨c, I, M • u, fun p => M • uo p,
+      ⟨done.rat.mono fit le_rfl, done.mem, done.fix, done.good⟩, w243059,
+      (w953472.w104199 hper).mono w772462 fun p hp i => ?_⟩
+    rw [smul_comm ((c.box i).g _) M, w903466.v039638]
+    have sq := (Real.sqrt_le_sqrt (w740289 i)).trans_eq (Real.sqrt_sq w551961)
+    have move := (hp i).trans (show 3 * √(Ψ i) + 2 * depth s + 5 ≤ 5 * depth s + 5 by linarith)
+    exact (mul_le_mul hM move dist_nonneg (by norm_num)).trans (by linarith only [hτ])
 
 end ErdosWoods.Three.Residue

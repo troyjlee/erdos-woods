@@ -1,5 +1,5 @@
 import Three.Residue.Numeric
-import Three.Residue.Addition
+import Three.Residue.Sampling
 
 /-!
 # Budget for the two amplification steps
@@ -78,6 +78,28 @@ theorem boost_full : 10^6 * boost s ^ 2 ≤ v594492 s ^ 21 := by
 
 theorem boost_capacity : 1000 * boost s ^ 2 ≤ v594492 s ^ 21 :=
   (mul_le_mul_of_nonneg_right (by norm_num : (1000:ℝ) ≤ 10^6) (sq_nonneg _)).trans h.boost_full
+
+theorem short_width {k : ℕ} (hk : k ≤ 1) :
+    1000 * boost s ^ k * s.lam * v594492 s ^ 2 ≤ shortWidth s := by
+  have kb := pow_le_pow_right₀ h.boost_one hk
+  have hp := h.pos
+  have lp := h.positive
+  have q : 1000 * boost s ^ k ≤ v594492 s ^ 10 * spread s := by
+    refine (mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ)≤1000)).trans ?_
+    rw [pow_one,boost,accuracy,inv_inv,spread]
+    have z := h.cycle_one
+    have cp : 0 ≤ cycles s := by linarith
+    linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_right₀ z (by decide : 4 ≤ 8)) (pow_nonneg hp.le 10),
+      mul_nonneg (pow_nonneg hp.le 10) (pow_nonneg cp 8)]
+  calc
+    _ ≤ (v594492 s ^ 10 * spread s) * s.lam * v594492 s ^ 2 := by gcongr
+    _ = shortWidth s := by unfold shortWidth; ring
+
+theorem boost_ten : v594492 s^10 ≤ boost s := by
+  have a : 1 ≤ 1638400 * cycles s ^ 4 := one_le_mul_of_one_le_of_one_le
+    (by norm_num) (one_le_pow₀ h.cycle_one)
+  rw [boost,accuracy,inv_inv]
+  linarith only [mul_le_mul_of_nonneg_right a (pow_nonneg h.pos.le 10)]
 
 theorem boost_width {k : ℕ} (hk : k ≤ 2) :
     1000 * boost s ^ k * s.lam * v594492 s ^ 2 ≤ width s := by

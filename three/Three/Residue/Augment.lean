@@ -21,6 +21,14 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
+theorem short_room : 1000 * s.lam * v594492 s ^ 2 ≤ shortWidth s := by
+  simpa using h.short_width (k:=0) (by decide)
+
+theorem short_floor : 10^6 ≤ shortWidth s := by
+  have a := h.short_room
+  exact h.big.trans (h.tl.trans ((le_mul_of_one_le_right h.positive.le
+    (one_le_pow₀ h.one (n:=2))).trans (by linarith only [a,mul_pos h.positive (sq_pos_of_pos h.pos)])))
+
 theorem width_room : 1000 * s.lam * v594492 s ^ 2 ≤ width s := by
   simpa using h.boost_width (k:=0) (by decide)
 

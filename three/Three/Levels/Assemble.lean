@@ -162,6 +162,12 @@ theorem supply : FinalStep := by
       w888671 := hB.w959163.2.2
       lam := ?_
       w001460 := ?_
+      moment := fun P hP _ _ _ E a he => by
+        obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
+        obtain ⟨𝒥,f,-⟩ := W.w647818.w515110
+        change w080701.w523772 (W.ζ P E a)
+        rw [(f P lo hi).2]
+        exact fun k => (𝒥 P lo hi).moment E _ k he
       coupled := fun P hP => by
         obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
         exact (W.w453731 P lo hi).gap

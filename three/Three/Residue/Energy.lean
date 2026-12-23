@@ -49,8 +49,8 @@ private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) 
     _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 31 ≤ t^46) (w568345 : 10 ^ 6 ≤ l)
-    (w446294 : l^2 * t^46 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 31 ≤ t^35) (w568345 : 10 ^ 6 ≤ l)
+    (w446294 : l^2 * t^35 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have w702372 : 0 ≤ l := by linarith
   calc
@@ -58,7 +58,7 @@ private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 31 ≤ t^46)
       mul_le_mul (mul_le_mul_of_nonneg_left hH (by norm_num))
         (mul_le_mul hk hR w669257 (w450000.trans hk)) (mul_nonneg w450000 w669257) (by positivity)
     _ = J ^ 10 * (l ^ 2 * (108 * t ^ 31)) := by ring
-    _ ≤ J ^ 10 * (l ^ 2 * t^46) := by gcongr
+    _ ≤ J ^ 10 * (l ^ 2 * t^35) := by gcongr
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
@@ -91,7 +91,6 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   let e := depth s
   classical
   have w085638 : w462640 := w907149
-  have w796676 : LongStep (rim s) := long_step hs.rim_pos
   have w240261 := hs.step_size
   have w673434 : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hs.pulse_big
   have w344057 := hs.pulse_room (show 32 ≤ 50 by decide)
@@ -113,7 +112,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have hJ2 : 2 * s.lam ≤ s.J := by simpa using hs.gap hs.ord (show 1 < 3 by decide)
   have w236583 : s.J ≤ s.J ^ 10 := le_self_pow₀ w585370 (by norm_num)
   have w669257 : 0 ≤ R := v155653.IsRat.w046131 st.rat
-  obtain ⟨T₀,selected,stable,bill⟩ := st.small
+  obtain ⟨M,hM,hMa,T₀,selected,stable,bill⟩ := st.small
   obtain ⟨w,w745500,w848202,hw,w598256,w352493,avg⟩ := hs.bootstrap st ha bill
   let B := d.D w
   have hB : B ≤ s.J ^ 2 := hw.trans hs.credit_quad
@@ -181,7 +180,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have ht := hs.pos
   have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
     w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
-  have h108 : 108 * v594492 s^31 ≤ v594492 s^46 := by
+  have h108 : 108 * v594492 s^31 ≤ v594492 s^35 := by
     refine (mul_le_mul_of_nonneg_right (by linarith only [hs.big] : 108 ≤ v594492 s) (pow_nonneg ht.le _)).trans ?_
     rw [←pow_succ']
     exact pow_le_pow_right₀ hs.one (by decide)
@@ -249,7 +248,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     field_simp
     linarith only [h3,pow_le_pow_right₀ l1 (show 2 ≤ 4 by decide)]
   set Q : w353565 10 s.J → Prop := fun p => ((∀ a b, a ≠ b → ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b) ∧
-    ∀ a, ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ)) ∧ w652623 (T.low p) c I δ (uo p) with hQ
+    ∀ a, ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ)) ∧ w652623 (T.low p) c I (M * δ) (M • uo p) with hQ
   set w115439 : ∀ p, (𝒮 p).W.M.F := fun p => if Q p then
     (k : ℝ≥0)⁻¹ • w512847 (p.1 : ℕ) (fun a => (v a : ℤ)) (fun a => g (v a) • uo p) 0 else 0 with w427218
 
@@ -372,17 +371,21 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     rcases hj.lt_or_eq with hj | rfl
     · exact Finset.mem_insert_of_mem (st.mem j hj)
     · exact Finset.mem_insert_self _ _
-  have h3 : 3 ≤ k := by exact_mod_cast (show (3 : ℝ) ≤ k by linarith only [w794563, w568345])
+  have h6 : 6 ≤ k := by exact_mod_cast (show (6 : ℝ) ≤ k by linarith only [w794563, w568345])
   have hlk : (s.w900349 : ℝ) * order s ≤ k := by rw [Sc.w900349, Real.coe_toNNReal _ w702372.le]; exact hlk'
   have w253514 : ∀ a, (v a : ℝ) ≤ s.J ^ 40 := fun a => (w087302 a).trans (pow_le_pow_right₀ w585370 (by norm_num))
-  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' (δ + 2/rim s) (w115439 p) := fun p hq => by
+  obtain ⟨stepLo,stepHi⟩ := hs.after_cost hM ha hMa w794563
+  have Mhi : M ≤ 2 := by
+    exact_mod_cast (show (M:ℝ) ≤ 2 by linarith only [hMa,ha])
+  have w914168 : ∀ p, Q p → v050344 (w886509 I') (w115439 p) ∧ w652623 (T.low p) c I' ((after k M:ℝ) * (δ + 2/rim s)) (after k M • w115439 p) := fun p hq => by
     simp only [w427218, hq, ↓reduceIte]
     have num := hs.numeric p
     have hinj : Function.Injective fun a => ((v a : ℕ) : ZMod (p.1 : ℕ)) := fun a b h =>
       w439130.E.w999802.w282232.w068215 (K := ZMod (p.1 : ℕ)) (p.1 : ℕ) hq.1.1 (by simpa using h)
-    exact w796676 (T.low p) c i v hs.rim_slack num.1 num.2.1 w425939 w423175 le_rfl hmem
-      ((st.fix p).mono (w114564.w945478 sub))
-      (fun E hE hind => hq.2 E hE (hind.mono (fun _ _ h => h) (w114564.w945478 sub))) h3 hlk w253514 hinj
+    exact move (T.low p) c i v hs.rim_pos hs.rim_slack num.1 num.2.1 w425939 w423175 hmem
+      ((st.fix p).mono (w114564.w945478 sub)) hM Mhi
+      (fun E hE hind => hq.2 E hE (hind.mono (fun _ _ h => h) (w114564.w945478 sub))) h6 w253514 hinj
+      (fun a h => hq.1.2 a ((CharP.intCast_eq_zero_iff (ZMod (p.1:ℕ)) (p.1 : ℕ) _).1 (by simpa using h)))
   have hnorm : w225675 y.w219048 ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * pulse s ^ 2 := by
     have hy0 : w225675 y.w219048 ^ 2 ≤ w225675 y ^ 2 := by
       rw [w560912.w643623 (w280452 A)]
@@ -407,9 +410,9 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
       (w617307.mono (show _ ≤ R+4 by linarith only [w314851]) le_rfl).range,hu'⟩,
     fun j hj => Finset.mem_insert_of_mem (st.mem j hj), fun p => ?_,
     fun p => w560912.w432460 (L := (𝒮 p).W.M.Sub Unit) (𝒮 p).W.mass _,
-    ⟨T',good.mono hε fun p hp => Finset.mem_filter.mpr
+    ⟨after k M,stepLo,stepHi,T',good.mono hε fun p hp => Finset.mem_filter.mpr
       ⟨hp.1.1, (w616971 p hp).1, (w616971 p hp).2.1⟩,
-      fun p hp => center_local T p (w914168 p (Finset.mem_filter.mp hp).2.1).2,hb'⟩⟩, hnorm,
+      fun p hp => center_scaled T p stepLo (w914168 p (Finset.mem_filter.mp hp).2.1).2,hb'⟩⟩, hnorm,
       good.mono hε fun p hp => (w616971 p hp).2.2⟩
   apply center_action 𝒮 p
   by_cases hq : Q p

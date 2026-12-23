@@ -36,8 +36,8 @@ theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤
           (by norm_num) (by positivity)) (by positivity)
   rw [inv_mul_le_iff₀ pp]
   calc
-    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 22 * tariff s) := by unfold fund credit; ring
-    _ ≤ (10^17 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 22 * tariff s) :=
+    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 11 * tariff s) := by unfold fund credit; ring
+    _ ≤ (10^17 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 11 * tariff s) :=
       mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.tariff_pos; positivity)
     _ = s.lam * narrow s := by unfold narrow tariff spread friction; ring
 

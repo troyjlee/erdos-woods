@@ -42,13 +42,13 @@ variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
 theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : ℝ≥0)
-    (hy : ∀ v, IsRat d (y v) R D) (hR : 4 * R ≤ width s) (hD : D ≤ s.J^2/10)
+    (hy : ∀ v, IsRat d (y v) R D) (hR : 4 * R ≤ shortWidth s) (hD : D ≤ s.J^2/10)
     (hI : H (w886509 I) ≤ v594492 s ^ 2) (hθ : θ ≤ 2 * s.lam) :
     ∃ w, IsRat d w (3 * R + 2 * s.lam * v594492 s ^ 2 + 16) (3 * D + credit s) ∧
       w953472 (s.w109547 4) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6 ⊞₂
           θ • w457746 (A.res p.1) I) ≤ ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 15 := by
-  have wm := h.width_floor
+  have wm := h.short_floor
   have hi := h.scale
   have cp : s.lam ^ 2 ≤ s.lam ^ 4 := pow_le_pow_right₀ (by linarith only [hi]) (by decide)
   obtain ⟨u, rat, tag⟩ := h.interpolate hA y hy (by linarith only [wm,hR]) hD
@@ -70,8 +70,8 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
         exact hi
   have budget := h.sum_budget hD
   have room := h.triple_credit
-  obtain ⟨w, hw, -, red⟩ := h.rounded hA rat ha (by linarith only [wm,hR])
-    (by linarith only [wm,h.width_room]) (by linarith only [budget,room,sq_nonneg s.J,sq_nonneg s.lam,cp])
+  obtain ⟨w, hw, -, red⟩ := h.rounded hA rat ha (by linarith only [wm,hR,h.short_le])
+    (by linarith only [wm,h.width_room,h.short_le]) (by linarith only [budget,room,sq_nonneg s.J,sq_nonneg s.lam,cp])
     (by linarith only [h.power (show 2 ≤ 2 by decide),h.height_bound,sq_nonneg s.J])
   refine ⟨w, hw.mono (by linarith only [h.close_radius])
     (by linarith only [room,h.cost_small,cp,sq_nonneg s.lam]), (tag.v873474 red).mono ?_ ?_⟩

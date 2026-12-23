@@ -1,3 +1,4 @@
+import Three.Levels.Clipped
 import Three.Levels.Entropy
 import Three.Levels.Frame
 import P.M81101
@@ -6,7 +7,8 @@ import P.M81101
 # A weighted elementary lift at length two
 
 This is the second conclusion of P.M81101, adapted from P.M87778.
-The rank is bounded by t^59. The rank budget is J^(19/40)
+The pre-clipping rank is bounded by t^59, the final rank by t^54.
+The rank budget is J^(19/40)
 for the unshifted and shifted rows alike.
 -/
 
@@ -39,7 +41,7 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ = t ^ (b + 8)/2 + 2 * t := by ring
     _ ≤ t ^ (b + 8) := by nlinarith only [h7,ht]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Minuet J t) :
+theorem rank_bound {J t : ℝ} (h : Residue.Oratorio J t) :
     t ^ 59 ≤ J ^ (19 / 40 : ℝ) := by
   have ht := h.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.Jpos.le _)
@@ -108,16 +110,19 @@ private lemma row_height {t L J M h s : ℝ} {b : ℕ} (ht : 20 ≤ t) (hs : s �
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : Budget S 51 J t) (ht : Residue.Minuet J t)
+    (hN : Budget S 51 J t) (ht : Residue.Oratorio J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
-    (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha : ∑ x, (a x : ℝ) ≤ t ^ 3)
+    (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha' : ∑ x, (a x : ℝ) ≤ 106*t ^ 2)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3 / 2) :
-    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 59⌋₊ ∧ (expanded S J).w623600 y ∧
+    ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 54⌋₊ ∧ (expanded S J).w623600 y ∧
       d.D y ≤ (1 + 100 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
             (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ^ 2 ∧
       w660772 S Z a y (S.lam * (4 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
         (J ^ (-1 / 3 : ℝ)) (J ^ 5) := by
+  have ha : ∑ x, (a x : ℝ) ≤ t ^ 3 := ha'.trans (by
+    rw [show t ^ 3 = t * t ^ 2 by ring]
+    exact mul_le_mul_of_nonneg_right (le_trans (by norm_num) ht.huge) (sq_nonneg _))
   have w579674 : 20 ≤ t := le_trans (by norm_num) ht.huge
   obtain ⟨-, w472331⟩ := trace_entropy S hN ht (le_trans (by norm_num) ht.huge)
   have w038255 := ht.one
@@ -193,18 +198,27 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hbound' : w340560 (expanded S J) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 51 := by linarith [one_le_pow₀ (n := 51) w038255]
     have w531709 : (t ^ 51) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 149)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 138)).trans ht.height
     exact hbound.trans (row_height w579674 ha (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
-  refine ⟨y, w674138, w361177.mono (Nat.le_floor hKr), ⟨w674138, w361177.mono w907243, ?_⟩,
-    hD.trans hbound, w260491 (expanded S J) Z _ y _ _ _ _ _ _ w188411 ?_ le_rfl ?_⟩
-  · change d.D y ≤ S.w710886
+  have htr : 0 ≤ (expanded S J).w675907 := Real.sqrt_nonneg _
+  have hK'' : (Fintype.card (σ × Fin 2) : ℝ) + 1 ≤ t^7 := by
+    refine le_trans ?_ (w064040 (by decide : 2 ≤ 7))
+    nlinarith only [w579674, hK']
+  have hclip := clip_row hN (le_trans (by norm_num) ht.huge) ha' (Z:=Z) w188411
+  have hcl := w352097.w755830 w361177 ⌊t^54⌋₊
+  have hcl' : ⌊t^54⌋₊ ≤ (expanded S J).w128037 :=
+    (Nat.floor_le_floor ((w064040 (by decide : 54 ≤ 59)).trans (rank_bound ht))).trans (le_max_right _ _)
+  have hdeg := (d.w969329 w674138 ⌊t^54⌋₊).trans hD
+  refine ⟨_, w674138.v311397 _, hcl, ⟨w674138.v311397 _, hcl.mono hcl', ?_⟩,
+    hdeg.trans hbound, w260491 (expanded S J) Z _ _ _ _ _ _ _ _ hclip ?_ le_rfl ?_⟩
+  · refine hdeg.trans (hbound'.trans ?_)
+    change J ^ 3 / 2 ≤ S.w710886
     rw [hN.w710886]; linarith [pow_pos w632629 3]
-  ·
-    rw [← Finset.sum_div]
-    exact w266498 w579674 ((w064040 (by omega)).trans w831488) ha0 (Nat.cast_nonneg _) hK hN.w262189
-      (w472331 _ w190203 w094685)
-      w592256
+  · rw [← Finset.sum_div]
+    refine le_trans ?_ (w266498 w579674 ((w064040 (by omega)).trans w831488) ha0
+      (by positivity) hK'' hN.w262189 (w472331 _ w190203 w094685) w592256)
+    linarith! only [htr]
   · rw [show (expanded S J).η = (J⁻¹)^2 from hN.η, div_eq_mul_inv, inv_pow, inv_inv]
     nlinarith [pow_pos w632629 2]
 

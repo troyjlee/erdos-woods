@@ -43,6 +43,22 @@ private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb :
     t ^ 4 * t ^ C ≤ t ^ b * J :=
   mul_le_mul (pow_le_pow_right₀ h.one hb) h.height (pow_nonneg h.pos.le _) (pow_nonneg h.pos.le _)
 
+theorem scalesOratorio (hs : Residue.Oratorio J t) : Scales 2 51 185 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, ?_,
+    (pow_le_pow_right₀ hs.one (by decide : 2*51+18 ≤ 138)).trans hs.height⟩
+  · push_cast
+    exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+  · calc
+      _ = t ^ 51 * t ^ 138 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
+
+theorem levelsOratorio (hc : d.w339979 2000) (hs : Residue.Oratorio J t) (hr : Residue.ResultLevel d 51 185 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, Budget S 51 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesOratorio hs) hr 𝔖 h𝔖 (by simpa using card)
+
 theorem scalesMinuet (hs : Residue.Minuet J t) : Scales 2 51 196 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
   refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, ?_,
@@ -286,6 +302,7 @@ theorem levels (hc : d.w339979 2000) (hs : Residue.Sizes J t) (hr : Residue.Resu
     ∃ S : w403962.w361980 d 2, Budget S 190 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
   construct hc (scales hs) hr 𝔖 h𝔖 (by simpa using card)
 
+#print axioms levelsOratorio
 #print axioms levelsMinuet
 #print axioms levelsLyric
 

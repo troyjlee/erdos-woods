@@ -24,6 +24,9 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   lam : (S.lam : ℝ) = (⌈t ^ b⌉₊ : ℕ)
   w001460 : (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧
     S.κ' ≤ 2 / 5 * (S.lam : ℝ) ^ 2
+  moment : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
+    (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
+    w369767 (fun ω α => E α ω) → w080701.w523772 (S.w515110 P E a)
   coupled : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → w560388.GaussianGap (S.w530544 P E a) (S.w515110 P E a)

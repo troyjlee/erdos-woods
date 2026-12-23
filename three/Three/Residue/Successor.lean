@@ -148,8 +148,8 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
       exact mul_le_mul_of_nonneg_left hp.1 (rho s).2, (w688135 p hp.2.2).1⟩
   obtain ⟨w962502, w695579⟩ := hadm.correct hA (𝒮 := 𝒮) (k := 2 * 2 + 49 - k) (j := j + 1) (Q := s.v115716 2 10 (2 * 2 + 50 - k))
-    (Z := B.w864864) (x := id) (v := rho s • u) (b := fun p => rho s • b p) (Y := Y) (by omega) (by omega)
-    hj1 (w448083 (by omega)) (hu.smul hA _) w809400 w888237 w109255 w556062 w892596
+    (Z := B.w864864) (x := id) (v := rho s • u) (b := fun p => rho s • b p) (Y := Y) (v594492 s^10) (one_le_pow₀ hadm.one) le_rfl (by omega) (by omega)
+    hj1 (w448083 (by omega)) (hu.smul hA _) (by rw [show v594492 s^10 * shortWidth s = width s by unfold width shortWidth;ring]; exact w809400) w888237 w109255 w556062 w892596
   refine ⟨Y, fun p => (w556062 p).1, ?_, fun V hV w245832 => ?_⟩
   swap
   · rw [show 2 * 2 + 50 - (k + 1) = 2 * 2 + 49 - k by omega] at w245832

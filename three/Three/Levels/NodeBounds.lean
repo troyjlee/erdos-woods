@@ -26,15 +26,15 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ} (h : Parameters S J t Q)
 
 include h
 
-theorem count : ((frame S J t Q).k : ℝ) ≤ t ^ 7 := by
-  simpa [frame] using (h.nodes.trans (pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 7)))
+theorem count : ((frame S J t Q).k : ℝ) ≤ t ^ 6 := by
+  simpa [frame] using h.nodes
 
 theorem angle {x : ℝ} (hx : x ≤ -t^2) :
     ((frame S J t Q).k : ℝ) * Real.exp x ≤ (frame S J t Q).π := by
   have hJ := h.ht.Jpos
   have h1 : 1 ≤ J := h.ht.one.trans h.ht.tJ
   have hk : ((frame S J t Q).k : ℝ) ≤ J :=
-    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 7 ≤ 149)).trans h.ht.height)
+    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 138)).trans h.ht.height)
   have he : Real.exp x ≤ J⁻¹ * J⁻¹ := by
     refine le_trans ?_ (mul_self_le_mul_self (Real.exp_nonneg _) h.log_exp)
     rw [← Real.exp_add, Real.exp_le_exp]

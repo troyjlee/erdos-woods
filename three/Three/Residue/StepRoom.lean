@@ -25,11 +25,11 @@ theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     let l := s.lam
     let t := v594492 s
     let D := fund s
-    16 * (6 * P * l * t ^ 2) ≤ width s ∧ 3 * (3 * P * D) ≤ s.J^2/10 ∧
+    16 * (6 * P * l * t ^ 2) ≤ shortWidth s ∧ 3 * (3 * P * D) ≤ s.J^2/10 ∧
     2 * (ρ * (6 * (6 * P * l * t ^ 2) + 4 * l * t ^ 2)) ≤ width s ∧
     ρ * (6 * (3 * P * D) + 2 * D) ≤ s.J^2/10 ∧
     ρ * (6 * (6 * P * l * t ^ 2) + 4 * l * t ^ 2) + l * t ^ 2 + 2 ≤ 6 * (P * Θ) * l * t ^ 2 ∧
-    ρ * (6 * (3 * P * D) + 2 * D) + D ≤ 3 * (P * Θ) * D := by
+    ρ * (6 * (3 * P * D) + 2 * D) + t^10 * D ≤ 3 * (P * Θ) * D := by
   intro P Θ ρ l t D
   have hρ : 1 ≤ ρ := by exact_mod_cast h.rho_one
   have hP : 1 ≤ P := one_le_pow₀ h.boost_one
@@ -53,12 +53,14 @@ theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
   change 1000 * (P * Θ) * l * t ^ 2 ≤ width s at cap
   change 1000 * (P * Θ) * D ≤ s.J^2/10 at pay
   refine ⟨?_,?_,?_,?_,?_,?_⟩
-  · linarith only [x₁,x₂,x₃,x₄,cap,a]
+  · linarith only [h.short_width (show k ≤ 1 by omega),mul_nonneg c a]
   · linarith only [y₁,y₂,y₃,y₄,pay,fp]
   · linarith only [x₁,x₂,x₃,x₄,cap,a]
   · linarith only [y₁,y₂,y₃,y₄,pay,fp]
   · linarith only [x₁,x₂,x₃,x₄,floor]
-  · linarith only [y₁,y₂,y₃,y₄,fp]
+  · have m : t^10 * D ≤ Θ * (P * D) :=
+      mul_le_mul h.boost_ten (by linarith only [y₁]) fp.le (zero_le_one.trans h.boost_one)
+    linarith only [y₁,y₂,y₃,y₄,fp,m]
 
 /-- The separate arithmetic bounds for the archimedean errors in
 P.M79209 still apply. They only use this smaller product bound. -/

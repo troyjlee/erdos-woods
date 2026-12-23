@@ -54,7 +54,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
         linarith only [pow_nonneg (Nat.cast_nonneg (α:=ℝ) Q) 33]
       _ ≤ t^3 / 2 := div_le_div_of_nonneg_right h.prec (by norm_num)
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
-    weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
+    weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc hs bound
   let L := (S.lam:ℝ)
   let X := L^2 * J
   have hL : 0 ≤ L := S.lam.2
@@ -68,13 +68,13 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       _ ≤ 2 * J * (2 * (2 / 5 * L ^ 2)) * s := by push_cast; gcongr
       _ = 8 / 5 * X * s := by unfold X; ring
       _ ≤ 2 * X * s := by gcongr; norm_num
-  have hy : d.D y ≤ J ^ (34 / 20 : ℝ) :=
+  have hy : d.D y ≤ J ^ (36 / 20 : ℝ) :=
     hD.trans (h.coarse hs (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
   have row (p : ℕ) (err : 4*s/t^3+(1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p)) :
       K.w876224 Z a y (K.rowRadius p) 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
-      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 59 ≤ 65))
+      exact Nat.floor_le_floor (pow_le_pow_right₀ ht (by decide : 54 ≤ 60))
     · change d.D y ≤ ((1 : ℕ) : ℝ) * J ^ 2
       rw [Nat.cast_one, one_mul, ← Real.rpow_two]
       exact hy.trans (Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num))
@@ -86,7 +86,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
       · change ((100 : ℕ) : ℝ) * J ^ (-1 / 2 : ℝ) ≤ J ^ (-1 / 3 : ℝ)
         have h100 : ((100:ℕ):ℝ) ≤ J ^ (1 / 6 : ℝ) := calc
           _ ≤ t := by norm_num; linarith only [h.huge]
-          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 7)
+          _ ≤ J ^ (1/20:ℝ) := by simpa using h.pow_root (by decide : 1 ≤ 6)
           _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hJ₁ (by norm_num)
         refine (mul_le_mul_of_nonneg_right h100 (Real.rpow_nonneg hJ.le _)).trans_eq ?_
         rw [← Real.rpow_add hJ]; norm_num

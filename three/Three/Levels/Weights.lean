@@ -62,7 +62,7 @@ theorem small_error {s : ℝ} (hs : s ≤ 106) :
   ring
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
-    (1 + 100 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (34/20:ℝ) := by
+    (1 + 100 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (36/20:ℝ) := by
   have ht := h.ht.pos
   have ht₁ := h.ht.one
   have hJ := h.ht.Jpos
@@ -70,7 +70,7 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
   have hL : 0 ≤ L := S.lam.2
   let X := L^2 * J
   have hX : 0 ≤ X := by unfold X; positivity
-  have hw : L^2 * (1000*t^2) ≤ J ^ (14/20:ℝ) := h.lam2
+  have hw : L^2 * (1000*t^2) ≤ J ^ (16/20:ℝ) := h.lam2
   have t2 : 4000 ≤ t^2 := h.huge.trans (le_self_pow₀ h.ht.one (by decide))
   have hs : 100 ≤ t := by linarith only [h.huge]
   have he : 1 + 100 / t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
@@ -84,8 +84,8 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
     _ = (424*t^2 + 107)*X := by ring
     _ ≤ (1000*t^2) * X := mul_le_mul_of_nonneg_right (by linarith only [t2]) hX
     _ = (L^2*(1000*t^2)) * J := by unfold X; ring
-    _ ≤ J^(14/20:ℝ) * J := by gcongr
-    _ = J^(34/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
+    _ ≤ J^(16/20:ℝ) * J := by gcongr
+    _ = J^(36/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
     (1 + 100 / t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^10 := by

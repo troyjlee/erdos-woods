@@ -83,15 +83,17 @@ theorem projectAt (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
 theorem project (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}
     (Z : w131897 → Γ) {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
     (w512847 : Loc Z) (w573381 : IsRat d v R B) (hm : 1 ≤ μ) (hl : μ ≤ s.lam)
-    (hR : μ * R ≤ width s) (hB : B ≤ 2 * s.J ^ 2) :
+    (hR : μ * R ≤ shortWidth s) (hB : B ≤ 2 * s.J ^ 2) :
     ∃ w, IsRat d w (R + 1) (B + credit s) ∧ dist w (w831599 Z v) ≤ loss μ ∧
       w953472 (loss s.lam) fun p =>
         dist (A.w420401 p.1 w) ((𝒮 p).v133105 (w831599 Z (w170323 p))) ≤
           dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + loss μ := by
-  exact h.projectAt hA 𝒮 Z w170323 (h.scale.trans h.wide) le_rfl
-    ((mul_le_mul_of_nonneg_left (h.fee_le le_rfl) (Nat.cast_nonneg _)).trans h.charge_sample)
+  exact h.projectAt hA 𝒮 Z w170323 (h.scale.trans (le_mul_of_one_le_right h.positive.le
+    (one_le_mul_of_one_le_of_one_le (one_le_pow₀ h.one) h.spread_one) |>.trans_eq
+      (show s.lam * (v594492 s^12 * spread s) = shortWidth s by unfold shortWidth; ring))) h.short_le
+    (by simpa using h.tier_fee (U:=1) zero_le_one)
     ((le_mul_of_one_le_left (w573381.range.v827238 (w280452 A)) hm).trans hR)
-    w512847 w573381 hm hl hR hB
+    w512847 w573381 hm hl (hR.trans h.short_le) hB
 
 theorem centre (𝒮 : w181769.w889322 A 2 10 s)
     {v : A.M.F} {μ R B : ℝ} (w170323 : ∀ p, (𝒮 p).W.M.F)
@@ -100,7 +102,9 @@ theorem centre (𝒮 : w181769.w889322 A 2 10 s)
     w953472 (loss s.lam) fun p =>
       w225675 (w962033 (w170323 p)) ≤
         dist (A.w420401 p.1 v) ((𝒮 p).v133105 (w170323 p)) + 2 * loss μ := by
-  obtain ⟨w, -, w305471, w610937⟩ := h.project hA 𝒮 (fun _ => ()) w170323
+  obtain ⟨w, -, w305471, w610937⟩ := h.projectAt hA 𝒮 (fun _ => ()) w170323
+    (h.scale.trans h.wide) le_rfl ((mul_le_mul_of_nonneg_left (h.fee_le le_rfl) (Nat.cast_nonneg _)).trans h.charge_sample)
+    ((le_mul_of_one_le_left (w573381.range.v827238 (w280452 A)) hm).trans hR)
     ⟨∅, fun _ _ _ => rfl⟩ w573381 hm hl hR hB
   rw [w487753, (w999140 v).1 (w518011 w573381.mean)] at w305471
   refine w610937.mono le_rfl fun p h => ?_

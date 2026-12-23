@@ -86,7 +86,7 @@ theorem sample {W C : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s)
   have r := h.radius_sample.trans h.dust_one
   have c : (samples s : ℝ) * fee s W ≤ s.J ^ 2 :=
     (mul_le_mul_of_nonneg_left (h.fee_le hi) (Nat.cast_nonneg _)).trans
-      (h.charge_sample.trans h.credit_quad)
+      h.charge_sample
   have rw0 : W ≥ 1 := by linarith only [lo]
   have c0 : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [h.large]) two_ne_zero
   obtain ⟨w, rat, near, good⟩ := h.ordered hA lo hi (fun i => a • u i) (samples s)

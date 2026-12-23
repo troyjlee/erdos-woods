@@ -25,16 +25,21 @@ include h
 theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
   (h.numeric p).2.1.w868376
 
-theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ credit s / 10 := by
+theorem cubic_cost : (6 + 6 * 2000) * (4 * shortWidth s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 3841920 * v594492 s ^ 47 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 28 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
-  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2*v594492 s^22) ≤ credit s by
+  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2*v594492 s^11) ≤ credit s by
     unfold credit
     rw [←mul_assoc _ _ (tariff s)]
     exact le_mul_of_one_le_right (by positivity) h.tariff_one) (by norm_num))
-  refine le_trans (show _ ≤ (6 + 6 * 2000) * (4 * (s.lam * v594492 s ^ 23)) ^ 3 by have wp := h.wide; have tt := h.one; gcongr <;> first | exact h.width23 | linarith) ?_
+  refine le_trans (show _ ≤ (6 + 6 * 2000) * (4 * (s.lam * v594492 s ^ 13)) ^ 3 by
+    have wp := h.short_pos
+    have a : shortWidth s ≤ s.lam * v594492 s ^ 13 := by
+      rw [shortWidth,pow_succ _ 12,←mul_assoc]
+      exact mul_le_mul_of_nonneg_left h.spread_small (by positivity)
+    gcongr) ?_
   field_simp
   linarith only [b]
 
@@ -42,13 +47,13 @@ variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
 theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
-    (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ width s) (hD : D ≤ s.J^2/10) :
+    (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ shortWidth s) (hD : D ≤ s.J^2/10) :
     ∃ w, IsRat d w (3 * R + 15) (3 * D + credit s / 10) ∧
       w953472 (s.w109547 5) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6) ≤
           ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 13 := by
   have hl : 18 ≤ s.lam := by linarith only [h.tl,h.big]
-  have ww := h.width_floor
+  have ww := h.short_floor
   have w023496 := h.at_least_seven
   have w513829 : 3 ≤ s.J := by linarith only [hl,h.lJ]
   have w669257 : 0 ≤ R := (w603083 _).trans ((hy 0).range.w847700 A.mass).1
@@ -64,9 +69,9 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
   have int : ∀ v, w904492.w327685 (z v) ρ := fun v => w438137.1 (w484530 v)
   obtain ⟨range, w263706, w463197⟩ := w978658 int fin
   have w492462 := w724315 int fin
-  have w008486 : ((3 * ρ : ℕ) : ℝ) ≤ 4 * width s := by push_cast; linarith
-  have up : 18 * (4 * width s) ≤ s.lam ^ 3 := by
-    have h₁ : 32 * width s ≤ s.lam ^ 2 := h.cover
+  have w008486 : ((3 * ρ : ℕ) : ℝ) ≤ 4 * shortWidth s := by push_cast; linarith
+  have up : 18 * (4 * shortWidth s) ≤ s.lam ^ 3 := by
+    have h₁ : 32 * shortWidth s ≤ s.lam ^ 2 := (mul_le_mul_of_nonneg_left h.short_le (by norm_num)).trans h.cover
     have h₂ : 3 * s.lam ^ 2 ≤ s.lam ^ 3 := by
       calc
         _ ≤ s.lam * s.lam ^ 2 := by gcongr; linarith
@@ -84,7 +89,7 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
     linarith [mean 0, mean 1, mean 2]
   have rat := IsRat.w219048 hA (v746865.w893040 E.tov999155 fin (v385319 (6, 1))) range
   refine ⟨_, rat.mono (by push_cast; linarith) (w021880.trans (add_le_add w830506 h.cubic_cost)), ?_⟩
-  · have w300822 : 0 ≤ 4 * width s := by linarith only [ww]
+  · have w300822 : 0 ≤ 4 * shortWidth s := by linarith only [ww]
     have log : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 2 := by
       refine h.log_five (by positivity) ?_
       rw [w492462, show E.H = 3 from rfl]

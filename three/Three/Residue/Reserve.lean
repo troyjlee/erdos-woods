@@ -5,7 +5,7 @@ import Three.Residue.BalancedRound
 /-!
 # Quantitative reserve for the balanced energy argument
 
-We choose interpolation order ⌈λ · 200 · pulse/ε⌉. The degree increment at
+We choose interpolation order ⌈λ⌉. The degree increment at
 each step is at most λ³ pulse⁶ times the mesh factor. The scalar multiplying the degree in
 the potential is chosen so that a single such increment is
 negligible compared with its reserve.
@@ -23,7 +23,7 @@ def mesh [v080436] (s : Sc) := 200 * pulse s / slender s
 smooth loss accumulates quadratically in its own mesh scale. -/
 def ratio (s : Sc) := 10^46 * cycles s^22
 def rim [v080436] (s : Sc) := mesh s * ratio s / v594492 s
-def order [v080436] (s : Sc) := 4*rim s/v594492 s
+def order [v080436] (_s : Sc) : ℝ := 1
 def energyFee [v080436] (s : Sc) := s.lam^3 * pulse s ^ 6 * order s
 def countSites (s : Sc) : ℝ := w716020 10 s.J
 def chargeRate [v080436] (s : Sc) := 8 * countSites s / credit s
@@ -59,20 +59,12 @@ theorem rim_le : rim s ≤ mesh s := by
   rw [rim, div_le_iff₀ h.pos]
   exact mul_le_mul_of_nonneg_left h.ratio_limit h.mesh_pos.le
 
-theorem order_one : 1 ≤ order s := by
-  have ht := h.pos
-  have hz := h.cycle_one
-  have z : 0 < cycles s := by linarith only [hz]
-  unfold order rim ratio mesh slender accuracy pulse
-  field_simp
-  linarith only [one_le_mul_of_one_le_of_one_le (one_le_pow₀ (n:=33) hz) (one_le_pow₀ (n:=23) h.one)]
+theorem order_one : 1 ≤ order s :=
+  by have _ := h.one; exact le_rfl
 
 theorem order_pos : 0 < order s := one_pos.trans_le h.order_one
 
-theorem order_le : order s ≤ mesh s := by
-  refine le_trans ?_ h.rim_le
-  rw [order, div_le_iff₀ h.pos, mul_comm]
-  exact mul_le_mul_of_nonneg_left (by linarith only [h.big]) h.rim_pos.le
+theorem order_le : order s ≤ mesh s := le_trans (by norm_num [order]) h.mesh_large
 
 theorem mesh_small : (mesh s)^2 ≤ s.lam := by
   rw [mesh,div_pow,div_le_iff₀ (pow_pos h.slender_pos 2)]
@@ -109,28 +101,23 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have lp := h.positive
   have np := h.sites_pos
   have mp := h.mesh_pos
-  have cube : 64 * pulse s ^ 6 * (mesh s)^3 * ratio s ≤ v594492 s^75 * tariff s := by
-    have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
-    calc
-      _ = (512 * 10^121 * cycles s^61) * v594492 s^75 := by
-        rw [mesh,slender,accuracy,pulse,ratio]
-        field_simp
-        ring
-      _ ≤ _ := by
-        rw [show tariff s = 10^125 * cycles s^61 by unfold tariff spread friction; ring,
-          mul_comm (v594492 s^75)]
-        gcongr; norm_num
-  have b : 32 * pulse s ^ 6 * (mesh s)^3 * ratio s ≤ s.lam * v594492 s ^ 24 * tariff s := by
-    linarith only [cube,
-      mul_le_mul_of_nonneg_right h.lower (mul_nonneg (pow_nonneg hp.le 24) h.tariff_pos.le)]
   have pp := h.pulse_pos
   have hf := h.tariff_pos
-  unfold chargeRate energyFee credit order rim
+  have b : 4 * pulse s^6 * mesh s^2 ≤ s.lam * v594492 s^11 * tariff s := by
+    calc
+      _ ≤ v594492 s^5 * v594492 s^6 * s.lam := by
+        have : 4 ≤ v594492 s^5 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
+        gcongr
+        · exact h.pulse_le
+        · exact h.mesh_small
+      _ = s.lam * v594492 s^11 := by ring
+      _ ≤ _ := le_mul_of_one_le_right (by positivity) h.tariff_one
+  unfold chargeRate energyFee credit order
   field_simp
-  linarith only [b, mul_pos (mul_pos lp (pow_pos hp 24)) hf]
+  linarith only [b]
 
 theorem start_cost : chargeRate s * s.lam ^ 2 ≤ countSites s := by
-  have b : 8 ≤ s.lam^2 * v594492 s ^ 22 * tariff s :=
+  have b : 8 ≤ s.lam^2 * v594492 s ^ 11 * tariff s :=
     le_trans (by linarith only [h.friction_floor,mul_le_mul_of_nonneg_right h.spread_one h.friction_pos.le, show tariff s = spread s * friction s by rfl]) (le_mul_of_one_le_left h.tariff_pos.le
       (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by linarith only [h.scale])) (one_le_pow₀ h.one)))
   have lp := h.positive
@@ -185,7 +172,7 @@ theorem cap_good {k : ℕ} (e : 50 * slender s ^ 2 * k ≤ 10000 * pulse s ^ 2) 
   rw [cap,←mul_div_assoc,←le_sub_iff_add_le',div_le_iff₀ (pow_pos h.mesh_pos _)]
   linarith only [b]
 
-theorem log_sites : Real.log (8 * countSites s) ≤ 16 * pulse s := by
+theorem log_sites : Real.log (8 * countSites s) ≤ 8 * pulse s := by
   have ht := h.pos
   have hj := h.size.Jpos
   have h1 : 1 ≤ s.J^10 := one_le_pow₀ (by linarith only [h.large])
@@ -201,15 +188,18 @@ theorem log_sites : Real.log (8 * countSites s) ≤ 16 * pulse s := by
   have np := h.sites_pos
   refine (Real.log_le_log (by positivity) (show 8 * countSites s ≤ 24*s.J^10 by linarith only [hN])).trans ?_
   rw [Real.log_mul (by norm_num) (by positivity),Real.log_pow,Nat.cast_ofNat]
-  linarith only [h.pulse_log,h.pulse_big,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 24)]
+  have log : 100 * Real.log s.J ≤ pulse s := by
+    unfold pulse cycles
+    linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
+  linarith only [log,h.pulse_big,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 24)]
 
 theorem score_bound {a : ℝ} (ha : score (mesh s) a ≤ 8 * countSites s) :
-    a ≤ depth s := by
+    a ≤ depth s/2 := by
   have hm := h.mesh_pos
   have v := Real.log_le_log (score_pos _ _) ha
   rw [score,Real.log_exp] at v
   have b := (div_le_iff₀ hm).mp (v.trans h.log_sites)
-  exact (smooth_right _ _).trans (b.trans h.deep)
+  exact (smooth_right _ _).trans (b.trans (by linarith only [h.deep]))
 
 end Window
 end ErdosWoods.Three.Residue

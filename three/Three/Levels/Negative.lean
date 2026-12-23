@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic factor is at most t².
-Together with kρ₀ ≤ t^67 this gives a tail of at most t^137.
+Together with kρ₀ ≤ t^60 this gives a tail of at most t^123.
 -/
 
 set_option autoImplicit false
@@ -32,11 +32,11 @@ theorem tail :
   let X := K.k * K.ρ₀
   have h1 := h.ht.one
   have ht := h.ht.pos
-  have hk : (K.k:ℝ) ≤ t ^ 7 := h.count
-  have hρ : (K.ρ₀:ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
-  have hX : (X:ℝ) ≤ t ^ 67 := by
+  have hk : (K.k:ℝ) ≤ t ^ 6 := h.count
+  have hρ : (K.ρ₀:ℝ) ≤ t ^ 54 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hX : (X:ℝ) ≤ t ^ 60 := by
     dsimp only [X]
-    rw [Nat.cast_mul, show 67 = 7 + 60 by decide, pow_add]
+    rw [Nat.cast_mul, show 60 = 6 + 54 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
   have h₁₈₆ : 186 ≤ t := by linarith only [h.huge]
@@ -45,8 +45,8 @@ theorem tail :
     · rw [e,Real.log_zero]
       exact sq_nonneg _
     have he : 0 < 2 * (K.k:ℝ) * X := lt_of_le_of_ne (by positivity) e.symm
-    have cmp : 2 * (K.k:ℝ) * X ≤ t^75 := calc
-      _ ≤ t * t^7 * t^67 := by gcongr
+    have cmp : 2 * (K.k:ℝ) * X ≤ t^67 := calc
+      _ ≤ t * t^6 * t^60 := by gcongr
       _ = _ := by ring
     refine (Real.log_le_log he cmp).trans ?_
     rw [Real.log_pow,sq]
@@ -54,9 +54,9 @@ theorem tail :
       (mul_le_mul_of_nonneg_right (by push_cast; linarith only [h.huge]) ht.le)
   calc
     _ ≤ 186 * (X:ℝ)^2 * t^2 := mul_le_mul_of_nonneg_left hl (by positivity)
-    _ ≤ t * (t^67)^2 * t^2 := by gcongr
-    _ = t^137 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 137 ≤ 149)).trans h.ht.height
+    _ ≤ t * (t^60)^2 * t^2 := by gcongr
+    _ = t^123 := by ring
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 123 ≤ 138)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by
@@ -65,12 +65,12 @@ theorem negative (hN : (frame S J t Q).w919035) :
     -⟩ := w982958.w485728
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 59)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 54 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
   have w306636 : 0 < K.k := by omega
-  have hk8 : (K.k : ℝ) ≤ t ^ 7 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hk8 : (K.k : ℝ) ≤ t ^ 6 := h.count.trans (pow_le_pow_right₀ h.ht.one (by decide))
   have w798810 : 9 ≤ J := by linarith only [hJ20]
   intro σ _ _ Z z α γ a y w660186
   have hfin : A.w152852 y := w660186.rep.1.1

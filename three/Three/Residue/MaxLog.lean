@@ -8,7 +8,7 @@ import Three.Residue.Return
 This theorem specializes the uniform Project 11 residue construction
 to length two. The reference statement in §§9–10 of justin, Hexagon
 2612.05329v1, has C = 1141. We preserve the good prime sets and the
-representation, and obtain the stronger weighted bound C ≥ 149 from `SizesAt`
+representation, and obtain the stronger weighted bound C ≥ 138 from `SizesAt`
 by tracking the true length of each interpolation and using separate
 bounds for the two levels. The linear exchange estimate in `Shear`
 reduces the required starting precision. A joint potential for the
@@ -25,11 +25,17 @@ open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem weightedMaxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+43 ≤ C)
-    (h : SizesAt (3*b-4) J t) : ResultLevel d b C J t := by
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+32 ≤ C)
+    (h : SizesAt (3*b-15) J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
+
+/-- The exact angular order and separate sampling budgets for the first
+and final projections give an interpolation cost bounded by t^185. -/
+theorem oratorio {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Oratorio J t) : ResultLevel d 51 185 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) (h.lower (by decide))
 
 /-- Charge 4λB/t for the side step alone and keep the full mesh B for transport.
 The resulting bound includes the complete factor from the sampling overhead. -/
@@ -74,7 +80,7 @@ theorem echo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
   weightedMaxLog d hc (by decide) (by decide) (by decide) (h.lower (by decide))
 
 theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+43 ≤ C)
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+32 ≤ C)
     (h : SizesAt C J t) : ResultLevel d b C J t :=
   weightedMaxLog d hc hb hb' hC (h.lower (by omega))
 
@@ -128,6 +134,7 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
+#print axioms oratorio
 #print axioms minuet
 #print axioms lyric
 #print axioms jade

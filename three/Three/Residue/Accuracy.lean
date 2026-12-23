@@ -9,6 +9,7 @@ the window width. We will take μ to be either 1 or λ.
 -/
 
 set_option autoImplicit false
+set_option maxHeartbeats 1500000
 noncomputable section
 namespace ErdosWoods.Three.Residue
 open w439130 w357961 w357961.w080701 w903466
@@ -31,24 +32,32 @@ theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width
   have huge : (2:ℝ)^11 * (3 * 1000^12 * 1000^24) ≤ v594492 s := by
     exact le_trans (by norm_num : (2:ℝ)^11 * (3 * 1000^12 * 1000^24) ≤ 2 * 10^144)
       ((le_mul_of_one_le_right (by norm_num) (one_le_pow₀ h.cycle_one (n:=72))).trans h.size.window)
-  have g : 3 * 1000^12 * 1000^24 * v594492 s ^ 553 ≤ s.lam^11 := by
+  have w : (spread s)^24 ≤ (v594492 s)^4 := by
+    rw [show (24:ℕ) = 6*4 by decide, pow_mul]
+    refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 4
+    rw [spread,mul_pow,←pow_mul,←pow_mul]
+    exact h.poly (by norm_num) (by decide)
+  have g : 3 * 1000^12 * 1000^24 * v594492 s ^ 545 ≤ s.lam^11 := by
     apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 11)
     calc
-      _ = 2^11 * (3 * 1000^12 * 1000^24) * v594492 s ^ 553 := by ring
-      _ ≤ v594492 s ^ 8 * v594492 s ^ 553 := by
+      _ = 2^11 * (3 * 1000^12 * 1000^24) * v594492 s ^ 545 := by ring
+      _ ≤ v594492 s ^ 16 * v594492 s ^ 545 := by
         exact mul_le_mul_of_nonneg_right (huge.trans (le_self_pow₀ h.one (by decide))) (by positivity)
       _ = (v594492 s ^ 51)^11 := by ring
       _ ≤ (2*s.lam)^11 := by gcongr; linarith only [h.lower]
       _ = _ := mul_pow _ _ _
   have q : (1000 * μ)^24 * (3*1000^12) * R^24 * (s.lam * v594492 s) ≤
-      (samples s : ℝ)^12 :=
+      (samples s : ℝ)^12 := by
+    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (qlow (s:=s)) 12)
+    rw [div_pow,le_div_iff₀ (by positivity)]
     calc
-      _ = (3*1000^12*1000^24) * (μ * R)^24 * (s.lam * v594492 s) := by ring
-      _ ≤ (3*1000^12*1000^24) * (s.lam * v594492 s ^ 23)^24 * (s.lam * v594492 s) := by gcongr ?_ * _; exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mul_nonneg mp.le hr) (hu.trans h.width23) 24) (by positivity)
-      _ = (3*1000^12*1000^24 * v594492 s ^ 553) * s.lam ^ 25 := by ring
+      _ = (3*1000^12*1000^24) * (μ * R)^24 * (s.lam * v594492 s^13) := by ring
+      _ ≤ (3*1000^12*1000^24) * (width s)^24 * (s.lam * v594492 s^13) := by gcongr
+      _ = (3*1000^12*1000^24) * (v594492 s ^ 541 * spread s^24) * s.lam ^ 25 := by unfold width; ring
+      _ ≤ (3*1000^12*1000^24) * (v594492 s ^ 541 * v594492 s^4) * s.lam ^ 25 := by gcongr
+      _ = (3*1000^12*1000^24 * v594492 s ^ 545) * s.lam ^ 25 := by ring
       _ ≤ s.lam^11 * s.lam ^ 25 := mul_le_mul_of_nonneg_right g (by positivity)
       _ = (s.lam ^ 3)^12 := by ring
-      _ ≤ (samples s : ℝ)^12 := by gcongr; exact qlow
   unfold dust fine
   field_simp
   linarith only [q]
