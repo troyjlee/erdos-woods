@@ -1,0 +1,29 @@
+import Three.Levels.Powers
+
+/-!
+# The initial-row interface
+
+The coarse height limit applies on the whole weight range. The more
+precise height charge is requested only when the total is at most 106.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+open scoped NNReal BigOperators
+noncomputable section
+namespace ErdosWoods.Three.Levels
+open w357961 w357961.w075803 w903466
+open w403962 w403962.w816080
+
+variable {A : v746865} {d : v622112 A}
+
+def Supply (K : w444176 d 2) : Prop :=
+  ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → w226370) (z : σ → ℝ)
+    (a : σ × Fin 2 → ℝ≥0),
+    (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
+    Fintype.card σ ≤ K.Q ^ 15 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 26 →
+    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.w717789 60) 100 1 ∧
+      (∑ x, (a x : ℝ) ≤ 106 →
+        d.D y ≤ K.w557612 z a + K.w717789 9 * K.w014017 * K.J)
+
+end ErdosWoods.Three.Levels

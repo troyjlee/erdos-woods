@@ -1,0 +1,25 @@
+name = "TripleCutoff"
+version = "0.1.0"
+defaultTargets = ["Three"]
+moreLeanArgs = ["-j2", "-s65536"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "P"
+srcDir = ".lake/project-11"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3}
+
+[[lean_lib]]
+name = "Q"
+srcDir = ".lake/project-11"
+leanOptions = {autoImplicit = true, relaxedAutoImplicit = true}
+
+[[lean_lib]]
+name = "Three"

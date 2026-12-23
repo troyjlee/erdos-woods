@@ -30,6 +30,23 @@ The theorem includes zero. Lean defines `Nat.primeFactors 0` to be empty.
 The [divisibility formulation](Applications.lean) also covers zero, where
 every prime divides it.
 
+## Three consecutive integers
+
+[The three-term project](three/README.md) proves a finite upper bound
+for a possible counterexample. For starts $x<y$ with matching prime
+sets at offsets $0,1,2$, the larger middle term $N=y+1$ satisfies
+
+$$
+\ln N < 2^{31{,}403{,}743}.
+$$
+
+This is the cutoff in [justin’s three-term preprint](https://hexagonmath.org/2612.05329v1).
+[The Lean statement](three/Three/Cutoff/Main.lean) also covers one-sided
+inclusion of the larger triple’s prime sets in the smaller triple’s.
+The bound leaves a finite range far beyond direct search.
+The [reproduction instructions](three/README.md#rebuild-and-verify)
+are independent of the four-term build.
+
 ## Why four terms suffice
 
 The main estimate, [`ErdosWoods.four_radical`](src/FourBound.lean), states

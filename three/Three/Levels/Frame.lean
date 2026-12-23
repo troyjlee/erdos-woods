@@ -1,0 +1,45 @@
+import P.M20073
+import Three.Residue.Sizes
+
+/-!
+# Level parameters for the two-term residue lift
+
+This is the frame of §11 of Hexagon 2612.05329v1. Compared to
+P.M14276 in Project 11, the dimension and height of the large level
+are now ⌊J^(1/5)⌋ and J^(3/2).
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+open scoped NNReal BigOperators
+noncomputable section
+namespace ErdosWoods.Three.Levels
+open w357961 w357961.w075803 w903466
+open w403962 w403962.w816080
+
+variable {A : v746865} {d : v622112 A}
+
+def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
+  level := S
+  J := J
+  Q := Q
+  π := J ^ (-1 / 2 : ℝ)
+  μ := J ^ 6
+  D₀ := J ^ 2
+  D₁ := J ^ (3 / 2 : ℝ)
+  w544112 := t ^ 2
+  w070873 := w227886 J t Q
+  ρ := ⌊J ^ (1 / 5 : ℝ)⌋₊
+  ρ₀ := ⌊t ^ 206⌋₊
+  k := Q ^ 122
+
+variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
+
+structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
+  num : w222001 S 190 J t
+  sizes : S.sizes = w799146 J t Q
+  ht : Residue.Sizes J t
+  hQ : 100 ≤ Q
+  prec : 512 * (Q : ℝ)^86 ≤ t^3
+
+end ErdosWoods.Three.Levels
