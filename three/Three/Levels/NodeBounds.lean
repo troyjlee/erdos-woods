@@ -50,28 +50,28 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
 /-- The smaller sample uses the square root estimate of Project 11, P.M04019. -/
 theorem node_precision (hN : (frame S J t Q).w919035) :
     let K := frame S J t Q
-    K.w717789 36 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 36 := by
+    K.w717789 35 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.w717789 35 := by
   set K := frame S J t Q
-  have hk : (K.k : ℝ) = 200 * (K.Q : ℝ) ^ 72 := by simp [K, frame]
+  have hk : (K.k : ℝ) = 200 * (K.Q : ℝ) ^ 70 := by simp [K, frame]
   have w605702 : (K.Q : ℝ) ^ 61 ≤ K.w014017 :=
     h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 51)).trans h.lam)
   have one : 1 ≤ K.w717789 61 := (one_le_div (hN.w108856 61)).2 w605702
-  have u := hN.w057182 (by decide : 36 < 60)
+  have u := hN.w057182 (by decide : 35 < 60)
   have v := hN.w216088 (by decide : 60 ≤ 61)
-  have hQ := hN.w108856 72
-  have w264636 : (0 : ℝ) < 1 / (10 * (K.Q : ℝ) ^ 36) :=
-    div_pos one_pos (mul_pos (by norm_num) (hN.w108856 36))
-  have hq : ((2:ℕ) : ℝ) / K.k ≤ (1 / (10 * (K.Q : ℝ) ^ 36)) ^ 2 := by
-    rw [show (1 / (10 * (K.Q : ℝ) ^ 36)) ^ 2 = 1 / (100 * (K.Q : ℝ) ^ 72) by ring, hk,
+  have hQ := hN.w108856 70
+  have w264636 : (0 : ℝ) < 1 / (10 * (K.Q : ℝ) ^ 35) :=
+    div_pos one_pos (mul_pos (by norm_num) (hN.w108856 35))
+  have hq : ((2:ℕ) : ℝ) / K.k ≤ (1 / (10 * (K.Q : ℝ) ^ 35)) ^ 2 := by
+    rw [show (1 / (10 * (K.Q : ℝ) ^ 35)) ^ 2 = 1 / (100 * (K.Q : ℝ) ^ 70) by ring, hk,
       div_le_div_iff₀ (mul_pos (by norm_num) hQ) (mul_pos (by norm_num) hQ)]
     push_cast
     exact le_of_eq (by ring)
-  have hs : √(((2:ℕ) : ℝ) / K.k) ≤ 1 / (10 * (K.Q : ℝ) ^ 36) :=
+  have hs : √(((2:ℕ) : ℝ) / K.k) ≤ 1 / (10 * (K.Q : ℝ) ^ 35) :=
     (Real.sqrt_le_sqrt hq).trans_eq (Real.sqrt_sq w264636.le)
-  have hl : K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.w717789 36 / 10 := by
-    calc K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.level.lam * (1 / (10 * (K.Q : ℝ) ^ 36)) :=
+  have hl : K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.w717789 35 / 10 := by
+    calc K.level.lam * √(((2:ℕ) : ℝ) / K.k) ≤ K.level.lam * (1 / (10 * (K.Q : ℝ) ^ 35)) :=
           mul_le_mul_of_nonneg_left hs hN.w355061.le
-      _ = K.w717789 36 / 10 := by simp only [w444176.w717789]; ring
+      _ = K.w717789 35 / 10 := by simp only [w444176.w717789]; ring
   linarith only [one,u,v,hl]
 
 end Parameters

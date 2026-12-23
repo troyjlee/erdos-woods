@@ -22,7 +22,7 @@ variable {a : v235887 K dep τ}
 
 theorem average (a : v235887 K dep τ) (h : K.w919035)
     (w : w536022 dep × Fin n → ℝ≥0) (x : A.M.F) (b : ℝ)
-    (hx : K.w876224 a.frame w x (K.w717789 36) 100 1) (hn : w225675 x.w219048 ≤ K.Q * K.w014017)
+    (hx : K.w876224 a.frame w x (K.w717789 35) 100 1) (hn : w225675 x.w219048 ≤ K.Q * K.w014017)
     (hD : w620020.w680012 d a.q a.Λ x ≤ 2 * K.w717789 9 * K.w014017 * K.J) :
     ∃ l : ℤ, b ≤ l ∧ l ≤ b + 3 * width K ∧
       -(2 * width K * K.J) ≤ w620020.w653858 d a.q a.Λ (x.step l) := by
@@ -36,7 +36,7 @@ theorem average (a : v235887 K dep τ) (h : K.w919035)
   set r := w875043.w433116 ((⌊b⌋ : ℤ) : ℝ) (L : ℝ≥0) x
   have hr : K.w113098 2 r :=
     ⟨hrf, w573582.mono (by omega), by push_cast at w252782 ⊢; linarith [h.w578368]⟩
-  have w305054 : v288354.w836350 K.level a.frame r (K.w717789 36) (10 * K.π)
+  have w305054 : v288354.w836350 K.level a.frame r (K.w717789 35) (10 * K.π)
       ((K.Q : ℝ) ^ 10 * K.μ) := by
     refine w546358 K.level a.frame r _ _ _ _ _ _ (hComp K.level a.frame x _ _ _ _
       (w875043.w493508 _ _) (w875043.w926925 _ _) (hx.w130928 h)) le_rfl ?_ ?_
@@ -44,24 +44,24 @@ theorem average (a : v235887 K dep τ) (h : K.w919035)
     · push_cast; nlinarith [h.w837146, h.w429866 10]
   have htop := a.top r _ (hr.w921159 h
     (le_trans (by norm_num) (h.w118401.trans (Nat.le_self_pow (by norm_num) _))))
-    (h.w978070 36).le w305054
+    (h.w978070 35).le w305054
   have w513829 := h.w705503
   have w605702 := h.w416030
   have hP : 0 ≤ K.w014017 * K.J := by positivity
   have w089285 : K.Q * K.w717789 10 = K.w717789 9 := h.w716782 9
-  have w861758 := h.w257874 (a := 6) (i := 30) (j := 36) rfl
+  have w861758 := h.w257874 (a := 6) (i := 29) (j := 35) rfl
   have t1 : K.w717789 10 * K.J * w225675 r.w219048 ≤ K.w717789 9 * (K.w014017 * K.J) :=
     calc K.w717789 10 * K.J * w225675 r.w219048 ≤ K.w717789 10 * K.J * (K.Q * K.w014017) := by
           gcongr
           · exact mul_nonneg (h.w978070 10).le w513829.le
           · exact hrn.trans hn
       _ = K.w717789 9 * (K.w014017 * K.J) := by rw [← w089285]; ring
-  have t2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * K.w717789 36 =
-      K.w717789 30 * (K.w014017 * K.J) := by
+  have t2 : (K.Q : ℝ) ^ 6 * K.w014017 * K.J * K.w717789 35 =
+      K.w717789 29 * (K.w014017 * K.J) := by
     rw [← w861758]; ring
   have w823203 : K.w717789 40 * K.J ≤ K.w717789 40 * (K.w014017 * K.J) := by
     nlinarith [mul_le_mul_of_nonneg_left w605702 (mul_nonneg (h.w978070 40).le w513829.le)]
-  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 30 by norm_num)) hP
+  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 29 by norm_num)) hP
   have w874698 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 40 by norm_num)) hP
   refine ⟨c, ?_, ?_, ?_⟩
   · have : (⌊b⌋ : ℝ) + 1 ≤ c := by exact_mod_cast hc1

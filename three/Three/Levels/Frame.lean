@@ -38,7 +38,7 @@ def frame (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : w444176 d 2 where
   w070873 := w227886 J t Q
   ρ := ⌊t ^ 66⌋₊
   ρ₀ := ⌊t ^ 60⌋₊
-  k := 200 * Q ^ 72
+  k := 200 * Q ^ 70
 
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
@@ -47,6 +47,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Lyric J t
   hQ : 100 ≤ Q
-  prec : 512 * (Q : ℝ)^36 ≤ t^3
+  prec : 512 * (Q : ℝ)^35 ≤ t^3
 
 end ErdosWoods.Three.Levels

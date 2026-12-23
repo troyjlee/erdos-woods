@@ -4,7 +4,7 @@ import Three.Levels.Frame
 # Power comparisons for the arithmetic construction
 
 In place of requiring Q^200 ≤ t, use the precision inequality
-512 Q^36 ≤ t^3. In particular the number 200 Q^72 of nodes is at most
+512 Q^35 ≤ t^3. In particular the number 200 Q^70 of nodes is at most
 t^6. All logarithmic comparisons use log J ≤ t.
 -/
 
@@ -27,39 +27,62 @@ theorem huge : 4000 ≤ t := le_trans (by norm_num) h.ht.huge
 theorem height : 4000 ≤ J := h.huge.trans h.ht.tJ
 theorem q100 : (100:ℝ) ≤ Q := by exact_mod_cast h.hQ
 theorem q1 : (1:ℝ) ≤ Q := by linarith only [h.q100]
-theorem precision : 8 * (Q:ℝ)^12 ≤ t := by
+theorem price_bound : 512 * (Q:ℝ)^35 ≤ t^3 := h.prec
+
+theorem precision : 100 * (Q:ℝ)^11 ≤ t := by
   apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
-  rw [mul_pow, ← pow_mul]
-  norm_num
-  exact h.prec
+  refine le_trans ?_ h.prec
+  rw [mul_pow, ← pow_mul, show 35 = 2 + 11 * 3 by decide, pow_add, ← mul_assoc]
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  exact le_trans (by norm_num : (100:ℝ)^3 ≤ 512*100^2)
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h.q100 _) (by positivity))
 
-theorem price_bound : 512 * (Q:ℝ)^36 ≤ t^3 := h.prec
-
-theorem qpow {r : ℕ} (hr : r ≤ 12) : (Q:ℝ)^r ≤ t :=
+theorem qpow {r : ℕ} (hr : r ≤ 11) : (Q:ℝ)^r ≤ t :=
   (pow_le_pow_right₀ h.q1 hr).trans ((le_mul_of_one_le_left (by positivity)
-    (by norm_num : (1:ℝ) ≤ 8)).trans h.precision)
+    (by norm_num : (1:ℝ) ≤ 100)).trans h.precision)
 
-theorem nodes : 200*(Q:ℝ)^72 ≤ t^6 := by
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 6)
+theorem nodes : 200*(Q:ℝ)^70 ≤ t^6 := by
+  rw [show (6:ℕ) = 3*2 by decide, pow_mul t]
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.prec 2)
   rw [mul_pow,←pow_mul]
-  exact mul_le_mul_of_nonneg_right (by norm_num : (200:ℝ) ≤ 8^6) (by positivity)
+  exact mul_le_mul_of_nonneg_right (by norm_num : (200:ℝ) ≤ 512^2) (by positivity)
 
 theorem q28 : (Q:ℝ)^28 ≤ t^3 := by
   calc
-    _ ≤ (Q:ℝ)^(12*3) := pow_le_pow_right₀ h.q1 (by decide)
+    _ ≤ (Q:ℝ)^(11*3) := pow_le_pow_right₀ h.q1 (by decide)
     _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
 
 theorem q61 : (Q:ℝ)^61 ≤ t^6 :=
-  calc (Q:ℝ)^61 ≤ (Q:ℝ)^(12*6) := pow_le_pow_right₀ h.q1 (by decide)
+  calc (Q:ℝ)^61 ≤ (Q:ℝ)^(11*6) := pow_le_pow_right₀ h.q1 (by decide)
        _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
 
-theorem seven : 7*(Q:ℝ)^60 ≤ t^5 := by
-  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 5)
-  rw [mul_pow,←pow_mul]
-  exact mul_le_mul_of_nonneg_right (by norm_num : (7:ℝ) ≤ 8^5) (by positivity)
+theorem seven4 : (7*(Q:ℝ)^60)^4 ≤ t^21 := by
+  rw [show (21:ℕ) = 3*7 by decide, pow_mul t]
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.prec 7)
+  rw [mul_pow, mul_pow (512:ℝ), ←pow_mul, ←pow_mul]
+  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ h.q1 (by decide))
+    (by positivity) (by positivity)
 
-theorem q60 : (Q:ℝ)^60 ≤ t^5 :=
+theorem seven : 7*(Q:ℝ)^60 ≤ t^6 := by
+  refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 6)
+  rw [mul_pow,←pow_mul]
+  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ h.q1 (by decide))
+    (by positivity) (by positivity)
+
+theorem q60 : (Q:ℝ)^60 ≤ t^6 :=
   (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 7)).trans h.seven
+
+theorem mesh : t^2 * (2 * (Q:ℝ)^60) ≤ J^(1/20:ℝ) := by
+  have ht := h.ht.pos
+  have hh : (2*(Q:ℝ)^60)^4 ≤ t^21 :=
+    (pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right
+      (by norm_num : (2:ℝ) ≤ 7) (by positivity)) _).trans h.seven4
+  apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
+  rw [← Real.rpow_mul_natCast h.ht.Jpos.le, show (1/20:ℝ)*(20:ℕ) = 1 by norm_num,
+    Real.rpow_one, mul_pow, show 20 = 4*5 by decide, pow_mul (2*(Q:ℝ)^60)]
+  refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hh 5) (by positivity)).trans ?_
+  rw [←pow_mul, ←pow_mul, ←pow_add]
+  exact (pow_le_pow_right₀ h.ht.one (by decide : 2*(4*5)+21*5 ≤ 150)).trans h.ht.height
 
 theorem lam : t^51 ≤ (S.lam:ℝ) := by rw [h.num.lam]; exact Nat.le_ceil _
 theorem lam_upper : (S.lam:ℝ) ≤ t^52 := by
@@ -107,14 +130,18 @@ theorem tall : 2*t^67 ≤ J^(9/20:ℝ) := by
   rw [← pow_succ', ←pow_mul]
   exact pow_le_pow_right₀ h.ht.one (by decide)
 
-theorem capacity : t^71 ≤ J^(19/40:ℝ) := by
+theorem capacity : (Q:ℝ)^60 * t^66 ≤ J^(19/40:ℝ) := by
   have ht := h.ht.pos
+  have hh : ((Q:ℝ)^60)^4 ≤ t^21 :=
+    (pow_le_pow_left₀ (by positivity) (le_mul_of_one_le_left
+      (by positivity) (by norm_num : (1:ℝ) ≤ 7)) _).trans h.seven4
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,
-      show (19/40:ℝ)*(40:ℕ) = (↑(19:ℕ):ℝ) by norm_num, Real.rpow_natCast]
+      show (19/40:ℝ)*(40:ℕ) = (↑(19:ℕ):ℝ) by norm_num, Real.rpow_natCast, mul_pow,
+      show 40 = 4*10 by decide, pow_mul ((Q:ℝ)^60)]
+  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hh 10) (by positivity)).trans ?_
   refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.ht.height 19)
-  rw [← pow_mul, ← pow_mul]
-  exact pow_le_pow_right₀ h.ht.one (by decide)
+  rw [←pow_mul, ←pow_mul, ←pow_add, ←pow_mul]
 
 theorem pow_root {r : ℕ} (hr : r ≤ 7) : t^r ≤ J^(1/20:ℝ) :=
   (pow_le_pow_right₀ h.ht.one hr).trans h.root

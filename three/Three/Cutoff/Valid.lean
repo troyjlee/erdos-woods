@@ -4,7 +4,7 @@ import Three.Levels.Powers
 # Frame admissibility
 
 Adapted from P.M20073, using the new exponents for dimension, height,
-and precision. The discrepancy hypothesis uses the exponent 36
+and precision. The discrepancy hypothesis uses the exponent 35
 in the scoped build of P.M14276.
 -/
 
@@ -59,8 +59,9 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
   have rank_sq := (pow_le_pow_left₀ (Nat.cast_nonneg _) w907243 2).trans_eq h31
   have rank_hi := w907243.trans h30
   rw [w573381] at w825814
+  have mesh := h.mesh
   have tw := h.root
-  generalize J ^ (1 / 20 : ℝ) = w at w573381 h30 hlev hpi w607588 hw0 rank_hi rank_sq w825814 tw
+  generalize J ^ (1 / 20 : ℝ) = w at w573381 h30 hlev hpi w607588 hw0 rank_hi rank_sq w825814 tw mesh
   have hq := h.q100
   have w094685 := h.q1
   have w038255 := h.ht.one
@@ -86,7 +87,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
       w054410 := by decide
       w804391 := le_trans (by decide) h.hQ
       w144903 := w768266
-      w212723 := h.q60.trans ((pow_le_pow_right₀ w038255 (by decide : 5 ≤ 51)).trans w605702)
+      w212723 := h.q60.trans ((pow_le_pow_right₀ w038255 (by decide : 6 ≤ 51)).trans w605702)
       w001460 := ?_
       w598881 := ⟨h.num.w199728.1,Or.inr ⟨hD,h.num.coupled⟩⟩
       trace := ?_
@@ -112,9 +113,9 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
         _ ≤ (7*(Q:ℝ)^60)^2 := by
               rw [mul_pow,← pow_mul]
               exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
-        _ ≤ (t ^ 5)^2 := pow_le_pow_left₀ (by positivity) h.seven _
+        _ ≤ (t ^ 6)^2 := pow_le_pow_left₀ (by positivity) h.seven _
         _ ≤ w^30 := by
-              exact (pow_le_pow_left₀ (by positivity) (tuck (by decide : 5 ≤ 7)) 2).trans
+              exact (pow_le_pow_left₀ (by positivity) (tuck (by decide : 6 ≤ 7)) 2).trans
                 (pow_le_pow_right₀ hw1 (by decide))
       calc 8 * ((expanded S J).w128037 : ℝ) * S.η ≤ 8 * w ^ 10 * (J ^ 2)⁻¹ := by rw [hη]; gcongr
         _ = 8 * w ^ 10 / (w ^ 20) ^ 2 := by rw [w607588, div_eq_mul_inv]
@@ -128,22 +129,17 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
   ·
     change 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 ≤ J / (Q : ℝ) ^ 60
     rw [le_div_iff₀ (by positivity)]
-    have w352159 : 2 * (Q:ℝ)^60 ≤ t^5 :=
-      (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 7) (by positivity)).trans h.seven
-    calc 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 * (Q : ℝ) ^ 60 = S.w888671 *
-        ((expanded S J).w128037 : ℝ) ^ 2 * (2 * (Q : ℝ) ^ 60) := by ring
-      _ ≤ t ^ 2 * w^19 * t^5 :=
-        mul_le_mul (mul_le_mul hc₀ rank_sq (by positivity) (by positivity))
-          w352159 (by positivity) (by positivity)
-      _ = t ^ 7 * w ^ 19 := by ring
-      _ ≤ w * w ^ 19 := mul_le_mul_of_nonneg_right (tuck (by decide)) (by positivity)
+    calc 2 * S.w888671 * ((expanded S J).w128037 : ℝ) ^ 2 * (Q : ℝ) ^ 60 =
+          (S.w888671 * (2 * (Q : ℝ) ^ 60)) * ((expanded S J).w128037 : ℝ)^2 := by ring
+      _ ≤ w * w ^ 19 := mul_le_mul
+        ((mul_le_mul_of_nonneg_right hc₀ (by positivity : 0 ≤ 2 * (Q : ℝ) ^ 60)).trans mesh)
+        rank_sq (by positivity) (by positivity)
       _ = J := by rw [w607588]; ring
   · change Q ^ 60 * ⌊t ^ 66⌋₊ ≤ (expanded S J).w128037 ∧
       (Q : ℝ) ^ 60 * (⌊t ^ 66⌋₊ : ℕ) * J ^ 2 ≤ S.w710886 ∧ J ≤ J ^ 2 ∧
       (S.lam : ℝ) ≤ (⌊t ^ 66⌋₊ : ℕ)
     have product : (Q : ℝ) ^ 60 * (⌊t ^ 66⌋₊ : ℝ) ≤ J^(19/40:ℝ) := calc
-      _ ≤ t ^ 5 * t ^ 66 := mul_le_mul h.q60 (Nat.floor_le (by positivity)) (by positivity) (by positivity)
-      _ = t ^ 71 := by rw [←pow_add]
+      _ ≤ (Q : ℝ) ^ 60 * t ^ 66 := mul_le_mul_of_nonneg_left (Nat.floor_le (by positivity)) (by positivity)
       _ ≤ J^(19/40:ℝ) := h.capacity
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [rank_eq]
@@ -214,16 +210,19 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
     have w000344 : t ^ 2 + 11 * t ≤ t ^ 3 := w034372 w574991
     refine ⟨sq_nonneg t, by rw [h.num.w768481]; linarith, ?_, le_rfl, ?_⟩
     · rw [h.num.w768481, le_div_iff₀ (by positivity)]
-      calc (t ^ 2 + 11 * t) * (Q : ℝ) ^ 60 ≤ t ^ 3 * t ^ 5 := by
+      calc (t ^ 2 + 11 * t) * (Q : ℝ) ^ 60 ≤ t ^ 3 * t ^ 6 := by
             gcongr; exact h.q60
-        _ = t ^ 8 := by ring
-        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 8 ≤ 150)).trans h.ht.height
+        _ = t ^ 9 := by ring
+        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 150)).trans h.ht.height
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
-        have h12 : 2 * (Q : ℝ) ^ 12 ≤ t := by
-          exact (mul_le_mul_of_nonneg_right (by norm_num : (2:ℝ) ≤ 8) (by positivity)).trans h.precision
+        have h12 : 2 * (Q : ℝ) ^ 12 ≤ t^2 := by
+          refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.precision 2)
+          rw [mul_pow, ← pow_mul]
+          exact mul_le_mul (by norm_num) (pow_le_pow_right₀ h.q1 (by decide))
+            (by positivity) (by positivity)
         calc 2 * t ^ 2 * (Q : ℝ) ^ 12 = t ^ 2 * (2 * (Q : ℝ) ^ 12) := by ring
-          _ ≤ t ^ 2 * t ^ 2 := by gcongr; exact h12.trans (le_self_pow₀ w038255 two_ne_zero)
+          _ ≤ t ^ 2 * t ^ 2 := by gcongr
           _ = t ^ 4 := by ring
           _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 4 ≤ 7)).trans w404545
       unfold w227886
@@ -244,21 +243,21 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 ≤ (S.lam:�
     calc (S.lam : ℝ) ^ 3 ≤ J ^ 3 := by gcongr
       _ ≤ J ^ 10 := pow_le_pow_right₀ hJ1 (by norm_num)
       _ ≤ _ := p1
-  · change 2 ≤ 200 * Q ^ 72 ∧ 200 * Q ^ 72 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 66⌋₊ ∧
-      ((200 * Q ^ 72 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
+  · change 2 ≤ 200 * Q ^ 70 ∧ 200 * Q ^ 70 * ⌊t ^ 60⌋₊ ≤ ⌊t ^ 66⌋₊ ∧
+      ((200 * Q ^ 70 : ℕ) : ℝ) * J ^ (34 / 20 : ℝ) ≤ J ^ 2
     have hk := h.nodes
     refine ⟨?_, ?_, ?_⟩
-    · have hq : 1 ≤ Q ^ 72 := one_le_pow₀ (by have := h.hQ; omega)
+    · have hq : 1 ≤ Q ^ 70 := one_le_pow₀ (by have := h.hQ; omega)
       omega
     · apply Nat.le_floor
       push_cast
-      calc 200 * (Q : ℝ) ^ 72 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^6 * t ^ 60 := by
+      calc 200 * (Q : ℝ) ^ 70 * (⌊t ^ 60⌋₊ : ℝ) ≤ t^6 * t ^ 60 := by
             gcongr
             exact Nat.floor_le (by positivity)
         _ = t ^ 66 := by rw [← pow_add]
     · push_cast
       rw [hlev, w607588]
-      calc 200 * (Q : ℝ) ^ 72 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
+      calc 200 * (Q : ℝ) ^ 70 * w ^ 34 ≤ w ^ 6 * w ^ 34 := by
             gcongr
             exact hk.trans ((tuck (by decide)).trans (le_self_pow₀ hw1 (by decide)))
         _ = (w ^ 20) ^ 2 := by ring
