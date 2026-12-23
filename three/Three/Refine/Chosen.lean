@@ -15,23 +15,23 @@ open w439130 w439130.w873140 w357961
 open Ambient Threshold Volume Volume.Two
 
 def s : Scale :=
-  ⟨⟨6,6/816,by norm_num,by norm_num⟩,e/34,by have := e_pos; positivity⟩
-def D : ℕ := 34 * 6380000 * 816
+  ⟨⟨6,6/768,by norm_num,by norm_num⟩,e/32,by have := e_pos; positivity⟩
+def D : ℕ := 32 * 1750000 * 768
 def F : ℝ := factor 459 D
 def m : ℕ := size 459 D
 
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^2794 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^345 := by
+theorem A_upper : s.base.A ≤ 2^282 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s]) Rule.scale_big
 
 theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,e]
-theorem width : s.base.N = 1/816 := by norm_num [s,w560388.w816080.N]
+theorem width : s.base.N = 1/768 := by norm_num [s,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^345*s.base.N := by
+theorem N_lower : 1 ≤ 2^282*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
@@ -84,7 +84,7 @@ private theorem density : Real.exp (-27*(604/100)^2/4) / 4 ≤
 theorem mass : box (604/100) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have z := mul_le_mul_of_nonneg_right density (by positivity : 0 ≤ (((1:ℝ)/D)^2/8)^17)
+  have z := mul_le_mul_of_nonneg_right density (by positivity : 0 ≤ (((1:ℝ)/D)^2/8)^16)
   linarith only [z]
 
 theorem gaussian_cost : 27*(604/100:ℝ)^2/4 ≤ ((459:ℕ):ℝ)*Real.log 2 := by

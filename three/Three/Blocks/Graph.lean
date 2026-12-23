@@ -36,7 +36,7 @@ theorem inverse_identity (q : ℕ) :
 theorem t_fit (hq : 1 < q) (hn : 2 ≤ N) : a.tNum q < q^(a.mass q) :=
   (Nat.mod_lt _ (Nat.pos_of_dvd_of_pos a.dvd (cubic_pos hn))).trans_le (a.repeated_bounds hq).1
 
-theorem v_fit (hq : 1 < q) : a.vNum q ≤ q^35 * q^(level q N) := by
+theorem v_fit (hq : 1 < q) : a.vNum q ≤ q^M.budget * q^(level q N) := by
   apply Nat.div_le_of_le_mul
   rw [pow_add,← mul_assoc]
   exact Nat.mul_le_mul_right _ (a.repeated_bounds hq).2

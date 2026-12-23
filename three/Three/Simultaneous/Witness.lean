@@ -19,7 +19,7 @@ variable {R : Type*} [CommRing R] {a b c d i j n k p : ℕ} {x y : R}
 open ErdosWoods.Three.Witt
 variable {E : Tests R} {D : R} {m : ℕ}
 
-open Compact Orders Polynomial
+open Grouped Orders Polynomial
 open scoped Polynomial.Bivariate
 variable {K : Type*} [Field K] [Fact p.Prime] {w : Slot → ℕ}
 
@@ -53,7 +53,7 @@ variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}
 variable {L : Size R} {f : K →+* R} {F : Type*} [Field F] {φ : R →+* F}
 
 /-- Only the first coordinates of S and Y are prescribed at the target. -/
-theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 35)
+theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 30)
     (c : Costs z E.deg) (t : Local z w E) (r : Weighted z L)
     (base : ∀ a, E.deg.le 0 (f a)) (other : ∀ a, L.le 0 (f a))
     (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) x)

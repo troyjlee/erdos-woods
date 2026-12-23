@@ -45,7 +45,7 @@ theorem fee_all (I : Finset Labels) :
       rw [Real.exp_le_exp]
       unfold fee f surcharge
       split_ifs <;> norm_num
-    _ = _ := by
+    _ ≤ _ := by
       rw [coordinate_prod (fun j => Real.exp (f j)), ←Real.exp_nat_mul,
         ←Real.exp_nat_mul, ←Real.exp_add]
       norm_num [f,surcharge]

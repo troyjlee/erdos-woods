@@ -53,8 +53,8 @@ theorem cost : 13*capacity*tolerance/Volume.Paper.s.base.N + 6*(capacity*toleran
   have pm : (0:ℝ) < Volume.Paper.m := Nat.cast_pos.mpr (by decide +kernel)
   have pr : (0:ℝ) < R := Nat.cast_pos.mpr (by decide +kernel)
   rw [Volume.Paper.width, tolerance]
-  have pay : (13*1088+6:ℝ)*capacity*256*Volume.Paper.m ≤ (R:ℝ)^4 := by
-    exact_mod_cast (show (13*1088+6:ℕ)*capacity*256*Volume.Paper.m ≤ R^4 by decide +kernel)
+  have pay : (13*1024+6:ℝ)*capacity*256*Volume.Paper.m ≤ (R:ℝ)^4 := by
+    exact_mod_cast (show (13*1024+6:ℕ)*capacity*256*Volume.Paper.m ≤ R^4 by decide +kernel)
   field_simp
   linarith only [pay]
 

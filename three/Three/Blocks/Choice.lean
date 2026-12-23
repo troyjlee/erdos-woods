@@ -7,7 +7,7 @@ import Mathlib.Data.Finset.Max
 # Choosing one row for all primes at once
 
 A weighted version of the six-block lemma of Hexagon 2612.05329v1.
-A single argument now applies to the six-factor and five-factor tables.
+A single argument now applies to all tables of denominations.
 -/
 
 set_option autoImplicit false
@@ -21,7 +21,9 @@ structure Catalogue where
   rows : ℕ
   active : 0 < rows
   weight : Fin rows → Fin (last+1) → ℕ
-  valid : ∀ k, weight k 0 = 1 ∧ StrictMono (weight k) ∧ (∑ j, weight k j) ≤ 35
+  budget : ℕ
+  cap : budget ≤ 165
+  valid : ∀ k, weight k 0 = 1 ∧ StrictMono (weight k) ∧ (∑ j, weight k j) ≤ budget
   count : Fin rows → ℕ → Fin (last+1) → ℕ
   represent : ∀ k e, (∑ i, weight k i * count k e i) = e
   copies : Fin rows → ℕ
@@ -114,6 +116,8 @@ theorem divides (k : T.RowAt) (B : T.SlotAt → ℕ) : T.repeated k B ∣ T.prim
 end Catalogue
 
 def six : Catalogue where
+  budget := 35
+  cap := by decide
   last := 5
   rows := 10
   active := by decide

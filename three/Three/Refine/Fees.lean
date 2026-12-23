@@ -6,7 +6,7 @@ import Three.Refine.Ratio
 
 For a displacement supported on the depth-one coordinates, the
 logarithmic cost at depth zero is at most 1/20000, and at depth
-one at most 38/10000. Their sum is below 28/1000.
+one at most 41/10000. Their sum is below 28/1000.
 -/
 
 set_option autoImplicit false
@@ -22,12 +22,12 @@ open Volume Volume.Two Ambient Threshold
 
 abbrev Labels := v973332 depth
 
-theorem count : Fintype.card Labels = 17 := coordinate_count
+theorem count : Fintype.card Labels = 16 := coordinate_count
 
 def params (σ : ℝ) : w478944 := parameters (Fintype.card Labels) 2 3 e σ
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
-    4*(params σ).Δ + (params σ).N + 24 ≤ 13/10000*σ := by
+    4*(params σ).Δ + (params σ).N + 24 ≤ 14/10000*σ := by
   norm_num [params,count,parameters,lengthScale,radius,e]
   linarith only [huge σ h]
 
@@ -36,7 +36,7 @@ theorem order_le (β : Labels) : β.1.2 ≤ 1 := by
   have b := β.2
   omega
 
-def fee (j : ℕ) : ℝ := if j = 0 then 1/20000 else 38/10000
+def fee (j : ℕ) : ℝ := if j = 0 then 1/20000 else 41/10000
 
 theorem fee_product :
     (∏ β : Labels, Real.exp (fee β.1.2)) ≤ Real.exp (28/1000) := by

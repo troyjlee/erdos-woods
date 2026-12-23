@@ -25,7 +25,7 @@ theorem word : WordStep := by
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
   have hσ : 0 < σ := by
     have hn : (1 : ℝ) ≤ n := by exact_mod_cast S.sizes.order
-    have ha : (3/2 : ℝ) ≤ a := S.sizes.tail.1
+    have ha : (1 : ℝ) ≤ a := S.sizes.tail.1
     have he : 0 < e := S.sizes.tolerance.1
     refine lt_of_lt_of_le ?_ S.sizes.large
     have : (0 : ℝ) < Fintype.card (v973332 dep) := by linarith

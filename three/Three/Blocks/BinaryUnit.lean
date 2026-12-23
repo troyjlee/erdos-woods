@@ -1,4 +1,4 @@
-import Three.Blocks.Compact
+import Three.Blocks.Binary
 
 /-!
 # A reciprocal for the sixth power of the denominator
@@ -10,7 +10,7 @@ possible to clear six powers in one use of the unit equation.
 
 set_option autoImplicit false
 noncomputable section
-namespace ErdosWoods.Three.Compact
+namespace ErdosWoods.Three.Grouped
 
 variable {N q : ℕ} (a : Data N)
 
@@ -23,7 +23,7 @@ theorem inverse_identity (q : ℕ) :
 theorem t_fit (hq : 1 < q) (hn : 2 ≤ N) : tNum a q < q^(a.mass q) :=
   (Nat.mod_lt _ (Nat.pos_of_dvd_of_pos a.dvd (cubic_pos hn))).trans_le (a.repeated_bounds hq).1
 
-theorem v_fit (hq : 1 < q) : vNum a q ≤ q^35 * q^(6*level q N) := by
+theorem v_fit (hq : 1 < q) : vNum a q ≤ q^92 * q^(6*level q N) := by
   apply Nat.div_le_of_le_mul
   rw [pow_add,← mul_assoc]
   exact Nat.mul_le_mul_right _ (a.repeated_bounds hq).2
@@ -45,4 +45,4 @@ theorem unit_eq (t : R) (inverse : (q:R) * t = 1) :
   exact Eq.trans (by ring) e
 
 #print axioms unit_eq
-end ErdosWoods.Three.Compact
+end ErdosWoods.Three.Grouped

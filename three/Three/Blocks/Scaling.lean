@@ -36,10 +36,10 @@ theorem upper_level (hq : 1 < q) (hn : 0 < N) :
 def moment {n : ℕ} (w b : Fin n → ℕ) := ∑ i, w i * b i
 
 private theorem envelope {n : ℕ} {B w b : Fin n → ℕ} (hq : 1 < q)
-    (budget : (∑ i, w i) ≤ 35)
+    {u : ℕ} (budget : (∑ i, w i) ≤ u)
     (fit : ∀ i, B i ≤ q^(b i) ∧ q^(b i) ≤ B i*q) :
     (∏ i, (B i)^(w i)) ≤ q^moment w b ∧
-    q^moment w b ≤ (∏ i, (B i)^(w i)) * q^35 := by
+    q^moment w b ≤ (∏ i, (B i)^(w i)) * q^u := by
   have eq : q^moment w b = ∏ i, (q^(b i))^(w i) := by
     rw [moment,← prod_pow_eq_pow_sum]
     exact prod_congr rfl fun i _ => by rw [mul_comm,pow_mul]
@@ -75,9 +75,9 @@ theorem within (hq : 1 < q) (hn : 2 ≤ N) :
   apply (Nat.pow_le_pow_iff_right hq).mp
   have s := envelope hq (T.valid a.row).2.2 (a.base_bounds hq)
   calc
-    _ ≤ T.primary a.row a.B * q^35 := s.2
+    _ ≤ T.primary a.row a.B * q^T.budget := s.2
     _ ≤ N^3 * q^(55*3) := Nat.mul_le_mul (a.prod.le.trans (cubic_le hn))
-      (Nat.pow_le_pow_right (by omega) (by decide))
+      (Nat.pow_le_pow_right (by omega) T.cap)
     _ = (N*q^55)^3 := by rw [mul_pow,← pow_mul]
     _ ≤ (q^(55*level q N))^3 := Nat.pow_le_pow_left (lower_level hq N) _
     _ = _ := by rw [← pow_mul,target,mul_comm _ 3]
@@ -100,8 +100,8 @@ theorem cap (hq : 1 < q) (hn : 2 ≤ N) (i : T.SlotAt) :
       (mem_univ i))
 
 theorem repeated_bounds (hq : 1 < q) :
-    a.U ≤ q ^ a.mass q ∧ q ^ a.mass q ≤ a.U * q^35 := by
-  have b : (∑ i, (T.weight a.row i - 1)) ≤ 35 :=
+    a.U ≤ q ^ a.mass q ∧ q ^ a.mass q ≤ a.U * q^T.budget := by
+  have b : (∑ i, (T.weight a.row i - 1)) ≤ T.budget :=
     le_trans (sum_le_sum fun _ _ => Nat.sub_le _ _) (T.valid a.row).2.2
   have e : a.mass q = moment (fun i => T.weight a.row i - 1) (a.base q) := by
     simp only [mass,exponent,moment,Nat.mul_add,mul_ite,mul_zero,sum_add_distrib,

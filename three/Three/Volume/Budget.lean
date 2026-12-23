@@ -1,7 +1,7 @@
 import Three.Volume.Coordinates
 
 /-!
-# Normalization for the nineteen coordinate box
+# Normalization for the sixteen coordinate box
 
 If u pays for the Gaussian exponent in base two and D is the
 reciprocal of d, the factor below pays for a quarter of the box.
@@ -13,8 +13,8 @@ namespace ErdosWoods.Three.Volume
 open w439130 w439130.w873140 w357961
 open Ambient Threshold
 
-def factor (u D : ℕ) : ℕ := 8*2^(u+7)*(8*D^2)^17
-def size (u D : ℕ) : ℕ := factor u D*(Bridge.scale+1)*85
+def factor (u D : ℕ) : ℕ := 8*2^(u+5)*(8*D^2)^16
+def size (u D : ℕ) : ℕ := factor u D*(Bridge.scale+1)*80
 
 theorem factor_pays {A d : ℝ} {u D : ℕ} (hu : 27*A^2/4 ≤ u*Real.log 2)
     (hD : 0 < D) (hd : d = 1/D) :
@@ -26,7 +26,7 @@ theorem factor_pays {A d : ℝ} {u D : ℕ} (hu : 27*A^2/4 ≤ u*Real.log 2)
   rw [box_eq, hd]
   have pos : (0:ℝ) < D := by exact_mod_cast hD
   refine le_trans (b := (factor u D:ℝ) *
-    (1/(2:ℝ)^u*((1/(D:ℝ))^2/8)^17/2^7/4)) ?_ ?_
+    (1/(2:ℝ)^u*((1/(D:ℝ))^2/8)^16/2^5/4)) ?_ ?_
   · simp only [factor,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,pow_add]
     field_simp
     ring_nf
@@ -53,7 +53,7 @@ structure Inputs (s : Scale) (F : ℝ) (m : ℕ) : Prop where
 
 theorem box_inputs {s : Scale} {A d v : ℝ} {D u : ℕ}
     (hu : 27*A^2/4 ≤ u*Real.log 2) (hD : 0 < D) (hd : d = 1/D) (hv : box A d/4 ≤ v)
-    (hn' : 1 ≤ 2^345*s.base.N)
+    (hn' : 1 ≤ 2^282*s.base.N)
     (hm : 2^1201 ≤ size u D)
     (good : ∀ σ : ℝ, size u D ≤ σ → ∃ P, Good depth s e σ v P) :
     Inputs s (factor u D) (size u D) := by
@@ -78,11 +78,11 @@ theorem box_inputs {s : Scale} {A d v : ℝ} {D u : ℕ}
         exact mul_le_mul (by linarith only [e_small]) (mul_le_mul_of_nonneg_left h1 h2)
           (mul_nonneg h2 (mul_nonneg zero_le_two (sq_nonneg _))) (by linarith only [e_small])
   · calc
-      (factor u D:ℝ)*Bridge.scale ≤ (1/2)*(factor u D*(Bridge.scale+1)*85) := by
+      (factor u D:ℝ)*Bridge.scale ≤ (1/2)*(factor u D*(Bridge.scale+1)*80) := by
         nlinarith only [Nat.cast_nonneg (α:=ℝ) (factor u D),
           mul_nonneg (Nat.cast_nonneg (α:=ℝ) (factor u D)) (Nat.cast_nonneg (α:=ℝ) Bridge.scale)]
       _ ≤ (1-e)*size u D := by
-        have eq : (size u D:ℝ) = factor u D*(Bridge.scale+1)*85 := by rw [size]; push_cast; rfl
+        have eq : (size u D:ℝ) = factor u D*(Bridge.scale+1)*80 := by rw [size]; push_cast; rfl
         rw [← eq]
         exact mul_le_mul_of_nonneg_right (by linarith only [e_small]) (Nat.cast_nonneg _)
   · exact calibrate ⟨.s⟩ coordinates hk e_pos e_small (Nat.cast_nonneg _) vol hm' (price u D) good

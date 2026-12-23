@@ -7,7 +7,7 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Compact (Slot)
+open Grouped (Slot)
 
 open WittVector
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {a b : Point p K} {P : RingAt K}
@@ -17,15 +17,15 @@ variable {R S : Type} [CommRing R] [CommRing S] {w : Slot → ℕ}
 def eqMain (w : Slot → ℕ) (x : Point p R) :=
   norm (x .s) (x .y) - Q w (fun i => x (.x i))
 
-def eqRepeat (w : Slot → ℕ) (x : Point p R) :=
-  repeatPart w (fun i => x (.x i))^p - lo (x .W)
+def eqRepeat (w : Slot → ℕ) (x : Point p R) (j : Slot) :=
+  cofactor w (fun i => x (.x i)) j ^ p - lo (x .W) * lo (x (.z j))
 
 def eqUnit (x : Point p R) :=
   (lo (x .s)^6)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
 
 structure OnGraph (w : Slot → ℕ) (x : Point p R) : Prop where
   main : eqMain w x = 0
-  rep : eqRepeat w x = 0
+  rep : ∀ j, eqRepeat w x j = 0
   unit : eqUnit x = 0
 
 theorem main_map (w : Slot → ℕ) (x : Point p R) (f : R →+* S) :
@@ -33,8 +33,9 @@ theorem main_map (w : Slot → ℕ) (x : Point p R) (f : R →+* S) :
   simp only [eqMain,Q,ErdosWoods.Three.Witt.norm_map,map_sub,map_prod,map_pow]
 
 theorem repeat_map (w : Slot → ℕ) (x : Point p R) (f : R →+* S) :
-    f (eqRepeat w x) = eqRepeat w (fun i => WittVector.map f (x i)) := by
-  simp only [eqRepeat,repeatPart,lo_map,map_sub,map_pow,map_prod]
+    ∀ j, f (eqRepeat w x j) = eqRepeat w (fun i => WittVector.map f (x i)) j := by
+  intro j
+  simp only [eqRepeat,cofactor,Grouped.monomial,lo_map,map_sub,map_pow,map_prod,map_mul]
 
 theorem unit_map (x : Point p R) (f : R →+* S) :
     f (eqUnit x) = eqUnit (fun i => WittVector.map f (x i)) := by
@@ -43,7 +44,7 @@ theorem unit_map (x : Point p R) (f : R →+* S) :
 theorem constant (h : OnGraph w a) : OnGraph w (base a) := by
   constructor
   · rw [base_eq,← main_map,h.main,map_zero]
-  · rw [base_eq,← repeat_map,h.rep,map_zero]
+  · intro j; rw [base_eq,← repeat_map,h.rep,map_zero]
   rw [base_eq,← unit_map,h.unit,map_zero]
 where
   base_eq : base a = fun i => WittVector.map (C : K →+* RingAt K) (a i) := rfl
@@ -65,21 +66,21 @@ theorem frob_diff {O : Order R} [CharP R p] {x y : WittVector p R} (h : Close O 
   have t := O.pow (Small.low h) p
   rwa [map_sub,sub_pow_char,mul_one] at t
 
-theorem repeat_order (h : OnGraph w a) :
-    (order K (standard p)).ge p (eqRepeat w (shifted a)) := by
-  let B (x : Point p (RingAt K)) := ∏ i : Slot, x (.x i)^(w i-1)
-  have q : Close (order K (standard p)) (B (shifted a)) (B (base a)) :=
-    Close.prod fun i _ => (shifted_long a (.x i) rfl).pow (w i-1)
-  have d := (order K (standard p)).sub (frob_diff q) (shifted_short a .W rfl)
-  rw [← sub_zero (eqRepeat w (shifted a)),← (constant h).rep]
-  simp only [B,map_prod,map_pow] at d
-  unfold eqRepeat repeatPart
-  rwa [sub_sub_sub_comm] at d
-
 theorem diff_mul {O : Order R} {x y u v : R} {k : ℕ}
     (a : O.ge k (x-u)) (b : O.ge k (y-v)) : O.ge k (x*y-u*v) := by
   rw [show x*y-u*v = (x-u)*y + u*(y-v) by ring]
   exact O.add (O.mul a (O.trivial _)) (O.mono (O.mul (O.trivial _) b) (by omega))
+
+theorem repeat_order (h : OnGraph w a) (j : Grouped.Slot) :
+    (order K (standard p)).ge p (eqRepeat w (shifted a) j) := by
+  let B (x : Point p (RingAt K)) := ∏ i : Slot, x (.x i)^(Grouped.remove w j i)
+  have q : Close (order K (standard p)) (B (shifted a)) (B (base a)) :=
+    Close.prod fun i _ => (shifted_long a (.x i) rfl).pow (Grouped.remove w j i)
+  have d := (order K (standard p)).sub (frob_diff q) (diff_mul (shifted_short a .W rfl) (shifted_short a (.z j) rfl))
+  rw [← sub_zero (eqRepeat w (shifted a) j),← (constant h).rep j]
+  simp only [B,map_prod,map_pow] at d
+  unfold eqRepeat cofactor Blocks.monomial
+  rwa [sub_sub_sub_comm] at d
 
 theorem unit_order (h : OnGraph w a) :
     (order K (standard p)).ge p (eqUnit (shifted a)) := by

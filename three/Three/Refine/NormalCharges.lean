@@ -30,12 +30,12 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
       Set.Ico (P.Δ + 3) (2 * P.Δ + 3)} ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
         ≤ price σ β + step σ I.card := by
   intro P
-  let τ := Volume.residual β.1.2 (σ^2) (141666/100000*σ)
+  let τ := Volume.residual β.1.2 (σ^2) (112713/100000*σ)
   have hσ : 0 < σ := by linarith only [huge σ h]
   have j : β.1.2 = 0 ∨ β.1.2 = 1 := by have := order_le β; omega
   have key := priced_tail bounds w923424 p Axis depth 2 a e σ S I β hβ
-    (141666/100000) (8334/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
-    (gap h) τ (fun E c => hx β E c (141666/100000*σ))
+    (112713/100000) (14287/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
+    (gap h) τ (fun E c => hx β E c (112713/100000*σ))
   unfold price step
   rw [add_comm _ (varying _ * home _),←add_assoc]
   refine key.trans (add_le_add (add_le_add ?_ le_rfl) le_rfl)
@@ -54,11 +54,11 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
     refine le_trans (mul_le_mul_of_nonneg_left (moved_bound h (fee_prefix I hI))
       measureReal_nonneg) ?_
     rw [←mul_assoc]
-    exact mul_le_mul_of_nonneg_right (high_loss hσ (Wide.early7 hI β j hβ)) h₀
+    exact mul_le_mul_of_nonneg_right (high_loss hσ (Wide.early5 hI β j hβ)) h₀
 
 theorem sum_price (h : m ≤ σ) :
     (∑ β : Labels, price σ β) + (∑ i ∈ Finset.range (Fintype.card Labels), step σ i) ≤
-      5/6 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      31/32 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   have pay := mul_le_mul_of_nonneg_right rate (by exact measureReal_nonneg : 0 ≤ home σ)
   have tail := mul_le_mul_of_nonneg_left (mass_bounds h).2
     (Nat.cast_nonneg (α := ℝ) (Fintype.card Labels))
@@ -71,7 +71,7 @@ theorem sum_price (h : m ≤ σ) :
 theorem removed (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) :
     let P := params σ
     w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ⊓ S.Z.kernel ⌈P.N⌉₊) ≤
-      5/6 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      31/32 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   intro P
   let V : Finset Labels → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 {t | ∀ β,
     w614340 p t β - shift σ I β ∈ Set.Ico (P.Δ + 3) (2 * P.Δ + 3)}

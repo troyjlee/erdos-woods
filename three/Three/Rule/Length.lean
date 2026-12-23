@@ -13,7 +13,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open ErdosWoods.Three.Compact (Slot Data weight)
+open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -43,7 +43,7 @@ def ratHeight (a : Data N) (q : ℕ) (v : Label) (i : Axis) :=
 
 theorem height_W (a : Data N) (q : ℕ) (hn : 2 ≤ N) :
     ratHeight a q .goal .W = density a := by
-  have u := Nat.pos_of_dvd_of_pos a.dvd (Compact.cubic_pos hn)
+  have u := Nat.pos_of_dvd_of_pos a.dvd (Grouped.cubic_pos hn)
   rw [ratHeight,nums,num,intHeight_nat u,density]
 
 abbrev Single (a : Data N) (q : ℕ) (len : Measure) :=
@@ -73,7 +73,7 @@ def lengths (hn : 2 ≤ N) (hl : 0 < L) (data : Family p L a q t len)
   lower := lower_rule data hl
 
 theorem impossible (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
-    (avoid : ¬p ∣ Compact.cubic N) (ht : Inverse q p t)
+    (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t)
     (data : Family p L a q t len) (rule : Single a q len) : False :=
   Bridge.exclude a hn hq hp hl avoid ht
     (lengths hn (by linarith only [scale_big,hl]) data rule)

@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open ErdosWoods.Three.Compact (Slot Data weight)
+open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -18,27 +18,28 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 open Real
 variable {H J : ℝ}
 
-open ErdosWoods.Three.Compact (level)
+open ErdosWoods.Three.Grouped (level)
 
 theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
-    ∃ n : ℕ, num a q i = n ∧ n ≤ q^(35 + den a q i) := by
-  have more (m : ℕ) : q^m ≤ q^(35+m) :=
+    ∃ n : ℕ, num a q i = n ∧ n ≤ q^(92 + den a q i) := by
+  have more (m : ℕ) : q^m ≤ q^(92+m) :=
     Nat.pow_le_pow_right (by omega) (by omega)
   cases i with
-  | x i => exact ⟨a.B i,rfl,(a.fits hq i).trans (more _)⟩
+  | x i => exact ⟨_,rfl,(Grouped.raw_fits a hq (Grouped.face i)).trans (more _)⟩
+  | z i => exact ⟨_,rfl,(Grouped.raw_fits a hq (Grouped.back i)).trans (more _)⟩
   | s => exact ⟨1,by simp [num],one_le_pow₀ hq.le⟩
   | y =>
     have yy : N ≤ N*q^55 := Nat.le_mul_of_pos_right _ (pow_pos (by omega) _)
-    exact ⟨N,rfl,(yy.trans (Compact.lower_level hq N)).trans (more _)⟩
-  | T => exact ⟨_,rfl,(Compact.t_fit a hq hn).le.trans (more _)⟩
-  | V => exact ⟨_,rfl,by rw [pow_add];exact Compact.v_fit a hq⟩
+    exact ⟨N,rfl,(yy.trans (Grouped.lower_level hq N)).trans (more _)⟩
+  | T => exact ⟨_,rfl,(Grouped.t_fit a hq hn).le.trans (more _)⟩
+  | V => exact ⟨_,rfl,by rw [pow_add];exact Grouped.v_fit a hq⟩
   | W => exact ⟨_,rfl,(a.repeated_bounds hq).1.trans (more _)⟩
 
 theorem num_cost (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
-    v023688 (num a q i) - den a q i * log q ≤ 35*log q := by
+    v023688 (num a q i) - den a q i * log q ≤ 92*log q := by
   obtain ⟨n,h,hn⟩ := fits_num a hn hq i
   have hq' : (1:ℝ) < q := by exact_mod_cast hq
-  have le : (n:ℝ) ≤ (q:ℝ)^(35+den a q i) := by exact_mod_cast hn
+  have le : (n:ℝ) ≤ (q:ℝ)^(92+den a q i) := by exact_mod_cast hn
   have lg := log_le_log (by positivity) (max_le (one_le_pow₀ hq'.le) le)
   rw [log_pow] at lg
   rw [h,v023688,Int.cast_natCast,abs_of_nonneg (by positivity)]
@@ -48,7 +49,8 @@ theorem num_cost (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
 theorem capped (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
     den a q i ≤ 3*(55*level q N) := by
   cases i with
-  | x i => exact a.cap hq hn i
+  | x i => exact Grouped.exponent_cap a hq hn (Grouped.face i) (Grouped.face_one i)
+  | z i => exact Grouped.exponent_cap a hq hn (Grouped.back i) (Grouped.back_one i)
   | W | T => exact a.mass_le hq hn
   | _ => simp only [den];omega
 
@@ -57,7 +59,7 @@ theorem s_log (hn : 2 ≤ N) (hq : 1 < q) :
   have hq' : (1:ℝ) < q := by exact_mod_cast hq
   have hn' : (1:ℝ) < N := by exact_mod_cast (show 1 < N by omega)
   have z : (q:ℝ)^(55*level q N) ≤ N * (q:ℝ)^110 := by
-    exact_mod_cast Compact.upper_level hq (by omega : 0 < N)
+    exact_mod_cast Grouped.upper_level hq (by omega : 0 < N)
   have h := log_le_log (by positivity) z
   rw [log_pow,log_mul (by positivity) (by positivity),log_pow] at h
   push_cast at h

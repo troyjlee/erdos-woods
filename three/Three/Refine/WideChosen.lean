@@ -28,7 +28,7 @@ def m : ℕ := size 502 D
 theorem m_lower : 2^1201 ≤ m := by decide +kernel
 theorem m_upper : m < 2^2603 := by decide +kernel
 
-theorem A_upper : s.base.A ≤ 2^345 := by
+theorem A_upper : s.base.A ≤ 2^282 := by
   rw [← Rule.scale_cast]
   exact le_trans (show s.base.A ≤ 100000000 by norm_num [s,a]) Rule.scale_big
 
@@ -36,7 +36,7 @@ theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s,a]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,W]
 theorem width : s.base.N = 1/54 := by norm_num [s,a,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
-theorem N_lower : 1 ≤ 2^345*s.base.N := by
+theorem N_lower : 1 ≤ 2^282*s.base.N := by
   rw [← Rule.scale_cast,width]
   linarith only [Rule.scale_big]
 
@@ -61,7 +61,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def credit : ℝ := (5/4)^17 * box (2*a) (1/W)/125
+def credit : ℝ := (5/4)^16 * box (2*a) (1/W)/125
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -73,7 +73,7 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem mass : box (2*a) (1/D)/4 ≤ credit := by
   unfold credit
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^17/4 ≤ (5/4)^17 * (((1:ℝ)/W)^2/8)^17/125 := by
+  have rat : (((1:ℝ)/D)^2/8)^16/4 ≤ (5/4)^16 * (((1:ℝ)/W)^2/8)^16/125 := by
     norm_num [D,W]
   have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
   linarith only [z]

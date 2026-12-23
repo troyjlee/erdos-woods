@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open ErdosWoods.Three.Compact (Slot Data weight)
+open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -34,16 +34,16 @@ theorem main_count : w756867 main = nodeCount+2 := by
   change w756867 combined + 1 + 1 = _
   rw [combined_count]
 
-def capacity : ℕ := (5*17+2)*(2*nodeCount+11)
+def capacity : ℕ := (5*16+2)*(2*nodeCount+11)
 
-theorem capacity_small : capacity < 2^345 := by decide +kernel
+theorem capacity_small : capacity < 2^282 := by decide +kernel
 
 theorem main_small : w756867 main ≤ scale := by
   rw [main_count]
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (37*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (22*e)))
     (flag : P (.t .orig flagSet (price+6*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _

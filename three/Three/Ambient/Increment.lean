@@ -12,7 +12,7 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Compact (Slot)
+open Grouped (Slot)
 
 variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime]
 variable {O : Order R} {x y : WittVector p R}

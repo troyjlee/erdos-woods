@@ -1,4 +1,4 @@
-import Three.Blocks.Reciprocal
+import Three.Blocks.Gather
 import Three.Bridge.GraphMap
 import Mathlib.Data.Int.ModEq
 
@@ -15,25 +15,27 @@ set_option maxHeartbeats 1600000
 noncomputable section
 namespace ErdosWoods.Three.Bridge
 open MvPolynomial Simultaneous Threshold Ambient
-open Compact (Slot Row)
+open Grouped (Slot Row)
 
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 
-open Compact.Data ErdosWoods.Three.Witt
-open Compact (Data level weight)
+open Grouped.Data ErdosWoods.Three.Witt
+open Grouped (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
 def num (a : Data N) (q : ℕ) : Axis → ℤ
-  | .x i => a.B i
+  | .x i => Grouped.raw a (Grouped.face i)
+  | .z i => Grouped.raw a (Grouped.back i)
   | .s => 1
   | .y => N
-  | .T => Compact.tNum a q
-  | .V => Compact.vNum a q
+  | .T => Grouped.tNum a q
+  | .V => Grouped.vNum a q
   | .W => a.U
 
 def den (a : Data N) (q : ℕ) : Axis → ℕ
-  | .x i => a.exponent q i
+  | .x i => Grouped.exponent a q (Grouped.face i)
+  | .z i => Grouped.exponent a q (Grouped.back i)
   | .s => level q N
   | .V => 6*level q N
   | .y => 55*level q N

@@ -8,7 +8,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Rule
 open Simultaneous Threshold Ambient Bridge
-open ErdosWoods.Three.Compact (Slot Data weight)
+open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 open w357961.w560388.w779380 (w756867)
@@ -35,10 +35,10 @@ theorem origin_point :
 variable {a : Data N} {len : Measure}
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
-    (h : UpperTest p L (32*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
+    (h : UpperTest p L (17*e) (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (37*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (3*e) (22*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,7 +50,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 37*e-3*e-2*e = 32*e by ring] at hj
+  rw [show 22*e-3*e-2*e = 17*e by ring] at hj
   exact hj
 
 theorem upper_goal (data : Family p L a q t len) (hl : 0 < L)

@@ -15,7 +15,7 @@ noncomputable section
 open scoped NNReal
 namespace ErdosWoods.Three.Balance
 open Simultaneous Threshold Ambient Bridge Rule
-open ErdosWoods.Three.Compact (Slot Data weight)
+open ErdosWoods.Three.Grouped (Slot Data weight)
 open w439130 w439130.w873140 w357961.w560388
 open w357961.w560388.w846893
 variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
@@ -26,7 +26,7 @@ open MvPolynomial ErdosWoods.Three.Witt
 theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
     (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) :
     LowerTest p L (filters p a) (cost (Closed p) (tau p)) (atPoint (goal p a q t)) := by
-  obtain ⟨s,m,b⟩ := Compact.valid a.row
+  obtain ⟨s,m,b⟩ := Grouped.valid a.row
   have pos : ∀ i, 1 ≤ weight a.row i := fun i => s.ge.trans (m.monotone (Fin.zero_le i))
   let φ := atPoint (goal p a q t)
   let z := chart p (Closed p)
@@ -40,7 +40,7 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
       atPoint (goal p a q t) (lo (point p (Closed p) .s))^55 * (N:Closed p)
     rw [at_low,at_low]
     exact ratio a q t
-  have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes _ s)
+  have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)
   obtain ⟨A,w⟩ := Chart.witness hp pos b (plain p (Closed p)) localOrders
     (weights p (Closed p)) (cost_const _) (cost_const _) nz val (outside (Closed p) hn avoid)
   exact Threshold.lower w big (by omega) (dom p (Closed p))

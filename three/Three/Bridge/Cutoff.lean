@@ -14,16 +14,16 @@ set_option maxHeartbeats 1600000
 noncomputable section
 namespace ErdosWoods.Three.Bridge
 open MvPolynomial Simultaneous Threshold Ambient
-open ErdosWoods.Three.Compact (Slot Row)
+open ErdosWoods.Three.Grouped (Slot Row)
 
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 
-open ErdosWoods.Three.Compact.Data ErdosWoods.Three.Witt
-open ErdosWoods.Three.Compact (Data level weight)
+open ErdosWoods.Three.Grouped.Data ErdosWoods.Three.Witt
+open ErdosWoods.Three.Grouped (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
-def scale : ℕ := 2^345
+def scale : ℕ := 2^282
 
 abbrev Closed (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
 
@@ -36,24 +36,24 @@ abbrev Lengths (p : ℕ) [Fact p.Prime] (L : ℝ) (a : Data N) (q : ℕ) (t : �
 def Fixed : Prop :=
   ∀ (N : ℕ), 2 ≤ N → cutoff ≤ Real.log N → ∀ a : Data N,
     ∃ (q p : ℕ) (_ : Fact p.Prime) (L : ℝ), 1 < q ∧ scale < p ∧ scale ≤ L ∧
-      ¬p ∣ q ∧ ¬p ∣ Compact.cubic N ∧ ∀ t, Inverse q p t → Nonempty (Lengths p L a q t)
+      ¬p ∣ q ∧ ¬p ∣ Grouped.cubic N ∧ ∀ t, Inverse q p t → Nonempty (Lengths p L a q t)
 
 theorem grid_upper (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
-    (hl : 0 < L) (avoid : ¬p ∣ Compact.cubic N) (ht : Inverse q p t) [CharP K p] [IsAlgClosed K] :
-    UpperTest p L (32*e) (tests (nodes p K (graph (weight a.row)))).deg
+    (hl : 0 < L) (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t) [CharP K p] [IsAlgClosed K] :
+    UpperTest p L (17*e) (tests (nodes p K (graph (weight a.row)))).deg
       (tests (nodes p K (graph (weight a.row)))).grid (atPoint (lift p K (special a q t))) := by
   obtain ⟨z,hz⟩ := exists_lift (K:=K) a hq hn avoid ht
   exact grid_test _ (graph_slices a.row)
     ((grid_small.trans_le (by decide +kernel : 2^64 ≤ scale)).trans hp) hl z hz
 
 theorem exclude (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
-    (hl : scale ≤ L) (avoid : ¬p ∣ Compact.cubic N) (ht : Inverse q p t)
+    (hl : scale ≤ L) (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t)
     (cmp : Lengths p L a q t) : False := by
   have big : (1099511627776:ℝ) ≤ L := by
     apply le_trans _ hl
     exact_mod_cast (show 1099511627776 ≤ scale by decide +kernel)
   have large : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
-  exact exclude_at a hn big large avoid (on_nodes _ (Compact.valid a.row).1) (low_s a ht) (ratio a q t)
+  exact exclude_at a hn big large avoid (on_nodes a.row) (low_s a ht) (ratio a q t)
     (grid_upper a hn hq hp (by linarith only [big]) avoid ht) cmp
 
 theorem estimate (fixed : Fixed) : Estimate cutoff := by

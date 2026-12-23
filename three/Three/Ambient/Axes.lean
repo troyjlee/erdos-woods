@@ -2,7 +2,7 @@ import Three.Ambient.Filtration
 import Mathlib.Tactic.DeriveFintype
 
 /-!
-# The polynomial ring of the 17 components of the graph
+# The polynomial ring of the 16 components of the graph
 
 The index is a coordinate and an integer strictly below its Witt
 length. This agrees with the depth convention of project 11.
@@ -13,15 +13,15 @@ set_option maxHeartbeats 1000000
 noncomputable section
 namespace ErdosWoods.Three.Ambient
 open MvPolynomial Simultaneous ErdosWoods.Three.Witt
-open Compact (Slot)
+open Grouped (Slot)
 
 inductive Axis
-  | s | y | x (i : Slot) | T | V | W
+  | s | y | x (i : Slot) | z (j : Slot) | T | V | W
   deriving DecidableEq, Fintype
 
 def depth : Axis → ℕ
   | .s | .y | .x _ => 2
-  | .T | .V | .W => 1
+  | .z _ | .T | .V | .W => 1
 
 theorem depth_pos (i : Axis) : 0 < depth i := by cases i <;> simp [depth]
 
@@ -73,6 +73,7 @@ def chart : Chart p (RingAt K) where
   s := point p K .s
   y := point p K .y
   X i := point p K (.x i)
+  Z j := lo (point p K (.z j))
   r := 0
   T := lo (point p K .T)
   V := lo (point p K .V)
@@ -94,6 +95,7 @@ theorem short (a : Axis) (h : depth a = 1) :
 
 theorem plain : (chart p K).Costs (cost K (standard p)) :=
   ⟨long p K .s rfl,long p K .y rfl,fun i => long p K (.x i) rfl,
+    fun j => short p K (.z j) rfl,
     ⟨by simp only [chart,map_zero];exact Size.zero_at _ _,
       by simp only [chart,hi_zero];exact Size.zero_at _ _⟩,
     short p K .T rfl,short p K .V rfl,short p K .W rfl,Size.zero_at _ _⟩

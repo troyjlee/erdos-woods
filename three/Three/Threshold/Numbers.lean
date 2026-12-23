@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 # Constants for the three-order test
 
 These bounds apply already at L ≥ 2^40. The comparison hypotheses in
-the preprint use 2^600. The seven-parameter grid here permits 2^345.
+the preprint use 2^600. The six-parameter grid here permits 2^282.
 -/
 
 set_option autoImplicit false
@@ -15,25 +15,25 @@ namespace ErdosWoods.Three.Threshold
 open Real
 variable {L r d : ℝ} {p j n : ℕ}
 
-def e : ℝ := 1/6380000
-def price : ℝ := 4999/1481228 - 50*e
+def e : ℝ := 1/1750000
+def price : ℝ := 4999/1481228 - 35*e
 def gamma : ℝ := 480673 * (100001/38500000) / 1481228 + 3*e
-def allowance : ℝ := 1/(2:ℝ)^345
+def allowance : ℝ := 1/(2:ℝ)^282
 def power (L : ℝ) := ⌊L/1481228⌋₊
 
 theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
 
-def density {N : ℕ} (a : Compact.Data N) : ℝ := log a.U / (7 * log N)
+def density {N : ℕ} (a : Grouped.Data N) : ℝ := log a.U / (7 * log N)
 
-theorem density_range {N : ℕ} (a : Compact.Data N) (hn : 2 ≤ N) :
-    175593/700000 ≤ density a ∧ density a ≤ 3/7 := by
+theorem density_range {N : ℕ} (a : Grouped.Data N) (hn : 2 ≤ N) :
+    177185/700000 ≤ density a ∧ density a ≤ 3/7 := by
   have hn' : (1:ℝ) < N := by exact_mod_cast (show 1 < N by omega)
   have pos := log_pos hn'
   have den : 0 < 7 * log N := by positivity
   unfold density
   constructor
   · rw [le_div_iff₀ den]
-    have t : 175593 * log N ≤ 100000 * log a.U := a.lower
+    have t : 177185 * log N ≤ 100000 * log a.U := a.lower
     linarith only [t]
   rw [div_le_iff₀ den]
   linarith only [a.upper hn]
@@ -42,7 +42,7 @@ theorem e_pos : 0 < e := by unfold e;norm_num
 
 theorem price_pos : 0 < price := by unfold price e; norm_num
 
-theorem charge_pos (low : 175593/700000 ≤ d) :
+theorem charge_pos (low : 177185/700000 ≤ d) :
     6*e < d*price-gamma-2*e := by
   have t := mul_le_mul_of_nonneg_right low price_pos.le
   unfold price gamma e at *
@@ -53,28 +53,28 @@ theorem charge_small (up : d ≤ 3/7) : d*price < 1 := by
   unfold price e at *
   linarith only [t]
 
-theorem charge_nonneg (low : 175593/700000 ≤ d) : 0 ≤ d*price :=
+theorem charge_nonneg (low : 177185/700000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
 theorem room : 4*allowance < 6*e := by
-  have u : (2:ℝ)^40 ≤ 2^345 := by
+  have u : (2:ℝ)^40 ≤ 2^282 := by
     apply pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
     decide
   have v := one_div_le_one_div_of_le (by positivity : (0:ℝ) < 2^40) u
   unfold allowance e
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left v (by norm_num : (0:ℝ) ≤ 4)) (by norm_num)
 
-theorem scale_ok (h : (2:ℝ)^345 ≤ L) : 1099511627776 ≤ L := by
+theorem scale_ok (h : (2:ℝ)^282 ≤ L) : 1099511627776 ≤ L := by
   apply le_trans _ h
   calc
     _ = (2:ℝ)^40 := by norm_num
-    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 40 ≤ 345)
+    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 40 ≤ 282)
 
 theorem power_le (big : 1099511627776 ≤ L) : (power L:ℝ) ≤ L/1481228 :=
   Nat.floor_le (by linarith only [big])
 
 theorem available (big : 1099511627776 ≤ L) :
-    (37*e)*L + (6*e)*L + (price+6*e)*L < 4999 * (power L:ℝ) := by
+    (22*e)*L + (6*e)*L + (price+6*e)*L < 4999 * (power L:ℝ) := by
   have t := Nat.lt_floor_add_one (L/1481228)
   unfold power price e
   linarith only [t,big]
@@ -100,11 +100,11 @@ theorem weighted (big : 1099511627776 ≤ L)
   linarith only [u,tiny]
 
 theorem order_room (big : 1099511627776 ≤ L) (pp : 0 < p) :
-    ⌊(37*e)*L*p⌋₊ + ⌊(6*e)*L*p⌋₊ + ⌊(price+6*e)*L*p⌋₊ < power L * (4999*p) := by
+    ⌊(22*e)*L*p⌋₊ + ⌊(6*e)*L*p⌋₊ + ⌊(price+6*e)*L*p⌋₊ < power L * (4999*p) := by
   have lp : 0 < L := by linarith only [big]
   have ep := e_pos
   have pr := price_pos
-  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (37*e)*L*p)
+  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (22*e)*L*p)
   have b := Nat.floor_le (by positivity : (0:ℝ) ≤ (6*e)*L*p)
   have c := Nat.floor_le (by positivity : (0:ℝ) ≤ (price+6*e)*L*p)
   have u := mul_lt_mul_of_pos_right (available big) (by exact_mod_cast pp : (0:ℝ) < p)

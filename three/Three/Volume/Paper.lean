@@ -12,7 +12,7 @@ import Three.Volume.Lower
 /-!
 # Local comparison for the three-term rule
 
-The two polynomial tests use independent scales 1/1088 and e/34.
+The two polynomial tests use independent scales 1/1024 and e/32.
 The remaining assumption in `paper` is the arithmetic prime and
 length comparison at the stated scale.
 -/

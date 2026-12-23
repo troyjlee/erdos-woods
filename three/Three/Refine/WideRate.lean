@@ -3,7 +3,7 @@ import Three.Refine.WideFees
 /-!
 # Sum of the ordered charges
 
-The eight second-level translations encounter 0, …, 7 previous
+At most seven second-level translations encounter 0, …, 6 previous
 translations. We pay a geometric progression for them and a
 fixed rate for the remaining eleven. This leaves at least 1/125.
 -/
@@ -70,8 +70,8 @@ theorem high_loss {i : ℕ} (hi : i < 8) :
   exact mul_le_mul base (pow_le_pow_left₀ (Real.exp_pos _).le growth _)
     (by positivity) (by norm_num)
 
-theorem early7 {I : Finset Labels} (hI : upperOnly I) (β : Labels)
-    (hj : β.1.2 = 1) (hβ : β ∉ I) : I.card < 7 := by
+theorem early5 {I : Finset Labels} (hI : upperOnly I) (β : Labels)
+    (hj : β.1.2 = 1) (hβ : β ∉ I) : I.card < 5 := by
   let U := Finset.univ.filter (fun γ : Labels => γ.1.2 = 1)
   have h : I ⊂ U := by
     refine ⟨fun γ hγ => Finset.mem_filter.mpr ⟨Finset.mem_univ _,hI γ hγ⟩,
@@ -79,10 +79,13 @@ theorem early7 {I : Finset Labels} (hI : upperOnly I) (β : Labels)
   apply (Finset.card_lt_card h).trans_le
   unfold U
   rw [Finset.card_filter]
-  change (∑ β : G.w036615 depth, if β.1.2 = 1 then 1 else 0) ≤ 7
+  change (∑ β : G.w036615 depth, if β.1.2 = 1 then 1 else 0) ≤ 5
   rw [←Equiv.sum_comp components,Fintype.sum_sum_type]
-  change (∑ _ : Axis, (0:ℕ)) + (∑ _ : {i : Axis // depth i = 2}, (1:ℕ)) ≤ 7
+  change (∑ _ : Axis, (0:ℕ)) + (∑ _ : {i : Axis // depth i = 2}, (1:ℕ)) ≤ 5
   simp [long_count]
+
+theorem early7 {I : Finset Labels} (hI : upperOnly I) (β : Labels)
+    (hj : β.1.2 = 1) (hβ : β ∉ I) : I.card < 7 := (early5 hI β hj hβ).trans_le (by decide)
 
 theorem early {I : Finset Labels} (hI : upperOnly I) (β : Labels)
     (hj : β.1.2 = 1) (hβ : β ∉ I) : I.card < 8 := (early7 hI β hj hβ).trans_le (by decide)
