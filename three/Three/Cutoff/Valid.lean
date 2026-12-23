@@ -26,7 +26,7 @@ open private w029171 w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
+theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^42) :
     (frame S J t Q).w919035 := by
   have w574991 := h.huge
   have w605702 := h.lam
@@ -127,10 +127,9 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
       (S.lam : ℝ) ≤ (Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ)
     have product : (Q : ℝ) ^ 60 * ((Q ^ 122 * ⌊t ^ 68⌋₊ : ℕ) : ℝ) ≤ w ^ 5 := calc
       _ = (Q : ℝ) ^ 182 * (⌊t ^ 68⌋₊ : ℝ) := by push_cast; ring
-      _ ≤ t ^ 8 * t ^ 68 :=
-        mul_le_mul h.nodes_large (Nat.floor_le (by positivity)) (by positivity) (by positivity)
-      _ = t ^ 76 := by rw [←pow_add]
-      _ ≤ w ^ 5 := h.rank.trans_eq w573381
+      _ ≤ (Q : ℝ)^182 * t ^ 68 :=
+        mul_le_mul_of_nonneg_left (Nat.floor_le (by positivity)) (by positivity)
+      _ ≤ w ^ 5 := h.nodes_large.trans_eq w573381
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [h.num.w128037, w573381]
       apply Nat.le_floor
@@ -208,7 +207,7 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^45) :
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t := by
-          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 23))
+          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 22))
           rw [pow_succ' _ 12]
           exact mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
         calc 2 * t ^ 2 * (Q : ℝ) ^ 12 = t ^ 2 * (2 * (Q : ℝ) ^ 12) := by ring

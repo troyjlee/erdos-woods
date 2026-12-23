@@ -49,7 +49,7 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
   have w513829 := h.w705503
   have e₁ : K.w717789 10 * K.J * w225675 (g⁻¹ • y).w219048 ≤ K.w717789 10 * K.J :=
     mul_le_of_le_one_right (mul_pos (h.w978070 10) w513829).le hn
-  have e₂ : (K.Q : ℝ)^10 * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
+  have e₂ : (K.Q : ℝ)^9 * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
     rw [←radius_prod h]; ring
   have e₃ : K.w717789 10 + 2 * width K + K.w717789 40 ≤ 3 * width K := by
     linarith only [larger h, pos h, h.w057182 (by decide : 5 < 10), h.w057182 (by decide : 5 < 40)]
@@ -81,10 +81,18 @@ theorem lower (fine : Accurate V) (h : K.w919035) (hs : w554842 K dep τ)
   have w795580 : ∀ g : w354531, d.deg (w620020.w861925 A g T₀) = d.deg T₀ :=
       fun g => d.act g T₀ w404670.1.1
   have w513829 := h.w705503
-  have hsum : 2*width K + K.w717789 6 + K.w717789 10 ≤ 3*width K := by
-    linarith only [larger h, pos h, h.w057182 (by decide : 5 < 6), h.w057182 (by decide : 5 < 10)]
+  have small : 2 * K.w717789 5 ≤ width K := by
+    have hroot : 2 * Real.sqrt (K.Q:ℝ) ≤ K.Q := by
+      have hi : (2:ℝ) ≤ Real.sqrt (K.Q:ℝ) :=
+        Real.le_sqrt_of_sq_le (by linarith only [h.w768790])
+      simpa only [← sq, Real.sq_sqrt h.w955518.le] using
+        mul_le_mul_of_nonneg_right hi (Real.sqrt_nonneg (K.Q:ℝ))
+    rw [scaled, le_div_iff₀ (Real.sqrt_pos.mpr h.w955518), mul_right_comm]
+    exact (mul_le_mul_of_nonneg_right hroot (h.w978070 _).le).trans_eq (h.w716782 4)
+  have hsum : 2*width K + K.w717789 5 + K.w717789 10 ≤ 3*width K := by
+    linarith only [small,h.w216088 (i:=5) (j:=10) (by decide)]
   have w721790 := mul_le_mul_of_nonneg_right hsum w513829.le
-  have h6 := mul_pos (h.w978070 6) w513829
+  have h5 := mul_pos (h.w978070 5) w513829
   have w754179 := mul_pos (h.w978070 10) w513829
   change -(3 * width K * K.J) ≤ w620020.w653858 d a.q (a.move z • a.Λ)
       (w620020.w861925 A (a.move x.y) T₀)

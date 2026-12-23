@@ -16,7 +16,7 @@ variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 
-theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -54,21 +54,21 @@ theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
       _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^13) := by gcongr
-      _ ≤ 512 * (Q:ℝ)^69 := by
-        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 69)]
+      _ ≤ 512 * (Q:ℝ)^66 := by
+        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 66)]
       _ ≤ _ := h
 
-theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridFlat (r.lower (by decide)) hQ h
 
-theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridPacked (r.lower (by decide)) hQ h
 
-theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -106,23 +106,23 @@ theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 �
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
       _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^13) := by gcongr
-      _ ≤ 512 * (Q:ℝ)^69 := by
-        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 69)]
+      _ ≤ 512 * (Q:ℝ)^66 := by
+        linarith only [h13, pow_le_pow_right₀ one (by decide : 13 ≤ 66)]
       _ ≤ _ := h
 
-theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridSwift (r.lower (by decide)) hQ h
 
-theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridBrief (r.toAt.lower (by decide)) hQ h
 
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
     (hC : 306 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
   have hs := r.lower hC
   obtain ⟨bounds,count⟩ := gridFlat hs hQ h
@@ -130,7 +130,7 @@ theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
   exact ⟨S,num,sizes,hs,hQ,h⟩
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)
-    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^69 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
     ∃ S : w361980 d 2, Levels.Parameters S J t Q :=
   parametersAt d hc (by decide) r.toAt hQ h
 

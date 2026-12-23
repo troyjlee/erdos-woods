@@ -92,7 +92,7 @@ theorem supply : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 43 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 40 (h.error hsum),?_⟩
   · intro hsmall
     refine ⟨row 60 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc

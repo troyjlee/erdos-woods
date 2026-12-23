@@ -206,7 +206,7 @@ theorem factor (fine : Accurate V) (hN : K.w919035) (hneg : K.w291762) (hs : w55
     linarith [hN.w797536.2, hN.w355061]
   have w985744 : g * K.w338779 ≤ K.w014017 :=
     (mul_le_of_le_one_left hN.w604020.le w298011).trans hσ
-  have w223115 := (hN.w402796 zero_le_one (i := 5) (j := 30) (by decide)).trans (rate_lower hN)
+  have w223115 := (hN.w402796 zero_le_one (i := 5) (j := 28) (by decide)).trans (rate_lower hN)
   have w038015 := (hN.w402796 zero_le_one (i := 5) (j := 60) (by decide)).trans (rate_lower hN)
   have w308160 := hN.w355061.ne'
   have hr₁ : 2 * (3 * width K) / K.w014017 = 6 * unitError K.Q := by

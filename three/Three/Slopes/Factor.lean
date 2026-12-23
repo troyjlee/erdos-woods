@@ -202,7 +202,7 @@ theorem factor (hN : K.w919035) (hneg : K.w291762) (hs : w554842 K dep τ) (z : 
     linarith [hN.w797536.2, hN.w355061]
   have w985744 : g * K.w338779 ≤ K.w014017 :=
     (mul_le_of_le_one_left hN.w604020.le w298011).trans hσ
-  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 30) (by norm_num)
+  have w223115 := hN.w402796 zero_le_one (i := 4) (j := 28) (by norm_num)
   have w038015 := hN.w402796 zero_le_one (i := 4) (j := 60) (by norm_num)
   have w308160 := hN.w355061.ne'
   have hq4 := (hN.w108856 4).ne'
