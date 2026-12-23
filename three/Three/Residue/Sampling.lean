@@ -18,7 +18,7 @@ def shortWidth [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 12 * spread s
 
 def stageWidth [v080436] (s : Sc) := 1000 * s.lam * v594492 s^2
 
-def samples [v080436] (s : Sc) : ℕ := ⌈s.lam ^ 3 / v594492 s^3⌉₊
+def samples [v080436] (s : Sc) : ℕ := ⌈s.lam ^ 3 / v594492 s^4⌉₊
 def dust [v080436] (s : Sc) : ℝ := (s.lam * v594492 s)⁻¹
 
 namespace Window
@@ -28,14 +28,14 @@ include h
 theorem count : 0 < samples s := Nat.ceil_pos.2 (div_pos (pow_pos h.positive _) (pow_pos h.pos _))
 
 omit h in
-theorem qlow : s.lam ^ 3 / v594492 s^3 ≤ samples s := Nat.le_ceil _
+theorem qlow : s.lam ^ 3 / v594492 s^4 ≤ samples s := Nat.le_ceil _
 
-theorem qshort : (samples s : ℝ) ≤ 2 * s.lam ^ 3 / v594492 s^3 := by
-  have a : 1 ≤ s.lam^3 / v594492 s^3 :=
-    (one_le_div (pow_pos h.pos 3)).mpr (pow_le_pow_left₀ h.pos.le h.tl _)
+theorem qshort : (samples s : ℝ) ≤ 2 * s.lam ^ 3 / v594492 s^4 := by
+  have a : 1 ≤ s.lam^3 / v594492 s^4 :=
+    (one_le_div (pow_pos h.pos 4)).mpr ((h.room (by decide)).trans (le_self_pow₀ (by linarith only [h.scale]) (by decide)))
   unfold samples
   rw [mul_div_assoc]
-  linarith only [Nat.ceil_lt_add_one (show 0 ≤ s.lam ^ 3 / v594492 s^3 by linarith only [a]),a]
+  linarith only [Nat.ceil_lt_add_one (show 0 ≤ s.lam ^ 3 / v594492 s^4 by linarith only [a]),a]
 
 theorem qhigh : (samples s : ℝ) ≤ 2 * (s.lam ^ 3) :=
   h.qshort.trans (div_le_self (by have := h.positive; positivity) (one_le_pow₀ h.one))
@@ -73,10 +73,10 @@ theorem tier_fee {U : ℝ} (hu : 0 ≤ U) :
     exact (show (1000:ℝ) ≤ 10^20 by norm_num).trans
       (le_mul_of_one_le_right (by norm_num) (one_le_pow₀ h.cycle_one))
   calc
-    _ ≤ (2*s.lam^3 / v594492 s^3) * (U * stageWidth s * friction s) :=
+    _ ≤ (2*s.lam^3 / v594492 s^4) * (U * stageWidth s * friction s) :=
       mul_le_mul_of_nonneg_right h.qshort
         (mul_nonneg (mul_nonneg hu ((by norm_num : (0:ℝ) ≤ 2).trans h.stage_pos)) cp.le)
-    _ = U * (s.lam^4 * (2/v594492 s * (1000 * friction s))) := by
+    _ = U * (s.lam^4 * (2/v594492 s^2 * (1000 * friction s))) := by
       unfold stageWidth
       field_simp
     _ ≤ _ := by unfold credit tariff; gcongr
@@ -86,7 +86,7 @@ theorem charge_sample : (samples s : ℝ) * charge s ≤ s.J^2 := by
   have ht := h.pos
   have cp := h.tariff_pos
   calc
-    _ ≤ (2*s.lam^3 / v594492 s^3) * charge s := mul_le_mul_of_nonneg_right h.qshort
+    _ ≤ (2*s.lam^3 / v594492 s^4) * charge s := mul_le_mul_of_nonneg_right h.qshort
       (by unfold charge; positivity)
     _ = v594492 s^20 * credit s := by unfold credit charge; field_simp
     _ ≤ _ := (h.funded (pow_le_pow_right₀ h.one (by decide))).trans (div_le_self (sq_nonneg _) (by norm_num))

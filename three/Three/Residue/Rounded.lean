@@ -35,10 +35,10 @@ theorem combine {y z : A.M.F} {B B' : ℝ}
     (by linarith [sq_nonneg s.J]) (by linarith [sq_nonneg s.J])
   have b : charge s ≤ narrow s := by
     refine win.charge_height.trans (le_trans ?_ win.narrow_floor)
-    rw [show (23:ℕ) = 4 + 19 by decide, pow_add, ←mul_assoc, pow_succ' _ 2]
+    rw [show (23:ℕ) = 5 + 18 by decide, pow_add, ←mul_assoc, pow_succ' _ 2]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-      ((win.room (show 4 ≤ 50 by decide)).trans (le_self_pow₀ (by linarith only [win.scale])
-        (by decide : 2 ≠ 0))) win.positive.le) (pow_nonneg win.pos.le 19)
+      ((win.room (show 5 ≤ 50 by decide)).trans (le_self_pow₀ (by linarith only [win.scale])
+        (by decide : 2 ≠ 0))) win.positive.le) (pow_nonneg win.pos.le 18)
   refine ⟨w, r.mono (by linarith only [win.radius_bound,win.tiny_one 5]) (by linarith only [b]),
     g.mono (win.shrink (by decide)) fun p hp => hp.trans
       (win.radius_bound.trans (win.shrink (by decide)))⟩

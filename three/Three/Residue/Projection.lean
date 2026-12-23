@@ -40,20 +40,20 @@ theorem sampling (S : Subgroup w328301) [Finite S] {v : A.M.F} {μ R B W C : ℝ
   have small := h.trade hm r0 hR
   have fp : 0 ≤ fine μ := by unfold fine; positivity
   obtain ⟨θ, hθ, w948415⟩ := w953472.choice (C₀ := 10) (J := s.J) (ε' := 0)
-    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 32)
-    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 32)
-    (fun _ => by positivity) (fun _ _ => by positivity) (orbit_thirtyTwo S w961853 hN) h.dust_pos
-    (w953472.v586705 le_rfl fun p => orbit_thirtyTwo S ((w194888 p.1 v).2.trans_le w961853) hN)
+    (fun θ : Fin N → S => dist (w114542 (w341542 θ v) N) (w123375 S v) ^ 48)
+    (fun θ p => dist (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v)) ^ 48)
+    (fun _ => by positivity) (fun _ _ => by positivity) (orbit_fortyEight S w961853 hN) h.dust_pos
+    (w953472.v586705 le_rfl fun p => orbit_fortyEight S ((w194888 p.1 v).2.trans_le w961853) hN)
   have rat : ∀ i < N, IsRat d (w341542 θ v i) R B := fun i hi => by
     rw [w341542, dite_eq_left hi]
     exact w573381.g hA _
   obtain ⟨w, hw, w305471, w610937⟩ := h.sample hA lo hi pay _ rat hr hB
   refine ⟨w, hw, ?_, (w610937.v873474 w948415).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (w114542 (w341542 θ v) N) (w123375 S v) ≤ fine μ :=
-      (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 32 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
+      (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 48 ≠ 0)).1 (hθ.trans ((le_div_self (by positivity) h.dust_pos h.dust_one).trans small))
     linarith [dist_triangle w (w114542 (w341542 θ v) N) (w123375 S v)]
   · simp only [w298275] at h₁
-    have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 32 ≠ 0)).1 (h₂.trans small)
+    have := (pow_le_pow_iff_left₀ dist_nonneg fp (by decide : 48 ≠ 0)).1 (h₂.trans small)
     linarith [dist_triangle (A.w420401 p.1 w) (w114542 (w341542 θ (A.w420401 p.1 v)) N) (w123375 S (A.w420401 p.1 v))]
 
 theorem projectAt (𝒮 : w181769.w889322 A 2 10 s) {Γ : Type}

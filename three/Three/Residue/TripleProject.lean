@@ -24,8 +24,8 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem triple_loss :
-    s.w109547 4 + loss s.lam + loss s.lam + loss s.lam ≤ s.w109547 1 / 2 := by
-  linarith only [h.rat_loss,h.first_loss,h.shrink (by decide : 2 ≤ 4),h.tiny 1]
+    s.w109547 3 + loss s.lam + loss s.lam + loss s.lam ≤ s.w109547 1 / 2 := by
+  linarith only [h.rat_loss,h.first_loss,h.shrink (by decide : 2 ≤ 3),h.tiny 1]
 
 variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA

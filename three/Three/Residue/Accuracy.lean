@@ -24,40 +24,40 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width s) :
-    3 * (2000 ^ 16 * (R ^ 2 / samples s)^16) / dust s ≤ fine μ ^ 32 := by
+    3 * (3000 ^ 24 * (R ^ 2 / samples s)^24) / dust s ≤ fine μ ^ 48 := by
   have mp : 0 < μ := lt_of_lt_of_le zero_lt_one hm
   have lp := h.positive
   have tp := h.pos
   have np := h.count
-  have huge : (2:ℝ)^15 * (3 * 2000^16 * 1000^32) ≤ v594492 s ^ 6 :=
-    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (h.size.huge) 6)
-  have w : (spread s)^32 ≤ (v594492 s)^6 := by
-    refine (pow_le_pow_right₀ h.spread_one (by decide : 32 ≤ 6*6)).trans ?_
+  have huge : (2:ℝ)^23 * (3 * 3000^24 * 1000^48) ≤ v594492 s ^ 12 :=
+    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (h.size.huge) 12)
+  have w : (spread s)^48 ≤ (v594492 s)^8 := by
+    refine (pow_le_pow_right₀ h.spread_one (by decide : 48 ≤ 6*8)).trans ?_
     rw [pow_mul]
-    refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 6
+    refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 8
     rw [spread,mul_pow,←pow_mul,←pow_mul]
     exact h.poly (by norm_num) (by decide)
-  have g : 3 * 2000^16 * 1000^32 * v594492 s ^ 759 ≤ s.lam^15 := by
-    apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 15)
+  have g : 3 * 3000^24 * 1000^48 * v594492 s ^ 1161 ≤ s.lam^23 := by
+    apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 23)
     calc
-      _ = 2^15 * (3 * 2000^16 * 1000^32) * v594492 s ^ 759 := by ring
-      _ ≤ v594492 s ^ 6 * v594492 s ^ 759 := by
+      _ = 2^23 * (3 * 3000^24 * 1000^48) * v594492 s ^ 1161 := by ring
+      _ ≤ v594492 s ^ 12 * v594492 s ^ 1161 := by
         exact mul_le_mul_of_nonneg_right (huge) (by positivity)
-      _ = (v594492 s ^ 51)^15 := by ring
-      _ ≤ (2*s.lam)^15 := by gcongr; linarith only [h.lower]
+      _ = (v594492 s ^ 51)^23 := by ring
+      _ ≤ (2*s.lam)^23 := by gcongr; linarith only [h.lower]
       _ = _ := mul_pow _ _ _
-  have q : (1000 * μ)^32 * (3*2000^16) * R^32 * (s.lam * v594492 s) ≤
-      (samples s : ℝ)^16 := by
-    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (qlow (s:=s)) 16)
+  have q : (1000 * μ)^48 * (3*3000^24) * R^48 * (s.lam * v594492 s) ≤
+      (samples s : ℝ)^24 := by
+    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (qlow (s:=s)) 24)
     rw [div_pow,le_div_iff₀ (by positivity)]
     calc
-      _ = (3*2000^16*1000^32) * (μ * R)^32 * (s.lam * v594492 s^49) := by ring
-      _ ≤ (3*2000^16*1000^32) * (width s)^32 * (s.lam * v594492 s^49) := by gcongr
-      _ = (3*2000^16*1000^32) * (v594492 s ^ 753 * spread s^32) * s.lam ^ 33 := by unfold width; ring
-      _ ≤ (3*2000^16*1000^32) * (v594492 s ^ 753 * v594492 s^6) * s.lam ^ 33 := by gcongr
-      _ = (3*2000^16*1000^32 * v594492 s ^ 759) * s.lam ^ 33 := by ring
-      _ ≤ s.lam^15 * s.lam ^ 33 := mul_le_mul_of_nonneg_right g (by positivity)
-      _ = (s.lam ^ 3)^16 := by ring
+      _ = (3*3000^24*1000^48) * (μ * R)^48 * (s.lam * v594492 s^97) := by ring
+      _ ≤ (3*3000^24*1000^48) * (width s)^48 * (s.lam * v594492 s^97) := by gcongr
+      _ = (3*3000^24*1000^48) * (v594492 s ^ 1153 * spread s^48) * s.lam ^ 49 := by unfold width; ring
+      _ ≤ (3*3000^24*1000^48) * (v594492 s ^ 1153 * v594492 s^8) * s.lam ^ 49 := by gcongr
+      _ = (3*3000^24*1000^48 * v594492 s ^ 1161) * s.lam ^ 49 := by ring
+      _ ≤ s.lam^23 * s.lam ^ 49 := mul_le_mul_of_nonneg_right g (by positivity)
+      _ = (s.lam ^ 3)^24 := by ring
   unfold dust fine
   field_simp
   linarith only [q]

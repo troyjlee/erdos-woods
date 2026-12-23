@@ -28,9 +28,9 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * shortWidth s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 3841920 * v594492 s ^ 40 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 41 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
-  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2/v594492 s) ≤ credit s by
+  refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2/v594492 s^2) ≤ credit s by
     unfold credit
     rw [←mul_assoc _ _ (tariff s)]
     exact le_mul_of_one_le_right (by positivity) h.tariff_one) (by norm_num))
@@ -49,7 +49,7 @@ include hA
 theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
     (hy : ∀ v, IsRat d (y v) R D) (hR : R ≤ shortWidth s) (hD : D ≤ s.J^2/10) :
     ∃ w, IsRat d w (3 * R + 15) (3 * D + credit s / 10) ∧
-      w953472 (s.w109547 5) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
+      w953472 (s.w109547 4) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6) ≤
           ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 13 := by
   have hl : 18 ≤ s.lam := by linarith only [h.tl,h.big]

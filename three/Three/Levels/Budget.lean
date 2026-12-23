@@ -4,7 +4,7 @@ import P.M32193
 # Weighted height loss in the finite lift
 
 The data are those of P.M32193, specialized to an additive cost of
-at most λ² J / t². We charge this error against the actual row mass.
+at most λ² J / t. We charge this error against the actual row mass.
 -/
 
 set_option autoImplicit false
@@ -35,7 +35,7 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
     0 ≤ S.w249695 k s ∧ S.w249695 k s ≤ n * (S.lam : ℝ) ^ 2 / (2 * t ^ 2)
   w854715 : (S.w854715 : ℝ) ≤ t ^ (b + 5)
   w355152 : S.w355152 = 100 / t
-  w192396 : 0 ≤ S.w192396 ∧ S.w192396 ≤ (S.lam : ℝ) ^ 2 * J / t ^ 2
+  w192396 : 0 ≤ S.w192396 ∧ S.w192396 ≤ (S.lam : ℝ) ^ 2 * J / t
   w262189 : S.w262189 ≤ S.lam * (4 / t ^ 3 + 1 / t ^ 5)
   w954447 : 0 ≤ S.w954447 ∧ S.w954447 ≤ J⁻¹ ^ 4
   sizes : ∀ z ∈ S.sizes, t ^ 2 ≤ z ∧ z ≤ 2 * J

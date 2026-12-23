@@ -41,7 +41,7 @@ private theorem supportRank {K ρ b : ℕ} {t w : ℝ} (ht : 20 ≤ t) (hK : (K 
     _ = t ^ (b + 8)/2 + 2 * t := by ring
     _ ≤ t ^ (b + 8) := by nlinarith only [h7,ht]
 
-theorem rank_bound {J t : ℝ} (h : Residue.Partita J t) :
+theorem rank_bound {J t : ℝ} (h : Residue.Rondo J t) :
     t ^ 59 ≤ J ^ (20 / 40 : ℝ) * t^6 := by
   refine le_trans ?_ (le_mul_of_one_le_right (Real.rpow_nonneg h.Jpos.le _) (one_le_pow₀ h.one))
   have ht := h.pos
@@ -53,11 +53,11 @@ theorem rank_bound {J t : ℝ} (h : Residue.Partita J t) :
   exact pow_le_pow_right₀ h.one (by decide)
 
 private lemma row_fee {t L J w967804 s K c R : ℝ} (ht : 20 ≤ t) (hL : t ^ 20 ≤ L) (w513829 : 0 ≤ J)
-    (w073567 : w967804 ≤ L ^ 2 * J / t ^ 2) (hs0 : 0 ≤ s) (hK0 : 0 ≤ K)
+    (w073567 : w967804 ≤ L ^ 2 * J / t) (hs0 : 0 ≤ s) (hK0 : 0 ≤ K)
     (hK : K ≤ t ^ 7) (hc : c ≤ t ^ 2) (hR : R ^ 2 ≤ J * t^12) :
-    w967804 * s + K * (2 * c * R ^ 2) ≤ (1+s)*(L ^ 2 * J) / t ^ 2 := by
+    w967804 * s + K * (2 * c * R ^ 2) ≤ (1+s)*(L ^ 2 * J) / t := by
   have w846707 : 0 < t := by linarith
-  have h1 : w967804 * s ≤ L ^ 2 * J / t ^ 2 * s :=
+  have h1 : w967804 * s ≤ L ^ 2 * J / t * s :=
     mul_le_mul_of_nonneg_right w073567 hs0
   have hcR : c * R ^ 2 ≤ t ^ 14 * J := by
     refine le_trans ((mul_le_mul_of_nonneg_right hc (sq_nonneg R)).trans
@@ -67,14 +67,14 @@ private lemma row_fee {t L J w967804 s K c R : ℝ} (ht : 20 ≤ t) (hL : t ^ 20
     calc K * (2 * c * R ^ 2) ≤ K * (2 * t ^ 14 * J) := mul_le_mul_of_nonneg_left (by linarith) hK0
       _ ≤ t ^ 7 * (2 * t ^ 14 * J) := mul_le_mul_of_nonneg_right hK (by positivity)
       _ = 2 * t ^ 21 * J := by ring
-  have h3 : 2 * t ^ 21 * J ≤ L ^ 2 * J / t ^ 2 := by
+  have h3 : 2 * t ^ 21 * J ≤ L ^ 2 * J / t := by
     rw [le_div_iff₀ (by positivity)]
     calc
-      _ = (2 * t ^ 23) * J := by ring
+      _ = (2 * t ^ 22) * J := by ring
       _ ≤ (t ^ 20) ^ 2 * J := by
         apply mul_le_mul_of_nonneg_right _ w513829
         calc
-          _ ≤ t * t ^ 23 := by gcongr; linarith
+          _ ≤ t * t ^ 22 := by gcongr; linarith
           _ ≤ _ := by
             rw [← pow_succ',←pow_mul]
             exact pow_le_pow_right₀ (by linarith) (by decide)
@@ -84,42 +84,42 @@ private lemma row_fee {t L J w967804 s K c R : ℝ} (ht : 20 ≤ t) (hL : t ^ 20
 private lemma row_height {t L J M h s : ℝ} {b : ℕ} (ht : 20 ≤ t) (hs : s ≤ t ^ 3) (w767044 : 0 ≤ h) (hh : h ≤ 1)
     (hM : M ≤ t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J))) (w262360 : 0 ≤ L) (hL : L ≤ 2 * t ^ b)
     (w513829 : (t ^ b) ^ 2 * t ^ 7 ≤ J) (w022844 : 400 ≤ J) :
-    (1 + h) * M + (1+s)*(L ^ 2 * J) / t ^ 2 ≤ J ^ 3 / 2 := by
+    (1 + h) * M + (1+s)*(L ^ 2 * J) / t ≤ J ^ 3 / 2 := by
   have w038255 : 1 ≤ t := by linarith
   have w632629 : 0 ≤ J := by linarith
   have h1 : (1 + h) * M ≤ 2 * (t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J))) :=
     (mul_le_mul_of_nonneg_left hM (by linarith)).trans
       (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
-  have h2 : (1+s)*(L ^ 2 * J) / t ^ 2 ≤ t ^ 2 * L ^ 2 * J := by
+  have h2 : (1+s)*(L ^ 2 * J) / t ≤ 2 * t ^ 2 * L ^ 2 * J := by
     rw [div_le_iff₀ (by positivity)]
     calc
-      _ ≤ t ^ 4 * (L ^ 2 * J) := mul_le_mul_of_nonneg_right (by
-        linarith only [hs,one_le_pow₀ w038255 (n:=3),mul_le_mul_of_nonneg_right ht (by positivity : 0 ≤ t ^ 3)]) (by positivity)
+      _ ≤ (2 * t ^ 3) * (L ^ 2 * J) := mul_le_mul_of_nonneg_right (by
+        linarith only [hs,one_le_pow₀ w038255 (n:=3)]) (by positivity)
       _ = _ := by ring
   have hL2 : L ^ 2 ≤ 4 * (t ^ b) ^ 2 := by nlinarith
   have w000344 : 8000 ≤ t ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num) ht 3]
   have w404545 : t ^ 2 ≤ t ^ 4 := pow_le_pow_right₀ w038255 (by decide)
   have hB : 0 ≤ (t ^ b) ^ 2 := sq_nonneg _
-  have h3 : (8 / 5 * t ^ 4 + t ^ 2) * L ^ 2 ≤ (t ^ b) ^ 2 * t ^ 7 := by
+  have h3 : (8 / 5 * t ^ 4 + 2 * t ^ 2) * L ^ 2 ≤ (t ^ b) ^ 2 * t ^ 7 := by
     rw [show t ^ 7 = t ^ 4 * t ^ 3 by ring]
-    nlinarith [mul_le_mul_of_nonneg_left hL2 (by positivity : (0 : ℝ) ≤ 8 / 5 * t ^ 4 + t ^ 2),
+    nlinarith [mul_le_mul_of_nonneg_left hL2 (by positivity : (0 : ℝ) ≤ 8 / 5 * t ^ 4 + 2 * t ^ 2),
       mul_le_mul_of_nonneg_left w404545 hB,
       mul_le_mul_of_nonneg_left w000344 (mul_nonneg hB (by positivity : (0 : ℝ) ≤ t ^ 4))]
   have h4 := mul_le_mul_of_nonneg_right (h3.trans w513829) w632629
-  have e : 2 * (t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J))) + t ^ 2 * L ^ 2 * J =
-      (8 / 5 * t ^ 4 + t ^ 2) * L ^ 2 * J := by ring
+  have e : 2 * (t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J))) + 2 * t ^ 2 * L ^ 2 * J =
+      (8 / 5 * t ^ 4 + 2 * t ^ 2) * L ^ 2 * J := by ring
   nlinarith [mul_self_nonneg J]
 
 theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     {J t : ℝ} (Z : σ → w226370) (z : σ → ℝ) (π : ℝ) (a : σ × Fin 2 → ℝ≥0)
-    (hN : Budget S 51 J t) (ht : Residue.Partita J t)
+    (hN : Budget S 51 J t) (ht : Residue.Rondo J t)
     (hz : ∀ α, z α ∈ S.sizes ∧ w301791 (Z α) (z α) π) (hπ : π ≤ J ^ (-1 / 2 : ℝ))
     (hcard : (Fintype.card σ : ℝ) * 2 ≤ t) (ha' : ∑ x, (a x : ℝ) ≤ 106*t ^ 2)
     (hcost : (Fintype.card σ : ℝ) * 2 * ∑ x, (a x : ℝ) ≤ t ^ 3 / 2) :
     ∃ y, A.w152852 y ∧ w904492.w327685 y ⌊t ^ 54⌋₊ ∧ (expanded S J t).w623600 y ∧
       d.D y ≤ (1 + 100 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
-            (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ^ 2 ∧
+            (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ∧
       w660772 S Z a y (S.lam * (4 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
         (J ^ (-1 / 3 : ℝ)) (J ^ 5) := by
   have ha : ∑ x, (a x : ℝ) ≤ t ^ 3 := ha'.trans (by
@@ -168,7 +168,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     have hRJ : ((expanded S J t).w128037 : ℝ) ≤ J := by
       apply le_of_pow_le_pow_left₀ two_ne_zero w632629.le
       exact w037866.trans ((mul_le_mul_of_nonneg_left
-        ((w064040 (by decide : 12 ≤ 126)).trans ht.height) w632629.le).trans_eq (sq J).symm)
+        ((w064040 (by decide : 12 ≤ 124)).trans ht.height) w632629.le).trans_eq (sq J).symm)
     rw [hN.η,inv_pow,←div_eq_mul_inv,div_le_iff₀ (by positivity)]
     linarith only [hRJ,le_self_pow₀ hJ1 two_ne_zero,hJ1]
   obtain ⟨w914423, w216166⟩ := w547209 (J := J) (by linarith)
@@ -182,7 +182,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     (fun α => ⟨(hz α).1, (hz α).2.1, (hz α).2.2.trans (le_max_left _ _)⟩) hr w907243 (w094685.trans w216166)
   have hsq : 100 ≤ t := le_trans (by norm_num) ht.huge
   have hbound : w340560 (expanded S J t) z a ≤
-      (1 + 100 / t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + (1+w) * (L ^ 2 * J) / t ^ 2 := by
+      (1 + 100 / t) * ∑ α, v296260 2 S.κ (fun j => a (α, j)) * z α + (1+w) * (L ^ 2 * J) / t := by
     rw [w603958, show (expanded S J t).w355152 = 100 / t from hN.w355152, add_assoc]
     refine add_le_add le_rfl ?_
     exact row_fee w579674 ((w064040 (by decide : 20 ≤ 51)).trans w831488) w632629.le hN.w192396.2 ha0
@@ -203,7 +203,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hbound' : w340560 (expanded S J t) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 51 := by linarith [one_le_pow₀ (n := 51) w038255]
     have w531709 : (t ^ 51) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 126)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 51*2 + 7 ≤ 124)).trans ht.height
     exact hbound.trans (row_height w579674 ha (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
   have htr : 0 ≤ (expanded S J t).w675907 := Real.sqrt_nonneg _

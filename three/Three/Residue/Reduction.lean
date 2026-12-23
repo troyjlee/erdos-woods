@@ -35,7 +35,7 @@ include hA
 
 theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR' : 16 * (E.w492462 : ℝ) ≤ s.lam ^ 3)
     (hlog : Real.log (2 * E.H * E.w492462) ≤ s.lam) (hD : ∑ v, d.D (E.z v) ≤ s.J ^ 3) :
-    w953472 (s.w109547 5) fun p : w353565 10 s.J =>
+    w953472 (s.w109547 4) fun p : w353565 10 s.J =>
       ∀ E' : w904492.v999155 (A.res p.1).M k, E.w540751 p.1 E' →
       ∀ x : ℤ × ℤ, E'.w932892 (x.1, x.2) →
         dist (A.w420401 p.1 (E.v892529 (v385319 x))) (E'.v892529 (x.1, x.2)) ≤
@@ -51,7 +51,7 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR' : 16 * (E.w492462 : �
       _ ≤ 2000 * (s.lam ^ 3) ^ 2 * s.lam := by gcongr
       _ = 2000 * s.lam ^ 7 := by ring
       _ ≤ _ := le_trans (mul_le_mul_of_nonneg_right (by linarith only [h.big]) (by positivity)) h.seventh
-  refine (h.signed (a := 5) (b := 6) (c := 6) (k := 3) (by intro n hn; omega) (by decide)
+  refine (h.signed (a := 4) (b := 6) (c := 6) (k := 3) (by intro n hn; omega) (by decide)
     (fun p => 4 * f p / s.lam^3) (fun p => div_nonneg (mul_nonneg (by norm_num) (h0 _)) (pow_nonneg lp.le _))
     (fun T => ?_)).mono le_rfl fun p hp E' red x off => ?_
   · have cr := hR'

@@ -78,7 +78,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 126*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 124*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)

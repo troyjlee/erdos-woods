@@ -21,9 +21,9 @@ open w439130.E.w999802
 variable [v080436] {s : Sc} {M : ℝ≥0} {a : ℝ}
 
 theorem Window.after_cost (h : Window s) (hM : 1 ≤ M) (ha : a ≤ 7)
-    (hMa : (M:ℝ) ≤ 1 + a/100) {k : ℕ} (hk : s.lam ≤ k) :
+    (hMa : (M:ℝ) ≤ 1 + a/100) {k : ℕ} (hk : s.lam * order s ≤ k) :
     1 ≤ after k M ∧ ((after k M):ℝ) ≤ 1 + (a + 129/(mesh s)^2)/100 := by
-  have big : (8:ℝ) ≤ k := by linarith only [h.mesh_large, h.mesh_bound,hk]
+  have big : (8:ℝ) ≤ k := by linarith only [h.probe_big,hk]
   have k₄ : (4:ℝ≥0) ≤ k := by exact_mod_cast (show (4:ℝ) ≤ k by linarith)
   have n : 0 < (k:ℝ)-4 := by linarith
   have hM' : (1:ℝ) ≤ M := by exact_mod_cast hM
@@ -37,7 +37,7 @@ theorem Window.after_cost (h : Window s) (hM : 1 ≤ M) (ha : a ≤ 7)
     rw [div_le_div_iff₀ n (by positivity)]
     have b : 4*(M:ℝ) ≤ 5 := by linarith only [ha,hMa]
     linarith only [mul_le_mul_of_nonneg_right b (sq_nonneg (mesh s)),
-      h.mesh_capacity, hk,big,sq_nonneg (mesh s)]
+      h.probe, hk,big,sq_nonneg (mesh s)]
   constructor
   · rw [←NNReal.coe_le_coe,id,NNReal.coe_one]
     exact hM'.trans (le_add_of_nonneg_right (div_nonneg (by positivity) n.le))

@@ -95,7 +95,7 @@ theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152
       rw [this, Nat.cast_mul]
       linarith only [mul_le_mul hk hR' (by positivity) win.positive.le])
     (win.log_five (by positivity) ?_) hD
-  · refine (w423081.v873474 (hdvd k Q hQ hk w463900)).mono (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_
+  · refine (w423081.v873474 (hdvd k Q hQ hk w463900)).mono (by linarith [anti (show 1 ≤ 4 by norm_num)]) fun p hp x => ?_
     have hkp : k ≤ p.1 := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by omega)
       exact_mod_cast hk.trans (w308795.trans (this.trans p.2.1))

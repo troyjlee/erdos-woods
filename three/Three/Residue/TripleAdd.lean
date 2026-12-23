@@ -45,7 +45,7 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
     (hy : ∀ v, IsRat d (y v) R D) (hR : 4 * R ≤ shortWidth s) (hD : D ≤ s.J^2/10)
     (hI : H (w886509 I) ≤ v594492 s ^ 2) (hθ : θ ≤ 2 * s.lam) :
     ∃ w, IsRat d w (3 * R + 2 * s.lam * v594492 s ^ 2 + 16) (3 * D + credit s) ∧
-      w953472 (s.w109547 4) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
+      w953472 (s.w109547 3) fun p : w353565 10 s.J => ∀ yb : Fin 3 → (A.res p.1).M.F,
         dist (A.w420401 p.1 w) (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (fun v => (w074350 v : ℤ)) yb 6 ⊞₂
           θ • w457746 (A.res p.1) I) ≤ ∑ v, dist (A.w420401 p.1 (y v)) (yb v) + 15 := by
   have wm := h.short_floor
@@ -75,7 +75,7 @@ theorem triple_add (y : Fin 3 → A.M.F) {R D : ℝ} (I : Finset v642603) (θ : 
     (by linarith only [h.power (show 2 ≤ 2 by decide),h.height_bound,sq_nonneg s.J])
   refine ⟨w, hw.mono (by linarith only [h.close_radius])
     (by linarith only [room,h.cost_small,cp,sq_nonneg s.lam]), (tag.v873474 red).mono ?_ ?_⟩
-  · linarith only [h.shrink (show 5 ≤ 5 by decide), h.step hi 4]
+  · linarith only [h.shrink (show 4 ≤ 5 by decide), h.step hi 3]
   · intro p hp yb
     have h₃ := (w586893 p.1 _ _).trans ne
     rw [v746865.w817772 p.1 θ (w457746 _ I), w292716] at h₃

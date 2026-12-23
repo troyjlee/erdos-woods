@@ -45,7 +45,7 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   num : Budget S 51 J t
   sizes : S.sizes = w799146 J t Q
-  ht : Residue.Partita J t
+  ht : Residue.Rondo J t
   hQ : 100 ≤ Q
   upper : Q ≤ 2^960
   prec : 1073741824 * (Q : ℝ)^33 ≤ t^3

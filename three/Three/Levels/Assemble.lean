@@ -4,7 +4,7 @@ import Three.Levels.Context
 # Collecting simultaneous lifts over the finite set of sizes
 
 Adapted from P.M68042 in Project 11, retaining only the
-comparisons through t^32 ≤ J. The lift uses the additive error budget λ² J / t².
+comparisons through t^32 ≤ J. The lift uses the additive error budget λ² J / t.
 -/
 
 set_option autoImplicit false
@@ -20,13 +20,13 @@ open w439130.E.w790156.w178017
 open private w758436 from P.M33051
 
 private theorem weightedHeight (t X Y J c L : ℝ) (ht : 20 ≤ t) (hx : 0 ≤ X)
-    (hy : 0 ≤ Y) (hY : t ^ 4 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
+    (hy : 0 ≤ Y) (hY : t ^ 3 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
     (hc : c ≤ t ^ 2) (hL : X ≤ L) :
-    2 * t ^ 2 * (X * Y / 4 + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t ^ 2 := by
+    2 * t ^ 2 * (X * Y / 4 + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t := by
   rw [le_div_iff₀ (by positivity)]
-  have h2 : 8 * c * t ^ 14 ≤ J := calc
-    _ ≤ 8 * t ^ 2 * t ^ 14 := by gcongr
-    _ = 8 * t ^ 16 := by ring
+  have h2 : 8 * c * t ^ 13 ≤ J := calc
+    _ ≤ 8 * t ^ 2 * t ^ 13 := by gcongr
+    _ = 8 * t ^ 15 := by ring
     _ ≤ 8 * t ^ 31 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) (by decide)) (by norm_num)
     _ ≤ J := hJ
   calc
@@ -200,7 +200,7 @@ theorem supply : FinalStep := by
     show 0 ≤ W.w832852 k s ∧ W.w832852 k s ≤ n * ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 / (2 * W.t ^ 2)
     rw [hl]
     exact (w155199 W).2 k s hk hs0 hs
-  · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t ^ 2
+  · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t
     rw [hl]
     have eA : W.w513643 = 2 * W.t ^ 2 * (W.t ^ W.b * W.t ^ W.C / 4 + 2 * W.c₀ * (W.t ^ W.b * W.t ^ W.b * W.t ^ 10)) := by
       unfold Lift.w513643

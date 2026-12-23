@@ -20,9 +20,9 @@ def slopeCost [v080436] (s : Sc) : ℝ :=
   (1 + 100 / (v594492 s)) * lo (v066965 s) s.lam * v489123 (v066965 s)
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : SizesAt 126 s.J (v594492 s)
+  size : SizesAt 124 s.J (v594492 s)
   lower : v594492 s ^ 51 / 2 ≤ s.lam
-  band : ∃ n : ℕ, n ≤ 190 ∧ 51 ≤ n ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n-27) ≤ s.J
+  band : ∃ n : ℕ, n ≤ 190 ∧ 51 ≤ n ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n-29) ≤ s.J
 
 def cycles (s : Sc) := 2 * Real.log s.J + 4
 
@@ -33,12 +33,12 @@ def spread (s : Sc) := 10^20 * cycles s^8
 
 def tariff (s : Sc) := spread s * friction s
 
-def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * (2 / v594492 s * tariff s)
+def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * (2 / v594492 s^2 * tariff s)
 
 /-- The terminal rows are divided by λ. After this division the small
 width 32t allows a separate allowance for projection back to the chosen
 representative. -/
-def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 19 * (10^142 * cycles s^69))
+def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 18 * (10^142 * cycles s^69))
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -119,29 +119,29 @@ theorem credit_pos : 0 < credit s := by
   unfold credit
   positivity
 
-theorem narrow_floor : s.lam ^ 3 * v594492 s ^ 19 ≤ narrow s := by
+theorem narrow_floor : s.lam ^ 3 * v594492 s ^ 18 ≤ narrow s := by
   have a : 1 ≤ 10^142 * cycles s^69 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
   exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (pow_nonneg h.pos.le _) a) (pow_nonneg h.positive.le _)
 
 theorem narrow_pos : 0 < narrow s :=
-  (mul_pos (pow_pos h.positive 3) (pow_pos h.pos 19)).trans_le h.narrow_floor
+  (mul_pos (pow_pos h.positive 3) (pow_pos h.pos 18)).trans_le h.narrow_floor
 
-theorem cube : s.lam ^ 3 ≤ s.J * v594492 s^27 := by
+theorem cube : s.lam ^ 3 ≤ s.J * v594492 s^29 := by
   obtain ⟨n,_,_,u,j⟩ := h.band
   calc
     _ ≤ (v594492 s ^ n)^3 := pow_le_pow_left₀ h.positive.le u _
-    _ ≤ v594492 s ^ (3*n-27) * v594492 s^27 := by
+    _ ≤ v594492 s ^ (3*n-29) * v594492 s^29 := by
       rw [←pow_mul,←pow_add]
       exact pow_le_pow_right₀ h.one (by omega)
     _ ≤ _ := mul_le_mul_of_nonneg_right j (pow_nonneg h.pos.le _)
 
-theorem parent : s.lam ^ 2 * v594492 s^24 ≤ s.J := by
+theorem parent : s.lam ^ 2 * v594492 s^22 ≤ s.J := by
   obtain ⟨n,_,hn,u,j⟩ := h.band
   have ht := h.pos
   have hl := h.positive
   refine le_trans ?_ j
   calc
-    _ ≤ (v594492 s ^ n)^2 * v594492 s^24 := by gcongr
+    _ ≤ (v594492 s ^ n)^2 * v594492 s^22 := by gcongr
     _ ≤ _ := by
       rw [←pow_mul, ←pow_add]
       exact pow_le_pow_right₀ h.one (by omega)
@@ -152,10 +152,10 @@ theorem seventh : v594492 s * s.lam^7 ≤ s.J^3 := by
   have hj := h.size.Jpos
   calc
     _ = (s.lam ^ 3)^2 * (s.lam * v594492 s) := by ring
-    _ ≤ (s.J * v594492 s ^ 27)^2 * (s.lam * v594492 s) := by gcongr; exact h.cube
-    _ = s.J^2 * (s.lam * v594492 s^31 * v594492 s^24) := by ring
-    _ ≤ s.J^2 * (s.lam * s.lam * v594492 s^24) := by gcongr; exact h.room (by decide)
-    _ = s.J^2 * (s.lam^2 * v594492 s^24) := by ring
+    _ ≤ (s.J * v594492 s ^ 29)^2 * (s.lam * v594492 s) := by gcongr; exact h.cube
+    _ = s.J^2 * (s.lam * v594492 s^37 * v594492 s^22) := by ring
+    _ ≤ s.J^2 * (s.lam * s.lam * v594492 s^22) := by gcongr; exact h.room (by decide)
+    _ = s.J^2 * (s.lam^2 * v594492 s^22) := by ring
     _ ≤ s.J^2 * s.J := mul_le_mul_of_nonneg_left h.parent (sq_nonneg _)
     _ = _ := by ring
 
@@ -164,10 +164,9 @@ theorem margin : v594492 s ^ 3 * narrow s ≤ s.lam * s.J := by
   have hl := h.positive
   have a : 10^142 * cycles s^69 ≤ v594492 s := h.poly (by norm_num) (by decide)
   calc
-    _ = (v594492 s ^ 22 * (10^142 * cycles s^69)) * s.lam ^ 3 := by unfold narrow; ring
-    _ ≤ (v594492 s ^ 22 * v594492 s) * s.lam ^ 3 := by gcongr
-    _ = s.lam * (s.lam^2 * v594492 s^23) := by ring
-    _ ≤ s.lam * (s.lam^2 * v594492 s^24) := by gcongr; exact h.one; decide
+    _ = (v594492 s ^ 21 * (10^142 * cycles s^69)) * s.lam ^ 3 := by unfold narrow; ring
+    _ ≤ (v594492 s ^ 21 * v594492 s) * s.lam ^ 3 := by gcongr
+    _ = s.lam * (s.lam^2 * v594492 s^22) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h.parent hl.le
 
 theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 3) : c * narrow s ≤ s.lam * s.J :=
@@ -179,8 +178,8 @@ theorem narrow_bound : narrow s ≤ s.lam * s.J := by
 theorem credit_mul {c : ℝ} (hc : c ≤ v594492 s) : c * s.lam ^ 3 ≤ credit s := by
   have hp := h.pos
   have lp := h.positive
-  have q : c * v594492 s ≤ s.lam :=
-    (mul_le_mul_of_nonneg_right hc hp.le).trans (by rw [←sq]; exact h.room (by decide))
+  have q : c * v594492 s^2 ≤ s.lam :=
+    (mul_le_mul_of_nonneg_right hc (sq_nonneg _)).trans (by rw [←pow_succ']; exact h.room (by decide))
   rw [credit]
   have t := h.tariff_one
   field_simp
@@ -200,7 +199,7 @@ theorem large : 2 ≤ s.J := h.scale.trans h.lJ
 theorem gap {c : ℝ} {n : ℕ} (hc : c ≤ v594492 s) (hn : n < 3) :
     c * s.lam ^ n ≤ s.J := by
   rw [mul_comm]
-  exact (mul_le_mul_of_nonneg_left (hc.trans (le_self_pow₀ h.one (by decide : 24 ≠ 0)))
+  exact (mul_le_mul_of_nonneg_left (hc.trans (le_self_pow₀ h.one (by decide : 22 ≠ 0)))
     (pow_nonneg h.positive.le _)).trans
     ((mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by linarith only [h.scale]) (by omega : n ≤ 2))
        (pow_nonneg h.pos.le _)).trans h.parent)
@@ -217,9 +216,9 @@ theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
   have hl := h.positive
   have hJ := h.size.Jpos
   have := h.tariff_pos
-  have b : 2000 * v594492 s ^ 20 * tariff s ≤ (v594492 s^24)^2 := by
+  have b : 2000 * v594492 s ^ 19 * tariff s ≤ (v594492 s^22)^2 := by
     calc
-      _ ≤ v594492 s * v594492 s ^ 20 * v594492 s := by
+      _ ≤ v594492 s * v594492 s ^ 19 * v594492 s := by
         gcongr
         · linarith only [h.big]
         · exact h.tariff_small
@@ -228,9 +227,9 @@ theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
         exact pow_le_pow_right₀ h.one (by decide)
   rw [le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
   calc
-    _ = s.lam ^ 4 * (2000 * v594492 s ^ 20 * tariff s) := by unfold credit; field_simp; ring
-    _ ≤ s.lam ^ 4 * (v594492 s^24)^2 := by gcongr
-    _ = (s.lam ^ 2 * v594492 s^24)^2 := by ring
+    _ = s.lam ^ 4 * (2000 * v594492 s ^ 19 * tariff s) := by unfold credit; field_simp; ring
+    _ ≤ s.lam ^ 4 * (v594492 s^22)^2 := by gcongr
+    _ = (s.lam ^ 2 * v594492 s^22)^2 := by ring
     _ ≤ _ := pow_le_pow_left₀ (by positivity) h.parent _
 
 theorem funded {c : ℝ} (hc : c ≤ v594492 s ^ 21) : c * credit s ≤ s.J^2/1000 :=

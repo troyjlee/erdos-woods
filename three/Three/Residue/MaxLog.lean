@@ -25,11 +25,22 @@ open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem weightedMaxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+20 ≤ C)
-    (h : SizesAt (3*b-27) J t) : ResultLevel d b C J t := by
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+19 ≤ C)
+    (h : SizesAt (3*b-29) J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
+
+/-- A shorter prime window permits the same approximation at height 124. -/
+theorem rondo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Rondo J t) : ResultLevel d 51 172 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) (h.lower (by decide))
+
+/-- The 48th moment permits ⌈λ³/t⁴⌉ samples. The initial angular
+average uses a lower order chosen relative to the squared mesh. -/
+theorem quaver {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Quaver J t) : ResultLevel d 51 172 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) (h.lower (by decide))
 
 /-- Each basic projection pays for its occupied width. The 32nd-moment
 bound allows a sample count of ⌈λ³/t³⌉ while preserving the error scale. -/
@@ -86,7 +97,7 @@ theorem echo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
   weightedMaxLog d hc (by decide) (by decide) (by decide) (h.lower (by decide))
 
 theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+20 ≤ C)
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+19 ≤ C)
     (h : SizesAt C J t) : ResultLevel d b C J t :=
   weightedMaxLog d hc hb hb' hC (h.lower (by omega))
 
@@ -140,7 +151,7 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
-#print axioms partita
+#print axioms rondo
 #print axioms oratorio
 #print axioms minuet
 #print axioms lyric

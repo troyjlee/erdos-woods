@@ -5,7 +5,7 @@ import Three.Residue.BalancedRound
 /-!
 # Quantitative reserve for the balanced energy argument
 
-We choose interpolation order ⌈λ⌉. The degree increment at
+We choose interpolation order ⌈λ · ratio/t⌉. The degree increment at
 each step is at most λ³ pulse⁶ times the mesh factor. The scalar multiplying the degree in
 the potential is chosen so that a single such increment is
 negligible compared with its reserve.
@@ -23,7 +23,7 @@ def mesh [v080436] (s : Sc) := 200 * pulse s / slender s
 smooth loss accumulates quadratically in its own mesh scale. -/
 def ratio (s : Sc) := 10^46 * cycles s^22
 def rim [v080436] (s : Sc) := mesh s * ratio s / v594492 s
-def order [v080436] (_s : Sc) : ℝ := 1
+def order [v080436] (s : Sc) : ℝ := ratio s / v594492 s
 def energyFee [v080436] (s : Sc) := s.lam^3 * pulse s ^ 6 * order s
 def countSites (s : Sc) : ℝ := w716020 10 s.J
 def chargeRate [v080436] (s : Sc) := 8 * countSites s / credit s
@@ -59,12 +59,32 @@ theorem rim_le : rim s ≤ mesh s := by
   rw [rim, div_le_iff₀ h.pos]
   exact mul_le_mul_of_nonneg_left h.ratio_limit h.mesh_pos.le
 
-theorem order_one : 1 ≤ order s :=
-  by have _ := h.one; exact le_rfl
+theorem order_pos : 0 < order s := by
+  have hp := h.pos
+  have hz := zero_lt_one.trans_le h.cycle_one
+  unfold order ratio
+  positivity
 
-theorem order_pos : 0 < order s := one_pos.trans_le h.order_one
+theorem order_small : order s ≤ 1 := (div_le_one h.pos).mpr h.ratio_limit
 
-theorem order_le : order s ≤ mesh s := le_trans (by norm_num [order]) h.mesh_large
+theorem order_le : order s ≤ mesh s := h.order_small.trans (by linarith only [h.mesh_large])
+
+/-- The order need only dominate the square of the smoothing scale;
+the full λ has one more power of t available. -/
+theorem probe : 768 * (mesh s)^2 ≤ s.lam * order s := by
+  have ht := h.pos
+  have hz := zero_lt_one.trans_le h.cycle_one
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower h.order_pos.le)
+  calc
+    _ = 3072 * 10^42 * cycles s^22 * v594492 s^50 := by
+      unfold mesh slender accuracy pulse
+      field_simp
+      ring
+    _ ≤ 5000 * 10^42 * cycles s^22 * v594492 s^50 := by gcongr <;> norm_num
+    _ = _ := by unfold order ratio; field_simp; ring
+
+theorem probe_big : 100 ≤ s.lam * order s := by
+  nlinarith only [h.probe, h.mesh_large]
 
 theorem mesh_small : (mesh s)^2 ≤ s.lam := by
   rw [mesh,div_pow,div_le_iff₀ (pow_pos h.slender_pos 2)]
@@ -105,11 +125,11 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have hf := h.tariff_pos
   have hz := h.cycle_one
   have hzp : 0 < cycles s := by linarith
-  have b : 4 * pulse s^6 * mesh s^2 * v594492 s ≤ s.lam * tariff s := by
+  have b : 4 * pulse s^6 * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ = (16*10^54) * cycles s^28 * v594492 s^51 := by
-        unfold mesh slender accuracy pulse
+      _ = (16*10^100) * cycles s^50 * v594492 s^51 := by
+        unfold mesh slender accuracy pulse ratio
         field_simp
         ring
       _ ≤ (5*10^124) * cycles s^61 * v594492 s^51 := by

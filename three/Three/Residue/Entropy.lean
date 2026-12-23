@@ -56,7 +56,7 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
   rw [Sc.w109547]
   field_simp
   have q := pow_le_pow_left₀ (by have := h.pos; positivity) h.parent 2
-  have t : 1280 ≤ (v594492 s) ^ 48 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
+  have t : 1280 ≤ (v594492 s) ^ 44 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
   linarith only [q,mul_le_mul_of_nonneg_left t (pow_nonneg hl.le 4)]
 
 theorem entropy_step {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
