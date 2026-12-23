@@ -23,7 +23,7 @@ open Blocks (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
-def scale : ℕ := 2^505
+def scale : ℕ := 2^394
 
 abbrev Closed (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
 
@@ -39,10 +39,10 @@ def Fixed : Prop :=
       ¬p ∣ q ∧ ¬p ∣ Blocks.cubic N ∧ ∀ t, Inverse q p t → Nonempty (Lengths p L a q t)
 
 theorem grid_upper (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
-    (hl : 0 < L) (ht : Inverse q p t) [CharP K p] [IsAlgClosed K] :
+    (hl : 0 < L) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) [CharP K p] [IsAlgClosed K] :
     UpperTest p L (25*e) (tests (nodes p K (graph (weight a.row)))).deg
       (tests (nodes p K (graph (weight a.row)))).grid (atPoint (lift p K (special a q t))) := by
-  obtain ⟨z,hz⟩ := exists_lift (K:=K) a hq hn ht
+  obtain ⟨z,hz⟩ := exists_lift (K:=K) a hq hn avoid ht
   exact grid_test _ (graph_slices a.row)
     ((grid_small.trans_le (by decide +kernel : 2^60 ≤ scale)).trans hp) hl z hz
 
@@ -54,7 +54,7 @@ theorem exclude (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     exact_mod_cast (show 4294967296 ≤ scale by decide +kernel)
   have large : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
   exact exclude_at a hn big large avoid (on_nodes _) (low_s a ht) (ratio a q t)
-    (r_zero a q t) (v_zero a q t) (grid_upper a hn hq hp (by linarith only [big]) ht) cmp
+    (r_zero a q t) (v_zero a q t) (grid_upper a hn hq hp (by linarith only [big]) avoid ht) cmp
 
 theorem estimate (fixed : Fixed) : Estimate cutoff := by
   apply estimate_of_exclusion cutoff_large

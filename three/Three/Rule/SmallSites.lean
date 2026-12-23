@@ -21,77 +21,107 @@ variable {H J : ℝ}
 
 variable {A : ℝ}
 
-theorem abs_monomial {w : Slot → ℕ} {x : Slot → ℝ} (ha : 1 ≤ A)
-    (hw : ∑ i, w i ≤ 35) (hx : ∀ i, |x i| ≤ A) : |Blocks.monomial w x| ≤ A^35 := by
-  rw [Blocks.monomial,Finset.abs_prod]
-  refine le_trans ?_ (pow_le_pow_right₀ ha hw)
+open Bridge.Fibre
+
+private theorem abs_tail {w : Slot → ℕ} {x : Slot → ℝ} (ha : 1 ≤ A)
+    (hw : ∑ i, w i ≤ 35) (hx : ∀ i, |x i| ≤ A) :
+    |∏ i ∈ tail, x i ^ w i| ≤ A^35 := by
+  rw [Finset.abs_prod]
+  have ht := (Finset.sum_le_sum_of_subset (Finset.subset_univ tail) (f:=w)).trans hw
+  refine le_trans ?_ (pow_le_pow_right₀ ha ht)
   rw [← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun i _ => by
-    rw [abs_pow]
-    exact pow_le_pow_left₀ (abs_nonneg _) (hx i) _)
+  refine Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => ?_
+  rw [abs_pow]
+  exact pow_le_pow_left₀ (abs_nonneg _) (hx i) _
 
-private theorem mul_bound {x y : ℝ} {n : ℕ} (ha : 1 ≤ A)
-    (hx : |x| ≤ A^n) (hy : |y| ≤ A) (hn : n ≤ 110) : |x*y| ≤ A^111 := by
-  rw [abs_mul,show 111 = 110+1 by rfl,pow_succ]
-  exact mul_le_mul (hx.trans (pow_le_pow_right₀ ha hn)) hy (abs_nonneg _) (pow_nonneg (by linarith) _)
-
-private theorem three {x y z B : ℝ} (hx : |x| ≤ B) (hy : |y| ≤ B) (hz : |z| ≤ B) :
-    |x-y-z| ≤ 4*B := by
-  linarith only [hx,hy,hz,abs_nonneg x,abs_sub x y,abs_sub (x-y) z]
-
-theorem assemble_small {w : Slot → ℕ} {x : Slot → ℝ} {s y T V : ℝ} (ha : 1 ≤ A)
-    (hw : ∑ i, w i ≤ 35) (hx : ∀ i, |x i| ≤ A)
-    (s₀ : |s| ≤ A) (y₀ : |y| ≤ A) (t₀ : |T| ≤ A) (v₀ : |V| ≤ A)
-    (i : Axis) : |assemble w x s y T V i| ≤ 4*A^111 := by
-  have b : A ≤ A^111 := by
-    simpa only [pow_one] using pow_le_pow_right₀ ha (by decide : 1 ≤ 111)
-  have c : A ≤ 4*A^111 := by linarith only [b,ha]
-  have d := abs_monomial (w:=fun i => w i - 1) ha
+private theorem bound {w : Slot → ℕ} {u : Fin 8 → ℝ} (ha : 1 ≤ A)
+    (hw : ∑ i, w i ≤ 35) (hw₀ : w 0 = 1) (h : ∀ i, |u i| ≤ A)
+    (hs : 1 ≤ |S₀ u|) (s₀ : |S₀ u| ≤ A) (v₀ : |V u| ≤ A)
+    (hx : ∀ i, |base u i| ≤ A) (i : Axis) : |site w u i| ≤ 4*A^111 := by
+  have h₀ : 0 ≤ A := by linarith
+  have b : |B w u| ≤ A^35 := abs_tail ha hw hx
+  have d : |W w u| ≤ A^35 := abs_tail ha
     ((Finset.sum_le_sum (s:=Finset.univ) fun i _ => Nat.sub_le (w i) 1).trans hw) hx
+  have c : A ≤ A^111 := by simpa using pow_le_pow_right₀ ha (by decide : 1 ≤ 111)
+  have c' : A ≤ 4*A^111 := by linarith only [c,ha]
+  have p35 := pow_le_pow_right₀ ha (by decide : 35 ≤ 111)
+  have p36 := pow_le_pow_right₀ ha (by decide : 36 ≤ 111)
+  have y₀ : |Y w u| ≤ A^36 := by
+    rw [Y,abs_mul,pow_succ A 35]
+    exact mul_le_mul b (h 0) (abs_nonneg _) (by positivity)
   cases i with
-  | x i => exact (hx i).trans c
-  | s => exact s₀.trans c
-  | y => exact y₀.trans c
-  | T => exact t₀.trans c
-  | V => exact v₀.trans c
-  | r =>
-    rw [assemble]
-    apply three
-    · rw [abs_pow]
-      exact (pow_le_pow_left₀ (abs_nonneg _) y₀ _).trans (pow_le_pow_right₀ ha (by decide))
-    · rw [mul_comm]
-      exact mul_bound ha (by rw [abs_pow];exact pow_le_pow_left₀ (abs_nonneg _) s₀ _) y₀
-        (by decide : 110 ≤ 110)
-    exact (abs_monomial ha hw hx).trans (pow_le_pow_right₀ ha (by decide))
+  | x j =>
+    change |coord w u j| ≤ _
+    unfold coord
+    split
+    · have y₂ : |Y w u ^ 2| ≤ A^110 := by
+        rw [abs_pow]
+        refine (pow_le_pow_left₀ (abs_nonneg _) y₀ _).trans ?_
+        rw [← pow_mul]
+        exact pow_le_pow_right₀ ha (by decide)
+      have diff : |Y w u ^ 2 - S₀ u ^ 110| ≤ 2*A^110 := by
+        have z := abs_sub (Y w u ^ 2) (S₀ u ^ 110)
+        rw [abs_pow (S₀ u)] at z
+        linarith only [z,y₂,pow_le_pow_left₀ (abs_nonneg _) s₀ 110]
+      rw [X₀,abs_mul]
+      refine (mul_le_mul (h 0) diff (abs_nonneg _) h₀).trans ?_
+      rw [pow_succ A 110]
+      linarith only [mul_nonneg (pow_nonneg h₀ 110) h₀]
+    exact (hx _).trans c'
+  | s => exact s₀.trans c'
+  | y => exact y₀.trans (by linarith only [p36,c,ha])
+  | T =>
+    change |T w u| ≤ _
+    refine (le_mul_of_one_le_left (abs_nonneg _) hs).trans ?_
+    rw [← abs_mul,eq_sub_of_add_eq (unit w u)]
+    have z := abs_sub 1 (W w u * V u)
+    have d' := mul_le_mul d v₀ (abs_nonneg _) (by positivity)
+    rw [← abs_mul,← pow_succ] at d'
+    change |W w u * V u| ≤ A^36 at d'
+    rw [abs_one] at z
+    linarith only [z,d',p36,c,ha]
+  | V => exact v₀.trans c'
   | W =>
-    exact d.trans ((pow_le_pow_right₀ ha (by decide : 35 ≤ 111)).trans
-      (by linarith only [ha,b]))
-  | v =>
-    rw [assemble,← sub_neg_eq_add]
-    apply three
-    · exact mul_bound ha (by rw [pow_one];exact s₀) t₀ (by decide : 1 ≤ 110)
-    · rw [abs_neg]
-      exact mul_bound ha d v₀ (by decide)
-    rw [abs_one]
-    exact ha.trans b
+    rw [site,assemble,power w hw₀]
+    linarith only [d,p35,c,ha]
+  | r => rw [(vanishes w hw₀ u).1,abs_zero]; positivity
+  | v => rw [(vanishes w hw₀ u).2,abs_zero]; positivity
 
-def edge : ℝ := (G₀:ℝ)+1
+def edge : ℝ := 2*((G₀:ℝ)+1)^2
 
-theorem edge_range : 1 ≤ edge ∧ edge ≤ 2^60 := by
-  refine ⟨by unfold edge;linarith only [Nat.cast_nonneg (α:=ℝ) G₀],?_⟩
+theorem edge_range : 1 ≤ edge ∧ edge ≤ 2^121 := by
   unfold edge
-  exact_mod_cast (show G₀+1 ≤ 2^60 by decide +kernel)
+  constructor
+  · exact_mod_cast (show 1 ≤ 2*(G₀+1)^2 by decide +kernel)
+  · exact_mod_cast (show 2*(G₀+1)^2 ≤ 2^121 by decide +kernel)
 
 theorem site_bound (a : Data N) (j : Box) (i : Axis) :
     |(smallSite a j i:ℝ)| ≤ 4*edge^111 := by
-  have h (u : Fin 10) : |(sample j u:ℝ)| ≤ edge := by
-    rw [sample,Int.cast_natCast,abs_of_nonneg (by positivity),edge]
-    exact_mod_cast (j u).isLt.le.trans (Nat.add_le_add_right (edge_le u) 1)
+  let u := Int.castRingHom ℝ ∘ sample j
+  let g : ℝ := G₀
+  have hg : 0 ≤ g := Nat.cast_nonneg _
+  have h (k : Fin 8) : |u k| ≤ g := by
+    simp only [u,g,Function.comp_apply,Int.coe_castRingHom,sample,Int.cast_natCast,
+      abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) _)]
+    exact_mod_cast (Nat.le_of_lt_succ (j k).isLt).trans (edge_le k)
+  have hs : |S₀ u| ≤ g+1 := by
+    unfold S₀
+    linarith only [abs_add_le 1 (u 6),abs_one (α:=ℝ),h 6]
+  have key (k : Fin 8) : |1 + S₀ u * u k| ≤ edge := by
+    have hprod := mul_le_mul hs (h k) (abs_nonneg _) (by linarith)
+    rw [← abs_mul] at hprod
+    change _ ≤ 2*(g+1)^2
+    nlinarith only [hg,sq_nonneg g,hprod,abs_add_le 1 (S₀ u * u k),abs_one (α:=ℝ)]
+  have step : g+1 ≤ edge := by
+    change _ ≤ 2*(g+1)^2
+    nlinarith
   rw [smallSite,identify_graph]
-  change |Int.castRingHom ℝ (assemble _ _ _ _ _ _ _)| ≤ _
-  rw [assemble_map]
-  exact assemble_small edge_range.1 (Blocks.valid a.row).2.2
-    (fun u => h (Fin.castAdd 4 u)) (h 6) (h 7) (h 8) (h 9) i
+  change |Int.castRingHom ℝ (site _ _ _)| ≤ _
+  rw [site_map]
+  refine bound edge_range.1 (Blocks.valid a.row).2.2 (Blocks.valid a.row).1
+    (fun k => (h k).trans (by linarith only [step])) ?_ (hs.trans step)
+    (key 7) (fun k => key (k.castAdd 2)) i
+  exact (show 1 ≤ S₀ u by simp [S₀,u,sample]).trans (le_abs_self _)
 
 theorem small_cost (a : Data N) (j : Box) (i : Axis) : v023688 (smallSite a j i) ≤ 100000 := by
   have hs : 0 < edge := by linarith only [edge_range.1]

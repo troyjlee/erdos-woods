@@ -37,7 +37,7 @@ for a possible counterexample. For starts $x<y$ with matching prime
 sets at offsets $0,1,2$, the larger middle term $N=y+1$ satisfies
 
 $$
-\ln N < 2^{6{,}678{,}380}.
+\ln N < 2^{5{,}763{,}760}.
 $$
 
 The [published cutoff](three/Three/Cutoff/Main.lean) from

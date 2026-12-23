@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{6{,}678{,}380}.$$
+$$\ln N < 2^{5{,}763{,}760}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{6{,}678{,}380}) < 2^{2^{6{,}678{,}381}}.$$
+$$N < \exp(2^{5{,}763{,}760}) < 2^{2^{5{,}763{,}761}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $6{,}678{,}380$ is a refinement developed in this Lean project.
+The exponent $5{,}763{,}760$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -43,12 +43,12 @@ The common argument factors $N^3-N$ into [six blocks](Three/Blocks/Parts.lean) a
 1. [Three shears](Three/Residue/Shear.lean) send $(D,F)$ to $(F,-D)$. Projection gives a linear estimate for the distance between two rules. [A joint exponential potential](Three/Residue/Potential.lean) controls rounding errors across primes and the degree. The [rounding argument](Three/Residue/BalancedRound.lean) and [two-level construction](Three/Levels/Construction.lean) allow $J=t^{536}$ in place of $J=t^{1141}$.
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=2^{-22}$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{1533}$.
-4. [The grid](Three/Bridge/Grid.lean) uses ten degree bounds $1,3,4,6,8,14,110,3,1,1$. [Successive one-variable interpolation](Three/Bridge/Interpolate.lean) spends one tenth of the available vanishing order per coordinate. [The expression count](Three/Rule/Leaves.lean) is below $2^{505}$.
-5. [The final calculation](Three/MeanScale/MNormal.lean) takes $Q=2{,}147{,}488{,}281\cdot 2^{474}$. It uses $512 Q^{74}\le t^3$ and $J=7\ln N$. Lean checks the integer inequality
+4. [The polynomial parametrization](Three/Bridge/Fibres.lean) enforces both graph equations identically. For $i>0$ write $X_i=1+S h_i$ and set $B=\prod_{i>0}X_i^{w_i}$. Then $Y=B h_0$ and $X_0=h_0(Y^2-S^{110})$. Writing $V=1+S k$ also makes $T=(1-WV)/S$ a polynomial. Since the auxiliary prime avoids $N^3-N$, [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) now has eight variables with degree bounds $3,6,8,12,16,28,110,1$. [Interpolation](Three/Bridge/Interpolate.lean) uses two fifteenths of the vanishing order for each of the first seven variables and one fifteenth for the last, which requires only one Witt digit. [The expression count](Three/Rule/Leaves.lean) is below $2^{394}$.
+5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=15{,}190{,}562{,}500\cdot 2^{402}$. It uses $512 Q^{74}\le t^3$ and $J=7\ln N$. Lean checks the integer inequality
 
-$$(512\cdot 2{,}147{,}488{,}281^{74})^{536}\le 2^{1{,}234{,}410}.$$
+$$(512\cdot 15{,}190{,}562{,}500^{74})^{536}\le 2^{1{,}346{,}358}.$$
 
-Since $1{,}234{,}410+474\cdot 74\cdot 536=3\cdot 6{,}678{,}382$, it suffices to have $J\ge 2^{6{,}678{,}382}$. The factor $7>4$ gives the stated exponent $6{,}678{,}380$ for $\ln N$. The radical inequality then rules out a match.
+Since $1{,}346{,}358+402\cdot 74\cdot 536=3\cdot 5{,}763{,}762$, it suffices to have $J\ge 2^{5{,}763{,}762}$. The factor $7>4$ gives the stated exponent $5{,}763{,}760$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 

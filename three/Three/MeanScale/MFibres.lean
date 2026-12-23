@@ -1,7 +1,7 @@
 import Three.MeanScale.MCriterion
 import Three.Refine.NormalInputs
 
-/-! # The reduced cutoff with the residual Gaussian tail bound -/
+/-! # The reduced cutoff with an eight-variable interpolation grid -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -18,11 +18,11 @@ open Arithmetic (Bounded adjusted initial)
 open Charts (graph)
 open Rule (capacity table start)
 
-namespace NormalBound
+namespace FibreBound
 open Refine.Normal
 
-def z : ℕ := 46341 * 2^237
-def R : ℕ := 2147488281 * 2^474
+def z : ℕ := 123250 * 2^201
+def R : ℕ := 15190562500 * 2^402
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -39,19 +39,10 @@ theorem geometry : Geometry s F m R := by
   exact MeanScale.price (W:=15) (V:=Volume.factor 121 D) (by decide)
     (by decide +kernel : 0 < z) Refine.Normal.width (by decide +kernel)
 
-theorem estimate736 : Threshold.Estimate ((2:ℝ)^10657033) := by
-  exact height (r:=2147488281) (l:=474) (C:=736) (H:=10657035) (j:=1968801) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^5763760) := by
+  exact heightSharp (r:=15190562500) (l:=402) (C:=536) (H:=5763762) (j:=1346358) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^7761100) := by
-  exact height (r:=2147488281) (l:=474) (C:=536) (H:=7761102) (j:=1433802) geometry below
-    (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
-
-theorem sharp : Threshold.Estimate ((2:ℝ)^6678380) := by
-  exact heightSharp (r:=2147488281) (l:=474) (C:=536) (H:=6678382) (j:=1234410) geometry below
-    (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
-
-#print axioms sharp
 #print axioms estimate
-end NormalBound
+end FibreBound
 end ErdosWoods.Three.MeanScale

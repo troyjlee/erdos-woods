@@ -51,7 +51,7 @@ theorem mem_nodes (v : Label) :
 theorem box_card : Fintype.card Box = nodeCount := by
   simp only [Box,Fintype.card_pi,Fintype.card_fin,nodeCount]
 
-theorem box_small : nodeCount < 2^497 := by decide +kernel
+theorem box_small : nodeCount < 2^386 := by decide +kernel
 
 theorem others_length : others.length + 1 = nodeCount := by
   rw [others,List.length_map,Finset.length_toList,

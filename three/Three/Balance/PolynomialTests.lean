@@ -61,7 +61,7 @@ theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     rcases hi with rfl|rfl
     · simp only [goal, r_zero, Pi.zero_apply]
     simp only [goal, v_zero, Pi.zero_apply]
-  have grid := upper_each data pl (grid_upper a hn hq hp pl ht)
+  have grid := upper_each data pl (grid_upper a hn hq hp pl avoid ht)
   have zero := upper_orig data pl (local_upper big orig)
   have last := upper_goal data pl (local_upper big (fun _ u => at_target u))
   refine ⟨lower_rule data pl (lower_at a hn big pp avoid ht),?_⟩
