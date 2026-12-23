@@ -3,12 +3,12 @@ import Three.Residue.Extension
 import Three.Residue.Return
 
 /-!
-# Two-level arithmetic residue approximation at exponents 53 through 190
+# Two-level arithmetic residue approximation at exponents 51 through 190
 
 This theorem specializes the uniform Project 11 residue construction
 to length two. The reference statement in §§9–10 of justin, Hexagon
 2612.05329v1, has C = 1141. We preserve the good prime sets and the
-representation, and obtain the stronger bound C ≥ 248 from `SizesAt`
+representation, and obtain the stronger weighted bound C ≥ 155 from `SizesAt`
 by tracking the true length of each interpolation and using separate
 bounds for the two levels. The linear exchange estimate in `Shear`
 reduces the required starting precision. A joint potential for the
@@ -25,17 +25,23 @@ open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
 theorem weightedMaxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : 3*b+57 ≤ C)
-    (h : SizesAt (3*b+9) J t) : ResultLevel d b C J t := by
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+48 ≤ C)
+    (h : SizesAt (3*b+2) J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
+
+/-- A 24th moment sampling estimate and a logarithmic clipping threshold
+suffice for interpolation error t^201 when t^155 ≤ J. -/
+theorem harp {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Harp J t) : ResultLevel d 51 201 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) h
 
 /-- The return projection has width 32t. This saves one factor of λ
 in the outer height allowance. -/
 theorem gale {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Gale J t) : ResultLevel d 53 216 J t :=
-  weightedMaxLog d hc le_rfl (by decide) (by decide) h
+  weightedMaxLog d hc (by decide) (by decide) (by decide) (h.lower (by decide))
 
 theorem flight {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Flight J t) : ResultLevel d 53 216 J t :=
@@ -45,22 +51,22 @@ theorem flight {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
 For the weighted lift this only requires t^215 ≤ J. -/
 theorem echo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Echo J t) : ResultLevel d 53 248 J t :=
-  weightedMaxLog d hc le_rfl (by decide) (by decide) (h.lower (by decide))
+  weightedMaxLog d hc (by decide) (by decide) (by decide) (h.lower (by decide))
 
 theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
-    {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : 3*b+57 ≤ C)
+    {J t : ℝ} {b C : ℕ} (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+48 ≤ C)
     (h : SizesAt C J t) : ResultLevel d b C J t :=
   weightedMaxLog d hc hb hb' hC (h.lower (by omega))
 
 /-- Height exponent 248 with level exponent 53 via exact projections. -/
 theorem dune {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Dune J t) : ResultLevel d 53 248 J t :=
-  maxLogLevel d hc le_rfl (by decide) (by decide) h
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
 
 /-- Height exponent 276 with level exponent 53 via exact projections. -/
 theorem crest {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Crest J t) : ResultLevel d 53 276 J t :=
-  maxLogLevel d hc le_rfl (by decide) (by decide) h
+  maxLogLevel d hc (by decide) (by decide) (by decide) h
 
 /-- Height exponent 306 with level exponent 60 via exact projections. -/
 theorem flat {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
@@ -90,7 +96,7 @@ theorem maxLogAt {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
 /-- Height exponent 856 with level exponent 190. -/
 theorem brief {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Brief J t) : ResultAt d 856 J t :=
-  maxLogAt d hc le_rfl h
+  maxLogAt d hc (by decide) h
 
 /-- Height exponent 971 with level exponent 190. -/
 theorem compact {A : v746865} (d : v622112 A) (hc : d.w339979 2000)

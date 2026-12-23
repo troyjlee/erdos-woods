@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{1{,}047{,}475}.$$
+$$\ln N < 2^{966{,}420}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{1{,}047{,}475}) < 2^{2^{1{,}047{,}476}}.$$
+$$N < \exp(2^{966{,}420}) < 2^{2^{966{,}421}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $1{,}047{,}475$ is a refinement developed in this Lean project.
+The exponent $966{,}420$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -40,15 +40,15 @@ The common argument factors $N^3-N$ into [five blocks](Three/Blocks/Compact.lean
 
 ### How the exponent decreases
 
-1. [Orthogonality under invariant translations](Three/Residue/NormalShift.lean) gives an [exact projection formula](Three/Residue/FlatProject.lean) when one component is semistable. This lets [the thinning operator](Three/Residue/FlatThin.lean) act separately on independent summands. A [recurrence for the even moments](Three/Residue/Moments.lean) gives a tenth-moment bound. Both projections can use [the same sample count](Three/Residue/Sampling.lean) of $\lceil \lambda^3 t^6\rceil$. A [joint exponential potential](Three/Residue/Potential.lean) handles rounding across primes and the degree. For $\lambda=\lceil t^{53}\rceil$, the [return projection](Three/Residue/Recover.lean) uses width $32t$, so the final rounded additions cost less than those for the intermediate projections. This gives an [interpolation estimate](Three/Residue/MaxLog.lean) with exponent $216$. In the [simultaneous lift](Three/Levels/Assemble.lean) the loss carries a single factor of $\lambda$ and the available height carries $\lambda^2$. The [two levels](Three/Levels/Frame.lean) have ranks $\lfloor t^{62}\rfloor$ and $\lfloor t^{69}\rfloor$. The [larger frame](Three/Levels/Powers.lean) can use rank up to $\lfloor J^{9/20}\rfloor$ and height $J^{33/20}$. These estimates give a [construction](Three/Levels/Construction.lean) with $J=t^{168}$ in place of $J=t^{1141}$.
+1. [Orthogonality under invariant translations](Three/Residue/NormalShift.lean) gives an [exact projection formula](Three/Residue/FlatProject.lean) when one component is semistable. This lets [the thinning operator](Three/Residue/FlatThin.lean) act separately on independent summands. A [recurrence for the even moments](Three/Residue/Moments.lean) gives a twenty-fourth moment bound. Both projections can use [the same sample count](Three/Residue/Sampling.lean) of $\lceil \lambda^3\rceil$. The [first sampling step](Three/Residue/First.lean) uses a [logarithmic cutoff](Three/Residue/IntervalScale.lean) of $10^7(2\ln J+4)$ for the Gaussian frequencies. A [joint exponential potential](Three/Residue/Potential.lean) handles rounding across primes and the degree. For $\lambda=\lceil t^{51}\rceil$, the [return projection](Three/Residue/Recover.lean) uses width $32t$, so the final rounded additions cost less than those for the intermediate projections. This gives an [interpolation estimate](Three/Residue/MaxLog.lean) with exponent $201$. In the [simultaneous lift](Three/Levels/Assemble.lean) the loss carries a single factor of $\lambda$ and the available height carries $\lambda^2$. The [two levels](Three/Levels/Frame.lean) have ranks $\lfloor t^{60}\rfloor$ and $\lfloor t^{67}\rfloor$. The [larger frame](Three/Levels/Powers.lean) can use rank up to $\lfloor J^{19/40}\rfloor$ and height $J^{34/20}$. These estimates give a [construction](Three/Levels/Construction.lean) with $J=t^{155}$ in place of $J=t^{1141}$.
 2. [The length comparison](Three/Balance/ComparisonLaw.lean) and [error estimate](Three/Balance/Separate.lean) separate the numerical error from the minimum allowed scale. For $e=1/6380000$ the arithmetic comparison can use an allowance of $5e$.
 3. [Averaging](Three/MeanScale/Average.lean) over an interval of width $\Lambda/(Q^4\sqrt Q)$ gives [a normalized error bound](Three/MeanScale/NFrames.lean) of $230/(Q^4\sqrt Q)$. [The residual](Three/Volume/Residual.lean) vanishes almost surely at depth zero. At depth one [a Gaussian tail estimate](Three/Refine/Gaussian.lean) gives a [volume factor](Three/Refine/NormalChosen.lean) below $2^{1174}$.
 4. A [weighted table of nineteen rows](Three/Blocks/CompactParts.lean) groups the factors of the cubic into five blocks. The table guarantees $\ln U\ge 1.75593\ln N$ in the range used here. [The polynomial parametrization](Three/Bridge/Fibres.lean) enforces both graph equations identically. For $i>0$ write $X_i=1+S^6 h_i$ and set $B=\prod_{i>0}X_i^{w_i}$. Then $Y=B h_0$ and $X_0=h_0(Y^2-S^{110})$. Writing $V=1+S^6 k$ also makes $T=(1-WV)/S^6$ a polynomial. Since the auxiliary prime avoids $N^3-N$, [the target lifts](Three/Bridge/Lift.lean) modulo $p^2$. [The grid](Three/Bridge/Grid.lean) has seven variables with degree bounds $3,6,8,12,30,360,1$. [Interpolation](Three/Bridge/Interpolate.lean) uses two thirteenths of the vanishing order for each of the first six variables and one thirteenth for the last, which requires only one Witt digit. [Weighting the second coordinate](Three/Orders/Scaled.lean) by $\lceil 56p/55\rceil$ matches the ratio of the two denominator degrees. [Clearing denominators](Three/Simultaneous/Homogeneous.lean) costs at most $480673p$. This gives [a degree bound](Three/Simultaneous/GraphTerms.lean) of $1481225p$ at order $4999p$. [The threshold](Three/Threshold/Numbers.lean) leaves $32e$ for interpolation. The first six variables use a quota of $1295939$ times the axis degree, and the last uses $2591877$. The resulting [expression count](Three/Rule/Leaves.lean) is below $2^{345}$. The [ten axes](Three/Ambient/Axes.lean) use [seventeen Witt coordinates](Three/Volume/Coordinates.lean). The five block variables, $S$ and $Y$ each take two digits, and $T,V,W$ each take one.
 5. [The final calculation](Three/MeanScale/MFibres.lean) takes $Q=10{,}655{,}484{,}747{,}076\cdot 2^{302}$. It uses $2^{60} Q^{54}\le t^3$ and $J=7\ln N$. Lean checks the integer power comparison
 
-$$(2^{60}\cdot 10{,}655{,}484{,}747{,}076^{54})^{168}\le 2^{402{,}687}.$$
+$$(2^{60}\cdot 10{,}655{,}484{,}747{,}076^{54})^{155}\le 2^{371{,}526}.$$
 
-Since $402{,}687+302\cdot 54\cdot 168=3\cdot 1{,}047{,}477$, it suffices to have $J\ge 2^{1{,}047{,}477}$. The factor $7>4$ gives the stated exponent $1{,}047{,}475$ for $\ln N$. The radical inequality then rules out a match.
+Since $371{,}526+302\cdot 54\cdot 155=3\cdot 966{,}422$, it suffices to have $J\ge 2^{966{,}422}$. The factor $7>4$ gives the stated exponent $966{,}420$ for $\ln N$. The radical inequality then rules out a match.
 
 ## Specialization of Project 11
 

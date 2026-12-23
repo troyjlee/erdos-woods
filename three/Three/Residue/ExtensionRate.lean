@@ -22,7 +22,7 @@ open v645675 w439130.E.w969710
 def stages [v080436] (s : Sc) : ℕ := w124642 (v594492 s) + 2
 def factor [v080436] (s : Sc) : ℝ :=
   (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam
-def overhead [v080436] (s : Sc) : ℝ := narrow s * v594492 s ^ 1
+def overhead [v080436] (s : Sc) : ℝ := 2 * narrow s
 
 namespace Window
 variable [v080436] {s : Sc} (win : Window s)
@@ -124,7 +124,7 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
         have : 1 ≤ s.lam := by linarith only [win.scale]
         gcongr <;> norm_num
       _ = _ := by ring
-  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 53 :=
+  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 47 :=
     mul_le_mul (by linarith only [win.big,win.tl]) (pow_le_pow_right₀ win.one (by decide))
       (by positivity) lp.le
   calc
@@ -133,26 +133,19 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ 4 * factor s * (8000 * s.lam ^ 2 * v594492 s ^ 36) :=
       mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
     _ = (factor s * s.lam ^ 2) * (32000 * v594492 s ^ 36) := by ring
-    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 53) := by gcongr
+    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 47) := by gcongr
     _ = _ := by unfold narrow; ring
 
+omit win in
 theorem charge_grid : narrow s + narrow s * v594492 s ^ 0 ≤ overhead s := by
-  have ht := win.pos
-  have lp := win.positive
-  have u := mul_le_mul_of_nonneg_right win.ord (pow_nonneg ht.le 0)
-  have v := one_le_pow₀ (n:=0) win.one
   unfold overhead
-  linarith only [mul_le_mul_of_nonneg_left u win.narrow_pos.le,
-    mul_le_mul_of_nonneg_left v win.narrow_pos.le]
+  rw [pow_zero]
+  exact le_of_eq (by ring)
 
+omit win in
 theorem reserve_grid : overhead s + narrow s ≤ toll s := by
-  have ht := win.pos
-  have lp := win.positive
-  have u := mul_le_mul_of_nonneg_right win.ord (pow_nonneg ht.le 1)
-  have v := one_le_pow₀ (n:=1) win.one
   unfold overhead toll
-  linarith only [mul_le_mul_of_nonneg_left u win.narrow_pos.le,
-    mul_le_mul_of_nonneg_left v win.narrow_pos.le]
+  exact le_of_eq (by ring)
 
 end Window
 end ErdosWoods.Three.Residue

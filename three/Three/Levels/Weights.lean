@@ -60,7 +60,7 @@ theorem small_error {s : ℝ} (hs : s ≤ 106) :
   exact h.price_bound
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
-    (1 + 3 / √t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (33/20:ℝ) := by
+    (1 + 3 / √t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t^2 ≤ J ^ (34/20:ℝ) := by
   have ht := h.ht.pos
   have ht₁ := h.ht.one
   have hJ := h.ht.Jpos
@@ -68,7 +68,7 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
   have hL : 0 ≤ L := S.lam.2
   let X := L^2 * J
   have hX : 0 ≤ X := by unfold X; positivity
-  have hw : L^2 * t^3 ≤ J ^ (13/20:ℝ) := h.lam2
+  have hw : L^2 * t^3 ≤ J ^ (14/20:ℝ) := h.lam2
   have t2 : 4000 ≤ t^2 := h.huge.trans (le_self_pow₀ h.ht.one (by decide))
   have hs : 3 ≤ √t := Real.le_sqrt_of_sq_le (by linarith only [h.huge])
   have he : 1 + 3 / √t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
@@ -83,8 +83,8 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
     _ ≤ t^3 * X := mul_le_mul_of_nonneg_right (by
       linarith only [t2,mul_le_mul_of_nonneg_right h.huge (sq_nonneg t)]) hX
     _ = (L^2*t^3) * J := by unfold X; ring
-    _ ≤ J^(13/20:ℝ) * J := by gcongr
-    _ = J^(33/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
+    _ ≤ J^(14/20:ℝ) * J := by gcongr
+    _ = J^(34/20:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
     (1 + 3 / √t) * M + (1+s) * X / t^2 ≤ M + X / (Q:ℝ)^9 := by

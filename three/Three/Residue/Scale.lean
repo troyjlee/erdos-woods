@@ -17,18 +17,18 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 structure Window [v080436] (s : Sc) : Prop where
-  size : Gale s.J (v594492 s)
-  lower : v594492 s ^ 53 / 2 ≤ s.lam
-  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n+9) ≤ s.J
+  size : Harp s.J (v594492 s)
+  lower : v594492 s ^ 51 / 2 ≤ s.lam
+  band : ∃ n : ℕ, n ≤ 190 ∧ s.lam ≤ v594492 s ^ n ∧ v594492 s ^ (3*n+2) ≤ s.J
 
 /-- The cost of one projection. Precision is paid separately from
 the four powers of the local scale. -/
-def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 32
+def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * v594492 s ^ 26
 
 /-- The terminal rows are divided by λ. After this division the small
 width 32t allows a separate allowance for projection back to the chosen
 representative. -/
-def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * v594492 s ^ 53
+def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * v594492 s ^ 47
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -43,21 +43,21 @@ theorem upper : s.lam ≤ v594492 s ^ 190 := by
   obtain ⟨n,hn,u,_⟩ := h.band
   exact u.trans (pow_le_pow_right₀ h.one hn)
 
-theorem span : v594492 s ^ 52 ≤ s.lam := by
+theorem span : v594492 s ^ 50 ≤ s.lam := by
   refine le_trans ?_ h.lower
-  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 52]
+  rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ _ 50]
   exact mul_le_mul_of_nonneg_left h.ord (pow_nonneg h.pos.le _)
 
-theorem room {u : ℕ} (hu : u ≤ 52) : v594492 s ^ u ≤ s.lam :=
+theorem room {u : ℕ} (hu : u ≤ 50) : v594492 s ^ u ≤ s.lam :=
   (pow_le_pow_right₀ h.one hu).trans h.span
 
-theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 52) :
+theorem absorb {a : ℝ} {u : ℕ} (ha : a ≤ v594492 s) (hu : u < 50) :
     a * v594492 s ^ u ≤ s.lam := by
   refine le_trans (mul_le_mul_of_nonneg_right ha (pow_nonneg h.pos.le _)) ?_
   rw [← pow_succ']
   exact h.room hu
 
-theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 52 by decide)
+theorem tl : v594492 s ≤ s.lam := by simpa using h.room (show 1 ≤ 50 by decide)
 theorem scale : 2 ≤ s.lam := h.ord.trans h.tl
 theorem positive : 0 < s.lam := h.pos.trans_le h.tl
 
@@ -67,21 +67,21 @@ theorem credit_pos : 0 < credit s :=
 theorem narrow_pos : 0 < narrow s :=
   mul_pos (pow_pos h.positive _) (pow_pos h.pos _)
 
-theorem cube_room : v594492 s ^ 9 * s.lam ^ 3 ≤ s.J := by
+theorem cube_room : v594492 s ^ 2 * s.lam ^ 3 ≤ s.J := by
   obtain ⟨n,_,u,j⟩ := h.band
   have ht := h.pos
   calc
-    _ ≤ v594492 s ^ 9 * (v594492 s ^ n)^3 := by have := h.positive; gcongr
-    _ = v594492 s ^ (3*n+9) := by ring
+    _ ≤ v594492 s ^ 2 * (v594492 s ^ n)^3 := by have := h.positive; gcongr
+    _ = v594492 s ^ (3*n+2) := by ring
     _ ≤ _ := j
 
 theorem cube : s.lam ^ 3 ≤ s.J :=
-  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) (one_le_pow₀ h.one (n:=9))).trans h.cube_room
+  (le_mul_of_one_le_left (pow_nonneg h.positive.le _) (one_le_pow₀ h.one (n:=2))).trans h.cube_room
 
 theorem margin : v594492 s ^ 4 * narrow s ≤ s.lam * s.J := by
   have ht := h.pos
   calc
-    _ = v594492 s ^ 48 * (v594492 s ^ 9 * s.lam ^ 3) := by unfold narrow; ring
+    _ = v594492 s ^ 49 * (v594492 s ^ 2 * s.lam ^ 3) := by unfold narrow; ring
     _ ≤ _ := mul_le_mul (h.room (by decide)) h.cube_room (by have := h.positive; positivity) h.positive.le
 
 theorem coverage {c : ℝ} (hc : c ≤ v594492 s ^ 4) : c * narrow s ≤ s.lam * s.J :=
@@ -122,12 +122,12 @@ theorem wide_cost : v594492 s ^ 21 * credit s ≤ s.J ^ 2 / 1000 := by
   have ht := h.pos
   have hl := h.positive
   have hJ := h.size.Jpos
-  have b : (1000 * v594492 s ^ 44) * s.lam ≤ s.J :=
+  have b : (1000 * v594492 s ^ 45) * s.lam ≤ s.J :=
     (mul_le_mul_of_nonneg_right (h.absorb (by linarith only [h.big]) (by decide))
       hl.le).trans ((sq _).symm.le.trans (h.power (by decide)))
   rw [le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
   calc
-    _ = (v594492 s ^ 9 * s.lam ^ 3) * ((1000 * v594492 s ^ 44) * s.lam) := by unfold credit; ring
+    _ = (v594492 s ^ 2 * s.lam ^ 3) * ((1000 * v594492 s ^ 45) * s.lam) := by unfold credit; ring
     _ ≤ s.J * s.J := mul_le_mul h.cube_room b (by positivity) hJ.le
     _ = _ := (sq _).symm
 

@@ -73,4 +73,24 @@ theorem orbit_tenth (S : Subgroup w328301) [Fintype S] (hu : w225675 u ≤ R) (h
   exact (a.trans (mul_le_mul_of_nonneg_left (b.trans
     (mul_le_mul_of_nonneg_left c (by positivity))) (by positivity))).trans_eq (by ring)
 
+theorem orbit_twentyFour (S : Subgroup w328301) [Fintype S] (hu : w225675 u ≤ R)
+    (hN : 0 < N) :
+    (𝔼 θ : Fin N → S, dist (w114542 (w341542 θ u) N) (w123375 S u) ^ 24) ≤
+      1000 ^ 12 * (R ^ 2 / N)^12 := by
+  have bound (k : ℕ) (hk : k ≤ 12) :
+      (𝔼 θ : Fin N → S, (dist (w114542 (w341542 θ u) N) (w123375 S u) ^ k)^2) ≤
+        1000 ^ k * (R ^ 2 / N)^k := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have hh : (k:ℝ) + 1 ≤ 12 := by exact_mod_cast hk
+      have c : 1+4*((k:ℝ)+1)^2 ≤ 1000 :=
+        (show 1+4*((k:ℝ)+1)^2 ≤ 1+4*(12:ℝ)^2 by gcongr).trans (by norm_num)
+      refine (orbit_next S hu hN k).trans ?_
+      refine (mul_le_mul_of_nonneg_left (ih (by omega)) (by positivity)).trans ?_
+      calc
+        _ ≤ 1000 * (R ^ 2 / N) * (1000 ^ k * (R ^ 2 / N)^k) := by gcongr
+        _ = _ := by ring
+  simpa only [←pow_mul, Nat.reduceMul] using bound 12 le_rfl
+
 end ErdosWoods.Three.Residue

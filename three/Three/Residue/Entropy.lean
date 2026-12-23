@@ -85,7 +85,7 @@ theorem budget (p : w353565 10 s.J) : w181769.v037641 s 2 10 p.1 := by
     by linarith only [h.pos, show s.w637976 2 10 ≤ 20 * v594492 s from h.base.2.1]
   have hbase := h.base.2.2
   have w463900 := (h.absorb (show (2 * (2:ℝ) + 52) * ((2+4)*10+21) ≤ v594492 s
-    by linarith only [h.big]) (show 1 < 52 by decide)).trans h.lJ
+    by linarith only [h.big]) (show 1 < 50 by decide)).trans h.lJ
   rw [pow_one] at w463900
   have hc : ((2:ℝ) + 4) * 10 + 21 ≤ v594492 s := by linarith only [h.big]
   set b : ℝ := (s.v929462 2 10 : ℝ) with hb

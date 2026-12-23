@@ -48,27 +48,26 @@ theorem log_scale : 40 * Real.log s.lam ≤ v594492 s := by
   norm_num at b
   nlinarith
 
-theorem clip {L : Type} [w694147 L] (x : w560912 L) (a : ℝ≥0) (hx : w523772 x)
-    (ha : (a:ℝ) ≤ s.lam ^ 3) (hσ : 10 * √(v594492 s) * w225675 x ≤ a) :
+theorem clip_budget {r : ℝ} (ht : 2 ≤ r) (hlr : 40 * Real.log s.lam ≤ r) {L : Type} [w694147 L] (x : w560912 L) (a : ℝ≥0) (hx : w523772 x)
+    (ha : (a:ℝ) ≤ s.lam ^ 3) (hσ : 10 * √(r) * w225675 x ≤ a) :
     dist x (x.v311397 a) ≤ s.w109547 3 := by
-  have ht := h.ord
   have hl := h.positive
   have w109547 := h.tiny
-  have hpow : s.lam ^ (4 * 3) ≤ Real.exp (v594492 s) := by
+  have hpow : s.lam ^ (4 * 3) ≤ Real.exp (r) := by
     apply (Real.log_le_iff_le_exp (pow_pos hl _)).1
     rw [Real.log_pow]
     norm_num
-    linarith only [h.log_scale, Real.log_nonneg (show 1 ≤ s.lam by linarith only [h.scale])]
+    linarith only [hlr, Real.log_nonneg (show 1 ≤ s.lam by linarith only [h.scale])]
   rcases eq_or_lt_of_le (zero_le (a := a)) with rfl | pos
-  · have root : 0 < 10 * √(v594492 s) := by positivity
+  · have root : 0 < 10 * √(r) := by positivity
     have zero : x = 0 := w196176.1 (le_antisymm              (nonpos_of_mul_nonpos_right hσ root) (w603083 x))
     have range : w032032 x (0 : ℝ≥0) := zero ▸ ⟨w560912.w747297 (by simp), fun _ => w560912.w185575⟩
     rw [range.w630759, dist_self]
     exact (w109547 3).le
   refine (pow_le_pow_iff_left₀ dist_nonneg (w109547 3).le two_ne_zero).1 ?_
-  calc dist x (x.v311397 a) ^ 2 ≤ a ^ 2 * (2 * ⌈(v594492 s)⌉₊ * w225675 x ^ 2 / a ^ 2) ^ ⌈(v594492 s)⌉₊ :=
+  calc dist x (x.v311397 a) ^ 2 ≤ a ^ 2 * (2 * ⌈(r)⌉₊ * w225675 x ^ 2 / a ^ 2) ^ ⌈(r)⌉₊ :=
         hx.w386026 le_rfl pos (Nat.ceil_pos.2 (by linarith))
-    _ ≤ (s.lam ^ 3) ^ 2 * Real.exp (-(v594492 s)) := by
+    _ ≤ (s.lam ^ 3) ^ 2 * Real.exp (-(r)) := by
         gcongr
         exact w357961.w080701.w748208 ht pos (w603083 x) hσ
     _ ≤ (s.lam ^ 3) ^ 2 * (s.lam ^ (4 * 3))⁻¹ := by
@@ -76,29 +75,35 @@ theorem clip {L : Type} [w694147 L] (x : w560912 L) (a : ℝ≥0) (hx : w523772 
       exact mul_le_mul_of_nonneg_left (inv_anti₀ (pow_pos hl _) hpow) (sq_nonneg _)
     _ = s.w109547 3 ^ 2 := by rw [Sc.w109547, inv_pow]; field
 
+theorem clip {L : Type} [w694147 L] (x : w560912 L) (a : ℝ≥0) (hx : w523772 x)
+    (ha : (a:ℝ) ≤ s.lam ^ 3) (hσ : 10 * √(v594492 s) * w225675 x ≤ a) :
+    dist x (x.v311397 a) ≤ s.w109547 3 := by
+  exact h.clip_budget h.ord h.log_scale x a hx ha hσ
+
 variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
-theorem rat (x : w142571 v642603) (hx : x.v818032)
-    (norm : w225675 (A.F x) ^ 2 ≤ v594492 s ^ 2) :
-    ∃ w, IsRat d w (v594492 s ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
-  have ht := h.big
-  have hl := h.room (show 2 ≤ 52 by decide)
-  have hC : 2 * 2000 * v594492 s ^ 1 ≤ s.lam :=
-    h.absorb (by linarith only [ht]) (by decide)
+theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (hlr : 40 * Real.log s.lam ≤ r)
+    (x : w142571 v642603) (hx : x.v818032)
+    (norm : w225675 (A.F x) ^ 2 ≤ r ^ 2) :
+    ∃ w, IsRat d w (r ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
+  have hl := (pow_le_pow_left₀ (show 0 ≤ r by linarith) hr 2).trans (h.room (show 2 ≤ 50 by decide))
+  have hC : 2 * 2000 * r ^ 1 ≤ s.lam :=
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) hr 1) (by norm_num)).trans
+      (h.absorb (by linarith only [ht,hr]) (by decide))
   have hl₁ : 1 ≤ s.lam := by linarith only [h.scale]
   have δ₀ := h.tiny (2+1)
   have δ₁ := h.step h.scale 2
   have δ₂ := h.tiny_one 2
-  have hn : w225675 (A.F x) ≤ (v594492 s) := (pow_le_pow_iff_left₀ (w603083 _) (by linarith) two_ne_zero).1 norm
-  obtain ⟨a, ha⟩ : ∃ a : ℝ≥0, (a : ℝ) = (v594492 s) ^ 2 - 1 := ⟨⟨_, by nlinarith⟩, rfl⟩
-  have w278090 : 10 * √(v594492 s) * w225675 (A.F x) ≤ a := by
-    have root : 11 ≤ √(v594492 s) := Real.le_sqrt_of_sq_le (by linarith)
-    have sq : √(v594492 s) * √(v594492 s) = (v594492 s) := Real.mul_self_sqrt (by linarith)
-    calc 10 * √(v594492 s) * w225675 (A.F x) ≤ 10 * √(v594492 s) * (v594492 s) := by gcongr
-      _ ≤ ((v594492 s) - 1) * (v594492 s) := by gcongr; nlinarith
+  have hn : w225675 (A.F x) ≤ (r) := (pow_le_pow_iff_left₀ (w603083 _) (by linarith) two_ne_zero).1 norm
+  obtain ⟨a, ha⟩ : ∃ a : ℝ≥0, (a : ℝ) = (r) ^ 2 - 1 := ⟨⟨_, by nlinarith⟩, rfl⟩
+  have w278090 : 10 * √(r) * w225675 (A.F x) ≤ a := by
+    have root : 11 ≤ √(r) := Real.le_sqrt_of_sq_le (by linarith)
+    have sq : √(r) * √(r) = (r) := Real.mul_self_sqrt (by linarith)
+    calc 10 * √(r) * w225675 (A.F x) ≤ 10 * √(r) * (r) := by gcongr
+      _ ≤ ((r) - 1) * (r) := by gcongr; nlinarith
       _ ≤ a := by nlinarith
-  have tail := h.clip (A.F x) a (w407632 hx) (by linarith [le_self_pow₀ hl₁ (show (3 : ℕ) ≠ 0 by decide)]) w278090
+  have tail := h.clip_budget (by linarith only [ht]) hlr (A.F x) a (w407632 hx) (by linarith [le_self_pow₀ hl₁ (show (3 : ℕ) ≠ 0 by decide)]) w278090
   obtain ⟨fin, height⟩ := hA.w780036 x _ 0 δ₀ a hx
   have w305471 : dist (((A.F x).v189190 _ 0 δ₀).v311397 a) (A.F x) ≤ s.w109547 2 := by
     have w994276 := (w560912.w743507 a).dist_le_mul (A.F x) ((A.F x).v189190 _ 0 δ₀)
@@ -109,9 +114,20 @@ theorem rat (x : w142571 v642603) (hx : x.v818032)
     linarith [dist_triangle_left (((A.F x).v189190 _ 0 δ₀).v311397 a) (A.F x) ((A.F x).v311397 a)]
   obtain ⟨w219048, mean⟩ := w473092 (w280452 A) (((A.F x).v189190 _ 0 δ₀).v311397 a) (A.tow058570.w292090 hx).1
   refine ⟨_, (IsRat.w219048 hA fin (w199992 a _)).mono (by linarith) (height.trans ?_), w219048.trans w305471⟩
-  have := mul_le_mul_of_nonneg_left (show w225675 (A.F x) + s.w109547 (2 + 1) ≤ 2 * (v594492 s) by linarith) hA.nonneg
+  have := mul_le_mul_of_nonneg_left (show w225675 (A.F x) + s.w109547 (2 + 1) ≤ 2 * (r) by linarith) hA.nonneg
   rw [pow_one] at hC
   linarith
+
+theorem rat (x : w142571 v642603) (hx : x.v818032)
+    (norm : w225675 (A.F x) ^ 2 ≤ v594492 s ^ 2) :
+    ∃ w, IsRat d w (v594492 s ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
+  exact h.rat_budget hA h.big le_rfl h.log_scale x hx norm
+
+theorem fixed_frequency {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (hlr : 40 * Real.log s.lam ≤ r)
+   {Γ : Type} (Z : w131897 → Γ) (hZ : Loc Z)
+    (hH : H Z ≤ r ^ 2) :
+    ∃ w, IsRat d w (r ^ 2) s.lam ∧ dist w (w851296 A.tow058570 Z) ≤ s.w109547 2 :=
+  h.rat_budget hA ht hr hlr _ (w437213 hZ) ((w761826 hZ).trans_le hH)
 
 theorem frequency {Γ : Type} (Z : w131897 → Γ) (hZ : Loc Z)
     (hH : H Z ≤ v594492 s ^ 2) :

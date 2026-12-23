@@ -1,4 +1,5 @@
 import Three.Residue.Sampling
+import Three.Residue.IntervalScale
 
 /-!
 # Error tradeoff in finite group sampling
@@ -22,26 +23,32 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width s) :
-    3 * (2186145 * (R ^ 2 / samples s)^5) / dust s ≤ fine μ ^ 10 := by
+    3 * (1000 ^ 12 * (R ^ 2 / samples s)^12) / dust s ≤ fine μ ^ 24 := by
   have mp : 0 < μ := lt_of_lt_of_le zero_lt_one hm
   have lp := h.positive
   have tp := h.pos
   have np := h.count
-  have g : 6558435 * 1000^10 * v594492 s ^ 201 ≤ s.lam^4 :=
+  have huge : (2:ℝ)^11 * (3 * 1000^12 * 1000^24) ≤ v594492 s := by
+    exact le_trans (by norm_num : (2:ℝ)^11 * (3 * 1000^12 * 1000^24) ≤ 2 * 10^144)
+      ((le_mul_of_one_le_right (by norm_num) (one_le_pow₀ h.cycle_one (n:=72))).trans h.size.window)
+  have g : 3 * 1000^12 * 1000^24 * v594492 s ^ 553 ≤ s.lam^11 := by
+    apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 11)
     calc
-      _ ≤ v594492 s ^ 7 * v594492 s ^ 201 := by
-        gcongr
-        exact (le_trans (by norm_num) h.size.huge).trans (le_self_pow₀ h.one (by decide))
-      _ = (v594492 s ^ 52)^4 := by ring
-      _ ≤ s.lam ^ 4 := by gcongr; exact h.span
-  have q : (1000 * μ)^10 * 6558435 * R^10 * (s.lam * v594492 s) ≤ (samples s : ℝ)^5 :=
+      _ = 2^11 * (3 * 1000^12 * 1000^24) * v594492 s ^ 553 := by ring
+      _ ≤ v594492 s ^ 8 * v594492 s ^ 553 := by
+        exact mul_le_mul_of_nonneg_right (huge.trans (le_self_pow₀ h.one (by decide))) (by positivity)
+      _ = (v594492 s ^ 51)^11 := by ring
+      _ ≤ (2*s.lam)^11 := by gcongr; linarith only [h.lower]
+      _ = _ := mul_pow _ _ _
+  have q : (1000 * μ)^24 * (3*1000^12) * R^24 * (s.lam * v594492 s) ≤
+      (samples s : ℝ)^12 :=
     calc
-      _ = (6558435 * 1000^10) * (μ * R)^10 * (s.lam * v594492 s) := by ring
-      _ ≤ (6558435 * 1000^10) * (width s)^10 * (s.lam * v594492 s) := by gcongr
-      _ = (6558435 * 1000^10 * v594492 s ^ 201) * (v594492 s ^ 30 * s.lam ^ 11) := by unfold width; ring
-      _ ≤ s.lam^4 * (v594492 s ^ 30 * s.lam ^ 11) := mul_le_mul_of_nonneg_right g (by positivity)
-      _ = (s.lam ^ 3 * v594492 s ^ 6)^5 := by ring
-      _ ≤ (samples s : ℝ)^5 := by gcongr; exact qlow
+      _ = (3*1000^12*1000^24) * (μ * R)^24 * (s.lam * v594492 s) := by ring
+      _ ≤ (3*1000^12*1000^24) * (width s)^24 * (s.lam * v594492 s) := by gcongr
+      _ = (3*1000^12*1000^24 * v594492 s ^ 553) * s.lam ^ 25 := by unfold width; ring
+      _ ≤ s.lam^11 * s.lam ^ 25 := mul_le_mul_of_nonneg_right g (by positivity)
+      _ = (s.lam ^ 3)^12 := by ring
+      _ ≤ (samples s : ℝ)^12 := by gcongr; exact qlow
   unfold dust fine
   field_simp
   linarith only [q]

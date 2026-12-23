@@ -57,7 +57,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
   have hσ := h.increment
   have σ₀ := h.cost.1
   set L := reserve s
-  have hL : 0 ≤ L := mul_nonneg h.narrow_pos.le (pow_nonneg h.pos.le _)
+  have hL : 0 ≤ L := mul_nonneg (by norm_num) h.narrow_pos.le
   set R := cycles s
   have hR : 1 ≤ R := h.cycle_one
   set N := ⌊2 * Real.log s.J + 3⌋₊

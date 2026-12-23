@@ -48,8 +48,8 @@ private theorem w985891 (h : Tally d T c I u uo R ς δ B) (hc : ∀ i < 2, c'.i
 
 private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
   ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
-    Tally d T c I u uo (s.lam * v594492 s ^ 2 + 4 * k) (2 * k * s.w109547 3) (2 * k / mesh s) (cap s k) ∧
-    c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * v594492 s / 10) ^ 2
+    Tally d T c I u uo (s.lam * pulse s ^ 2 + 4 * k) (2 * k * s.w109547 3) (2 * k / mesh s) (cap s k) ∧
+    c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * pulse s / 10) ^ 2
 end w075883
 
 set_option maxHeartbeats 2000000 in
@@ -62,17 +62,17 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   have w694053 : w204106 := w206512
   have w911673 := hadm.slender_room
   have w240261 := hadm.step_size
-  have w463900 := hadm.size_log
-  have hT := hadm.big
-  have w846707 := hadm.pos
-  have hl := hadm.tl
+  have w463900 := hadm.pulse_log_size
+  have hT : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hadm.pulse_big
+  have w846707 := hadm.pulse_pos
+  have hl := hadm.pulse_le.trans hadm.tl
   have w513829 := hadm.cube
   have hJ1 : 1 ≤ s.J := (one_le_pow₀ (by linarith)).trans w513829
   have w340901 : 1 ≤ s.J ^ 45 := one_le_pow₀ hJ1
   have hε0 := hadm.slender_pos
   have w316566 := hadm.slender_le
   have hn1 : (1 : ℝ) ≤ 2 := by norm_num
-  have hnt := hadm.ord
+  have hnt : 2 ≤ pulse s := by linarith only [hT]
   have hti : s.w109547 3 = s.lam⁻¹ ^ 3 := rfl
   have w240723 : depth s = slender s * s.lam / 100 := rfl
   have hnum := fun k hk => iteration_bounds (by linarith) hε0 w316566 w911673 hn1 hnt (Nat.cast_nonneg k) hk
@@ -106,7 +106,7 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     exact Finset.mem_image.2 ⟨⟨i, hi⟩, Finset.mem_univ _, rfl⟩
   set Z := fun ω (i : Fin 2) => c₁.X i ω
   have w512847 : Loc Z := (w063112.w977788 I₁).w966344 (w439130.E.w999802.w077078 mem₁)
-  have hH : H Z ≤ v594492 s ^ 2 / 400 := by
+  have hH : H Z ≤ pulse s ^ 2 / 400 := by
     refine (w075803.w110713.w093035 w512847).trans ?_
     have hQ : (Fintype.card (∀ i : Fin 2, ZMod (w439130.E.w999802.size 2 s i)) : ℝ) ≤ (w439130.E.w999802.size 2 s 0 : ℝ) ^ 2 := by
       rw [Fintype.card_pi]
@@ -117,8 +117,8 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     calc Real.log (Fintype.card (∀ i : Fin 2, ZMod (w439130.E.w999802.size 2 s i))) ≤ Real.log ((w439130.E.w999802.size 2 s 0 : ℝ) ^ 2) :=
           Real.log_le_log (Nat.cast_pos.2 Fintype.card_pos) hQ
       _ = 2 * Real.log (w439130.E.w999802.size 2 s 0) := Real.log_pow _ _
-      _ ≤ v594492 s ^ 2 / 400 := by linarith
-  obtain ⟨w, hw, near⟩ := hadm.frequency hd Z w512847 (by nlinarith)
+      _ ≤ pulse s ^ 2 / 400 := by linarith
+  obtain ⟨w, hw, near⟩ := hadm.fixed_frequency hd hT hadm.pulse_le hadm.pulse_scale Z w512847 (by nlinarith)
   have w631577 := near.trans (hadm.shrink (by decide : 1 ≤ 2))
   set ℓ := w170394 (v066965 s) s.w900349
   have hlo : (ℓ : ℝ) ≤ s.lam := by
@@ -127,11 +127,11 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
     show ((lo (v066965 s) s.w900349).toNNReal : ℝ) ≤ s.lam
     rw [Real.coe_toNNReal', lo, w160814]
     exact max_le (by nlinarith) (by linarith)
-  have hF : w225675 (w851296 A.tow058570 Z) ≤ v594492 s / 20 :=
+  have hF : w225675 (w851296 A.tow058570 Z) ≤ pulse s / 20 :=
     (abs_le_of_sq_le_sq' (by rw [w761826 w512847]; nlinarith) (by positivity)).2
   have start : w038715 d T 0 := by
     obtain ⟨-, -, -, -, hinv⟩ := hnum 0 (by simp; positivity)
-    have startRat : IsRat d (ℓ • w) (s.lam * v594492 s ^ 2 + 4 * ((0:ℕ):ℝ)) (s.lam^2) := by
+    have startRat : IsRat d (ℓ • w) (s.lam * pulse s ^ 2 + 4 * ((0:ℕ):ℝ)) (s.lam^2) := by
       refine (hw.smul hd ℓ).mono ?_ ?_ <;> push_cast <;> nlinarith [ℓ.2]
     let _ := Fintype.ofFinite (w353565 10 s.J)
     refine ⟨c₁, I₁, ℓ • w, fun p => ℓ • w851296 (𝒮 p).W Z,
@@ -149,27 +149,27 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
         have h2 : s.lam * s.w109547 1 = 1 := by
           rw [Sc.w109547, pow_one, mul_inv_cancel₀ (by linarith)]
         nlinarith [ℓ.2, dist_nonneg (x := A.w420401 p.1 w) (y := A.w420401 p.1 (w851296 A.tow058570 Z))]
-    · have hw' : w225675 w ≤ v594492 s / 20 + s.w109547 1 := by
+    · have hw' : w225675 w ≤ pulse s / 20 + s.w109547 1 := by
         have : w225675 w ≤ w225675 (w851296 A.tow058570 Z) + dist w (w851296 A.tow058570 Z) :=
           (dist_triangle w (w851296 A.tow058570 Z) 0).trans_eq (add_comm _ _)
         linarith
-      have h1 : s.w109547 1 ≤ v594492 s / 20 := by simpa [Sc.w109547] using hinv
-      have h3 : w225675 (ℓ • w) ≤ s.lam * v594492 s / 10 := by
+      have h1 : s.w109547 1 ≤ pulse s / 20 := by simpa [Sc.w109547] using hinv
+      have h3 : w225675 (ℓ • w) ≤ s.lam * pulse s / 10 := by
         rw [w889675]
         nlinarith [ℓ.2, w603083 w]
       have h4 := pow_le_pow_left₀ (w603083 _) h3 2
       push_cast
       linarith
-  have bound : ∀ k, w038715 d T k → 50 * slender s ^ 2 * k ≤ 10000 * v594492 s ^ 2 := by
+  have bound : ∀ k, w038715 d T k → 50 * slender s ^ 2 * k ≤ 10000 * pulse s ^ 2 := by
     rintro k ⟨c, I, u, uo, -, -, hN⟩
-    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * 1000000 ≤ (s.lam * v594492 s / 10) ^ 2 * 1000000 :=
+    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * 1000000 ≤ (s.lam * pulse s / 10) ^ 2 * 1000000 :=
       mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg (w225675 u)]) (by positivity)
     have h2 : (k : ℝ) * (depth s ^ 2 / 2) * 1000000 = 50 * slender s ^ 2 * k * s.lam ^ 2 := by
       rw [w240723]; ring
-    have h3 : (s.lam * v594492 s / 10) ^ 2 * 1000000 = 10000 * v594492 s ^ 2 * s.lam ^ 2 := by ring
+    have h3 : (s.lam * pulse s / 10) ^ 2 * 1000000 = 10000 * pulse s ^ 2 * s.lam ^ 2 := by ring
     rw [h2, h3] at h1
     exact le_of_mul_le_mul_right h1 (pow_pos (by linarith) 2)
-  refine w439130.E.w999802.v478784 ⌊10000 * v594492 s ^ 2 / (50 * slender s ^ 2)⌋₊ start (fun k hk => Nat.le_floor ?_) fun k hk => ?_
+  refine w439130.E.w999802.v478784 ⌊10000 * pulse s ^ 2 / (50 * slender s ^ 2)⌋₊ start (fun k hk => Nat.le_floor ?_) fun k hk => ?_
   · rw [le_div_iff₀ (by positivity)]
     linarith [bound k hk]
   obtain ⟨c, I, u, uo, hS, w243059, hN⟩ := hk
@@ -181,8 +181,8 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   rw [← w240723] at hΨ
   rw [← hti] at w772462 w423365
   have w532320 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  have w254702 : w225675 u ≤ 3 / 2 * s.lam * v594492 s := by
-    have h2 : w225675 u ^ 2 ≤ (s.lam * v594492 s / 10) ^ 2 := by nlinarith [mul_nonneg w532320 (sq_nonneg (depth s))]
+  have w254702 : w225675 u ≤ 3 / 2 * s.lam * pulse s := by
+    have h2 : w225675 u ^ 2 ≤ (s.lam * pulse s / 10) ^ 2 := by nlinarith [mul_nonneg w532320 (sq_nonneg (depth s))]
     have h3 := mul_pos (by linarith : 0 < s.lam) w846707
     have := (abs_le_of_sq_le_sq' h2 (by linarith)).2
     linarith
@@ -205,7 +205,9 @@ theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
   · left
     have w740289 : ∀ i, Ψ i ≤ depth s ^ 2 := fun i => not_lt.1 fun h => w619423 ⟨i, h⟩
     have w551961 : 0 ≤ depth s := by linarith
-    refine ⟨c, I, u, uo, (w786642 hS (by linarith) w423365 angular le_rfl hadm.sites_pos).result hadm
+    have hR : 2 * s.lam * pulse s ^ 2 ≤ 2 * s.lam * v594492 s ^ 2 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hadm.pulse_pos.le hadm.pulse_le 2) (by linarith)
+    refine ⟨c, I, u, uo, (w786642 hS (le_trans (by linarith) hR) w423365 angular le_rfl hadm.sites_pos).result hadm
         (by linarith only [capGood]), w243059,
       (w953472.w104199 hper).mono w772462 fun p hp i => (hp i).trans ?_⟩
     have := (Real.sqrt_le_sqrt (w740289 i)).trans_eq (Real.sqrt_sq w551961)

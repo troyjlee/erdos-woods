@@ -148,7 +148,7 @@ theorem grid {j Q : ℕ}
     change _ ≤ Real.log Q * (factor s * v739766 s) at w119461
     rw [←mul_assoc] at hDz
     change _ ≤ factor s * (D₁ + D₂ + narrow s) at hDz
-    linarith only [hDz,w119461,mul_le_mul_of_nonneg_left win.charge_grid win.factor_pos.le]
+    linarith only [hDz,w119461,mul_le_mul_of_nonneg_left (Window.charge_grid (s:=s)) win.factor_pos.le]
   · refine (w305471.v873474 w418967).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
     have hkp : w124642 (v594492 s) + 2 ≤ (q.1 : ℕ) := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by norm_num)

@@ -94,7 +94,7 @@ theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) *
 
 theorem charge_le : charge s ≤ s.J := by
   unfold charge
-  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 52 by decide)) h.positive.le) ?_
+  refine le_trans (mul_le_mul_of_nonneg_left (h.room (show 25 ≤ 50 by decide)) h.positive.le) ?_
   rw [←sq]
   exact h.power (by decide)
 

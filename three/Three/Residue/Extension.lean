@@ -63,9 +63,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
       _ ≤ 1 / 16 := by linarith
   have w634972 := win.tiny 1
   have high : overhead s ≤ s.lam * s.J := by
-    unfold overhead
-    rw [mul_comm]
-    exact win.coverage (pow_le_pow_right₀ win.one (by decide))
+    exact win.coverage (win.ord.trans (le_self_pow₀ win.one (by decide)))
   have active := win.affordable (i:=1) (z:=Real.log (w288375 z)) zero_le_one one_le_two
     (Real.log_natCast_nonneg _) (by linarith only [w463900,hzJ,win.size.Jpos]) high
   rw [mul_one] at active
@@ -75,7 +73,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
     hj m₁ (by linarith) w041028 w775088 ?_ w418967 hu
     (by linarith) (by linarith) ?_
   · rw [one] at hfin
-    exact w181769.w603088 hfin le_rfl (by linarith only [win.reserve_grid])
+    exact w181769.w603088 hfin le_rfl (by linarith only [Window.reserve_grid (s:=s)])
   · linarith only [active,w731726,w027689,sq_nonneg s.J]
   · have : w485201 s 5 = (v594492 s)⁻¹ ^ 5 := rfl
     linarith only [this,hε₁,hε₂,w574061,ht]

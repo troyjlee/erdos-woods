@@ -4,7 +4,7 @@ import Three.Residue.Addition
 /-!
 # Budget for the two amplification steps
 
-Exact projection avoids the square-root loss. At b=53 the critical inequality is λ ≥ 10⁶t²/ε² for
+Exact projection avoids the square-root loss. At b=51 the critical inequality is λ ≥ 10⁶(pulse s)²/ε² for
 ε=δ⁵/10¹². The width condition in `SizesAt` covers the
 remaining scalar factor in that inequality.
 -/
@@ -25,23 +25,23 @@ theorem slender_pos : 0 < slender s := by
   unfold slender
   positivity
 
-theorem slender_room : 10^6 * v594492 s ^ 2 ≤ slender s ^ 2 * s.lam := by
+theorem slender_room : 10^6 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have p := h.pos
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 50 * cycles s ^ 20 * v594492 s ^ 52 := by
-      rw [slender, accuracy]
+    _ = 10 ^ 64 * cycles s ^ 22 * v594492 s ^ 50 := by
+      rw [slender, accuracy, pulse]
       field_simp
       ring
-    _ ≤ v594492 s ^ 53 / 2 := by
-      have hz : 2 * 10 ^ 50 * cycles s ^ 20 ≤ v594492 s := by
+    _ ≤ v594492 s ^ 51 / 2 := by
+      have hz : 2 * 10 ^ 64 * cycles s ^ 22 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 50 * cycles s ^ 20 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * 10 ^ 64 * cycles s ^ 22 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
-      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 52]
-      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 52) using 1
+      rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 50]
+      convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 50) using 1
       ring
     _ ≤ s.lam := h.lower
 

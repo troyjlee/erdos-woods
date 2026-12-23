@@ -4,7 +4,7 @@ import Three.Residue.Scale
 # Length and price of the two enlargements
 
 The starting cutoff is the logarithm of the rounded base range.
-The expense at stage j is measured in multiples of λ³t⁵⁶. We can
+The expense at stage j is measured in multiples of λ³t⁴⁷. We can
 charge twice the square of the step count without exceeding J.
 -/
 
@@ -17,9 +17,11 @@ open scoped NNReal BigOperators
 
 def cutoff (s : Sc) := s.w637976 2 10
 def cycles (s : Sc) := 2 * Real.log s.J + 4
+/-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
+def pulse (s : Sc) := 10^7 * cycles s
 def accuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
-def toll [v080436] (s : Sc) := narrow s * v594492 s ^ 2
-def reserve [v080436] (s : Sc) := narrow s * v594492 s ^ 3
+def toll [v080436] (s : Sc) := 3 * narrow s
+def reserve [v080436] (s : Sc) := 4 * narrow s
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -61,6 +63,29 @@ theorem cycle_one : 1 ≤ cycles s := by
   unfold cycles
   linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
 
+theorem pulse_big : (10:ℝ)^7 ≤ pulse s :=
+  le_mul_of_one_le_right (by norm_num) h.cycle_one
+
+theorem pulse_pos : 0 < pulse s := lt_of_lt_of_le (by norm_num) h.pulse_big
+
+theorem pulse_le : pulse s ≤ v594492 s := by
+  have q := h.cycle_one
+  refine le_trans ?_ h.size.window
+  change 10^7 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
+  exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
+
+theorem pulse_log : Real.log s.J ≤ pulse s := by
+  unfold pulse cycles
+  linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
+
+theorem pulse_scale : 40 * Real.log s.lam ≤ pulse s := by
+  have hJ := Real.log_le_log h.positive ((le_self_pow₀ (by linarith only [h.scale]) (by decide)).trans h.cube)
+  unfold pulse cycles
+  linarith only [hJ,Real.log_nonneg (h.one.trans h.size.tJ)]
+
+theorem pulse_room {n : ℕ} (hn : n ≤ 50) : pulse s ^ n ≤ s.lam :=
+  (pow_le_pow_left₀ h.pulse_pos.le h.pulse_le _).trans (h.room hn)
+
 theorem epsilon : 0 < accuracy s := by
   have ht := h.pos
   have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
@@ -78,32 +103,30 @@ theorem error {j : ℕ} (hj : j ≤ 2) :
   field_simp
   norm_num
 
+theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s := by
+  have hz := h.cycle_one
+  refine le_trans ?_ h.size.window
+  change _ ≤ 2 * 10 ^ 144 * cycles s ^ 72
+  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega))
+    (pow_nonneg (by linarith) _) (by norm_num)
+
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+57) := by
-  have p : 0 ≤ cycles s ^ 2 := sq_nonneg _
-  have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
-  have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
-    ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
-  have b : 2 * cycles s ^ j ≤ v594492 s := by
-    linarith only [pow_le_pow_right₀ h.cycle_one hj,p,d,a]
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+48) := by
+  have b := h.height_coeff hj
   have ht := h.pos
   have hl := h.positive
   unfold reserve narrow
   calc
-    _ ≤ v594492 s * (((v594492 s ^ n)^3 * v594492 s ^ 53) * v594492 s ^ 3) := by gcongr
-    _ = v594492 s ^ (n*3+53+3+1) := by rw [←pow_mul,←pow_add,←pow_add,←pow_succ']
-    _ ≤ _ := pow_le_pow_right₀ h.one (by omega)
+    _ = 8 * cycles s ^ j * (s.lam ^ 3 * v594492 s ^ 47) := by ring
+    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 47) := by gcongr
+    _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
     2 * cycles s ^ j * reserve s ≤ s.lam * s.J := by
-  have hpow : 2 * cycles s ^ j ≤ v594492 s := by
-    have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
-      ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
-    have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
-    linarith only [pow_le_pow_right₀ h.cycle_one hj, sq_nonneg (cycles s), d, a]
-  exact (mul_le_mul_of_nonneg_right hpow (show 0 ≤ reserve s by
-    unfold reserve; have := h.narrow_pos; have := h.pos; positivity)).trans
-      (by convert h.margin using 1; unfold reserve; ring)
+  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 4 ≠ 0))
+  convert h.coverage c using 1
+  unfold reserve
+  ring
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
     (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.lam * s.J) :
@@ -123,19 +146,16 @@ theorem increment :
   have ht := h.pos
   have hl := h.positive
   have l : 2 * (cutoff s + 1) ≤ s.lam := by
-    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 52)
+    have a := h.absorb (show 164 ≤ v594492 s by linarith only [h.big]) (by decide : 1 < 50)
     rw [pow_one] at a
     linarith only [h.base.2.1,a,h.one]
   have y := mul_le_mul h.cost.2 l (by linarith only [h.base.1]) hl.le
-  have z : s.lam * s.lam ≤ toll s := by
-    unfold toll
+  have z : s.lam * s.lam ≤ narrow s := by
     rw [←sq]
-    exact ((pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 3)).trans
-      (le_mul_of_one_le_right (pow_nonneg hl.le _) (one_le_pow₀ h.one))).trans (le_mul_of_one_le_right h.narrow_pos.le (one_le_pow₀ h.one))
-  calc
-    _ ≤ toll s * 2 := by linarith only [y,z]
-    _ ≤ toll s * v594492 s := mul_le_mul_of_nonneg_left h.ord (mul_nonneg h.narrow_pos.le (pow_nonneg ht.le _))
-    _ = reserve s := by unfold toll reserve; rw [mul_assoc, ←pow_succ]
+    exact (pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 3)).trans
+      (le_mul_of_one_le_right (pow_nonneg hl.le _) (one_le_pow₀ h.one))
+  unfold toll reserve
+  linarith only [y,z]
 
 end Window
 end ErdosWoods.Three.Residue

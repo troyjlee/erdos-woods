@@ -86,10 +86,10 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
-    R ≤ 2 * s.lam * v594492 s ^ 2 → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * v594492 s → c.name 2 ∉ I → ∀ i : Fin 2,
+    R ≤ 2 * s.lam * pulse s ^ 2 → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
     Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/mesh s) (a + 129/(mesh s)^2) ∧
-    w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * v594492 s ^ 2 ∧
+    w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * pulse s ^ 2 ∧
     w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * depth s + 5 := by
   intro st hR ha hu hn i
   let e := depth s
@@ -97,17 +97,17 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w085638 : w462640 := w907149
   have w796676 : LongStep (mesh s) := long_step hs.mesh_pos
   have w240261 := hs.step_size
-  have w673434 := hs.big
-  have w344057 := hs.room (show 32 ≤ 52 by decide)
+  have w673434 : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hs.pulse_big
+  have w344057 := hs.pulse_room (show 32 ≤ 50 by decide)
   have w446294 := hs.cube
-  have w479897 := hs.size.logJ
-  have hC : 198 * (2000:ℝ) ≤ v594492 s := by linarith only [hs.big]
+  have w479897 := hs.pulse_log
+  have hC : 198 * (2000:ℝ) ≤ pulse s := by linarith only [hs.pulse_big]
   have C0 : 0 ≤ (2000:ℝ) := hA.nonneg
-  have t1 : (1 : ℝ) ≤ v594492 s := le_trans (by norm_num) w673434
-  have w954714 : v594492 s ^ 6 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans w344057
-  have w562294 : v594492 s ≤ s.lam := (le_self_pow₀ t1 (by norm_num)).trans w344057
-  have w786489 : v594492 s ^ 2 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans w954714
-  have t11 : 11 * v594492 s ≤ s.lam := by nlinarith only [w786489, w673434, t1]
+  have t1 : (1 : ℝ) ≤ pulse s := le_trans (by norm_num) w673434
+  have w954714 : pulse s ^ 6 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans w344057
+  have w562294 : pulse s ≤ s.lam := (le_self_pow₀ t1 (by norm_num)).trans w344057
+  have w786489 : pulse s ^ 2 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans w954714
+  have t11 : 11 * pulse s ≤ s.lam := by nlinarith only [w786489, w673434, t1]
   have w568345 : (10 : ℝ) ^ 6 ≤ s.lam := w673434.trans w562294
   have w702372 : 0 < s.lam := by linarith only [w568345]
   have l1 : (1 : ℝ) ≤ s.lam := by linarith only [w568345]
@@ -181,17 +181,20 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     have := (w573381 a).1
     simp [Z, w439130.E.w999802.w282232.w444893, w904492.v999155.v957874, w109029, w837720, v385319]
     omega⟩
-  have w682158 : 2 ≤ s.lam * v594492 s ^ 2 :=
+  have w682158 : 2 ≤ s.lam * pulse s ^ 2 :=
     le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le (one_le_pow₀ t1))
-  have w870891 : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 := by linarith only [w314851, hR, w682158]
+  have w870891 : (R₀ : ℝ) ≤ 3 * s.lam * pulse s ^ 2 := by linarith only [w314851, hR, w682158]
   have hH : (Z.H : ℝ) ≤ 9 * s.J ^ 10 := by
     show (((k * m' : ℕ)) : ℝ) ≤ _
     push_cast
     exact w457787
-  have hX := w216896 t1 (hs.room (show 31 ≤ 52 by decide)) w568345
-    ((mul_le_mul_of_nonneg_right (show 108 ≤ v594492 s ^ 9 from
-      (show 108 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ t1 (by decide)))
-        (pow_nonneg w702372.le _)).trans hs.cube_room) hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) w870891
+  have ht := hs.pos
+  have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
+    w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
+  have hX := w216896 hs.one (hs.room (show 31 ≤ 50 by decide)) w568345
+    ((mul_le_mul_of_nonneg_right (show 108 ≤ v594492 s ^ 2 from
+      (show 108 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ hs.one (by decide)))
+        (pow_nonneg w702372.le _)).trans hs.cube_room) hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
     energy_fee hm C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872
@@ -204,7 +207,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w181890 : (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
     calc (k : ℝ) * R₀ ≤ (2 * s.lam * v594492 s ^ 29) * (3 * s.lam * v594492 s ^ 2) :=
-          mul_le_mul hkMesh w870891 (Nat.cast_nonneg _) (by positivity)
+          mul_le_mul hkMesh hR0' (Nat.cast_nonneg _) (by positivity)
       _ = 6 * s.lam ^ 2 * v594492 s ^ 31 := by ring
       _ = (6 * v594492 s ^ 31) * s.lam ^ 2 := by ring
       _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right
@@ -389,7 +392,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     exact w796676 (T.low p) c i v hs.slack num.1 num.2.1 w425939 w423175 le_rfl hmem
       ((st.fix p).mono (w114564.w945478 sub))
       (fun E hE hind => hq.2 E hE (hind.mono (fun _ _ h => h) (w114564.w945478 sub))) h3 hlk w253514 hinj
-  have hnorm : w225675 y.w219048 ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * v594492 s ^ 2 := by
+  have hnorm : w225675 y.w219048 ^ 2 ≤ w225675 u ^ 2 - Ψ + 23 * s.lam * pulse s ^ 2 := by
     have hy0 : w225675 y.w219048 ^ 2 ≤ w225675 y ^ 2 := by
       rw [w560912.w643623 (w280452 A)]
       linarith only [sq_nonneg y.v463997]

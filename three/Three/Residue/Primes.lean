@@ -41,7 +41,7 @@ theorem prime_pos : 0 < w716020 10 s.J := by
     (h.primes (show 10 ≤ 10 by decide))
 
 theorem signed {a b c k : ℕ}
-    (room : ∀ n : ℕ, n ≤ 190 → n * (a + b + c) + 1 ≤ (3*n+9) * (9 - k)) (hk : k < 9)
+    (room : ∀ n : ℕ, n ≤ 190 → n * (a + b + c) + 1 ≤ (3*n+2) * (9 - k)) (hk : k < 9)
     (f : Nat.Primes → ℝ) (h0 : ∀ p, 0 ≤ f p)
     (sum : ∀ T : Finset Nat.Primes, ∑ p ∈ T, f p * Real.log (p : ℕ) ≤ s.J ^ k) :
     w953472 (s.w109547 a) fun p : w353565 10 s.J => s.lam ^ b * f p.1 ≤ s.w109547 c := by
@@ -52,7 +52,7 @@ theorem signed {a b c k : ℕ}
     calc
       _ ≤ v594492 s * (v594492 s ^ n) ^ (a + b + c) :=
         mul_le_mul h.ord (pow_le_pow_left₀ lp.le u _) (by positivity) h.pos.le
-      _ ≤ v594492 s ^ ((3*n+9) * (9-k)) := by
+      _ ≤ v594492 s ^ ((3*n+2) * (9-k)) := by
         rw [←pow_mul, ←pow_succ']
         exact pow_le_pow_right₀ h.one (room n hn)
       _ ≤ _ := by

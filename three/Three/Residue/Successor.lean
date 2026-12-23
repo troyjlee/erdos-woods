@@ -53,11 +53,13 @@ theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
   have w006770 := hadm.numeric
   have w653026 := hadm.rho_one
   have w989468 := hadm.boost_lower
-  have w911673 := hadm.slender_room
+  have w911673 : 10^6 ≤ slender s ^ 2 * s.lam :=
+    (le_mul_of_one_le_right (by norm_num) (one_le_pow₀
+      (show 1 ≤ pulse s by linarith only [hadm.pulse_big]))).trans hadm.slender_room
   have w451782 := hadm.step_size
   have w463900 := hadm.size_log
   have ht := hadm.big
-  have w317992 := hadm.room (show 2 ≤ 52 by decide)
+  have w317992 := hadm.room (show 2 ≤ 50 by decide)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
   have w308795 := hadm.cube
   have w038255 := hadm.one

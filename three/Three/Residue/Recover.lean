@@ -51,10 +51,10 @@ theorem recover (j : ℕ) (α z ς e ε D : ℝ) (L : w131897 → ℤ)
   have hp := h.positive
   have pay : (samples s : ℝ) * fee s (32 * v594492 s) ≤ narrow s := by
     calc
-      _ ≤ 2 * (s.lam ^ 3 * v594492 s ^ 6) * fee s (32 * v594492 s) :=
+      _ ≤ 2 * (s.lam ^ 3) * fee s (32 * v594492 s) :=
         mul_le_mul_of_nonneg_right h.qhigh (by unfold fee; positivity)
-      _ = s.lam ^ 3 * (64 * v594492 s ^ 9) := by unfold fee; ring
-      _ ≤ s.lam ^ 3 * (v594492 s * v594492 s ^ 9) := by
+      _ = s.lam ^ 3 * (64 * v594492 s ^ 3) := by unfold fee; ring
+      _ ≤ s.lam ^ 3 * (v594492 s * v594492 s ^ 3) := by
         gcongr
         linarith only [h.big]
       _ ≤ narrow s := by

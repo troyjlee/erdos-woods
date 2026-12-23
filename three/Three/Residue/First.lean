@@ -62,7 +62,7 @@ theorem first : First d 𝒮 := by
   obtain ⟨y,hy,hl⟩ := h.short_grid hA 𝒮 good hj _ (h.law z _ hz hL)
     fun ω => (w592819 (by linarith) 0 ω).trans sz
   refine h.transfer hA 𝒮 (fun p => ⟨((𝒮 p).T.w907751 j hj).eqv, (𝒮 p).T.w515524 j hj⟩)
-    hz hL (hy.mono le_rfl (le_mul_of_one_le_right h.narrow_pos.le (one_le_pow₀ h.one))) hl
+    hz hL (hy.mono le_rfl (le_mul_of_one_le_left h.narrow_pos.le (by norm_num : (1:ℝ) ≤ 4))) hl
     (by linarith only [h.epsilon]) ?_
   linarith only [h.almost, h.epsilon]
 
