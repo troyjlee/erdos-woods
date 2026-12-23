@@ -114,19 +114,27 @@ theorem rounded {y z : A.M.F} {R R' B B' : ℝ} (hy : IsRat d y R B) (hz : IsRat
   have h1 := h.tiny_one 6
   obtain ⟨y', z', f, ny, nz, fin, range, height, f₀, sum, loc⟩ :=
     pair (S := 4 * width s) hA hy hz hδ (by linarith) (by linarith)
-  have total : B + B' + charge s ≤ s.J ^ 3 := by
-    have jl : 7 ≤ s.J := by linarith only [h.tl, h.big, h.lJ]
-    have js : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [jl]) two_ne_zero
-    linarith only [hB,hB',h.charge_le,js,mul_le_mul_of_nonneg_right jl (sq_nonneg s.J)]
-  have outside := h.signed (a := 12) (b := 2) (c := 12) (k := 3) (by intro n hn; omega) (by decide) f f₀
-    (fun T => by linarith only [sum T,h.payment,total])
+  have total : B + B' + charge s ≤ 7 * s.J ^ 2 := by
+    linarith only [hB,hB',h.charge_le,le_self_pow₀
+      (by linarith only [h.large] : 1 ≤ s.J) two_ne_zero]
+  have outside := h.signed (a := 12) (b := 2) (c := 12) (k := 2)
+    (by intro n hn; omega) (by decide) (fun p => f p / 7)
+      (fun p => div_nonneg (f₀ p) (by norm_num)) (fun T => by
+        simp only [div_mul_eq_mul_div, ←Finset.sum_div]
+        linarith only [sum T,h.payment,total])
   have reduced : w953472 (s.w109547 12) fun p : w353565 10 s.J =>
       dist (A.w420401 p.1 (y' ⊞₂ z')) (A.w420401 p.1 y' ⊞₂ A.w420401 p.1 z') ≤
         s.w109547 6 := by
     refine outside.mono le_rfl fun p hp =>
       (pow_le_pow_iff_left₀ dist_nonneg hδ.le two_ne_zero).1 ((loc p.1).1.trans ?_)
     rw [Sc.w109547, ←pow_mul]
-    exact (mul_le_mul_of_nonneg_right (by linarith only [h.cover]) (f₀ _)).trans hp
+    have pay : 7 * (8 * (4 * width s)) ≤ s.lam ^ 2 := by
+      rw [width,sq,show 7 * (8 * (4 * (s.lam * v594492 s ^ 23))) =
+        s.lam * (224 * v594492 s ^ 23) by ring]
+      exact mul_le_mul_of_nonneg_left (h.absorb (by linarith only [h.big]) (by decide)) h.positive.le
+    unfold Sc.w109547 at hp
+    norm_num only [Nat.reduceMul]
+    linarith only [mul_le_mul_of_nonneg_right pay (f₀ p.1), hp]
   have near := w933315 y' z' y z
   obtain ⟨centre, mean⟩ := w473092 (w280452 A) (y' ⊞₂ z') (x := y ⊞₂ z)
     (by rw [w560912.w115079, hy.mean, hz.mean, add_zero])

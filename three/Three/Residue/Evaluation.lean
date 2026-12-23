@@ -75,7 +75,7 @@ include hA
 
 theorem evaluate {k : ℕ} (z : Fin k → A.M.F) (R Q : ℕ) (hf : ∀ v, A.w152852 (z v))
     (hz : ∀ v, w904492.w327685 (z v) R) (hQ : 1 ≤ Q) (hk : (k:ℝ) ≤ s.lam) (hR : (R:ℝ) ≤ s.lam ^ 2)
-    (w463900 : Real.log Q ≤ 2 * s.J) (hD : ∑ v, d.D (z v) ≤ s.J ^ 4) :
+    (w463900 : Real.log Q ≤ 2 * s.J) (hD : ∑ v, d.D (z v) ≤ s.J ^ 3) :
     w953472 (2 * s.w109547 1) fun p : w353565 10 s.J => ∀ x : Fin k → (A.res p.1).M.F,
       dist (A.w420401 p.1 ((w220366 z R hf hz).v892529 (v385319 (Q, 1))))
         (w512847 (K := AlgebraicClosure (ZMod p.1)) p.1 (v272779 k) x Q) ≤

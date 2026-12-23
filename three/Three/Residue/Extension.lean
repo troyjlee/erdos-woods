@@ -62,7 +62,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
     calc (v594492 s)⁻¹ ^ 5 ≤ (v594492 s)⁻¹ := pow_le_of_le_one (by positivity) (by linarith) (by norm_num)
       _ ≤ 1 / 16 := by linarith
   have w634972 := win.tiny 1
-  have high : overhead s ≤ s.J := by
+  have high : overhead s ≤ s.lam * s.J := by
     unfold overhead
     rw [mul_comm]
     exact win.coverage (pow_le_pow_right₀ win.one (by decide))

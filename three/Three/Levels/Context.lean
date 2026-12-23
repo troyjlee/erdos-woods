@@ -25,7 +25,9 @@ structure Scales (n b C : ℕ) (c₀ J t : ℝ) : Prop where
   w310904 : 20 ≤ J
   w376248 : 20 ≤ b
   w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 20 ≤ t ∧ c₀ ≤ t ^ 2
-  w972475 : t ^ C ≤ J
+  /-- A unit interpolation cost is charged with one factor of the
+  coefficient. The target height carries two, yielding the gain b−20. -/
+  allowance : t ^ 20 * t ^ C ≤ t ^ b * J
   w845750 : t ^ (2 * b + 18) ≤ J
 
 structure Lift {A : v746865} (d : v622112 A) (n : ℕ) where

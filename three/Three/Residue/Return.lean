@@ -25,17 +25,17 @@ filter associated to it plays no role in the fixed-window arguments. -/
 abbrev localScale (t : ℝ) : v080436 := ⟨2000,2004,530,t,by decide,le_rfl⟩
 
 theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
-    (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+36) ((22*b+5)/5) ≤ C) (h : SizesAt C J t)
+    (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+36) ((22*b+5)/5) ≤ C) (h : SizesAt (4*b+3) J t)
     (inputs : letI := localScale t
       ∀ (s : Sc), Window s → ∀ B : w181769.w889322 A 2 10 s,
       (∀ p, w875686 (B p)) → First d B ∧ Extend d B) :
     ResultLevel d b C J t := by
   let _ := localScale t
-  have hc' : 248 ≤ C := by omega
+  have hc' : 215 ≤ 4*b+3 := by omega
   have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
     fun _ lo hi => ⟨h.lower hc',
       (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,
-      b,hb',hi,(pow_le_pow_right₀ h.one hC).trans h.height⟩
+      b,hb',hi,h.height⟩
   have e_t : ∀ s : Sc, v594492 s = t := fun _ => rfl
   have ht : 7 ≤ t := le_trans (by norm_num) h.huge
   have htJ := (h.lower hc').tJ
@@ -43,8 +43,8 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
   have hη : (0 : ℝ) < t⁻¹ ^ 2 := by positivity
   have hη' : t⁻¹ ^ 2 < 1 / 4 := by
     rw [inv_pow, inv_lt_comm₀ (by positivity) (by norm_num)]
-    nlinarith
-  have hJC : J ≤ J ^ 10 := le_self_pow₀ (by linarith) (by omega)
+    nlinarith only [ht]
+  have hJC : J ≤ J ^ 10 := le_self_pow₀ (by linarith only [ht,htJ]) (by decide)
   have ex := fun (p : Nat.Primes) (h₁ : J ^ 10 ≤ (p : ℕ)) (_ : ((p : ℕ) : ℝ) ≤ 2 * J ^ 10) =>
     w023739 (p := p) (A.res p) 2 _ Λ hη hη' (fun l hl => by
       have a := frame l (hΛ l hl).1 (hΛ l hl).2
@@ -58,7 +58,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
   have a : Window s := frame l (hΛ l l.2).1 (hΛ l l.2).2
   have hz₀ : 10 * cutoff s ≤ z := by
     have hi : cutoff s ≤ 20 * t := a.base.2.1
-    have bound : (248 : ℝ) ≤ C := by exact_mod_cast hc'
+    have bound : (248 : ℝ) ≤ C := by exact_mod_cast (show 248 ≤ C by omega)
     linarith only [hi,hz,ht,mul_le_mul_of_nonneg_right bound h.pos.le]
   let B : w181769.w889322 A 2 10 s := fun p => S p.1 p.2.1 p.2.2 l
   obtain ⟨first,ext⟩ := inputs s a B (fun p => hL p.1 p.2.1 p.2.2 l)

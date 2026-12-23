@@ -79,17 +79,15 @@ theorem normalized_range (R : ℕ) (h : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ _ := by linarith only [mul_pos fp ht]
 
 theorem total {D₁ D₂ : ℝ} (h₁ : D₁ ≤ s.J ^ 2 / 2) (h₂ : D₂ ≤ s.J ^ 2 / 2) :
-    factor s * (D₁ + D₂ + credit s) ≤ s.J ^ 4 := by
+    factor s * (D₁ + D₂ + credit s) ≤ s.J ^ 3 := by
   have jp := win.size.Jpos
-  have h3 : credit s ≤ s.J ^ 2 := win.credit_bound.trans
-    (le_self_pow₀ (by linarith only [win.large]) two_ne_zero)
-  have h4 : 2 * s.lam ^ 2 ≤ s.J ^ 2 := (win.gap win.scale (by decide)).trans
-    (le_self_pow₀ (by linarith only [win.large]) two_ne_zero)
+  have h3 : credit s ≤ s.J ^ 2 := win.credit_quad
+  have h4 : 2 * s.lam ^ 2 ≤ s.J := win.gap win.scale (by decide)
   calc
     _ ≤ factor s * (2 * s.J ^ 2) := mul_le_mul_of_nonneg_left
       (by linarith only [h₁,h₂,h3]) win.factor_pos.le
     _ = 2 * factor s * s.J ^ 2 := by ring
-    _ ≤ s.J ^ 2 * s.J ^ 2 := by gcongr; linarith only [win.factor_sq,h4]
+    _ ≤ s.J * s.J ^ 2 := by gcongr; linarith only [win.factor_sq,h4]
     _ = _ := by ring
 
 theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :

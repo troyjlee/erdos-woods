@@ -128,7 +128,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   obtain ⟨T₀,selected,stable,bill⟩ := st.small
   obtain ⟨w,w745500,w848202,hw,w598256,w352493,avg⟩ := hs.bootstrap st ha bill
   let B := d.D w
-  have hB : B ≤ s.J := hw.trans hs.credit_bound
+  have hB : B ≤ s.J ^ 2 := hw.trans hs.credit_quad
   have w125640 : d.D w ≤ B := le_rfl
   obtain ⟨R₀, hR₀⟩ : ∃ R₀ : ℕ, R₀ = ⌊R + 2⌋₊ := ⟨_, rfl⟩
   have w422126 : w904492.w327685 w R₀ := hR₀ ▸ w439130.E.w999802.w282232.w303328 (by linarith only [w669257]) w848202
@@ -213,15 +213,14 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have w700731 : Real.log (2 * Z.H * Z.w492462) ≤ s.lam ^ 5 := by
     rw [w480155]
     exact w764872.trans (t11.trans (le_self_pow₀ l1 (by norm_num)))
-  have w881833 : ∑ a, d.D (Z.z a) ≤ s.J ^ 4 := by
+  have w881833 : ∑ a, d.D (Z.z a) ≤ s.J ^ 3 := by
     have hle : ∀ a, d.D (Z.z a) ≤ B := fun a => by
       show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640
     have := Finset.sum_le_card_nsmul Finset.univ (fun a => d.D (Z.z a)) B fun a _ => hle a
     rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     calc ∑ a, d.D (Z.z a) ≤ k * B := this
-      _ ≤ s.J * s.J := mul_le_mul hkj hB (d.w285291 w745500) (by positivity)
-      _ = s.J ^ 2 := by ring
-      _ ≤ s.J ^ 4 := pow_le_pow_right₀ w585370 (by norm_num)
+      _ ≤ s.J * s.J^2 := mul_le_mul hkj hB (d.w285291 w745500) (by positivity)
+      _ = s.J ^ 3 := by ring
   have w423081 := hs.reduction hA Z w181890 w700731 w881833
   have w683593 := hs.primes (C₀ := 10) le_rfl
   have w087302 : ∀ a, (v a : ℝ) ≤ s.J ^ 11 := fun a => by

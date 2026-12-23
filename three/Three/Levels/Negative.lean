@@ -45,7 +45,7 @@ theorem tail :
       mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (by positivity)
     _ ≤ t * (t^68)^2 * (t * t^7 * t^68) := by gcongr
     _ = t^213 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 213 ≤ 248)).trans h.ht.height
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 213 ≤ 215)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by

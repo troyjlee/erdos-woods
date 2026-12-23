@@ -36,7 +36,9 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
       _ = s.J⁻¹ := by field_simp
   refine Real.sqrt_le_iff.2 ⟨div_nonneg (h.tiny 2).le (by norm_num),
     le_trans (show _ ≤ 3 * s.J⁻¹ by linarith) ?_⟩
-  have width : 768 * s.lam ^ 4 ≤ s.J := (h.credit_mul (by linarith only [h.big])).trans h.credit_bound
+  have width : 768 * s.lam ^ 4 ≤ s.J := by
+    exact (mul_le_mul_of_nonneg_right ((by linarith only [h.big] : 768 ≤ v594492 s).trans
+      (le_self_pow₀ h.one (by decide : 3 ≠ 0))) (by positivity)).trans h.four_room
   rw [Sc.w109547]
   field_simp
   linarith only [width]

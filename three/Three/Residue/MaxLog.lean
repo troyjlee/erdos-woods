@@ -24,12 +24,23 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 /-- Separate level and height exponents in the two-step approximation. -/
-theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+theorem weightedMaxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+36) ((22*b+5)/5) ≤ C)
-    (h : SizesAt C J t) : ResultLevel d b C J t := by
+    (h : SizesAt (4*b+3) J t) : ResultLevel d b C J t := by
   let _ := localScale t
   exact fromWindows d hc hb hb' hC h
     (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
+
+/-- At b=53 the unscaled interpolation error may be as large as t^248.
+For the weighted lift this only requires t^215 ≤ J. -/
+theorem echo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : Echo J t) : ResultLevel d 53 248 J t :=
+  weightedMaxLog d hc le_rfl (by decide) (by decide) h
+
+theorem maxLogLevel {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} {b C : ℕ} (hb : 53 ≤ b) (hb' : b ≤ 190) (hC : max (4*b+36) ((22*b+5)/5) ≤ C)
+    (h : SizesAt C J t) : ResultLevel d b C J t :=
+  weightedMaxLog d hc hb hb' hC (h.lower (by omega))
 
 /-- Height exponent 248 with level exponent 53 via exact projections. -/
 theorem dune {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
@@ -81,6 +92,7 @@ theorem maxLog {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Sizes J t) : Result d J t :=
   maxLogAt d hc (by decide : 856 ≤ 1141) h.toAt
 
+#print axioms echo
 #print axioms dune
 #print axioms crest
 #print axioms flat

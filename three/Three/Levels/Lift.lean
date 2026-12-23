@@ -44,9 +44,9 @@ theorem absorb {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (2 * b + 18) ≤
     _ ≤ t ^ (2 * b + 18) := pow_le_pow_right₀ (by linarith) hk
     _ ≤ J := hpb
 
-theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (hb : 20 ≤ b) (w513829 : 20 ≤ J) (w333658 : 0 ≤ z)
+theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (_hb : 20 ≤ b) (w513829 : 20 ≤ J) (w333658 : 0 ≤ z)
     (hz : z ≤ 2 * J) (w336326 : 0 ≤ κ) (hκ : κ ≤ 2 * t ^ 2 * t ^ (2 * b)) (hx0 : 0 ≤ x) (hx : x + 1 ≤ t)
-    (hc0 : c₀ ≤ t ^ 2) (w357838 : t ^ C ≤ J) (hpb : t ^ (2 * b + 18) ≤ J) :
+    (hc0 : c₀ ≤ t ^ 2) (w357838 : t ^ 20 * t ^ C ≤ t ^ b * J) (hpb : t ^ (2 * b + 18) ≤ J) :
     (1 + 3 / √t) * (x + 1) * κ * z + 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤ J ^ 2 := by
   have w004267 : (3 : ℝ) ≤ √t := by
     have : √(9 : ℝ) ≤ √t := Real.sqrt_le_sqrt (by linarith)
@@ -57,18 +57,21 @@ theorem cost {t J κ z c₀ x : ℝ} {b C : ℕ} (ht : 20 ≤ t) (hb : 20 ≤ b)
     mul_le_mul (by linarith) hx (by positivity) (by norm_num)
   have e2 := mul_le_mul e1 hκ w336326 (by positivity)
   have w694113 := mul_le_mul e2 hz w333658 (by positivity)
-  have w033666 : t ^ b * t ^ C ≤ t ^ b * J := mul_le_mul_of_nonneg_left w357838 (by positivity)
+  have w033666 : t ^ b * t ^ C ≤ t ^ (2*b) * J := by
+    have hv : t ^ C ≤ t ^ b * J :=
+      (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by linarith : 1 ≤ t))).trans w357838
+    exact (mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ t^b)).trans_eq (by ring)
   have w574061 : 2 * c₀ * (t ^ (b + 5)) ^ 2 ≤ 2 * t ^ 2 * (t ^ (b + 5)) ^ 2 :=
     mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
   have w727708 : 2 * t ^ 2 * (t ^ b * t ^ C + 2 * c₀ * (t ^ (b + 5)) ^ 2) ≤
-      2 * t ^ 2 * (t ^ b * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) :=
+      2 * t ^ 2 * (t ^ (2*b) * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) :=
     mul_le_mul_of_nonneg_left (add_le_add w033666 w574061) (by positivity)
   have w674330 : 2 * t * (2 * t ^ 2 * t ^ (2 * b)) * (2 * J) = 8 * t ^ (2 * b + 3) * J := by ring
-  have w399631 : 2 * t ^ 2 * (t ^ b * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) =
-      2 * t ^ (b + 2) * J + 4 * t ^ (2 * b + 14) := by ring
+  have w399631 : 2 * t ^ 2 * (t ^ (2*b) * J + 2 * t ^ 2 * (t ^ (b + 5)) ^ 2) =
+      2 * t ^ (2*b + 2) * J + 4 * t ^ (2 * b + 14) := by ring
   have w632629 : (0 : ℝ) ≤ J := by linarith
   have w456038 := mul_le_mul_of_nonneg_right (absorb ht hpb (2 * b + 3) (by omega)) w632629
-  have w475049 := mul_le_mul_of_nonneg_right (absorb ht hpb (b + 2) (by omega)) w632629
+  have w475049 := mul_le_mul_of_nonneg_right (absorb ht hpb (2*b + 2) (by omega)) w632629
   have w303567 := absorb ht hpb (2 * b + 14) (by omega)
   have w303204 : 4 * J ≤ J ^ 2 := by nlinarith
   have hsq : J ^ 2 = J * J := sq J
@@ -111,7 +114,7 @@ theorem simultaneous : Simultaneous := by
     have : ((j : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt j.isLt
     linarith [hB.w959163.2.1]
   have hH := cost w579674 hB.w376248 hB.w310904 w333658 hz' hκ.1 hκ.2 (Nat.cast_nonneg _) hj hB.w959163.2.2
-    hB.w972475 hB.w845750
+    hB.allowance hB.w845750
   have hD := d.w285291 fin
   have hsum : ∑ P ∈ w403962.w515762 W.J, err P * Real.log ((P : ℕ) : ℝ) ≤ W.J ^ 2 := by
     linarith [sl.height (w403962.w515762 W.J)]

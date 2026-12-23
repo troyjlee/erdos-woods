@@ -95,12 +95,18 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
     _ ≤ _ := pow_le_pow_right₀ h.one (by omega)
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
-    2 * cycles s ^ j * reserve s ≤ s.J := by
-  obtain ⟨n,_,u,j⟩ := h.band
-  exact (h.height_raw hj u).trans j
+    2 * cycles s ^ j * reserve s ≤ s.lam * s.J := by
+  have hpow : 2 * cycles s ^ j ≤ v594492 s := by
+    have a : √(v594492 s) ≤ v594492 s := Real.sqrt_le_iff.mpr
+      ⟨h.pos.le,by simpa only [sq] using le_mul_of_one_le_right h.pos.le h.one⟩
+    have d : 5 * cycles s ^ 2 ≤ √(v594492 s) := h.size.distance
+    linarith only [pow_le_pow_right₀ h.cycle_one hj, sq_nonneg (cycles s), d, a]
+  exact (mul_le_mul_of_nonneg_right hpow (show 0 ≤ reserve s by
+    unfold reserve; have := h.credit_pos; have := h.pos; positivity)).trans
+      (by convert h.margin using 1; unfold reserve; ring)
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
-    (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.J) :
+    (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.lam * s.J) :
     v739766 s * i * z + y ≤ s.J ^ 2 / 2 := by
   have p := h.size.Jpos
   have hl := h.positive

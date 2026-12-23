@@ -21,7 +21,7 @@ variable [v080436] {s : Sc} (h : Window s)
 include h hA
 
 theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) ≤ s.lam ^ 3)
-    (hlog : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 5) (hD : ∑ v, d.D (E.z v) ≤ s.J ^ 4) :
+    (hlog : Real.log (2 * E.H * E.w492462) ≤ s.lam ^ 5) (hD : ∑ v, d.D (E.z v) ≤ s.J ^ 3) :
     w953472 (s.w109547 5) fun p : w353565 10 s.J =>
       ∀ E' : w904492.v999155 (A.res p.1).M k, E.w540751 p.1 E' →
       ∀ x : ℤ × ℤ, E'.w932892 (x.1, x.2) →
@@ -29,15 +29,16 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) �
           s.w109547 5 := by
   obtain ⟨f, h0, sum, loc⟩ := hA.goodReduction E
   have l2 : 2000 ≤ s.lam := by linarith only [h.tl,h.big]
+  have jp := h.size.Jpos
   have lp := h.positive
-  have extra : 2000 * E.w492462 ^ 2 * Real.log (2 * E.H * E.w492462) ≤ s.J ^ 4 := by
+  have extra : 2000 * E.w492462 ^ 2 * Real.log (2 * E.H * E.w492462) ≤ s.J ^ 3 := by
     calc
       _ ≤ 2000 * E.w492462 ^ 2 * s.lam ^ 5 := by gcongr
       _ ≤ s.lam * (s.lam ^ 3) ^ 2 * s.lam ^ 5 := by gcongr
       _ = s.lam ^ 12 := by ring
-      _ ≤ s.lam ^ (4 * 4) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
+      _ ≤ s.lam ^ (4 * 3) := pow_le_pow_right₀ (by linarith only [l2]) (by decide)
       _ ≤ _ := by rw [pow_mul]; exact pow_le_pow_left₀ (by positivity) h.four _
-  refine (h.signed (a := 5) (b := 7) (c := 10) (k := 4) (by intro n hn; omega) (by decide)
+  refine (h.signed (a := 5) (b := 7) (c := 10) (k := 3) (by intro n hn; omega) (by decide)
     (fun p => 4 * f p / s.lam^4) (fun p => div_nonneg (mul_nonneg (by norm_num) (h0 _)) (pow_nonneg lp.le _))
     (fun T => ?_)).mono le_rfl fun p hp E' red x off => ?_
   · have cr : 16 * (E.w492462 : ℝ) ≤ s.lam ^ 4 := by
@@ -45,13 +46,13 @@ theorem reduction {k : ℕ} (E : v746865.w494126 A k) (hR : (E.w492462 : ℝ) �
       rw [show s.lam ^ 4 = s.lam * s.lam ^ 3 by ring]
       gcongr; linarith
     simp only [div_mul_eq_mul_div, ←Finset.sum_div, mul_assoc, ←Finset.mul_sum]
-    rw [div_le_iff₀ (pow_pos lp _), mul_comm (s.J^4)]
+    rw [div_le_iff₀ (pow_pos lp _), mul_comm (s.J^3)]
     calc
-      _ ≤ 4 * (2 * E.w492462 * (2 * s.J ^ 4)) := by
+      _ ≤ 4 * (2 * E.w492462 * (2 * s.J ^ 3)) := by
         apply mul_le_mul_of_nonneg_left _ (by norm_num)
         exact (sum T).trans (by gcongr; linarith only [extra,hD])
-      _ = (16 * E.w492462) * s.J ^ 4 := by ring
-      _ ≤ s.lam ^ 4 * s.J ^ 4 := by gcongr
+      _ = (16 * E.w492462) * s.J ^ 3 := by ring
+      _ ≤ s.lam ^ 4 * s.J ^ 3 := by gcongr
   · refine (pow_le_pow_iff_left₀ dist_nonneg (h.tiny 5).le two_ne_zero).1
       (((loc p.1 E' red).2 x off).trans ?_)
     rw [Sc.w109547, ←pow_mul]

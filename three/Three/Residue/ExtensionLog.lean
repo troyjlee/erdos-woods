@@ -59,7 +59,7 @@ theorem grid {j Q : ℕ}
   have w352372 : 1 ≤ (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam := by rw [w404670]; nlinarith
   obtain ⟨y, z, R, r, hR, w573381, hDz, w305471⟩ := win.expand hA U hj w731726 w027689
   choose hf hz w850081 hy hzy w924030 using w573381
-  have w673276 : ∑ v, d.D (z v) ≤ s.J ^ 4 :=
+  have w673276 : ∑ v, d.D (z v) ≤ s.J ^ 3 :=
     hDz.trans (by rw [←mul_assoc]; exact win.total w731726 w027689)
   have hrange : (R:ℝ) ≤ s.lam ^ 2 := (win.range R hR).trans (by
     rw [sq s.lam]

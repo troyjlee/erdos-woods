@@ -83,7 +83,7 @@ theorem sample (u : ℕ → A.M.F) {R B : ℝ}
     rw [mul_add, show (a:ℝ) = (samples s : ℝ)⁻¹ by simp [a],
       mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr h.count.ne')]
   have r := h.radius_sample.trans h.dust_one
-  have c := h.charge_sample.trans h.credit_bound
+  have c := h.charge_sample.trans h.credit_quad
   have rw0 : width s ≥ 1 := by linarith only [h.wide,h.scale]
   have c0 : s.J ≤ s.J ^ 2 := le_self_pow₀ (by linarith only [h.large]) two_ne_zero
   obtain ⟨w, rat, near, good⟩ := h.ordered hA (fun i => a • u i) (samples s)

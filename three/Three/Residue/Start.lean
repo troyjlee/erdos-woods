@@ -142,7 +142,7 @@ theorem Window.start [v080436] {s : Sc} (hadm : Window s)
   obtain ⟨w211003, hlift⟩ := hadm.correct hA (k := 2 * 2 + 50) (by omega) le_rfl hj
     (Nat.cast_le.1 (hmono (Nat.sub_le _ _))) (hst.rat.smul hA ρ) hR
     ((hadm.coverage (hρ.trans (hadm.ord.trans (le_self_pow₀ hadm.one (by decide))))).trans
-      (by nlinarith only [hadm.big.trans (hadm.tl.trans hadm.lJ)]))
+      (by linarith only [hadm.small_mass,sq_nonneg s.J]))
     hsrc hY (w926297.mono le_rfl fun p h => ⟨h.1, h.2.1⟩)
   have hN1 : 2 * slender s + (2 * slender s + 3 * s.w109547 1) ≤ 9 * slender s := by linarith
   have w443466 : 2 * slender s + 2 * s.w109547 1 ≤ 9 * slender s := by linarith

@@ -19,6 +19,29 @@ open w357961.w075803.w700974 hiding v066965 w682037 w556548 w927159 w394330
 open w439130 w439130.E w439130.E.w790156
 open w439130.E.w790156.w178017
 
+private theorem weightedHeight (t X Y J c L : ℝ) (ht : 20 ≤ t) (hx : 0 ≤ X)
+    (hy : 0 ≤ Y) (hY : t ^ 20 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
+    (hc : c ≤ t ^ 2) (hL : X ≤ L) :
+    2 * t ^ 2 * (X * Y + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t ^ 17 := by
+  rw [le_div_iff₀ (by positivity)]
+  have h1 : 4 * t ^ 19 * Y ≤ X * J := by
+    refine (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (by linarith only [ht] : 4 ≤ t) (by positivity : 0 ≤ t^19))
+      hy).trans ?_
+    rwa [← pow_succ']
+  have h2 : 8 * c * t ^ 29 ≤ J := calc
+    _ ≤ 8 * t ^ 2 * t ^ 29 := by gcongr
+    _ = 8 * t ^ 31 := by ring
+    _ ≤ J := hJ
+  calc
+    _ ≤ X * X * J := by
+      linarith only [mul_le_mul_of_nonneg_left h1 hx,
+        mul_le_mul_of_nonneg_right h2 (mul_nonneg hx hx)]
+    _ ≤ L ^ 2 * J := by
+      have hJ0 : 0 ≤ J := le_trans (by positivity) hJ
+      rw [sq]
+      exact mul_le_mul_of_nonneg_right (mul_self_le_mul_self hx hL) hJ0
+
 theorem supply : FinalStep := by
   intro w685318 w467514 w155199 w512847 hK A d n W 𝔖 h𝔖 hc
   have hB := W.scales
@@ -179,13 +202,6 @@ theorem supply : FinalStep := by
       ring
     rw [eA]
     refine ⟨by positivity, ?_⟩
-    have hX : 4 * W.t ^ 19 ≤ W.t ^ W.b := by
-      have w739633 : W.t ^ 20 ≤ W.t ^ W.b := pow_le_pow_right₀ t1 (by have := hB.w376248; omega)
-      have w164070 := pow_nonneg t0 19
-      calc 4 * W.t ^ 19 ≤ 20 * W.t ^ 19 := by linarith
-        _ ≤ W.t * W.t ^ 19 := mul_le_mul_of_nonneg_right w426652 w164070
-        _ = W.t ^ 20 := by ring
-        _ ≤ W.t ^ W.b := w739633
     have w011952 : 8 * W.t ^ 31 ≤ W.J := by
       have h32 := w737277 32 (by norm_num)
       have h31 := pow_nonneg t0 31
@@ -193,7 +209,8 @@ theorem supply : FinalStep := by
         _ ≤ W.t * W.t ^ 31 := mul_le_mul_of_nonneg_right w426652 h31
         _ = W.t ^ 32 := by ring
         _ ≤ W.J := h32
-    exact w225212 W.t (W.t ^ W.b) (W.t ^ W.C) W.J W.c₀ _ t1 hX (pow_nonneg t0 _) hB.w972475 w011952 c0 hB.w959163.2.2 w605702
+    exact weightedHeight W.t (W.t ^ W.b) (W.t ^ W.C) W.J W.c₀ _ w426652
+      (pow_nonneg t0 _) (pow_nonneg t0 _) hB.allowance w011952 hB.w959163.2.2 w605702
   · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (4 / W.t ^ 3 + 1 / W.t ^ 5)
     rw [hl]
     unfold Lift.w302694

@@ -39,9 +39,29 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     ⟨b,C,c₀,J,t,hc,hs,ζ,ζ',hζ,hζ'⟩ 𝔖 h𝔖 card
   exact ⟨S,num,sizes,hc₀⟩
 
+private theorem standard_allowance {C b : ℕ} (h : Residue.SizesAt C J t) (hb : 20 ≤ b) :
+    t ^ 20 * t ^ C ≤ t ^ b * J :=
+  mul_le_mul (pow_le_pow_right₀ h.one hb) h.height (pow_nonneg h.pos.le _) (pow_nonneg h.pos.le _)
+
+theorem scalesEcho (hs : Residue.Echo J t) : Scales 2 53 248 2000 J t := by
+  have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, ?_,
+    (pow_le_pow_right₀ hs.one (by decide : 2*53+18 ≤ 215)).trans hs.height⟩
+  · push_cast
+    exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
+  · calc
+      _ = t ^ 53 * t ^ 215 := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hs.height (pow_nonneg hs.pos.le _)
+
+theorem levelsEcho (hc : d.w339979 2000) (hs : Residue.Echo J t) (hr : Residue.ResultLevel d 53 248 J t)
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
+    (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
+    ∃ S : w403962.w361980 d 2, w403962.w222001 S 53 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=
+  construct hc (scalesEcho hs) hr 𝔖 h𝔖 (by simpa using card)
+
 theorem scalesDune (hs : Residue.Dune J t) : Scales 2 53 248 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*53+18 ≤ 248)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -54,7 +74,7 @@ theorem levelsDune (hc : d.w339979 2000) (hs : Residue.Dune J t) (hr : Residue.R
 
 theorem scalesCrest (hs : Residue.Crest J t) : Scales 2 53 276 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*53+18 ≤ 276)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -67,7 +87,7 @@ theorem levelsCrest (hc : d.w339979 2000) (hs : Residue.Crest J t) (hr : Residue
 
 theorem scalesFlat (hs : Residue.Flat J t) : Scales 2 60 306 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*60+18 ≤ 306)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -80,7 +100,7 @@ theorem levelsFlat (hc : d.w339979 2000) (hs : Residue.Flat J t) (hr : Residue.R
 
 theorem scalesPacked (hs : Residue.Packed J t) : Scales 2 110 520 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*110+18 ≤ 520)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -93,7 +113,7 @@ theorem levelsPacked (hc : d.w339979 2000) (hs : Residue.Packed J t) (hr : Resid
 
 theorem scalesBalanced (hs : Residue.Balanced J t) : Scales 2 110 536 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*110+18 ≤ 536)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -106,7 +126,7 @@ theorem levelsBalanced (hc : d.w339979 2000) (hs : Residue.Balanced J t) (hr : R
 
 theorem scalesSwift (hs : Residue.Swift J t) : Scales 2 160 736 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*160+18 ≤ 736)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -119,7 +139,7 @@ theorem levelsSwift (hc : d.w339979 2000) (hs : Residue.Swift J t) (hr : Residue
 
 theorem scalesBrief (hs : Residue.Brief J t) : Scales 2 190 856 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*190+18 ≤ 856)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -132,7 +152,7 @@ theorem levelsBrief (hc : d.w339979 2000) (hs : Residue.Brief J t) (hr : Residue
 
 theorem scalesCompact (hs : Residue.Compact J t) : Scales 2 190 971 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*190+18 ≤ 971)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
@@ -145,7 +165,7 @@ theorem levelsCompact (hc : d.w339979 2000) (hs : Residue.Compact J t) (hr : Res
 
 theorem scales (hs : Residue.Sizes J t) : Scales 2 190 1141 2000 J t := by
   have ht : 2000 ≤ t := le_trans (by norm_num) hs.huge
-  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, hs.height,
+  refine ⟨hs.logJ, by linarith only [ht,hs.tJ], by decide, ?_, standard_allowance hs.toAt (by decide),
     (pow_le_pow_right₀ hs.one (by decide : 2*190+18 ≤ 1141)).trans hs.height⟩
   push_cast
   exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩

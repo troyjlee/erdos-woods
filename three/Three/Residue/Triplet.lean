@@ -86,8 +86,8 @@ theorem interpolate (y : Fin 3 → A.M.F) {R D : ℝ}
       rw [w492462, show E.H = 3 from rfl]
       push_cast at w008486 ⊢
       linarith [pow_le_pow_right₀ (show 1 ≤ s.lam by linarith only [hl]) (by decide : 3 ≤ 5)]
-    have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := w830506.trans (by
-      have a := pow_le_pow_right₀ (by linarith : 1 ≤ s.J) (by decide : 2 ≤ 4)
+    have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 3 := w830506.trans (by
+      have a := pow_le_pow_right₀ (by linarith : 1 ≤ s.J) (by decide : 2 ≤ 3)
       linarith only [a,hD,sq_nonneg s.J])
     refine (h.reduction hA E (by rw [w492462]; linarith) log htJ).mono le_rfl fun p hp yb => ?_
     obtain ⟨E', red, w566051, e⟩ := w921144 p.1 (w023496 p) int fin

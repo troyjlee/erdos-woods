@@ -36,7 +36,7 @@ theorem triple_credit : 10 * s.lam ^ 4 ≤ credit s :=
 
 theorem sum_budget {D : ℝ} (hD : D ≤ s.J^2/10) : 3 * D + 3 * credit s ≤ 2 * s.J ^ 2 := by
   have hi : 3 ≤ s.J := by linarith only [h.big,h.size.tJ]
-  nlinarith only [hD,hi,h.credit_bound]
+  nlinarith only [hD,hi,h.credit_small]
 
 variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
