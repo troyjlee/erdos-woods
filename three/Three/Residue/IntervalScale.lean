@@ -16,7 +16,6 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
 def cutoff (s : Sc) := s.w637976 2 10
-def cycles (s : Sc) := 2 * Real.log s.J + 4
 /-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
 def pulse (s : Sc) := 10^7 * cycles s
 def accuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
@@ -28,7 +27,7 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem base :
-    20 ≤ cutoff s ∧ cutoff s ≤ 20 * v594492 s ∧
+    20 ≤ cutoff s ∧ cutoff s ≤ 10 * v594492 s ∧
       (2 * s.J ^ 10) ^ 5 * s.J ^ 20 ≤ s.v929462 2 10 := by
   have hJ : 32 ≤ s.J := by linarith only [h.big,h.size.tJ]
   have pos := h.size.Jpos
@@ -58,10 +57,6 @@ theorem base :
     calc
       _ ≤ s.J ^ 10 * (s.J ^ 10) ^ 5 * s.J ^ 20 := by gcongr
       _ = s.J ^ 80 := by ring
-
-theorem cycle_one : 1 ≤ cycles s := by
-  unfold cycles
-  linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
 
 theorem pulse_big : (10:ℝ)^7 ≤ pulse s :=
   le_mul_of_one_le_right (by norm_num) h.cycle_one
@@ -111,14 +106,18 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+48) := by
-  have b := h.height_coeff hj
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+46) := by
   have ht := h.pos
   have hl := h.positive
+  have hz := h.cycle_one
+  have b : (8*10^32)*cycles s^(j+8) ≤ v594492 s := by
+    refine le_trans ?_ h.size.window
+    change _ ≤ 2 * 10 ^ 144 * cycles s ^ 72
+    exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (pow_nonneg (by linarith) _) (by norm_num)
   unfold reserve narrow
   calc
-    _ = 8 * cycles s ^ j * (s.lam ^ 3 * v594492 s ^ 47) := by ring
-    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 47) := by gcongr
+    _ = ((8*10^32)*cycles s^(j+8)) * (s.lam ^ 3 * v594492 s ^ 45) := by rw [pow_add]; ring
+    _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 45) := by gcongr
     _ = _ := by ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
@@ -151,6 +150,7 @@ theorem increment :
     linarith only [h.base.2.1,a,h.one]
   have y := mul_le_mul h.cost.2 l (by linarith only [h.base.1]) hl.le
   have z : s.lam * s.lam ≤ narrow s := by
+    refine le_trans ?_ h.narrow_floor
     rw [←sq]
     exact (pow_le_pow_right₀ (by linarith only [h.scale]) (by decide : 2 ≤ 3)).trans
       (le_mul_of_one_le_right (pow_nonneg hl.le _) (one_le_pow₀ h.one))

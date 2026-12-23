@@ -45,12 +45,7 @@ theorem charge_sample : (samples s : ℝ) * charge s ≤ credit s := by
       gcongr
       exact h.qhigh
     _ = s.lam ^ 4 * (2 * v594492 s ^ 25) := by ring
-    _ ≤ s.lam ^ 4 * (v594492 s * v594492 s ^ 25) := by
-      gcongr; exact h.ord
-    _ ≤ credit s := by
-      unfold credit
-      rw [←pow_succ']
-
+    _ = credit s := rfl
 
 theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by
   have lp := h.positive

@@ -144,7 +144,7 @@ theorem valid (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 704 ≤ (S.lam:�
     have product : (Q : ℝ) ^ 60 * (⌊t ^ 67⌋₊ : ℝ) ≤ J^(19/40:ℝ) := calc
       _ ≤ t ^ 4 * t ^ 67 := mul_le_mul h.q60 (Nat.floor_le (by positivity)) (by positivity) (by positivity)
       _ = t ^ 71 := by rw [←pow_add]
-      _ ≤ t ^ 73 := pow_le_pow_right₀ w038255 (by decide)
+      _ ≤ t ^ 72 := pow_le_pow_right₀ w038255 (by decide)
       _ ≤ J^(19/40:ℝ) := h.capacity
     refine ⟨?_, ?_, le_self_pow₀ hJ1 two_ne_zero, ?_⟩
     · rw [rank_eq]

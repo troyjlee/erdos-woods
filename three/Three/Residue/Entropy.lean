@@ -82,7 +82,7 @@ theorem budget (p : w353565 10 s.J) : w181769.v037641 s 2 10 p.1 := by
   have hn : (2:ℝ) + 1 ≤ v594492 s := by linarith only [h.big]
   have hsq : v594492 s ^ 2 ≤ s.lam := h.room (by decide)
   have w976504 : s.w637976 2 10 ≤ ((2:ℝ) + 4) * 10 * v594492 s + 21 * v594492 s :=
-    by linarith only [h.pos, show s.w637976 2 10 ≤ 20 * v594492 s from h.base.2.1]
+    by linarith only [h.pos, show s.w637976 2 10 ≤ 10 * v594492 s from h.base.2.1]
   have hbase := h.base.2.2
   have w463900 := (h.absorb (show (2 * (2:ℝ) + 52) * ((2+4)*10+21) ≤ v594492 s
     by linarith only [h.big]) (show 1 < 50 by decide)).trans h.lJ

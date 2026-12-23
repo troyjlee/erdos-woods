@@ -34,9 +34,10 @@ theorem combine {y z : A.M.F} {B B' : ℝ}
   obtain ⟨w,r,_,g⟩ := win.rounded hA hy hz e e
     (by linarith [sq_nonneg s.J]) (by linarith [sq_nonneg s.J])
   have b : charge s ≤ narrow s := by
+    refine le_trans ?_ win.narrow_floor
     exact mul_le_mul
       (le_self_pow₀ (by linarith only [win.scale]) (by decide : 3 ≠ 0))
-      (pow_le_pow_right₀ win.one (by decide : 25 ≤ 47))
+      (pow_le_pow_right₀ win.one (by decide : 25 ≤ 45))
       (pow_nonneg win.pos.le _) (pow_nonneg win.positive.le _)
   refine ⟨w, r.mono (by linarith only [win.radius_bound,win.tiny_one 5]) (by linarith only [b]),
     g.mono (win.shrink (by decide)) fun p hp => hp.trans

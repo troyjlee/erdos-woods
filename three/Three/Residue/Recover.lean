@@ -58,6 +58,7 @@ theorem recover (j : ℕ) (α z ς e ε D : ℝ) (L : w131897 → ℤ)
         gcongr
         linarith only [h.big]
       _ ≤ narrow s := by
+        refine le_trans ?_ h.narrow_floor
         rw [← pow_succ']
         exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.one (by decide)) (by positivity)
   obtain ⟨w', rat, -, good⟩ := h.projectAt hA 𝒮 L u

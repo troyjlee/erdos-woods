@@ -45,6 +45,10 @@ theorem mesh_small : (mesh s)^2 ≤ s.lam := by
   rw [mesh,div_pow,div_le_iff₀ (pow_pos h.slender_pos 2)]
   linarith only [h.slender_room, sq_nonneg (pulse s)]
 
+theorem mesh_capacity : 768 * (mesh s)^2 ≤ s.lam := by
+  rw [mesh,div_pow,←mul_div_assoc,div_le_iff₀ (pow_pos h.slender_pos 2)]
+  linarith only [h.ample_room, sq_nonneg (pulse s)]
+
 theorem mesh_high : mesh s ≤ v594492 s ^ 29 := by
   have p := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
@@ -85,16 +89,16 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
         have hz := h.cycle_one
         gcongr ?_ * _ ^ ?_ <;> norm_num
       _ = _ := by ring
-  have b : 8 * pulse s ^ 6 * (mesh s)^3 ≤ s.lam * v594492 s ^ 26 := by
-    linarith only [cube, pow_le_pow_right₀ h.one (by decide : 76 ≤ 77),
-      mul_le_mul_of_nonneg_right h.lower (pow_nonneg hp.le 26)]
+  have b : 8 * pulse s ^ 6 * (mesh s)^3 ≤ s.lam * v594492 s ^ 25 := by
+    linarith only [cube,
+      mul_le_mul_of_nonneg_right h.lower (pow_nonneg hp.le 25)]
   have pp := h.pulse_pos
   unfold chargeRate energyFee credit
   field_simp
-  linarith only [b]
+  linarith only [b, mul_pos lp (pow_pos hp 25)]
 
 theorem start_cost : chargeRate s * s.lam ^ 2 ≤ countSites s := by
-  have b : 8 ≤ s.lam^2 * v594492 s ^ 26 :=
+  have b : 8 ≤ s.lam^2 * v594492 s ^ 25 :=
     le_trans (by linarith only [h.tl,h.big] : (8:ℝ) ≤ s.lam)
       ((le_self_pow₀ (by linarith only [h.scale]) two_ne_zero).trans
         (le_mul_of_one_le_right (sq_nonneg _) (one_le_pow₀ h.one)))
@@ -103,7 +107,7 @@ theorem start_cost : chargeRate s * s.lam ^ 2 ≤ countSites s := by
   have np := h.sites_pos
   unfold chargeRate credit
   field_simp
-  linarith only [b]
+  linarith only [b, mul_pos lp (pow_pos hp 25)]
 
 theorem rate_bound {a : ℝ} (e : chargeRate s * a ≤ 8*countSites s) : a ≤ credit s := by
   apply le_of_mul_le_mul_left _ h.rate_pos

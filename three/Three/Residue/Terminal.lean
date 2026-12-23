@@ -23,15 +23,23 @@ open private w439130.E.w999802.w993482 from P.M56764
 theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) :
     s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
   have pp := h.positive
-  have hs : 3000 * boost s ^ j ≤ v594492 s ^ 21 :=
-    le_trans (by
-      have bp := pow_le_pow_right₀ h.boost_one hj
-      linarith only [bp,sq_nonneg (boost s)] : 3000 * boost s ^ j ≤ 10^6 * boost s ^ 2) h.boost_full
+  have hs : 6000 * boost s ^ j ≤ 10^32 * cycles s ^ 8 * v594492 s ^ 20 := by
+    calc
+      _ ≤ 6000 * boost s ^ 2 := by
+        exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.boost_one hj) (by norm_num)
+      _ = (6000 * 16384 ^ 2 * 100 ^ 4) * cycles s ^ 8 * v594492 s ^ 20 := by
+        rw [boost,accuracy,inv_inv]
+        ring
+      _ ≤ _ := by
+        have := h.pos
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+          (by norm_num) (by positivity)) (by positivity)
   rw [inv_mul_le_iff₀ pp]
   calc
-    _ = 3000 * boost s ^ j * credit s := by unfold fund; ring
-    _ ≤ v594492 s ^ 21 * credit s := mul_le_mul_of_nonneg_right hs h.credit_pos.le
-    _ = s.lam * narrow s := by unfold credit narrow; ring
+    _ = (6000 * boost s ^ j) * (s.lam^4 * v594492 s ^ 25) := by unfold fund credit; ring
+    _ ≤ (10^32 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 * v594492 s ^ 25) :=
+      mul_le_mul_of_nonneg_right hs (mul_nonneg (pow_nonneg pp.le _) (pow_nonneg h.pos.le _))
+    _ = s.lam * narrow s := by unfold narrow; ring
 
 set_option maxHeartbeats 1800000 in
 theorem Window.terminal [v080436] {s : Sc} (adm : Window s)

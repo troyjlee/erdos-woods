@@ -16,7 +16,7 @@ variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 
-theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
+theorem gridIris (r : Residue.Iris J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -26,7 +26,7 @@ theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤
     calc
       _ ≤ t*t^2 := mul_le_mul_of_nonneg_right (le_trans (by norm_num) r.huge) (sq_nonneg _)
       _ = t^3 := by ring
-      _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 155)).trans r.height
+      _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 153)).trans r.height
   have h12 : 100 ≤ (Q:ℝ)^12 := q.trans (le_self_pow₀ one (by decide))
   have h11 : 100 ≤ (Q:ℝ)^11 := q.trans (le_self_pow₀ one (by decide))
   have a := div_le_div_of_nonneg_left j.le (by norm_num) h12
@@ -57,6 +57,11 @@ theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤
       _ ≤ 512 * (Q:ℝ)^51 := by
         linarith only [h11, pow_le_pow_right₀ one (by decide : 11 ≤ 51)]
       _ ≤ _ := h
+
+theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
+    (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
+      100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
+  gridIris (r.lower (by decide)) hQ h
 
 theorem gridGale (r : Residue.Gale J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
@@ -151,12 +156,12 @@ theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^
   gridBrief (r.toAt.lower (by decide)) hQ h
 
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
-    (hC : 155 ≤ C) (r : Residue.SizesAt C J t)
+    (hC : 153 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^51 ≤ t^3) :
     ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
   have hs := r.lower hC
-  obtain ⟨bounds,count⟩ := gridHarp hs hQ h
-  obtain ⟨S,num,sizes,_⟩ := Levels.levelsHarp hc hs (Residue.harp d hc hs) _ bounds count
+  obtain ⟨bounds,count⟩ := gridIris hs hQ h
+  obtain ⟨S,num,sizes,_⟩ := Levels.levelsIris hc hs (Residue.iris d hc hs) _ bounds count
   exact ⟨S,num,sizes,hs,hQ,h⟩
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)

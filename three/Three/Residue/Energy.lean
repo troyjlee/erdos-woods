@@ -49,20 +49,17 @@ private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) 
     _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (t1 : 1 ≤ t) (w344057 : t ^ 31 ≤ l) (w568345 : 10 ^ 6 ≤ l) (w446294 : 108 * l ^ 3 ≤ J)
-    (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 31 ≤ l) (w568345 : 10 ^ 6 ≤ l)
+    (w446294 : l ^ 3 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 29) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
-  have t0 : 0 ≤ t := by linarith
   have w702372 : 0 ≤ l := by linarith
-  have t2 : t ^ 31 ≤ l := le_trans (pow_le_pow_right₀ t1 (by norm_num)) w344057
-  have w942730 : k * R₀ ≤ 6 * l ^ 3 := by
-    calc k * R₀ ≤ (2 * l * t ^ 29) * (3 * l * t ^ 2) := mul_le_mul hk hR w669257 (by positivity)
-      _ = 6 * l ^ 2 * t ^ 31 := by ring
-      _ ≤ 6 * l ^ 2 * l := by gcongr
-      _ = 6 * l ^ 3 := by ring
-  have w285968 := w446294
-  calc 2 * H * (k * R₀) ≤ 2 * (9 * J ^ 10) * (6 * l ^ 3) := by gcongr
-    _ = J ^ 10 * (108 * l ^ 3) := by ring
+  calc
+    _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 29) * (3 * l * t ^ 2)) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hH (by norm_num))
+        (mul_le_mul hk hR w669257 (w450000.trans hk)) (mul_nonneg w450000 w669257) (by positivity)
+    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 31)) := by ring
+    _ ≤ J ^ 10 * (l ^ 2 * l) := by gcongr
+    _ = J ^ 10 * l ^ 3 := by ring
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
@@ -191,10 +188,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have ht := hs.pos
   have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
     w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
-  have hX := w216896 hs.one (hs.room (show 31 ≤ 50 by decide)) w568345
-    ((mul_le_mul_of_nonneg_right (show 108 ≤ v594492 s ^ 2 from
-      (show 108 ≤ v594492 s by linarith only [hs.big]).trans (le_self_pow₀ hs.one (by decide)))
-        (pow_nonneg w702372.le _)).trans hs.cube_room) hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
+  have hX := w216896 (hs.absorb (by linarith only [hs.big]) (by decide)) w568345 hs.cube hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
     energy_fee hm C0 hC t1 w954714 (Nat.cast_nonneg _) hku (Nat.cast_nonneg _) w870891 w764872

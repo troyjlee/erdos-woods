@@ -28,7 +28,7 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * width s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 7683840 * v594492 s ^ 43 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 44 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
   unfold credit width
   field_simp

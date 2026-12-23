@@ -74,7 +74,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 155*k) :
+theorem rpow20 {r k : ℕ} (hr : r*20 ≤ 153*k) :
     t^r ≤ J^((k:ℝ)/20) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (20:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
@@ -95,9 +95,9 @@ theorem root_twice : 2*t^7 ≤ J^(1/20:ℝ) := by
   exact (pow_le_pow_right₀ h.ht.one (by decide)).trans h.ht.height
 
 theorem rank : t^52 ≤ J^(7/20:ℝ) := by simpa using h.rpow20 (r:=52) (k:=7) (by decide)
-theorem tall : t^69 ≤ J^(9/20:ℝ) := by simpa using h.rpow20 (r:=69) (k:=9) (by decide)
+theorem tall : t^68 ≤ J^(9/20:ℝ) := by simpa using h.rpow20 (r:=68) (k:=9) (by decide)
 
-theorem capacity : t^73 ≤ J^(19/40:ℝ) := by
+theorem capacity : t^72 ≤ J^(19/40:ℝ) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (40:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)
   rw [← Real.rpow_mul_natCast h.ht.Jpos.le,

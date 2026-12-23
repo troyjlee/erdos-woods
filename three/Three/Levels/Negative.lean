@@ -56,7 +56,7 @@ theorem tail :
     _ ≤ 186 * (X:ℝ)^2 * t^2 := mul_le_mul_of_nonneg_left hl (by positivity)
     _ ≤ t * (t^67)^2 * t^2 := by gcongr
     _ = t^137 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 137 ≤ 155)).trans h.ht.height
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 137 ≤ 153)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by

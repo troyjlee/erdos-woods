@@ -25,25 +25,28 @@ theorem slender_pos : 0 < slender s := by
   unfold slender
   positivity
 
-theorem slender_room : 10^6 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
+theorem ample_room : 10^9 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have p := h.pos
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 64 * cycles s ^ 22 * v594492 s ^ 50 := by
+    _ = 10 ^ 67 * cycles s ^ 22 * v594492 s ^ 50 := by
       rw [slender, accuracy, pulse]
       field_simp
       ring
     _ ≤ v594492 s ^ 51 / 2 := by
-      have hz : 2 * 10 ^ 64 * cycles s ^ 22 ≤ v594492 s := by
+      have hz : 2 * 10 ^ 67 * cycles s ^ 22 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 64 * cycles s ^ 22 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * 10 ^ 67 * cycles s ^ 22 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
       rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 50]
       convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 50) using 1
       ring
     _ ≤ s.lam := h.lower
+
+theorem slender_room : 10^6 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
+  linarith only [h.ample_room,sq_nonneg (pulse s)]
 
 theorem boost_lower : 202 * (rho s : ℝ) ≤ boost s := by
   rw [boost,h.rho_eq]
