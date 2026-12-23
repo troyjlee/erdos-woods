@@ -29,25 +29,25 @@ open private w770684 from P.M86149
 theorem matrix_sum (h : K.w919035) (k w733626 ny : ℝ) (hk₁ : 2 * width K ≤ k)
     (hk₂ : k ≤ 3 * width K) (hnx : w733626 ≤ K.Q * K.w014017) (hny : ny ≤ w733626 + k) :
     K.w717789 10 * ny +
-        (K.Q : ℝ) ^ 9 * K.w014017 * (K.w717789 60 + k * radius K.Q + K.level.w675907)
+        (K.Q : ℝ) ^ 8 * K.w014017 * (K.w717789 60 + k * radius K.Q + K.level.w675907)
             +
         K.w717789 40 + 2 * K.w717789 9 * K.w014017 + k ^ 2 / 2 +
         K.w717789 10 * (2 * w733626 + k) + 1 / (K.Q : ℝ) ^ 60 ≤
       7 * (k * width K) := by
   have w378092 := h.w355061
   have hk₀ : 0 ≤ k := by linarith only [pos h,hk₁]
-  have e₁ : (K.Q : ℝ) ^ 9 * K.w717789 60 = K.w717789 51 := h.w257874 rfl
-  have e₂ : (K.Q : ℝ)^9 * K.w014017 * (k * radius K.Q) = k * (2*width K) := by
+  have e₁ : (K.Q : ℝ) ^ 8 * K.w717789 60 = K.w717789 52 := h.w257874 rfl
+  have e₂ : (K.Q : ℝ)^8 * K.w014017 * (k * radius K.Q) = k * (2*width K) := by
     rw [←radius_prod h];ring
   have e₄ : K.w014017 * K.level.w675907 ≤ K.w717789 60 := by
     rw [w444176.w057680, ← mul_one_div]
     exact mul_le_mul_of_nonneg_left h.trace.1 w378092.le
-  have f₂ := mul_le_mul_of_nonneg_left e₄ (h.w108856 9).le
-  have f₄ : (K.Q : ℝ) ^ 9 * K.w014017 * (K.w717789 60 + k * radius K.Q +
+  have f₂ := mul_le_mul_of_nonneg_left e₄ (h.w108856 8).le
+  have f₄ : (K.Q : ℝ) ^ 8 * K.w014017 * (K.w717789 60 + k * radius K.Q +
       K.level.w675907) =
-      K.w014017 * ((K.Q : ℝ) ^ 9 * K.w717789 60) +
-        (K.Q : ℝ) ^ 9 * K.w014017 * (k * radius K.Q) +
-        (K.Q : ℝ) ^ 9 * (K.w014017 * K.level.w675907) := by ring
+      K.w014017 * ((K.Q : ℝ) ^ 8 * K.w717789 60) +
+        (K.Q : ℝ) ^ 8 * K.w014017 * (k * radius K.Q) +
+        (K.Q : ℝ) ^ 8 * (K.w014017 * K.level.w675907) := by ring
   have w475674 := (h.w978070 10).le
   have a₁ := mul_le_mul_of_nonneg_left hny w475674
   have a₂ := mul_le_mul_of_nonneg_left hnx w475674
@@ -58,9 +58,9 @@ theorem matrix_sum (h : K.w919035) (k w733626 ny : ℝ) (hk₁ : 2 * width K ≤
     rw [w444176.w057680]; gcongr; exact h.w416030
   have c₂ := mul_le_mul_of_nonneg_left ((h.w057182 (show 5 < 10 by decide)).trans
     (larger h)) hk₀
-  have c₄ := mul_le_mul_of_nonneg_left (h.w057182 (by decide : 9 < 51)) w378092.le
+  have c₄ := mul_le_mul_of_nonneg_left (h.w057182 (by decide : 9 < 52)) w378092.le
   have c₅ := h.w057182 (show 9 < 40 by decide)
-  have c₆ := h.w057182 (show 9 < 51 by decide)
+  have c₆ := h.w057182 (show 9 < 52 by decide)
   have c₇ := h.w057182 (show 9 < 60 by decide)
   have c₈ : K.w717789 9 ≤ K.w014017 * K.w717789 9 :=
     le_mul_of_one_le_left (h.w978070 9).le h.w416030

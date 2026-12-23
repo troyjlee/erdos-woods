@@ -45,7 +45,7 @@ theorem atom (fine : Accurate V) (h : K.w919035) (hs : w554842 K dep τ)
     have := h.w355061.ne'
     rw [width]
     field_simp;ring
-  have h32 : 1 / (K.Q : ℝ) ^ 28 ≤ unitError K.Q :=
+  have h32 : 1 / (K.Q : ℝ) ^ 26 ≤ unitError K.Q :=
     (one_div_le_one_div_of_le (h.w108856 5) (h.w360916 (by decide))).trans (rate_lower h)
   rw [e]
   linarith

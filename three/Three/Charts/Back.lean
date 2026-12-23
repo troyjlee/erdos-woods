@@ -1,3 +1,4 @@
+import Three.Arithmetic.Frames
 import Three.Charts.Contact
 import Three.Charts.Specific
 import Three.Volume.Paper

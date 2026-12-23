@@ -38,8 +38,8 @@ def digest(src):
             h.update(sha256(src[name]).digest())
     return h.hexdigest()
 
-SOURCE_HASH = "202a5b24761683220fa6e3b5a3b9c5933830f4bd66bb7c9dd7c619993928f00a"
-STAGED_HASH = "567a871dce367a0ba8c94f70289eb973ea09e7196e0236c340bbf09b25ce1bf9"
+SOURCE_HASH = "efe461f948f7e57300c31d2ff241cea054e625c79b3074e9cd84a3a11ecca345"
+STAGED_HASH = "f7ff03bed5b61b8a89020e280646510bc334d5135bc67480de4157189dda0f34"
 
 
 def main():

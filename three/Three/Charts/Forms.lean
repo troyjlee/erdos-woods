@@ -1,5 +1,5 @@
 import Three.Charts.Counting
-import Three.Arithmetic.Assembly
+import Three.Arithmetic.Adjusted
 
 /-! # Four local tests for one rule with one factor -/
 

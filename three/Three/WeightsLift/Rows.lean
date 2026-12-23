@@ -45,15 +45,15 @@ theorem rows (hN : K.w919035) (supply : Levels.Supply K)
     (fun x => ⟨(w006251 hN _).1,
       w636257 _ _ _ (w386967 _ _ _ w651147 ⟨Sum.inl,
           Sum.inl_injective⟩) x⟩)
-    (w525460 hN hs).2.1 bound₀
+    (cards hN h22).2.1 bound₀
   obtain ⟨yp, w181829, hyp, -⟩ := supply (Sum.elim w496742 w694143) (w719274 K dep)
     (w717301 K dep τ)
         (fun x => ⟨(w006251 hN x).1, w636257 _ _ _ w651147 x⟩)
-    (w525460 hN hs).1 boundp
+    (cards hN h22).1 boundp
   choose Θ hΘ using fun ω => supply (Sum.elim w496742 w694143 ∘ w766202 K dep τ)
     (w719274 K dep ∘ w766202 K dep τ) (w520435 K dep τ ω)
     (fun x => ⟨(w006251 hN _).1, w636257 _ _ _ w040040 x⟩)
-    (w525460 hN hs).2.2 (boundΘ ω)
+    (cards hN h22).2.2 (boundΘ ω)
   have hw : ∀ x : w028244 K dep × Fin 2, x.1 ∉ Set.range Sum.inl →
       w507064 K dep τ x = 0 := by
     rintro ⟨x | x, j⟩ hx

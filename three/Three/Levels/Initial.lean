@@ -29,29 +29,35 @@ open private w444176.w541863 from P.M29632
 
 include h
 
-theorem supply : Supply (frame S J t Q) := by
+theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   intro σ _ _ Z z a hz hcard hsum
   set K := frame S J t Q
-  change Fintype.card σ ≤ Q ^ 15 at hcard
+  change 4 * Fintype.card σ ≤ Q ^ 14 at hcard
+  have hc₄ : 4 * (Fintype.card σ : ℝ) ≤ (Q:ℝ)^14 := by exact_mod_cast hcard
   change ∑ x, (a x : ℝ) ≤ 106 * (Q : ℝ)^26 at hsum
   have ht := h.ht.one
   have hJ := h.ht.Jpos
   have hJ₁ := ht.trans h.ht.tJ
   have hq := h.q100
-  have kc : (Fintype.card σ : ℝ) * 2 ≤ (Q:ℝ)^16 := by
-    rw [pow_succ]
-    exact mul_le_mul (by exact_mod_cast hcard) (by linarith only [hq]) (by norm_num) (by positivity)
+  have kc : (Fintype.card σ : ℝ) * 2 ≤ (Q:ℝ)^14 := by
+    linarith only [hc₄, Nat.cast_nonneg (α := ℝ) (Fintype.card σ)]
   have hc := kc.trans (h.qpow (by decide))
   set s : ℝ := ∑ x, (a x : ℝ)
   have hs₀ : 0 ≤ s := Finset.sum_nonneg fun x _ => (a x).2
   have hs : s ≤ 106*t^2 := h.space hsum
   have bound : (Fintype.card σ : ℝ) * 2 * s ≤ t^2 := by
-    have hi : 106 ≤ (Q:ℝ)^2 := by nlinarith only [hq]
+    have tq : 8*(Q:ℝ)^20 ≤ t := by
+      apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
+      rw [mul_pow, ← pow_mul]
+      norm_num
+      exact h.prec
     calc
-      _ ≤ (Q:ℝ)^16 * ((Q:ℝ)^2 * (Q:ℝ)^26) :=
-        mul_le_mul kc (hsum.trans (mul_le_mul_of_nonneg_right hi (by positivity))) hs₀ (by positivity)
-      _ = ((Q:ℝ)^22)^2 := by ring
-      _ ≤ t^2 := pow_le_pow_left₀ (by positivity) (h.qpow (by decide)) _
+      _ ≤ ((Q:ℝ)^14 / 2) * (106 * (Q:ℝ)^26) :=
+        mul_le_mul (by linarith only [hc₄]) hsum hs₀ (by positivity)
+      _ = 53 * (Q:ℝ)^40 := by ring
+      _ ≤ 64 * (Q:ℝ)^40 := by gcongr; norm_num
+      _ = (8 * (Q:ℝ)^20)^2 := by ring
+      _ ≤ t^2 := pow_le_pow_left₀ (by positivity) tq _
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=
     weighted S Z z 0 a h.num h.ht hz (Real.rpow_nonneg hJ.le _) hc (h.full hs) bound
   let L := (S.lam:ℝ)
@@ -92,14 +98,14 @@ theorem supply : Supply (frame S J t Q) := by
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  refine ⟨y, ⟨rnk,hy⟩,row 40 (h.error hsum),?_⟩
+  refine ⟨y, ⟨rnk,hy⟩,row 34 (h.error hsum),?_⟩
   · intro hsmall
     refine ⟨row 60 (h.small_error hsmall),?_⟩
     have hM' : K.w557612 z a ≤ 212 * X := calc
       _ ≤ 2 * X * 106 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       _ = 212 * X := by ring
     calc
-      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^9 := hD.trans (h.fine hX hM')
+      d.D y ≤ K.w557612 z a + X / (Q:ℝ)^9 := hD.trans (h.fine hlarge hX hM')
       _ = K.w557612 z a + L / (Q:ℝ)^9 * L * J := by unfold X; ring
 
 end Parameters

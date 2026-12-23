@@ -2,7 +2,10 @@ import Three.Cutoff.GridSizes
 import Three.Levels.Positive
 import Three.Levels.Negative
 import Three.Levels.Initial
-import Three.Arithmetic.Level
+import P.M14770
+import P.M27266
+import P.M55384
+import P.M61322
 
 /-! # The numerical frame and its three approximation properties -/
 
@@ -20,18 +23,16 @@ variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 open w439130.E w357961.w075803.w700974
 
 theorem comparison (h : Levels.Parameters S J t Q) :
-    S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^42 := by
-  have tq : 8*(Q:ℝ)^22 ≤ t := by
+    S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^39 := by
+  have tq : 8*(Q:ℝ)^20 ≤ t := by
     apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
     rw [mul_pow, ← pow_mul]
     norm_num
     exact h.prec
-  have bound : 64 * (Q:ℝ)^44 ≤ t^2 := by
+  have bound : 64 * (Q:ℝ)^40 ≤ t^2 := by
     apply le_trans _ (pow_le_pow_left₀ (by positivity) tq _)
     rw [mul_pow, ← pow_mul]
     exact mul_le_mul_of_nonneg_right (by norm_num : (64:ℝ) ≤ 8^2) (by positivity)
-  have bound := (mul_le_mul_of_nonneg_left
-    (pow_le_pow_right₀ h.q1 (by decide : 43 ≤ 44)) (by norm_num : (0:ℝ) ≤ 64)).trans bound
   have cp := h.num.w199728.2
   have two : Real.sqrt (2 * ((2 : ℕ):ℝ)) = 2 := by
     rw [Nat.cast_ofNat, ← sq, Real.sqrt_sq (by norm_num)]
@@ -52,23 +53,23 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionSharp {C : ℕ} (hc : 248 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^66 ≤ t^3) :
+    (hQ : 65536 ≤ Q) (h : 512*(Q:ℝ)^60 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model
   obtain ⟨d⟩ := w378748 A
-  obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r hQ h
-  have hn := p.valid (comparison p)
-  exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply,p.positive hn,p.negative hn⟩,rfl,rfl⟩
+  obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r (by omega) h
+  have hn := p.valid hQ (comparison p)
+  exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply hQ,p.positive hn,p.negative hn⟩,rfl,rfl⟩
 
 theorem solutionAt {C : ℕ} (hc : 248 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+    (hQ : 65536 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   have q1 : (1:ℝ) ≤ Q := by exact_mod_cast (show 1 ≤ Q by omega)
   exact solutionSharp hc r hQ ((mul_le_mul_of_nonneg_left
-    (pow_le_pow_right₀ q1 (by decide : 66 ≤ 86)) (by norm_num : (0:ℝ) ≤ 512)).trans h)
+    (pow_le_pow_right₀ q1 (by decide : 60 ≤ 86)) (by norm_num : (0:ℝ) ≤ 512)).trans h)
 
-theorem solution (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
+theorem solution (r : Residue.Sizes J t) (hQ : 65536 ≤ Q) (h : 512*(Q:ℝ)^86 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J :=
   solutionAt (by decide) r.toAt hQ h
 

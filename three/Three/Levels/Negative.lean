@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic tail is bounded by its
-unlogged argument. Since kρ₀ ≤ t^67 this still fits within J.
+unlogged argument. Since kρ₀ ≤ t^68 this still fits within J.
 -/
 
 set_option autoImplicit false
@@ -32,20 +32,20 @@ theorem tail :
   let X := K.k * K.ρ₀
   have h1 := h.ht.one
   have ht := h.ht.pos
-  have hk : (K.k:ℝ) ≤ t ^ 6 := h.count
+  have hk : (K.k:ℝ) ≤ t ^ 7 := h.count
   have hρ : (K.ρ₀:ℝ) ≤ t ^ 61 := Nat.floor_le (by positivity)
-  have hX : (X:ℝ) ≤ t ^ 67 := by
+  have hX : (X:ℝ) ≤ t ^ 68 := by
     dsimp only [X]
-    rw [Nat.cast_mul, show 67 = 6 + 61 by decide, pow_add]
+    rw [Nat.cast_mul, show 68 = 7 + 61 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
   have h₁₈₆ : 186 ≤ t := by linarith only [h.huge]
   calc
     _ ≤ 186 * (X:ℝ)^2 * (2 * K.k * X) :=
       mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (by positivity)
-    _ ≤ t * (t^67)^2 * (t * t^6 * t^67) := by gcongr
-    _ = t^209 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 209 ≤ 248)).trans h.ht.height
+    _ ≤ t * (t^68)^2 * (t * t^7 * t^68) := by gcongr
+    _ = t^213 := by ring
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 213 ≤ 248)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by
@@ -74,7 +74,7 @@ theorem negative (hN : (frame S J t Q).w919035) :
     have hπ : (K.k : ℝ) * Real.exp (z γ - z α) ≤ K.π :=
       h.angle (by linarith only [w328243])
     have hsum : ∑ x, (a x : ℝ) ≤ t ^ 3 :=
-      w660186.sum_le.trans ((pow_le_pow_right₀ h.q1 (by decide : 28 ≤ 61)).trans h.q61)
+      w660186.sum_le.trans ((pow_le_pow_right₀ h.q1 (by decide : 28 ≤ 60)).trans h.q60)
     obtain ⟨-, hD, -, hrep⟩ :=
       nodeStep F S J t a _ _ _ (-(s : ℤ), 1) h.num ht20 hJ20 h.root h.tall (by decide)
         w660186.ne w660186.w024166.1 hfin w660186.rep.2 hsum w660186.w903596

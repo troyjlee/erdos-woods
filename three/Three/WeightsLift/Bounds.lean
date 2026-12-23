@@ -71,10 +71,10 @@ private theorem total (h : K.w919035) {c : ℕ} (hc : c ≤ 22 * (K.Q^13 + 3)) :
       have z := mul_le_mul_of_nonneg_left h13 (h.w108856 13).le
       linarith only [z,h13]
 
-theorem sharp (h : K.w919035) (hs : w554842 K dep τ) (h22 : Fintype.card (w036615 dep) ≤ 22) :
-    ∑ x, (w575901 K dep τ x : ℝ) ≤ 23 * (K.Q:ℝ)^26 ∧
-    ∑ x, (w717301 K dep τ x : ℝ) ≤ 23 * (K.Q:ℝ)^26 ∧
-    ∀ ω, ∑ x, (w520435 K dep τ ω x : ℝ) ≤ 23 * (K.Q:ℝ)^26 := by
+private theorem row_sizes (h22 : Fintype.card (w036615 dep) ≤ 22) :
+    Fintype.card (w028244 K dep) ≤ 22 * (K.Q^13 + 3) ∧
+    Fintype.card (w480783 K dep) ≤ 22 * (K.Q^13 + 3) ∧
+    Fintype.card (w536022 dep) ≤ 22 * (K.Q^13 + 3) := by
   have bound := Nat.mul_le_mul_right (K.Q^13 + 3) h22
   have hI : Fintype.card (w028244 K dep) ≤ 22 * (K.Q^13 + 3) := by
     simp only [w028244, w480783, w536022, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin,
@@ -86,6 +86,24 @@ theorem sharp (h : K.w919035) (hs : w554842 K dep τ) (h22 : Fintype.card (w0366
   have hN : Fintype.card (w536022 dep) ≤ 22 * (K.Q^13 + 3) := by
     simp only [w028244, Fintype.card_sum] at hI
     omega
+  exact ⟨hI,hY,hN⟩
+
+theorem cards (h : K.w919035) (h22 : Fintype.card (w036615 dep) ≤ 22) :
+    4 * Fintype.card (w028244 K dep) ≤ K.Q ^ 14 ∧
+    4 * Fintype.card (w480783 K dep) ≤ K.Q ^ 14 ∧
+    4 * Fintype.card (w536022 dep) ≤ K.Q ^ 14 := by
+  obtain ⟨hI,hY,hN⟩ := row_sizes (K := K) h22
+  have h13 := h.w118401.trans (Nat.le_self_pow (by decide : 13 ≠ 0) K.Q)
+  have h14 : 100 * K.Q ^ 13 ≤ K.Q ^ 14 := by
+    rw [pow_succ' K.Q 13]
+    exact Nat.mul_le_mul_right _ h.w118401
+  omega
+
+theorem sharp (h : K.w919035) (hs : w554842 K dep τ) (h22 : Fintype.card (w036615 dep) ≤ 22) :
+    ∑ x, (w575901 K dep τ x : ℝ) ≤ 23 * (K.Q:ℝ)^26 ∧
+    ∑ x, (w717301 K dep τ x : ℝ) ≤ 23 * (K.Q:ℝ)^26 ∧
+    ∀ ω, ∑ x, (w520435 K dep τ ω x : ℝ) ≤ 23 * (K.Q:ℝ)^26 := by
+  obtain ⟨hI,hY,hN⟩ := row_sizes (K := K) h22
   exact ⟨(w349137 _ _ (first h)).trans (total h hY), (w349137 _ _ (main h)).trans (total h hI),
     fun ω => (w349137 _ _ (last h hs ω)).trans (total h hN)⟩
 

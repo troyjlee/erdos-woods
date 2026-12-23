@@ -1,5 +1,6 @@
 import Three.Cutoff.SmallWeights
 import Three.Levels.Supply
+import Three.WeightsLift.Bounds
 
 /-!
 # Small-weight ideal bound with distinct height and distance precisions
@@ -37,7 +38,8 @@ theorem ideal (hK : K.w919035) (hs : w554842 K dep τ)
   have sum := small.trans (le_mul_of_one_le_right (by norm_num) (hK.w429866 26))
   have card := (w525460 hK hs).2.2
   obtain ⟨y,regular,-,extra⟩ := supply a.frame a.w683768 (G.wt dep s t)
-    (fun α => ⟨(a.size α).1,w776761.2.1 a.frame a.w683768 0 a.w024166 α⟩) card sum
+    (fun α => ⟨(a.size α).1,w776761.2.1 a.frame a.w683768 0 a.w024166 α⟩)
+    (WeightsLift.cards hK h22).2.2 sum
   obtain ⟨hy,ht⟩ := extra small
   have frame := (w444176.w977628 (Z':=a.frame) hK 1 a.w024166
     (fun α => (a.size α).2) card).2.1

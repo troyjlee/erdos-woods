@@ -49,7 +49,7 @@ theorem upper (h : K.w919035) (hs : w554842 K dep τ) (z : ι → ℤ)
   have w513829 := h.w705503
   have e₁ : K.w717789 10 * K.J * w225675 (g⁻¹ • y).w219048 ≤ K.w717789 10 * K.J :=
     mul_le_of_le_one_right (mul_pos (h.w978070 10) w513829).le hn
-  have e₂ : (K.Q : ℝ)^9 * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
+  have e₂ : (K.Q : ℝ)^8 * K.w014017 * K.J * radius K.Q = 2 * width K * K.J := by
     rw [←radius_prod h]; ring
   have e₃ : K.w717789 10 + 2 * width K + K.w717789 40 ≤ 3 * width K := by
     linarith only [larger h, pos h, h.w057182 (by decide : 5 < 10), h.w057182 (by decide : 5 < 40)]

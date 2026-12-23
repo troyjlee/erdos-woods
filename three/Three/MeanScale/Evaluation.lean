@@ -27,30 +27,30 @@ variable (V : a.v295377)
 
 open private w824376 from P.M86149
 
-def radius (q : ℕ) : ℝ := 2 * unitError q / (q:ℝ)^9
+def radius (q : ℕ) : ℝ := 2 * unitError q / (q:ℝ)^8
 
 theorem radius_pos (h : K.w919035) : 0 < radius K.Q :=
   div_pos (mul_pos (by norm_num) (rate_pos h)) (h.w108856 _)
 
 theorem radius_prod (h : K.w919035) :
-    (K.Q:ℝ)^9 * K.w014017 * radius K.Q = 2*width K := by
+    (K.Q:ℝ)^8 * K.w014017 * radius K.Q = 2*width K := by
   have := h.w955518
   rw [radius,width];field_simp
 
 theorem row_bound (h : K.w919035) {w : ℝ} (hw : w ≤ K.Q) :
-    w * (1 / (K.Q:ℝ)^28 + 1 / (K.Q:ℝ)^60) ≤ (radius K.Q)^2 := by
+    w * (1 / (K.Q:ℝ)^26 + 1 / (K.Q:ℝ)^60) ≤ (radius K.Q)^2 := by
   have q := h.w955518
-  have p : 1 / (K.Q:ℝ)^60 ≤ 1 / (K.Q:ℝ)^28 :=
+  have p : 1 / (K.Q:ℝ)^60 ≤ 1 / (K.Q:ℝ)^26 :=
     one_div_le_one_div_of_le (h.w108856 _) (h.w360916 (by decide))
-  have sq : (radius K.Q)^2 = 4 / (K.Q:ℝ)^27 := by
+  have sq : (radius K.Q)^2 = 4 / (K.Q:ℝ)^25 := by
     rw [radius,unitError,div_pow,mul_pow,div_pow,mul_pow,Real.sq_sqrt q.le]
     field_simp
     ring
   rw [sq]
-  apply le_trans (b := (K.Q:ℝ)*(4/(K.Q:ℝ)^28))
+  apply le_trans (b := (K.Q:ℝ)*(4/(K.Q:ℝ)^26))
   · refine mul_le_mul hw ?_ (by positivity) q.le
-    linarith only [p,show (0:ℝ) ≤ 1/(K.Q:ℝ)^28 by positivity,
-      show 4/(K.Q:ℝ)^28 = 4*(1/(K.Q:ℝ)^28) by ring]
+    linarith only [p,show (0:ℝ) ≤ 1/(K.Q:ℝ)^26 by positivity,
+      show 4/(K.Q:ℝ)^26 = 4*(1/(K.Q:ℝ)^26) by ring]
   exact le_of_eq (by field_simp)
 
 theorem evaluate (h : K.w919035) (hs : w554842 K dep τ) (x : w689164 (G.v995607 dep (ι → ℤ)))

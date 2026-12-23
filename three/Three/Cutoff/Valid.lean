@@ -26,7 +26,7 @@ open private w029171 w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^42) :
+theorem valid (hlarge : 65536 ≤ Q) (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^39) :
     (frame S J t Q).w919035 := by
   have w574991 := h.huge
   have w605702 := h.lam
@@ -77,6 +77,8 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^42) :
     exact (tuck (by decide)).trans (le_self_pow₀ hw1 (by norm_num))
   refine
     { w118401 := h.hQ
+      largeQ := hlarge
+      short := le_rfl
       w054410 := by decide
       w804391 := le_trans (by decide) h.hQ
       w144903 := w768266
@@ -217,7 +219,7 @@ theorem valid (hD : S.w199728 * (Q:ℝ) * 32 ≤ (S.lam:ℝ)/(Q:ℝ)^42) :
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t := by
-          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 22))
+          refine le_trans ?_ (h.qpow (by decide : 13 ≤ 20))
           rw [pow_succ' _ 12]
           exact mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
         calc 2 * t ^ 2 * (Q : ℝ) ^ 12 = t ^ 2 * (2 * (Q : ℝ) ^ 12) := by ring

@@ -46,6 +46,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   sizes : S.sizes = w799146 J t Q
   ht : Residue.Dune J t
   hQ : 100 ≤ Q
-  prec : 512 * (Q : ℝ)^66 ≤ t^3
+  prec : 512 * (Q : ℝ)^60 ≤ t^3
 
 end ErdosWoods.Three.Levels

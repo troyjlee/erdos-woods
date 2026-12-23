@@ -49,19 +49,19 @@ theorem average (a : v235887 K dep τ) (h : K.w919035)
   have w605702 := h.w416030
   have hP : 0 ≤ K.w014017 * K.J := by positivity
   have w089285 : K.Q * K.w717789 10 = K.w717789 9 := h.w716782 9
-  have w861758 := h.w257874 (a := 9) (i := 51) (j := 60) rfl
+  have w861758 := h.w257874 (a := 8) (i := 52) (j := 60) rfl
   have t1 : K.w717789 10 * K.J * w225675 r.w219048 ≤ K.w717789 9 * (K.w014017 * K.J) :=
     calc K.w717789 10 * K.J * w225675 r.w219048 ≤ K.w717789 10 * K.J * (K.Q * K.w014017) := by
           gcongr
           · exact mul_nonneg (h.w978070 10).le w513829.le
           · exact hrn.trans hn
       _ = K.w717789 9 * (K.w014017 * K.J) := by rw [← w089285]; ring
-  have t2 : (K.Q : ℝ) ^ 9 * K.w014017 * K.J * K.w717789 60 =
-      K.w717789 51 * (K.w014017 * K.J) := by
+  have t2 : (K.Q : ℝ) ^ 8 * K.w014017 * K.J * K.w717789 60 =
+      K.w717789 52 * (K.w014017 * K.J) := by
     rw [← w861758]; ring
   have w823203 : K.w717789 40 * K.J ≤ K.w717789 40 * (K.w014017 * K.J) := by
     nlinarith [mul_le_mul_of_nonneg_left w605702 (mul_nonneg (h.w978070 40).le w513829.le)]
-  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 51 by norm_num)) hP
+  have w748634 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 52 by norm_num)) hP
   have w874698 := mul_le_mul_of_nonneg_right (h.w057182 (show 9 < 40 by norm_num)) hP
   refine ⟨c, ?_, ?_, ?_⟩
   · have : (⌊b⌋ : ℝ) + 1 ≤ c := by exact_mod_cast hc1
