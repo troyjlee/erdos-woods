@@ -1,4 +1,5 @@
 import Three.Window.Criterion
+import Three.Decoupled.Criterion
 
 /-! # The height cutoff after the rounding refund -/
 
@@ -35,9 +36,8 @@ theorem geometry : Geometry s F m R := by
   exact pays (W:=7) (V:=Volume.factor 60 D) (by decide)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^316576) := by
-  exact height (r:=2498976064225) (l:=190) (C:=124) (H:=316576) (j:=172248) geometry below
-    (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
+theorem estimate : Threshold.Estimate ((2:ℝ)^296524) :=
+  ErdosWoods.Three.Decoupled.estimate_dec
 
 #print axioms estimate
 end Application
