@@ -73,6 +73,17 @@ theorem remove_fixed (hs : E.deg.le 1 s) (ht : E.deg.le p T)
   rw [←pow_mul, ←Nat.mul_assoc, show 6*137938=5+827623 by decide,Nat.add_mul 5 827623,pow_add,mul_assoc (s^(5*p))]
   exact ((small (E:=E) (E.deg.pow hs (5*p))).mul budget).mono (by omega) (by omega)
 
+theorem remove_fixed_fine (hs : E.deg.le 1 s) (ht : E.deg.le p T)
+    (hf : E.deg.le (24031602*p) F)
+    (budget : Pieces E (65401640*p) (249999*p) (s^(41370038*p)*F))
+    (good : Pieces E (7*p) p B) (identity : (s^6)^p*T + B = 1) :
+    Pieces E (74046637*p) (249999*p) F := by
+  refine remove (b:=24031602) (j:=6895007) (g:=249999) (E.deg.mono (E.deg.pow hs 6) (by omega))
+    ht hf ?_ good identity
+  rw [←pow_mul, ←Nat.mul_assoc, show 6*6895007=4+41370038 by decide,
+    Nat.add_mul 4 41370038, pow_add, mul_assoc (s^(4*p))]
+  exact ((small (E:=E) (E.deg.pow hs (4*p))).mul budget).mono (by omega) (by omega)
+
 end Pieces
 #print axioms Pieces.remove_fixed
 end ErdosWoods.Three.Simultaneous

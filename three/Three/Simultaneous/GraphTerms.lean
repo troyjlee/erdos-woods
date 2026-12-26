@@ -109,6 +109,20 @@ theorem terms (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
   exact Pieces.remove_fixed c.s.low c.T (body_plain ok E.deg base c.s.low s c.y.low y)
     main step (by ring)
 
+theorem terms_fine (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
+    (budget : (∑ i, w i) ≤ 30) (nz : lo z.s ≠ 0) (base : ∀ r, E.deg.le 0 (f r))
+    (ok : CanClear p (24031602*p) P)
+    (rep : Expansion p (426815*p) 250000 (Cubic.first K p) (Cubic.second K p) P) :
+    Pieces E (74046637*p) (249999*p) (body (24031602*p) f z.s z.y P) := by
+  have s : E.deg.le p (hi z.s) := by simpa only [mul_one] using c.s.high
+  have y : E.deg.le p (hi z.y) := by simpa only [mul_one] using c.y.high
+  obtain ⟨a,b⟩ := (both c t pos budget).numerator c.s.low s
+  have main := simultaneous_fine nz base c.s.low s c.y.low y ok rep a b
+    (Q_size c.X budget).low (recover c t pos budget)
+  have step := inverse_step (E.deg.mono (E.deg.pow c.s.low 6) (by omega)) c.T c.V c.W t.flag c.v t.origin_v t.grid_inverse
+  exact Pieces.remove_fixed_fine c.s.low c.T (body_plain ok E.deg base c.s.low s c.y.low y)
+    main step (by ring)
+
 end Chart
 #print axioms Chart.terms
 end ErdosWoods.Three.Simultaneous

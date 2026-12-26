@@ -116,5 +116,65 @@ theorem sharp {a : ℕ} (law : Law (2^a) D) (hd : D ≤ Refine.smallCharge) (ha 
   apply of_arithmetic law hd (pow_le_pow_right₀ (by norm_num) (by omega : 11620 ≤ a))
   rw [Nat.cast_pow,Nat.cast_ofNat]
 
+def RequiredAt (Q : ℕ) (J : ℝ) : Prop :=
+  ∀ M : ℤ, M ≠ 0 → v023688 M ≤ scale * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
+    ∀ y a, w077423 table Q J q y a → v023688 (y .goal .W) / J = 99999 / 100000 →
+      ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ q * M ∧ scale < p ∧ scale ≤ N ∧
+      N ^ 3 ≤ p ∧ ∀ y', (∀ v, w093809 q ((p : ℤ) ^ 2) (y v) (a v) (y' v)) → ∃ len,
+        Volume.Tuned p depth N e scale y' len ∧
+        w903476 table start len (fun v l => v023688 (y v l) / J) (1001/1000 * e) (111/500 * e)
+
+def LawAt (J₀ D : ℕ) : Prop := ∀ J : ℝ, J₀ ≤ J → RequiredAt D J
+
+theorem impossible_fine (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
+    (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len)
+    (rule : w903476 table start len (heightAt a q) (1001/1000*e) (111/500*e)) : False := by
+  obtain ⟨bound,small⟩ := tested hn hq hp hl avoid ht data
+  have hh := rule single (List.mem_singleton_self _)
+  change ((heightAt a q .goal .W*price+0)-gamma-1001/1000*e)*len source main ≤
+    (heightAt a q .goal .W*price*(len source combined+len source atGoal)+0)+111/500*e at hh
+  rw [weight_W a q hn,add_zero,add_zero] at hh
+  have lo : (99999:ℝ)/100000 ≤ 99999/100000 := le_rfl
+  have hi : (99999:ℝ)/100000 ≤ 1 := by norm_num
+  have pos := charge_pos_fine lo
+  have cost : 3*allowance ≤ 1/10000*e := by norm_num [allowance,e]
+  have contra : 2221/10000*e < 1/10000*e+111/500*e := calc
+    _ < (99999/100000)*price-gamma-1001/1000*e := pos
+    _ ≤ ((99999/100000)*price-gamma-1001/1000*e)*len source main :=
+      le_mul_of_one_le_right (by linarith only [pos,e_pos]) bound
+    _ ≤ (99999/100000)*price*(len source combined+len source atGoal)+111/500*e := hh
+    _ ≤ (99999/100000)*price*(1/10000*e) + 111/500*e :=
+      add_le_add_left (mul_le_mul_of_nonneg_left (small.trans cost) (charge_nonneg lo)) _
+    _ ≤ _ := add_le_add_left (mul_le_of_le_one_left
+      (by have := e_pos; positivity : 0 ≤ 1/10000*e) (charge_small hi).le) _
+  linarith only [contra,e_pos]
+
+private theorem no_data_at (law : LawAt J₀ D) (hd : D ≤ Refine.smallCharge)
+    (hn : 2 ≤ N) (high : floorHeight ≤ log N) (fit : J₀ ≤ log N) (a : Data N) : False := by
+  have nz := Blocks.cubic_pos hn
+  have pay : J₀ ≤ activeHeight a := by linarith only [fit,(room a hn).1,Nat.cast_nonneg (α:=ℝ) J₀]
+  obtain ⟨q,hq,away,small,choose⟩ := law (activeHeight a) pay (Blocks.cubic N)
+    (by exact_mod_cast nz.ne') (budget a hn)
+  obtain ⟨p,hp,L,cop,big,large,_,compare⟩ :=
+    choose _ _ (eligible hd a hn high hq.one_lt small away) (weight_W a q hn)
+  have pq : ¬p ∣ q := by
+    intro h
+    exact cop (dvd_mul_of_dvd_left (by exact_mod_cast h : (p:ℤ) ∣ q) _)
+  have avoid : ¬p ∣ Blocks.cubic N := by
+    intro h
+    exact cop (dvd_mul_of_dvd_right (by exact_mod_cast h : (p:ℤ) ∣ Blocks.cubic N) _)
+  obtain ⟨t,ht⟩ := has_inverse pq
+  obtain ⟨len,h,r⟩ := compare (sites a q t) (congruences a ht)
+  exact impossible_fine (a:=a) hn hq.one_lt big large avoid ht h r
+
+theorem sharpAt {a : ℕ} (law : LawAt (2^a) D) (hd : D ≤ Refine.smallCharge) (ha : 11622 ≤ a) :
+    Estimate ((2:ℝ)^a) := by
+  apply estimate_of_exclusion (Refine.large.trans
+    (pow_le_pow_right₀ (by norm_num) (by omega : 11620 ≤ a)))
+  intro n hn high d
+  have hfl : floorHeight ≤ ((2:ℝ)^a) := pow_le_pow_right₀ (by norm_num) (by omega : 11620 ≤ a)
+  have hfit : ((2^a : ℕ) : ℝ) ≤ ((2:ℝ)^a) := by rw [Nat.cast_pow, Nat.cast_ofNat]
+  exact no_data_at law hd hn (hfl.trans high) (hfit.trans high) d
+
 #print axioms sharp
 end ErdosWoods.Three.Window

@@ -22,7 +22,7 @@ variable [v080436] {A : v746865} (d : v622112 A)
 def rho (s : Sc) : ℝ≥0 := (64 * (accuracy s)⁻¹ ^ 2).toNNReal
 def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
 def boost (s : Sc) : ℝ := 16384 * (accuracy s)⁻¹ ^ 2
-def slender (s : Sc) : ℝ := accuracy s ^ 5 / 10^12
+def slender (s : Sc) : ℝ := accuracy s ^ 5 / (27 * 10^10)
 def depth (s : Sc) : ℝ := slender s * s.lam / 100
 def fund (s : Sc) : ℝ := 1000 * credit s
 

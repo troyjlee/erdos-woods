@@ -92,7 +92,7 @@ theorem payment {W : ℝ} (lo : 2 ≤ W) (hi : W ≤ width s) : 2000 * (4 * W) *
   have sJ := Real.log_le_log lp h.lJ
   have c : 64000 * Real.log s.J ≤ friction s := by
     calc
-      _ ≤ 10^105 * cycles s := by unfold cycles; linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
+      _ ≤ 2 * 10^76 * cycles s := by unfold cycles; linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
       _ ≤ _ := mul_le_mul_of_nonneg_left (le_self_pow₀ h.cycle_one (by decide)) (by norm_num)
   unfold fee
   linarith only [mul_le_mul_of_nonneg_left log wl.le, mul_le_mul_of_nonneg_left sJ wl.le,

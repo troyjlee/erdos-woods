@@ -48,6 +48,32 @@ theorem rest_bill (size : Bound p (8541*p) P) :
   rw [bill,Nat.mul_assoc]
   omega
 
+theorem first_bill_fine (hp : 1073741824 ≤ p)
+    (size : Bound (Count.Scaled.weight p) (Count.ScaledFine.limit p) P) :
+    CanClear p (24031602*p) P := by
+  intro i hi j hj
+  have a := size i (mem_support_iff.mp hi)
+  have b := le_natDegree_of_mem_supp j hj
+  have c := Nat.mul_le_mul_right i (show 56*p ≤ 55*Count.Scaled.weight p by
+    unfold Count.Scaled.weight; omega)
+  have d : 55*Count.ScaledFine.limit p ≤ 24031602*p := by
+    apply Nat.le_of_mul_le_mul_left _ (by decide : 0 < 426813)
+    unfold Count.ScaledFine.limit Count.Scaled.weight
+    have w := Nat.div_mul_le_self (56*p+54) 55
+    have t := Nat.div_mul_le_self (93750375000*p) 426813
+    linarith only [w, t, hp]
+  rw [Nat.mul_assoc 55] at c
+  unfold bill
+  omega
+
+theorem rest_bill_fine (size : Bound p (426815*p) P) :
+    CanClear p (23901640*p) P := by
+  intro i hi j hj
+  have a := size i (mem_support_iff.mp hi)
+  have b := le_natDegree_of_mem_supp j hj
+  rw [bill, Nat.mul_assoc]
+  omega
+
 def cleared (p n : ℕ) (f : K →+* R) (s y u : R) (P : K[X][Y]) :=
   ∑ i ∈ P.support, ∑ j ∈ (P.coeff i).support,
     f ((P.coeff i).coeff j) * y^j * u^i * s^(n - bill p i j)

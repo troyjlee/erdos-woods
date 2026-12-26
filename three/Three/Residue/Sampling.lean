@@ -70,7 +70,7 @@ theorem tier_fee {U : ℝ} (hu : 0 ≤ U) :
   have cp := h.friction_pos
   have large : 1000 ≤ spread s := by
     unfold spread
-    exact (show (1000:ℝ) ≤ 10^20 by norm_num).trans
+    exact (show (1000:ℝ) ≤ 3 * 10^15 by norm_num).trans
       (le_mul_of_one_le_right (by norm_num) (one_le_pow₀ h.cycle_one))
   calc
     _ ≤ (2*s.lam^3 / v594492 s^4) * (U * stageWidth s * friction s) :=

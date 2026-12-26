@@ -24,9 +24,9 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 
 theorem pays {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
     (scale_eq : s.base.N = 1/W)
-    (cost : (13*W+6)*230*capacity*V*5*205700^2 ≤ 205699*(z^9*79228162514264337593543950336)) :
+    (cost : (13*W+6)*230*capacity*V*5*197410^2 ≤ 197409*(z^9*79228162514264337593543950336)) :
     (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(e/5) := by
-  have h : (13*(W:ℝ)+6)*230*capacity*V*5*205700^2 ≤ 205699*((z:ℝ)^9*79228162514264337593543950336) := by
+  have h : (13*(W:ℝ)+6)*230*capacity*V*5*197410^2 ≤ 197409*((z:ℝ)^9*79228162514264337593543950336) := by
     exact_mod_cast cost
   have w : 0 < (W:ℝ) := Nat.cast_pos.mpr hw
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz

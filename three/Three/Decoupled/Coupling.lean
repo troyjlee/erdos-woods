@@ -1,4 +1,5 @@
 import Three.Decoupled.Lift
+import Mathlib.Analysis.Real.Pi.Bounds
 import P.M88351
 import P.M72146
 
@@ -63,35 +64,71 @@ private theorem gapTails_dec {C_gap ε_tail r : ℝ} {z : w560912 L}
     rw [mgf_gaussianReal hi, ← Real.exp_add, neg_neg, mul_neg, ← neg_mul, p, neg_sq] at t
     exact t.trans ((Real.exp_le_exp.mpr (by linarith only [sq])).trans hexp)
 
-private theorem roundedGap_dec {x w : w560912 L} {C_gap ε_tail r : ℝ}
-    (hg : GaussianGap w x) (hC : 0 ≤ C_gap) (hr : 0 < r)
+private theorem roundedGap_shift {x w : w560912 L} {C_gap ε_tail r δ : ℝ}
+    (hg : GaussianGap w x) (hC : 0 ≤ C_gap) (hr : 0 < r) (hδ : 0 < δ)
     (small : C_gap * dist w x ≤ r)
     (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_tail) (a : ℝ) :
-    rel (w.step a) (x.step (a - 2 * r)) ≤ ε_tail ∧
-      rel (x.step a) (w.step (a - 2 * r)) ≤ ε_tail := by
+    rel (w.step a) (x.step (a - r - δ)) ≤ ε_tail ∧
+      rel (x.step a) (w.step (a - r - δ)) ≤ ε_tail := by
   obtain ⟨z, hz, rfl⟩ := hg
   rw [dist_comm, w809199] at small
   obtain ⟨pos, neg⟩ := gapTails_dec hz hC hr small hexp
   constructor
-  · have up : (x ⊞₂ z).step a ≤ x.step (a - 2 * r) ⊔ z.step r := by
+  · have up : (x ⊞₂ z).step a ≤ x.step (a - r - δ) ⊔ z.step r := by
       rw [w823686]
-      refine iInf₂_le_of_le (a - r) (show a - r ∈ Iio a from sub_lt_self _ hr) ?_
+      refine iInf₂_le_of_le (a - δ) (show a - δ ∈ Iio a from sub_lt_self _ hδ) ?_
       refine iSup_le fun b => ?_
-      rcases le_total (a - 2 * r) b with t | t
+      rcases le_total (a - r - δ) b with t | t
       · exact inf_le_left.trans ((x.anti t).trans le_sup_left)
       · exact inf_le_right.trans ((z.anti (by linarith only [t])).trans le_sup_right)
     have h := w560912.w472769 (sup_le up le_sup_left)
-    have h₀ := w560912.w472769 (show (⊥ : L) ≤ x.step (a - 2 * r) ⊓ z.step r from bot_le)
+    have h₀ := w560912.w472769 (show (⊥ : L) ≤ x.step (a - r - δ) ⊓ z.step r from bot_le)
     rw [w694147.val_bot] at h₀
     unfold rel
-    linarith only [h, h₀, pos, w391512 ((x ⊞₂ z).step a) (x.step (a - 2 * r)),
-      w391512 (x.step (a - 2 * r)) (z.step r)]
-  · have le : x.step a ⊓ z.step (-r) ≤ x.step a ⊓ (x ⊞₂ z).step (a - 2 * r) :=
-      le_inf inf_le_left ((w570824 _ _ _ _).trans ((x ⊞₂ z).anti (by linarith only [hr])))
+    linarith only [h, h₀, pos, w391512 ((x ⊞₂ z).step a) (x.step (a - r - δ)),
+      w391512 (x.step (a - r - δ)) (z.step r)]
+  · have le : x.step a ⊓ z.step (-r) ≤ x.step a ⊓ (x ⊞₂ z).step (a - r - δ) :=
+      le_inf inf_le_left ((w570824 _ _ _ _).trans ((x ⊞₂ z).anti (by linarith only [hδ])))
     have h₁ := w560912.w472769 (le_top : x.step a ⊔ z.step (-r) ≤ (⊤ : L))
     unfold rel
     unfold v296260 at neg
     linarith only [w560912.w472769 le, h₁, neg, w391512 (x.step a) (z.step (-r))]
+
+theorem coupledStep_shift {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r δ : ℝ} (b : ℝ)
+    (hv : 0 < v) (hC : 0 ≤ C_gap) (hr : 0 < r) (hδ : 0 < δ)
+    (law : w.v008408 = gaussianReal 0 v)
+    (hg : GaussianGap w x) (hy : dist y x ≤ e) (small : C_gap * dist w x ≤ r)
+    (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_tail) :
+    v560712 (y.step b) (w.step b) ≤
+      2 * (e / δ) ^ 2 + 2 * ε_tail + 2 * (r + 2 * δ) / Real.sqrt (2 * Real.pi * v) := by
+  have density : ∀ a : ℝ, rel (w.step (a - (r + 2 * δ))) (w.step a) ≤
+      (r + 2 * δ) / Real.sqrt (2 * Real.pi * v) := by
+    intro a
+    have hnorm := w057476 L w v hv law
+    rw [rel, inf_eq_right.2 (w.anti (by linarith)), hnorm, hnorm, mul_comm _ (v : ℝ),
+      Real.sqrt_mul v.coe_nonneg]
+    have h := w628358 (Real.sqrt v) (a - (r + 2 * δ)) a (Real.sqrt_pos.2 (by exact_mod_cast hv))
+    rw [show a - (r + 2 * δ) - a = -(r + 2 * δ) by ring, abs_neg,
+      abs_of_pos (by positivity : 0 < r + 2 * δ)] at h
+    exact (le_abs_self _).trans h
+  have bad : ∀ (p q : w560912 L) (a : ℝ), dist p q ≤ e →
+      rel (p.step a) (q.step (a - δ)) ≤ (e / δ) ^ 2 := by
+    intro p q a h
+    rw [div_pow, le_div_iff₀ (by positivity)]
+    linarith only [w178012 p q a hδ, pow_le_pow_left₀ dist_nonneg h 2]
+  have forward := (w668624 (y.step b) (x.step (b - δ)) _).trans
+    (add_le_add (bad y x b hy) (roundedGap_shift hg hC hr hδ small hexp (b - δ)).2)
+  rw [show b - δ - r - δ = b - (r + 2 * δ) by ring] at forward
+  have left := (w668624 _ (w.step (b - (r + 2 * δ))) _).trans (add_le_add forward (density b))
+  have reverse := (w668624 _ (x.step (b + (r + 2 * δ) - r - δ)) _).trans
+    (add_le_add (roundedGap_shift hg hC hr hδ small hexp (b + (r + 2 * δ))).1
+      (bad x y _ (by rwa [dist_comm])))
+  rw [show b + (r + 2 * δ) - r - δ - δ = b by ring] at reverse
+  have right := (w668624 _ (w.step (b + (r + 2 * δ))) _).trans
+    (add_le_add (density (b + (r + 2 * δ))) reverse)
+  rw [add_sub_cancel_right] at right
+  rw [w189959, mul_div_assoc]
+  linarith only [left, right]
 
 theorem coupledStep_gen {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r : ℝ} (b : ℝ)
     (hv : 0 < v) (hC : 0 ≤ C_gap) (hr : 0 < r)
@@ -100,34 +137,8 @@ theorem coupledStep_gen {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r : �
     (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_tail) :
     v560712 (y.step b) (w.step b) ≤
       2 * (e / r) ^ 2 + 2 * ε_tail + 2 * (3 * r) / Real.sqrt (2 * Real.pi * v) := by
-  have density : ∀ a : ℝ, rel (w.step (a - 3 * r)) (w.step a) ≤
-      (3 * r) / Real.sqrt (2 * Real.pi * v) := by
-    intro a
-    have hnorm := w057476 L w v hv law
-    rw [rel, inf_eq_right.2 (w.anti (by linarith)), hnorm, hnorm, mul_comm _ (v : ℝ),
-      Real.sqrt_mul v.coe_nonneg]
-    have h := w628358 (Real.sqrt v) (a - 3 * r) a (Real.sqrt_pos.2 (by exact_mod_cast hv))
-    rw [show a - 3 * r - a = -(3 * r) by ring, abs_neg,
-      abs_of_pos (by positivity : 0 < 3 * r)] at h
-    exact (le_abs_self _).trans h
-  have bad : ∀ (p q : w560912 L) (a : ℝ), dist p q ≤ e →
-      rel (p.step a) (q.step (a - r)) ≤ (e / r) ^ 2 := by
-    intro p q a h
-    rw [div_pow, le_div_iff₀ (by positivity)]
-    linarith only [w178012 p q a hr, pow_le_pow_left₀ dist_nonneg h 2]
-  have forward := (w668624 (y.step b) (x.step (b - r)) _).trans
-    (add_le_add (bad y x b hy) (roundedGap_dec hg hC hr small hexp (b - r)).2)
-  rw [show b - r - 2 * r = b - 3 * r by ring] at forward
-  have left := (w668624 _ (w.step (b - 3 * r)) _).trans (add_le_add forward (density b))
-  have reverse := (w668624 _ (x.step (b + 3 * r - 2 * r)) _).trans
-    (add_le_add (roundedGap_dec hg hC hr small hexp (b + 3 * r)).1
-      (bad x y _ (by rwa [dist_comm])))
-  rw [show b + 3 * r - 2 * r - r = b by ring] at reverse
-  have right := (w668624 _ (w.step (b + 3 * r)) _).trans
-    (add_le_add (density (b + 3 * r)) reverse)
-  rw [add_sub_cancel_right] at right
-  rw [w189959, mul_div_assoc]
-  linarith only [left, right]
+  convert coupledStep_shift b hv hC hr hr law hg hy small hexp using 3
+  ring
 
 end GaussianCoupling
 
@@ -189,6 +200,30 @@ private theorem gram_lower {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι
   have hx : (1 / 2 : ℝ) ≤ G.wt (n := 2) dep s t x₀ := by exact_mod_cast hx₀
   nlinarith [mul_le_mul hx hx (by norm_num) (by linarith)]
 
+private theorem gram_lower_tight {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι] [DecidableEq ι]
+    {K : w444176 d 2} {dep : ι → ℕ} {τ : ι → ℝ≥0} (hs : w554842 K dep τ) {κ : ℝ} (hκ : 0 ≤ κ)
+    {s t : w036615 dep → ℝ≥0} (hone : ∃ β, 1 ≤ s β ∨ 1 ≤ t β) :
+    κ ≤ ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
+      v376252 (w536022 dep) 2 κ x y * G.wt dep s t y := by
+  have hnn : ∀ x y, 0 ≤ (G.wt (n := 2) dep s t x : ℝ) *
+      v376252 (w536022 dep) 2 κ x y * G.wt dep s t y := fun x y => by
+    have : 0 ≤ v376252 (w536022 dep) 2 κ x y := by unfold v376252; split_ifs <;> positivity
+    positivity
+  obtain ⟨β, hβ⟩ := hone
+  have hj := G.w838611 (fun l => (hs.w036579 l).2) β
+  obtain ⟨x₀, hx₀, hg⟩ : ∃ x₀ : w536022 dep × Fin 2, 1 ≤ G.wt (n := 2) dep s t x₀ ∧
+      κ ≤ v376252 (w536022 dep) 2 κ x₀ x₀ := by
+    have hg : ∀ b, κ ≤ v376252 (w536022 dep) 2 κ ((β, b), ⟨_, hj⟩) ((β, b), ⟨_, hj⟩) := fun b => by
+      simp [v376252]; nlinarith
+    rcases hβ with hβ | hβ
+    exacts [⟨((β, false), ⟨_, hj⟩), by simpa [G.wt] using hβ, hg _⟩,
+      ⟨((β, true), ⟨_, hj⟩), by simpa [G.wt] using hβ, hg _⟩]
+  have hdiag := (Finset.single_le_sum (fun y _ => hnn x₀ y) (Finset.mem_univ x₀)).trans
+    (Finset.single_le_sum (f := fun x => ∑ y, _)
+      (fun x _ => Finset.sum_nonneg fun y _ => hnn x y) (Finset.mem_univ x₀))
+  have hx : (1 : ℝ) ≤ G.wt (n := 2) dep s t x₀ := by exact_mod_cast hx₀
+  nlinarith [mul_le_mul hx hx zero_le_one (by linarith)]
+
 private theorem sup_dist_le {L : Type*} [Lattice L] [w919496 L] (a a' b b' : L) :
     w919496.v560712 (a ⊔ a') (b ⊔ b') ≤ w919496.v560712 a b + w919496.v560712 a' b' := by
   have right := w919496.w886451 a' b' b
@@ -219,9 +254,9 @@ private theorem inter_prime_budget {A : v746865} {d : v622112 A} {K : w444176 d 
 
 namespace PrimeLiftDec
 variable {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι] [DecidableEq ι]
-  {K : w444176 d 2} {dep : ι → ℕ} {τ : ι → ℝ≥0} {k_sym : ℕ}
+  {K : w444176 d 2} {dep : ι → ℕ} {τ : ι → ℝ≥0} {k_sym k_sym_fine : ℕ}
 
-theorem w122264.mono_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
+theorem w122264.mono_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidBase K)
     {T : A.M.Sub Unit} {U : w539527 A 2 (w536022 dep)} {ϱ ϱ' : ℝ} {c c' : ℕ}
     (hT : a.w122264 T U ϱ c) (hϱ : ϱ ≤ ϱ') (hc : c ≤ c') :
     a.w122264 T U ϱ' c' := by
@@ -232,7 +267,7 @@ theorem w122264.mono_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
     hmono K.level _ _ _ _ w377402 (mul_le_mul_of_nonneg_right hc' h.w837146)
       fun P _ hP => ⟨hP.1, fun E hE => (hP.2 E hE).trans hϱ⟩⟩
 
-theorem w122264.join_meet_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
+theorem w122264.join_meet_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidBase K)
     {T T' : A.M.Sub Unit} {U U' : w539527 A 2 (w536022 dep)} {ϱ ϱ' : ℝ} {c c' : ℕ}
     (hT : a.w122264 T U ϱ c) (hT' : a.w122264 T' U' ϱ' c') (hc : c + c' ≤ K.Q ^ 9) :
     a.w122264 (T ⊔ T') (fun P E => U P E ⊔ U' P E) (ϱ + ϱ' + 1 / (K.Q : ℝ) ^ 60) (c + c' + 1) ∧
@@ -276,7 +311,7 @@ theorem w122264.join_meet_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K
       w919496.w654087 (A.red P (T ⊓ T')) (A.red P T ⊓ A.red P T') (U P E ⊓ U' P E),
       hP.1.1.2 E hE, hP.1.2.2 E hE, hP.2]
 
-private theorem w122264.eval_aux_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
+private theorem w122264.eval_aux_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidBase K)
     {α : Type} (f : α → A.M.Sub Unit) (U : α → w539527 A 2 (w536022 dep))
     (ϱ : ℝ) (c : ℕ) (x : w689164 α)
     (hx : x.v783589 fun i => a.w122264 (f i) (U i) ϱ c)
@@ -298,7 +333,7 @@ private theorem w122264.eval_aux_dec {a : PrimeLiftDec K dep τ k_sym} (h : Vali
     · simp only [w756867]; push_cast; ring
     · simp only [w756867]; rw [add_mul]; omega
 
-theorem w122264.eval_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
+theorem w122264.eval_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidBase K)
     {α : Type} (f : α → A.M.Sub Unit) (U : α → w539527 A 2 (w536022 dep))
     (ϱ : ℝ) (c : ℕ) (x : w689164 α)
     (hx : x.v783589 fun i => a.w122264 (f i) (U i) ϱ c)
@@ -310,7 +345,7 @@ theorem w122264.eval_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K)
   have : (0 : ℝ) ≤ 1 / (K.Q : ℝ) ^ 60 := div_nonneg zero_le_one (h.w108856 60).le
   nlinarith
 
-theorem w122264.sym_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K) (hs : w554842 K dep τ)
+theorem w122264.sym_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidBase K) (hs : w554842 K dep τ)
     {T T' : A.M.Sub Unit} {U : w539527 A 2 (w536022 dep)} {ϱ ϱ' : ℝ} {c c' : ℕ}
     (hT : a.w122264 T U ϱ c) (hT' : a.w122264 T' U ϱ' c') (hc : c + c' ≤ K.Q ^ 9) :
     w919496.v560712 T T' ≤ 2 * (ϱ + ϱ' + 1 / (K.Q : ℝ) ^ 60) := by
@@ -345,14 +380,15 @@ theorem w122264.sym_dec {a : PrimeLiftDec K dep τ k_sym} (h : ValidBase K) (hs 
   change w919496.val (T ⊔ T') - w919496.val (T ⊓ T') ≤ _
   linarith [v₁.1, v₁.2, v₂.1, v₂.2]
 
-theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
+theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (N c : ℕ) (z : ι → ℤ)
-    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N) (hw : w092124 s t)
+    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N)
+    (hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y
       (N * (2 * K.rowRadius 33)) 90 c)
     (hl : |(l : ℝ) / N - b| ≤ δ) :
     a.w122264 (y.step l) (a.w696550 z s t b)
-      (1 / (K.Q : ℝ) ^ 22 + 5 / 6 * δ / K.w338779) (c + 2) := by
+      (1 / (K.Q : ℝ) ^ 22 + 2 / 5 * δ / K.w338779) (c + 2) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨-, -, -, -, -, -, -, -, -, -, w690640, w788802, -, w751008⟩ := w683092.w658903
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -417,16 +453,17 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
     hex.normal _ _ w062544
   set v : ℝ≥0 := (w225675 w ^ 2).toNNReal with w826706
   obtain ⟨hκ₁, hκ₂, -⟩ := h.w001460
-  have hσ_v : K.w338779 ^ 2 / 4 ≤ (v : ℝ) := by
+  have hσ_v : K.w338779 ^ 2 ≤ (v : ℝ) := by
     obtain ⟨κ₁, l₁, hz⟩ := hex.zeta
     have w156420 : w225675 w ^ 2 = ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
         v376252 (w536022 dep) 2 K.level.κ' x y * G.wt dep s t y := by
       rw [← w903466.w206583]
       exact hz.gram _ _ _ w062544
     rw [w826706, Real.coe_toNNReal _ (sq_nonneg _), w156420, ← h.w877700]
-    exact gram_lower hs (sq_nonneg _) hw
-  have w573381 : K.w014017 ^ 2 / 12 ≤ (v : ℝ) := by
-    have : K.w014017 ^ 2 / 3 ≤ K.w338779 ^ 2 := by rw [h.w877700]; linarith
+    exact gram_lower_tight hs (sq_nonneg _) htight.2
+  have w573381 : K.w014017 ^ 2 / 3 ≤ (v : ℝ) := by
+    have : K.w014017 ^ 2 / 3 ≤ K.w338779 ^ 2 := by
+      rw [h.w877700]; nlinarith [hκ₁, hκ₂, sq_nonneg K.w014017]
     linarith
   have w961853 : (0 : ℝ) < v := lt_of_lt_of_le (by positivity) w573381
   have w598398 : 0 < v := by exact_mod_cast w961853
@@ -435,9 +472,12 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
     exact Real.le_sqrt_of_sq_le (by nlinarith [Real.pi_gt_three])
   have w227713 : K.w014017 / 2 ≤ Real.sqrt (2 * Real.pi * v) := by
     rwa [mul_comm (2 * Real.pi), Real.sqrt_mul w961853.le]
-  have hsq_σ : 6 / 5 * K.w338779 ≤ Real.sqrt v * Real.sqrt (2 * Real.pi) := by
+  have hsq_σ : 5 / 2 * K.w338779 ≤ Real.sqrt v * Real.sqrt (2 * Real.pi) := by
     rw [← Real.sqrt_mul w961853.le]
-    exact Real.le_sqrt_of_sq_le (by nlinarith [Real.pi_gt_three])
+    refine Real.le_sqrt_of_sq_le ?_
+    have h1 : K.w338779 ^ 2 * (25 / 4 : ℝ) ≤ (v : ℝ) * (2 * Real.pi) :=
+      mul_le_mul hσ_v (by linarith [Real.pi_gt_d4]) (by norm_num) w961853.le
+    nlinarith
   have w424931 : y'.step ((l : ℝ) / N) = y.step l := by
     rw [w132041, w560912.w927538 (inv_ne_zero w128625.ne')]
     congr 1; push_cast; field_simp
@@ -445,7 +485,7 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
   have hR := w751008 A P y' w v e (K.w717789 22 / 6) ((l : ℝ) / N) w598398 hr hnorm w469865
   rw [w424931] at hR
   have hshift : w919496.v560712 (w.step ((l : ℝ) / N)) (w.step b) ≤
-      5 / 6 * δ / K.w338779 := by
+      2 / 5 * δ / K.w338779 := by
     refine (step_val_diff w _ _).trans ?_
     rw [w788802 _ w v w598398 hnorm, w788802 _ w v w598398 hnorm]
     refine (w690640 _ _ _ (Real.sqrt_pos.2 w961853)).trans ?_
@@ -513,35 +553,36 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
           2 * (K.w717789 22 / 6) / Real.sqrt (2 * Real.pi * v) ≤ _) fee
   exact (w919496.w654087 _ (w.step ((l : ℝ) / N)) _).trans (add_le_add direct hshift)
 
-theorem step_coarse (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
+theorem step_coarse (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (N c : ℕ) (z : ι → ℤ)
-    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N) (hw : w092124 s t)
+    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N)
+    (hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y
       (N * (2 * K.rowRadius 33)) 90 c)
     (hl : |(l : ℝ) / N - b| ≤ δ) :
     a.w122264 (y.step l) (a.w696550 z s t b)
       (1 / (K.Q : ℝ) ^ 22 + 2 * δ / K.w014017) (c + 2) := by
-  refine (a.step_coarse_sigma h hs N c z s t y l b δ hN hw hy hl).mono_dec h ?_ le_rfl
+  refine (a.step_coarse_sigma h hs N c z s t y l b δ hN hw htight hy hl).mono_dec h ?_ le_rfl
   have hδ : 0 ≤ δ := (abs_nonneg _).trans hl
   have hσL := h.w797536.1
-  have h1 : 5 / 6 * δ / K.w338779 ≤ 2 * δ / K.w014017 := by
+  have h1 : 2 / 5 * δ / K.w338779 ≤ 2 * δ / K.w014017 := by
     rw [div_le_div_iff₀ h.w604020 h.w355061]
     have hm : δ * (57 / 100 * K.w014017) ≤ δ * K.w338779 := mul_le_mul_of_nonneg_left hσL hδ
     have hnn : 0 ≤ δ * K.w014017 := mul_nonneg hδ h.w355061.le
     nlinarith
   linarith
 
-theorem step_fine (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
+theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16)
     (hcoup : CoupledFrame K)
     {C_gap e_small ε_step : ℝ}
     (z : ι → ℤ) (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ)
-    (hw : w092124 s t)
+    (hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) (G.wt dep s t) y e_small 90 1)
     (hC : 0 ≤ C_gap) (hε : 0 < ε_step)
-    (hsmall : C_gap * (32 * K.level.w199728) ≤ 13 / 120 * K.w014017 * ε_step)
-    (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 56)
-    (herr : 2 * (e_small / (13 / 120 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 28) :
+    (hsmall : C_gap * (16 * K.level.w199728) ≤ 71 / 100 * K.w014017 * ε_step)
+    (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 580)
+    (herr : 2 * (e_small / (71 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 25) :
     a.w122264 (y.step l) (a.w696550 z s t l) ε_step 3 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -584,36 +625,41 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym) (h : ValidBase K)
     hex.normal _ _ w062544
   set v : ℝ≥0 := (w225675 w ^ 2).toNNReal with w826706
   obtain ⟨hκ₁, hκ₂, -⟩ := h.w001460
-  have w573381 : K.w014017 ^ 2 / 12 ≤ (v : ℝ) := by
+  have w573381 : 3749 / 10000 * K.w014017 ^ 2 ≤ (v : ℝ) := by
     obtain ⟨κ₁, l₁, hz⟩ := hex.zeta
     have w156420 : w225675 w ^ 2 = ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
         v376252 (w536022 dep) 2 K.level.κ' x y * G.wt dep s t y := by
       rw [← w903466.w206583]; exact hz.gram _ _ _ w062544
     rw [w826706, Real.coe_toNNReal _ (sq_nonneg _), w156420]
-    linarith [gram_lower hs (K.level.w963999.trans hκ₂) hw]
+    linarith [gram_lower_tight hs (K.level.w963999.trans hκ₂) htight.2]
   have w961853 : (0 : ℝ) < v := lt_of_lt_of_le (by positivity) w573381
   have w598398 : 0 < v := by exact_mod_cast w961853
-  have hdens : 7 / 10 * K.w014017 ≤ Real.sqrt (2 * Real.pi * v) := by
-    exact Real.le_sqrt_of_sq_le (by nlinarith [Real.pi_gt_three])
-  set r : ℝ := 13 / 120 * K.w014017 * ε_step
+  have hdens : 1534 / 1000 * K.w014017 ≤ Real.sqrt (2 * Real.pi * v) := by
+    refine Real.le_sqrt_of_sq_le ?_
+    have h1 : (2 * (31415 / 10000 : ℝ)) * (3749 / 10000 * K.w014017 ^ 2) ≤ 2 * Real.pi * v :=
+      mul_le_mul (by linarith [Real.pi_gt_d4]) w573381 (by positivity) (by positivity)
+    nlinarith [sq_nonneg K.w014017]
+  set r : ℝ := 71 / 100 * K.w014017 * ε_step
+  set δ : ℝ := 71 / 10000 * K.w014017 * ε_step
   have hr : 0 < r := by dsimp only [r]; positivity
+  have hδ : 0 < δ := by dsimp only [δ]; positivity
   have gap : w560388.GaussianGap w (K.level.w515110 P E' (G.wt dep s t)) := by
     rw [← hunit]; exact hcoup P hP _ _ w062544
-  have hdist32 : dist w (K.level.w515110 P E' (G.wt dep s t)) ≤ 32 * K.level.w199728 := by
+  have hdist16 : dist w (K.level.w515110 P E' (G.wt dep s t)) ≤ 16 * K.level.w199728 := by
     calc dist w (K.level.w515110 P E' (G.wt dep s t))
-        ≤ K.level.w199728 * 32 :=
-          w752278.trans (mul_le_mul_of_nonneg_left (wt_sum16 h16 s t hw.1) h.w598881.1)
-      _ = 32 * K.level.w199728 := by ring
+        ≤ K.level.w199728 * 16 :=
+          w752278.trans (mul_le_mul_of_nonneg_left (wt_sum_tight h16 s t hw.1 htight.1) h.w598881.1)
+      _ = 16 * K.level.w199728 := by ring
   have small : C_gap * dist w (K.level.w515110 P E' (G.wt dep s t)) ≤ r :=
-    (mul_le_mul_of_nonneg_left hdist32 hC).trans hsmall
-  have hstep := coupledStep_gen (l : ℝ) w598398 hC hr hnorm gap hdy small hexp
+    (mul_le_mul_of_nonneg_left hdist16 hC).trans hsmall
+  have hstep := coupledStep_shift (l : ℝ) w598398 hC hr hδ hnorm gap hdy small hexp
   change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ _ at hstep
-  have hdens_term : 2 * (3 * r) / Real.sqrt (2 * Real.pi * v) ≤ 13 / 14 * ε_step := by
-    calc 2 * (3 * r) / Real.sqrt (2 * Real.pi * v)
-        ≤ 2 * (3 * r) / (7 / 10 * K.w014017) :=
+  have hdens_term : 2 * (r + 2 * δ) / Real.sqrt (2 * Real.pi * v) ≤ 3621 / 3835 * ε_step := by
+    calc 2 * (r + 2 * δ) / Real.sqrt (2 * Real.pi * v)
+        ≤ 2 * (r + 2 * δ) / (1534 / 1000 * K.w014017) :=
           div_le_div_of_nonneg_left (by positivity) (by positivity) hdens
-      _ = 13 / 14 * ε_step := by
-          dsimp only [r]
+      _ = 3621 / 3835 * ε_step := by
+          dsimp only [r, δ]
           have := hL.ne'
           field_simp
           ring

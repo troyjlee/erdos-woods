@@ -26,8 +26,8 @@ structure ValidBase {A : v746865} {d : v622112 A} {n : ℕ} (K : w444176 d n) : 
   w804391 : n ≤ K.Q
   w144903 : (K.Q : ℝ) ^ 60 ≤ K.J
   w212723 : (K.Q : ℝ) ^ 60 ≤ K.w014017
-  w001460 : K.w014017 ^ 2 / 3 ≤ K.level.κ ∧ K.level.κ ≤ K.level.κ' ∧
-    K.level.κ' ≤ 2 / 5 * K.w014017 ^ 2
+  w001460 : 3749 / 10000 * K.w014017 ^ 2 ≤ K.level.κ ∧ K.level.κ ≤ K.level.κ' ∧
+    K.level.κ' ≤ 3751 / 10000 * K.w014017 ^ 2
   w598881 : 0 ≤ K.level.w199728 ∧
     (K.level.w199728 * 704 ≤ K.w717789 33 ∨
       K.level.w199728 * 792 * 256 ≤ K.w717789 22 ∧ K.Q ≤ 2^960 ∧
@@ -160,6 +160,25 @@ theorem w797536 : 57 / 100 * K.w014017 ≤ K.w338779 ∧ K.w338779 ≤ 64 / 100 
   obtain ⟨h₁, h₂, h₃⟩ := h.w001460
   exact ⟨Real.le_sqrt_of_sq_le (by nlinarith), Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩⟩
 theorem w604020 : 0 < K.w338779 := lt_of_lt_of_le (by linarith [h.w355061]) h.w797536.1
+
+theorem cov_coarse : K.w014017 ^ 2 / 3 ≤ K.level.κ ∧ K.level.κ ≤ K.level.κ' ∧
+    K.level.κ' ≤ 2 / 5 * K.w014017 ^ 2 :=
+  ⟨by nlinarith [h.w001460.1, sq_nonneg K.w014017], h.w001460.2.1,
+   by nlinarith [h.w001460.2.2, sq_nonneg K.w014017]⟩
+
+theorem two_kappa_le : ((2 : ℕ) : ℝ) * K.level.κ ≤ 3751 / 5000 * K.w014017 ^ 2 := by
+  have := h.w001460.2.1.trans h.w001460.2.2
+  push_cast; linarith
+
+theorem L2_le_sigma2 : K.w014017 ^ 2 ≤ 667 / 250 * K.w338779 ^ 2 := by
+  rw [h.w877700]
+  nlinarith [h.w001460.1, h.w001460.2.1, sq_nonneg K.w014017]
+
+theorem L_le_sigma : K.w014017 ≤ 1633219 / 1000000 * K.w338779 := by
+  refine (sq_le_sq₀ h.w355061.le (by have := h.w604020; positivity)).1 ?_
+  rw [mul_pow, h.w877700]
+  have := h.w001460.1.trans h.w001460.2.1
+  nlinarith [sq_nonneg K.w014017]
 theorem w520487 : K.w544112 + K.level.w768481 ≤ K.w861225 := by
   have h1 := h.w169921.2.2.1
   have h2 := h.w402796 h.w705503.le (show 11 < 60 by norm_num)

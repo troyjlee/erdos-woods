@@ -30,16 +30,13 @@ theorem ample_room : 10^9 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 47 * cycles s ^ 22 * v594492 s ^ 50 := by
+    _ = 210681 * 10 ^ 39 * cycles s ^ 22 * v594492 s ^ 50 := by
       rw [slender, accuracy, pulse]
       field_simp
       ring
     _ ≤ v594492 s ^ 51 / 2 := by
-      have hz : 2 * 10 ^ 47 * cycles s ^ 22 ≤ v594492 s := by
-        refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 47 * cycles s ^ 22 ≤ 2 * 10 ^ 144 * cycles s ^ 72
-        have hz := h.cycle_one
-        gcongr <;> norm_num
+      have hz : 2 * 210681 * 10 ^ 39 * cycles s ^ 22 ≤ v594492 s :=
+        h.poly (by norm_num) (by decide)
       rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 50]
       convert mul_le_mul_of_nonneg_right hz (pow_nonneg p.le 50) using 1
       ring

@@ -1,4 +1,5 @@
 import Three.Decoupled.Frame
+import Three.Levels.Construction
 import Three.Levels.Initial
 import Three.Levels.Positive
 import Three.Levels.Negative
@@ -19,7 +20,7 @@ set_option maxHeartbeats 2000000
 open scoped NNReal BigOperators
 noncomputable section
 namespace ErdosWoods.Three.Decoupled
-open w357961 w357961.w075803 w357961.w075803.w700974 w903466
+open w357961 w357961.w075803 w903466
 open w403962 w403962.w816080 w403962.w982958 w403962.w466854
 
 variable {A : v746865} {d : v622112 A}
@@ -31,8 +32,8 @@ structure BudgetAt {n : ℕ} (S : w361980 d n) (b : ℕ) (J t h_lvl : ℝ) : Pro
   w768481 : S.w768481 = 11 * t
   w888671 : S.w888671 ≤ t ^ 2
   lam : (S.lam : ℝ) = (⌈t ^ b⌉₊ : ℕ)
-  w001460 : (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧
-    S.κ' ≤ 2 / 5 * (S.lam : ℝ) ^ 2
+  w001460 : 3749 / 10000 * (S.lam : ℝ) ^ 2 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧
+    S.κ' ≤ 3751 / 10000 * (S.lam : ℝ) ^ 2
   moment : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → w080701.w523772 (S.w515110 P E a)
@@ -52,28 +53,341 @@ structure BudgetAt {n : ℕ} (S : w361980 d n) (b : ℕ) (J t h_lvl : ℝ) : Pro
   w710886 : S.w710886 = J ^ 3
   η : S.η = J⁻¹ ^ 2
 
-theorem budgetAt_of_budget {n : ℕ} {S : w361980 d n} {b : ℕ} {J t : ℝ}
-    (h : Levels.Budget S b J t) : BudgetAt S b J t (1 / t) where
-  w300989 := h.w300989
-  w110781 := h.w110781
-  w475238 := h.w475238
-  w768481 := h.w768481
-  w888671 := h.w888671
-  lam := h.lam
-  w001460 := h.w001460
-  moment := h.moment
-  coupled := h.coupled
-  w199728 := h.w199728
-  w249695 := h.w249695
-  w854715 := h.w854715
-  w355152 := h.w355152
-  w192396 := ⟨h.w192396.1, h.w192396.2.trans_eq (by ring)⟩
-  w262189 := h.w262189
-  w954447 := h.w954447
-  sizes := h.sizes
-  w128037 := h.w128037
-  w710886 := h.w710886
-  η := h.η
+section LevelsRondo123
+open w357961.w075803.w700974 hiding v066965 w682037 w556548 w927159 w394330
+open w439130 w439130.E w439130.E.w790156
+open w439130.E.w790156.w178017
+open private w087914 w253142 from P.M28769
+open private w758436 from P.M33051
+
+theorem levelsRondo123 {Y_res J t h_lvl : ℝ}
+    (hc : d.w339979 2000)
+    (hs : Residue.SizesAt 123 J t)
+    (hr : Residue.ResultLevelReal d 51 172 Y_res J t)
+    (hlvl0 : 0 ≤ h_lvl)
+    (hY0 : 0 ≤ Y_res)
+    (hYJ : Y_res ≤ t ^ 51 * J)
+    (hY_lvl : 2 * t ^ 2 * (t ^ 51 * Y_res + 4000 * t ^ 112) ≤ h_lvl * (t ^ 102 * J))
+    (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J)
+    (card : 100 * (2 : ℝ) * 𝔖.card ≤ t ^ 3) :
+    ∃ S : w361980 d 2, BudgetAt S 51 J t h_lvl ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 := by
+  classical
+  have ht10000 : (10000 : ℝ) ≤ t := le_trans (by norm_num) hs.huge
+  have ht20 : (20 : ℝ) ≤ t := by linarith
+  have t0 : 0 ≤ t := hs.pos.le
+  have t1 : 1 ≤ t := hs.one
+  have tpos : 0 < t := hs.pos
+  have hJ20 : (20 : ℝ) ≤ J := by linarith [hs.tJ]
+  have hJpos : 0 < J := hs.Jpos
+  have hJ1 : 1 ≤ J := t1.trans hs.tJ
+  have tb : t ^ (2 * 51 + 18) ≤ J :=
+    (pow_le_pow_right₀ t1 (by decide : 2 * 51 + 18 ≤ 123)).trans hs.height
+  have range51 : t ^ 51 ≤ J :=
+    (pow_le_pow_right₀ t1 (by decide : 51 ≤ 123)).trans hs.height
+  have small : 3 * v066965 t < 1 - 1 / 2 := by
+    have : v066965 t ≤ (20 : ℝ)⁻¹ ^ 2 :=
+      pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) ht20) 2
+    linarith
+  obtain ⟨ζ, ζ', hζ, hζ'⟩ := selectTightReal d (n := 2) (b := 51) (C := 172) (θ := 1 / 2)
+    le_rfl (by norm_num) (by decide) (by linarith) small range51 (by linarith) hr
+  set Λ : Finset ℝ := w757148 (1 / 2) (v066965 t) (t ^ 51)
+  set w513643_val : ℝ := 2 * t ^ 2 * (t ^ 51 * Y_res + 2 * 2000 * (t ^ (51 + 5)) ^ 2)
+  set w302694_val : ℝ := 2 * t ^ 2 * (3 + 2 * t ^ (51 - 5))
+  set w721885_val : ℝ := √(2 * (2 : ℕ)) * v066965 t * (w682037 51 t : ℝ)
+  let w832852_fn (k : ℕ) (s : ℝ) : ℝ :=
+    v066965 t * ((2 : ℕ) * w927159 t Λ) +
+      2 * (2 : ℕ) * k * (2 + 2 * (2 : ℕ) + (2 : ℕ) * s) * (Λ.card + 1) ^ 2 *
+        (w682037 51 t : ℝ) ^ 2 / ⌈J ^ 10⌉₊
+  have hκ_b : 0 ≤ w927159 t Λ ∧ w927159 t Λ ≤ 2 * t ^ 2 * t ^ (2 * 51) :=
+    w798658 (by linarith) (w684300 hζ.w865349) hζ.mem hζ.card
+  have h_sim : ∀ (j : Fin 2) (z : ℝ), t ^ 2 ≤ z → z ≤ 2 * J →
+      ∃ (y : A.M.F) (B : Finset Nat.Primes),
+        A.w152852 y ∧ w904492.w327685 y ⌊t ^ (51 + 5)⌋₊ ∧
+        d.D y ≤ (1 + 100 / t) * ((j : ℕ) + 1) * w927159 t Λ * z + w513643_val ∧
+        (B.card : ℝ) ≤ 2 * t⁻¹ ^ 3 * w473136 J + 2 * J ^ 4 ∧
+        ∀ P ∈ w403962.w515762 J, P ∉ B → ∃ E,
+          w403962.w239044 ((P : ℕ) ^ 2) (fun _ : Unit => w080701.v339805 z 0) E (J⁻¹ ^ 4) ∧
+          dist (A.w420401 P y) (ζ P E (Pi.single ((), j) 1)) ≤ w302694_val := by
+    intro j z hz hz'
+    have hz0 : 0 ≤ z := (sq_nonneg t).trans hz
+    have hCz : (172 : ℝ) * t ≤ z := by
+      calc (172 : ℝ) * t ≤ t * t := mul_le_mul_of_nonneg_right (by linarith) t0
+        _ = t ^ 2 := (sq t).symm
+        _ ≤ z := hz
+    obtain ⟨y, w757149, err, ⟨fin, rnk⟩, sl⟩ :=
+      hζ.combine hc hY0 j hCz hz' (w080701.w355114 hJpos.le hz0 0)
+    have hcost : (1 + 100 / t) * ((j : ℕ) + 1) * w927159 t Λ * z + w513643_val ≤ J ^ 2 := by
+      have hj2 : ((j : ℕ) : ℝ) + 1 ≤ 2 := by exact_mod_cast Nat.succ_le_of_lt j.isLt
+      have h100 : 1 + 100 / t ≤ 2 := by linarith [(div_le_one tpos).2 (by linarith : (100 : ℝ) ≤ t)]
+      have p1 : (1 + 100 / t) * ((j : ℕ) + 1) * w927159 t Λ * z ≤ 16 * t ^ 104 * J := by
+        calc (1 + 100 / t) * ((j : ℕ) + 1) * w927159 t Λ * z
+            ≤ (2 * 2) * (2 * t ^ 2 * t ^ 102) * (2 * J) :=
+              mul_le_mul (mul_le_mul (mul_le_mul h100 hj2 (by positivity) (by norm_num))
+                hκ_b.2 hκ_b.1 (by positivity)) hz' hz0 (by positivity)
+          _ = 16 * t ^ 104 * J := by ring
+      have p2 : w513643_val ≤ 2 * t ^ 104 * J + 8000 * t ^ 114 := by
+        dsimp only [w513643_val]
+        calc 2 * t ^ 2 * (t ^ 51 * Y_res + 2 * 2000 * (t ^ (51 + 5)) ^ 2)
+            ≤ 2 * t ^ 2 * (t ^ 51 * (t ^ 51 * J) + 4000 * t ^ 112) := by
+              have : 2 * (2000 : ℝ) * (t ^ (51 + 5)) ^ 2 = 4000 * t ^ 112 := by ring
+              rw [this]; gcongr
+          _ = 2 * t ^ 104 * J + 8000 * t ^ 114 := by ring
+      have q1 : 36 * t ^ 104 ≤ J := by
+        calc 36 * t ^ 104 ≤ t * t ^ 104 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+          _ = t ^ 105 := (pow_succ' t 104).symm
+          _ ≤ J := (pow_le_pow_right₀ t1 (by decide : 105 ≤ 123)).trans hs.height
+      have q2 : 8000 * t ^ 114 ≤ J := by
+        calc 8000 * t ^ 114 ≤ t * t ^ 114 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+          _ = t ^ 115 := (pow_succ' t 114).symm
+          _ ≤ J := (pow_le_pow_right₀ t1 (by decide : 115 ≤ 123)).trans hs.height
+      nlinarith [mul_le_mul_of_nonneg_right q1 hJpos.le]
+    have hD := d.w285291 fin
+    have hsum : ∑ P ∈ w403962.w515762 J, err P * Real.log ((P : ℕ) : ℝ) ≤ J ^ 2 := by
+      have hsh := sl.height (w403962.w515762 J)
+      push_cast at hsh
+      dsimp only [w513643_val] at hcost
+      linarith
+    have hM2 := w851107 hJpos (w385207 (w403962.w515762 J) err sl.w354834 (ε := J⁻¹ ^ 2) hsum)
+    have hB1 : (((w403962.w515762 J).filter fun P : Nat.Primes => P.1 ∈ w757149).card : ℝ) ≤
+        w757149.card := by
+      have hsub : ((w403962.w515762 J).filter fun P : Nat.Primes => P.1 ∈ w757149).map
+          ⟨Subtype.val, Subtype.val_injective⟩ ⊆ w757149 := by
+        intro x hx; obtain ⟨P, hP, rfl⟩ := Finset.mem_map.1 hx; exact (Finset.mem_filter.1 hP).2
+      exact_mod_cast (Finset.card_map _).symm.trans_le (Finset.card_le_card hsub)
+    refine ⟨y, (w403962.w515762 J).filter fun P => P.1 ∈ w757149 ∨ J⁻¹ ^ 2 < err P,
+      fin, rnk, ?_, ?_, ?_⟩
+    · have h0 := sl.height ∅
+      rw [Finset.sum_empty, add_zero] at h0
+      exact h0
+    · have hsub : ((w403962.w515762 J).filter fun P => P.1 ∈ w757149 ∨ J⁻¹ ^ 2 < err P) ⊆
+          ((w403962.w515762 J).filter fun P : Nat.Primes => P.1 ∈ w757149) ∪
+            ((w403962.w515762 J).filter fun P => J⁻¹ ^ 2 < err P) := by
+        intro P hP
+        rw [Finset.mem_filter] at hP
+        rw [Finset.mem_union, Finset.mem_filter, Finset.mem_filter]
+        exact hP.2.elim (fun h => Or.inl ⟨hP.1, h⟩) (fun h => Or.inr ⟨hP.1, h⟩)
+      have hcard_u := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+      have hcard_r : (((w403962.w515762 J).filter fun P => P.1 ∈ w757149 ∨ J⁻¹ ^ 2 < err P).card : ℝ) ≤
+          (((w403962.w515762 J).filter fun P : Nat.Primes => P.1 ∈ w757149).card : ℝ) +
+            (((w403962.w515762 J).filter fun P => J⁻¹ ^ 2 < err P).card : ℝ) := by
+        exact_mod_cast hcard_u
+      linarith [sl.w057403]
+    · intro P hP w982678
+      have hnot : ¬ (P.1 ∈ w757149 ∨ J⁻¹ ^ 2 < err P) :=
+        fun h => w982678 (Finset.mem_filter.2 ⟨hP, h⟩)
+      push Not at hnot
+      have w903072 := Finset.mem_Icc.1 (Finset.mem_filter.1 (Finset.mem_subtype.1 hP)).1
+      have h1 : J ^ 10 ≤ ((P : ℕ) : ℝ) := Nat.ceil_le.1 w903072.1
+      have h2 : ((P : ℕ) : ℝ) ≤ 2 * J ^ 10 := (Nat.le_floor_iff (by positivity)).1 w903072.2
+      have : NeZero ((P : ℕ) ^ 2) := ⟨pow_ne_zero _ P.2.ne_zero⟩
+      obtain ⟨E, w904687, w655835⟩ := w651118 z ((P : ℕ) ^ 2)
+      have w441161 := (w655835 hz0).trans (w902308 hJ20 hs.logJ (by push_cast; linarith) hz h2)
+      refine ⟨E, by unfold w403962.w239044; exact ⟨w904687, w441161⟩, ?_⟩
+      exact (sl.red P h1 h2 hnot.1 E w904687 w441161).trans
+        (Levels.tail ht20 (by decide) tb (sl.w354834 P) hnot.2)
+  have w708215 : (361 : ℝ) ^ 2 ≤ J := by
+    have h4 : (20 : ℝ) ^ 4 ≤ t ^ 4 := pow_le_pow_left₀ (by norm_num) ht20 4
+    have ht4 : t ^ 4 ≤ J := (pow_le_pow_right₀ t1 (by decide : 4 ≤ 123)).trans hs.height
+    norm_num at h4 ⊢; linarith
+  have w240326 : t ^ 2 ≤ 2 * J := by
+    have : t ^ 2 ≤ J := (pow_le_pow_right₀ t1 (by decide : 2 ≤ 123)).trans hs.height
+    linarith
+  have F : ∀ (z : ℝ) (j : Fin 2), ∃ (y : A.M.F) (B : Finset Nat.Primes),
+      t ^ 2 ≤ z ∧ z ≤ 2 * J →
+        (A.w152852 y ∧ w904492.w327685 y ⌊t ^ (51 + 5)⌋₊ ∧
+        d.D y ≤ (1 + 100 / t) * ((j : ℕ) + 1) * w927159 t Λ * z + w513643_val ∧
+        (B.card : ℝ) ≤ 2 * t⁻¹ ^ 3 * w473136 J + 2 * J ^ 4 ∧
+        ∀ P ∈ w403962.w515762 J, P ∉ B → ∃ E,
+          w403962.w239044 ((P : ℕ) ^ 2) (fun _ : Unit => w080701.v339805 z 0) E (J⁻¹ ^ 4) ∧
+          dist (A.w420401 P y) (ζ P E (Pi.single ((), j) 1)) ≤ w302694_val) := by
+    intro z j
+    by_cases hz : t ^ 2 ≤ z ∧ z ≤ 2 * J
+    · obtain ⟨y, B, h⟩ := h_sim j z hz.1 hz.2
+      exact ⟨y, B, fun _ => h⟩
+    · obtain ⟨y, B, -⟩ := h_sim j (t ^ 2) le_rfl w240326
+      exact ⟨y, B, fun h => absurd h hz⟩
+  choose y B w310462 using F
+  set Ball : Finset Nat.Primes :=
+    𝔖.biUnion fun z => Finset.univ.biUnion fun j : Fin 2 => B z j
+  have w366019 : (Ball.card : ℝ) ≤ (w473136 J : ℝ) / 50 + J ^ 5 := by
+    set X : ℝ := 2 * t⁻¹ ^ 3 * w473136 J + 2 * J ^ 4 with hX
+    have h1 : Ball.card ≤ ∑ z ∈ 𝔖, ∑ j : Fin 2, (B z j).card :=
+      Finset.card_biUnion_le.trans (Finset.sum_le_sum fun z _ => Finset.card_biUnion_le)
+    have h2 : (((∑ z ∈ 𝔖, ∑ j : Fin 2, (B z j).card : ℕ)) : ℝ) ≤ ∑ z ∈ 𝔖, ∑ _j : Fin 2, X := by
+      push_cast
+      exact Finset.sum_le_sum fun z hz => Finset.sum_le_sum fun j _ => (w310462 z j (h𝔖 z hz)).2.2.2.1
+    have h3 : (∑ z ∈ 𝔖, ∑ _j : Fin 2, X) = (𝔖.card : ℝ) * 2 * X := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast; ring
+    have w000344 : t ^ 3 * t⁻¹ ^ 3 = 1 := by rw [← mul_pow, mul_inv_cancel₀ tpos.ne', one_pow]
+    have w099857 : 0 ≤ t⁻¹ ^ 3 := pow_nonneg (inv_nonneg.2 t0) 3
+    have e1 : (2 : ℝ) * 𝔖.card * t⁻¹ ^ 3 ≤ 1 / 100 := by
+      calc (2 : ℝ) * 𝔖.card * t⁻¹ ^ 3 ≤ (t ^ 3 / 100) * t⁻¹ ^ 3 :=
+            mul_le_mul_of_nonneg_right (by linarith) w099857
+        _ = (t ^ 3 * t⁻¹ ^ 3) / 100 := by ring
+        _ = 1 / 100 := by rw [w000344]
+    have ht3J : t ^ 3 ≤ J := (pow_le_pow_right₀ t1 (by decide : 3 ≤ 123)).trans hs.height
+    have w430291 : (2 : ℝ) * 𝔖.card ≤ J / 100 := by linarith
+    have e2 : (2 : ℝ) * 𝔖.card * (2 * J ^ 4) ≤ J / 100 * (2 * J ^ 4) :=
+      mul_le_mul_of_nonneg_right w430291 (by positivity)
+    have hP0 : (0 : ℝ) ≤ w473136 J := Nat.cast_nonneg _
+    have w694113 := mul_le_mul_of_nonneg_right e1 hP0
+    have w314734 : 0 ≤ J ^ 5 := by positivity
+    calc (Ball.card : ℝ) ≤ (𝔖.card : ℝ) * 2 * X := by
+          rw [← h3]; exact le_trans (by exact_mod_cast h1) h2
+      _ = 2 * ((2 : ℝ) * 𝔖.card * t⁻¹ ^ 3 * w473136 J) + (2 : ℝ) * 𝔖.card * (2 * J ^ 4) := by
+          rw [hX]; ring
+      _ ≤ (w473136 J : ℝ) / 50 + J ^ 5 := by nlinarith
+  obtain ⟨hcard, w054873⟩ := w403962.w017515 w403962.w071703 J w708215 Ball w366019
+  have hsub : ∀ P ∈ w403962.w515762 J \ Ball, P ∈ w403962.w515762 J :=
+    fun P hP => (Finset.mem_sdiff.1 hP).1
+  have hl : ((w682037 51 t : ℝ≥0) : ℝ) = ((w682037 51 t : ℕ) : ℝ) := NNReal.coe_natCast _
+  have w605702 : t ^ 51 ≤ ((w682037 51 t : ℕ) : ℝ) := Nat.le_ceil _
+  have hKW := Levels.covariance_sharp (b := 51) (by decide) ht10000
+  have hcounted : ∀ P ∈ w403962.w515762 J,
+      w216828 (ζ P) (w927159 t Λ) (w394330 t Λ) (w682037 51 t) ∧
+      w560388.v307400 (ζ' P) (w560388.w262536 (v066965 t) Λ) ∧
+      (∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod ((P : ℕ) ^ 2))
+        (a : σ × Fin 2 → ℝ≥0), w369767 (fun ω α => E α ω) →
+        dist (ζ' P E a) (ζ P E a) ≤ w721885_val * ∑ q, (a q : ℝ)) ∧
+      ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod ((P : ℕ) ^ 2))
+        a (β : σ → (ZMod ((P : ℕ) ^ 2))ˣ), w369767 (fun ω α => E α ω) →
+        ζ P (fun α ω => (β α : ZMod ((P : ℕ) ^ 2)) * E α ω) a = ζ P E a := by
+    intro P hP
+    obtain ⟨h1, h2⟩ := w758436 hJpos.le hP
+    obtain ⟨𝒥, w117811, -⟩ := hζ.w515110
+    have eq := (w117811 P h1 h2).2
+    have B' := hζ' P h1 h2
+    refine ⟨?_, B'.exact, fun E a hE => ?_, fun E a β hE => ?_⟩
+    · rw [eq]
+      exact w345776 (𝒥 P h1 h2) (w682037 51 t) (w684300 hζ.w865349) fun x hx =>
+        ⟨(hζ.mem x hx).1, (hζ.mem x hx).2.trans (by exact_mod_cast w790156.w894491)⟩
+    · refine (B'.w305471 E a hE).trans (le_of_eq ?_)
+      dsimp only [w721885_val]; push_cast; ring
+    · rw [eq]; exact (𝒥 P h1 h2).unit E _ β hE
+  have hacc1 : ∀ P ∈ w403962.w515762 J, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
+      (α γ : σ) (a : σ × Fin 2 → ℝ≥0) (k : ℕ), α ≠ γ →
+      w004246 (fun j => a (α, j)) (fun j => a (γ, j)) → 2 * k + 8 ≤ ⌈J ^ 10⌉₊ →
+      w151421 (ζ P) (w927159 t Λ) α γ a k (w832852_fn k (∑ q, (a q : ℝ))) := by
+    intro P hP σ _ _ α γ a k w713276 ha hk
+    have hη := w684300 hζ.w865349
+    obtain ⟨𝒥, w117811, -⟩ := hζ.w515110
+    have hl_mem : ∀ x ∈ Λ, 0 < x ∧ w080701.v579514 (v066965 t) x ≤ ((w682037 51 t : ℕ) : ℝ) :=
+      fun x hx => ⟨(hζ.mem x hx).1, (hζ.mem x hx).2.trans (by exact_mod_cast w790156.w894491)⟩
+    obtain ⟨hc_p, h1, h2⟩ := w087914 hJpos.le hP
+    obtain ⟨w226095, hζ_eq⟩ := w117811 P h1 h2
+    have w967363 : 2 * k + 8 ≤ (P : ℕ) := hk.trans hc_p
+    have key := w403962.w829716 w713276 a ha k (P : ℕ) (A.res P) (v066965 t) Λ (𝒥 P h1 h2)
+      ((w682037 51 t : ℕ) : ℝ) w226095 hη.1 hη.2 hl_mem w967363
+    rw [hζ_eq]
+    intro E N β χ s hE hN hβ hs_arg
+    refine le_trans ?_ (key E N β χ s hE hN hβ hs_arg)
+    have hpos_c : (0 : ℝ) < (⌈J ^ 10⌉₊ : ℝ) :=
+      (pow_pos hJpos 10).trans_le (Nat.le_ceil _)
+    have hnum : 0 ≤ 2 * ((2 : ℕ) : ℝ) * k * (2 + 2 * (2 : ℕ) + (2 : ℕ) * ∑ q, (a q : ℝ)) *
+        (Λ.card + 1) ^ 2 * ((w682037 51 t : ℕ) : ℝ) ^ 2 := by positivity
+    have w157548 := div_le_div_of_nonneg_left hnum hpos_c
+      (show (⌈J ^ 10⌉₊ : ℝ) ≤ ((P : ℕ) : ℝ) by exact_mod_cast hc_p)
+    dsimp only [w832852_fn]
+    exact sub_le_sub_left (add_le_add le_rfl w157548) _
+  have hacc2 : ∀ (k : ℕ) (s : ℝ), (k : ℝ) ≤ J → 0 ≤ s → s ≤ J →
+      0 ≤ w832852_fn k s ∧ w832852_fn k s ≤ (2 : ℕ) * ((w682037 51 t : ℕ) : ℝ) ^ 2 / (2 * t ^ 2) := by
+    intro k s hk hs0 hs_hi
+    have hη := w684300 hζ.w865349
+    have w400511 : t ^ 7 ≤ J := (pow_le_pow_right₀ t1 (by decide : 7 ≤ 123)).trans hs.height
+    have hL : 0 < t ^ 51 := by positivity
+    have hsq := w608784 (θ := 1 / 2) (by norm_num) (by norm_num) hη.1 hη.2 hL
+    have hP : J ^ 10 ≤ (⌈J ^ 10⌉₊ : ℝ) := Nat.le_ceil _
+    exact w253142 (2 : ℕ) k t J ((w682037 51 t : ℕ) : ℝ) (t ^ 51) (w927159 t Λ) Λ.card s
+      (⌈J ^ 10⌉₊ : ℝ) (Nat.cast_nonneg _) (by push_cast; linarith) ht20 hJ20 w400511 hL.le
+      w790156.w894491 hsq (Nat.cast_nonneg _) hζ.card (Nat.cast_nonneg _) hk hs0 hs_hi hP
+  refine ⟨{
+    w888671 := 2000
+    w872210 := hc
+    w473136 := w403962.w515762 J \ Ball
+    w475238 := ⌈J ^ 10⌉₊
+    w768481 := 11 * t
+    w535101 := fun P hP => ⟨(w054873 P (hsub P hP)).2.2.1,
+      (w054873 P (hsub P hP)).2.2.2.trans (by linarith [hs.logJ])⟩
+    lam := (w682037 51 t : ℝ≥0)
+    κ := w927159 t Λ
+    κ₁ := w394330 t Λ
+    κ' := w560388.w262536 (v066965 t) Λ
+    w963999 := le_trans (by positivity) hKW.1
+    w199728 := w721885_val
+    w515110 := ζ
+    w530544 := ζ'
+    w026591 := fun P hP => (hcounted P (hsub P hP)).1
+    w934632 := fun P hP => (hcounted P (hsub P hP)).2.2.2
+    isExact := fun P hP => (hcounted P (hsub P hP)).2.1
+    w716270 := fun P hP => (hcounted P (hsub P hP)).2.2.1
+    w249695 := w832852_fn
+    w305037 := fun P hP => hacc1 P (hsub P hP)
+    sizes := 𝔖
+    w261875 := fun z hz => le_trans (pow_nonneg t0 2) (h𝔖 z hz).1
+    w854715 := ⌊t ^ (51 + 5)⌋₊
+    w355152 := 100 / t
+    w192396 := w513643_val
+    w262189 := w302694_val
+    w954447 := J⁻¹ ^ 4
+    lift := y
+    lift_spec := by
+      intro z hz j
+      obtain ⟨h1, h2, h3, -, h5⟩ := w310462 z j (h𝔖 z hz)
+      refine ⟨h1, h2, h3, fun P hP => h5 P (hsub P hP) fun w982678 => (Finset.mem_sdiff.1 hP).2 ?_⟩
+      exact Finset.mem_biUnion.2 ⟨z, hz, Finset.mem_biUnion.2 ⟨j, Finset.mem_univ _, w982678⟩⟩
+    w128037 := ⌊J ^ (1 / 4 : ℝ)⌋₊
+    w710886 := J ^ 3
+    η := J⁻¹ ^ 2
+    w366885 := Nat.le_floor (by rw [Nat.cast_one]; exact Real.one_le_rpow hJ1 (by norm_num))
+    w890138 := pow_pos (inv_pos.2 hJpos) 2 }, ?_, rfl, rfl⟩
+  refine
+    { w300989 := hcard
+      w110781 := fun P hP => ⟨(w054873 P (hsub P hP)).1, (w054873 P (hsub P hP)).2.1⟩
+      w475238 := Nat.le_ceil _
+      w768481 := rfl
+      w888671 := by nlinarith
+      lam := by show ((w682037 51 t : ℝ≥0) : ℝ) = ((⌈t ^ 51⌉₊ : ℕ) : ℝ); rw [hl]
+      w001460 := by rw [hl]; exact hKW
+      moment := fun P hP _ _ _ E a he => by
+        obtain ⟨lo, hi⟩ := w758436 hJpos.le (hsub P hP)
+        obtain ⟨𝒥, f, -⟩ := hζ.w515110
+        change w080701.w523772 (ζ P E a)
+        rw [(f P lo hi).2]
+        exact fun k => (𝒥 P lo hi).moment E _ k he
+      coupled := fun P hP => by
+        obtain ⟨lo, hi⟩ := w758436 hJpos.le (hsub P hP)
+        exact (hζ' P lo hi).gap
+      w199728 := by
+        rw [hl]; dsimp only [w721885_val]; unfold v066965
+        exact ⟨by positivity, le_of_eq (by ring)⟩
+      w249695 := fun k s hk hs0 hs_hi => by rw [hl]; exact hacc2 k s hk hs0 hs_hi
+      w854715 := Nat.floor_le (pow_nonneg t0 _)
+      w355152 := rfl
+      w192396 := by
+        rw [hl]; dsimp only [w513643_val]
+        refine ⟨by positivity, ?_⟩
+        have heq112 : 2 * (2000 : ℝ) * (t ^ (51 + 5)) ^ 2 = 4000 * t ^ 112 := by ring
+        have hlam2 : t ^ 102 ≤ ((w682037 51 t : ℕ) : ℝ) ^ 2 := by
+          rw [show t ^ 102 = (t ^ 51) ^ 2 by ring]
+          exact pow_le_pow_left₀ (by positivity) w605702 2
+        rw [heq112]
+        exact hY_lvl.trans (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right hlam2 hJpos.le) hlvl0)
+      w262189 := by
+        rw [hl]; dsimp only [w302694_val]
+        refine w819754 t _ (51 - 5) ht20 (by decide) ?_
+        rw [← pow_add, show 5 + (51 - 5) = (51 : ℕ) by decide]
+        exact w605702
+      w954447 := ⟨by positivity, le_rfl⟩
+      sizes := h𝔖
+      w128037 := rfl
+      w710886 := rfl
+      η := rfl }
+
+end LevelsRondo123
+
+open w357961.w075803.w700974
 
 structure ParamsDec (S : w361980 d 2) (J t : ℝ) (Q : ℕ) (h_lvl : ℝ) : Prop where
   num : BudgetAt S 51 J t h_lvl
@@ -91,7 +405,7 @@ def SupplyDec (K : w444176 d 2) (e_small H_supply : ℝ) : Prop :=
     (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
     4 * Fintype.card σ ≤ 100 * K.Q ^ 11 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 22 →
     ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.rowRadius 11) 100 1 ∧
-      (∑ x, (a x : ℝ) ≤ 32 →
+      (∑ x, (a x : ℝ) ≤ 16 →
         K.w876224 Z a y e_small 100 1 ∧
         K.w876224 Z a y (K.rowRadius 33) 100 1 ∧
         d.D y ≤ K.w557612 z a + H_supply * K.w014017 ^ 2 * K.J)
@@ -608,7 +922,8 @@ private theorem nodeStep_dec {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ �
       have w143865 : (0 : ℝ) ≤ (2 : ℕ) := Nat.cast_nonneg _
       have : ((2 : ℕ) : ℝ) * (S.lam : ℝ) ^ 2 / (2 * t ^ 2) ≤ (2 : ℕ) * (S.lam : ℝ) ^ 2 / 800 := by
         gcongr; nlinarith
-      have : ((2 : ℕ) : ℝ) * S.κ ≤ (2 : ℕ) * (2 / 5 * (S.lam : ℝ) ^ 2) := by gcongr; linarith
+      have : ((2 : ℕ) : ℝ) * S.κ ≤ (2 : ℕ) * (2 / 5 * (S.lam : ℝ) ^ 2) := by
+        gcongr; nlinarith [sq_nonneg (S.lam : ℝ)]
       push_cast at *
       linarith [sq_nonneg (S.lam : ℝ)]
   · rw [show J ^ 5 = u ^ 100 by rw [w149917]; ring]
@@ -1140,7 +1455,9 @@ private theorem weighted_dec {σ : Type} [Fintype σ] [DecidableEq σ]
             have : ((x.2 : ℕ) : ℝ) + 1 ≤ 2 := by exact_mod_cast x.2.isLt
             linarith only [this, w579674]
           have hzx := h.num.sizes _ (hz x.1).1
-          exact mul_le_mul (mul_le_mul hj (h.num.w001460.2.1.trans h.num.w001460.2.2.2) S.w963999
+          have hκ25 : S.κ ≤ 2 / 5 * L ^ 2 :=
+            (h.num.w001460.2.1.trans h.num.w001460.2.2.2).trans (by nlinarith [sq_nonneg L])
+          exact mul_le_mul (mul_le_mul hj hκ25 S.w963999
             (by linarith)) hzx.2 ((sq_nonneg t).trans hzx.1) (by positivity)
       _ ≤ t ^ 3 * (t * (2 / 5 * L ^ 2) * (2 * J)) := by
           rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right ha (by positivity)
@@ -1219,7 +1536,7 @@ private theorem price_dec {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106
 
 theorem supplyDec {e_small H_supply : ℝ}
     (he : (S.lam : ℝ) * (130 / t ^ 3) ≤ e_small)
-    (hH : 6401 / t + 32 * h_lvl ≤ H_supply) :
+    (hH : 3201 / t + 16 * h_lvl ≤ H_supply) :
     SupplyDec (Levels.frame S J t Q) e_small H_supply := by
   intro σ _ _ Z z a hz hcard hsum
   set K := Levels.frame S J t Q
@@ -1255,7 +1572,8 @@ theorem supplyDec {e_small H_supply : ℝ}
   have hM : K.w557612 z a ≤ 2 * X * s := by
     have hz' : ∀ α, 0 ≤ z α ∧ z α ≤ 2 * J :=
       fun α => ⟨S.w261875 _ (hz α).1, (h.num.sizes _ (hz α).1).2⟩
-    have hκ : S.κ ≤ 2 / 5 * L ^ 2 := h.num.w001460.2.1.trans h.num.w001460.2.2.2
+    have hκ : S.κ ≤ 2 / 5 * L ^ 2 :=
+      (h.num.w001460.2.1.trans h.num.w001460.2.2.2).trans (by nlinarith [sq_nonneg L])
     calc _ ≤ 2 * J * (((2 : ℕ) : ℝ) * S.κ) * s := (w444176.w541863 K z a hz').2
       _ ≤ 2 * J * (2 * (2 / 5 * L ^ 2)) * s := by push_cast; gcongr
       _ = 8 / 5 * X * s := by unfold X; ring
@@ -1319,21 +1637,21 @@ theorem supplyDec {e_small H_supply : ℝ}
     exact (mul_le_mul_of_nonneg_left h130 hL).trans he
   refine ⟨row_of e_small herr_small,
     row 33 (h.price_dec (u := 1) le_rfl (by linarith) (by convert h.price_bound using 1; ring)), ?_⟩
-  have hM' : K.w557612 z a ≤ 64 * X := by
-    calc K.w557612 z a ≤ 2 * X * 32 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
-      _ = 64 * X := by ring
+  have hM' : K.w557612 z a ≤ 32 * X := by
+    calc K.w557612 z a ≤ 2 * X * 16 := hM.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
+      _ = 32 * X := by ring
   have hfine : (1 + 100 / t) * K.w557612 z a + (h_lvl * s + 1 / t) * X ≤
       K.w557612 z a + H_supply * X := by
-    have h1 : 100 / t * K.w557612 z a ≤ (6400 / t) * X := by
-      calc 100 / t * K.w557612 z a ≤ (100 / t) * (64 * X) :=
+    have h1 : 100 / t * K.w557612 z a ≤ (3200 / t) * X := by
+      calc 100 / t * K.w557612 z a ≤ (100 / t) * (32 * X) :=
             mul_le_mul_of_nonneg_left hM' (by have := h.ht.pos; positivity)
-        _ = (6400 / t) * X := by ring
-    have h2 : (h_lvl * s + 1 / t) * X ≤ (32 * h_lvl + 1 / t) * X :=
+        _ = (3200 / t) * X := by ring
+    have h2 : (h_lvl * s + 1 / t) * X ≤ (16 * h_lvl + 1 / t) * X :=
       mul_le_mul_of_nonneg_right
         (by nlinarith only [hsmall, h.hlvl.1]) hX
-    have h3 : (6401 / t + 32 * h_lvl) * X ≤ H_supply * X :=
+    have h3 : (3201 / t + 16 * h_lvl) * X ≤ H_supply * X :=
       mul_le_mul_of_nonneg_right hH hX
-    have eq3 : (6400 / t) * X + (32 * h_lvl + 1 / t) * X = (6401 / t + 32 * h_lvl) * X := by ring
+    have eq3 : (3200 / t) * X + (16 * h_lvl + 1 / t) * X = (3201 / t + 16 * h_lvl) * X := by ring
     rw [add_mul, one_mul]
     linarith
   exact hDy.trans (hfine.trans_eq (by unfold X; change _ = _ + H_supply * (S.lam : ℝ) ^ 2 * J; ring))

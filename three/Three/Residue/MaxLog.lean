@@ -36,6 +36,14 @@ theorem rondo {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
     {J t : ℝ} (h : Rondo J t) : ResultLevel d 51 172 J t :=
   weightedMaxLog d hc le_rfl (by decide) (by decide) (h.lower (by decide))
 
+theorem rondo123 {A : v746865} (d : v622112 A) (hc : d.w339979 2000)
+    {J t : ℝ} (h : SizesAt 123 J t)
+    (hmarg : 10^108 * (2 * Real.log J + 4)^58 * t ^ 123 ≤ J) :
+    ResultLevelReal d 51 172 (8 * 10^108 * (2 * Real.log J + 4)^60 * t ^ 171) J t := by
+  let _ := localScale t
+  exact fromWindows51Real d hc h hmarg
+    (fun _ w B good => ⟨w.first hc B good, w.extend hc B good⟩)
+
 /-- The 48th moment permits ⌈λ³/t⁴⌉ samples. The initial angular
 average uses a lower order chosen relative to the squared mesh. -/
 theorem quaver {A : v746865} (d : v622112 A) (hc : d.w339979 2000)

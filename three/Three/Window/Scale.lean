@@ -17,12 +17,12 @@ open w439130 w439130.w873140 w357961
 open Ambient Volume Volume.Two
 
 def a : ℝ := 124109/100000
-def W : ℕ := 23040000
+def W : ℕ := 22110000
 def apertures : ℝ × ℝ := (1/7,7/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
-def D : ℕ := 12636000
+def D : ℕ := 12126000
 def F : ℝ := factor 60 D
 def m : ℕ := size 60 D
 

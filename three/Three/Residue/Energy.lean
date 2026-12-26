@@ -48,16 +48,15 @@ private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) 
     _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 21 ≤ t^22) (w568345 : 10 ^ 6 ≤ l)
-    (w446294 : l^2 * t^22 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 19) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (w568345 : 10 ^ 6 ≤ l)
+    (w446294 : 108 * l^2 * t^21 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 19) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have w702372 : 0 ≤ l := by linarith
   calc
     _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 19) * (3 * l * t ^ 2)) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hH (by norm_num))
         (mul_le_mul hk hR w669257 (w450000.trans hk)) (mul_nonneg w450000 w669257) (by positivity)
-    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 21)) := by ring
-    _ ≤ J ^ 10 * (l ^ 2 * t^22) := by gcongr
+    _ = J ^ 10 * (108 * l ^ 2 * t ^ 21) := by ring
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
@@ -178,10 +177,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have ht := hs.pos
   have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
     w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
-  have h108 : 108 * v594492 s^21 ≤ v594492 s^22 := by
-    refine (mul_le_mul_of_nonneg_right (by linarith only [hs.big] : 108 ≤ v594492 s) (pow_nonneg ht.le _)).trans ?_
-    rw [←pow_succ']
-  have hX := w216896 h108 w568345 hs.parent hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
+  have hX := w216896 w568345 hs.parent hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
     energy_fee ho C0 hC t1 w954714 (Nat.cast_nonneg _) hko (Nat.cast_nonneg _) w870891 w764872

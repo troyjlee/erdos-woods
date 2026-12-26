@@ -47,6 +47,9 @@ abbrev Compact := SizesAt 971
 abbrev ResultLevel {A : v746865} (d : v622112 A) (b C : ℕ) (J t : ℝ) : Prop :=
   w181769.TightResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
 
+abbrev ResultLevelReal {A : v746865} (d : v622112 A) (b C : ℕ) (Y_res J t : ℝ) : Prop :=
+  w181769.TightResiduesReal d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C Y_res J t
+
 abbrev ResultAt {A : v746865} (d : v622112 A) := ResultLevel d 190
 
 abbrev Result {A : v746865} (d : v622112 A) := ResultAt d 1141

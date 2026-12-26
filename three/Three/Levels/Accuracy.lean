@@ -153,4 +153,62 @@ theorem covariance : Covariance := by
     linarith [hX.2]
   exact ⟨one, hX.1, three, four⟩
 
+theorem covariance_sharp {b : ℕ} {t : ℝ} (hb : 2 ≤ b) (ht : 10000 ≤ t) :
+    let Λ := w757148 (1 / 2) (v066965 t) (t ^ b)
+    3749 / 10000 * ((w682037 b t : ℕ) : ℝ) ^ 2 ≤ w927159 t Λ ∧
+      w927159 t Λ ≤ w560388.w262536 (v066965 t) Λ ∧
+      w560388.w262536 (v066965 t) Λ ≤ (1 + 3 / t ^ 2) * w927159 t Λ ∧
+      w560388.w262536 (v066965 t) Λ ≤ 3751 / 10000 * ((w682037 b t : ℕ) : ℝ) ^ 2 := by
+  intro Λ
+  have tpos : 0 < t := by linarith
+  have hη : v066965 t = (t ^ 2)⁻¹ := by show t⁻¹ ^ 2 = _; rw [inv_pow]
+  have hη0 : 0 < v066965 t := by rw [hη]; positivity
+  have ht2 : (100000000 : ℝ) ≤ t ^ 2 := by nlinarith
+  have hη_hi : v066965 t ≤ 1 / 100000000 := by
+    have : v066965 t * t ^ 2 = 1 := by rw [hη]; field_simp
+    nlinarith [mul_le_mul_of_nonneg_left ht2 hη0.le]
+  have hη4 : v066965 t < 1 / 4 := by linarith
+  have hLb : (100000000 : ℝ) ≤ t ^ b :=
+    ht2.trans (pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ t) hb)
+  have hLpos : 0 < t ^ b := by linarith
+  have hs := w608784 (θ := 1 / 2) (η := v066965 t) (L := t ^ b) (by norm_num) (by norm_num)
+    hη0 hη4 hLpos
+  have hmem := w193655 (θ := 1 / 2) (η := v066965 t) (L := t ^ b) (by norm_num) (by norm_num)
+    hη0 hη4 hLpos
+  have hΛ : ∀ l ∈ Λ, 0 < l := fun l hl => by have := (hmem l hl).1; linarith
+  have hX := w560388.w480668.w365669 hη0 hη4 hΛ
+  have hk : w927159 t Λ = ∑ l ∈ Λ,
+      w080701.lo (v066965 t) l ^ 2 * w080701.v489123 (v066965 t) := rfl
+  rw [← hk] at hs
+  have hL_le : t ^ b ≤ ((w682037 b t : ℕ) : ℝ) := w790156.w894491
+  have hlam_lt : ((w682037 b t : ℕ) : ℝ) < t ^ b + 1 := Nat.ceil_lt_add_one hLpos.le
+  set L := t ^ b
+  set K := w927159 t Λ
+  set X := w560388.w262536 (v066965 t) Λ
+  set η := v066965 t
+  set lam := ((w682037 b t : ℕ) : ℝ)
+  rw [abs_le] at hs
+  obtain ⟨hs₁, hs₂⟩ := hs
+  have hηL : η * L ^ 2 ≤ L ^ 2 / 100000000 := by nlinarith [sq_nonneg L]
+  have hK_lo : (3 / 8 - 3 / 100000000) * L ^ 2 ≤ K := by nlinarith
+  have hK_hi : K ≤ (3 / 8 + 3 / 100000000) * L ^ 2 := by nlinarith
+  have hlam0 : 0 ≤ lam := by positivity
+  have hlam_sq : lam ^ 2 ≤ (L + 1) ^ 2 := by nlinarith
+  have hL1 : (L + 1) ^ 2 ≤ (1 + 3 / 100000000) * L ^ 2 := by
+    nlinarith [mul_le_mul_of_nonneg_right hLb hLpos.le]
+  have one : 3749 / 10000 * lam ^ 2 ≤ K := by nlinarith
+  have hK0 : 0 ≤ K := le_trans (by positivity) one
+  have h1η : (1 + η) ^ 2 ≤ 1 + 3 * η := by nlinarith
+  have three : X ≤ (1 + 3 / t ^ 2) * K := by
+    have e : 3 / t ^ 2 = 3 * η := by show 3 / t ^ 2 = 3 * η; rw [hη, div_eq_mul_inv]
+    rw [e]
+    exact hX.2.trans (mul_le_mul_of_nonneg_right h1η hK0)
+  have four : X ≤ 3751 / 10000 * lam ^ 2 := by
+    have h1η_num : (1 + η) ^ 2 ≤ 1 + 3 / 100000000 := by nlinarith
+    have hc : L ^ 2 ≤ lam ^ 2 := by rw [sq, sq]; exact mul_le_mul hL_le hL_le hLpos.le hlam0
+    have hX_L : X ≤ (1 + 3 / 100000000) * ((3 / 8 + 3 / 100000000) * L ^ 2) :=
+      hX.2.trans (mul_le_mul h1η_num hK_hi hK0 (by norm_num))
+    nlinarith
+  exact ⟨one, hX.1, three, four⟩
+
 end ErdosWoods.Three.Levels

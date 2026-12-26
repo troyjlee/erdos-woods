@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (2197/500*e) : Expr).map (Volume.refund e) =
-      w213154 (.node first) ws Finset.univ (2197/500*e) := by
+    (w213154 (.node first) ws Finset.univ (41881/10000*e) : Expr).map (Volume.refund e) =
+      w213154 (.node first) ws Finset.univ (41881/10000*e) := by
   induction ws with
   | nil => rfl
   | cons v ws ih =>
@@ -40,7 +40,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=2197/500*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=41881/10000*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -54,7 +54,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (2197/500*e)).map (Volume.refund e)
+    (((w213154 (.node first) others Finset.univ (41881/10000*e)).map (Volume.refund e)
       ⊓ atOrigin) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩
@@ -75,8 +75,8 @@ theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
 
 open MvPolynomial ErdosWoods.Three.Witt
 
-theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
-    (hp : 32768 ≤ p) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) :
+theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1125899906842624 ≤ L)
+    (hp : 1073741824 ≤ p) (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) :
     LowerTest p L (filters p a) (cost (Closed p) (prices p)) (atPoint (goal p a q t)) := by
   obtain ⟨s,m,b⟩ := Grouped.valid a.row
   have pos : ∀ i, 1 ≤ weight a.row i := fun i => s.ge.trans (m.monotone (Fin.zero_le i))
@@ -93,18 +93,18 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L)
     rw [at_low,at_low]
     exact ratio a q t
   have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)
-  obtain ⟨A,w⟩ := Chart.witness hp pos b (plain p (Closed p)) localOrders
+  obtain ⟨A,w⟩ := Chart.witness_fine hp pos b (plain p (Closed p)) localOrders
     (weights p (Closed p)) (cost_const _) (cost_const _) nz val (Threshold.outside (Closed p) hn avoid)
   exact lower w (revalue w.weighted) big (by omega) (standard_cost p (Closed p))
 
 theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len) :
     1 ≤ len source main ∧ len source combined + len source atGoal ≤ 3*allowance := by
-  have big : 1099511627776 ≤ L := by
+  have big : 1125899906842624 ≤ L := by
     apply le_trans _ hl
-    exact_mod_cast (show 1099511627776 ≤ scale by decide +kernel)
+    exact_mod_cast (show 1125899906842624 ≤ scale by decide +kernel)
   have pl : 0 < L := by linarith only [big]
-  have pp : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
+  have pp : 1073741824 ≤ p := le_trans (by decide +kernel : 1073741824 ≤ scale) hp.le
   have grid := upper_each data pl (grid_upper a hn hq hp (by positivity) avoid ht)
   have last := upper_goal data
   refine ⟨lower_rule data pl (lower_at a hn big pp avoid ht),?_⟩

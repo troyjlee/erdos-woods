@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 
 def cutoff (s : Sc) := s.w637976 2 10
 /-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
-def pulse (s : Sc) := 100 * cycles s
+def pulse (s : Sc) := 17 * cycles s
 def accuracy [v080436] (s : Sc) := (10 * cycles s ^ 2 * v594492 s ^ 5)⁻¹
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
@@ -58,8 +58,8 @@ theorem base :
       _ ≤ s.J ^ 10 * (s.J ^ 10) ^ 5 * s.J ^ 20 := by gcongr
       _ = s.J ^ 80 := by ring
 
-theorem pulse_big : (10:ℝ)^7 ≤ pulse s := by
-  have a := Real.log_le_log (pow_pos h.pos 124) h.size.height
+theorem pulse_big : 4 * (10:ℝ)^6 ≤ pulse s := by
+  have a := Real.log_le_log (pow_pos h.pos 123) h.size.height
   rw [Real.log_pow,Nat.cast_ofNat] at a
   unfold pulse cycles
   linarith only [a,h.size.large]
@@ -69,7 +69,7 @@ theorem pulse_pos : 0 < pulse s := lt_of_lt_of_le (by norm_num) h.pulse_big
 theorem pulse_le : pulse s ≤ v594492 s := by
   have q := h.cycle_one
   refine le_trans ?_ h.size.window
-  change 100 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
+  change 17 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
   exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
 
 theorem pulse_log : Real.log s.J ≤ pulse s := by
@@ -77,7 +77,8 @@ theorem pulse_log : Real.log s.J ≤ pulse s := by
   linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
 
 theorem pulse_scale : 40 * Real.log s.lam ≤ pulse s := by
-  have hJ := Real.log_le_log h.positive h.lJ
+  have hJ := Real.log_le_log (pow_pos h.positive 2) (h.power (show 2 ≤ 2 by decide))
+  rw [Real.log_pow, Nat.cast_ofNat] at hJ
   unfold pulse cycles
   linarith only [hJ,Real.log_nonneg (h.one.trans h.size.tJ)]
 
@@ -114,11 +115,11 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
   have hl := h.positive
   have hz := h.cycle_one
   rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^142)*cycles s^(j+69) ≤ v594492 s :=
+  have b : (32*10^108)*cycles s^(j+58) ≤ v594492 s :=
     h.poly (by norm_num) (by omega)
   unfold reserve narrow
   calc
-    _ = ((32*10^142)*cycles s^(j+69)) * (s.lam ^ 3 * v594492 s ^ 18) := by rw [pow_add]; ring
+    _ = ((32*10^108)*cycles s^(j+58)) * (s.lam ^ 3 * v594492 s ^ 18) := by rw [pow_add]; ring
     _ ≤ v594492 s * ((v594492 s ^ n)^3 * v594492 s ^ 18) := by gcongr
     _ = _ := by ring
 

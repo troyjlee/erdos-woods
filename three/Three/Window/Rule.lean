@@ -21,7 +21,7 @@ open Threshold (Below Above allowance)
 
 def source : Expr := .atom (.t .goal Finset.univ (201/100*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (2197/500*e)
+def each : Expr := w213154 (.node first) others Finset.univ (41881/10000*e)
 
 def atGoal : Expr := .atom (.t .goal flagSet (151/50*e))
 
@@ -75,7 +75,7 @@ theorem main_small : w756867 main ≤ scale := by
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (2197/500*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (41881/10000*e)))
     (flag : P (.t .orig flagSet (price+151/50*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _
@@ -141,7 +141,7 @@ theorem start_ok : w522312 table start e := by
   change 2*e ≤ 201/100*e ∧ 201/100*e ≤ scale ∧ 2*e ≤ 151/50*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 2197/500*e;linarith only [e_pos]
+  · intro j;change 2*e ≤ 41881/10000*e;linarith only [e_pos]
   · change 2*e ≤ price+151/50*e;linarith only [price_pos,e_pos]
   trivial
 

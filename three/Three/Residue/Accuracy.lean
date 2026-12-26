@@ -35,7 +35,7 @@ theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width
     refine (pow_le_pow_right₀ h.spread_one (by decide : 48 ≤ 6*8)).trans ?_
     rw [pow_mul]
     refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 8
-    rw [spread,mul_pow,←pow_mul,←pow_mul]
+    rw [spread,mul_pow,←pow_mul]
     exact h.poly (by norm_num) (by decide)
   have g : 3 * 3000^24 * 1000^48 * v594492 s ^ 1161 ≤ s.lam^23 := by
     apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 23)

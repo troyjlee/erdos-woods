@@ -36,7 +36,7 @@ theorem geometry : Geometry s F m R := by
   exact pays (W:=7) (V:=Volume.factor 60 D) (by decide)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^296524) :=
+theorem estimate : Threshold.Estimate ((2:ℝ)^279926) :=
   ErdosWoods.Three.Decoupled.estimate_dec
 
 #print axioms estimate

@@ -55,10 +55,8 @@ theorem Window.reserve_taper (h : Window s) {D : ℝ}
   linarith only [mul_le_mul_of_nonneg_left ha (NNReal.coe_nonneg M),hMa,ha]
 
 theorem Window.pulse_half (h : Window s) : 2 * pulse s ≤ v594492 s := by
-  have q := h.cycle_one
-  refine le_trans ?_ h.size.window
-  change 2 * (100 * cycles s) ≤ 2 * 10^144 * cycles s ^ 72
-  rw [←mul_assoc]
-  exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
+  convert h.poly (a := 34) (j := 1) (by norm_num) (by decide) using 1
+  unfold pulse
+  ring
 
 end ErdosWoods.Three.Residue

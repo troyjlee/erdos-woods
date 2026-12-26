@@ -52,9 +52,9 @@ private theorem le_unit (i : Axis) :
     unit i*100001 ≤ scaled i*394811 := by
   cases i <;> simp only [unit,scaled] <;> norm_num
 
-theorem revalue {p : ℕ} {K : Type} [Field K] {P : RingAt K}
-    (h : (cost K (tau p)).le (480673*p*100001) P) :
-    (cost K (prices p)).le (480673*p*394811) P := by
+theorem revalue {p B : ℕ} {K : Type} [Field K] {P : RingAt K}
+    (h : (cost K (tau p)).le (B*p*100001) P) :
+    (cost K (prices p)).le (B*p*394811) P := by
   intro d hd
   apply Nat.le_of_mul_le_mul_right _ (by decide : 0 < 100001)
   refine le_trans ?_ ((Nat.mul_le_mul_right 394811 (h d hd)).trans_eq (Nat.mul_right_comm _ _ _))
