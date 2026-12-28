@@ -16,10 +16,10 @@ open Real
 variable {L r d : ℝ} {p j n : ℕ}
 
 def e : ℝ := 1/951000
-def price : ℝ := 999999/296184710 - 2101/100*e
-def gamma : ℝ := 96126358 * (100001/38500000) / 296184710 + 3*e
+def price : ℝ := 999999/289152829 - 2101/100*e
+def gamma : ℝ := 96126358 * (100001/38500000) / 289152829 + 3*e
 def allowance : ℝ := 1/(2:ℝ)^228
-def power (L : ℝ) := ⌊L/296184710⌋₊
+def power (L : ℝ) := ⌊L/289152829⌋₊
 
 theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
 
@@ -70,23 +70,23 @@ theorem scale_ok (h : (2:ℝ)^228 ≤ L) : 1152921504606846976 ≤ L := by
     _ = (2:ℝ)^60 := by norm_num
     _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 60 ≤ 228)
 
-theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/296184710 :=
+theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/289152829 :=
   Nat.floor_le (by linarith only [big])
 
 theorem available (big : 1152921504606846976 ≤ L) :
     (16*e)*L + (0*e)*L + (price+5*e)*L < 999999 * (power L:ℝ) := by
-  have t := Nat.lt_floor_add_one (L/296184710)
+  have t := Nat.lt_floor_add_one (L/289152829)
   unfold power price e
   linarith only [t,big]
 
 theorem degree_room (big : 1152921504606846976 ≤ L) :
-    296183775 * (power L:ℝ) + (3*e)*L < L := by
+    289151916 * (power L:ℝ) + (3*e)*L < L := by
   unfold e
   linarith only [power_le big,big]
 
 theorem ordinary (big : 1152921504606846976 ≤ L) (pp : 0 < p)
     (tiny : (n:ℝ) < (3*e)*L*p) :
-    ((power L * (296183775*p) + n : ℕ):ℝ) < L*p := by
+    ((power L * (289151916*p) + n : ℕ):ℝ) < L*p := by
   have u := mul_lt_mul_of_pos_right (degree_room big) (by exact_mod_cast pp : (0:ℝ) < p)
   push_cast
   linarith only [tiny,u]

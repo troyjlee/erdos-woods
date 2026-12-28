@@ -14,11 +14,11 @@ variable {R : Type*} [CommRing R] {a b c d i j n k p : ℕ} {x y : R}
 namespace Pieces
 variable {E : Tests R} {s T B F : R} {g m : ℕ}
 
-private theorem large (hs : E.deg.le 6 s) (ht : E.deg.le p T)
-    (budget : Pieces E ((b+6*j)*p) (g*p) (s^(j*p)*F)) (good : Pieces E (7*p) p B)
+private theorem large (hs : E.deg.le 10 s) (ht : E.deg.le p T)
+    (budget : Pieces E ((b+10*j)*p) (g*p) (s^(j*p)*F)) (good : Pieces E (11*p) p B)
     (lo : j ≤ i) (up : i ≤ m) :
-    Pieces E ((b+7*m)*p) (g*p) (F*((s^p*T)^i * B^(m-i) * (m.choose i:R))) := by
-  have a : E.deg.le (7*p) (s^p*T) := E.deg.mono (E.deg.mul (E.deg.pow hs p) ht) (by omega)
+    Pieces E ((b+11*m)*p) (g*p) (F*((s^p*T)^i * B^(m-i) * (m.choose i:R))) := by
+  have a : E.deg.le (11*p) (s^p*T) := E.deg.mono (E.deg.mul (E.deg.pow hs p) ht) (by omega)
   have e : F*((s^p*T)^i * B^(m-i) * (m.choose i:R)) =
       s^(j*p)*F * T^j * (s^p*T)^(i-j) * B^(m-i) * (m.choose i:R) := by
     rw [Nat.mul_comm j p,pow_mul,show (s^p*T)^i = (s^p*T)^j * (s^p*T)^(i-j) from
@@ -33,24 +33,24 @@ private theorem large (hs : E.deg.le 6 s) (ht : E.deg.le p T)
     ← Nat.mul_assoc (m-i),← Nat.add_mul,← Nat.add_mul,← Nat.add_mul]
   exact Nat.mul_le_mul_right _ (by omega)
 
-private theorem few (hs : E.deg.le 6 s) (ht : E.deg.le p T)
-    (hf : E.deg.le (b*p) F) (good : Pieces E (7*p) p B)
+private theorem few (hs : E.deg.le 10 s) (ht : E.deg.le p T)
+    (hf : E.deg.le (b*p) F) (good : Pieces E (11*p) p B)
     (lo : g ≤ m-i) (up : i ≤ m) :
-    Pieces E ((b+7*m)*p) (g*p) (F*((s^p*T)^i * B^(m-i) * (m.choose i:R))) := by
-  have a : E.deg.le (7*p) (s^p*T) := E.deg.mono (E.deg.mul (E.deg.pow hs p) ht) (by omega)
+    Pieces E ((b+11*m)*p) (g*p) (F*((s^p*T)^i * B^(m-i) * (m.choose i:R))) := by
+  have a : E.deg.le (11*p) (s^p*T) := E.deg.mono (E.deg.mul (E.deg.pow hs p) ht) (by omega)
   have w := (small (E:=E) hf).mul
     (((small (E:=E) (E.deg.pow a i)).mul (good.pow (m-i))).mul
       (small (E:=E) (E.deg.nat (m.choose i))))
   refine w.mono ?_ (by simpa only [zero_add,add_zero] using Nat.mul_le_mul_right p lo)
-  rw [Nat.add_zero,← Nat.add_mul i, Nat.add_sub_of_le up,Nat.mul_left_comm m 7,
+  rw [Nat.add_zero,← Nat.add_mul i, Nat.add_sub_of_le up,Nat.mul_left_comm m 11,
     Nat.add_mul b,Nat.mul_assoc]
 
 /-- It suffices to expand the power j+g-1. Each term supplies either
 the missing denominator or at least g units of order on its own. -/
-theorem remove (hs : E.deg.le 6 s) (ht : E.deg.le p T)
-    (hf : E.deg.le (b*p) F) (budget : Pieces E ((b+6*j)*p) (g*p) (s^(j*p)*F))
-    (good : Pieces E (7*p) p B) (identity : s^p*T + B = 1) :
-    Pieces E ((b+7*(j+g-1))*p) (g*p) F := by
+theorem remove (hs : E.deg.le 10 s) (ht : E.deg.le p T)
+    (hf : E.deg.le (b*p) F) (budget : Pieces E ((b+10*j)*p) (g*p) (s^(j*p)*F))
+    (good : Pieces E (11*p) p B) (identity : s^p*T + B = 1) :
+    Pieces E ((b+11*(j+g-1))*p) (g*p) F := by
   let m := j+g-1
   have e : F = F*(s^p*T+B)^m := by rw [identity,one_pow,mul_one]
   rw [e,add_pow,mul_sum]
@@ -61,17 +61,17 @@ theorem remove (hs : E.deg.le 6 s) (ht : E.deg.le p T)
   · exact large hs ht budget good h u
   exact few hs ht hf good (by omega) u
 
-/-- The clearing identity removes six ordinary powers per step. We
-round the gap 165477794 up to 6·27579633 by inserting four more powers. -/
+/-- The clearing identity removes ten ordinary powers per step. We
+round the gap 165477794 up to 10·16547780 by inserting six more powers. -/
 theorem remove_fixed (hs : E.deg.le 1 s) (ht : E.deg.le p T)
     (hf : E.deg.le (96126358*p) F)
     (budget : Pieces E (261604152*p) (999999*p) (s^(165477794*p)*F))
-    (good : Pieces E (7*p) p B) (identity : (s^6)^p*T + B = 1) :
-    Pieces E (296183775*p) (999999*p) F := by
-  refine remove (b:=96126358) (j:=27579633) (g:=999999) (E.deg.mono (E.deg.pow hs 6) (by omega))
+    (good : Pieces E (11*p) p B) (identity : (s^10)^p*T + B = 1) :
+    Pieces E (289151916*p) (999999*p) F := by
+  refine remove (b:=96126358) (j:=16547780) (g:=999999) (E.deg.mono (E.deg.pow hs 10) (by omega))
     ht hf ?_ good identity
-  rw [←pow_mul, ←Nat.mul_assoc, show 6*27579633=4+165477794 by decide,Nat.add_mul 4 165477794,pow_add,mul_assoc (s^(4*p))]
-  exact ((small (E:=E) (E.deg.pow hs (4*p))).mul budget).mono (by omega) (by omega)
+  rw [←pow_mul, ←Nat.mul_assoc, show 10*16547780=6+165477794 by decide,Nat.add_mul 6 165477794,pow_add,mul_assoc (s^(6*p))]
+  exact ((small (E:=E) (E.deg.pow hs (6*p))).mul budget).mono (by omega) (by omega)
 
 end Pieces
 #print axioms Pieces.remove_fixed

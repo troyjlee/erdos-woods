@@ -12,7 +12,7 @@ open Grouped (Slot Row)
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 
 /-- Maximum degree on a line parallel to each of the six axes. -/
-def axisDegree : Fin 6 → ℕ := ![3,9,37,10,113,1]
+def axisDegree : Fin 6 → ℕ := ![3,12,37,11,113,1]
 
 /-- Each quadratic edge receives two shares, each linear edge one. -/
 def parts (i : Fin 6) : ℕ := if i = 3 ∨ 5 ≤ i.val then 1 else 2

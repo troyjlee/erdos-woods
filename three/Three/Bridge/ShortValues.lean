@@ -19,7 +19,7 @@ def values (f : R →+* K) (w : Slot → ℕ) (u : Fin 6 → R) : Axis → K[X]
   | .z i => X^2 * C (f (pair (coord w u) i))
   | .W => C (f (base u 2 * W w u))
   | .V => X * C (f (V w u))
-  | .T => (X - C (f (base u 2 * W w u * V w u))) * C ((f (S₀ u ^ 6))⁻¹)
+  | .T => (X - C (f (base u 2 * W w u * V w u))) * C ((f (S₀ u ^ 10))⁻¹)
   | _ => 0
 
 theorem degree_values (f : R →+* K) (w : Slot → ℕ) (u : Fin 6 → R) (i : Axis) :
@@ -48,11 +48,11 @@ theorem Fixed.eval_values (h : Fixed w u v) (f : R →+* K) (hb : 2 ≤ w 1)
   | T =>
     change (values f w u .T).eval _ = _ * f (T w v)
     have he : base v 2 - base u 2 * W w u * V w u =
-        base v 2 * T w v * S₀ u ^ 6 := by
+        base v 2 * T w v * S₀ u ^ 10 := by
       rw [← h.product hb, ← h.last, ← h.s]
       linear_combination -(base v 2) * unit w v
     rw [values,eval_mul,eval_sub,eval_C,eval_C,eval_X,←map_sub,he,map_mul,
-      mul_assoc, mul_inv_cancel₀ (((hs.pow 6).map f).ne_zero),mul_one,map_mul]
+      mul_assoc, mul_inv_cancel₀ (((hs.pow 10).map f).ne_zero),mul_one,map_mul]
   | _ => simp [depth] at hi
 
 end ErdosWoods.Three.Bridge.Fibre

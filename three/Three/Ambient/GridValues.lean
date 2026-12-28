@@ -21,7 +21,7 @@ def eqRepeat (w : Slot → ℕ) (x : Point p R) (j : Slot) :=
   cofactor w (fun i => x (.x i)) j ^ p - lo (x .W) * lo (x (.z j))
 
 def eqUnit (x : Point p R) :=
-  (lo (x .s)^6)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
+  (lo (x .s)^10)^p * lo (x .T) + lo (x .W) * lo (x .V) - 1
 
 structure OnGraph (w : Slot → ℕ) (x : Point p R) : Prop where
   main : eqMain w x = 0
@@ -84,7 +84,7 @@ theorem repeat_order (h : OnGraph w a) (j : Grouped.Slot) :
 
 theorem unit_order (h : OnGraph w a) :
     (order K (standard p)).ge p (eqUnit (shifted a)) := by
-  have x := diff_mul (frob_diff ((shifted_long a .s rfl).pow 6)) (shifted_short a .T rfl)
+  have x := diff_mul (frob_diff ((shifted_long a .s rfl).pow 10)) (shifted_short a .T rfl)
   simp only [map_pow] at x
   have y := diff_mul (shifted_short a .W rfl) (shifted_short a .V rfl)
   let O := order K (standard p)

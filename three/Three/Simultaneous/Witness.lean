@@ -46,7 +46,7 @@ structure Witness (p : ℕ) (E : Tests R) (L : Size R) {F : Type*} [Field F]
   alive : φ A ≠ 0
   ordinary : E.deg.le (96126358*p) A
   weighted : L.le (96126358*p*100001) A
-  terms : Pieces E (296183775*p) (999999*p) A
+  terms : Pieces E (289151916*p) (999999*p) A
 
 namespace Chart
 variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}

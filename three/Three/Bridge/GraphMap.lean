@@ -50,7 +50,7 @@ theorem on_graph (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ 
     simp only [map_pow,map_intCast,sub_eq_zero]
     simpa only [Grouped.monomial,Int.cast_prod,Int.cast_pow,Int.cast_mul] using
       congrArg (Int.cast : ℤ → K) (cofactors w hw hb hc u j)
-  simp only [eqUnit,lift,assemble,map_intCast,←pow_mul,Nat.mul_comm 6 p,pow_mul _ p 6,frob_int]
+  simp only [eqUnit,lift,assemble,map_intCast,←pow_mul,Nat.mul_comm 10 p,pow_mul _ p 10,frob_int]
   exact sub_eq_zero.mpr (by simpa using congrArg (Int.cast : ℤ → K) (unit w u))
 
 theorem on_nodes (k : Row) (j : Box) : OnGraph (Grouped.weight k) (nodes p K (graph (Grouped.weight k)) j) :=

@@ -11,7 +11,7 @@ open w357961 w357961.w080701
 
 open private w023036 w584047 v498324 from P.M75567
 
-def QuadraticLoss : Prop := ∀ {p n j : ℕ} {t η l ε : ℝ}, w111917 p n t η l → j < n → 0 ≤ ε → ε ≤ 2 * t⁻¹ ^ 4 →
+def QuadraticLoss : Prop := ∀ {p n j : ℕ} {t η l ε : ℝ}, w111917 p n t η l → j < n → 0 ≤ ε → ε ≤ 5 * t⁻¹ ^ 4 →
   10 ≤ w771743 η l j ∧ lo η l * ε + 6 ≤ w771743 η l j / 5 ∧
     (w771743 η l j + lo η l * ε + 14) * shortLoss t η l (w771743 η l j) (lo η l * ε + 6) 9 ≤
       (1 + 100 / t) * lo η l ^ 2 * v489123 η
@@ -38,32 +38,31 @@ private theorem mainTerm {u M D X ν : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) 
     _ ≤ (1 + u^2) * M := by linarith
 
 private theorem linearTerm {u L M X e : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) (hL : 0 ≤ L) (hX : X ≤ 3 * L * u)
-    (he0 : 0 ≤ e) (he : e ≤ 3 * L * u ^ 8) (hM : L ^ 2 * u ^ 4 / 2 ≤ M) : X * (4 * e) ≤ u^2 / 2 * M := by
+    (he0 : 0 ≤ e) (he : e ≤ 6 * L * u ^ 8) (hM : L ^ 2 * u ^ 4 / 2 ≤ M) : X * (4 * e) ≤ u^2 / 2 * M := by
   have w287050 : u ^ 3 ≤ (1 / 1000) ^ 3 := pow_le_pow_left₀ hu0.le hu 3
   have h2 := mul_le_mul_of_nonneg_left w287050 (by positivity : 0 ≤ L ^ 2 * u ^ 6)
   have h0 : 0 ≤ L ^ 2 * u ^ 6 := by positivity
   have h3 := mul_le_mul_of_nonneg_left hM (by positivity : 0 ≤ u^2 / 2)
-  calc X * (4 * e) ≤ 3 * L * u * (4 * (3 * L * u ^ 8)) :=
+  calc X * (4 * e) ≤ 3 * L * u * (4 * (6 * L * u ^ 8)) :=
         mul_le_mul hX (by linarith) (by positivity) (by positivity)
-    _ = 36 * (L ^ 2 * u ^ 6 * u ^ 3) := by ring
+    _ = 72 * (L ^ 2 * u ^ 6 * u ^ 3) := by ring
     _ ≤ u^2 / 2 * (L ^ 2 * u ^ 4 / 2) := by linarith
     _ ≤ u^2 / 2 * M := h3
 
-private theorem quadraticTerm {u L M X ν K e : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) (w095620 : 0 < ν)
-    (hX : X ≤ 2 * ν) (hK0 : 0 ≤ K) (hK : K * u ^ 10 ≤ 2) (he0 : 0 ≤ e) (he : e ≤ 3 * L * u ^ 8)
-    (hM : L ^ 2 * u ^ 4 / 2 ≤ M) : X * (K * e ^ 2 / ν) ≤ 72*u^2 * M := by
-  have h1 : X / ν ≤ 2 := by rw [div_le_iff₀ w095620]; linarith
-  have h2 : e ^ 2 ≤ (3 * L * u ^ 8) ^ 2 := pow_le_pow_left₀ he0 he 2
-  have h3 : K * e ^ 2 ≤ 18 * L ^ 2 * u ^ 6 :=
-    calc K * e ^ 2 ≤ K * (3 * L * u ^ 8) ^ 2 := mul_le_mul_of_nonneg_left h2 hK0
-      _ = 9 * L ^ 2 * u ^ 6 * (K * u ^ 10) := by ring
-      _ ≤ 9 * L ^ 2 * u ^ 6 * 2 := mul_le_mul_of_nonneg_left hK (by positivity)
-      _ = 18 * L ^ 2 * u ^ 6 := by ring
-  have h5 := mul_le_mul_of_nonneg_left hM (by positivity : 0 ≤ 72*u^2)
+private theorem quadraticTerm {u L M X ν K e : ℝ} (hu0 : 0 < u) (_hu : u ≤ 1 / 1000) (w095620 : 0 < ν)
+    (hX : X ≤ 11 / 10 * ν) (hK0 : 0 ≤ K) (hK : K * u ^ 10 ≤ 11 / 10) (he0 : 0 ≤ e) (he : e ≤ 6 * L * u ^ 8)
+    (hM : L ^ 2 * u ^ 4 / 2 ≤ M) : X * (K * e ^ 2 / ν) ≤ 88*u^2 * M := by
+  have h1 : X / ν ≤ 11 / 10 := by rw [div_le_iff₀ w095620]; exact hX
+  have h2 : e ^ 2 ≤ (6 * L * u ^ 8) ^ 2 := pow_le_pow_left₀ he0 he 2
+  have h3 : K * e ^ 2 ≤ 40 * L ^ 2 * u ^ 6 := by
+    calc K * e ^ 2 ≤ K * (6 * L * u ^ 8) ^ 2 := mul_le_mul_of_nonneg_left h2 hK0
+      _ = 36 * L ^ 2 * u ^ 6 * (K * u ^ 10) := by ring
+      _ ≤ 36 * L ^ 2 * u ^ 6 * (11 / 10) := mul_le_mul_of_nonneg_left hK (by positivity)
+      _ ≤ _ := by linarith only [show 0 ≤ L^2*u^6 by positivity]
   calc X * (K * e ^ 2 / ν) = X / ν * (K * e ^ 2) := by ring
-    _ ≤ 2 * (18 * L ^ 2 * u ^ 6) := mul_le_mul h1 h3 (by positivity) (by norm_num)
-    _ = 72*u^2 * (L ^ 2 * u ^ 4 / 2) := by ring
-    _ ≤ 72*u^2 * M := h5
+    _ ≤ 11 / 10 * (40 * L ^ 2 * u ^ 6) := mul_le_mul h1 h3 (by positivity) (by norm_num)
+    _ = 88*u^2 * (L ^ 2 * u ^ 4 / 2) := by ring
+    _ ≤ 88*u^2 * M := mul_le_mul_of_nonneg_left hM (by positivity)
 
 private theorem countTerm {u L M X K : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) (hL : 0 ≤ L)
     (hX : X ≤ 3 * L * u) (hK0 : 0 ≤ K) (hK : K * u ^ 10 ≤ 2) (w641148 : 864 ≤ L * u ^ 15)
@@ -80,7 +79,7 @@ private theorem countTerm {u L M X K : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) 
 
 private theorem sumTerms {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 1000) (hL : 1 ≤ 2 * L * u ^ 40)
     (hw : u ^ 4 / 2 ≤ w) (hD0 : 0 ≤ D) (hD : D ≤ (1 + u ^ 4) * (L ^ 2 * w)) (w563615 : L * u ^ 2 / 2 ≤ ν)
-    (w678936 : ν ≤ 2 * L * u) (he0 : 0 ≤ e) (he : e ≤ 2 * L * u ^ 8 + 6) (hK0 : 0 ≤ K) (hK : K * u ^ 10 ≤ 2) :
+    (w678936 : ν ≤ 2 * L * u) (he0 : 0 ≤ e) (he : e ≤ 5 * L * u ^ 8 + 6) (hK0 : 0 ≤ K) (hK : K * u ^ 10 ≤ 11 / 10) :
     10 ≤ ν ∧ e ≤ ν / 5 ∧
       (ν + e + 14) * (D / (ν - 1) + 4 * e + K * e ^ 2 / ν + 9 * (K + 2)) ≤ (1 + 100 * u^2) * (L ^ 2 * w) := by
   have u1 : u ≤ 1 := hu.trans (by norm_num)
@@ -103,8 +102,8 @@ private theorem sumTerms {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 10
   have w092168 := shift 7 1
   have s1 := shift 1 7
   norm_num at s2 w092168 s1
-  have w694113 : e ≤ 3 * L * u ^ 8 := by linarith
-  have e1 : e + 14 ≤ ν := by linarith
+  have w694113 : e ≤ 6 * L * u ^ 8 := by linarith
+  have e1 : e + 14 ≤ ν / 10 := by linarith
   have hν : 10 ≤ ν := by linarith
   refine ⟨hν, by linarith, ?_⟩
   have M0 : L ^ 2 * u ^ 4 / 2 ≤ L ^ 2 * w := by
@@ -121,7 +120,7 @@ private theorem sumTerms {u L w ν e K D : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 10
   have termA := mainTerm hu0 hu w592558 hD0 hD (by linarith) ratio
   have termB := linearTerm hu0 hu w763331 w441309 he0 w694113 M0
   have termC := quadraticTerm (ν := ν) (X := ν + e + 14) hu0 hu (by linarith) (by linarith) hK0 hK he0 w694113 M0
-  have termD := countTerm (X := ν + e + 14) hu0 hu w763331 w441309 hK0 hK (by linarith) M0
+  have termD := countTerm (X := ν + e + 14) hu0 hu w763331 w441309 hK0 (by linarith only [hK]) (by linarith) M0
   have split : (ν + e + 14) * (D / (ν - 1) + 4 * e + K * e ^ 2 / ν + 9 * (K + 2)) =
       (ν + e + 14) * (D / (ν - 1)) + (ν + e + 14) * (4 * e) + (ν + e + 14) * (K * e ^ 2 / ν) +
         (ν + e + 14) * (9 * (K + 2)) := by ring
@@ -180,12 +179,12 @@ theorem quadraticLoss : QuadraticLoss := by
     unfold w771743; nlinarith [mul_le_mul_of_nonneg_left w640062 w763331]
   have w678936 : w771743 η l j ≤ 2 * lo η l * u := by
     unfold w771743; nlinarith [mul_le_mul_of_nonneg_left w086907 w763331]
-  have hε : ε ≤ 2 * u ^ 8 := by rw [← s2] at w873955; rw [hu]; convert w873955 using 1; ring
-  have he : lo η l * ε + 6 ≤ 2 * lo η l * u ^ 8 + 6 := by nlinarith [mul_le_mul_of_nonneg_left hε w763331]
-  have hK : (shortCount t : ℝ) * u ^ 10 ≤ 2 := by
+  have hε : ε ≤ 5 * u ^ 8 := by rw [← s2] at w873955; rw [hu]; convert w873955 using 1; ring
+  have he : lo η l * ε + 6 ≤ 5 * lo η l * u ^ 8 + 6 := by nlinarith [mul_le_mul_of_nonneg_left hε w763331]
+  have hK : (shortCount t : ℝ) * u ^ 10 ≤ 11 / 10 := by
     have h1 : (shortCount t : ℝ) < t ^ 5 + 1 := Nat.ceil_lt_add_one (by positivity)
     have h2 : t ^ 5 * u ^ 10 = 1 := by rw [← s2, ← pow_mul, ← mul_pow, mul_comm, us]; norm_num
-    have h3 : u ^ 10 ≤ 1 := pow_le_one₀ u0.le (w496604.trans (by norm_num))
+    have h3 : u ^ 10 ≤ 1/10 := (pow_le_of_le_one u0.le (w496604.trans (by norm_num)) (by decide : 10 ≠ 0)).trans (by linarith only [w496604])
     nlinarith [mul_le_mul_of_nonneg_right h1.le (by positivity : (0 : ℝ) ≤ u ^ 10)]
   have key := sumTerms u0 w496604 hL hw hD0 hD w563615 w678936 (by positivity) he (by positivity) hK
   refine ⟨key.1, key.2.1, ?_⟩

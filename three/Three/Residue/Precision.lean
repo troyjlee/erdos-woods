@@ -77,8 +77,8 @@ theorem tol : accuracy s ≤ 1 / 1000 := by
   exact le_mul_of_one_le_left (by positivity) (by nlinarith)
 
 theorem diagonal_tol : diagonalAcc s ≤ 1 / 1000 := by
-  have h1 : (1000:ℝ) ≤ v594492 s ^ 4 :=
-    (show (1000:ℝ) ≤ v594492 s by linarith only [h.big]).trans (le_self_pow₀ h.one (by decide))
+  have h1 : (10000:ℝ) ≤ v594492 s ^ 4 :=
+    (show (10000:ℝ) ≤ v594492 s by linarith only [h.big]).trans (le_self_pow₀ h.one (by decide))
   rw [diagonalAcc,one_div]
   exact inv_anti₀ (by norm_num) (by linarith only [h1])
 

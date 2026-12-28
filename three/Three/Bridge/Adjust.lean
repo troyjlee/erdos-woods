@@ -33,10 +33,10 @@ theorem adjust (w : Slot → ℕ) (hs : IsUnit (S₀ u)) (j : R)
     (hj : IsUnit (1 + S₀ u * j)) :
     ∃ v : Fin 6 → R, v 3 = j ∧ Fixed w u v := by
   obtain ⟨a,ha⟩ := hs.exists_right_inv
-  obtain ⟨r,hr⟩ := (hs.pow 6).exists_right_inv
+  obtain ⟨r,hr⟩ := (hs.pow 10).exists_right_inv
   obtain ⟨c,hc⟩ := hj.exists_right_inv
   let γ := a * (coord w u 1 * c - 1)
-  let z := jet (S₀ u) ![γ,u 2,j] 5 (factors (wp w))
+  let z := jet (S₀ u) ![γ,u 2,j] 9 (factors (wp w))
   let v : Fin 6 → R := ![u 0, γ, u 2, j, u 4, r*(V w u - z)]
   have hs : S₀ v = S₀ u := rfl
   have hz : base v 0 = coord w u 1 * c := by
@@ -56,7 +56,7 @@ theorem adjust (w : Slot → ℕ) (hs : IsUnit (S₀ u)) (j : R)
     rfl
   have hy : Y w v = Y w u := by rw [Y,Y,hb]; rfl
   have hv : V w v = V w u := by
-    change z + S₀ u ^ 6 * (r * (V w u - z)) = _
+    change z + S₀ u ^ 10 * (r * (V w u - z)) = _
     rw [← mul_assoc,hr]; ring
   refine ⟨v,rfl,hs,hy,?_,hv⟩
   ext i

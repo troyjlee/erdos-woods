@@ -33,14 +33,14 @@ theorem fibre {j Q : ℕ}
     {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
     (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (w204204 : ∀ p, w875686 (𝒮 p)) (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
-    (he₁ : ε₁ ≤ w485201 s 4) (he₂ : ε₂ ≤ w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
+    (he : ε₁ + ε₂ ≤ 5 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ w, IsRat d w (32 * v594492 s) (D₁ + D₂ + slopeCost s * Real.log Q + overhead s) ∧
       w953472 (ε₁ + ε₂ + 3 * s.w109547 1) fun p => dist (A.w420401 p.1 w) ((𝒮 p).v133105
         ((𝒮 p).T.w950745 j 1 (v642264 (U.E₁ p) (U.E₂ p) Q) ⊞₂ (𝒮 p).T.G j (U.E₂ p))) ≤
           ε₁ + ε₂ + 7 / 2 * shortTolerance (v594492 s) := by
   have w286316 : ShortTransport := shortTransport shortDual w775235 w164158 v094498 (w935276 w154976)
-  obtain ⟨h, w775088, good⟩ := win.grid hA U hj hQ w463900 he₁ he₂ w731726 w027689
+  obtain ⟨h, w775088, good⟩ := win.grid hA U hj hQ w463900 he w731726 w027689
   unfold factor at w775088
   have ht := win.big
   have hl : v594492 s ^ 20 ≤ s.lam := win.room (by decide)

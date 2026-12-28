@@ -37,7 +37,7 @@ def den (a : Data N) (q : ℕ) : Axis → ℕ
   | .x i => Grouped.exponent a q (Grouped.face i)
   | .z i => Grouped.exponent a q (Grouped.back i)
   | .s => level q N
-  | .V => 6*level q N
+  | .V => 10*level q N
   | .y => 55*level q N
   | .T | .W => a.mass q
 

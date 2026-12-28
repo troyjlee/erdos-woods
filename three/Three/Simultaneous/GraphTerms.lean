@@ -39,7 +39,7 @@ def diff (z : Chart p R) (w : Slot → ℕ) := norm z.s z.y - Q w z.X - z.r
 
 def repeated (z : Chart p R) (w : Slot → ℕ) (j : Slot) := cofactor w z.X j ^ p - z.W * z.Z j
 
-def inverse (z : Chart p R) := (lo z.s^6)^p*z.T + z.W*z.V - 1 - z.v
+def inverse (z : Chart p R) := (lo z.s^10)^p*z.T + z.W*z.V - 1 - z.v
 
 /-- Basic coordinate degrees in ordinary units. -/
 structure Costs (z : Chart p R) (L : Size R) : Prop where
@@ -94,18 +94,18 @@ theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
 variable [IsDomain R] {P : K[X][Y]} {f : K →+* R}
 
 /-- Equation (10) with integral weights. The bound on each individual
-summand is 296183775 in normalized units. -/
+summand is 289151916 in normalized units. -/
 theorem terms (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 30) (nz : lo z.s ≠ 0) (base : ∀ r, E.deg.le 0 (f r))
     (ok : CanClear p (96126358*p) P)
     (rep : Expansion p (1707217*p) 1000000 (Cubic.first K p) (Cubic.second K p) P) :
-    Pieces E (296183775*p) (999999*p) (body (96126358*p) f z.s z.y P) := by
+    Pieces E (289151916*p) (999999*p) (body (96126358*p) f z.s z.y P) := by
   have s : E.deg.le p (hi z.s) := by simpa only [mul_one] using c.s.high
   have y : E.deg.le p (hi z.y) := by simpa only [mul_one] using c.y.high
   obtain ⟨a,b⟩ := (both c t pos budget).numerator c.s.low s
   have main := simultaneous nz base c.s.low s c.y.low y ok rep a b
     (Q_size c.X budget).low (recover c t pos budget)
-  have step := inverse_step (E.deg.mono (E.deg.pow c.s.low 6) (by omega)) c.T c.V c.W t.flag c.v t.origin_v t.grid_inverse
+  have step := inverse_step (E.deg.mono (E.deg.pow c.s.low 10) (by omega)) c.T c.V c.W t.flag c.v t.origin_v t.grid_inverse
   exact Pieces.remove_fixed c.s.low c.T (body_plain ok E.deg base c.s.low s c.y.low y)
     main step (by ring)
 

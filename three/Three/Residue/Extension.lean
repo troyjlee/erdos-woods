@@ -27,7 +27,7 @@ include hA
 
 theorem extend (𝒮 : w181769.w889322 A 2 10 s)
     (w204204 : ∀ p, w875686 (𝒮 p)) : Extend d 𝒮 := by
-  intro j z ε₁ ε₂ D₁ D₂ hj hz hzJ hε₁ hε₂ w731726 w027689 h₁ h₂
+  intro j z ε₁ ε₂ D₁ D₂ hj hz hzJ hε w731726 w027689 h₁ h₂
   unfold cutoff at hz h₁
   have hΔ : 20 ≤ s.w637976 2 10 := win.base.1
   have w513829 : 16 ≤ s.J := by linarith only [win.big,win.size.tJ]
@@ -56,7 +56,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   obtain ⟨y₂, r₂, l₂⟩ := h₂ _ sY
   let U : w439130.w181769.v232698 d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ := ⟨_, _, w686601.v807956, sY.v807956, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
     w405995, fun p v => w389734 (by linarith) (w405995 p) (w305471 p) (hg v)⟩
-  obtain ⟨w, w775088, w418967⟩ := win.fibre hA (Q := w288375 z) U w204204 hj hQ (by linarith) hε₁ hε₂ w731726 w027689
+  obtain ⟨w, w775088, w418967⟩ := win.fibre hA (Q := w288375 z) U w204204 hj hQ (by linarith) hε w731726 w027689
   have w574061 : (v594492 s)⁻¹ ^ 4 ≤ 1 / 16 := by
     have : (v594492 s)⁻¹ ≤ 16⁻¹ := by gcongr
     calc (v594492 s)⁻¹ ^ 4 ≤ (v594492 s)⁻¹ := pow_le_of_le_one (by positivity) (by linarith) (by norm_num)
@@ -83,7 +83,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
     exact w181769.w603088 hfin le_rfl (by linarith only [Window.reserve_grid (s:=s)])
   · linarith only [active,w731726,w027689,sq_nonneg s.J]
   · have : w485201 s 4 = (v594492 s)⁻¹ ^ 4 := rfl
-    linarith only [this,hε₁,hε₂,w574061,ht]
+    linarith only [this,hε,w574061,ht]
 
 end Window
 end ErdosWoods.Three.Residue

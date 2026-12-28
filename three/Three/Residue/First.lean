@@ -64,8 +64,8 @@ theorem first : First d 𝒮 := by
     fun ω => (w592819 (by linarith) 0 ω).trans sz
   refine h.transfer hA 𝒮 (fun p => ⟨((𝒮 p).T.w907751 j hj).eqv, (𝒮 p).T.w515524 j hj⟩)
     hz hL (hy.mono le_rfl (add_le_add (le_mul_of_one_le_left h.narrow_pos.le (by norm_num : (1:ℝ) ≤ 4)) le_rfl)) hl
-    (by linarith only [h.epsilon,h.initial_lo j]) ?_
-  linarith only [h.almost,h.epsilon,h.initial_lo j]
+    (le_add_of_nonneg_right h.epsilon.le) ?_
+  exact add_le_add le_rfl (by linarith only [h.almost,h.epsilon])
 
 end Window
 end ErdosWoods.Three.Residue

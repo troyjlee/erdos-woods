@@ -5,7 +5,7 @@ import Three.Residue.Sampling
 # Budget for the two amplification steps
 
 Exact projection avoids the square-root loss. At b=41 the critical inequality is λ ≥ 10⁶(pulse s)²/ε² for
-ε=1/(10¹⁰ t²⁰). The width condition in `SizesAt` covers the
+ε=1/(4·10⁴ t²⁰). The width condition in `SizesAt` covers the
 remaining scalar factor in that inequality.
 -/
 
@@ -30,14 +30,14 @@ theorem ample_room : 10^9 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = (441 * 10 ^ 29) * cycles s ^ 2 * v594492 s ^ 40 := by
+    _ = (441 * 16 * 10 ^ 17) * cycles s ^ 2 * v594492 s ^ 40 := by
       rw [slender, pulse]
       field_simp
       ring
     _ ≤ v594492 s ^ 41 / 2 := by
-      have hz : 2 * (441 * 10 ^ 29) * cycles s ^ 2 ≤ v594492 s := by
+      have hz : 2 * (441 * 16 * 10 ^ 17) * cycles s ^ 2 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * (441 * 10 ^ 29) * cycles s ^ 2 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * (441 * 16 * 10 ^ 17) * cycles s ^ 2 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
       rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 40]
@@ -65,7 +65,7 @@ theorem boost_error {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
   have ht := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   by_cases e : row.index = 1
-  · have h₀ := h.poly (a:=1) (j:=3) (by norm_num) (by decide)
+  · have h₀ := h.poly (a:=100000) (j:=3) (by norm_num) (by decide)
     have h₁ := le_self_pow₀ h.one (by decide : 8 ≠ 0)
     rw [hr, e, pow_one, boost, slender, target, initialAcc, ite_eq_left e, accuracy]
     field_simp
@@ -79,7 +79,7 @@ theorem boost_error {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
 /-- A diagonal estimate suffices for height even though the first row
 has a larger amplification factor than the second. -/
 theorem diagonal_budget {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
-    60 * boost s ^ j ≤ (5 * 10^10) * v594492 s ^ 16 := by
+    60 * boost s ^ j ≤ (10^6) * v594492 s ^ 16 := by
   have he := (h.boost_error hj hr).trans
     (div_le_div_of_nonneg_right (h.initial_hi _) (by norm_num))
   have hp := h.pos

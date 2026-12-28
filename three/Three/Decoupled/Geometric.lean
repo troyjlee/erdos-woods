@@ -18,7 +18,7 @@ theorem geometric (hR : w982958.w357733) :
       2 ^ j * (D + 2 * S.w888671 * (S.w128037 : ℝ) ^ 2) ≤ S.w710886 → w672840 S I y
           e m → 0 ≤ e →
       m + 2 * j * S.w068945 < S.w473136.card →
-      Φ y ≤ (a / Real.sqrt 2 ^ j + 2 * a') * w225675 y.w219048 + (8 * (a - a / Real.sqrt 2 ^ j) + 4 * j * a') * (e +
+      Φ y ≤ (a / Real.sqrt 2 ^ j + 2 * a') * w225675 y.w219048 + (683 / 100 * (a - a / Real.sqrt 2 ^ j) + 4 * j * a') * (e +
           S.w675907) + μ := by
   intro A d _ S I Φ a a' μ hΦ ha ha' hμ w275207 j
   have c0 : 0 ≤ S.w888671 := S.w872210.nonneg
@@ -78,11 +78,12 @@ theorem geometric (hR : w982958.w357733) :
     have w303567 : 2 * (T * Y) = t * (s * Y) := by linear_combination Y * w791868
     have w824431 : a' * (s * Y) ≤ a' * (3 / 2 * Y) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right w447567 hY) ha'
-    have hc₂ : T ≤ 3 / 4 * t := by
-      linarith only [w791868, mul_le_mul_of_nonneg_left w447567 w846707]
+    have hs₂ : √2 ≤ 70711 / 50000 := by nlinarith
+    have hc₂ : T ≤ 70711 / 100000 * t := by
+      linarith only [w791868, mul_le_mul_of_nonneg_left hs₂ w846707]
     have he' : 0 ≤ e + S.w675907 := by positivity
     linarith only [IH, hb, hi, w475049, w303567, w824431, hμ,
-      mul_le_mul_of_nonneg_right hc₂ he',
+      mul_le_mul_of_nonneg_right hc₂ he', mul_nonneg w846707 he',
       mul_nonneg w846707 w592256, mul_nonneg ha' w592256]
 
 end w403962.v288354

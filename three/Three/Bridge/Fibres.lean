@@ -80,10 +80,10 @@ def offset (u : Fin 6 → R) : ℕ → List Slot → R
   | n + 1, i :: l => base u i * offset u (n+1) l - u (idx i) * offset u n (i :: l)
 
 def V (w : Slot → ℕ) (u : Fin 6 → R) :=
-  jet (S₀ u) (trim u) 5 (factors (wp w)) + S₀ u ^ 6 * u 5
+  jet (S₀ u) (trim u) 9 (factors (wp w)) + S₀ u ^ 10 * u 5
 
 def T (w : Slot → ℕ) (u : Fin 6 → R) :=
-  offset u 5 (factors (wp w)) - W w u * u 5
+  offset u 9 (factors (wp w)) - W w u * u 5
 
 def site (w : Slot → ℕ) (u : Fin 6 → R) : Axis → R :=
   assemble (coord w u) (complement w u) (S₀ u) (Y w u) (T w u) (V w u) (W w u)
@@ -109,10 +109,10 @@ theorem unit_jet (u : Fin 6 → R) (n : ℕ) (l : List Slot) :
       linear_combination base u i * h - (S₀ u * u (idx i)) * ih + hs
 
 theorem unit (w : Slot → ℕ) (u : Fin 6 → R) :
-    S₀ u ^ 6 * T w u + W w u * V w u = 1 := by
-  have h := unit_jet u 5 (factors (wp w))
+    S₀ u ^ 10 * T w u + W w u * V w u = 1 := by
+  have h := unit_jet u 9 (factors (wp w))
   rw [factors_prod] at h
-  change S₀ u ^ 6 * _ + W w u * _ = 1 at h
+  change S₀ u ^ 10 * _ + W w u * _ = 1 at h
   unfold T V
   linear_combination h
 

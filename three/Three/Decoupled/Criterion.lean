@@ -32,7 +32,7 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
     {J t : ℝ} (p : Levels.Parameters S J t Q_dec) (ht : t_min_dec ≤ t) :
     QueryParams (Levels.frame S J t Q_dec) k_sym_dec k_sym_fine_dec w_single_dec sqrt_ws_dec
       u0_dec ((Levels.frame S J t Q_dec).w014017 * (130 / t ^ 3))
-      (1 / 4 / (Q_dec : ℝ) ^ 11) rad_dec eps_dec C_gap_dec := by
+      (1 / 5 / (Q_dec : ℝ) ^ 11) rad_dec eps_dec C_gap_dec := by
   let K := Levels.frame S J t Q_dec
   have hU : ValidBase K := p.validBase (le_trans (by decide) (Q_dec_bounds).1) (Cutoff.comparison p)
   have hz := z_dec_pos
@@ -93,11 +93,11 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
         rw [hQ_eq]; unfold eps_dec
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
         have h1 : (2 : ℝ) ^ 190 ≤ Q_dec := by exact_mod_cast (Q_dec_bounds).1
-        calc 1 * (2 : ℝ) ^ 4532 ≤ 1449833892024411299114105502720 * ((2 : ℝ) ^ 190) ^ 60 := by
+        calc 1 * (2 : ℝ) ^ 4532 ≤ 48145515080292032750845977829376 * ((2 : ℝ) ^ 190) ^ 60 := by
               rw [one_mul, ← pow_mul]
               exact le_trans (pow_le_pow_right₀ (by norm_num) (by decide : 4532 ≤ 190 * 60))
                 (le_mul_of_one_le_left (by positivity) (by norm_num))
-          _ ≤ 1449833892024411299114105502720 * (Q_dec : ℝ) ^ 60 :=
+          _ ≤ 48145515080292032750845977829376 * (Q_dec : ℝ) ^ 60 :=
               mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h1 60) (by norm_num)
       hq22_u0 := by
         rw [hQ_eq]; unfold u0_dec Q_dec
@@ -286,7 +286,7 @@ private theorem isSupOnly_w213154 {T : w673368} (w : T.V) (ws : List T.V)
 
 private theorem graph_P_supOnly : Charts.isSupOnly Window.graph.f.P = true :=
   isSupOnly_w213154 (T := Window.adjusted) (.node Rule.first) Rule.others
-    Finset.univ (428884 / 100000 * Window.e) Window.e
+    Finset.univ (421783 / 100000 * Window.e) Window.e
 
 private theorem tightExpr_w213154 {T : w673368} (w : T.V) (ws : List T.V)
     (U : Finset T.ι) (c e : ℝ) :
@@ -297,7 +297,7 @@ private theorem tightExpr_w213154 {T : w673368} (w : T.V) (ws : List T.V)
 
 private theorem graph_P_tight : Charts.TightExpr Window.adjusted Window.graph.f.P :=
   tightExpr_w213154 (T := Window.adjusted) (.node Rule.first) Rule.others
-    Finset.univ (428884 / 100000 * Window.e) Window.e
+    Finset.univ (421783 / 100000 * Window.e) Window.e
 
 private theorem graph_ω1 :
     ∃ β : G.w036615 Window.adjusted.dep,
@@ -321,9 +321,9 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   have hpos : K.w007501 := p.positive hU
   have hneg : K.w291762 := p.negative hU
   have hcoup : CoupledFrame K := p.num.coupled
-  have hH_sum : 3217 / t ≤ 1 / 4 / (Q_dec : ℝ)^11 := by
+  have hH_sum : 3217 / t ≤ 1 / 5 / (Q_dec : ℝ)^11 := by
     exact t_H_dec p.ht.pos ht
-  have hsup : SupplyDec K (K.w014017 * (130 / t ^ 3)) (1 / 4 / (Q_dec : ℝ) ^ 11) :=
+  have hsup : SupplyDec K (K.w014017 * (130 / t ^ 3)) (1 / 5 / (Q_dec : ℝ) ^ 11) :=
     p.supplyDec (le_trans (by decide) (Q_dec_bounds).1) hH_sum
   have qp := queryParams_dec p ht
   have bnd := bounded_dec
@@ -417,7 +417,7 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   have hws : 82 * (w756867 Window.graph.f.P + 3) ≤ w_single_dec := by
     rw [graph_P_count]; exact le_rfl
   have rules := Window.graph.transferSplit (s := Window.Broad.s) (η := eta_dec)
-    (g_max := 3339390 / 1000000000) (diff_max := 1110 / 1000000000)
+    (g_max := 3420686 / 1000000000) (diff_max := 1146 / 1000000000)
     bnd Window.Broad.δ_upper Window.origin hU.w705503
     graph_P_supOnly graph_P_tight graph_ω1
     (by have := u0_dec_pos; positivity)
@@ -430,25 +430,25 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   exact laws.nonneg
 
 /-- Pay the exact mantissa of the final cycle using the comparison at 9/16. -/
-theorem chooseHeight_dec {J : ℝ} (hj : (997:ℝ)/1000 * 2^220235 ≤ J) :
+theorem chooseHeight_dec {J : ℝ} (hj : (997:ℝ)/1000 * 2^219898 ≤ J) :
     ∃ t, Residue.Scaled J t ∧ t_min_dec ≤ t := by
-  have hT : t_min_dec = (1925141921:ℝ) * 2^2190 := by
+  have hT : t_min_dec = (333966408:ℝ) * 2^2190 := by
     rw [t_min_dec, r_t_dec, Nat.cast_ofNat]
   refine Arithmetic.scaledHeight ?_ ?_ ?_
   · rw [hT]
-    exact_mod_cast (show (2:ℕ)^2218 ≤ 1925141921 * 2^2190 by decide +kernel)
+    exact_mod_cast (show (2:ℕ)^2218 ≤ 333966408 * 2^2190 by decide +kernel)
   · rw [hT]
-    exact_mod_cast (show 1925141921 * (2:ℕ)^2190 ≤ 2^2240 by decide +kernel)
-  have cert : (1925141921:ℝ)^99 * (2 * 10^73 * 309000^7) ≤ 997/1000 * (2:ℝ)^3425 := by
+    exact_mod_cast (show 333966408 * (2:ℕ)^2190 ≤ 2^2240 by decide +kernel)
+  have cert : (333966408:ℝ)^99 * (2 * 10^47 * 309000^7) ≤ 997/1000 * (2:ℝ)^3088 := by
     rw [div_mul_eq_mul_div, le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
-    exact_mod_cast (show (1925141921:ℕ)^99 * (2 * 10^73 * 309000^7) * 1000 ≤
-      997 * 2^3425 by decide +kernel)
+    exact_mod_cast (show (333966408:ℕ)^99 * (2 * 10^47 * 309000^7) * 1000 ≤
+      997 * 2^3088 by decide +kernel)
   refine le_trans ?_ hj
   rw [hT,mul_pow,← pow_mul,mul_right_comm]
-  rw [show (220235:ℕ) = 3425+2190*99 by decide, pow_add, ← mul_assoc (997/1000:ℝ)]
+  rw [show (219898:ℕ) = 3088+2190*99 by decide, pow_add, ← mul_assoc (997/1000:ℝ)]
   exact mul_le_mul_of_nonneg_right cert (by positivity)
 
-theorem estimate_dec : Threshold.Estimate ((9:ℝ)/16 * 2^220235) := by
+theorem estimate_dec : Threshold.Estimate ((9:ℝ)/16 * 2^219898) := by
   refine Window.sharpAt ?_ charge_dec (by decide)
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj

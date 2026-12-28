@@ -34,7 +34,7 @@ theorem grid {j Q : ℕ}
     {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
     (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
-    (he₁ : ε₁ ≤ w485201 s 4) (he₂ : ε₂ ≤ w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
+    (he : ε₁ + ε₂ ≤ 5 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ h, IsRat d h (factor s * (32 * v594492 s))
         (factor s * (D₁ + D₂ + slopeCost s * Real.log Q + overhead s)) ∧
@@ -75,15 +75,15 @@ theorem grid {j Q : ℕ}
     at hhf
   push_cast at w371883
   have hε0 : 0 ≤ ε₁ + ε₂ := add_nonneg (v645675.w147666 U.w135209 w683593) (v645675.w147666 U.lift₂ w683593)
-  have w270717 : w485201 s 4 ≤ 10⁻¹ := by
-    have h1 : (v594492 s)⁻¹ ≤ 10⁻¹ := inv_anti₀ (by norm_num) (by linarith)
+  have w270717 : w485201 s 4 ≤ 100⁻¹ := by
+    have h1 : (v594492 s)⁻¹ ≤ 100⁻¹ := inv_anti₀ (by norm_num) (by linarith)
     exact (pow_le_of_le_one (by positivity) (h1.trans (by norm_num)) (by norm_num)).trans h1
   have hti : s.w109547 1 ≤ 10⁻¹ := by
     rw [Sc.w109547, pow_one]
     exact inv_anti₀ (by norm_num) (by linarith)
   obtain ⟨p, w752278, w643903⟩ := (w305471.v873474 w418967).w284972 (by linarith) w683593
   have w080981 := win.valid p
-  have w992630 : ε₁ + ε₂ ≤ 2 * (v594492 s)⁻¹ ^ 4 := by
+  have w992630 : ε₁ + ε₂ ≤ 5 * (v594492 s)⁻¹ ^ 4 := by
     have w574061 : w485201 s 4 = (v594492 s)⁻¹ ^ 4 := rfl
     linarith
   obtain ⟨hν, w813991, w728137⟩ := w898510 w080981 hj hε0 w992630

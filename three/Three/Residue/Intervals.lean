@@ -27,10 +27,10 @@ variable [v080436] {A : v746865} {s : Sc}
 abbrev Approx (j : ℕ) := w181769.w978549 d B (fun p => (B p).T.G j)
 
 def First : Prop := ∀ j ≤ 2, ∀ z : ℝ, cutoff s ≤ z → z ≤ 30 * cutoff s →
-    Approx d B j z (2 * initialAcc s j) (reserve s + extra s j)
+    Approx d B j z (initialAcc s j + accuracy s) (reserve s + extra s j)
 
 def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
-    30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 4 → ε₂ ≤ w485201 s 4 →
+    30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ + ε₂ ≤ 5 * w485201 s 4 →
     D₁ ≤ s.J ^ 2 / 2 → D₂ ≤ s.J ^ 2 / 2 →
     Approx d B (j + 1) (z / 2 + cutoff s) ε₁ D₁ →
     Approx d B j (z - Real.log (w288375 z)) ε₂ D₂ →
@@ -74,7 +74,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     · simp [rowError]
     · simpa [extra] using hL
   | succ j ih =>
-    set u := 2 * initialAcc s (j+1)
+    set u := initialAcc s (j+1) + accuracy s
     intro hj z hz₁ hz₂
     have hx : 1 ≤ R ^ j := one_le_pow₀ hR
     have hj' : (j : ℝ) + 1 ≤ 2 := by exact_mod_cast hj
@@ -103,13 +103,14 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
       intro r hr α w h₁ h₂ _ _ H
       obtain ⟨-, q₁, q₂⟩ := v645675.w401774 (show 0 ≤ w by linarith)
       have H₂ := ih (by omega) (w - Real.log (w288375 w)) (by linarith) (by linarith)
-      have e₁ := hE r hr.le
+      have e₁ := hE (r+1) hr
+      rw [Nat.cast_add,Nat.cast_one] at e₁
       have d₁ := hH r hr.le
       have p₁ := h.error hj
-      have p₀ := h.error (show j ≤ 2 by omega)
+      have stepPositive := h.step_pos
       have g₁ := h.height hj
       have g₀ := h.height (show j ≤ 2 by omega)
-      have ez : extra s j = 0 := if_neg (by omega)
+      have ez : extra s j = 0 := ite_eq_right (by omega)
       rw [ez, add_zero] at H₂ g₀
       have i₂ : (2 * R ^ j - 1) * L = 2 * R ^ j * L - L := by ring
       have i₃ : (2 * R ^ (j + 1) - 1) * L = 2 * R ^ (j + 1) * L - L := by ring
@@ -123,7 +124,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
         (rowError s j)
         (slopeCost s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + (L + extra s (j+1)) + r * ((2 * R ^ j - 1) * L + L))
         (slopeCost s * j * (w - Real.log (w288375 w)) + (2 * R ^ j - 1) * L)
-        (by omega) h₁ h₂ (by linarith) (by linarith) (by linarith) a₂ H H₂
+        (by omega) h₁ h₂ (by linarith only [e₁,p₁,stepPositive]) (by linarith) a₂ H H₂
       refine w181769.w603088 D (le_of_eq (by push_cast; ring)) ?_
       have weight := mul_le_mul_of_nonneg_left
         (v645675.w673677 (Δ := cutoff s) j.cast_nonneg hj' (by linarith) q₁ q₂) σ₀

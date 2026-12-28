@@ -4,7 +4,7 @@ import Three.Threshold.Lower
 # Constants for the refined local window
 
 The 16-coordinate polynomial and the rebalanced 1729099 reciprocal
-samples work. The normalized box width is based on ε = 1/197868.
+samples work. The normalized box width is based on ε = 1/191729.
 The degree cost in the rule and the degree available to the polynomial
 differ by the recovered 999999ε/1000000.
 -/
@@ -15,11 +15,11 @@ noncomputable section
 namespace ErdosWoods.Three.Window
 variable {L d : ℝ} {p n : ℕ}
 
-def e : ℝ := 1/197868
-def price : ℝ := 999999/296186769 - 728905/100000*e
-def gamma : ℝ := 96126358 * (394811/38500000) / 296186769 + 1000101/1000000*e
+def e : ℝ := 1/191729
+def price : ℝ := 999999/289154933 - 721804/100000*e
+def gamma : ℝ := 96126358 * (394811/38500000) / 289154933 + 1000101/1000000*e
 def credit : ℝ := gamma + 999999/1000000*e
-def power (L : ℝ) := ⌊L/296186769⌋₊
+def power (L : ℝ) := ⌊L/289154933⌋₊
 
 theorem e_pos : 0 < e := by unfold e;norm_num
 
@@ -39,23 +39,23 @@ theorem charge_small (up : d ≤ 1) : d*price < 1 := by
 theorem charge_nonneg (low : 99999/100000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
-theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/296186769 :=
+theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/289154933 :=
   Nat.floor_le (by linarith only [big])
 
 theorem available (big : 1152921504606846976 ≤ L) :
-    (428884/100000*e)*L + (0*e)*L + (price+30002/10000*e)*L < 999999 * (power L:ℝ) := by
-  have t := Nat.lt_floor_add_one (L/296186769)
+    (421783/100000*e)*L + (0*e)*L + (price+30002/10000*e)*L < 999999 * (power L:ℝ) := by
+  have t := Nat.lt_floor_add_one (L/289154933)
   unfold power price e
   linarith only [t,big]
 
 theorem degree_room (big : 1152921504606846976 ≤ L) :
-    296183775 * (power L:ℝ) + (20001/10000*e)*L < L := by
+    289151916 * (power L:ℝ) + (20001/10000*e)*L < L := by
   unfold e
   linarith only [power_le big,big]
 
 theorem ordinary (big : 1152921504606846976 ≤ L) (pp : 0 < p)
     (tiny : (n:ℝ) < (20001/10000*e)*L*p) :
-    ((power L * (296183775*p) + n : ℕ):ℝ) < L*p := by
+    ((power L * (289151916*p) + n : ℕ):ℝ) < L*p := by
   have u := mul_lt_mul_of_pos_right (degree_room big) (by exact_mod_cast pp : (0:ℝ) < p)
   push_cast
   linarith only [tiny,u]
@@ -69,11 +69,11 @@ theorem weighted (big : 1152921504606846976 ≤ L)
   linarith only [u,tiny]
 
 theorem order_room (big : 1152921504606846976 ≤ L) (pp : 0 < p) :
-    ⌊(428884/100000*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+30002/10000*e)*L*p⌋₊ < power L * (999999*p) := by
+    ⌊(421783/100000*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+30002/10000*e)*L*p⌋₊ < power L * (999999*p) := by
   have lp : 0 < L := by linarith only [big]
   have ep := e_pos
   have pr := price_pos
-  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (428884/100000*e)*L*p)
+  have a := Nat.floor_le (by positivity : (0:ℝ) ≤ (421783/100000*e)*L*p)
   have b := Nat.floor_le (by positivity : (0:ℝ) ≤ (0*e)*L*p)
   have c := Nat.floor_le (by positivity : (0:ℝ) ≤ (price+30002/10000*e)*L*p)
   have u := mul_lt_mul_of_pos_right (available big) (by exact_mod_cast pp : (0:ℝ) < p)
@@ -90,7 +90,7 @@ def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
   Below E.deg (L*p) U ∧ Below τ (credit*L*p*38500000) U ∧
     ∃ A B C : R, U = A+B+C ∧
       Below E.deg (L*p) A ∧ Below E.deg (L*p) B ∧ Below E.deg (L*p) C ∧
-      Above E.grid ((428884/100000*e)*L*p) A ∧ Above E.origin ((0*e)*L*p) B ∧
+      Above E.grid ((421783/100000*e)*L*p) A ∧ Above E.origin ((0*e)*L*p) B ∧
       Above E.flag ((price+30002/10000*e)*L*p) C
 
 def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) : Prop :=

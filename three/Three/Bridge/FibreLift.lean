@@ -15,7 +15,7 @@ variable {R : Type} [CommRing R]
 theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 2)
     (x z : Slot → R) (s y t v d : R)
     (h₁ : y^3 = y*s^110 + Grouped.monomial w x)
-    (h₂ : s^6*t + d*v = 1)
+    (h₂ : s^10*t + d*v = 1)
     (h₃ : ∀ j, Grouped.monomial (Grouped.remove w j) x = d * z j)
     (hs : IsUnit s) (hx : IsUnit (Grouped.monomial w x)) :
     ∃ u, site w u = assemble x z s y t v d := by
@@ -33,12 +33,12 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 
   obtain ⟨a,he⟩ := ha.exists_right_inv
   obtain ⟨b,hf⟩ := (h1.mul h2).exists_right_inv
   obtain ⟨r,hr⟩ := hs.exists_right_inv
-  obtain ⟨f,hf₆⟩ := (hs.pow 6).exists_right_inv
+  obtain ⟨f,hf₁₀⟩ := (hs.pow 10).exists_right_inv
   let ψ := z 0 * b
   have hψ : ψ * (x 1 * x 2) = z 0 := by unfold ψ; rw [ mul_assoc, mul_comm b, hf,mul_one]
   have hψu : IsUnit ψ := isUnit_of_mul_isUnit_left (hψ.symm ▸ hz : IsUnit (ψ * (x 1*x 2)))
   obtain ⟨c,hg⟩ := hψu.exists_right_inv
-  let q := jet s ![r*(x 1*c-1),r*(x 2-1),r*(ψ-1)] 5 (factors (wp w))
+  let q := jet s ![r*(x 1*c-1),r*(x 2-1),r*(ψ-1)] 9 (factors (wp w))
   let u : Fin 6 → R := ![a*y,r*(x 1*c-1),r*(x 2-1),r*(ψ-1),s-1,f*(v-q)]
   have us : S₀ u = s := by
     change 1 + (s - 1) = s
@@ -50,8 +50,8 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 
   have u₂ : base u 2 = ψ := eq _
   have uv : V w u = v := by
     rw [V,us]
-    change q + s^6 * (f * (v-q)) = _
-    rw [← mul_assoc,hf₆]; ring
+    change q + s^10 * (f * (v-q)) = _
+    rw [← mul_assoc,hf₁₀]; ring
   have ub₁ : coord w u 1 = x 1 := by
     change base u 0 * base u 2 = x 1
     rw [u₀,u₂,mul_assoc,mul_comm c,hg,mul_one]
@@ -89,7 +89,7 @@ theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 
     rw [uk,ud,h₃] at hh
     exact hh.symm
   have ut : T w u = t := by
-    apply (hs.pow 6).mul_left_cancel
+    apply (hs.pow 10).mul_left_cancel
     have ht := unit w u
     rw [us,uv,ud] at ht
     exact add_right_cancel (ht.trans h₂.symm)

@@ -80,10 +80,13 @@ theorem lift : CanLift := by
     unfold Lift.w513643 Lift.w676101
     refine cost.trans ((mul_le_mul_of_nonneg_left h.2.2.2.2.1 u0).trans ?_)
     change u * ((1 + 100 / W.t) * ((j : ℕ) + 1) * u * _ * z + _) ≤ _
-    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (8 * 10^73 * (2 * Real.log W.J + 4)^7) by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (8 * 10^47 * (2 * Real.log W.J + 4)^7) by positivity)]
   · refine hB1.trans (h.2.2.2.2.2.1.trans ?_)
-    have e : W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := pow_le_pow_of_le_one (by positivity)
-      (inv_le_one_of_one_le₀ t1) (by decide)
+    have e : 5 * W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := by
+      rw [pow_succ,←mul_assoc]
+      have b : W.t⁻¹ ≤ 1 / 20 := by rw [one_div]; exact inv_anti₀ (by norm_num) w739633
+      linarith only [mul_le_mul_of_nonneg_left b (show 0 ≤ W.t⁻¹ ^ 3 by positivity),
+        show 0 ≤ W.t⁻¹ ^ 3 by positivity]
     have card0 : (0:ℝ) ≤ w473136 W.J := by positivity
     exact le_add_of_le_of_nonneg
       (mul_le_mul_of_nonneg_right (by linarith [show 0 ≤ W.t⁻¹^3 by positivity]) card0) (by positivity)
@@ -109,7 +112,13 @@ theorem lift : CanLift := by
     rw [v746865.w817772] at round
     refine (dist_triangle _ _ _).trans (add_le_add round ?_)
     rw [w903466.v039638]
-    exact mul_le_mul (coe.le.trans up) red dist_nonneg (by positivity)
+    have u' : u ≤ 18 / 25 * W.t^(W.b+1) := by
+      have a : u ≤ (l:ℝ) := mul_le_of_le_one_right hl.1.le (by linarith)
+      refine a.trans ?_
+      change 7071/10000 * W.t^(W.b+1) ≤ _
+      exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+    refine le_trans (mul_le_mul (coe.le.trans u') red dist_nonneg (by positivity)) ?_
+    exact le_of_eq (by ring)
 
 #print axioms lift
 end ErdosWoods.Three.Levels

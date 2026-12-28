@@ -54,13 +54,13 @@ theorem simultaneous [IsDomain R] [CharP R p] (nz : lo s ≠ 0)
 omit [Fact p.Prime] in
 /-- The slack variables turn an expansion after multiplication by S
 into an expansion of the original polynomial. -/
-theorem inverse_step {S T V w v : R} (hs : E.deg.le 6 S) (ht : E.deg.le p T)
+theorem inverse_step {S T V w v : R} (hs : E.deg.le 10 S) (ht : E.deg.le p T)
     (hv : E.deg.le p V) (hw : E.deg.le p w) (flag : E.flag.ge p w)
     (low : E.deg.le p v) (orig : E.origin.ge p v)
     (eq : E.grid.ge p (S^p*T+w*V-1-v)) :
-    Pieces E (7*p) p (1 - S^p*T) := by
+    Pieces E (11*p) p (1 - S^p*T) := by
   have a := (Pieces.flag (E:=E) hw flag).mul (Pieces.small hv)
-  have b : E.deg.le (7*p) (S^p*T+w*V-1-v) := by
+  have b : E.deg.le (11*p) (S^p*T+w*V-1-v) := by
     have t := E.deg.mul (E.deg.pow hs p) ht
     exact E.deg.sub (E.deg.sub
       (E.deg.add (E.deg.mono t (by omega)) (E.deg.mono (E.deg.mul hw hv) (by omega)))

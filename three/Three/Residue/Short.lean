@@ -20,7 +20,7 @@ open w439130.E.w999802
 
 variable [v080436] {A : v746865} (d : v622112 A)
 
-def slender (s : Sc) : ℝ := (10^10 * v594492 s ^ 20)⁻¹
+def slender (s : Sc) : ℝ := (4 * 10^4 * v594492 s ^ 20)⁻¹
 def depth (s : Sc) : ℝ := slender s * s.lam / 52
 def fund (s : Sc) : ℝ := 10 * credit s
 

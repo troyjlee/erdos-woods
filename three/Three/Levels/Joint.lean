@@ -20,12 +20,12 @@ variable {A : v746865} (d : v622112 A) {n : ℕ} {J t : ℝ} {Λ : Finset ℝ} (
 open Classical in
 def OneLift (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ) (y : A.M.F) (w757149 : Finset ℕ) : Prop :=
   A.w152852 y ∧ y.v463997 = 0 ∧ y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C * (8 * 10^73 * (2 * Real.log J + 4)^7) / 4 ∧
-    (w757149.card : ℝ) ≤ t⁻¹ ^ 4 * w473136 J ∧
+    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C * (8 * 10^47 * (2 * Real.log J + 4)^7) / 4 ∧
+    (w757149.card : ℝ) ≤ 5 * t⁻¹ ^ 4 * w473136 J ∧
     ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →
       v973332.w662836 (Setoid.ker E) I → v973332.w662836 (Setoid.ker L) I → w080701.w631387 I (fun ω => E ω ≠ L ω) ≤ J⁻¹ ^ 4 →
       dist (A.w420401 p y) ((𝒥 p h h').comb (fun _ : Unit => E) fun q => if q.2 = (l, j) then 1 else 0) ≤
-        2 * t⁻¹ ^ 4
+        5 * t⁻¹ ^ 4
 
 structure TightLevel (b C : ℕ) (J t : ℝ) (Λ : Finset ℝ) (ζ : ∀ P : Nat.Primes, w745122 (p := P) (A.res P) n) : Prop where
   w865349 : 3 ≤ t
@@ -147,7 +147,7 @@ open Classical in
 theorem OneLift.reduceAt (h : OneLift d 𝒥 C l j z L y w757149) (hL : Loc L) {P : Nat.Primes} (h₁ h₂) (hP : P.1 ∉ w757149)
     {E : Unit → w131897 → ZMod ((P : ℕ) ^ n)} (hE : w369767 fun ω α => E α ω)
     (hat : (v780494 fun ω => ∃ α, E α ω ≠ (L ω : ZMod _)) ≤ J⁻¹ ^ 4) :
-    dist (A.w420401 P y) ((𝒥 P h₁ h₂).comb E fun q => if q.2 = (l, j) then 1 else 0) ≤ 2 * t⁻¹ ^ 4 := by
+    dist (A.w420401 P y) ((𝒥 P h₁ h₂).comb E fun q => if q.2 = (l, j) then 1 else 0) ≤ 5 * t⁻¹ ^ 4 := by
   have w745764 : w369767 (E ()) := (w080701.w834876.1 hE).1 ()
   obtain ⟨I, hI⟩ := w745764.1.v908891 hL
   have w544493 : DependsOn (E ()) (I : Set v642603) := fun _ _ e => congrArg Prod.fst (hI e)

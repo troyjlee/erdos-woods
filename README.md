@@ -37,7 +37,7 @@ offset $i=0,1,2$. This includes a pair of different starts with identical
 prime sets. For $N=y+1$, the larger middle term, the Lean proofs give
 
 $$
-2^{56}<y \qquad\text{and}\qquad \ln N<\frac{9}{16}\,2^{220{,}235}.
+2^{56}<y \qquad\text{and}\qquad \ln N<\frac{9}{16}\,2^{219{,}898}.
 $$
 
 The [lower bound](lower/README.md) uses a finite search certified in Lean.
@@ -48,7 +48,7 @@ The [original cutoff](three/Three/Cutoff/Main.lean) and the
 
 [Interval.lean](Interval.lean) combines the estimates. It also proves that
 three terms suffice exactly when there is no match with
-$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{220{,}235}}$. This finite range is
+$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{219{,}898}}$. This finite range is
 far too large for direct search.
 
 This bound combines a [single angular interval](three/Three/Levels/Joint.lean)
@@ -64,8 +64,17 @@ combined result after both builds, run this from the repository root.
 
 ~~~sh
 cd three
-lake env sh -c 'export LEAN_PATH="../lower/.lake/build/lib/lean:$LEAN_PATH"; lean -j2 -s65536 ../Interval.lean'
+lake env sh -ec '
+  export LEAN_PATH="../lower/.lake/build/lib/lean:$LEAN_PATH"
+  lean -j2 -s65536 -R .. -o .lake/build/lib/lean/Interval.olean ../Interval.lean
+  lean -j2 -s65536 --run Three/MeanScale/Verify.lean interval
+'
 ~~~
+
+The first Lean command checks both interval theorems and prints their axioms.
+The second replays the joint proof from an empty kernel and checks
+`ordered_interval` and `ordered_interval_iff` against their
+[independent statements](three/Three/MeanScale/Reference.lean).
 
 ## Why four terms suffice
 

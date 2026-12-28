@@ -26,8 +26,8 @@ private def price (w : Slot → ℕ) (i : Fin 6) : Axis → ℕ
   | .z j => zp w i j
   | .s => active i 4
   | .y => cost (bp w) i + active i 0
-  | .T => cost (wp w) i + 5*activeBase i + active i 5
-  | .V => 5*activeBase i + 6*active i 4 + active i 5
+  | .T => cost (wp w) i + 9*activeBase i + active i 5
+  | .V => 9*activeBase i + 10*active i 4 + active i 5
   | .W => cost (wp w) i
 
 private theorem numeric : ∀ k i a, price (Grouped.weight k) i a ≤ axisDegree i ∧
@@ -48,9 +48,9 @@ private theorem s_cost : (S₀ (slice z i)).totalDegree ≤ active i 4 := by
   refine (totalDegree_add _ _).trans (max_le ?_ (degree z i 4))
   simp
 
-private theorem sixth_cost : (S₀ (slice z i)^6).totalDegree ≤ 6*active i 4 := by
+private theorem tenth_cost : (S₀ (slice z i)^10).totalDegree ≤ 10*active i 4 := by
   refine (totalDegree_pow _ _).trans ?_
-  simpa [mul_comm] using Nat.mul_le_mul_left 6 (s_cost z i)
+  simpa [mul_comm] using Nat.mul_le_mul_left 10 (s_cost z i)
 
 private theorem base_cost (j : Slot) :
     (base (slice z i) j).totalDegree ≤ dc i j := by
@@ -139,8 +139,8 @@ private theorem site_cost (w : Slot → ℕ) (a : Axis) :
   | s => exact s_cost z i
   | y => exact y_cost z i w
   | T =>
-    change (offset u 5 (factors (wp w)) - W w u * u 5).totalDegree ≤ _
-    have h := offset_cost z i 5 (factors (wp w))
+    change (offset u 9 (factors (wp w)) - W w u * u 5).totalDegree ≤ _
+    have h := offset_cost z i 9 (factors (wp w))
     rw [factors_sum] at h
     refine (totalDegree_sub _ _).trans (max_le ?_ ((totalDegree_mul _ _).trans ?_))
     · simp only [price,cost,smul_eq_mul] at *
@@ -150,7 +150,7 @@ private theorem site_cost (w : Slot → ℕ) (a : Axis) :
     change (V w u).totalDegree ≤ _
     refine (totalDegree_add _ _).trans (max_le ?_ ((totalDegree_mul _ _).trans ?_))
     · exact (jet_cost z i _ _).trans ((Nat.le_add_right ..).trans (Nat.le_add_right ..))
-    exact Nat.add_le_add ((sixth_cost z i).trans (Nat.le_add_left ..)) (degree z i _)
+    exact Nat.add_le_add ((tenth_cost z i).trans (Nat.le_add_left ..)) (degree z i _)
   | W => exact product_cost z i (wp w)
 
 theorem line_cost (k : Row) (a : Axis) :

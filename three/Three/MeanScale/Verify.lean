@@ -3,19 +3,20 @@ import Lean
 /-!
 From the source root run `lean -j2 -s65536 --run Three/MeanScale/Verify.lean`
 with Main and Reference built on LEAN_PATH.
+Pass `interval` to check the two joint statements after compiling Interval.lean.
 The two imports are separate. Neither environment is the kernel replay base.
 -/
 
 open Lean
 
-private def targets : List Name :=
+private def upperTargets : List Name :=
   [`radical, `inclusion, `counterexample, `centres, `natural, `finite]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
-private def closure (proof reference : Environment) :
+private def closure (proof reference : Environment) (ns : Name) (targets : List Name) :
     IO (Std.HashMap Name ConstantInfo) := do
-  let mut pending := targets.map (`ErdosWoods.Three.MeanScale ++ ·)
+  let mut pending := targets.map (ns ++ ·)
   let mut all : Std.HashMap Name ConstantInfo := {}
   while !pending.isEmpty do
     let n :: rest := pending | throw <| IO.userError "Empty stack"
@@ -45,11 +46,11 @@ private def closure (proof reference : Environment) :
       unless all.contains dep do pending := dep :: pending
   return all
 
-def main : IO Unit := do
+private def verify (proofModule ns : Name) (targets : List Name) : IO Unit := do
   initSearchPath (← findSysroot)
   let reference ← importModules #[{module := `Three.MeanScale.Reference}] {}
-  let proof ← importModules #[{module := `Three.MeanScale.Main}] {}
-  let all ← closure proof reference
+  let proof ← importModules #[{module := proofModule}] {}
+  let all ← closure proof reference ns targets
   for t in targets do
     let some (.defnInfo r) := reference.find? (`MeanScaleReference ++ t)
       | throw <| IO.userError s!"Missing reference statement for {t}"
@@ -66,7 +67,7 @@ def main : IO Unit := do
   -- Ask the kernel to accept each theorem *at the independent type* without
   -- adding any definitions from Reference. This unfolds the project's aliases.
   for t in targets do
-    let n := `ErdosWoods.Three.MeanScale ++ t
+    let n := ns ++ t
     let some (.thmInfo h) := checked.find? n | throw <| IO.userError s!"Expected theorem {n}"
     let some (.defnInfo r) := reference.find? (`MeanScaleReference ++ t)
       | throw <| IO.userError s!"Missing reference statement for {n}"
@@ -79,3 +80,9 @@ def main : IO Unit := do
       throw <| IO.userError s!"Reference type rejected for {n} with {← (err.toMessageData {}).toString}"
     | .ok _ => pure ()
     IO.println s!"Kernel verified {n} at its independent type."
+
+def main (args : List String) : IO Unit := do
+  match args with
+  | [] => verify `Three.MeanScale.Main `ErdosWoods.Three.MeanScale upperTargets
+  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
+  | _ => throw <| IO.userError "Expected no arguments or the word interval"
