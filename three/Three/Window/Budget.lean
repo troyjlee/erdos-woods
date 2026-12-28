@@ -24,14 +24,14 @@ open private Refine.large Refine.log_q Refine.grid_room Refine.relax Refine.loss
 open Rule (nums powers Label small_cost intHeight_nat s_log num_cost tiny)
 variable {N q : ℕ}
 
-def activeHeight (a : Data N) := 100000/99999 * log a.U
+def activeHeight (a : Data N) := 1000000/999994 * log a.U
 
 theorem floor_U (a : Data N) : 177299 * log N ≤ 100000 * log a.U := by
   have low : ((177299:ℕ):ℝ) * log N ≤ 100000 * log a.U := a.lower
   simpa only [Nat.cast_ofNat] using low
 
 theorem room (a : Data N) (hn : 2 ≤ N) :
-    177299/99999 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
+    1772990/999994 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
   have hp := log_nonneg (by exact_mod_cast (show 1 ≤ N by omega) : (1:ℝ) ≤ N)
   unfold activeHeight
   constructor <;> linarith only [floor_U a,a.upper hn,hp]
@@ -74,8 +74,9 @@ private theorem fits (a : Data N) (hn : 2 ≤ N) (high : floorHeight ≤ log N)
   obtain ⟨hU,sU⟩ := room a hn
   obtain ⟨lo,hi⟩ := mass_range a hn hq
   have hj : 0 < activeHeight a := by linarith only [hp,hU]
-  have t := mul_le_mul_of_nonneg_right tiny hj.le
-  have eq : 99999 * activeHeight a = 100000 * log a.U := by unfold activeHeight;ring
+  have tiny' : 1/(scale:ℝ) ≤ 1/10000000000 := by norm_num [scale]
+  have t := mul_le_mul_of_nonneg_right tiny' hj.le
+  have eq : 999994 * activeHeight a = 1000000 * log a.U := by unfold activeHeight;ring
   have short (v : Grouped.Coin → ℕ) (hv : ∀ k, v k ≤ 1) :
       Grouped.exponent a q v * log q ≤ (1-1/(scale:ℝ))*activeHeight a := by
     have z : (Grouped.exponent a q v:ℝ) + a.mass q ≤ 3*(55*(level q N:ℝ)) := by

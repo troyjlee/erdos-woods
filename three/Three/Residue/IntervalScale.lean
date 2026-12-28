@@ -39,6 +39,11 @@ def rowError [v080436] (s : Sc) (j : ℕ) :=
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
 
+/-- The diagonal seed in row two is used exactly once. The lower row
+and every extension are paid for out of the smaller recurring allowance. -/
+def extra [v080436] (s : Sc) (j : ℕ) : ℝ :=
+  if j = 2 then cycles s ^ 3 * narrow s else 0
+
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
@@ -169,33 +174,46 @@ theorem row_step {j r : ℕ} (hj : j+1 ≤ 2) (hr : (r:ℝ) ≤ cycles s) :
     norm_num [rowError, initialAcc] at b ⊢ <;>
       linarith only [b,h.step_cost,hs,h.epsilon,h.diagonal_eq]
 
-theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s := by
+theorem extra_nonneg (j : ℕ) : 0 ≤ extra s j := by
+  have := h.narrow_pos
+  have := h.cycle_one
+  unfold extra
+  split <;> positivity
+
+theorem total_height {j : ℕ} (hj : j ≤ 2) :
+    2 * cycles s ^ j * reserve s + extra s j ≤ (2 * cycles s ^ 3) * narrow s := by
   have hz := h.cycle_one
-  refine le_trans ?_ h.size.window
-  change _ ≤ 2 * 10 ^ 144 * cycles s ^ 72
-  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega))
-    (pow_nonneg (by linarith) _) (by norm_num)
+  have p : 0 < cycles s := zero_lt_one.trans_le hz
+  have a : 8 * cycles s ^ j ≤ cycles s ^ 3 := by
+    rw [pow_succ]
+    calc
+      _ ≤ 8 * cycles s ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hz hj) (by norm_num)
+      _ ≤ cycles s ^ 2 * cycles s := by
+        rw [mul_comm 8]
+        exact mul_le_mul_of_nonneg_left (by linarith only [h.cycle_big]) (sq_nonneg _)
+  have b := mul_le_mul_of_nonneg_right a h.narrow_pos.le
+  have c := mul_nonneg (pow_nonneg p.le 3) h.narrow_pos.le
+  unfold reserve extra
+  split <;> linarith only [b,c]
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^95 * (2 * Real.log s.J + 4)^12) / 4 := by
+    2 * cycles s ^ j * reserve s + extra s j ≤
+      v594492 s ^ (3*n+14) * (8 * 10^95 * (2 * Real.log s.J + 4)^10) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
-  rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^95)*cycles s^(j+10) ≤ 32 * 10^95 * cycles s^12 :=
-    mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (by positivity) (by norm_num)
-  unfold reserve narrow
+  refine (h.total_height hj).trans ?_
+  unfold narrow
   calc
-    _ = ((32*10^95)*cycles s^(j+10)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
-    _ ≤ (32*10^95 * cycles s^12) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
+    _ ≤ (2 * cycles s ^ 3) * ((v594492 s ^ n)^3 *
+        (v594492 s ^ 14 * (10^95 * cycles s^7))) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
-    2 * cycles s ^ j * reserve s ≤ s.lam * s.J := by
-  have c := (h.height_coeff hj).trans (le_self_pow₀ h.one (by decide : 2 ≠ 0))
-  convert h.coverage c using 1
-  unfold reserve
-  ring
+    2 * cycles s ^ j * reserve s + extra s j ≤ s.lam * s.J := by
+  have c := (h.poly (a:=2) (j:=3) (by norm_num) (by decide)).trans
+    (le_self_pow₀ h.one (by decide : 2 ≠ 0))
+  exact (h.total_height hj).trans (h.coverage c)
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
     (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.lam * s.J) :

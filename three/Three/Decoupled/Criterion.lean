@@ -92,11 +92,11 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
         rw [hQ_eq]; unfold eps_dec
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
         have h1 : (2 : ℝ) ^ 201 ≤ Q_dec := by exact_mod_cast (Q_dec_bounds).1
-        calc 1 * (2 : ℝ) ^ 4532 ≤ 65584211097867779072 * ((2 : ℝ) ^ 201) ^ 60 := by
+        calc 1 * (2 : ℝ) ^ 4532 ≤ 69043551805285400576 * ((2 : ℝ) ^ 201) ^ 60 := by
               rw [one_mul, ← pow_mul]
               exact le_trans (pow_le_pow_right₀ (by norm_num) (by decide : 4532 ≤ 201 * 60))
                 (le_mul_of_one_le_left (by positivity) (by norm_num))
-          _ ≤ 65584211097867779072 * (Q_dec : ℝ) ^ 60 :=
+          _ ≤ 69043551805285400576 * (Q_dec : ℝ) ^ 60 :=
               mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h1 60) (by norm_num)
       hq22_u0 := by
         rw [hQ_eq]; unfold u0_dec Q_dec
@@ -414,7 +414,7 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   have hws : 82 * (w756867 Window.graph.f.P + 3) ≤ w_single_dec := by
     rw [graph_P_count]; exact le_rfl
   have rules := Window.graph.transferSplit (s := Window.Broad.s) (η := eta_dec)
-    (g_max := 3338774 / 1000000000) (diff_max := 1038 / 1000000000)
+    (g_max := 3338774 / 1000000000) (diff_max := 1052 / 1000000000)
     bnd Window.Broad.δ_upper Window.origin hU.w705503
     graph_P_supOnly graph_P_tight graph_ω1
     (by have := u0_dec_pos; positivity)
@@ -426,30 +426,31 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
     (by norm_num [Window.e]) I.nonneg paid ?_ rules⟩
   exact laws.nonneg
 
-/-- Keep the factor 7/4 from the comparison and pay for the last cycle at T. -/
-theorem chooseHeight_dec {J : ℝ} (hj : (7:ℝ)/4 * 2^222104 ≤ J) :
+/-- Pay the exact mantissa of the final cycle using the comparison at 9/16. -/
+theorem chooseHeight_dec {J : ℝ} (hj : (997:ℝ)/1000 * 2^222060 ≤ J) :
     ∃ t, Residue.Scaled J t ∧ t_min_dec ≤ t := by
-  have hT : t_min_dec = (1068385:ℝ) * 2^2218 := by
+  have hT : t_min_dec = (1041276:ℝ) * 2^2218 := by
     rw [t_min_dec, r_t_dec, Nat.cast_ofNat]
-  refine Arithmetic.scaledHeight (bits:=1698) (by decide) ?_ ?_ ?_ ?_
+  refine Arithmetic.scaledHeight (bits:=1739) (by decide) ?_ ?_ ?_ ?_
   · rw [hT]
     exact le_mul_of_one_le_left (by positivity) (by norm_num)
   · rw [hT]
-    exact_mod_cast (show 1068385 * (2:ℕ)^2218 ≤ 2^2240 by decide +kernel)
+    exact_mod_cast (show 1041276 * (2:ℕ)^2218 ≤ 2^2240 by decide +kernel)
   · rw [hT]
-    exact_mod_cast (show (2:ℕ)^1698 * (32 * 10^95 * 310000^12) ≤ 1068385 * 2^2218 by decide +kernel)
-  · have cert : (1068385:ℝ)^100 ≤ 7 * 2^2000 := by
-      exact_mod_cast (show (1068385:ℕ)^100 ≤ 7 * 2^2000 by decide +kernel)
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left hj (show (0:ℝ) ≤ 2^1698 by positivity))
+    exact_mod_cast (show (2:ℕ)^1739 * (2 * 10^95 * 309000^10) ≤ 1041276 * 2^2218 by decide +kernel)
+  · have cert : (1041276:ℝ)^100 ≤ (997:ℝ)/1000 * 2^1999 := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
+      exact_mod_cast (show (1041276:ℕ)^100 * 1000 ≤ 997 * 2^1999 by decide +kernel)
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left hj (show (0:ℝ) ≤ 2^1739 by positivity))
     rw [hT,mul_pow,← pow_mul]
     calc
-      _ ≤ 7 * (2:ℝ)^2000 * 2^(2218*100) := mul_le_mul_of_nonneg_right cert (by positivity)
-      _ = (2:ℝ)^1698 * (7/4 * 2^222104) := by
-        rw [mul_assoc,← pow_add,mul_left_comm ((2:ℝ)^1698),← pow_add,
-          show (1698+222104:ℕ) = 2+(2000+2218*100) by decide, pow_add _ 2,
-          ← mul_assoc,show (7:ℝ)/4*2^2=7 by norm_num]
+      _ ≤ 997/1000 * (2:ℝ)^1999 * 2^(2218*100) :=
+        mul_le_mul_of_nonneg_right cert (by positivity)
+      _ = (2:ℝ)^1739 * (997/1000 * 2^222060) := by
+        rw [mul_assoc,← pow_add,mul_left_comm ((2:ℝ)^1739),← pow_add,
+          show (1739+222060:ℕ) = 1999+2218*100 by decide]
 
-theorem estimate_dec : Threshold.Estimate ((2 : ℝ) ^ 222104) := by
+theorem estimate_dec : Threshold.Estimate ((9:ℝ)/16 * 2^222060) := by
   refine Window.sharpAt ?_ charge_dec (by decide)
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj

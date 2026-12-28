@@ -27,7 +27,7 @@ variable [v080436] {A : v746865} {s : Sc}
 abbrev Approx (j : ℕ) := w181769.w978549 d B (fun p => (B p).T.G j)
 
 def First : Prop := ∀ j ≤ 2, ∀ z : ℝ, cutoff s ≤ z → z ≤ 30 * cutoff s →
-    Approx d B j z (2 * initialAcc s j) (reserve s)
+    Approx d B j z (2 * initialAcc s j) (reserve s + extra s j)
 
 def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
     30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 4 → ε₂ ≤ w485201 s 4 →
@@ -39,7 +39,7 @@ def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
 
 def Enlarged : Prop := ∀ j ≤ 2, ∀ z : ℝ, 10 * cutoff s ≤ z → z ≤ 2 * s.J →
     Approx d B j z (rowError s j)
-      (slopeCost s * j * z + (2 * cycles s ^ j - 1) * reserve s)
+      (slopeCost s * j * z + ((2 * cycles s ^ j - 1) * reserve s + extra s j))
 
 private theorem zero (hc : d.w339979 2000) (h : Window s) (z e D : ℝ)
     (he : 0 ≤ e) (hD : 0 ≤ D) : Approx d B 0 z e D := by
@@ -72,7 +72,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     intro _ z _ _
     apply zero d B hc h
     · simp [rowError]
-    · simpa using hL
+    · simpa [extra] using hL
   | succ j ih =>
     set u := 2 * initialAcc s (j+1)
     intro hj z hz₁ hz₂
@@ -80,7 +80,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     have hj' : (j : ℝ) + 1 ≤ 2 := by exact_mod_cast hj
     let P : ℕ → ℝ → ℝ → Prop := fun r _ w => Approx d B (j + 1) w
       (u + r * (rowError s j + 8 * stepAccuracy s))
-      (slopeCost s * ((j : ℝ) + 1) * w + L + r * ((2 * R ^ j - 1) * L + L))
+      (slopeCost s * ((j : ℝ) + 1) * w + (L + extra s (j+1)) + r * ((2 * R ^ j - 1) * L + L))
     have hE : ∀ r : ℕ, r ≤ N → u + r * (rowError s j + 8 * stepAccuracy s) ≤
         rowError s (j + 1) := fun r hr =>
       h.row_step hj ((Nat.cast_le.2 hr).trans (hN.trans (sub_le_self _ (by norm_num))))
@@ -109,17 +109,19 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
       have p₀ := h.error (show j ≤ 2 by omega)
       have g₁ := h.height hj
       have g₀ := h.height (show j ≤ 2 by omega)
+      have ez : extra s j = 0 := if_neg (by omega)
+      rw [ez, add_zero] at H₂ g₀
       have i₂ : (2 * R ^ j - 1) * L = 2 * R ^ j * L - L := by ring
       have i₃ : (2 * R ^ (j + 1) - 1) * L = 2 * R ^ (j + 1) * L - L := by ring
       have a₁ := h.affordable (i:=(j:ℝ)+1) (z:=w/2 + cutoff s)
-        (y:= L + r*((2*R^j-1)*L+L)) (by positivity) hj'
+        (y:= (L + extra s (j+1)) + r*((2*R^j-1)*L+L)) (by positivity) hj'
         (by linarith) (by linarith) (by linarith)
       have a₂ := h.affordable (i:=j) (z:=w - Real.log (w288375 w))
         (y:= (2*R^j-1)*L) (by positivity) (by linarith)
         (by linarith) (by linarith) (by linarith)
       have D := extend (j := j) w (u + r * (rowError s j + 8 * stepAccuracy s))
         (rowError s j)
-        (slopeCost s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + L + r * ((2 * R ^ j - 1) * L + L))
+        (slopeCost s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + (L + extra s (j+1)) + r * ((2 * R ^ j - 1) * L + L))
         (slopeCost s * j * (w - Real.log (w288375 w)) + (2 * R ^ j - 1) * L)
         (by omega) h₁ h₂ (by linarith) (by linarith) (by linarith) a₂ H H₂
       refine w181769.w603088 D (le_of_eq (by push_cast; ring)) ?_

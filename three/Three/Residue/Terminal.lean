@@ -20,19 +20,61 @@ open w439130.E.w999802
 
 open private w439130.E.w999802.w993482 from P.M56764
 
-theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
-    s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
-  have pp := h.positive
-  have hs := h.diagonal_budget hj hr
-  rw [inv_mul_le_iff₀ pp]
+/-- Row one needs just one amplification, so it fits in the recurring
+allowance even after multiplying its price by the cube of the step count. -/
+theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
+    {j : ℕ} (hj : j ≤ 1) :
+    6000 * boost s ^ j * cycles s ^ 3 ≤ 10^14 * v594492 s ^ 16 := by
+  have hp := h.pos
+  have hz := zero_lt_one.trans_le h.cycle_one
+  have a : boost s ^ j ≤ 16384 * (accuracy s)⁻¹ ^ 2 :=
+    (pow_le_pow_right₀ h.boost_one hj).trans (by rw [pow_one]; exact h.boost_le)
+  have b := (h.poly (a:=1) (j:=5) (by norm_num) (by decide)).trans
+    (le_self_pow₀ h.one (by decide : 8 ≠ 0))
+  rw [one_mul] at b
   calc
-    _ = (6000 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by unfold fund credit; ring
-    _ ≤ (10^14 * v594492 s ^ 16) * (s.lam^4 / v594492 s^2 * tariff s) :=
-      mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.tariff_pos; positivity)
-    _ = s.lam * narrow s := by
-      have := h.pos
-      unfold narrow tariff spread friction
-      field_simp
+    _ ≤ 6000 * (16384 * (accuracy s)⁻¹ ^ 2) * cycles s ^ 3 := by gcongr
+    _ = (6000 * 16384 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
+      rw [accuracy,inv_inv]
+      ring
+    _ ≤ 10^14 * (v594492 s ^ 8 * v594492 s ^ 8) := by gcongr <;> norm_num
+    _ = _ := by ring
+
+set_option maxHeartbeats 1000000 in
+theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
+    {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
+    s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s + extra s j := by
+  have pp := h.positive
+  have hp := h.pos
+  have hz := zero_lt_one.trans_le h.cycle_one
+  have hτ := h.tariff_pos
+  rw [inv_mul_le_iff₀ pp]
+  have eq : 3 * boost s ^ j * fund s =
+      (6000 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by
+    unfold fund credit
+    ring
+  rw [eq]
+  by_cases e : j = 2
+  · refine le_trans ?_ (mul_le_mul_of_nonneg_left
+      (le_add_of_nonneg_left h.narrow_pos.le) pp.le)
+    rw [extra,if_pos e]
+    refine le_trans (mul_le_mul_of_nonneg_right (h.diagonal_budget hj hr)
+      (by positivity : 0 ≤ s.lam^4 / v594492 s^2 * tariff s)) (le_of_eq ?_)
+    unfold narrow tariff spread friction
+    field_simp <;> ring
+  · refine le_trans ?_ (mul_le_mul_of_nonneg_left
+      (le_add_of_nonneg_right (h.extra_nonneg j)) pp.le)
+    calc
+      _ = (6000 * boost s ^ j * cycles s ^ 3) *
+          (s.lam^4 / v594492 s^2 * (10^81 * cycles s^7)) := by
+        unfold tariff spread friction
+        ring
+      _ ≤ (10^14 * v594492 s ^ 16) *
+          (s.lam^4 / v594492 s^2 * (10^81 * cycles s^7)) :=
+        mul_le_mul_of_nonneg_right (h.early_budget (by omega : j ≤ 1)) (by positivity)
+      _ = s.lam * narrow s := by
+        unfold narrow
+        field_simp <;> ring
 
 set_option maxHeartbeats 1800000 in
 theorem Window.terminal [v080436] [row : TowerRow] {s : Sc} (adm : Window s)
@@ -40,7 +82,7 @@ theorem Window.terminal [v080436] [row : TowerRow] {s : Sc} (adm : Window s)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) (j : ℕ) (hj : j ≤ 2) (hr : j = row.index)
     (round : Lifted d T j j) (V : w131897 → ℤ) (w104601 : w323743 s 2 10 V)
     (hV : ∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 (ex 2 j)) :
-    ∃ y, IsRat d y (v594492 s + 1) (narrow s) ∧
+    ∃ y, IsRat d y (v594492 s + 1) (narrow s + extra s j) ∧
       w181769.w076961 𝒮 (target s) (target s) y (fun p => (𝒮 p).T.G j) V := by
   obtain ⟨y, eqv, w305471, lifts⟩ := round
   have ht := adm.big

@@ -19,18 +19,18 @@ variable {T J t : ℝ} {bits : ℕ}
 /-- Transport a numerical inequality at T to all larger scales. -/
 private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
     (hT : 0 < T) (ht : T ≤ t) (hz : 0 ≤ Z)
-    (hZ : Z ≤ 310000 + 200 * (log t - log T))
-    (budget : c * 310000^k ≤ T) : c * Z^k ≤ t := by
+    (hZ : Z ≤ 309000 + 200 * (log t - log T))
+    (budget : c * 309000^k ≤ T) : c * Z^k ≤ t := by
   let u := (log t - log T) / 72
   have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (log_le_log hT ht)) (by norm_num)
   have h1 : 1 ≤ exp u := one_le_exp hu
-  have h2 : Z ≤ 310000 * exp u := by
+  have h2 : Z ≤ 309000 * exp u := by
     have a := add_one_le_exp u
     have b : 72*u = log t - log T := by unfold u; ring
     linarith only [a,b,hZ,hu]
   calc
-    _ ≤ c * (310000 * exp u)^k := by gcongr
-    _ = c * 310000^k * (exp u)^k := by rw [mul_pow,mul_assoc]
+    _ ≤ c * (309000 * exp u)^k := by gcongr
+    _ = c * 309000^k * (exp u)^k := by rw [mul_pow,mul_assoc]
     _ ≤ T * (exp u)^72 := mul_le_mul budget (pow_le_pow_right₀ h1 hk)
       (by positivity) hT.le
     _ = t := by
@@ -38,9 +38,9 @@ private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
             push_cast; unfold u; ring,exp_sub,exp_log (hT.trans_le ht),exp_log hT]
       field_simp
 
-theorem scaledHeight (hb : 700 ≤ bits)
+theorem scaledHeight (hb : 1700 ≤ bits)
     (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
-    (pay : (2:ℝ)^bits * (32 * 10^95 * 310000^12) ≤ T)
+    (pay : (2:ℝ)^bits * (2 * 10^95 * 309000^10) ≤ T)
     (large : T^100 ≤ (2:ℝ)^bits * J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
   have hT : 0 < T := lt_of_lt_of_le (by positivity) lo
@@ -66,23 +66,23 @@ theorem scaledHeight (hb : 700 ≤ bits)
     exact mul_le_mul_of_nonneg_right bitsLe (by positivity)
   have j1 : 1 ≤ J := (one_le_pow₀ h1).trans htJ
   have hz : 1 ≤ 2 * log J + 4 := by linarith only [log_nonneg j1]
-  have hZ : 2 * log J + 4 ≤ 310000 + 200 * (log t - log T) := by
+  have hZ : 2 * log J + 4 ≤ 309000 + 200 * (log t - log T) := by
     have top := log_le_log hT hi
     have a := congrArg log eq
     rw [log_pow,log_mul (by positivity) jpos.ne',log_pow] at a
     rw [log_pow] at top
     push_cast at a top
-    have off := mul_le_mul_of_nonneg_right (show (700:ℝ) ≤ bits by exact_mod_cast hb)
+    have off := mul_le_mul_of_nonneg_right (show (1700:ℝ) ≤ bits by exact_mod_cast hb)
       (log_nonneg (by norm_num : (1:ℝ) ≤ 2))
     linarith only [a,top,off,log_two_lt_d9]
   have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
     apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
-    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 310000^72 ≤ (2:ℕ)^2218 by decide +kernel)) lo
-  have c : (2:ℝ)^bits * (32 * 10^95 * (2 * log J + 4)^12) ≤ t := by
+    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 309000^72 ≤ (2:ℕ)^2218 by decide +kernel)) lo
+  have c : (2:ℝ)^bits * (2 * 10^95 * (2 * log J + 4)^10) ≤ t := by
     rw [← mul_assoc]
     apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
     rwa [mul_assoc]
-  have fee : t^99 * (32 * 10^95 * (2 * log J + 4)^12) ≤ J := by
+  have fee : t^99 * (2 * 10^95 * (2 * log J + 4)^10) ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<2^bits)
     rw [mul_left_comm,←eq,pow_succ]
     exact mul_le_mul_of_nonneg_left c (by positivity)
