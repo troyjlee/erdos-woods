@@ -1,13 +1,14 @@
 import Three.Window.Rule
 import Three.Rule.Length
+import Three.Volume.Coordinates
 
 /-!
 # Applying the refined tests
 
 After a change of length by a factor 100002/100000, the existing
 reciprocal interpolation theorem suffices. The full grid test uses no
-gap and the one-axis flag uses 10001ε/10000. In the lower test only the
-coefficient cut changes upon recovering the rounding margin.
+gap and the one-axis flag pays for the other fifteen coordinates.
+The lower test uses the complementary fraction of the width.
 -/
 
 set_option autoImplicit false
@@ -36,7 +37,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
       (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (409116/100000*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (379891/100000*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,18 +51,35 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 409116/100000*e-20001/10000*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
-      209106/100000*e by simp [Volume.fee];ring] at hj
+  rw [show 379891/100000*e-20001/10000*e-Volume.fee depth e (Finset.univ : Finset Axis) Finset.univ =
+      179881/100000*e by simp [Volume.fee];ring] at hj
   apply w230301.mpr
   intro u hu
   apply lt_of_le_of_lt _ (w230301.mp hj u hu)
   unfold Threshold.e e
   linarith only [hl]
 
+theorem flag_share :
+    16 * (w779380.v834982 depth flagSet).card = Fintype.card (v973332 depth) := by
+  have eq : (w779380.v834982 depth flagSet).card = 1 := by
+    apply Finset.card_eq_one.mpr
+    refine ⟨⟨(.W,0),by decide⟩,Finset.ext fun β => ?_⟩
+    rw [w779380.v834982,Finset.mem_filter,flagSet,Finset.mem_singleton]
+    refine ⟨fun h => Finset.mem_singleton.mpr ?_,fun h => ?_⟩
+    · obtain ⟨⟨i,j⟩,hj⟩ := β
+      have hi : i = .W := h.2
+      subst i
+      have hj' : j < 1 := hj
+      exact Subtype.ext (Prod.ext rfl (show j = 0 by omega))
+    · obtain rfl := Finset.mem_singleton.mp h
+      exact ⟨Finset.mem_univ _,rfl⟩
+  rw [eq]
+  exact (show (16:ℕ) * 1 = 16 by decide).trans Volume.coordinate_count.symm
+
 theorem upper_goal (data : Family p L a q t len) :
     len source atGoal ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal .goal [] flagSet Finset.univ (20001/10000*e) (30002/10000*e)
+  apply data.upper .goal .goal [] flagSet Finset.univ (20001/10000*e) (29377/10000*e)
     ⟨.W,by decide⟩ (Finset.subset_univ _)
   intro F _ ho
   have h₀ := ho .goal (by simp)
@@ -69,8 +87,8 @@ theorem upper_goal (data : Family p L a q t len) :
     intro h
     have a : Axis.s ∈ flagSet := h.symm ▸ Finset.mem_univ _
     exact (by decide : Axis.s ∉ flagSet) a
-  rw [show 30002/10000*e-20001/10000*e-Volume.fee e flagSet Finset.univ = 0 by
-    simp only [Volume.fee,ne,↓reduceIte];ring] at h₀
+  rw [show 29377/10000*e-20001/10000*e-Volume.fee depth e flagSet Finset.univ = 0 by
+    simp only [Volume.fee,ne,flag_share,↓reduceIte];ring] at h₀
   change ev (Closed p) depth (goal p a q t) F = 0
   refine (ev_eq (goal p a q t) F).trans (at_target (T:=flagSet) ?_)
   obtain ⟨n,m,h⟩ := (vanish (P:=F) (goal p a q t) flagSet (L:=0*L) (by simp)).mpr h₀

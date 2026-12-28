@@ -5,7 +5,8 @@ import Three.Volume.Profile
 
 Adapted from Project 11, P.M79791. The auxiliary lemmas from that
 module give the translated and graded estimates. For a degree test
-only the smaller rounding tolerance is needed.
+only the smaller rounding tolerance is needed. At a translation, we count
+the coordinates of its actual support before bounding the lost order.
 -/
 
 set_option autoImplicit false
@@ -18,7 +19,7 @@ open w357961 w357961.v747052 MvPolynomial
 open w357961.w560388 (w689164)
 open w357961.w560388.w779380 (w646443 w207321 w478944 w957165 v834982)
 open w357961.w560388.w846893 (v174850 v973332 v129527 w722469 w461399 w181772 w935783 w582451 w807993 v411299 w240864 w084218 w502878 w664217)
-open private w062616 w173951 w058274 w724769 w602300 w709932 w344028 w829802 w415249 w197140 from P.M79791
+open private w062616 w173951 w058274 w724769 w602300 w709932 w344028 w335706 w843908 w415249 w197140 from P.M79791
 
 section w731238
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
@@ -28,29 +29,41 @@ variable {Ω : w322504.{0} (w646443 p)} {κ : ℝ} {X : w207321 p Ω (w957165 de
   {w065886 : w128386 X P η E} {h : ℕ}
 
 private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507421 h)
-    (f : Module.Dual (w646443 p) w065886.N.tov747052.W) {e : ℝ} (heN : 0 ≤ e * P.N) (w807147 : (1 - e) * P.N ≤ h) (w291740 : (1 - e) * P.N ≤ p)
+    (f : Module.Dual (w646443 p) w065886.N.tov747052.W) {e : ℝ} (w807147 : (1 - e) * P.N ≤ h) (w291740 : (1 - e) * P.N ≤ p)
     (hO : w065886.L.lift (X.v129527 P) ≤ w065886.G.v121055 {t | (1 - e) * P.N ≤ w404436 p 1 t})
     (hc : ∀ (ω : ι → ℝ≥0) (γ : ℝ), (∀ l, ω l ≤ 1) → w065886.L.lift (w185648 X P (.c ω γ)) ≤
       w065886.G.v121055 {t | (γ - e/1000000) * P.N ≤ w404436 p (fun l => ω l) t ∨
         (1 - e) * P.N ≤ w404436 p 1 t})
-    (hT : ∀ T : Finset ι, ((v834982 dep T).card : ℝ) * (P.Δ - 6) ≤ e * P.N)
+    (hT : ∀ T : Finset ι, ((v834982 dep T).card : ℝ) * (P.Δ - 6) ≤ (e - rebate dep T e) * P.N)
     (K : w689164 (w667447 ι (ι → ℤ))) :
     K.v783589 v732368 → ∀ x ∈ (K.eval w065886.v452872).1, ∀ F (hF : F ∈ w722469 p dep (w646443 p) ((1 - e) * P.N)),
-      F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen e)) →
+      F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e)) →
         π _ (w173951 ρ f (x ())) ⟨F, hF⟩ = 0 := by
   induction K with
   | atom l =>
     intro hK x hx F hF w379302
     cases l with
     | t z T θ =>
-      apply w829802 hd ρ f w807147 w291740 hO _ hT (.atom (.t z T θ)) hK x hx F hF
-      · exact w379302
-      · intro ω γ hw
-        refine (hc ω γ hw).trans (w065886.G.w020777 ?_)
-        intro t ht _
-        rcases ht with ht|ht
-        · left; exact le_trans (by linarith only [heN]) ht
-        · exact .inr ht
+      have hx' : x ∈ ((w065886.G.v121055 {t | ∑ β ∈ v834982 dep T, (w614340 p t β - P.Δ + 6) ≤
+        θ * P.N}).v945542 (w065886.ϱ (E z))).1 ⊔ (w065886.L.lift (X.v129527 P)).1 := hx
+      obtain ⟨y, hy, o, ho, rfl⟩ := Submodule.mem_sup.1 hx'
+      obtain ⟨w, hw, rfl⟩ := Submodule.mem_map.1 hy
+      have w232266 : F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) z) (w502878 T) ((θ + e - rebate dep T e) * P.N) ⊓
+        w240864 p dep (w646443 p) 1 ((1 - e) * P.N) := w379302
+      have w164261 := (Submodule.mem_inf.1 w232266).1
+      change π _ (w173951 ρ f ((w065886.ϱ (E z)).1 (w ()) + o ())) ⟨F, hF⟩ = 0
+      rw [w415249, map_add, LinearMap.add_apply, w335706 hd ρ f w291740 (hO ho),
+        LinearMap.zero_apply, add_zero, w724769 hd ρ f w807147 w291740]
+      refine w709932 hd w291740 z T _ ?_ hF w164261
+      refine w602300 ρ f hw fun a t ht hat => ?_
+      change w935783 p (w502878 T) a ≤ (θ + e - rebate dep T e) * P.N
+      have ht' : ∑ β ∈ v834982 dep T, (w614340 p t β - P.Δ + 6) ≤ θ * P.N := ht
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.sum_const,
+        nsmul_eq_mul, nsmul_eq_mul] at ht'
+      rw [hat, w843908]
+      have w706548 := hT T
+      rw [mul_sub] at w706548
+      linarith
     | c ω γ =>
       have w232266 : F ∈ w240864 p dep (w646443 p) (fun l => (ω l : ℝ)) ((γ - e/1000000) * P.N) ⊓
         w240864 p dep (w646443 p) 1 ((1 - e) * P.N) := w379302
@@ -71,8 +84,8 @@ private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507
   | sup x y ihx ihy =>
     intro hK v w573381 F hF w379302
     have hv' : v ∈ (x.eval w065886.v452872).1 ⊔ (y.eval w065886.v452872).1 := w573381
-    have w232266 : F ∈ w451021 p dep P.N ((1 - e) * P.N) (x.map (loosen e)) ⊓
-      w451021 p dep P.N ((1 - e) * P.N) (y.map (loosen e)) := w379302
+    have w232266 : F ∈ w451021 p dep P.N ((1 - e) * P.N) (x.map (loosen dep e)) ⊓
+      w451021 p dep P.N ((1 - e) * P.N) (y.map (loosen dep e)) := w379302
     obtain ⟨v₁, hv₁, v₂, hv₂, rfl⟩ := Submodule.mem_sup.1 hv'
     change π _ (w173951 ρ f (v₁ () + v₂ ())) ⟨F, hF⟩ = 0
     rw [w415249, map_add, LinearMap.add_apply,
@@ -81,8 +94,8 @@ private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507
   | inf x y ihx ihy =>
     intro hK v w573381 F hF w379302
     have hv' : v ∈ (x.eval w065886.v452872).1 ⊓ (y.eval w065886.v452872).1 := w573381
-    have w232266 : F ∈ w451021 p dep P.N ((1 - e) * P.N) (x.map (loosen e)) ⊔
-      w451021 p dep P.N ((1 - e) * P.N) (y.map (loosen e)) := w379302
+    have w232266 : F ∈ w451021 p dep P.N ((1 - e) * P.N) (x.map (loosen dep e)) ⊔
+      w451021 p dep P.N ((1 - e) * P.N) (y.map (loosen dep e)) := w379302
     obtain ⟨F₁, hF₁, F₂, hF₂, rfl⟩ := Submodule.mem_sup.1 w232266
     have h₁ := w344028 _ _ _ hF₁
     have h₂ := w344028 _ _ _ hF₂
@@ -104,14 +117,19 @@ theorem coefficients : CoefficientStep := by
   have w872332 : (1 : ℝ) ≤ Fintype.card (v973332 dep) * n := one_le_mul_of_one_le_of_one_le hb hn
   have hσ : 1 ≤ σ := by linarith
   have w595136 : 0 ≤ P.N := by linarith
-  have heN : 0 ≤ e * P.N := mul_nonneg he.1.le w595136
-  have hN1 : (1 - e) * P.N ≤ P.N := by linarith [sub_mul 1 e P.N]
+  have hN1 : (1 - e) * P.N ≤ P.N := by linarith [mul_nonneg he.1.le w595136]
   have w291740 : (1 - e) * P.N ≤ p := by linarith [S.prime, le_self_pow₀ hσ (by norm_num : (3 : ℕ) ≠ 0)]
   have w807147 : (1 - e) * P.N ≤ (⌈P.N⌉₊ : ℕ) := hN1.trans (Nat.le_ceil _)
-  have hT : ∀ T : Finset ι, ((v834982 dep T).card : ℝ) * (P.Δ - 6) ≤ e * P.N := fun T => by
+  have hT : ∀ T : Finset ι, ((v834982 dep T).card : ℝ) * (P.Δ - 6) ≤ (e - rebate dep T e) * P.N := fun T => by
     have hcard : ((v834982 dep T).card : ℝ) ≤ Fintype.card (v973332 dep) := by
       exact_mod_cast Finset.card_le_univ _
     have w647932 : 0 ≤ P.Δ := by linarith
+    unfold rebate
+    split
+    · rename_i eq
+      have eq' : 16 * ((v834982 dep T).card:ℝ) = Fintype.card (v973332 dep) := by exact_mod_cast eq
+      have eqΔ := congrArg (fun y : ℝ => y * (P.Δ - 6)) eq'
+      linarith only [eqΔ,h2,hb]
     nlinarith [mul_le_mul_of_nonneg_right hcard w647932, (v834982 dep T).card.cast_nonneg (α := ℝ)]
   rw [eq_bot_iff, Sub.w432579]
   intro y hy
@@ -125,7 +143,7 @@ theorem coefficients : CoefficientStep := by
     refine w062616 (hd.w265309 z) ?_
     rw [← hd.ker _ w291740, LinearMap.mem_ker]
     ext ⟨F, hF⟩
-    have hF' : F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen e)) ⊔
+    have hF' : F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e)) ⊔
       (w084218 dep (w646443 p) (w664217 p (w646443 p) z) (w502878 Finset.univ) (2 * e * P.N) ⊓
         w240864 p dep (w646443 p) 1 ((1 - e) * P.N)) := w629422 hF
     obtain ⟨F₁, hF₁, F₂, hF₂, rfl⟩ := Submodule.mem_sup.1 hF'
@@ -140,7 +158,7 @@ theorem coefficients : CoefficientStep := by
         exact ht
     rw [w709932 hd w291740 z Finset.univ _ hg hF₂.2 hF₂.1, add_zero,
       ← w724769 hd ρ f w807147 w291740]
-    exact rounded hd ρ f heN w807147 w291740 hO w469651 hT K hK _
+    exact rounded hd ρ f w807147 w291740 hO w469651 hT K hK _
       (hUK (Submodule.mem_map_of_mem hx)) F₁ h₁ hF₁
   by_contra w713276
   exact not_le.2 hc (((mem_restrictSupport_iff (w646443 p)).1 key)

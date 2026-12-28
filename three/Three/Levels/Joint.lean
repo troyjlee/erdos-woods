@@ -1,3 +1,4 @@
+import Three.Residue.MeasureProfile
 import Three.Residue.HeightLaw
 import P.M27798
 
@@ -59,13 +60,13 @@ structure Pair {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p} {n : ℕ}
     w369767 (fun ω α => E α ω) → GaussianGap (ζ' E a) (ζ E a)
   w305471 : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤
-      613/1000 * √(n:ℝ) * v066965 t * (∑ q, (a q : ℝ)) * (w682037 b t : ℕ)
+      2652/10000 * √(n:ℝ) * v066965 t * (∑ q, (a q : ℝ)) * (w682037 b t : ℕ)
 
 /-- The squared distance also carries the length of the band. This pays
 for the extra factor of t in the frequency bound. -/
 theorem choosePair {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p}
     {𝒥 : w090445 W n (v066965 t) (band b t)}
-    (h : w071719 𝒥) (ht : 100 ≤ t)
+    (h : MeasuredBand 𝒥) (ht : 100 ≤ t)
     (sub : ∀ l ∈ band b t, w247121 (v066965 t) l ⊆ v383305 p)
     (_hl : ∀ l ∈ band b t, v579514 (v066965 t) l ≤ t^(b+1)) :
     ∃ ζ', Pair b t ζ' (w158275 𝒥) := by
@@ -89,24 +90,14 @@ theorem choosePair {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p}
   obtain ⟨ζ', _, hex, gap⟩ := h (by simp [band]) sub freq fits
   refine ⟨ζ',hex,fun E a hE => (gap E a hE).1,fun E a hE => ?_⟩
   have dist2 := (gap E a hE).2
-  have mass : ((band b t).card : ℝ) * v489123 (v066965 t) ≤ 7501/10000 * v066965 t := by
-    simp only [band,Finset.card_singleton,Nat.cast_one,one_mul,v489123]
-    have pos : 0 < 1-v066965 t/4 := by linarith
-    have hη := η.1
-    refine le_trans (Real.log_le_sub_one_of_pos (by positivity)) ?_
-    rw [sub_le_iff_le_add,div_le_iff₀ pos]
-    nlinarith only [mul_le_mul_of_nonneg_right tiny hη.le,hη]
   refine le_of_sq_le_sq (dist2.trans ?_) (by have := η.1; positivity)
-  refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left mass
-    (sq_nonneg _)) (by positivity)) ?_
-  simp only [value, mul_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
+  simp only [band,Finset.card_singleton,Nat.cast_one,one_mul,value,
+    mul_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
   unfold v066965
-  field_simp
-  ring_nf
-  gcongr; norm_num
+  exact le_of_eq (by field_simp; ring)
 
 theorem selectBand (hb : 3 ≤ b) (ht₀ : 100 ≤ t) (range : t ^ (b+1) ≤ J) (hJ : 2 ≤ J)
-    (input : w439130.w181769.SingleResidues d (fun p _ _ _ 𝒥 => w071719 (p := p) 𝒥) n 10 2 (b+1) C J t) :
+    (input : w439130.w181769.SingleResidues d (fun p _ _ _ 𝒥 => w071719 (p := p) 𝒥 ∧ MeasuredBand 𝒥) n 10 2 (b+1) C J t) :
     ∃ ζ ζ' : ∀ P : Nat.Primes, w745122 (p := P) (A.res P) n, TightLevel d b C J t (band b t) ζ ∧
       ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
         Pair b t (ζ' P) (ζ P) := by
@@ -139,7 +130,7 @@ theorem selectBand (hb : 3 ≤ b) (ht₀ : 100 ≤ t) (range : t ^ (b+1) ≤ J) 
     rw [lo]
     nlinarith
   choose ζ' hz using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
-    choosePair (hKN P h.1 h.2).2 ht₀ (sub P h.1) (fun l hl => (mem l hl).2)
+    choosePair (hKN P h.1 h.2).2.2 ht₀ (sub P h.1) (fun l hl => (mem l hl).2)
   refine ⟨fun P => if h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10 then w158275 (𝒥 P h.1 h.2) else fun _ _ => 0,
     fun P => if h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10 then ζ' P h else fun _ _ => 0,
     ⟨ht, fun l hl => ⟨pos l hl, (mem l hl).2⟩, by simp [band], 𝒥,

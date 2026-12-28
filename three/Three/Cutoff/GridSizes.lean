@@ -181,7 +181,7 @@ theorem parametersScaled (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Scal
   intro upper
   have hs := r.base
   obtain ⟨bounds,count⟩ := gridSonata hs hQ h
-  obtain ⟨S,num,sizes,_⟩ := Levels.levelsSonata hc r (Residue.sonata d hc hs) _ bounds count
+  obtain ⟨S,num,sizes,_⟩ := Levels.levelsSonata hc r (Residue.sonataMeasured d hc hs) _ bounds count
   exact ⟨S,num,sizes,hs,hQ,upper,h⟩
 
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}

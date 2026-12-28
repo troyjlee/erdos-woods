@@ -127,16 +127,16 @@ def Retained : Prop := OriginalChart fun _ _ _ _ _ dep n a e _ S _ _ =>
   TailBudget (Fintype.card (v973332 dep)) a → S.retains (quarter dep n a e)
 def Coefficients : Prop := EveryChart fun p _ ι _ _ dep _ _ e _ _ S _ P => ∀ (ρ : S.Z.w507421 ⌈P.N⌉₊) z
   (K : w689164 (w667447 ι (ι → ℤ))) (U : S.Z.N.Sub Unit), K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1 - e) * P.N) ≤
-    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2 * e))) →
+    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (2 * e))) →
   U ≤ S.Z.G.v121055 {t | w404436 p 1 t ≤ 2 * e * P.N} → U.v945542 (S.Z.ϱ (S.E z)) ≤ K.eval S.Z.v452872 →
   ∀ a : v174850 dep, w935783 p 1 a < (1 - e) * P.N → U.v945542 (ρ.π a) = ⊥
 def Upper : Prop := EveryChart fun p _ _ _ _ dep _ _ e σ _ S b P => ∀ z w ws T T' (x x' : ℝ), T.Nonempty → T ⊆ T' →
   (∀ F ∈ w240864 p dep (w646443 p) 1 ((1 + e) * P.N), (∀ v ∈ w :: ws, F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) v) (w502878 T) (x * P.N)) →
     ev (w646443 p) dep (w664217 p (w646443 p) z) F = 0) →
-  w919496.rel (w185648 S.X.tow207321 P (.t z T' x')) ((w213154 w ws T (x + x' + gap e T T')).eval (w185648 S.X.tow207321 P)) ≤ 5 * b / σ
+  w919496.rel (w185648 S.X.tow207321 P (.t z T' x')) ((w213154 w ws T (x + x' + gap dep e T T')).eval (w185648 S.X.tow207321 P)) ≤ 5 * b / σ
 def Lower : Prop := EveryChart fun p _ ι _ _ dep _ _ e σ _ S b P => ∀ v, S.retains v → ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
   T.Nonempty → e ≤ x → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1 - e) * P.N) ≤
-    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2 * e))) →
+    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (2 * e))) →
   v - (w756867 K + 1) * (5 * b / σ) ≤
     w919496.rel (w185648 S.X.tow207321 P (.t z T x)) (K.eval (w185648 S.X.tow207321 P))
 

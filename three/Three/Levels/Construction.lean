@@ -21,7 +21,7 @@ variable {A : v746865} {d : v622112 A} {J t : ℝ}
 the lift from that required by residue approximation. -/
 theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     (hs : Scales n b C c₀ J t)
-    (hr : w181769.SingleResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) n 10 2 (b+1) C J t)
+    (hr : w181769.SingleResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥 ∧ w560388.MeasuredBand 𝒥) n 10 2 (b+1) C J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(n:ℝ)*𝔖.card ≤ t^3) :
     ∃ S : w403962.w361980 d n, Budget S b J t ∧ S.sizes = 𝔖 ∧ S.w888671 = c₀ := by
@@ -46,7 +46,7 @@ theorem scalesSonata (r : Residue.Scaled J t) : Scales 2 40 137 2000 J t := by
       _ = 4 * (t ^ 40 * (t ^ 99 * (2 * 10^40 * (2 * Real.log J + 4)^7))) := by ring
       _ ≤ _ := by gcongr; exact r.allowance
 
-theorem levelsSonata (hc : d.w339979 2000) (r : Residue.Scaled J t) (hr : Residue.SoloLevel d 41 137 J t)
+theorem levelsSonata (hc : d.w339979 2000) (r : Residue.Scaled J t) (hr : Residue.MeasuredLevel d 41 137 J t)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(2:ℝ)*𝔖.card ≤ t^3) :
     ∃ S : w403962.w361980 d 2, Budget S 40 J t ∧ S.sizes = 𝔖 ∧ S.w888671 = 2000 :=

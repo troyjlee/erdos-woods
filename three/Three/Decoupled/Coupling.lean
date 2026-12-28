@@ -1,3 +1,4 @@
+import Three.Decoupled.Trim
 import Three.Decoupled.Lift
 import Mathlib.Analysis.Real.Pi.Bounds
 import P.M88351
@@ -94,6 +95,54 @@ private theorem roundedGap_shift {x w : w560912 L} {C_gap ε_tail r δ : ℝ}
     unfold v296260 at neg
     linarith only [w560912.w472769 le, h₁, neg, w391512 (x.step a) (z.step (-r))]
 
+theorem coupledStep_trim {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r δ : ℝ} (b : ℝ)
+    (hv : 0 < v) (hC : 0 ≤ C_gap) (hr : 0 < r) (hδ : 0 < δ)
+    (law : w.v008408 = gaussianReal 0 v)
+    (hg : GaussianGap w x) (hy : dist y x ≤ e) (small : C_gap * dist w x ≤ r)
+    (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_tail) :
+    v560712 (y.step b) (w.step b) ≤
+      (e / δ) ^ 2 + 2 * ε_tail + 2 * (r + 6694 / 10000 * δ) / Real.sqrt (2 * Real.pi * v) := by
+  let σ := Real.sqrt (2 * Real.pi * v)
+  have hσ : 0 < σ := by unfold σ; positivity
+  have fee := crossingWindow x y (b:=b) (D:=v560712 (y.step b) (w.step b))
+    (B:=2 * ε_tail + 2 * r / σ) (U:=2 * (1001 / 1000) / σ) hδ hy
+  refine le_trans (fee ?_) ?_
+  · intro δ hδ'
+    have hδ : 0 < δ := hδ'
+    have density : ∀ a : ℝ, rel (w.step (a - (r + 1001 / 1000 * δ))) (w.step a) ≤
+        (r + 1001 / 1000 * δ) / Real.sqrt (2 * Real.pi * v) := by
+      intro a
+      have hnorm := w057476 L w v hv law
+      rw [rel, inf_eq_right.2 (w.anti (by linarith)), hnorm, hnorm, mul_comm _ (v : ℝ),
+        Real.sqrt_mul v.coe_nonneg]
+      have h := w628358 (Real.sqrt v) (a - (r + 1001 / 1000 * δ)) a (Real.sqrt_pos.2 (by exact_mod_cast hv))
+      rw [show a - (r + 1001 / 1000 * δ) - a = -(r + 1001 / 1000 * δ) by ring, abs_neg,
+        abs_of_pos (by positivity : 0 < r + 1001 / 1000 * δ)] at h
+      exact (le_abs_self _).trans h
+    have tiny : 0 < δ / 1000 := by positivity
+    have forward := (w668624 (y.step b) (x.step (b - δ)) _).trans
+      (add_le_add (le_refl (rel (y.step b) (x.step (b - δ)))) (roundedGap_shift hg hC hr tiny small hexp (b - δ)).2)
+    rw [show b - δ - r - δ / 1000 = b - (r + 1001 / 1000 * δ) by ring] at forward
+    have left := (w668624 _ (w.step (b - (r + 1001 / 1000 * δ))) _).trans (add_le_add forward (density b))
+    have reverse := (w668624 _ (x.step (b + (r + 1001 / 1000 * δ) - r - δ / 1000)) _).trans
+      (add_le_add (roundedGap_shift hg hC hr tiny small hexp (b + (r + 1001 / 1000 * δ))).1
+        (le_refl (rel (x.step (b + (r + 1001 / 1000 * δ) - r - δ / 1000)) (y.step (b + (r + 1001 / 1000 * δ) - r - δ / 1000 - δ)))))
+    rw [show b + (r + 1001 / 1000 * δ) - r - δ / 1000 - δ = b by ring] at reverse
+    have right := (w668624 _ (w.step (b + (r + 1001 / 1000 * δ))) _).trans
+      (add_le_add (density (b + (r + 1001 / 1000 * δ))) reverse)
+    rw [show b + (r + 1001 / 1000 * δ) - r - δ / 1000 = b + δ by ring, add_sub_cancel_right] at right
+    rw [w189959]
+    have h := add_le_add left right
+    refine h.trans (le_of_eq ?_)
+    unfold σ
+    ring
+  · have hδ' : (1001 / 1000 : ℝ) * (668664 / 1000000 * δ) ≤ 6694 / 10000 * δ := by
+      linarith
+    have h := div_le_div_of_nonneg_right hδ' hσ.le
+    unfold σ at *
+    simp only [div_eq_mul_inv] at h ⊢
+    linarith only [h]
+
 theorem coupledStep_shift {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r δ : ℝ} (b : ℝ)
     (hv : 0 < v) (hC : 0 ≤ C_gap) (hr : 0 < r) (hδ : 0 < δ)
     (law : w.v008408 = gaussianReal 0 v)
@@ -101,35 +150,10 @@ theorem coupledStep_shift {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r �
     (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_tail) :
     v560712 (y.step b) (w.step b) ≤
       2 * (e / δ) ^ 2 + 2 * ε_tail + 2 * (r + 1001 / 1000 * δ) / Real.sqrt (2 * Real.pi * v) := by
-  have density : ∀ a : ℝ, rel (w.step (a - (r + 1001 / 1000 * δ))) (w.step a) ≤
-      (r + 1001 / 1000 * δ) / Real.sqrt (2 * Real.pi * v) := by
-    intro a
-    have hnorm := w057476 L w v hv law
-    rw [rel, inf_eq_right.2 (w.anti (by linarith)), hnorm, hnorm, mul_comm _ (v : ℝ),
-      Real.sqrt_mul v.coe_nonneg]
-    have h := w628358 (Real.sqrt v) (a - (r + 1001 / 1000 * δ)) a (Real.sqrt_pos.2 (by exact_mod_cast hv))
-    rw [show a - (r + 1001 / 1000 * δ) - a = -(r + 1001 / 1000 * δ) by ring, abs_neg,
-      abs_of_pos (by positivity : 0 < r + 1001 / 1000 * δ)] at h
-    exact (le_abs_self _).trans h
-  have bad : ∀ (p q : w560912 L) (a : ℝ), dist p q ≤ e →
-      rel (p.step a) (q.step (a - δ)) ≤ (e / δ) ^ 2 := by
-    intro p q a h
-    rw [div_pow, le_div_iff₀ (by positivity)]
-    linarith only [w178012 p q a hδ, pow_le_pow_left₀ dist_nonneg h 2]
-  have tiny : 0 < δ / 1000 := by positivity
-  have forward := (w668624 (y.step b) (x.step (b - δ)) _).trans
-    (add_le_add (bad y x b hy) (roundedGap_shift hg hC hr tiny small hexp (b - δ)).2)
-  rw [show b - δ - r - δ / 1000 = b - (r + 1001 / 1000 * δ) by ring] at forward
-  have left := (w668624 _ (w.step (b - (r + 1001 / 1000 * δ))) _).trans (add_le_add forward (density b))
-  have reverse := (w668624 _ (x.step (b + (r + 1001 / 1000 * δ) - r - δ / 1000)) _).trans
-    (add_le_add (roundedGap_shift hg hC hr tiny small hexp (b + (r + 1001 / 1000 * δ))).1
-      (bad x y _ (by rwa [dist_comm])))
-  rw [show b + (r + 1001 / 1000 * δ) - r - δ / 1000 - δ = b by ring] at reverse
-  have right := (w668624 _ (w.step (b + (r + 1001 / 1000 * δ))) _).trans
-    (add_le_add (density (b + (r + 1001 / 1000 * δ))) reverse)
-  rw [add_sub_cancel_right] at right
-  rw [w189959, mul_div_assoc]
-  linarith only [left, right]
+  refine (coupledStep_trim b hv hC hr hδ law hg hy small hexp).trans ?_
+  refine add_le_add (add_le_add ?_ le_rfl) (div_le_div_of_nonneg_right ?_ (by positivity))
+  · linarith [sq_nonneg (e / δ)]
+  · linarith
 
 theorem coupledStep_gen {x y w : w560912 L} {v : ℝ≥0} {C_gap ε_tail e r : ℝ} (b : ℝ)
     (hv : 0 < v) (hC : 0 ≤ C_gap) (hr : 0 < r)
@@ -690,9 +714,9 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (_hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) (G.wt dep s t) y e_small 90 1)
     (hC : 0 ≤ C_gap) (hε : 0 < ε_step)
-    (hsmall : C_gap * (4 * K.level.w199728) ≤ 633 / 1000 * K.w014017 * ε_step)
+    (hsmall : C_gap * (4 * K.level.w199728) ≤ 593 / 1000 * K.w014017 * ε_step)
     (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 580)
-    (herr : 2 * (e_small / (870 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 18) :
+    (herr : 2 * (e_small / (1741 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 7) :
     a.w122264 (y.step l) (a.w696550 z s t l) ε_step 3 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -767,8 +791,8 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     have h1 : (2 * (31415 / 10000 : ℝ)) * (3749 / 10000 * (K.w014017 * U) ^ 2) ≤ 2 * Real.pi * v :=
       mul_le_mul (by linarith [Real.pi_gt_d4]) hscaled (by positivity) (by positivity)
     nlinarith [sq_nonneg (K.w014017 * U)]
-  set r : ℝ := 633 / 1000 * (K.w014017 * U) * ε_step
-  set δ : ℝ := 870 / 10000 * K.w014017 * ε_step
+  set r : ℝ := 593 / 1000 * (K.w014017 * U) * ε_step
+  set δ : ℝ := 1741 / 10000 * K.w014017 * ε_step
   have hr : 0 < r := by dsimp only [r]; positivity
   have hδ : 0 < δ := by dsimp only [δ]; positivity
   have gap : w560388.GaussianGap w (K.level.w515110 P E' (G.wt dep s t)) := by
@@ -780,9 +804,9 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     have hwu : W / 4 ≤ U := le_max_right _ _
     linarith only [mul_le_mul_of_nonneg_right hsmall hUp.le,
       mul_le_mul_of_nonneg_left hwu (mul_nonneg hC h.w598881.1)]
-  have hstep := coupledStep_shift (l : ℝ) w598398 hC hr hδ hnorm gap hdy small hexp
+  have hstep := coupledStep_trim (l : ℝ) w598398 hC hr hδ hnorm gap hdy small hexp
   change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ _ at hstep
-  have hdens_term : 2 * (r + 1001 / 1000 * δ) / Real.sqrt (2 * Real.pi * v) ≤ 720087 / 767000 * ε_step := by
+  have hdens_term : 2 * (r + 6694 / 10000 * δ) / Real.sqrt (2 * Real.pi * v) ≤ 70954254 / 76700000 * ε_step := by
     refine (div_le_iff₀ (lt_of_lt_of_le (by positivity) hdens)).2 ?_
     refine le_trans ?_ (mul_le_mul_of_nonneg_left hdens (by positivity))
     dsimp only [r, δ]

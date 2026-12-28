@@ -32,7 +32,7 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
     (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → w560388.GaussianGap (S.w530544 P E a) (S.w515110 P E a)
   w199728 : 0 ≤ S.w199728 ∧ S.w199728 ≤ √(2 * n) * S.lam / t ^ 2
-  aperture : S.w199728 ≤ (613/1000 * √(n:ℝ)) * S.lam / t ^ 2
+  aperture : S.w199728 ≤ (2652/10000 * √(n:ℝ)) * S.lam / t ^ 2
   w249695 : ∀ (k : ℕ) (s : ℝ), k ≤ J → 0 ≤ s → s ≤ J →
     0 ≤ S.w249695 k s ∧ S.w249695 k s ≤ n * (S.lam : ℝ) ^ 2 / (2 * t ^ 2)
   w854715 : (S.w854715 : ℝ) ≤ t ^ (b + 5)
@@ -46,12 +46,20 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   η : S.η = J⁻¹ ^ 2
   tight : 3749/10000 * (S.lam : ℝ)^2 ≤ S.κ ∧ S.κ' ≤ 3751/10000 * (S.lam : ℝ)^2
 
+theorem Budget.aperture_exact {S : w361980 d 2} {b : ℕ} {J t : ℝ} (h : Budget S b J t) :
+    S.w199728 ≤ 376 / 1000 * S.lam / t ^ 2 := by
+  refine h.aperture.trans (div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right ?_ S.lam.coe_nonneg) (sq_nonneg _))
+  have sq := Real.sq_sqrt (show (0 : ℝ) ≤ (2 : ℕ) by norm_num)
+  norm_num only [Nat.cast_ofNat] at sq ⊢
+  nlinarith only [sq, sq_nonneg (√2 - (3760/2652:ℝ))]
+
 theorem Budget.aperture_two {S : w361980 d 2} {b : ℕ} {J t : ℝ} (h : Budget S b J t) :
     S.w199728 ≤ 867 / 1000 * S.lam / t ^ 2 := by
   refine h.aperture.trans (div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right ?_ S.lam.coe_nonneg) (sq_nonneg _))
   have sq := Real.sq_sqrt (show (0 : ℝ) ≤ (2 : ℕ) by norm_num)
   norm_num only [Nat.cast_ofNat] at sq ⊢
-  nlinarith only [sq, sq_nonneg (√2 - (867/613:ℝ))]
+  nlinarith only [sq, sq_nonneg (√2 - (8670/2652:ℝ))]
 
 end ErdosWoods.Three.Levels

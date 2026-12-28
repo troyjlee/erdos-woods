@@ -183,12 +183,12 @@ theorem supply : FinalStep := by
     unfold Lift.w721885 v066965
     refine ⟨by positivity, ?_⟩
     rw [inv_pow, ←div_eq_mul_inv, div_mul_eq_mul_div]
-    have le : 613 / 1000 * √(n:ℝ) ≤ √(2 * n) :=
+    have le : 2652 / 10000 * √(n:ℝ) ≤ √(2 * n) :=
       (mul_le_of_le_one_left (Real.sqrt_nonneg (n:ℝ)) (by norm_num)).trans
         (Real.sqrt_le_sqrt (by linarith only [Nat.cast_nonneg (α:=ℝ) n]))
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right le (Nat.cast_nonneg _)) (sq_nonneg _)
-  · show W.w721885 ≤ (613 / 1000 * √(n:ℝ)) * ((w682037 W.b W.t : ℝ≥0) : ℝ) / W.t ^ 2
+  · show W.w721885 ≤ (2652 / 10000 * √(n:ℝ)) * ((w682037 W.b W.t : ℝ≥0) : ℝ) / W.t ^ 2
     rw [hl]
     unfold Lift.w721885 v066965
     exact le_of_eq (by ring)

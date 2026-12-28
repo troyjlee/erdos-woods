@@ -31,10 +31,10 @@ structure Tests (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (e σ v : ℝ) (P : 
       (∀ u ∈ w :: ws, F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) u) (w502878 T) (x*P.N)) →
         ev (w646443 p) dep (w664217 p (w646443 p) z) F = 0) →
     w919496.rel (w185648 X.tow207321 P (.t z T' x'))
-      ((w213154 w ws T (x+x'+gap e T T')).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
+      ((w213154 w ws T (x+x'+gap dep e T T')).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
   lower : ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
     T.Nonempty → e ≤ x → (T = Finset.univ ∨ 199/100*e ≤ x) → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1-e)*P.N) ≤
-      w451021 p dep P.N ((1-e)*P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2*e))) →
+      w451021 p dep P.N ((1-e)*P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (2*e))) →
     v - (w756867 K + 1) * (5 * Fintype.card (v973332 dep) / σ) ≤
       w919496.rel (w185648 X.tow207321 P (.t z T x)) (K.eval (w185648 X.tow207321 P))
 
@@ -107,8 +107,8 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
     have key := upper (fun l => (((y z l : ZMod (p ^ n))).val : ℤ))
       (fun l => (((y w l : ZMod (p ^ n))).val : ℤ))
       (ws.map fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))
-      T T' ((1 - e) * (c' - a') - gap e T T') ((1 - e) * a' - e) hT hTT' (fun Q hQ vanishes => ?_)
-    · rw [show (1 - e) * (c' - a') - gap e T T' + ((1 - e) * a' - e) + gap e T T' = (1 - e) * c' - e by ring] at key
+      T T' ((1 - e) * (c' - a') - gap dep e T T') ((1 - e) * a' - e) hT hTT' (fun Q hQ vanishes => ?_)
+    · rw [show (1 - e) * (c' - a') - gap dep e T T' + ((1 - e) * a' - e) + gap dep e T T' = (1 - e) * c' - e by ring] at key
       calc F * w919496.rel _ _ ≤ F * (5 * b / σ) := mul_le_mul_of_nonneg_left key hF0
         _ ≤ 1 / k := by
           rw [mul_div_assoc', div_le_div_iff₀ positive (by positivity)]
@@ -119,12 +119,11 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
         rw [← hPN]
         linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 3 * e)]
       have h0 := hyp Q hQ' fun v hv' => by
-        refine w592518 (θ := ((1 - e) * (c' - a') - gap e T T') * P.N) ?_ ?_
+        refine w592518 (θ := ((1 - e) * (c' - a') - gap dep e T T') * P.N) ?_ ?_
         · rw [← hPN]
           unfold fee gap
-          split
-          · apply le_of_eq;ring
-          linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 10001 * e)]
+          split_ifs <;> linarith only [mul_nonneg (mul_nonneg he0.le posN.le)
+            (by linarith : 0 ≤ 1 - 10001 * e), mul_nonneg (sq_nonneg e) posN.le]
         · rw [G.w762771.w053617 degrees]
           refine vanishes _ ?_
           rcases List.mem_cons.1 hv' with rfl | h

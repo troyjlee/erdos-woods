@@ -1,5 +1,5 @@
 import Three.Residue.Intervals
-import P.M62188
+import Three.Residue.MeasureProfile
 
 /-!
 # Passing the two local interval constructions to the global prime interval
@@ -17,7 +17,7 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w357961.w560388
-open w439130.E.w999802 (w875686 w023739)
+open w439130.E.w999802 (w875686 measuredGrid)
 
 variable {A : v746865} (d : v622112 A)
 
@@ -30,7 +30,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
     (inputs : letI := localScale t
       ∀ (s : Sc), Window s → ∀ B : w181769.w889322 A 2 10 s,
       (∀ p, w875686 (B p)) → First d B ∧ Extend d B) :
-    SoloLevel d b C J t := by
+    MeasuredLevel d b C J t := by
   let _ := localScale t
   have hc' : 99 ≤ 3*b-24 := by omega
   have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
@@ -47,7 +47,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
     nlinarith only [ht]
   have hJC : J ≤ J ^ 10 := le_self_pow₀ (by linarith only [ht,htJ]) (by decide)
   have ex := fun (p : Nat.Primes) (h₁ : J ^ 10 ≤ (p : ℕ)) (_ : ((p : ℕ) : ℝ) ≤ 2 * J ^ 10) =>
-    w023739 (p := p) (A.res p) 2 _ Λ hη hη' (fun l hl => by
+    measuredGrid (p := p) (A.res p) 2 _ Λ hη hη' (fun l hl => by
       have a := frame l (hΛ l hl).1 (hΛ l hl).2
       have m : 2 * l ≤ J := by
         simpa using a.gap a.ord (show 1 < 3 by decide)

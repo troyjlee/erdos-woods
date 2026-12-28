@@ -28,7 +28,7 @@ open private w418289 from P.M68730
 
 def SumLower : Prop := EveryChart fun p _ ι _ _ dep _ _ e σ _ S b P => b ≤ 16 → ∀ v, retains S v → ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
   T.Nonempty → e ≤ x → (T = Finset.univ ∨ 199/100*e ≤ x) → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1 - e) * P.N) ≤
-    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2 * e))) →
+    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (2 * e))) →
   v - (w756867 K + 1) * (5 * b / σ) ≤
     w919496.rel (w185648 S.X.tow207321 P (.t z T x)) (K.eval (w185648 S.X.tow207321 P))
 
