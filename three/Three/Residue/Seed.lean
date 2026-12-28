@@ -22,7 +22,7 @@ open private w439130.E.w999802.w077078 from P.M09101
 open private w439130.E.w999802.v478784 from P.M09101
 
 section w075883
-variable [v080436] {A : v746865} {d : v622112 A} {s : Sc} {𝒮 : w181769.w889322 A 2 10 s} {T : Towers 𝒮}
+variable [v080436] [TowerRow] {A : v746865} {d : v622112 A} {s : Sc} {𝒮 : w181769.w889322 A 2 10 s} {T : Towers 𝒮}
   {c c' : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F} {uo : ∀ p, (𝒮 p).W.M.F} {R B ς e δ : ℝ}
 
 private theorem w786642 (h : Tally d T c I u uo R ς δ B) {R' B' ς' δ' : ℝ} (hR : R ≤ R')
@@ -53,7 +53,7 @@ private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
 end w075883
 
 set_option maxHeartbeats 2000000 in
-theorem Window.seed [v080436] {s : Sc} (hadm : Window s)
+theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     {A : v746865} {d : v622112 A} (hd : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) :
     ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),

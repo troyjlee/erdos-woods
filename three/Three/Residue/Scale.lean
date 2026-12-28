@@ -27,7 +27,7 @@ structure Window [v080436] (s : Sc) : Prop where
 def cycles (s : Sc) := 2 * Real.log s.J + 4
 
 /-- Polylogarithmic allowance for a scalar projection. -/
-def friction (s : Sc) := 10^82 * cycles s^22
+def friction (s : Sc) := 10^61 * cycles s^2
 
 def spread (s : Sc) := 10^20 * cycles s^8
 
@@ -38,7 +38,7 @@ def credit [v080436] (s : Sc) : ℝ := s.lam ^ 4 * (2 / v594492 s^2 * tariff s)
 /-- The terminal rows are divided by λ. After this division the small
 width 32t allows a separate allowance for projection back to the chosen
 representative. -/
-def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 14 * (10^119 * cycles s^34))
+def narrow [v080436] (s : Sc) : ℝ := s.lam ^ 3 * (v594492 s ^ 14 * (10^95 * cycles s^10))
 
 namespace Window
 variable [v080436] {s : Sc} (h : Window s)
@@ -89,7 +89,7 @@ theorem poly {a : ℝ} {j : ℕ} (ha : a ≤ 10^144) (hj : j ≤ 72) :
 
 theorem friction_floor : 10^6 ≤ friction s := by
   unfold friction
-  exact le_trans (by norm_num) (le_mul_of_one_le_right (by norm_num : (0:ℝ) ≤ 10^82)
+  exact le_trans (by norm_num) (le_mul_of_one_le_right (by norm_num : (0:ℝ) ≤ 10^61)
     (one_le_pow₀ h.cycle_one))
 
 theorem friction_one : 1 ≤ friction s := le_trans (by norm_num) h.friction_floor
@@ -108,7 +108,7 @@ theorem tariff_one : 1 ≤ tariff s := one_le_mul_of_one_le_of_one_le h.spread_o
 theorem tariff_pos : 0 < tariff s := zero_lt_one.trans_le h.tariff_one
 
 theorem tariff_small : tariff s ≤ v594492 s := by
-  convert h.poly (a:=10^102) (j:=30) (by norm_num) (by decide) using 1
+  convert h.poly (a:=10^81) (j:=10) (by norm_num) (by decide) using 1
   unfold tariff spread friction
   ring
 
@@ -120,7 +120,7 @@ theorem credit_pos : 0 < credit s := by
   positivity
 
 theorem narrow_floor : s.lam ^ 3 * v594492 s ^ 14 ≤ narrow s := by
-  have a : 1 ≤ 10^119 * cycles s^34 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
+  have a : 1 ≤ 10^95 * cycles s^10 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ h.cycle_one)
   exact mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (pow_nonneg h.pos.le _) a) (pow_nonneg h.positive.le _)
 
 theorem narrow_pos : 0 < narrow s :=
@@ -162,9 +162,9 @@ theorem seventh : v594492 s * s.lam^7 ≤ s.J^3 := by
 theorem margin : v594492 s ^ 2 * narrow s ≤ s.lam * s.J := by
   have ht := h.pos
   have hl := h.positive
-  have a : 10^119 * cycles s^34 ≤ v594492 s := h.poly (by norm_num) (by decide)
+  have a : 10^95 * cycles s^10 ≤ v594492 s := h.poly (by norm_num) (by decide)
   calc
-    _ = (v594492 s ^ 16 * (10^119 * cycles s^34)) * s.lam ^ 3 := by unfold narrow; ring
+    _ = (v594492 s ^ 16 * (10^95 * cycles s^10)) * s.lam ^ 3 := by unfold narrow; ring
     _ ≤ (v594492 s ^ 16 * v594492 s) * s.lam ^ 3 := by gcongr
     _ = s.lam * (s.lam^2 * v594492 s^17) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h.parent hl.le

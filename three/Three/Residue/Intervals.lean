@@ -27,7 +27,7 @@ variable [v080436] {A : v746865} {s : Sc}
 abbrev Approx (j : ℕ) := w181769.w978549 d B (fun p => (B p).T.G j)
 
 def First : Prop := ∀ j ≤ 2, ∀ z : ℝ, cutoff s ≤ z → z ≤ 30 * cutoff s →
-    Approx d B j z (2 * accuracy s) (reserve s)
+    Approx d B j z (2 * initialAcc s j) (reserve s)
 
 def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
     30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 4 → ε₂ ≤ w485201 s 4 →
@@ -66,8 +66,6 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
       by linarith only [Real.log_nonneg hJ])
     unfold R cycles
     linarith
-  set u := 2 * accuracy s
-  have hu : 0 ≤ u := mul_nonneg (by norm_num) h.epsilon.le
   intro j
   induction j with
   | zero =>
@@ -76,6 +74,7 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     · simp [rowError]
     · simpa using hL
   | succ j ih =>
+    set u := 2 * initialAcc s (j+1)
     intro hj z hz₁ hz₂
     have hx : 1 ≤ R ^ j := one_le_pow₀ hR
     have hj' : (j : ℝ) + 1 ≤ 2 := by exact_mod_cast hj

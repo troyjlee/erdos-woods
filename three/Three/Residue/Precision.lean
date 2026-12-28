@@ -17,10 +17,10 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem cycle_bound : 100 * cycles s ^ 2 ≤ √(v594492 s) := by
+theorem cycle_bound : 200 * cycles s ^ 2 ≤ √(v594492 s) := by
   refine Real.le_sqrt_of_sq_le ?_
   calc
-    _ = 100 ^ 2 * cycles s ^ 4 := by ring
+    _ = 200 ^ 2 * cycles s ^ 4 := by ring
     _ ≤ 2 * 10 ^ 144 * cycles s ^ 72 := by
       have p : 1 ≤ cycles s := h.cycle_one
       gcongr <;> norm_num
@@ -32,7 +32,7 @@ theorem step_precise : w349483 (v594492 s) ≤ stepAccuracy s := by
   unfold w349483 stepAccuracy
   rw [inv_pow, div_eq_mul_inv, ←mul_inv]
   exact inv_anti₀ (by positivity) (by
-    refine le_trans ?_ (show 100 * cycles s ^ 2 * v594492 s ^ 5 ≤ _ by
+    refine le_trans ?_ (show 200 * cycles s ^ 2 * v594492 s ^ 5 ≤ _ by
       rw [mul_comm (v594492 s ^ 5)]
       exact mul_le_mul_of_nonneg_right h.cycle_bound (by positivity))
     gcongr
@@ -75,6 +75,12 @@ theorem tol : accuracy s ≤ 1 / 1000 := by
   rw [accuracy, one_div]
   refine inv_anti₀ (by norm_num) (h1.trans ?_)
   exact le_mul_of_one_le_left (by positivity) (by nlinarith)
+
+theorem diagonal_tol : diagonalAcc s ≤ 1 / 1000 := by
+  have h1 : (1000:ℝ) ≤ v594492 s ^ 4 :=
+    (show (1000:ℝ) ≤ v594492 s by linarith only [h.big]).trans (le_self_pow₀ h.one (by decide))
+  rw [diagonalAcc,one_div]
+  exact inv_anti₀ (by norm_num) (by linarith only [h1])
 
 theorem lam_eps : 1000 ≤ s.lam * accuracy s := by
   have lp := h.positive

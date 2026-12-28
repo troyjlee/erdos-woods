@@ -18,7 +18,7 @@ open scoped NNReal BigOperators
 
 namespace Window
 
-theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
+theorem step_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     let P := boost s ^ k
     let Θ := boost s
     let ρ := (rho s : ℝ)
@@ -62,7 +62,7 @@ theorem step_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
 
 /-- The separate arithmetic bounds for the archimedean errors in
 P.M79209 still apply. They only use this smaller product bound. -/
-theorem boost_room [v080436] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
+theorem boost_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
     40 * (rho s : ℝ) * boost s ^ k * v594492 s ^ 2 ≤ s.lam := by
   have hp := h.pos
   have w := h.boost_width (show k+1 ≤ 2 from hk)

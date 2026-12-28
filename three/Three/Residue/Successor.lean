@@ -32,7 +32,7 @@ open private w439130.E.w999802.w264680 from P.M79209
 open private w439130.E.w999802.w144679 from P.M79209
 
 set_option maxHeartbeats 2400000 in
-theorem Window.successor [v080436] {s : Sc} (hadm : Window s)
+theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮)
     (k j : ℕ) (hkj : k ≤ j) (hjn : j < 2)

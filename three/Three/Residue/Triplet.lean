@@ -22,8 +22,9 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
-  (h.numeric p).2.1.w868376
+theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 := by
+  letI : TowerRow := ⟨2⟩
+  exact (h.numeric p).2.1.w868376
 
 theorem cubic_cost : (6 + 6 * 2000) * (4 * shortWidth s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos

@@ -57,7 +57,7 @@ theorem Window.reserve_taper (h : Window s) {D : ℝ}
 theorem Window.pulse_half (h : Window s) : 2 * pulse s ≤ v594492 s := by
   have q := h.cycle_one
   refine le_trans ?_ h.size.window
-  change 2 * (100 * cycles s) ≤ 2 * 10^144 * cycles s ^ 72
+  change 2 * (21 * cycles s) ≤ 2 * 10^144 * cycles s ^ 72
   rw [←mul_assoc]
   exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
 

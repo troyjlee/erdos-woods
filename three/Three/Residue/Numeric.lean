@@ -24,17 +24,27 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem rho_eq : (rho s : ℝ) = 64 * (accuracy s)⁻¹ ^ 2 := by
-  have ep := h.epsilon
+section
+variable [row : TowerRow]
+
+theorem target_pos : 0 < target s := h.epsilon.trans_le (h.initial_lo _)
+
+theorem target_tol : target s ≤ 1 / 1000 := (h.initial_hi _).trans h.diagonal_tol
+
+theorem target_lam : 1000 ≤ s.lam * target s :=
+  h.lam_eps.trans (mul_le_mul_of_nonneg_left (h.initial_lo _) h.positive.le)
+
+theorem rho_eq : (rho s : ℝ) = 64 * (target s)⁻¹ ^ 2 := by
+  have ep := h.target_pos
   exact Real.coe_toNNReal _ (by positivity)
 
 theorem rho_one : 1 ≤ rho s := by
   rw [← NNReal.coe_le_coe, NNReal.coe_one, h.rho_eq]
-  have hi := one_le_inv₀ h.epsilon |>.mpr (show accuracy s ≤ 1 by linarith only [h.tol])
+  have hi := one_le_inv₀ h.target_pos |>.mpr (show target s ≤ 1 by linarith only [h.target_tol])
   linarith only [one_le_pow₀ (n:=2) hi]
 
-theorem shadow_eq : shadow s = v066965 s + accuracy s ^ 2 / 32 := by
-  have ep := h.epsilon
+theorem shadow_eq : shadow s = v066965 s + target s ^ 2 / 32 := by
+  have ep := h.target_pos
   rw [shadow, h.rho_eq]
   field_simp
   ring
@@ -46,9 +56,9 @@ theorem shadow_range : 0 < shadow s ∧ shadow s < 1/4 := by
   rw [h.shadow_eq]
   refine ⟨add_pos_of_pos_of_nonneg h.eta.1 (by positivity),?_⟩
   have he : v066965 s ≤ ((4:ℝ)⁻¹)^2 := pow_le_pow_left₀ (by positivity) it 2
-  linarith only [he,pow_le_pow_left₀ h.epsilon.le h.tol 2]
+  linarith only [he,pow_le_pow_left₀ h.target_pos.le h.target_tol 2]
 
-theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ accuracy s ^ 2 / 16 := by
+theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ target s ^ 2 / 16 := by
   have h₁ := w439130.E.w999802.w470457 h.eta.1.le
     (show v066965 s ≤ shadow s by rw [h.shadow_eq]; exact le_add_of_nonneg_right (by positivity))
     (by linarith only [h.shadow_range.2])
@@ -59,6 +69,8 @@ theorem shadow_log : 2 * v489123 (shadow s) ≤ 1 := by
   have h₁ := w439130.E.w999802.w433810 h.shadow_range.1.le
     (by linarith only [h.shadow_range.2])
   linarith only [h₁,h.shadow_range.2]
+
+end
 
 theorem step_size (k : ℕ) :
     2 * (s.v115716 2 10 k : ℝ) * s.J ^ 45 ≤ s.v115716 2 10 (k+1) :=
@@ -88,7 +100,7 @@ theorem pulse_log_size : 800 * Real.log (w439130.E.w999802.size 2 s 0) ≤ pulse
   norm_num at h₃
   nlinarith only [h₃, h.pulse_log, ht]
 
-theorem numeric (p : w353565 10 s.J) : w626514 p.1 2 s.w900349 (w938979 (shadow s) s.w900349) (w999028 (shadow s) s.w900349) (v594492 s) s.J ∧
+theorem numeric [TowerRow] (p : w353565 10 s.J) : w626514 p.1 2 s.w900349 (w938979 (shadow s) s.w900349) (w999028 (shadow s) s.w900349) (v594492 s) s.J ∧
     w080701.w478944 p.1 (v066965 s) s.w900349 ∧ w080701.w478944 p.1 (shadow s) s.w900349 ∧ ((p.1 : ℕ) : ℝ) ^ 2 ≤ s.v115716 2 10 1 := by
   have ht := h.big
   have w326185 := h.room (show 2 ≤ 40 by decide)

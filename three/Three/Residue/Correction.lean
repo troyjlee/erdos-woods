@@ -19,7 +19,7 @@ open w439130.E.w999802
 open w357961.w080701.w849039 w357961.w080701.v887503
 
 set_option maxHeartbeats 1400000 in
-theorem Window.correct [v080436] {s : Sc} (hs : Window s)
+theorem Window.correct [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} {Δ : Type} {k j Q : ℕ} [NeZero Q] {Z : w131897 → Δ} {x : Δ → ZMod Q}
   {v : A.M.F} {R B ς e δ : ℝ} {b : ∀ p, (𝒮 p).W.M.F} {Y : ∀ p, w583508 (𝒮 p).W j} :

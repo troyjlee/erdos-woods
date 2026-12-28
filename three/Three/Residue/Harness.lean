@@ -96,6 +96,8 @@ theorem center_action (𝒮 : w181769.w889322 A 2 10 s)
   change (g • v).v933416 _ = _
   rw [h g hg]
 
+variable [TowerRow]
+
 theorem center_local (T : Towers 𝒮) (p : w353565 10 s.J) {I : Finset v642603}
     {c : v887503 2 (size 2 s)} {δ : ℝ} {v : (𝒮 p).W.M.F}
     (h : w652623 (T.low p) c I δ v) : w652623 (T.low p) c I δ v.w219048 := by

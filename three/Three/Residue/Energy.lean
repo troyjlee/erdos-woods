@@ -77,7 +77,7 @@ private theorem w690882 {t l J N : ℝ} (w344057 : t ≤ l) (w568345 : 10 ^ 6 �
     _ ≤ N := hN
 
 set_option maxHeartbeats 3800000 in
-theorem Window.improve [v080436] {s : Sc} (hs : Window s)
+theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →

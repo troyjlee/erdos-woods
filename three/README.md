@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{222{,}735}.$$
+$$\ln N < 2^{222{,}104}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{222{,}735}) < 2^{2^{222{,}736}}.$$
+$$N < \exp(2^{222{,}104}) < 2^{2^{222{,}105}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $222{,}735$ is a refinement developed in this Lean project.
+The exponent $222{,}104$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -56,30 +56,40 @@ The [grid](Three/Bridge/Grid.lean) has six directions of degrees $3,9,37,10,113,
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(13370812\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{50208398383300709376}{2^{4532}},\qquad
-t_{\min}=2367024\cdot 2^{2218}.$$
+$$Q=(13290146\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{65584211097867779072}{2^{4532}},\qquad
+t_{\min}=1068385\cdot 2^{2218}.$$
 
 Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). The [volume estimate](Three/Window/Inputs.lean) uses $D=12503700$ and retains the additive contribution from rounding. Together these bounds cover the cost of the [comparison](Three/Window/Comparison.lean) with $e=1/205700$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
+
+The [fine Gaussian estimate](Three/Decoupled/Coupling.lean) uses Cauchy–Schwarz on the active coordinates. There are at most 16 of them, so the displacement bound uses a factor of 4 times the square root of the Gram form. The [graph comparison](Three/Window/Comparison.lean) checks that the available error is at least $(212386/1000000)e$ after rounding.
 
 #### From the height to the exponent
 
 The [scaled construction](Three/Arithmetic/Scaled.lean) needs $t^{99} B(J)\le J$, with
 
-$$Z=2\ln J+4,\qquad B(J)=32\cdot 10^{119} Z^{36}.$$
+$$Z=2\ln J+4,\qquad B(J)=32\cdot 10^{95} Z^{12}.$$
 
-[Row zero is exact](Three/Residue/IntervalScale.lean). The [recurrence](Three/Residue/Intervals.lean) allows different error bounds for the initial approximation and for each extension. Only a single factor of $Z$ multiplies the initial error by row two. This reduces the power of $Z$ in the final cost from 60 to 36. The setup still uses a separate bound involving $Z^{72}$.
+[Row zero is exact](Three/Residue/Intervals.lean). The two other rows have different roles. The construction repeatedly uses row one, while it needs the initial approximation to row two only once. The [row tolerances](Three/Residue/IntervalScale.lean) are
 
-Set $T=t_{\min}$ and $t^{100}=2^{1182}J$. The [numerical certificate](Three/Decoupled/Criterion.lean) uses two integer comparisons checked by the Lean kernel.
+$$\delta_1=\frac{1}{20 Z t^4},\qquad
+\delta_2=\frac{2}{5t^4},\qquad
+\delta_{\rm step}=\frac{1}{200 Z^2t^4}.$$
 
-$$2367024^{100}\le 7\cdot 2^{2115},\qquad
-2^{1182}\cdot 32\cdot 10^{119}\cdot 310000^{36}\le 2367024\cdot 2^{2218}.$$
+The [two upper towers](Three/Residue/First.lean) use their own tolerances and share the same lower tower. Row one takes a single amplification. The [amplification estimate](Three/Residue/Amplification.lean) shows that both rows can start at the scale $\delta_2^5/(3072\cdot10^8)$. With the cutoff $21Z$, the [energy estimate](Three/Residue/Reserve.lean) allows a factor of $10^{81}Z^{10}$ in the seed cost.
 
-If $\ln N\ge 2^{222735}$, then $J\ge (7/4)\,2^{222735}$. The first comparison gives $T^{100}\le 2^{1182}J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+The [terminal lift](Three/Residue/Terminal.lean) costs at most $10^{95}Z^{10}\lambda^3 t^{14}$. The two enlargements contribute at most two more powers of $Z$. The setup still uses a separate bound involving $Z^{72}$.
+
+Set $T=t_{\min}$ and $t^{100}=2^{1698}J$. The [numerical certificate](Three/Decoupled/Criterion.lean) uses two integer comparisons checked by the Lean kernel.
+
+$$1068385^{100}\le 7\cdot 2^{2000},\qquad
+2^{1698}\cdot 32\cdot 10^{95}\cdot 310000^{12}\le 1068385\cdot 2^{2218}.$$
+
+If $\ln N\ge 2^{222104}$, then $J\ge (7/4)\,2^{222104}$. The first comparison gives $T^{100}\le 2^{1698}J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
 
 $$Z\le 310000+200\ln(t/T)\le 310000(t/T)^{1/72}.$$
 
-The second comparison now implies $2^{1182}B(J)\le t$. Thus $t^{99}B(J)\le J$, and the radical inequality at this height rules out a match.
+The second comparison now implies $2^{1698}B(J)\le t$. Thus $t^{99}B(J)\le J$, and the radical inequality at this height rules out a match.
 
 ## Specialization of Project 11
 

@@ -4,7 +4,7 @@ import Three.Residue.Scale
 # Length and price of the two enlargements
 
 The starting cutoff is the logarithm of the rounded base range.
-The expense at stage j is measured in multiples of λ³t⁴⁷. We can
+The expense at stage j is measured in multiples of λ³t¹⁴. We can
 charge twice the square of the step count without exceeding J.
 -/
 
@@ -17,17 +17,25 @@ open scoped NNReal BigOperators
 
 def cutoff (s : Sc) := s.w637976 2 10
 /-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
-def pulse (s : Sc) := 100 * cycles s
-/-- Uniform accuracy for the initial tower. -/
-def accuracy [v080436] (s : Sc) := (10 * cycles s * v594492 s ^ 4)⁻¹
+def pulse (s : Sc) := 21 * cycles s
+/-- Accuracy for the first row, which is reused at each extension. -/
+def accuracy [v080436] (s : Sc) := (20 * cycles s * v594492 s ^ 4)⁻¹
+
+/-- Row two is used only once. The first two copies of this error consume
+four fifths of the budget. The remaining fifth covers row one and the extensions. Its starting accuracy therefore has
+no denominator from the number of extension steps. -/
+def diagonalAcc [v080436] (s : Sc) := ((5:ℝ)/2 * v594492 s ^ 4)⁻¹
+
+def initialAcc [v080436] (s : Sc) (j : ℕ) :=
+  if j = 1 then accuracy s else diagonalAcc s
 
 /-- Each repeated extension is evaluated more accurately than the initial tower. -/
-def stepAccuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 4)⁻¹
+def stepAccuracy [v080436] (s : Sc) := (200 * cycles s ^ 2 * v594492 s ^ 4)⁻¹
 
 /-- Row zero is exact, so the initial accuracy is spent only linearly in the
 number of extension steps, even at the second row. -/
 def rowError [v080436] (s : Sc) (j : ℕ) :=
-  if j = 0 then 0 else if j = 1 then 3 * accuracy s else 10 * cycles s * accuracy s
+  if j = 0 then 0 else if j = 1 then 3 * accuracy s else 20 * cycles s * accuracy s
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
 
@@ -67,7 +75,7 @@ theorem base :
       _ ≤ s.J ^ 10 * (s.J ^ 10) ^ 5 * s.J ^ 20 := by gcongr
       _ = s.J ^ 80 := by ring
 
-theorem pulse_big : (10:ℝ)^7 ≤ pulse s := by
+theorem pulse_big : 4 * (10:ℝ)^6 ≤ pulse s := by
   have a := Real.log_le_log (pow_pos h.pos 99) h.size.height
   rw [Real.log_pow,Nat.cast_ofNat] at a
   unfold pulse cycles
@@ -78,7 +86,7 @@ theorem pulse_pos : 0 < pulse s := lt_of_lt_of_le (by norm_num) h.pulse_big
 theorem pulse_le : pulse s ≤ v594492 s := by
   have q := h.cycle_one
   refine le_trans ?_ h.size.window
-  change 100 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
+  change 21 * cycles s ≤ 2 * 10^144 * cycles s ^ 72
   exact mul_le_mul (by norm_num) (le_self_pow₀ q (by decide)) (by linarith) (by norm_num)
 
 theorem pulse_log : Real.log s.J ≤ pulse s := by
@@ -98,6 +106,30 @@ theorem epsilon : 0 < accuracy s := by
   have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
   unfold accuracy
   positivity
+
+theorem diagonal_eq : diagonalAcc s = 8 * cycles s * accuracy s := by
+  have := h.pos
+  have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
+  rw [diagonalAcc,accuracy]
+  field_simp
+  norm_num
+
+theorem diagonal_le : accuracy s ≤ diagonalAcc s :=
+  by
+    rw [h.diagonal_eq]
+    exact le_mul_of_one_le_left h.epsilon.le (by linarith only [h.cycle_one])
+
+theorem initial_lo (j : ℕ) : accuracy s ≤ initialAcc s j := by
+  unfold initialAcc
+  split
+  · exact le_rfl
+  · exact h.diagonal_le
+
+theorem initial_hi (j : ℕ) : initialAcc s j ≤ diagonalAcc s := by
+  unfold initialAcc
+  split
+  · exact h.diagonal_le
+  · exact le_rfl
 
 theorem step_pos : 0 < stepAccuracy s := by
   have := h.pos
@@ -122,19 +154,20 @@ theorem error {j : ℕ} (_hj : j ≤ 2) : rowError s j ≤ w485201 s 4 := by
   have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
   have hp := h.pos
   have hs := le_mul_of_one_le_left h.epsilon.le h.cycle_one
-  refine le_trans (b := 10 * cycles s * accuracy s) ?_ (le_of_eq ?_)
+  refine le_trans (b := 20 * cycles s * accuracy s) ?_ (le_of_eq ?_)
   · unfold rowError
     split_ifs <;> linarith only [hs,h.epsilon]
   rw [w485201,inv_pow,accuracy]
   field_simp
 
 theorem row_step {j r : ℕ} (hj : j+1 ≤ 2) (hr : (r:ℝ) ≤ cycles s) :
-    2 * accuracy s + r * (rowError s j + 8 * stepAccuracy s) ≤ rowError s (j + 1) := by
+    2 * initialAcc s (j+1) + r * (rowError s j + 8 * stepAccuracy s) ≤ rowError s (j + 1) := by
   have hs := le_mul_of_one_le_left h.epsilon.le h.cycle_one
   have b := mul_le_mul_of_nonneg_right hr
     (add_nonneg (h.row_nonneg j) (mul_nonneg (by norm_num : (0:ℝ) ≤ 8) h.step_pos.le))
   rcases (show j=0 ∨ j=1 by omega) with rfl|rfl <;>
-    norm_num [rowError] at b ⊢ <;> linarith only [b,h.step_cost,hs,h.epsilon]
+    norm_num [rowError, initialAcc] at b ⊢ <;>
+      linarith only [b,h.step_cost,hs,h.epsilon,h.diagonal_eq]
 
 theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s := by
   have hz := h.cycle_one
@@ -144,17 +177,17 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^119 * (2 * Real.log s.J + 4)^36) / 4 := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^95 * (2 * Real.log s.J + 4)^12) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
   rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^119)*cycles s^(j+34) ≤ 32 * 10^119 * cycles s^36 :=
+  have b : (32*10^95)*cycles s^(j+10) ≤ 32 * 10^95 * cycles s^12 :=
     mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (by positivity) (by norm_num)
   unfold reserve narrow
   calc
-    _ = ((32*10^119)*cycles s^(j+34)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
-    _ ≤ (32*10^119 * cycles s^36) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
+    _ = ((32*10^95)*cycles s^(j+10)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
+    _ ≤ (32*10^95 * cycles s^12) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

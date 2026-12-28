@@ -40,7 +40,7 @@ private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
 
 theorem scaledHeight (hb : 700 ≤ bits)
     (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
-    (pay : (2:ℝ)^bits * (32 * 10^119 * 310000^36) ≤ T)
+    (pay : (2:ℝ)^bits * (32 * 10^95 * 310000^12) ≤ T)
     (large : T^100 ≤ (2:ℝ)^bits * J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
   have hT : 0 < T := lt_of_lt_of_le (by positivity) lo
@@ -78,11 +78,11 @@ theorem scaledHeight (hb : 700 ≤ bits)
   have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
     apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
     exact le_trans (by exact_mod_cast (show 2 * 10^144 * 310000^72 ≤ (2:ℕ)^2218 by decide +kernel)) lo
-  have c : (2:ℝ)^bits * (32 * 10^119 * (2 * log J + 4)^36) ≤ t := by
+  have c : (2:ℝ)^bits * (32 * 10^95 * (2 * log J + 4)^12) ≤ t := by
     rw [← mul_assoc]
     apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
     rwa [mul_assoc]
-  have fee : t^99 * (32 * 10^119 * (2 * log J + 4)^36) ≤ J := by
+  have fee : t^99 * (32 * 10^95 * (2 * log J + 4)^12) ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<2^bits)
     rw [mul_left_comm,←eq,pow_succ]
     exact mul_le_mul_of_nonneg_left c (by positivity)

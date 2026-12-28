@@ -5,8 +5,9 @@ import P.M78262
 # The initial short interval
 
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
-The precision is δ, the amplification is 16384 δ⁻² and the error entering
-the tower induction is δ⁵/10¹². The logarithmic height budget is `1000 * credit s`.
+Each diagonal row chooses its own upper tower. The precision is δ for
+that row and the amplification is 16384 δ⁻². Both towers use the
+same coarser seed precision based on the final row. The logarithmic height budget is `1000 * credit s`.
 -/
 
 set_option autoImplicit false
@@ -19,12 +20,21 @@ open w439130.E.w999802
 
 variable [v080436] {A : v746865} (d : v622112 A)
 
-def rho (s : Sc) : ℝ≥0 := (64 * (accuracy s)⁻¹ ^ 2).toNNReal
-def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
-def boost (s : Sc) : ℝ := 16384 * (accuracy s)⁻¹ ^ 2
-def slender (s : Sc) : ℝ := accuracy s ^ 5 / 10^12
+def slender (s : Sc) : ℝ := diagonalAcc s ^ 5 / (3072 * 10^8)
 def depth (s : Sc) : ℝ := slender s * s.lam / 100
 def fund (s : Sc) : ℝ := 1000 * credit s
+
+/-- The high tower is private to the row being approximated. Its low
+tower agrees exactly with the given scale, independently of the row. -/
+class TowerRow where
+  index : ℕ
+
+variable [row : TowerRow]
+
+def target (s : Sc) : ℝ := initialAcc s row.index
+def rho (s : Sc) : ℝ≥0 := (64 * (target s)⁻¹ ^ 2).toNNReal
+def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
+def boost (s : Sc) : ℝ := 16384 * (target s)⁻¹ ^ 2
 
 structure Towers {s : Sc} (𝒮 : w181769.w889322 A 2 10 s) where
   D : ∀ p, v873289 (𝒮 p).W

@@ -20,24 +20,14 @@ open w439130.E.w999802
 
 open private w439130.E.w999802.w993482 from P.M56764
 
-theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) :
+theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
     s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
   have pp := h.positive
-  have hs : 6000 * boost s ^ j ≤ 10^17 * cycles s ^ 4 * v594492 s ^ 16 := by
-    calc
-      _ ≤ 6000 * boost s ^ 2 := by
-        exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.boost_one hj) (by norm_num)
-      _ = (6000 * 16384 ^ 2 * 10 ^ 4) * cycles s ^ 4 * v594492 s ^ 16 := by
-        rw [boost,accuracy,inv_inv]
-        ring
-      _ ≤ _ := by
-        have := h.pos
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-          (by norm_num) (by positivity)) (by positivity)
+  have hs := h.diagonal_budget hj hr
   rw [inv_mul_le_iff₀ pp]
   calc
     _ = (6000 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by unfold fund credit; ring
-    _ ≤ (10^17 * cycles s ^ 4 * v594492 s ^ 16) * (s.lam^4 / v594492 s^2 * tariff s) :=
+    _ ≤ (10^14 * v594492 s ^ 16) * (s.lam^4 / v594492 s^2 * tariff s) :=
       mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.tariff_pos; positivity)
     _ = s.lam * narrow s := by
       have := h.pos
@@ -45,45 +35,41 @@ theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤
       field_simp
 
 set_option maxHeartbeats 1800000 in
-theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
+theorem Window.terminal [v080436] [row : TowerRow] {s : Sc} (adm : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
-    {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) (j : ℕ) (hj : j ≤ 2)
+    {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) (j : ℕ) (hj : j ≤ 2) (hr : j = row.index)
     (round : Lifted d T j j) (V : w131897 → ℤ) (w104601 : w323743 s 2 10 V)
     (hV : ∀ ω, |(V ω : ℝ)| ≤ s.v115716 2 10 (ex 2 j)) :
     ∃ y, IsRat d y (v594492 s + 1) (narrow s) ∧
-      w181769.w076961 𝒮 (accuracy s) (accuracy s) y (fun p => (𝒮 p).T.G j) V := by
+      w181769.w076961 𝒮 (target s) (target s) y (fun p => (𝒮 p).T.G j) V := by
   obtain ⟨y, eqv, w305471, lifts⟩ := round
   have ht := adm.big
   have w160814 := adm.smul_scale
   have hbase : 1 ≤ s.v929462 2 10 := Nat.ceil_pos.2 (pow_pos adm.size.Jpos _)
   obtain ⟨u, hu, lift⟩ := lifts V w104601 fun ω => (hV ω).trans (by
     exact_mod_cast v887503.w622667 hbase (by unfold ex; omega))
-  have hΘ := adm.boost_one
-  have hε0 : 0 < slender s := adm.slender_pos
-  have w227212 : boost s ^ j ≤ boost s ^ 2 := pow_le_pow_right₀ hΘ hj
-  have w076856 := adm.epsilon
-  have w400209 : accuracy s ≤ 1 := by linarith only [adm.tol]
-  have hXE : boost s ^ j * slender s * 1000 ≤ accuracy s := by
-    linarith only [adm.boost_error, mul_le_mul_of_nonneg_right w227212
-      hε0.le]
-  have w076789 : 100 ≤ accuracy s * s.lam := by linarith only [adm.lam_eps]
+  have w076856 := adm.target_pos
+  have w400209 : target s ≤ 1 := by linarith only [adm.target_tol]
+  have hXE : boost s ^ j * slender s * 1000 ≤ target s := by
+    linarith only [adm.boost_error hj hr]
+  have w076789 : 100 ≤ target s * s.lam := by linarith only [adm.target_lam]
   have key : ∀ p : w353565 10 s.J, (w838105 (boost s ^ j * slender s * s.lam) (fun E => s.w900349 • (T.low p).G j E) (y p) ∧
       (w838105 (boost s ^ j * slender s * s.lam) (y p) fun E => s.w900349 • v645221 (T.high p) (j - j) j E) ∧
       ∀ E, w369767 E → w225675 (w962033 (y p E)) ≤ 2 * (boost s ^ j * slender s * s.lam)) →
-      ∀ E, w369767 E → dist (y p E) (s.w900349 • (T.low p).G j E) ≤ 3 / 5 * accuracy s * s.lam := by
+      ∀ E, w369767 E → dist (y p E) (s.w900349 • (T.low p).G j E) ≤ 3 / 5 * target s * s.lam := by
     rintro p ⟨lo, up, nu⟩ E hE
     rw [Nat.sub_self, w439130.E.w999802.w993482] at up
     have le : v066965 s ≤ shadow s := by
       rw [adm.shadow_eq]
       exact le_add_of_nonneg_right (by positivity)
     have hj' : (j : ℝ) ≤ 2 := by exact_mod_cast hj
-    have hdiff : (j : ℝ) * (v489123 (shadow s) - v489123 (v066965 s)) ≤ accuracy s ^ 2 / 16 := by
+    have hdiff : (j : ℝ) * (v489123 (shadow s) - v489123 (v066965 s)) ≤ target s ^ 2 / 16 := by
       rcases le_total 0 (v489123 (shadow s) - v489123 (v066965 s)) with h | h
       · exact (mul_le_mul_of_nonneg_right hj' h).trans adm.shadow_gap
       · exact (mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg j) h).trans (by positivity)
     have hl := adm.positive
     have hclose : ∀ Z, w369767 Z → dist (s.w900349 • (T.low p).G j Z)
-        (s.w900349 • (T.high p).G j Z) ≤ accuracy s * s.lam / 4 := by
+        (s.w900349 • (T.high p).G j Z) ≤ target s * s.lam / 4 := by
       intro Z hZ
       refine (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 ?_
       refine (nested_distance (T.low p) (T.high p) (adm.numeric p).2.1
@@ -97,7 +83,7 @@ theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
   have w308160 : 0 < s.lam := adm.positive
   have w048902 : s.w900349 ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at w160814; linarith
   have w135209 : w181769.w076961 𝒮 (9 * boost s ^ j * slender s + 9 * boost s ^ j * slender s)
-      (boost s ^ j * slender s + 3 / 5 * accuracy s) (s.w900349⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
+      (boost s ^ j * slender s + 3 / 5 * target s) (s.w900349⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
     refine w953472.mono (w953472.v873474 lift w305471) le_rfl ?_
     rintro p ⟨hp₁, hp₂⟩ E hE
     have h₁ := key p hp₂ _ (w551233.w185481 hj hE.1)
@@ -108,8 +94,8 @@ theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
     show dist _ ((𝒮 p).v133105 ((𝒮 p).T.G j E)) ≤ _
     rw [T.link p j]
     exact le_of_mul_le_mul_left (h₃.ge.trans (h₂.trans_eq (by ring))) w308160
-  have w238992 : accuracy s ^ 2 ≤ accuracy s := pow_le_of_le_one w076856.le w400209 two_ne_zero
-  have w873707 : 100 * accuracy s ≤ 1 := by linarith only [adm.tol]
+  have w238992 : target s ^ 2 ≤ target s := pow_le_of_le_one w076856.le w400209 two_ne_zero
+  have w873707 : 100 * target s ≤ 1 := by linarith only [adm.target_tol]
   have hUnit : ∀ p E, w369767 E → w225675 ((𝒮 p).T.G j E) ≤ 1 := by
     intro p E hE
     rw [← sq_le_one_iff₀ (w603083 _), ((𝒮 p).T.w804817 j hj E hE).1]
@@ -121,12 +107,12 @@ theorem Window.terminal [v080436] {s : Sc} (adm : Window s)
         (((𝒮 p).T.w907751 _ hj).w252960 E hE).v463997⟩) w104601 (by linarith only [hXE, w238992, w400209])
     (by linarith only [hXE,w238992,w873707])
     (hu.smul hA s.w900349⁻¹) w135209
-  have hti : s.w109547 1 * (accuracy s * s.lam) = accuracy s := by
-    rw [show s.w109547 1 * (accuracy s * s.lam) = accuracy s * (s.lam * s.w109547 1) by ring, adm.scaled_error, mul_one]
+  have hti : s.w109547 1 * (target s * s.lam) = target s := by
+    rw [show s.w109547 1 * (target s * s.lam) = target s * (s.lam * s.w109547 1) by ring, adm.scaled_error, mul_one]
   have w829122 := mul_le_mul_of_nonneg_left w076789 (adm.tiny 1).le
   refine ⟨G, hG.mono le_rfl ?_, w073079.mono (by linarith only [hXE,w238992,w076856])
     (by linarith only [hXE,w238992,w076856,w829122,hti])⟩
   rw [NNReal.coe_inv, w160814]
-  exact adm.unit_cost hj
+  exact adm.unit_cost hj hr
 
 end ErdosWoods.Three.Residue

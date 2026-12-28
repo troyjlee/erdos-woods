@@ -20,7 +20,7 @@ open w439130.E.w999802
 open private w439130.E.w999802.w611502 from P.M41983
 
 set_option maxHeartbeats 1800000 in
-theorem Window.start [v080436] {s : Sc} (hadm : Window s)
+theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) (j : ℕ) (hj : j ≤ 2) :
     Lifted d T 0 j := by

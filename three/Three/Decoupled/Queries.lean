@@ -89,9 +89,9 @@ structure QueryParams (K : w444176 d 2) (k_sym k_sym_fine w_single sqrt_ws : ℕ
   hq60_ε : 1 / (K.Q : ℝ) ^ 60 ≤ ε_step
   hq22_u0 : 1 / (K.Q : ℝ) ^ 22 ≤ 1 / 1000 * u_0
   hq10_u0 : 60 / (K.Q : ℝ) ^ 10 ≤ 1 / 2000 * u_0
-  hsmall_gap : C_gap * (16 * K.level.w199728) ≤ 71 / 100 * K.w014017 * ε_step
+  hsmall_gap : C_gap * (4 * K.level.w199728) ≤ 667 / 1000 * K.w014017 * ε_step
   hexp_gap : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 580
-  herr_gap : 2 * (e_small / (71 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 25
+  herr_gap : 2 * (e_small / (327 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 25
   hrow_rad : ε_step + 1 / (K.Q : ℝ) ^ 60 ≤ radius_dec ^ 2
   hup_k : 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 / (2 : ℝ) ^ k_sym_fine ≤
     1 / 2000 * u_0 * K.w338779

@@ -21,7 +21,7 @@ open scoped NNReal BigOperators
 def mesh [v080436] (s : Sc) := 200 * pulse s / slender s
 /-- The angular drift is linear in the number of steps, whereas the
 smooth loss accumulates quadratically in its own mesh scale. -/
-def ratio (s : Sc) := 10^46 * cycles s^12
+def ratio (s : Sc) := 3 * 10^37 * cycles s^2
 def rim [v080436] (s : Sc) := mesh s * ratio s / v594492 s
 def order [v080436] (s : Sc) : ℝ := ratio s / v594492 s
 def energyFee [v080436] (s : Sc) := s.lam^3 * pulse s ^ 6 * order s
@@ -34,8 +34,8 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem slender_le : slender s ≤ 1 := by
-  rw [slender,div_le_iff₀ (by norm_num : (0:ℝ) < 10^12),one_mul]
-  exact (pow_le_one₀ h.epsilon.le (show accuracy s ≤ 1 by linarith only [h.tol])).trans
+  rw [slender,div_le_iff₀ (by norm_num : (0:ℝ) < 3072 * 10^8),one_mul]
+  exact (pow_le_one₀ (h.epsilon.trans_le h.diagonal_le).le (show diagonalAcc s ≤ 1 by linarith only [h.diagonal_tol])).trans
     (by norm_num)
 
 theorem mesh_floor : 100 ≤ mesh s := by
@@ -76,11 +76,11 @@ theorem probe : 768 * (mesh s)^2 ≤ s.lam * order s := by
   have hz := zero_lt_one.trans_le h.cycle_one
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower h.order_pos.le)
   calc
-    _ = 3072 * 10^42 * cycles s^12 * v594492 s^40 := by
-      unfold mesh slender accuracy pulse
+    _ = 12192768 * 10^30 * cycles s^2 * v594492 s^40 := by
+      unfold mesh slender diagonalAcc pulse
       field_simp
       ring
-    _ ≤ 5000 * 10^42 * cycles s^12 * v594492 s^40 := by gcongr <;> norm_num
+    _ ≤ 15000000 * 10^30 * cycles s^2 * v594492 s^40 := by gcongr; norm_num
     _ = _ := by unfold order ratio; field_simp; ring
 
 theorem probe_big : 100 ≤ s.lam * order s := by
@@ -98,15 +98,15 @@ theorem mesh_high : mesh s ≤ v594492 s ^ 29 := by
   have p := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   calc
-    _ = (2*10^21 * cycles s^6) * v594492 s^20 := by
-      rw [mesh,slender,accuracy,pulse]
+    _ = (126*10^15 * cycles s) * v594492 s^20 := by
+      rw [mesh,slender,diagonalAcc,pulse]
       field_simp
       ring
     _ ≤ v594492 s * v594492 s^20 := by
       refine mul_le_mul_of_nonneg_right (le_trans ?_ h.size.window) (by positivity)
-      change 2*10^21 * cycles s^6 ≤ 2 * 10 ^ 144 * cycles s ^ 72
-      have hz := h.cycle_one
-      gcongr <;> norm_num
+      change 126*10^15 * cycles s ≤ 2 * 10 ^ 144 * cycles s ^ 72
+      exact mul_le_mul (by norm_num) (le_self_pow₀ h.cycle_one (by decide))
+        hz.le (by norm_num)
     _ ≤ _ := by rw [←pow_succ']; exact pow_le_pow_right₀ h.one (by decide)
 
 theorem mesh_bound : mesh s ≤ s.lam :=
@@ -128,11 +128,11 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have b : 4 * pulse s^6 * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ = (16*10^100) * cycles s^30 * v594492 s^41 := by
-        unfold mesh slender accuracy pulse ratio
+      _ = (4*21^6*(126*10^15)^2*(3*10^37)) * cycles s^10 * v594492 s^41 := by
+        unfold mesh slender diagonalAcc pulse ratio
         field_simp
         ring
-      _ ≤ (5*10^101) * cycles s^30 * v594492 s^41 := by
+      _ ≤ (5*10^80) * cycles s^10 * v594492 s^41 := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
         exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
       _ = _ := by unfold tariff spread friction; ring
@@ -162,7 +162,7 @@ theorem rim_capacity : (mesh s)^2 ≤ depth s * rim s := by
   have hε : 100 * mesh s * v594492 s ≤ slender s * s.lam * ratio s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left h.lower he.le) (by unfold ratio; positivity : 0 ≤ ratio s))
-    rw [mesh,slender,accuracy,pulse,ratio]
+    rw [mesh,slender,diagonalAcc,pulse,ratio]
     field_simp
     linarith only [hc]
   have hm := h.mesh_pos
@@ -209,7 +209,7 @@ theorem log_sites : Real.log (8 * countSites s) ≤ 8 * pulse s := by
   have np := h.sites_pos
   refine (Real.log_le_log (by positivity) (show 8 * countSites s ≤ 24*s.J^10 by linarith only [hN])).trans ?_
   rw [Real.log_mul (by norm_num) (by positivity),Real.log_pow,Nat.cast_ofNat]
-  have log : 100 * Real.log s.J ≤ pulse s := by
+  have log : 40 * Real.log s.J ≤ pulse s := by
     unfold pulse cycles
     linarith only [Real.log_nonneg (h.one.trans h.size.tJ)]
   linarith only [log,h.pulse_big,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 24)]

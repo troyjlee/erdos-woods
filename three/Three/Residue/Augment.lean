@@ -22,6 +22,7 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem short_room : 1000 * s.lam * v594492 s ^ 2 ≤ shortWidth s := by
+  letI : TowerRow := ⟨2⟩
   simpa using h.short_width (k:=0) (by decide)
 
 theorem short_floor : 10^6 ≤ shortWidth s := by
@@ -30,6 +31,7 @@ theorem short_floor : 10^6 ≤ shortWidth s := by
     (one_le_pow₀ h.one (n:=2))).trans (by linarith only [a,mul_pos h.positive (sq_pos_of_pos h.pos)])))
 
 theorem width_room : 1000 * s.lam * v594492 s ^ 2 ≤ width s := by
+  letI : TowerRow := ⟨2⟩
   simpa using h.boost_width (k:=0) (by decide)
 
 theorem width_floor : 10^6 ≤ width s := h.big.trans (h.tl.trans h.wide)
