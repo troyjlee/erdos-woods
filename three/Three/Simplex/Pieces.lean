@@ -60,13 +60,13 @@ theorem member {A d : ℝ} {b : B → ℝ} {J : Finset B} {ω : B → ℝ × ℝ
 def cover (A d : ℝ) (b : B → ℝ) (D : Finset B) : Set (B → ℝ × ℝ) :=
   ⋃ J ∈ D.powerset, piece A d b J
 
-def allCost : ℝ := ∑ k ∈ Finset.range (11+1), (11:ℕ).choose k • indexCost k
+def allCost : ℝ := ∑ k ∈ Finset.range (12+1), (12:ℕ).choose k • indexCost k
 
 theorem allCost_nonneg : 0 ≤ allCost := by
   exact Finset.sum_nonneg fun _ _ => nsmul_nonneg (indexCost_pos _) _
 
 theorem cover_volume (hB : Fintype.card B = 16) {A d : ℝ} (hd : 0 ≤ d) (b : B → ℝ)
-    (hb : ∀ i, b i ≤ A) {D : Finset B} (hD : D.card = 11) :
+    (hb : ∀ i, b i ≤ A) {D : Finset B} (hD : D.card = 12) :
     volume (cover A d b D) = ENNReal.ofReal (allCost * (d*d)^(Fintype.card B)) := by
   have disj : (D.powerset:Set (Finset B)).PairwiseDisjoint (piece A d b) := by
     intro J _ L _ ne

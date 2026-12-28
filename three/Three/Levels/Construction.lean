@@ -43,7 +43,7 @@ theorem scalesSonata (r : Residue.Scaled J t) : Scales 2 40 137 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = t ^ 40 * (t ^ 99 * (2 * 10^144 * (2 * Real.log J + 4)^72)) := by ring
+      _ = t ^ 40 * (t ^ 99 * (32 * 10^119 * (2 * Real.log J + 4)^60)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left r.allowance (pow_nonneg hs.pos.le _)
 
 theorem levelsSonata (hc : d.w339979 2000) (r : Residue.Scaled J t) (hr : Residue.SoloLevel d 41 137 J t)

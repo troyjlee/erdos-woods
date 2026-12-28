@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{223{,}570}.$$
+$$\ln N < 2^{223{,}176}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{223{,}570}) < 2^{2^{223{,}571}}.$$
+$$N < \exp(2^{223{,}176}) < 2^{2^{223{,}177}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $223{,}570$ is a refinement developed in this Lean project.
+The exponent $223{,}176$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -56,24 +56,24 @@ The [grid](Three/Bridge/Grid.lean) has six directions of degrees $3,9,37,10,113,
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(13786545\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{52161478159705574400}{2^{4534}},\qquad
-t_{\min}=4644928\cdot 2^{2218}.$$
+$$Q=(13370812\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{50208398383300709376}{2^{4532}},\qquad
+t_{\min}=2367024\cdot 2^{2218}.$$
 
-The [volume estimate](Three/Window/Inputs.lean) retains the additive contribution from rounding. Together these bounds cover the cost of the [comparison](Three/Window/Comparison.lean) with $e=1/205700$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251810$.
+Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). The [volume estimate](Three/Window/Inputs.lean) uses $D=12503700$ and retains the additive contribution from rounding. Together these bounds cover the cost of the [comparison](Three/Window/Comparison.lean) with $e=1/205700$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
 
 #### From the height to the exponent
 
 The [scaled construction](Three/Arithmetic/Scaled.lean) needs $t^{99}B(J)\le J$, with
 
-$$B(J)=2\cdot10^{144}(2\ln J+4)^{72}.$$
+$$B(J)=32\cdot10^{119}(2\ln J+4)^{60}.$$
 
-Take $t^{100}=2^{445}J$. The [last step](Three/Decoupled/Criterion.lean) uses the following two integer comparisons, both checked by the Lean kernel.
+The [terminal estimate](Three/Residue/Scale.lean) keeps the logarithmic factor in the cost of the final residue step. The coarser setup bound is checked separately. Take $t^{100}=2^{742}J$. The [last step](Three/Decoupled/Criterion.lean) uses the following two integer comparisons, both checked by the Lean kernel.
 
-$$4644928^{300}\le 2^{6645},\qquad
-2^{445}\cdot 2\cdot 10^{144}(201\cdot1552)^{72}\cdot1000^{1552}\le2718^{1552}.$$
+$$2367024^{300}\le 2^{6354},\qquad
+2^{742}\cdot 32\cdot 10^{119}(201\cdot1551)^{60}\cdot1000^{1551}\le2718^{1551}.$$
 
-The first gives $t_{\min}^{100}\le 2^{224015}$ because $6645+2218\cdot300=3\cdot224015$. If $\ln N\ge 2^{223570}$, then $2^{445}J\ge2^{224015}$, so $t\ge t_{\min}$ and $\ln t\ge1552$. The second comparison and the exponential growth estimate give $2^{445}B(J)\le t$. Thus $t^{99}B(J)\le J$. The radical inequality at this height rules out a match.
+The first gives $t_{\min}^{100}\le 2^{223918}$ because $6354+2218\cdot300=3\cdot223918$. If $\ln N\ge 2^{223176}$, then $2^{742}J\ge2^{223918}$, so $t\ge t_{\min}$ and $\ln t\ge1551$. The second comparison and the exponential growth estimate give $2^{742}B(J)\le t$. Thus $t^{99}B(J)\le J$. The radical inequality at this height rules out a match.
 
 ## Specialization of Project 11
 

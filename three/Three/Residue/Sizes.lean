@@ -27,7 +27,7 @@ abbrev Sonata := SizesAt 99
 /-- We keep the terminal logarithmic factor in the interpolation allowance. -/
 structure Scaled (J t : ℝ) : Prop where
   base : Sonata J t
-  allowance : t^99 * (2 * 10^144 * (2 * Real.log J + 4)^72) ≤ J
+  allowance : t^99 * (32 * 10^119 * (2 * Real.log J + 4)^60) ≤ J
 abbrev Quaver := SizesAt 125
 abbrev Rondo := SizesAt 124
 abbrev Partita := SizesAt 126

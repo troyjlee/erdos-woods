@@ -22,7 +22,7 @@ def apertures : ℝ × ℝ := (1/7,7/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
-def D : ℕ := 12636000
+def D : ℕ := 12503700
 /-- A larger comparison scale pays for all but 1/65536 of one unit of
 the additive allowance, saving a factor of two in the normalization. -/
 def F : ℝ := factor 59 D

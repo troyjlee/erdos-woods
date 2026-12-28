@@ -132,7 +132,7 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
         unfold mesh slender accuracy pulse ratio
         field_simp
         ring
-      _ ≤ (5*10^124) * cycles s^61 * v594492 s^41 := by
+      _ ≤ (5*10^101) * cycles s^50 * v594492 s^41 := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
         exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
       _ = _ := by unfold tariff spread friction; ring

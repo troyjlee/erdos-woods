@@ -92,11 +92,11 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
         rw [hQ_eq]; unfold eps_dec
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
         have h1 : (2 : ℝ) ^ 201 ≤ Q_dec := by exact_mod_cast (Q_dec_bounds).1
-        calc 1 * (2 : ℝ) ^ 4534 ≤ 52161478159705574400 * ((2 : ℝ) ^ 201) ^ 60 := by
+        calc 1 * (2 : ℝ) ^ 4532 ≤ 50208398383300709376 * ((2 : ℝ) ^ 201) ^ 60 := by
               rw [one_mul, ← pow_mul]
-              exact le_trans (pow_le_pow_right₀ (by norm_num) (by decide : 4534 ≤ 201 * 60))
+              exact le_trans (pow_le_pow_right₀ (by norm_num) (by decide : 4532 ≤ 201 * 60))
                 (le_mul_of_one_le_left (by positivity) (by norm_num))
-          _ ≤ 52161478159705574400 * (Q_dec : ℝ) ^ 60 :=
+          _ ≤ 50208398383300709376 * (Q_dec : ℝ) ^ 60 :=
               mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h1 60) (by norm_num)
       hq22_u0 := by
         rw [hQ_eq]; unfold u0_dec Q_dec
@@ -428,18 +428,18 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   exact laws.nonneg
 
 /-- The binary certificate for t only uses the mantissa of the threshold. -/
-theorem chooseHeight_dec {J : ℝ} (hj : (2:ℝ)^223570 ≤ J) :
+theorem chooseHeight_dec {J : ℝ} (hj : (2:ℝ)^223176 ≤ J) :
     ∃ t, Residue.Scaled J t ∧ t_min_dec ≤ t := by
-  have hi : (2:ℝ)^224015 ≤ 2^445 * J := by
-    rw [show (224015:ℕ) = 445+223570 by decide, pow_add]
+  have hi : (2:ℝ)^223918 ≤ 2^742 * J := by
+    rw [show (223918:ℕ) = 742+223176 by decide, pow_add]
     exact mul_le_mul_of_nonneg_left hj (by positivity)
-  obtain ⟨t, sizes, ht⟩ := Arithmetic.scaledHeight (a:=1) (r:=4644928)
-      (p:=3) (l:=2218) (j:=6645) 445 1552 (by decide) (by decide +kernel)
+  obtain ⟨t, sizes, ht⟩ := Arithmetic.scaledHeight (a:=1) (r:=2367024)
+      (p:=3) (l:=2218) (j:=6354) 742 1551 (by decide) (by decide +kernel)
       (by decide) (by decide +kernel) (by decide) hi
   refine ⟨t, sizes, le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) sizes.base.pos.le ?_⟩
   simpa only [t_min_dec,r_t_dec,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_one,one_mul] using ht
 
-theorem estimate_dec : Threshold.Estimate ((2 : ℝ) ^ 223570) := by
+theorem estimate_dec : Threshold.Estimate ((2 : ℝ) ^ 223176) := by
   refine Window.sharpAt ?_ charge_dec (by decide)
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj

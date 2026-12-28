@@ -23,8 +23,16 @@ def zone [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) 
 def chamber [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) :
     Set (v080436 B) := P.w682062 ∩ {ω | P.y ω ∈ zone P c h D}
 
+/-- Reserve one level-one index to process last among the level-one shifts.
+Its displacement is still zero whenever the tail charge is nonzero. -/
+def extra {ι : Type} [Fintype ι] (dep : ι → ℕ) : Finset (v973332 dep) := by
+  classical
+  exact if h : ∃ i : v973332 dep, i.1.2 = 1 then {h.choose} else ∅
+
 def free {ι : Type} [Fintype ι] (dep : ι → ℕ) : Finset (v973332 dep) :=
-  Finset.univ.filter fun i => i.1.2 = 0
+  by
+    classical
+    exact Finset.univ.filter fun i => i.1.2 = 0 ∨ i ∈ extra dep
 
 def offset [DecidableEq B] (P : w478944) (U : Finset B) : B → ℝ :=
   fun i => if i ∈ U then (⌈P.N⌉₊:ℝ) else 0

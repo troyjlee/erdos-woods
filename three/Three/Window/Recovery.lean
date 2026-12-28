@@ -28,7 +28,7 @@ def price (σ : ℝ) (_ : Labels) : ℝ := outlier σ + 1/(2*σ)
 def step (σ : ℝ) (i : ℕ) : ℝ := varying i * home σ
 
 theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X)
-    (I : Finset Labels) (β : Labels) (hβ : β ∉ I) (ho : ∀ γ ∈ I, β.1.2 ≤ γ.1.2) :
+    (I : Finset Labels) (β : Labels) (hβ : β ∉ I) (ho : ∀ γ ∈ I, priority β ≤ priority γ) :
     let P := params σ
     w553964 (S.Z.G.v121055 (lattice p P (offset P I)) ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
         ≤ price σ β + step σ I.card := by
@@ -50,11 +50,19 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
     exact mul_nonneg (varying_nonneg _) h₀
   · have hI : upperOnly I := by
       intro γ hγ
-      have := ho γ hγ
+      have hle := ho γ hγ
       have := order_le γ
-      omega
+      by_cases hγl : γ = last
+      · exact hγl ▸ last_eq
+      simp only [priority,j,hγl,↓reduceIte] at hle
+      split at hle <;> omega
+    have hlast : last ∉ I := by
+      intro h
+      have hne : β ≠ last := fun he => hβ (he.symm ▸ h)
+      have hle := ho last h
+      simp [priority,j,hne] at hle
     rw [j]
-    refine le_trans (mul_le_mul_of_nonneg_left (moved_bound h hI (fee_prefix I hI))
+    refine le_trans (mul_le_mul_of_nonneg_left (moved_bound h hI hlast (fee_prefix I hI))
       measureReal_nonneg) ?_
     rw [←mul_assoc]
     exact mul_le_mul_of_nonneg_right (high_loss hσ (Refine.Wide.early5 hI β j hβ)) h₀
@@ -80,7 +88,7 @@ theorem removed (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exac
   let f := fun β : Labels => S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)
   have hc : ∀ β γ, Commute (f β) (f γ) := fun β γ =>
     (S.Z.commute β γ 0 0).1.pow_pow _ _
-  have hcost := Refine.Box.scheduled V f (price σ) (step σ) hc (single_price h S hx)
+  have hcost := Refine.Box.by_priority priority V f (price σ) (step σ) hc (single_price h S hx)
     (fun I β hβ => Simplex.carry S.Z.tow404550 P I β hβ)
   have first : S.Z.G.v121055 (lattice p P 0) ≤ V ∅ := by
     have eq : offset P (∅ : Finset Labels) = 0 := by funext i; simp [offset]

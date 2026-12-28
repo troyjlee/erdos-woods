@@ -40,8 +40,24 @@ def shift (σ : ℝ) (I : Finset Labels) (β : Labels) : ℝ :=
   if β ∈ I then (⌈(params σ).N⌉₊:ℝ) else 0
 def moved (σ : ℝ) (I : Finset Labels) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 0 (shift σ I) (Simplex.free depth))
 
-theorem free_card : (Simplex.free depth).card = 11 := by
-  let f : ↥(Simplex.free depth) ≃ Axis :=
+private theorem live : ∃ β : Labels, β.1.2 = 1 := ⟨Ambient.snd .s rfl,rfl⟩
+
+def last : Labels := live.choose
+
+theorem last_eq : last.1.2 = 1 := live.choose_spec
+
+def priority (β : Labels) : ℕ := if β = last then 1 else 2 * β.1.2
+
+theorem free_eq :
+    Simplex.free depth = insert last (Finset.univ.filter fun β : Labels => β.1.2 = 0) := by
+  classical
+  ext i
+  simp [Simplex.free, Simplex.extra, live,last, or_comm]
+
+theorem free_card : (Simplex.free depth).card = 12 := by
+  rw [free_eq, Finset.card_insert_of_notMem (by simp [last_eq])]
+  suffices (Finset.univ.filter fun β : Labels => β.1.2 = 0).card = 11 by omega
+  let f : ↥(Finset.univ.filter fun β : Labels => β.1.2 = 0) ≃ Axis :=
     { toFun := fun i => i.val.val.1
       invFun := fun i => ⟨Ambient.fst i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩⟩
       left_inv := fun i => Subtype.ext (Subtype.ext (Prod.ext rfl
@@ -80,7 +96,7 @@ private theorem ranges {σ : ℝ} (h : m ≤ σ) :
   norm_num [params,parameters,apertures,radius,W,a]
   repeat' first | constructor | linarith only [hσ,h₂]
 
-theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels} (hI : upperOnly I)
+theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels} (hI : upperOnly I) (hlast : last ∉ I)
     {u : ℝ} (hu : (∏ β, Real.exp (fee I β)) ≤ Real.exp u) :
     moved σ I ≤ Real.exp u * home σ := by
   have hσ : 0 < σ := by linarith only [huge σ h]
@@ -91,6 +107,9 @@ theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels} (hI : upperOnl
     unfold shift
     split
     · rename_i h
+      rw [free_eq] at hi
+      rcases Finset.mem_insert.mp hi with rfl | hi
+      · exact (hlast h).elim
       have : i.1.2 = 0 := (Finset.mem_filter.mp hi).2
       exact (Nat.zero_ne_one (this.symm.trans (hI i h))).elim
     · rfl

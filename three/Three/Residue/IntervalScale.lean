@@ -109,17 +109,17 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (2 * 10^144 * (2 * Real.log s.J + 4)^72) / 4 := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^119 * (2 * Real.log s.J + 4)^60) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
   rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^142)*cycles s^(j+69) ≤ 2 * 10^144 * cycles s^72 :=
+  have b : (32*10^119)*cycles s^(j+58) ≤ 32 * 10^119 * cycles s^60 :=
     mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (by positivity) (by norm_num)
   unfold reserve narrow
   calc
-    _ = ((32*10^142)*cycles s^(j+69)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
-    _ ≤ (2*10^144 * cycles s^72) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
+    _ = ((32*10^119)*cycles s^(j+58)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
+    _ ≤ (32*10^119 * cycles s^60) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

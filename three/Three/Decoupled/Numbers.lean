@@ -26,18 +26,18 @@ open w357961.w560388.w779380 (w756867 w935253)
 
 section ConcreteParameters
 
-def z_dec : ℕ := 13786545 * 2 ^ 77
+def z_dec : ℕ := 13370812 * 2 ^ 77
 def Q_dec : ℕ := z_dec ^ 2
-def k_sym_dec : ℕ := 3326
-def k_sym_fine_dec : ℕ := 2231
+def k_sym_dec : ℕ := 3324
+def k_sym_fine_dec : ℕ := 2230
 def w_single_dec : ℕ := 82 * (Bridge.nodeCount + 3)
 def sqrt_ws_dec : ℕ := 456792076546733750004919740184403
-def r_t_dec : ℕ := 4644928
+def r_t_dec : ℕ := 2367024
 
 def u0_dec : ℝ := 2813 / (10000 * (z_dec : ℝ) ^ 11)
-def rad_dec : ℝ := 225696574 / (2 : ℝ) ^ 2262
-def eps_dec : ℝ := 52161478159705574400 / (2 : ℝ) ^ 4534
-def C_gap_dec : ℝ := 78791 / 1000
+def rad_dec : ℝ := 221430890 / (2 : ℝ) ^ 2261
+def eps_dec : ℝ := 50208398383300709376 / (2 : ℝ) ^ 4532
+def C_gap_dec : ℝ := 78779 / 1000
 def t_min_dec : ℝ := (r_t_dec : ℝ) * (2 : ℝ) ^ 2218
 
 theorem z_dec_pos : 0 < (z_dec : ℝ) := by
@@ -119,19 +119,19 @@ theorem k_sym_fine_hk3 : 2 * k_sym_fine_dec ≤ 10 * Q_dec := by
 
 theorem hexp_gap_dec : Real.exp (-(C_gap_dec ^ 2 / 2)) ≤ eps_dec / 580 := by
   have he1 : (27182818 / 10000000 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
-  have h3104 : (27182818 / 10000000 : ℝ) ^ 3104 ≤ Real.exp (C_gap_dec ^ 2 / 2) := by
-    calc (27182818 / 10000000 : ℝ) ^ 3104
-        ≤ (Real.exp 1) ^ 3104 := pow_le_pow_left₀ (by norm_num) he1 3104
-      _ = Real.exp ((3104 : ℕ) * 1) := (Real.exp_nat_mul 1 3104).symm
+  have h3103 : (27182818 / 10000000 : ℝ) ^ 3103 ≤ Real.exp (C_gap_dec ^ 2 / 2) := by
+    calc (27182818 / 10000000 : ℝ) ^ 3103
+        ≤ (Real.exp 1) ^ 3103 := pow_le_pow_left₀ (by norm_num) he1 3103
+      _ = Real.exp ((3103 : ℕ) * 1) := (Real.exp_nat_mul 1 3103).symm
       _ ≤ Real.exp (C_gap_dec ^ 2 / 2) := by
           refine Real.exp_le_exp.2 ?_
           unfold C_gap_dec; norm_num
-  have hcert : 580 / eps_dec ≤ (27182818 / 10000000 : ℝ) ^ 3104 := by
+  have hcert : 580 / eps_dec ≤ (27182818 / 10000000 : ℝ) ^ 3103 := by
     unfold eps_dec
     rw [div_div_eq_mul_div, div_pow, div_le_div_iff₀ (by positivity) (by positivity)]
-    exact_mod_cast (show 580 * 2 ^ 4534 * 10000000 ^ 3104 ≤
-      27182818 ^ 3104 * 52161478159705574400 by decide +kernel)
-  have hle : 580 / eps_dec ≤ Real.exp (C_gap_dec ^ 2 / 2) := hcert.trans h3104
+    exact_mod_cast (show 580 * 2 ^ 4532 * 10000000 ^ 3103 ≤
+      27182818 ^ 3103 * 50208398383300709376 by decide +kernel)
+  have hle : 580 / eps_dec ≤ Real.exp (C_gap_dec ^ 2 / 2) := hcert.trans h3103
   have h1 : 580 ≤ Real.exp (C_gap_dec ^ 2 / 2) * eps_dec := (div_le_iff₀ eps_dec_pos).1 hle
   rw [Real.exp_neg, inv_le_iff_one_le_mul₀ (Real.exp_pos _)]
   rw [div_mul_eq_mul_div, one_le_div (by norm_num : (0 : ℝ) < 580)]
@@ -139,26 +139,26 @@ theorem hexp_gap_dec : Real.exp (-(C_gap_dec ^ 2 / 2)) ≤ eps_dec / 580 := by
 
 theorem hrow_rad_dec :
     eps_dec + 1 / (Q_dec : ℝ) ^ 60 ≤ rad_dec ^ 2 := by
-  have hq60 : 1 / (Q_dec : ℝ) ^ 60 ≤ 1 / (2 : ℝ) ^ 4534 := by
+  have hq60 : 1 / (Q_dec : ℝ) ^ 60 ≤ 1 / (2 : ℝ) ^ 4532 := by
     refine one_div_le_one_div_of_le (by positivity) ?_
     have hQ : (2 : ℝ) ^ 201 ≤ Q_dec := by exact_mod_cast (Q_dec_bounds).1
-    calc (2 : ℝ) ^ 4534 ≤ ((2 : ℝ) ^ 201) ^ 60 := by
+    calc (2 : ℝ) ^ 4532 ≤ ((2 : ℝ) ^ 201) ^ 60 := by
           rw [← pow_mul]; exact pow_le_pow_right₀ (by norm_num) (by decide)
       _ ≤ (Q_dec : ℝ) ^ 60 := pow_le_pow_left₀ (by norm_num) hQ 60
   calc eps_dec + 1 / (Q_dec : ℝ) ^ 60
-      ≤ eps_dec + 1 / (2 : ℝ) ^ 4534 := by linarith only [hq60]
+      ≤ eps_dec + 1 / (2 : ℝ) ^ 4532 := by linarith only [hq60]
     _ ≤ rad_dec ^ 2 := by
         unfold eps_dec rad_dec
-        rw [show (52161478159705574400 : ℝ) / (2 : ℝ) ^ 4534 + 1 / (2 : ℝ) ^ 4534 =
-            (52161478159705574401 : ℝ) / (2 : ℝ) ^ 4534 by ring]
+        rw [show (50208398383300709376 : ℝ) / (2 : ℝ) ^ 4532 + 1 / (2 : ℝ) ^ 4532 =
+            (50208398383300709377 : ℝ) / (2 : ℝ) ^ 4532 by ring]
         rw [div_pow, div_le_div_iff₀ (by positivity) (by positivity)]
-        have hc : 52161478159705574401 ≤ 225696574 ^ 2 * 2 ^ 10 := by decide +kernel
-        have hc' : (52161478159705574401 : ℝ) ≤ (225696574 : ℝ) ^ 2 * (2 : ℝ) ^ 10 := by
+        have hc : 50208398383300709377 ≤ 221430890 ^ 2 * 2 ^ 10 := by decide +kernel
+        have hc' : (50208398383300709377 : ℝ) ≤ (221430890 : ℝ) ^ 2 * (2 : ℝ) ^ 10 := by
           exact_mod_cast hc
-        calc (52161478159705574401 : ℝ) * ((2 : ℝ) ^ 2262) ^ 2
-            ≤ ((225696574 : ℝ) ^ 2 * (2 : ℝ) ^ 10) * ((2 : ℝ) ^ 2262) ^ 2 :=
+        calc (50208398383300709377 : ℝ) * ((2 : ℝ) ^ 2261) ^ 2
+            ≤ ((221430890 : ℝ) ^ 2 * (2 : ℝ) ^ 10) * ((2 : ℝ) ^ 2261) ^ 2 :=
               mul_le_mul_of_nonneg_right hc' (by positivity)
-          _ = 225696574 ^ 2 * (2 : ℝ) ^ 4534 := by ring
+          _ = 221430890 ^ 2 * (2 : ℝ) ^ 4532 := by ring
 
 theorem hup_k_dec {A : v746865} {d : v622112 A} {K : w444176 d 2}
     (h : ValidBase K) (hQ : K.Q = Q_dec) :
@@ -171,23 +171,23 @@ theorem hup_k_dec {A : v746865} {d : v622112 A} {K : w444176 d 2}
       1 / 2000 * u0_dec := by
     unfold u0_dec k_sym_fine_dec
     have hz := z_dec_pos
-    rw [show 1761 / 1000 * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) / (2 : ℝ) ^ 2231 =
-        (1761 * 1633219 * (z_dec : ℝ) ^ 11) / (1000 * 1000000 * (2 : ℝ) ^ 2231) by ring]
+    rw [show 1761 / 1000 * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) / (2 : ℝ) ^ 2230 =
+        (1761 * 1633219 * (z_dec : ℝ) ^ 11) / (1000 * 1000000 * (2 : ℝ) ^ 2230) by ring]
     rw [show (1 / 2000 : ℝ) * (2813 / (10000 * (z_dec : ℝ) ^ 11)) =
         2813 / (2000 * 10000 * (z_dec : ℝ) ^ 11) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     have hn : 1761 * 1633219 * 2000 * 10000 * z_dec ^ 22 ≤
-        2813 * 1000 * 1000000 * 2 ^ 2231 := by
+        2813 * 1000 * 1000000 * 2 ^ 2230 := by
       unfold z_dec
       rw [mul_pow, ← pow_mul]
-      have hs : 1761 * 1633219 * 2000 * 10000 * 13786545 ^ 22 ≤
-          2813 * 1000 * 1000000 * 2 ^ 537 := by decide +kernel
-      calc 1761 * 1633219 * 2000 * 10000 * (13786545 ^ 22 * 2 ^ (77 * 22))
-          = (1761 * 1633219 * 2000 * 10000 * 13786545 ^ 22) * 2 ^ 1694 := by ring
-        _ ≤ (2813 * 1000 * 1000000 * 2 ^ 537) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
-        _ = 2813 * 1000 * 1000000 * 2 ^ 2231 := by rw [mul_assoc, ← pow_add]
+      have hs : 1761 * 1633219 * 2000 * 10000 * 13370812 ^ 22 ≤
+          2813 * 1000 * 1000000 * 2 ^ 536 := by decide +kernel
+      calc 1761 * 1633219 * 2000 * 10000 * (13370812 ^ 22 * 2 ^ (77 * 22))
+          = (1761 * 1633219 * 2000 * 10000 * 13370812 ^ 22) * 2 ^ 1694 := by ring
+        _ ≤ (2813 * 1000 * 1000000 * 2 ^ 536) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
+        _ = 2813 * 1000 * 1000000 * 2 ^ 2230 := by rw [mul_assoc, ← pow_add]
     have hn' : (1761 : ℝ) * 1633219 * 2000 * 10000 * (z_dec : ℝ) ^ 22 ≤
-        2813 * 1000 * 1000000 * (2 : ℝ) ^ 2231 := by exact_mod_cast hn
+        2813 * 1000 * 1000000 * (2 : ℝ) ^ 2230 := by exact_mod_cast hn
     linarith [show (1761 * 1633219 * (z_dec : ℝ) ^ 11) * (2000 * 10000 * (z_dec : ℝ) ^ 11) =
         1761 * 1633219 * 2000 * 10000 * (z_dec : ℝ) ^ 22 by ring]
   calc 1761 / 1000 * (z_dec : ℝ) ^ 11 * K.w014017 / (2 : ℝ) ^ k_sym_fine_dec
@@ -215,28 +215,28 @@ theorem hup_rad_dec {A : v746865} {d : v622112 A} {K : w444176 d 2}
       (1633219 / 1000000) * rad_dec ≤ 499 / 1000 * u0_dec := by
     unfold rad_dec u0_dec k_sym_fine_dec
     have hz := z_dec_pos
-    rw [show (141 / 10 : ℝ) * ((2231 : ℕ) : ℝ) * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) *
-        (225696574 / (2 : ℝ) ^ 2262) =
-        (141 * 2231 * 1633219 * 225696574 * (z_dec : ℝ) ^ 11) /
-          (10 * 1000000 * (2 : ℝ) ^ 2262) by push_cast; ring]
+    rw [show (141 / 10 : ℝ) * ((2230 : ℕ) : ℝ) * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) *
+        (221430890 / (2 : ℝ) ^ 2261) =
+        (141 * 2230 * 1633219 * 221430890 * (z_dec : ℝ) ^ 11) /
+          (10 * 1000000 * (2 : ℝ) ^ 2261) by push_cast; ring]
     rw [show (499 / 1000 : ℝ) * (2813 / (10000 * (z_dec : ℝ) ^ 11)) =
         (499 * 2813) / (1000 * 10000 * (z_dec : ℝ) ^ 11) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have hn : 141 * 2231 * 1633219 * 225696574 * 1000 * 10000 * z_dec ^ 22 ≤
-        499 * 2813 * 10 * 1000000 * 2 ^ 2262 := by
+    have hn : 141 * 2230 * 1633219 * 221430890 * 1000 * 10000 * z_dec ^ 22 ≤
+        499 * 2813 * 10 * 1000000 * 2 ^ 2261 := by
       unfold z_dec
       rw [mul_pow, ← pow_mul]
-      have hs : 141 * 2231 * 1633219 * 225696574 * 1000 * 10000 * 13786545 ^ 22 ≤
-          499 * 2813 * 10 * 1000000 * 2 ^ 568 := by decide +kernel
-      calc 141 * 2231 * 1633219 * 225696574 * 1000 * 10000 * (13786545 ^ 22 * 2 ^ (77 * 22))
-          = (141 * 2231 * 1633219 * 225696574 * 1000 * 10000 * 13786545 ^ 22) * 2 ^ 1694 := by ring
-        _ ≤ (499 * 2813 * 10 * 1000000 * 2 ^ 568) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
-        _ = 499 * 2813 * 10 * 1000000 * 2 ^ 2262 := by rw [mul_assoc, ← pow_add]
-    have hn' : (141 : ℝ) * 2231 * 1633219 * 225696574 * 1000 * 10000 * (z_dec : ℝ) ^ 22 ≤
-        499 * 2813 * 10 * 1000000 * (2 : ℝ) ^ 2262 := by exact_mod_cast hn
-    linarith [show (141 * 2231 * 1633219 * 225696574 * (z_dec : ℝ) ^ 11) *
+      have hs : 141 * 2230 * 1633219 * 221430890 * 1000 * 10000 * 13370812 ^ 22 ≤
+          499 * 2813 * 10 * 1000000 * 2 ^ 567 := by decide +kernel
+      calc 141 * 2230 * 1633219 * 221430890 * 1000 * 10000 * (13370812 ^ 22 * 2 ^ (77 * 22))
+          = (141 * 2230 * 1633219 * 221430890 * 1000 * 10000 * 13370812 ^ 22) * 2 ^ 1694 := by ring
+        _ ≤ (499 * 2813 * 10 * 1000000 * 2 ^ 567) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
+        _ = 499 * 2813 * 10 * 1000000 * 2 ^ 2261 := by rw [mul_assoc, ← pow_add]
+    have hn' : (141 : ℝ) * 2230 * 1633219 * 221430890 * 1000 * 10000 * (z_dec : ℝ) ^ 22 ≤
+        499 * 2813 * 10 * 1000000 * (2 : ℝ) ^ 2261 := by exact_mod_cast hn
+    linarith [show (141 * 2230 * 1633219 * 221430890 * (z_dec : ℝ) ^ 11) *
         (1000 * 10000 * (z_dec : ℝ) ^ 11) =
-        141 * 2231 * 1633219 * 225696574 * 1000 * 10000 * (z_dec : ℝ) ^ 22 by ring]
+        141 * 2230 * 1633219 * 221430890 * 1000 * 10000 * (z_dec : ℝ) ^ 22 by ring]
   calc 141 / 10 * (k_sym_fine_dec : ℝ) * (z_dec : ℝ) ^ 11 * K.w014017 * rad_dec
       ≤ 141 / 10 * (k_sym_fine_dec : ℝ) * (z_dec : ℝ) ^ 11 *
           (1633219 / 1000000 * K.w338779) * rad_dec := by
@@ -261,28 +261,28 @@ theorem hmat_rad_dec {A : v746865} {d : v622112 A} {K : w444176 d 2}
       3 / 2 * u0_dec := by
     unfold rad_dec u0_dec k_sym_dec
     have hz := z_dec_pos
-    rw [show (21 : ℝ) * ((3326 : ℕ) : ℝ) * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) *
-        (225696574 / (2 : ℝ) ^ 2262) =
-        (21 * 3326 * 1633219 * 225696574 * (z_dec : ℝ) ^ 11) /
-          (1000000 * (2 : ℝ) ^ 2262) by push_cast; ring]
+    rw [show (21 : ℝ) * ((3324 : ℕ) : ℝ) * (z_dec : ℝ) ^ 11 * (1633219 / 1000000) *
+        (221430890 / (2 : ℝ) ^ 2261) =
+        (21 * 3324 * 1633219 * 221430890 * (z_dec : ℝ) ^ 11) /
+          (1000000 * (2 : ℝ) ^ 2261) by push_cast; ring]
     rw [show (3 / 2 : ℝ) * (2813 / (10000 * (z_dec : ℝ) ^ 11)) =
         (3 * 2813) / (2 * 10000 * (z_dec : ℝ) ^ 11) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have hn : 21 * 3326 * 1633219 * 225696574 * 2 * 10000 * z_dec ^ 22 ≤
-        3 * 2813 * 1000000 * 2 ^ 2262 := by
+    have hn : 21 * 3324 * 1633219 * 221430890 * 2 * 10000 * z_dec ^ 22 ≤
+        3 * 2813 * 1000000 * 2 ^ 2261 := by
       unfold z_dec
       rw [mul_pow, ← pow_mul]
-      have hs : 21 * 3326 * 1633219 * 225696574 * 2 * 10000 * 13786545 ^ 22 ≤
-          3 * 2813 * 1000000 * 2 ^ 568 := by decide +kernel
-      calc 21 * 3326 * 1633219 * 225696574 * 2 * 10000 * (13786545 ^ 22 * 2 ^ (77 * 22))
-          = (21 * 3326 * 1633219 * 225696574 * 2 * 10000 * 13786545 ^ 22) * 2 ^ 1694 := by ring
-        _ ≤ (3 * 2813 * 1000000 * 2 ^ 568) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
-        _ = 3 * 2813 * 1000000 * 2 ^ 2262 := by rw [mul_assoc, ← pow_add]
-    have hn' : (21 : ℝ) * 3326 * 1633219 * 225696574 * 2 * 10000 * (z_dec : ℝ) ^ 22 ≤
-        3 * 2813 * 1000000 * (2 : ℝ) ^ 2262 := by exact_mod_cast hn
-    linarith [show (21 * 3326 * 1633219 * 225696574 * (z_dec : ℝ) ^ 11) *
+      have hs : 21 * 3324 * 1633219 * 221430890 * 2 * 10000 * 13370812 ^ 22 ≤
+          3 * 2813 * 1000000 * 2 ^ 567 := by decide +kernel
+      calc 21 * 3324 * 1633219 * 221430890 * 2 * 10000 * (13370812 ^ 22 * 2 ^ (77 * 22))
+          = (21 * 3324 * 1633219 * 221430890 * 2 * 10000 * 13370812 ^ 22) * 2 ^ 1694 := by ring
+        _ ≤ (3 * 2813 * 1000000 * 2 ^ 567) * 2 ^ 1694 := Nat.mul_le_mul_right _ hs
+        _ = 3 * 2813 * 1000000 * 2 ^ 2261 := by rw [mul_assoc, ← pow_add]
+    have hn' : (21 : ℝ) * 3324 * 1633219 * 221430890 * 2 * 10000 * (z_dec : ℝ) ^ 22 ≤
+        3 * 2813 * 1000000 * (2 : ℝ) ^ 2261 := by exact_mod_cast hn
+    linarith [show (21 * 3324 * 1633219 * 221430890 * (z_dec : ℝ) ^ 11) *
         (2 * 10000 * (z_dec : ℝ) ^ 11) =
-        21 * 3326 * 1633219 * 225696574 * 2 * 10000 * (z_dec : ℝ) ^ 22 by ring]
+        21 * 3324 * 1633219 * 221430890 * 2 * 10000 * (z_dec : ℝ) ^ 22 by ring]
   calc 21 * (k_sym_dec : ℝ) * (z_dec : ℝ) ^ 11 * K.w014017 * rad_dec
       ≤ 21 * (k_sym_dec : ℝ) * (z_dec : ℝ) ^ 11 *
           (1633219 / 1000000 * K.w338779) * rad_dec := by
@@ -306,25 +306,25 @@ theorem hlow_step_dec {A : v746865} {d : v622112 A} {K : w444176 d 2}
     unfold eps_dec u0_dec
     rw [show (1 / 2000 * (2813 / (10000 * (z_dec : ℝ) ^ 11))) ^ 2 =
       (2813 : ℝ) ^ 2 / (20000000 ^ 2 * (z_dec : ℝ) ^ 22) by ring]
-    rw [show (863 / 100 : ℝ) ^ 2 * (52161478159705574400 / (2 : ℝ) ^ 4534) *
+    rw [show (863 / 100 : ℝ) ^ 2 * (50208398383300709376 / (2 : ℝ) ^ 4532) *
         ((z_dec : ℝ) ^ 11) ^ 2 =
-      (863 ^ 2 * 52161478159705574400 * (z_dec : ℝ) ^ 22) / (100 ^ 2 * (2 : ℝ) ^ 4534) by ring]
+      (863 ^ 2 * 50208398383300709376 * (z_dec : ℝ) ^ 22) / (100 ^ 2 * (2 : ℝ) ^ 4532) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    have hnat : 863 ^ 2 * 52161478159705574400 * z_dec ^ 44 * 20000000 ^ 2 ≤
-        100 ^ 2 * 2813 ^ 2 * 2 ^ 4534 := by
+    have hnat : 863 ^ 2 * 50208398383300709376 * z_dec ^ 44 * 20000000 ^ 2 ≤
+        100 ^ 2 * 2813 ^ 2 * 2 ^ 4532 := by
       unfold z_dec
       rw [mul_pow, ← pow_mul]
-      have hsmall : 863 ^ 2 * 52161478159705574400 * 13786545 ^ 44 * 20000000 ^ 2 ≤
-          100 ^ 2 * 2813 ^ 2 * 2 ^ 1146 := by decide +kernel
-      calc 863 ^ 2 * 52161478159705574400 * (13786545 ^ 44 * 2 ^ (77 * 44)) * 20000000 ^ 2
-          = (863 ^ 2 * 52161478159705574400 * 13786545 ^ 44 * 20000000 ^ 2) * 2 ^ 3388 := by ring
-        _ ≤ (100 ^ 2 * 2813 ^ 2 * 2 ^ 1146) * 2 ^ 3388 := Nat.mul_le_mul_right _ hsmall
-        _ = 100 ^ 2 * 2813 ^ 2 * 2 ^ 4534 := by rw [mul_assoc, ← pow_add]
-    have hreal : (863 : ℝ) ^ 2 * 52161478159705574400 * (z_dec : ℝ) ^ 44 * 20000000 ^ 2 ≤
-        100 ^ 2 * 2813 ^ 2 * (2 : ℝ) ^ 4534 := by exact_mod_cast hnat
-    linarith [show (863 ^ 2 * 52161478159705574400 * (z_dec : ℝ) ^ 22) *
+      have hsmall : 863 ^ 2 * 50208398383300709376 * 13370812 ^ 44 * 20000000 ^ 2 ≤
+          100 ^ 2 * 2813 ^ 2 * 2 ^ 1144 := by decide +kernel
+      calc 863 ^ 2 * 50208398383300709376 * (13370812 ^ 44 * 2 ^ (77 * 44)) * 20000000 ^ 2
+          = (863 ^ 2 * 50208398383300709376 * 13370812 ^ 44 * 20000000 ^ 2) * 2 ^ 3388 := by ring
+        _ ≤ (100 ^ 2 * 2813 ^ 2 * 2 ^ 1144) * 2 ^ 3388 := Nat.mul_le_mul_right _ hsmall
+        _ = 100 ^ 2 * 2813 ^ 2 * 2 ^ 4532 := by rw [mul_assoc, ← pow_add]
+    have hreal : (863 : ℝ) ^ 2 * 50208398383300709376 * (z_dec : ℝ) ^ 44 * 20000000 ^ 2 ≤
+        100 ^ 2 * 2813 ^ 2 * (2 : ℝ) ^ 4532 := by exact_mod_cast hnat
+    linarith [show (863 ^ 2 * 50208398383300709376 * (z_dec : ℝ) ^ 22) *
         (20000000 ^ 2 * (z_dec : ℝ) ^ 22) =
-        863 ^ 2 * 52161478159705574400 * (z_dec : ℝ) ^ 44 * 20000000 ^ 2 by ring]
+        863 ^ 2 * 50208398383300709376 * (z_dec : ℝ) ^ 44 * 20000000 ^ 2 by ring]
   have h863 : (3 * (1761 / 1000) * (1633219 / 1000000) : ℝ) ≤ 863 / 100 := by norm_num
   calc 3 * (1761 / 1000) * Real.sqrt eps_dec * (z_dec : ℝ) ^ 11 * K.w014017
       ≤ 3 * (1761 / 1000) * Real.sqrt eps_dec * (z_dec : ℝ) ^ 11 *
@@ -369,24 +369,24 @@ theorem t_H_dec {t : ℝ} (ht0 : 0 < t) (ht : t_min_dec ≤ t) :
 theorem t_small_gap_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
     {t : ℝ} (h199 : S.w199728 ≤ 2 * (S.lam : ℝ) / t ^ 2) (ht0 : 0 < t) (ht : t_min_dec ≤ t) :
     C_gap_dec * (16 * S.w199728) ≤ 71 / 100 * (S.lam : ℝ) * eps_dec := by
-  have ht2 : (32 * 78791 * 100 : ℝ) / (1000 * 71 * eps_dec) ≤ t ^ 2 := by
+  have ht2 : (32 * 78779 * 100 : ℝ) / (1000 * 71 * eps_dec) ≤ t ^ 2 := by
     refine le_trans ?_ (pow_le_pow_left₀ (by unfold t_min_dec r_t_dec; positivity) ht 2)
     unfold eps_dec
-    rw [show (1000 : ℝ) * 71 * (52161478159705574400 / (2 : ℝ) ^ 4534) =
-      (1000 * 71 * 52161478159705574400) / (2 : ℝ) ^ 4534 by ring]
+    rw [show (1000 : ℝ) * 71 * (50208398383300709376 / (2 : ℝ) ^ 4532) =
+      (1000 * 71 * 50208398383300709376) / (2 : ℝ) ^ 4532 by ring]
     rw [div_div_eq_mul_div, div_le_iff₀ (by positivity)]
-    have hnat : 32 * 78791 * 100 * 2 ^ 4534 ≤
-        (r_t_dec * 2 ^ 2218) ^ 2 * (1000 * 71 * 52161478159705574400) := by
+    have hnat : 32 * 78779 * 100 * 2 ^ 4532 ≤
+        (r_t_dec * 2 ^ 2218) ^ 2 * (1000 * 71 * 50208398383300709376) := by
       unfold r_t_dec
       rw [mul_pow, ← pow_mul]
-      have hs : 32 * 78791 * 100 * 2 ^ 98 ≤
-          4644928 ^ 2 * (1000 * 71 * 52161478159705574400) := by decide +kernel
-      calc 32 * 78791 * 100 * 2 ^ 4534 = (32 * 78791 * 100 * 2 ^ 98) * 2 ^ 4436 := by ring
-        _ ≤ (4644928 ^ 2 * (1000 * 71 * 52161478159705574400)) * 2 ^ 4436 :=
+      have hs : 32 * 78779 * 100 * 2 ^ 96 ≤
+          2367024 ^ 2 * (1000 * 71 * 50208398383300709376) := by decide +kernel
+      calc 32 * 78779 * 100 * 2 ^ 4532 = (32 * 78779 * 100 * 2 ^ 96) * 2 ^ 4436 := by ring
+        _ ≤ (2367024 ^ 2 * (1000 * 71 * 50208398383300709376)) * 2 ^ 4436 :=
             Nat.mul_le_mul_right _ hs
-        _ = 4644928 ^ 2 * 2 ^ (2218 * 2) * (1000 * 71 * 52161478159705574400) := by ring
-    have hreal : (32 * 78791 * 100 : ℝ) * (2 : ℝ) ^ 4534 ≤
-        ((r_t_dec : ℝ) * (2 : ℝ) ^ 2218) ^ 2 * (1000 * 71 * 52161478159705574400) := by
+        _ = 2367024 ^ 2 * 2 ^ (2218 * 2) * (1000 * 71 * 50208398383300709376) := by ring
+    have hreal : (32 * 78779 * 100 : ℝ) * (2 : ℝ) ^ 4532 ≤
+        ((r_t_dec : ℝ) * (2 : ℝ) ^ 2218) ^ 2 * (1000 * 71 * 50208398383300709376) := by
       exact_mod_cast hnat
     simpa only [t_min_dec] using hreal
   have hfrac : 32 * C_gap_dec / t ^ 2 ≤ 71 / 100 * eps_dec := by
@@ -417,19 +417,19 @@ theorem t_err_gap_dec {L t : ℝ} (hL : 0 < L) (ht0 : 0 < t) (ht : t_min_dec ≤
         ≤ 71 ^ 2 * t_min_dec ^ 6 * eps_dec ^ 3 := by
           unfold eps_dec
           rw [div_pow, mul_div_assoc', le_div_iff₀ (by positivity)]
-          have hnat : 2 * 1300000 ^ 2 * 25 * (2 ^ 4534) ^ 3 ≤
-              71 ^ 2 * (r_t_dec * 2 ^ 2218) ^ 6 * 52161478159705574400 ^ 3 := by
+          have hnat : 2 * 1300000 ^ 2 * 25 * (2 ^ 4532) ^ 3 ≤
+              71 ^ 2 * (r_t_dec * 2 ^ 2218) ^ 6 * 50208398383300709376 ^ 3 := by
             unfold r_t_dec
             rw [mul_pow, ← pow_mul, ← pow_mul]
-            have hs : 2 * 1300000 ^ 2 * 25 * 2 ^ 294 ≤
-                71 ^ 2 * 4644928 ^ 6 * 52161478159705574400 ^ 3 := by decide +kernel
-            calc 2 * 1300000 ^ 2 * 25 * 2 ^ (4534 * 3)
-                = (2 * 1300000 ^ 2 * 25 * 2 ^ 294) * 2 ^ 13308 := by ring
-              _ ≤ (71 ^ 2 * 4644928 ^ 6 * 52161478159705574400 ^ 3) * 2 ^ 13308 :=
+            have hs : 2 * 1300000 ^ 2 * 25 * 2 ^ 288 ≤
+                71 ^ 2 * 2367024 ^ 6 * 50208398383300709376 ^ 3 := by decide +kernel
+            calc 2 * 1300000 ^ 2 * 25 * 2 ^ (4532 * 3)
+                = (2 * 1300000 ^ 2 * 25 * 2 ^ 288) * 2 ^ 13308 := by ring
+              _ ≤ (71 ^ 2 * 2367024 ^ 6 * 50208398383300709376 ^ 3) * 2 ^ 13308 :=
                   Nat.mul_le_mul_right _ hs
-              _ = 71 ^ 2 * (4644928 ^ 6 * 2 ^ (2218 * 6)) * 52161478159705574400 ^ 3 := by ring
-          have hreal : (2 * 1300000 ^ 2 * 25 : ℝ) * ((2 : ℝ) ^ 4534) ^ 3 ≤
-              71 ^ 2 * ((r_t_dec : ℝ) * (2 : ℝ) ^ 2218) ^ 6 * 52161478159705574400 ^ 3 := by
+              _ = 71 ^ 2 * (2367024 ^ 6 * 2 ^ (2218 * 6)) * 50208398383300709376 ^ 3 := by ring
+          have hreal : (2 * 1300000 ^ 2 * 25 : ℝ) * ((2 : ℝ) ^ 4532) ^ 3 ≤
+              71 ^ 2 * ((r_t_dec : ℝ) * (2 : ℝ) ^ 2218) ^ 6 * 50208398383300709376 ^ 3 := by
             exact_mod_cast hnat
           simpa only [t_min_dec] using hreal
       _ ≤ 71 ^ 2 * t ^ 6 * eps_dec ^ 3 :=

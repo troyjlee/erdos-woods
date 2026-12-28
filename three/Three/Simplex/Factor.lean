@@ -21,7 +21,7 @@ abbrev kernel (v : B → ℝ≥0) := Measure.pi fun i => gaussian (v i)
 def amount (P : w478944) (v : B → ℝ≥0) : ℝ :=
   (∏ i, rate P (v i) * (P.Δ - 6) * (P.Δ - 6)) * boost
 
-private theorem formula (hB : Fintype.card B = 16) (hD : D.card = 11)
+private theorem formula (hB : Fintype.card B = 16) (hD : D.card = 12)
     {c : B → ℝ} (hc : ∀ i, 0 ≤ c i) {d A : ℝ} (hd : 0 ≤ d)
     (b : B → ℝ) (hb : ∀ i, b i ≤ A) :
     ENNReal.ofReal (∏ i, c i) * volume (cover A d b D) =
@@ -33,7 +33,7 @@ private theorem formula (hB : Fintype.card B = 16) (hD : D.card = 11)
     Finset.card_univ,boost,mul_pow]
   ring
 
-theorem initial (hB : Fintype.card B = 16) (hD : D.card = 11) (hd : 6 ≤ P.Δ) (hA : 16*P.Δ ≤ P.A)
+theorem initial (hB : Fintype.card B = 16) (hD : D.card = 12) (hd : 6 ≤ P.Δ) (hA : 16*P.Δ ≤ P.A)
     (hr : 17*P.Δ ≤ P.R) (hv : ∀ i, v i ≠ 0) :
     amount P v ≤ (kernel v).real (chamber P 6 0 D) := by
   have h := below (Ω := chamber P 6 0 D) (c := fun i => rate P (v i))
@@ -57,7 +57,7 @@ private theorem ratio (hd : 2500000 ≤ P.Δ) {f v : ℝ} (hv : 0 ≤ v) :
     div_le_iff₀ (Real.exp_pos _)]
   linarith only [mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ Real.exp f * v)]
 
-theorem transfer (hB : Fintype.card B = 16) (hD : D.card = 11) (hd : 2500000 ≤ P.Δ) (hA : 16*P.Δ ≤ P.A)
+theorem transfer (hB : Fintype.card B = 16) (hD : D.card = 12) (hd : 2500000 ≤ P.Δ) (hA : 16*P.Δ ≤ P.A)
     (hr : 17*P.Δ ≤ P.R) (hv : ∀ i, v i ≠ 0) (f : B → ℝ)
     (hh : ∀ i ∈ D, h i = 0) (hn : ∀ i, 0 ≤ h i)
     (hf : ∀ i, 2*(P.A+P.Δ)*(17*P.Δ+96+h i)+(17*P.Δ)^2-2*(h i)^2 ≤ 2*(v i:ℝ)*(f i - 1/100000)) :

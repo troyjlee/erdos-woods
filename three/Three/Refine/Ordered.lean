@@ -20,12 +20,12 @@ open w357961 w357961.w322504 w357961.v747052
 
 variable {K : Type} [Field K] {M : w322504.{0} K}
 
-private theorem ordered (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
+private theorem ordered (rank : Labels → ℕ) (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
     (c : Labels → ℝ) (byCount : ℕ → ℝ)
-    (short : ∀ I β, β ∉ I → (∀ γ ∈ I, β.1.2 ≤ γ.1.2) →
+    (short : ∀ I β, β ∉ I → (∀ γ ∈ I, rank β ≤ rank γ) →
       w553964 (V I ⊓ Sub.w884235 (f β) ⊥) ≤ c β + byCount I.card)
     (step : ∀ I β, β ∉ I → (V I).v945542 (f β) ≤ V (insert β I)) :
-    ∀ l : List Labels, l.Nodup → l.Pairwise (fun β γ => β.1.2 ≤ γ.1.2) →
+    ∀ l : List Labels, l.Nodup → l.Pairwise (fun β γ => rank β ≤ rank γ) →
       w553964 (V ∅ ⊓ Sub.w884235 (l.map f).prod ⊥) ≤ (l.map c).sum + (∑ i ∈ Finset.range l.length, byCount i) ∧
       (V ∅).v945542 (l.map f).prod ≤ V l.toFinset
   | [], _, _ => by
@@ -35,7 +35,7 @@ private theorem ordered (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov
   | β :: l, hl, ho => by
     obtain ⟨hβ,hl⟩ := List.nodup_cons.mp hl
     obtain ⟨h,h'⟩ := List.pairwise_cons.mp ho
-    obtain ⟨ih₁, ih₂⟩ := ordered V f c byCount short step l hl h'
+    obtain ⟨ih₁, ih₂⟩ := ordered rank V f c byCount short step l hl h'
     have hb : β ∉ l.toFinset := by simpa using hβ
     have hcost := short _ β hb (fun γ hγ => h γ (List.mem_toFinset.mp hγ))
     rw [List.map_cons,List.prod_cons,List.map_cons,List.sum_cons,List.length_cons,
@@ -52,15 +52,15 @@ private theorem ordered (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov
     · rw [Sub.w135733,List.toFinset_cons]
       exact (Sub.w316784 _ ih₂).trans (step _ β hb)
 
-theorem scheduled (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
+theorem by_priority (rank : Labels → ℕ) (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
     (c : Labels → ℝ) (byCount : ℕ → ℝ) (hc : ∀ β γ, Commute (f β) (f γ))
-    (short : ∀ I β, β ∉ I → (∀ γ ∈ I, β.1.2 ≤ γ.1.2) →
+    (short : ∀ I β, β ∉ I → (∀ γ ∈ I, rank β ≤ rank γ) →
       w553964 (V I ⊓ Sub.w884235 (f β) ⊥) ≤ c β + byCount I.card)
     (step : ∀ I β, β ∉ I → (V I).v945542 (f β) ≤ V (insert β I)) :
     w553964 (V ∅ ⊓ Sub.w884235 (Finset.univ.toList.map f).prod ⊥) ≤
       (∑ β, c β) + ∑ i ∈ Finset.range (Fintype.card Labels), byCount i := by
   let L := (Finset.univ : Finset Labels).toList
-  let r : Labels → Labels → Bool := fun a b => decide (a.1.2 ≤ b.1.2)
+  let r : Labels → Labels → Bool := fun a b => decide (rank a ≤ rank b)
   have hr : ∀ a b c, r a b = true → r b c = true → r a c = true := by
     simp only [r,decide_eq_true_eq]
     exact fun _ _ _ => le_trans
@@ -71,9 +71,18 @@ theorem scheduled (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052
   have hn : L.Nodup := Finset.nodup_toList _
   have ho := (List.pairwise_mergeSort hr ht L).imp (fun h => of_decide_eq_true h)
   have hp' := (hp.map f).prod_eq' (List.pairwise_map.mpr (List.pairwise_of_forall hc))
-  have result := (ordered V f c byCount short step _ (hp.symm.nodup hn) ho).1
+  have result := (ordered rank V f c byCount short step _ (hp.symm.nodup hn) ho).1
   rw [hp',(hp.map c).sum_eq,←List.sum_toFinset c hn,hp.length_eq] at result
   simpa only [L, Finset.toList_toFinset, Finset.length_toList, Finset.card_univ] using result
+
+theorem scheduled (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
+    (c : Labels → ℝ) (byCount : ℕ → ℝ) (hc : ∀ β γ, Commute (f β) (f γ))
+    (short : ∀ I β, β ∉ I → (∀ γ ∈ I, β.1.2 ≤ γ.1.2) →
+      w553964 (V I ⊓ Sub.w884235 (f β) ⊥) ≤ c β + byCount I.card)
+    (step : ∀ I β, β ∉ I → (V I).v945542 (f β) ≤ V (insert β I)) :
+    w553964 (V ∅ ⊓ Sub.w884235 (Finset.univ.toList.map f).prod ⊥) ≤
+      (∑ β, c β) + ∑ i ∈ Finset.range (Fintype.card Labels), byCount i := by
+  exact by_priority (fun i => i.1.2) V f c byCount hc short step
 
 theorem chain (V : Finset Labels → M.Sub Unit) (f : Labels → M.tov747052.w775052)
     (c : Labels → ℝ) (hc : ∀ β γ, Commute (f β) (f γ))

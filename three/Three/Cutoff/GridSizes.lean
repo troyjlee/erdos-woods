@@ -190,7 +190,13 @@ theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
     Q ≤ 2^960 → ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
   apply parametersScaled d hc _ hQ h
   refine ⟨r.lower (by omega), ?_⟩
-  exact (mul_le_mul_of_nonneg_left r.window (pow_nonneg r.pos.le 99)).trans
+  have hz : 1 ≤ 2 * Real.log J + 4 := by
+    have htJ : t ≤ J := (le_self_pow₀ r.one (by omega : C ≠ 0)).trans r.height
+    linarith only [Real.log_nonneg (r.one.trans htJ)]
+  have fee : 32 * 10^119 * (2 * Real.log J + 4)^60 ≤ t :=
+    (mul_le_mul (by norm_num : (32:ℝ)*10^119 ≤ 2*10^144)
+      (pow_le_pow_right₀ hz (by decide : 60 ≤ 72)) (by positivity) (by positivity)).trans r.window
+  exact (mul_le_mul_of_nonneg_left fee (pow_nonneg r.pos.le 99)).trans
     (by rw [←pow_succ];exact (pow_le_pow_right₀ r.one hC).trans r.height)
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)
