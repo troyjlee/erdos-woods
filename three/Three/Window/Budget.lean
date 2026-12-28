@@ -79,17 +79,17 @@ private theorem fits (a : Data N) (hn : 2 ≤ N) (high : floorHeight ≤ log N)
   have eq : 999994 * activeHeight a = 1000000 * log a.U := by unfold activeHeight;ring
   have short (v : Grouped.Coin → ℕ) (hv : ∀ k, v k ≤ 1) :
       Grouped.exponent a q v * log q ≤ (1-1/(scale:ℝ))*activeHeight a := by
-    have z : (Grouped.exponent a q v:ℝ) + a.mass q ≤ 3*(55*(level q N:ℝ)) := by
+    have z : (Grouped.exponent a q v:ℝ) + a.mass q ≤ 3*(43*(level q N:ℝ)) := by
       exact_mod_cast reserve a hq hn v hv
     have b := mul_le_mul_of_nonneg_right z hq'.le
     linarith only [b,t,hb,lo,hh,hU,hp,l]
   change _ ≤ (rowPrice i - 1/scale) * _
   cases i with
   | x k =>
-    simpa only [den,rowPrice,unit,Nat.cast_ofNat,div_self (by norm_num : (38500000:ℝ) ≠ 0)]
+    simpa only [den,rowPrice,unit,Nat.cast_ofNat,div_self (by norm_num : (30100000:ℝ) ≠ 0)]
       using short _ (Grouped.face_one k)
   | z k =>
-    simpa only [den,rowPrice,unit,Nat.cast_ofNat,div_self (by norm_num : (38500000:ℝ) ≠ 0)]
+    simpa only [den,rowPrice,unit,Nat.cast_ofNat,div_self (by norm_num : (30100000:ℝ) ≠ 0)]
       using short _ (Grouped.back_one k)
   | _ =>
     simp only [den,rowPrice,unit]

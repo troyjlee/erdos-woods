@@ -24,10 +24,10 @@ def Below (D : Size R) (r : ℝ) (A : R) : Prop := ∃ n, D.le n A ∧ (n:ℝ) <
 def Above (O : Order R) (r : ℝ) (A : R) : Prop := ∃ n, O.ge n A ∧ r < (n:ℝ)
 
 def Dominated (D τ : Size R) : Prop :=
-  ∀ {n A}, D.le n A → τ.le (n*38500000) A
+  ∀ {n A}, D.le n A → τ.le (n*30100000) A
 
 def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
-  Below E.deg (L*p) U ∧ Below τ (gamma*L*p*38500000) U ∧
+  Below E.deg (L*p) U ∧ Below τ (gamma*L*p*30100000) U ∧
     ∃ A B C : R, U = A+B+C ∧
       Below E.deg (L*p) A ∧ Below E.deg (L*p) B ∧ Below E.deg (L*p) C ∧
       Above E.grid ((16*e)*L*p) A ∧ Above E.origin ((0*e)*L*p) B ∧

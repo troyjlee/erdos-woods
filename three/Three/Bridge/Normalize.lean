@@ -5,7 +5,7 @@ import P.M36453
 # Converting between integral and real Witt degrees
 
 We compare the degrees on every monomial. The ordinary and local
-weights are rescaled by p, the rational height weight by 38500000 p.
+weights are rescaled by p, the rational height weight by 30100000 p.
 The external identifiers here refer to project 11 of Alpöge et al.
 -/
 
@@ -19,7 +19,7 @@ open w357961.w560388.w846893
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 
 
-def heights (i : Axis) : ℝ := (scaled i:ℝ) / 38500000
+def heights (i : Axis) : ℝ := (scaled i:ℝ) / 30100000
 
 theorem standard_eq (p : ℕ) [Fact p.Prime] (j : Index) :
     (standard p j:ℝ) = w269440 (dep:=depth) p j * p := by
@@ -41,7 +41,7 @@ theorem plain_normal (p : ℕ) [Fact p.Prime] : Normal p (standard p) 1 p := by
   simpa only [Pi.one_apply,one_mul] using standard_eq p j
 
 theorem tau_normal (p : ℕ) [Fact p.Prime] :
-    Normal p (tau p) heights (p * (38500000:ℝ)) := by
+    Normal p (tau p) heights (p * (30100000:ℝ)) := by
   intro j
   rw [tau,Nat.cast_mul,standard_eq,heights]
   ring

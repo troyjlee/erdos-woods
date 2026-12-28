@@ -50,21 +50,21 @@ private theorem bound {w : Slot → ℕ} {u : Fin 6 → ℝ} (ha : 1 ≤ A)
   have y₀ : |Y w u| ≤ A^36 := by
     rw [Y,abs_mul,pow_succ A 35]
     exact mul_le_mul b (h 0) (abs_nonneg _) (by positivity)
-  have hx₀ : |coord w u 0| ≤ 2*A^111 := by
+  have hx₀ : |coord w u 0| ≤ 2*A^87 := by
     change |X₀ w u| ≤ _
-    have y₂ : |Y w u ^ 2| ≤ A^110 := by
+    have y₂ : |Y w u ^ 2| ≤ A^86 := by
       rw [abs_pow]
       refine (pow_le_pow_left₀ (abs_nonneg _) y₀ _).trans ?_
       rw [← pow_mul]
       exact pow_le_pow_right₀ ha (by decide)
-    have diff : |Y w u ^ 2 - S₀ u ^ 110| ≤ 2*A^110 := by
-      have z := abs_sub (Y w u ^ 2) (S₀ u ^ 110)
+    have diff : |Y w u ^ 2 - S₀ u ^ 86| ≤ 2*A^86 := by
+      have z := abs_sub (Y w u ^ 2) (S₀ u ^ 86)
       rw [abs_pow (S₀ u)] at z
-      linarith only [z,y₂,pow_le_pow_left₀ (abs_nonneg _) s₀ 110]
+      linarith only [z,y₂,pow_le_pow_left₀ (abs_nonneg _) s₀ 86]
     rw [X₀,abs_mul]
     refine (mul_le_mul (h 0) diff (abs_nonneg _) h₀).trans ?_
-    rw [pow_succ A 110]
-    linarith only [mul_nonneg (pow_nonneg h₀ 110) h₀]
+    rw [pow_succ A 86]
+    linarith only [mul_nonneg (pow_nonneg h₀ 86) h₀]
   have hx₁ : |coord w u 1| ≤ A^2 := by
     change |base u 0 * base u 2| ≤ _
     rw [abs_mul,sq]
@@ -81,15 +81,15 @@ private theorem bound {w : Slot → ℕ} {u : Fin 6 → ℝ} (ha : 1 ≤ A)
   | x j =>
     change |coord w u j| ≤ _
     fin_cases j
-    · exact hx₀.trans (by linarith only [pow_le_pow_right₀ ha (by decide : 111 ≤ 114),c,ha])
+    · exact hx₀.trans (by linarith only [pow_le_pow_right₀ ha (by decide : 87 ≤ 114),c,ha])
     · exact hx₁.trans (by linarith only [pow_le_pow_right₀ ha (by decide : 2 ≤ 114),c,ha])
     exact hx₂.trans c'
   | z j =>
     have hz : |coord w u 2| ≤ A^1 := by simpa using hx₂
     fin_cases j
     · exact aux 2 1 _ _ (by decide) (hx₁.trans (by linarith only [sq_nonneg A])) hz
-    · exact aux 111 1 _ _ (by decide) hx₀ hz
-    exact aux 111 2 _ _ (by decide) hx₀ hx₁
+    · exact aux 87 1 _ _ (by decide) hx₀ hz
+    exact aux 87 2 _ _ (by decide) hx₀ hx₁
   | s => exact s₀.trans c'
   | y => exact y₀.trans (by linarith only [p36,c,ha])
   | T =>

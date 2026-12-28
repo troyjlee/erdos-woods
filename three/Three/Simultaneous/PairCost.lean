@@ -75,11 +75,11 @@ theorem prod {ι : Type*} {s : Finset ι} {f : ι → WittVector p R} {b : ι �
     exact (t _ (mem_insert_self ..)).mul (ih fun j m => t j (mem_insert_of_mem m))
 
 theorem norm_cost (hs : PairCost L 1 s) (hy : PairCost L 1 Y) :
-    PairCost L 111 (norm s Y) := ((hy.pow 3).mono (by decide)).sub (hy.mul (hs.pow 110))
+    PairCost L 87 (norm s Y) := ((hy.pow 3).mono (by decide)).sub (hy.mul (hs.pow 86))
 
 theorem gap {Q r : WittVector p R}
     (hs : PairCost L 1 s) (hy : PairCost L 1 Y) (hq : PairCost L 35 Q)
-    (hr : PairCost L 1 r) : PairCost L 111 (norm s Y-Q-r) :=
+    (hr : PairCost L 1 r) : PairCost L 87 (norm s Y-Q-r) :=
   ((norm_cost hs hy).sub (hq.mono (by decide))).sub (hr.mono (by decide))
 
 end PairCost

@@ -41,7 +41,7 @@ theorem v_fit (hq : 1 < q) : a.vNum q ≤ q^M.budget * q^(level q N) := by
   rw [pow_add,← mul_assoc]
   exact Nat.mul_le_mul_right _ (a.repeated_bounds hq).2
 
-def Y (q N : ℕ) (t : R) := (N:R) * t^(55*level q N)
+def Y (q N : ℕ) (t : R) := (N:R) * t^(43*level q N)
 def S (q N : ℕ) (t : R) := t^(level q N)
 def X (q : ℕ) (t : R) (i : M.SlotAt) := (a.B i:R) * t^(a.exponent q i)
 def T (q : ℕ) (t : R) := (a.tNum q:R) * t^(a.mass q)
@@ -49,7 +49,7 @@ def V (q : ℕ) (t : R) := (a.vNum q:R) * t^(level q N)
 def W (q : ℕ) (t : R) := (a.U:R) * t^(a.mass q)
 
 theorem primary_eq (hq : 1 < q) (hn : 2 ≤ N) (t : R) :
-    Y q N t ^ 3 = Y q N t * S q N t ^ 110 + monomial (M.weight a.row) (a.X q t) := by
+    Y q N t ^ 3 = Y q N t * S q N t ^ 86 + monomial (M.weight a.row) (a.X q t) := by
   unfold X
   rw [change_base,a.full hq hn]
   change _ = _ + (M.primary a.row a.B:R) * _
@@ -58,8 +58,8 @@ theorem primary_eq (hq : 1 < q) (hn : 2 ≤ N) (t : R) :
     rw [← Nat.cast_pow,← cubic_eq hn,Nat.cast_add,add_comm]
   simp only [Y,S,mul_pow,← pow_mul,e,add_mul,target]
   rw [mul_assoc (N:R) (t^_),← pow_add]
-  rw [show 55*level q N * 3 = 3*(55*level q N) by omega,
-    show 55*level q N+level q N*110 = 3*(55*level q N) by omega]
+  rw [show 43*level q N * 3 = 3*(43*level q N) by omega,
+    show 43*level q N+level q N*86 = 3*(43*level q N) by omega]
 
 theorem repeated_eq (q : ℕ) (t : R) :
     monomial (fun i => M.weight a.row i - 1) (a.X q t) = a.W q t :=

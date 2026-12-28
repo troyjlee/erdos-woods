@@ -51,7 +51,7 @@ def X (q : ℕ) (t : R) := gather (a.X q t)
 def Z (q : ℕ) (t : R) := extra (a.X q t)
 
 theorem primary_eq (hq : 1 < q) (hn : 2 ≤ N) (t : R) :
-    Data.Y q N t ^ 3 = Data.Y q N t * Data.S q N t ^ 110 +
+    Data.Y q N t ^ 3 = Data.Y q N t * Data.S q N t ^ 86 +
       monomial (weight a.row) (X a q t) := by
   exact (a.primary_eq hq hn t).trans (congrArg (_ + ·) (gather_full a.row (a.X q t)).symm)
 

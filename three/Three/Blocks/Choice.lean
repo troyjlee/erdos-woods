@@ -22,7 +22,7 @@ structure Catalogue where
   active : 0 < rows
   weight : Fin rows → Fin (last+1) → ℕ
   budget : ℕ
-  cap : budget ≤ 165
+  cap : budget ≤ 129
   valid : ∀ k, weight k 0 = 1 ∧ StrictMono (weight k) ∧ (∑ j, weight k j) ≤ budget
   count : Fin rows → ℕ → Fin (last+1) → ℕ
   represent : ∀ k e, (∑ i, weight k i * count k e i) = e

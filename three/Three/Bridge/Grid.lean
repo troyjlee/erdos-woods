@@ -12,7 +12,7 @@ open Grouped (Slot Row)
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 
 /-- Maximum degree on a line parallel to each of the six axes. -/
-def axisDegree : Fin 6 → ℕ := ![3,12,37,11,113,1]
+def axisDegree : Fin 6 → ℕ := ![3,12,37,11,89,1]
 
 /-- Each quadratic edge receives two shares, each linear edge one. -/
 def parts (i : Fin 6) : ℕ := if i = 3 ∨ 5 ≤ i.val then 1 else 2
@@ -23,7 +23,7 @@ def quota (i : Fin 6) : ℕ := (if i = 3 ∨ 5 ≤ i.val then 864549 else 432275
 def slices : ℕ := 1729097
 def edgeAt (i : Fin 6) : ℕ := if i = 3 then slices + 1 else if 5 ≤ i.val then quota i else
   (2*axisDegree i-1)*(432275+1)^2
-def G₀ : ℕ := 8*(2*432275*113 + 1)^2
+def G₀ : ℕ := 8*(2*432275*89 + 1)^2
 
 theorem quota_pos : ∀ i, 0 < quota i := by decide +kernel
 

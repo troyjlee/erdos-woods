@@ -21,10 +21,10 @@ open w357961.w560388.w846893
 
 def unit : Axis → ℕ
   | .s => 394811
-  | .y => 55*394811
-  | _ => 38500000
+  | .y => 43*394811
+  | _ => 30100000
 
-def rowPrice (i : Axis) : ℝ := (unit i:ℝ) / 38500000
+def rowPrice (i : Axis) : ℝ := (unit i:ℝ) / 30100000
 def prices (p : ℕ) (j : Index) := standard p j * unit j.val.1
 def coeff (i : Axis) : ℝ≥0 := ⟨rowPrice i,by unfold rowPrice;positivity⟩
 
@@ -46,15 +46,15 @@ theorem standard_cost (p : ℕ) (K : Type) [Field K] :
   apply Ambient.compare
   intro i
   exact Nat.mul_le_mul_left (standard p i)
-    (show unit i.val.1 ≤ 38500000 by cases i.val.1 <;> simp [unit])
+    (show unit i.val.1 ≤ 30100000 by cases i.val.1 <;> simp [unit])
 
 private theorem le_unit (i : Axis) :
     unit i*100001 ≤ scaled i*394811 := by
   cases i <;> simp only [unit,scaled] <;> norm_num
 
 theorem revalue {p : ℕ} {K : Type} [Field K] {P : RingAt K}
-    (h : (cost K (tau p)).le (96126358*p*100001) P) :
-    (cost K (prices p)).le (96126358*p*394811) P := by
+    (h : (cost K (tau p)).le (75339933*p*100001) P) :
+    (cost K (prices p)).le (75339933*p*394811) P := by
   intro d hd
   apply Nat.le_of_mul_le_mul_right _ (by decide : 0 < 100001)
   refine le_trans ?_ ((Nat.mul_le_mul_right 394811 (h d hd)).trans_eq (Nat.mul_right_comm _ _ _))
@@ -67,7 +67,7 @@ theorem revalue {p : ℕ} {K : Type} [Field K] {P : RingAt K}
 
 theorem weighted_cost {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {P : RingAt K} {L : ℝ}
     (hL : 0 < L) :
-    Threshold.Below (cost K (prices p)) (L*p*38500000) P ↔ P ∈ w240864 p depth K rowPrice L := by
+    Threshold.Below (cost K (prices p)) (L*p*30100000) P ↔ P ∈ w240864 p depth K rowPrice L := by
   have hp := (Fact.out : p.Prime).pos
   rw [mul_assoc]
   refine below_iff ?_ (by positivity) hL

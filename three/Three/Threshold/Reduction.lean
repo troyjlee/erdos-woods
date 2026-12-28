@@ -40,7 +40,7 @@ theorem exclude {K : Type*} [Field K] [Fact p.Prime] [CharP K p]
     (zero : ∀ u, E.deg.le 0 (f u)) (other : ∀ u, τ.le 0 (f u))
     (dom : Dominated E.deg τ)
     (orders : z.Local (weight a.row) E)
-    (nz : φ (lo z.s) ≠ 0) (ratio : φ (lo z.y) = φ (lo z.s)^55 * (N:F))
+    (nz : φ (lo z.s) ≠ 0) (ratio : φ (lo z.y) = φ (lo z.s)^43 * (N:F))
     (grid : UpperTest p L (11*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0)
@@ -49,7 +49,7 @@ theorem exclude {K : Type*} [Field K] [Fact p.Prime] [CharP K p]
   have pos : ∀ i, 1 ≤ weight a.row i := by
     intro i
     exact s.ge.trans (m.monotone (Fin.zero_le i))
-  have val : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) (N:K) := by
+  have val : φ (lo z.y) = φ (lo z.s)^43 * (φ.comp f) (N:K) := by
     rw [map_natCast];exact ratio
   obtain ⟨A,w⟩ := Chart.witness hp pos b plain orders weighted zero other nz val
     (outside K hn avoid)

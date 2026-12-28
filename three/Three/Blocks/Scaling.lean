@@ -17,19 +17,19 @@ open Finset
 
 variable {N q : ℕ}
 
-def level (q N : ℕ) := Nat.log q N / 55 + 2
+def level (q N : ℕ) := Nat.log q N / 43 + 2
 
 theorem lower_level (hq : 1 < q) (N : ℕ) :
-    N * q^55 ≤ q^(55*level q N) := by
+    N * q^43 ≤ q^(43*level q N) := by
   calc
-    _ ≤ q^(Nat.log q N + 1) * q^55 :=
+    _ ≤ q^(Nat.log q N + 1) * q^43 :=
       Nat.mul_le_mul_right _ (Nat.lt_pow_succ_log_self hq N).le
     _ ≤ _ := by rw [← pow_add]; exact Nat.pow_le_pow_right (by omega) (by unfold level; omega)
 
 theorem upper_level (hq : 1 < q) (hn : 0 < N) :
-    q^(55*level q N) ≤ N * q^110 := by
+    q^(43*level q N) ≤ N * q^86 := by
   calc
-    _ ≤ q^(Nat.log q N + 110) :=
+    _ ≤ q^(Nat.log q N + 86) :=
       Nat.pow_le_pow_right (by omega) (by unfold level; omega)
     _ ≤ _ := by rw [pow_add]; exact Nat.mul_le_mul_right _ (Nat.pow_log_le_self _ hn.ne')
 
@@ -57,7 +57,7 @@ variable {T : Catalogue} (a : Data N T)
 
 def base (q : ℕ) (i : T.SlotAt) := Nat.log q (a.B i)+1
 
-def target (q N : ℕ) := 3 * (55 * level q N)
+def target (q N : ℕ) := 3 * (43 * level q N)
 
 def exponent (q : ℕ) (i : T.SlotAt) :=
   a.base q i + if i=0 then target q N - moment (T.weight a.row) (a.base q) else 0
@@ -76,10 +76,10 @@ theorem within (hq : 1 < q) (hn : 2 ≤ N) :
   have s := envelope hq (T.valid a.row).2.2 (a.base_bounds hq)
   calc
     _ ≤ T.primary a.row a.B * q^T.budget := s.2
-    _ ≤ N^3 * q^(55*3) := Nat.mul_le_mul (a.prod.le.trans (cubic_le hn))
+    _ ≤ N^3 * q^(43*3) := Nat.mul_le_mul (a.prod.le.trans (cubic_le hn))
       (Nat.pow_le_pow_right (by omega) T.cap)
-    _ = (N*q^55)^3 := by rw [mul_pow,← pow_mul]
-    _ ≤ (q^(55*level q N))^3 := Nat.pow_le_pow_left (lower_level hq N) _
+    _ = (N*q^43)^3 := by rw [mul_pow,← pow_mul]
+    _ ≤ (q^(43*level q N))^3 := Nat.pow_le_pow_left (lower_level hq N) _
     _ = _ := by rw [← pow_mul,target,mul_comm _ 3]
 
 theorem full (hq : 1 < q) (hn : 2 ≤ N) :

@@ -16,10 +16,10 @@ open Real
 variable {L r d : ℝ} {p j n : ℕ}
 
 def e : ℝ := 1/951000
-def price : ℝ := 999999/289152829 - 2101/100*e
-def gamma : ℝ := 96126358 * (100001/38500000) / 289152829 + 3*e
+def price : ℝ := 999999/228987501 - 2101/100*e
+def gamma : ℝ := 75339933 * (100001/30100000) / 228987501 + 3*e
 def allowance : ℝ := 1/(2:ℝ)^228
-def power (L : ℝ) := ⌊L/289152829⌋₊
+def power (L : ℝ) := ⌊L/228987501⌋₊
 
 theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
 
@@ -70,30 +70,30 @@ theorem scale_ok (h : (2:ℝ)^228 ≤ L) : 1152921504606846976 ≤ L := by
     _ = (2:ℝ)^60 := by norm_num
     _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 60 ≤ 228)
 
-theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/289152829 :=
+theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/228987501 :=
   Nat.floor_le (by linarith only [big])
 
 theorem available (big : 1152921504606846976 ≤ L) :
     (16*e)*L + (0*e)*L + (price+5*e)*L < 999999 * (power L:ℝ) := by
-  have t := Nat.lt_floor_add_one (L/289152829)
+  have t := Nat.lt_floor_add_one (L/228987501)
   unfold power price e
   linarith only [t,big]
 
 theorem degree_room (big : 1152921504606846976 ≤ L) :
-    289151916 * (power L:ℝ) + (3*e)*L < L := by
+    228986778 * (power L:ℝ) + (3*e)*L < L := by
   unfold e
   linarith only [power_le big,big]
 
 theorem ordinary (big : 1152921504606846976 ≤ L) (pp : 0 < p)
     (tiny : (n:ℝ) < (3*e)*L*p) :
-    ((power L * (289151916*p) + n : ℕ):ℝ) < L*p := by
+    ((power L * (228986778*p) + n : ℕ):ℝ) < L*p := by
   have u := mul_lt_mul_of_pos_right (degree_room big) (by exact_mod_cast pp : (0:ℝ) < p)
   push_cast
   linarith only [tiny,u]
 
 theorem weighted (big : 1152921504606846976 ≤ L)
     (tiny : (n:ℝ) < (3*e)*L*p) :
-    ((power L * (96126358*p*100001) + n*38500000 : ℕ):ℝ) < gamma*L*p*38500000 := by
+    ((power L * (75339933*p*100001) + n*30100000 : ℕ):ℝ) < gamma*L*p*30100000 := by
   have u := mul_le_mul_of_nonneg_right (power_le big) (Nat.cast_nonneg (α:=ℝ) p)
   unfold gamma
   push_cast

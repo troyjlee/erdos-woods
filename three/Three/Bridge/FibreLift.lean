@@ -14,7 +14,7 @@ variable {R : Type} [CommRing R]
 
 theorem covers (w : Slot → ℕ) (hw : w 0 = 1) (hb : 2 ≤ w 1) (hc : 1 ≤ w 2)
     (x z : Slot → R) (s y t v d : R)
-    (h₁ : y^3 = y*s^110 + Grouped.monomial w x)
+    (h₁ : y^3 = y*s^86 + Grouped.monomial w x)
     (h₂ : s^10*t + d*v = 1)
     (h₃ : ∀ j, Grouped.monomial (Grouped.remove w j) x = d * z j)
     (hs : IsUnit s) (hx : IsUnit (Grouped.monomial w x)) :

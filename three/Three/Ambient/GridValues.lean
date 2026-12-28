@@ -58,7 +58,7 @@ theorem main_order (h : OnGraph w a) : Small (order K (standard p)) (eqMain w (s
       (Q w (fun i => base a (.x i))) :=
     Close.prod fun i _ => (shifted_long a (.x i) rfl).pow (w i)
   have d : Close (order K (standard p)) (eqMain w (shifted a)) (eqMain w (base a)) :=
-    ((u.pow 3).sub (u.mul (t.pow 110))).sub m
+    ((u.pow 3).sub (u.mul (t.pow 86))).sub m
   rwa [Close,(constant h).main,sub_zero] at d
 
 theorem frob_diff {O : Order R} [CharP R p] {x y : WittVector p R} (h : Close O x y) :

@@ -4,8 +4,8 @@ import Three.Simultaneous.GraphTerms
 # An auxiliary polynomial that pays the three orders at once
 
 The degree with weights τ is measured after multiplication by
-38500000p. In these units the S-coordinate has weights 100001 and
-100001p. The Y-coordinate has 55 times the S weights.
+30100000p. In these units the S-coordinate has weights 100001 and
+100001p. The Y-coordinate has 43 times the S weights.
 -/
 
 set_option autoImplicit false
@@ -27,13 +27,13 @@ namespace Chart
 
 structure Weighted (z : Chart p R) (L : Size R) : Prop where
   s : PairCost L 100001 z.s
-  y : PairCost L (55*100001) z.y
+  y : PairCost L (43*100001) z.y
 
 variable {z : Chart p R} {L : Size R} {f : K →+* R} {P : K[X][Y]}
 
 theorem cost (t : Weighted z L) (base : ∀ r, L.le 0 (f r))
-    (ok : CanClear p (96126358*p) P) :
-    L.le (96126358*p*100001) (body (96126358*p) f z.s z.y P) := by
+    (ok : CanClear p (75339933*p) P) :
+    L.le (75339933*p*100001) (body (75339933*p) f z.s z.y P) := by
   refine body_cost ok L base t.s.low t.s.high t.y.low ?_
   rw [Nat.mul_left_comm]
   exact t.y.high
@@ -44,9 +44,9 @@ end Chart
 structure Witness (p : ℕ) (E : Tests R) (L : Size R) {F : Type*} [Field F]
     (φ : R →+* F) (A : R) : Prop where
   alive : φ A ≠ 0
-  ordinary : E.deg.le (96126358*p) A
-  weighted : L.le (96126358*p*100001) A
-  terms : Pieces E (289151916*p) (999999*p) A
+  ordinary : E.deg.le (75339933*p) A
+  weighted : L.le (75339933*p*100001) A
+  terms : Pieces E (228986778*p) (999999*p) A
 
 namespace Chart
 variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}
@@ -56,13 +56,13 @@ variable {L : Size R} {f : K →+* R} {F : Type*} [Field F] {φ : R →+* F}
 theorem witness (hp : 1152921504606846976 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 30)
     (c : Costs z E.deg) (t : Local z w E) (r : Weighted z L)
     (base : ∀ a, E.deg.le 0 (f a)) (other : ∀ a, L.le 0 (f a))
-    (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) x)
+    (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^43 * (φ.comp f) x)
     (outside : (Cubic.form K).eval x ≠ 0) :
     ∃ A : R, Witness p E L φ A := by
   obtain ⟨P,small,unit,rep⟩ := Cubic.scaled (p:=p) (by omega) outside
   have ok := first_bill hp small
   have nonzero : lo z.s ≠ 0 := fun e => nz (e ▸ map_zero φ)
-  refine ⟨body (96126358*p) f z.s z.y P,?_,?_,cost r other ok,
+  refine ⟨body (75339933*p) f z.s z.y P,?_,?_,cost r other ok,
     terms c t pos budget nonzero base ok rep⟩
   · rw [body_at φ ok unit nz ratio]
     exact pow_ne_zero _ nz

@@ -26,7 +26,7 @@ theorem reserve_cross (hx : Reserve E D m d 1 x) (hy : Reserve E D m d 1 y) :
 variable [Fact p.Prime] {A B s Y : WittVector p R}
 
 /-- The zero component contributes 1 and the first contributes p.
-The degree budget is allowed to be larger, for example 111 and 111p. -/
+The degree budget is allowed to be larger, for example 87 and 87p. -/
 structure Ready (E : Tests R) (D : R) (m d : ℕ) (A : WittVector p R) : Prop where
   low : Reserve E D m d 1 (lo A)
   high : Reserve E D m (p*d) p (hi A)
@@ -54,13 +54,13 @@ theorem origin (l : E.deg.le d (lo A)) (h : E.deg.le (p*d) (hi A))
 
 /-- Handle both carries, first when recovering ρ and again for Q+ρ. -/
 theorem combine {Q r : WittVector p R} (q : Ready E D m 35 Q) (hr : Ready E D m 1 r)
-    (gap : Ready E D m 111 (A - Q - r)) : Ready E D m 111 A := by
-  have z := (q.mono (by decide : 35 ≤ 111)).add ((hr.mono (by decide : 1 ≤ 111)).add gap)
+    (gap : Ready E D m 87 (A - Q - r)) : Ready E D m 87 A := by
+  have z := (q.mono (by decide : 35 ≤ 87)).add ((hr.mono (by decide : 1 ≤ 87)).add gap)
   rwa [add_sub_cancel,add_sub_cancel] at z
 
-theorem numerator (h : Ready E D m 111 (norm s Y))
+theorem numerator (h : Ready E D m 87 (norm s Y))
     (hs : E.deg.le 1 (lo s)) (ht : E.deg.le p (hi s)) :
-    Reserve E D m (166*p) p (top₀ s Y) ∧ Reserve E D m (166*p) p (top₁ s Y) := by
+    Reserve E D m (130*p) p (top₀ s Y) ∧ Reserve E D m (130*p) p (top₁ s Y) := by
   have a := h.low.pow p
   rw [Nat.mul_one] at a
   have b : Reserve E D m (p*1) 0 (lo s^p) := .small (E.deg.pow hs p)
@@ -68,7 +68,7 @@ theorem numerator (h : Ready E D m 111 (norm s Y))
   · exact (b.mul a).mono (by omega) (by omega)
   apply Reserve.sub
   · exact (b.mul h.high).mono (by omega) (by omega)
-  have v := ((Reserve.small (E.deg.nat 165)).mul a).mul (Reserve.small ht)
+  have v := ((Reserve.small (E.deg.nat 129)).mul a).mul (Reserve.small ht)
   exact v.mono (by omega) (by omega)
 
 end Ready

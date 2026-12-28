@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (421783/100000*e) : Expr).map (Volume.refund e) =
-      w213154 (.node first) ws Finset.univ (421783/100000*e) := by
+    (w213154 (.node first) ws Finset.univ (409116/100000*e) : Expr).map (Volume.refund e) =
+      w213154 (.node first) ws Finset.univ (409116/100000*e) := by
   induction ws with
   | nil => rfl
   | cons v ws ih =>
@@ -40,7 +40,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=421783/100000*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=409116/100000*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -54,7 +54,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (421783/100000*e)).map (Volume.refund e)
+    (((w213154 (.node first) others Finset.univ (409116/100000*e)).map (Volume.refund e)
       ⊓ atOrigin) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩
@@ -86,10 +86,10 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1152921504606846976 ≤ L)
     change atPoint (goal p a q t) (lo (point p (Closed p) .s)) ≠ 0
     rw [at_low]
     exact low_s a ht
-  have val : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp C) (N:Closed p) := by
+  have val : φ (lo z.y) = φ (lo z.s)^43 * (φ.comp C) (N:Closed p) := by
     rw [map_natCast]
     change atPoint (goal p a q t) (lo (point p (Closed p) .y)) =
-      atPoint (goal p a q t) (lo (point p (Closed p) .s))^55 * (N:Closed p)
+      atPoint (goal p a q t) (lo (point p (Closed p) .s))^43 * (N:Closed p)
     rw [at_low,at_low]
     exact ratio a q t
   have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)

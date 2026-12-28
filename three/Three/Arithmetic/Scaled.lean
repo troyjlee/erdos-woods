@@ -39,7 +39,7 @@ private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
       field_simp
 
 private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
-    (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
+    (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2240)
     (pay : a * (2 * 10^47 * 309000^7) ≤ T)
     (large : T^100 ≤ a * J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
@@ -77,7 +77,7 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
     linarith only [q,top,off,log_two_lt_d9]
   have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
     apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
-    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 309000^72 ≤ (2:ℕ)^2218 by decide +kernel)) lo
+    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 309000^72 ≤ (2:ℕ)^2050 by decide +kernel)) lo
   have c : a * (2 * 10^47 * (2 * log J + 4)^7) ≤ t := by
     rw [← mul_assoc]
     apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
@@ -92,7 +92,7 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
   exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
 
 /-- Pay the terminal cost at T using its exact ratio to the available height. -/
-theorem scaledHeight (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
+theorem scaledHeight (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2240)
     (large : T^99 * (2 * 10^47 * 309000^7) ≤ J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
   let B : ℝ := 2 * 10^47 * 309000^7
@@ -101,7 +101,7 @@ theorem scaledHeight (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
   · apply (le_div_iff₀ b).mpr
     unfold B
     exact le_trans (by exact_mod_cast
-      (show (2:ℕ)^1700 * (2 * 10^47 * 309000^7) ≤ 2^2218 by decide +kernel)) lo
+      (show (2:ℕ)^1700 * (2 * 10^47 * 309000^7) ≤ 2^2050 by decide +kernel)) lo
   rw [div_mul_eq_mul_div, le_div_iff₀ b, pow_succ' T 99, mul_assoc]
   exact mul_le_mul_of_nonneg_left large (le_trans (by positivity) lo)
 

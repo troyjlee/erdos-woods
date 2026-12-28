@@ -57,7 +57,7 @@ theorem zero_part {c : ℝ} {T : Finset Axis} (a : Data N) (q : ℕ) (t : ℤ) (
   exact (vanish (P:=F.val) _ _ hc).mp h
 
 theorem height_part (a : Data N) (q : ℕ) (t : ℤ) (hl : 0 < L)
-    (h : Below (cost (Closed p) (tau p)) (gamma*L*p*38500000) (F.val : RingAt (Closed p))) :
+    (h : Below (cost (Closed p) (tau p)) (gamma*L*p*30100000) (F.val : RingAt (Closed p))) :
     F ∈ piece p L a q t degree := by
   have hg : 0 < gamma := by unfold gamma e;norm_num
   exact (Bridge.weighted (P:=F.val) (mul_pos hg hl)).mp h

@@ -64,7 +64,7 @@ theorem ordinary (hL : 0 < L) :
   below_iff (plain_normal p) (by exact_mod_cast (Fact.out : p.Prime).pos) hL
 
 theorem weighted (hL : 0 < L) :
-    Below (cost K (tau p)) (L*p*38500000) P ↔ P ∈ w240864 p depth K heights L := by
+    Below (cost K (tau p)) (L*p*30100000) P ↔ P ∈ w240864 p depth K heights L := by
   have hp := (Fact.out : p.Prime).pos
   rw [mul_assoc]
   exact below_iff (tau_normal p) (by positivity) hL

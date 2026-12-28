@@ -85,7 +85,7 @@ variable [CharP R p]
 
 theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 30) :
-    Ready E (lo (Q w z.X)) 30 111 (norm z.s z.y) := by
+    Ready E (lo (Q w z.X)) 30 87 (norm z.s z.y) := by
   have a := PairCost.gap c.s c.y ((Q_size c.X budget).mono (by decide)) c.r
   exact Ready.combine (Q_ready c.X (parts c t pos budget))
     (.origin c.r.low c.r.high t.origin_low t.origin_high)
@@ -94,12 +94,12 @@ theorem both (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
 variable [IsDomain R] {P : K[X][Y]} {f : K →+* R}
 
 /-- Equation (10) with integral weights. The bound on each individual
-summand is 289151916 in normalized units. -/
+summand is 228986778 in normalized units. -/
 theorem terms (c : Costs z E.deg) (t : Local z w E) (pos : ∀ i, 1 ≤ w i)
     (budget : (∑ i, w i) ≤ 30) (nz : lo z.s ≠ 0) (base : ∀ r, E.deg.le 0 (f r))
-    (ok : CanClear p (96126358*p) P)
-    (rep : Expansion p (1707217*p) 1000000 (Cubic.first K p) (Cubic.second K p) P) :
-    Pieces E (289151916*p) (999999*p) (body (96126358*p) f z.s z.y P) := by
+    (ok : CanClear p (75339933*p) P)
+    (rep : Expansion p (1704975*p) 1000000 (Cubic.first K p) (Cubic.second K p) P) :
+    Pieces E (228986778*p) (999999*p) (body (75339933*p) f z.s z.y P) := by
   have s : E.deg.le p (hi z.s) := by simpa only [mul_one] using c.s.high
   have y : E.deg.le p (hi z.y) := by simpa only [mul_one] using c.y.high
   obtain ⟨a,b⟩ := (both c t pos budget).numerator c.s.low s

@@ -38,7 +38,7 @@ def den (a : Data N) (q : ℕ) : Axis → ℕ
   | .z i => Grouped.exponent a q (Grouped.back i)
   | .s => level q N
   | .V => 10*level q N
-  | .y => 55*level q N
+  | .y => 43*level q N
   | .T | .W => a.mass q
 
 def special (a : Data N) (q : ℕ) (t : ℤ) (i : Axis) : ℤ :=
@@ -80,10 +80,10 @@ theorem low_s (a : Data N) (ht : Inverse q p t) :
 
 omit [CharP K p] in
 theorem ratio (a : Data N) (q : ℕ) (t : ℤ) :
-    lo (lift p K (special a q t) .y) = lo (lift p K (special a q t) .s)^55 * (N:K) := by
+    lo (lift p K (special a q t) .y) = lo (lift p K (special a q t) .s)^43 * (N:K) := by
   simp only [lift,map_intCast]
   simp only [special,num,den,one_mul,Int.cast_mul,Int.cast_pow,
     Int.cast_natCast,← pow_mul]
-  rw [Nat.mul_comm 55,mul_comm]
+  rw [Nat.mul_comm 43,mul_comm]
 
 end ErdosWoods.Three.Bridge

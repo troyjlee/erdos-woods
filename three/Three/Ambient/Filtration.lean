@@ -66,10 +66,10 @@ theorem order_X (K : Type*) [Field K] (w : ι → ℕ) (i : ι) :
   rw [support_X,mem_singleton] at h
   rw [h,Finsupp.weight_single,one_smul]
 
-theorem compare (K : Type*) [Field K] (le : ∀ i, v i ≤ w i*38500000) :
+theorem compare (K : Type*) [Field K] (le : ∀ i, v i ≤ w i*30100000) :
     Threshold.Dominated (cost K w) (cost K v) := by
   intro n A h a t
-  apply le_trans _ (Nat.mul_le_mul_right 38500000 (h a t))
+  apply le_trans _ (Nat.mul_le_mul_right 30100000 (h a t))
   rw [Finsupp.weight_apply,Finsupp.weight_apply,Finsupp.sum,Finsupp.sum,Finset.sum_mul]
   refine sum_le_sum fun i _ => ?_
   simp only [smul_eq_mul,Nat.mul_assoc]

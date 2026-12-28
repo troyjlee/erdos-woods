@@ -36,7 +36,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
       (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (421783/100000*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (409116/100000*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,8 +50,8 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 421783/100000*e-20001/10000*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
-      221773/100000*e by simp [Volume.fee];ring] at hj
+  rw [show 409116/100000*e-20001/10000*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
+      209106/100000*e by simp [Volume.fee];ring] at hj
   apply w230301.mpr
   intro u hu
   apply lt_of_le_of_lt _ (w230301.mp hj u hu)

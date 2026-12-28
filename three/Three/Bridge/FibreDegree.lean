@@ -15,7 +15,7 @@ private def activeBase (i : Fin 6) := if i = 5 ∨ i = 0 then 0 else 1
 private def cost (w : Slot → ℕ) (i : Fin 6) := ∑ j, w j * dc i j
 
 private def xp (w : Slot → ℕ) (i : Fin 6) : Slot → ℕ :=
-  ![active i 0 + max (2*(cost (bp w) i + active i 0)) (110*active i 4),dc i 0 + dc i 2,dc i 1]
+  ![active i 0 + max (2*(cost (bp w) i + active i 0)) (86*active i 4),dc i 0 + dc i 2,dc i 1]
 
 private def zp (w : Slot → ℕ) (i : Fin 6) : Slot → ℕ :=
   let x := xp w i
@@ -111,13 +111,13 @@ private theorem x_cost (w : Slot → ℕ) (j : Slot) :
     (coord w (slice z i) j).totalDegree ≤ xp w i j := by
   fin_cases j
   · change (X₀ w (slice z i)).totalDegree ≤
-      active i 0 + max (2*(cost (bp w) i + active i 0)) (110*active i 4)
+      active i 0 + max (2*(cost (bp w) i + active i 0)) (86*active i 4)
     refine (totalDegree_mul _ _).trans (Nat.add_le_add (degree z i _) ?_)
     refine (totalDegree_sub _ _).trans (max_le
       ((totalDegree_pow _ _).trans (le_max_of_le_left ?_))
       ((totalDegree_pow _ _).trans (le_max_of_le_right ?_)))
     · simpa [mul_comm] using Nat.mul_le_mul_left 2 (y_cost z i w)
-    · simpa [mul_comm] using Nat.mul_le_mul_left 110 (s_cost z i)
+    · simpa [mul_comm] using Nat.mul_le_mul_left 86 (s_cost z i)
   · exact (totalDegree_mul _ _).trans
       (Nat.add_le_add (base_cost z i 0) (base_cost z i 2))
   exact base_cost z i 1

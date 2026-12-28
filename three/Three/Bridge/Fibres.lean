@@ -6,9 +6,9 @@ import Three.Bridge.Grid
 Put ψ = 1 + Su₃ and x₁ = ψ(1 + Su₁). Then x₁^(b−1) x₂^(c−1)
 is ψ times the polynomial W below. The complementary products are
 Zⱼ = ψ ∏_{i≠j} xᵢ. This realizes every cofactor as W Zⱼ without
-dividing in the polynomial ring. Use the first six terms
+dividing in the polynomial ring. Use the first ten terms
 of the inverse of W as a formal series in S. This caps the degree
-of every coordinate in S at 113.
+of every coordinate in S at 89.
 -/
 
 set_option autoImplicit false
@@ -54,7 +54,7 @@ def base (u : Fin 6 → R) (i : Slot) := 1 + S₀ u * u (idx i)
 def B (w : Slot → ℕ) (u : Fin 6 → R) := Grouped.monomial (bp w) (base u)
 def W (w : Slot → ℕ) (u : Fin 6 → R) := Grouped.monomial (wp w) (base u)
 def Y (w : Slot → ℕ) (u : Fin 6 → R) := B w u * u 0
-def X₀ (w : Slot → ℕ) (u : Fin 6 → R) := u 0 * (Y w u ^ 2 - S₀ u ^ 110)
+def X₀ (w : Slot → ℕ) (u : Fin 6 → R) := u 0 * (Y w u ^ 2 - S₀ u ^ 86)
 def coord (w : Slot → ℕ) (u : Fin 6 → R) : Slot → R :=
   ![X₀ w u, base u 0 * base u 2, base u 1]
 def complement (w : Slot → ℕ) (u : Fin 6 → R) : Slot → R :=
@@ -127,7 +127,7 @@ theorem primary (w : Slot → ℕ) (hw : w 0 = 1) (u : Fin 6 → R) :
   ring
 
 theorem vanishes (w : Slot → ℕ) (hw : w 0 = 1) (u : Fin 6 → R) :
-    Y w u^3 - Y w u * S₀ u^110 - Grouped.monomial w (coord w u) = 0 := by
+    Y w u^3 - Y w u * S₀ u^86 - Grouped.monomial w (coord w u) = 0 := by
   rw [primary w hw,X₀,Y]
   ring
 

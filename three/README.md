@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < \frac{9}{16}\,2^{219{,}898}.$$
+$$\ln N < \frac{9}{16}\,2^{219{,}299}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp\!\left(\frac{9}{16}\,2^{219{,}898}\right) < 2^{2^{219{,}898}}.$$
+$$N < \exp\!\left(\frac{9}{16}\,2^{219{,}299}\right) < 2^{2^{219{,}299}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $219{,}898$ is a refinement developed in this Lean project.
+The exponent $219{,}299$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -52,21 +52,21 @@ The [interval](Three/Levels/Joint.lean) has frequency parameter $\lambda=(7071/1
 
 #### Interpolation and the two error scales
 
-The [grid](Three/Bridge/Grid.lean) has six directions of degrees $3,12,37,11,113,1$. The [interpolation proof](Three/Bridge/Interpolate.lean) divides the available order into ten shares. Four directions take two shares each. The final coordinate and the [reciprocal direction](Three/Bridge/Reciprocal.lean) take one apiece. For the four long directions, a nonzero [Sylvester determinant](Three/Bridge/SylvesterEstimate.lean) gives an edge bound of $(2d-1)(432275+1)^2$ at degree $d$. The remaining two directions use $864550$ and $1729099$ points.
+The [grid](Three/Bridge/Grid.lean) has six directions of degrees $3,12,37,11,89,1$. The [interpolation proof](Three/Bridge/Interpolate.lean) divides the available order into ten shares. Four directions take two shares each. The final coordinate and the [reciprocal direction](Three/Bridge/Reciprocal.lean) take one apiece. For the four long directions, a nonzero [Sylvester determinant](Three/Bridge/SylvesterEstimate.lean) gives an edge bound of $(2d-1)(432275+1)^2$ at degree $d$. The remaining two directions use $864550$ and $1729099$ points.
 
-The [auxiliary polynomial](Three/Orders/Scaled.lean) has order $10^6$ and degree at most $1707214$ in its second variable. Lean counts the coefficients by summing two arithmetic progressions symbolically. The [unit identity](Three/Blocks/BinaryUnit.lean) $S^{10}T+WV=1$ clears ten powers of the denominator per step. The [clearing argument](Three/Simultaneous/Clear.lean) then gives order $999999p$ at degree at most $289151916p$. This improves the ratio of order to degree enough to pay for the larger grid. The bounds for $p$ and $L$ in this calculation are $2^{60}$, covered by the existing threshold $2^{228}$.
+The [auxiliary polynomial](Three/Orders/Scaled.lean) has order $10^6$ and degree at most $1704972$ in its second variable. Lean counts the coefficients by summing two arithmetic progressions symbolically. The [unit identity](Three/Blocks/BinaryUnit.lean) $S^{10}T+WV=1$ clears ten powers of the denominator per step. The [clearing argument](Three/Simultaneous/Clear.lean) then gives order $999999p$ at degree at most $228986778p$. The two Witt coordinates of the quotient $Y/S^{43}$ require denominator degrees $43$ and $44p$. Together with the weights in the [coefficient count](Three/Orders/Scaled.lean), this choice reduces the degree of the cleared witness and the number of samples in the fifth direction. The bounds for $p$ and $L$ in this calculation are $2^{60}$, covered by the existing threshold $2^{228}$.
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(9551606\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{48145515080292032750845977829376}{2^{4532}},\qquad
-t_{\min}=333966408\cdot 2^{2190}.$$
+$$Q=(7893673\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{211658461891763815977687155879141376}{2^{4532}},\qquad
+t_{\min}=5033619\cdot 2^{2190}.$$
 
 In the [symmetrization argument](Three/Decoupled/Geometric.lean), each doubling scales the initial error coefficient by $1/\sqrt{2}$. Summing the geometric series bounds the accumulated coefficient after $j$ steps by $(683/100)a(1-2^{-j/2})+4ja'$. Only the smaller term involving $a'$ grows linearly with the number of steps.
 
-Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). The [volume estimate](Three/Window/Inputs.lean) uses $D=11653609$ and retains the additive contribution from rounding. The [degree comparison](Three/Volume/Movement.lean) uses $\Delta\ge 3000000$ to bound the rounding cost by $e/1000000$. Together these bounds cover the cost of the [comparison](Three/Window/Comparison.lean) with $e=1/191729$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
+Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). The [volume estimate](Three/Window/Inputs.lean) uses $D=10987989$ and retains the additive contribution from rounding. The [degree comparison](Three/Volume/Movement.lean) uses $\Delta\ge 3000000$ to bound the rounding cost by $e/1000000$. Together these bounds cover the cost of the [comparison](Three/Window/Comparison.lean) with $e=1/180778$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
 
-The [fine Gaussian estimate](Three/Decoupled/Coupling.lean) uses Cauchy–Schwarz on the active coordinates. There are at most 16 of them, so the displacement bound uses a factor of 4 times the square root of the Gram form. In the coarse comparison the averaging interval scales with the standard deviation of each row. The [ramp estimate](Three/Decoupled/Lift.lean) counts the five coordinates that affect the first derivatives. The [graph comparison](Three/Window/Comparison.lean) checks that the available error is at least $(218613/1000000)e$ after rounding.
+The [fine Gaussian estimate](Three/Decoupled/Coupling.lean) uses Cauchy–Schwarz on the active coordinates. There are at most 16 of them, so the displacement bound uses a factor of 4 times the square root of the Gram form. In the coarse comparison the averaging interval scales with the standard deviation of each row. The [ramp estimate](Three/Decoupled/Lift.lean) counts the five coordinates that affect the first derivatives. The [graph comparison](Three/Window/Comparison.lean) checks that the available error is at least $(212058/1000000)e$ after rounding.
 
 #### From the height to the exponent
 
@@ -88,13 +88,13 @@ The [terminal lift](Three/Residue/Terminal.lean) in row two costs at most $10^{4
 
 Set $T=t_{\min}$ and $B_0=2\cdot10^{47}\cdot309000^7$. The [numerical certificate](Three/Decoupled/Criterion.lean) checks the single integer inequality
 
-$$1000\cdot 333966408^{99}\cdot B_0 \le 997\cdot 2^{3088}.$$
+$$1000\cdot 5033619^{99}\cdot B_0 \le 997\cdot 2^{2489}.$$
 
-If $\ln N\ge (9/16)\,2^{219898}$, then $J\ge(997/1000)\,2^{219898}$ by the height budget. Since $3088+2190\cdot 99=219898$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+If $\ln N\ge (9/16)\,2^{219299}$, then $J\ge(997/1000)\,2^{219299}$ by the height budget. Since $2489+2190\cdot 99=219299$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
 
 $$Z\le 309000+200\ln(t/T)\le 309000(t/T)^{1/72}.$$
 
-It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $219898$.
+It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $219299$.
 
 ## Specialization of Project 11
 

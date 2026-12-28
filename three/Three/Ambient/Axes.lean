@@ -39,8 +39,8 @@ def standard (p : ℕ) (j : Index) : ℕ :=
 
 def scaled : Axis → ℕ
   | .s => 100001
-  | .y => 55*100001
-  | _ => 38500000
+  | .y => 43*100001
+  | _ => 30100000
 
 def tau (p : ℕ) (j : Index) := standard p j * scaled j.val.1
 
@@ -53,7 +53,7 @@ theorem dom : Threshold.Dominated (cost K (standard p)) (cost K (tau p)) := by
   apply compare
   intro i
   exact Nat.mul_le_mul_left (standard p i)
-    (show scaled i.val.1 ≤ 38500000 by cases i.val.1 <;> simp [scaled])
+    (show scaled i.val.1 ≤ 30100000 by cases i.val.1 <;> simp [scaled])
 
 def point : Point p (RingAt K) := fun a =>
   WittVector.mk p fun j => if h : j < depth a then X (⟨(a,j),h⟩ : Index) else 0

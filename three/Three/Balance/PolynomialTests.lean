@@ -34,10 +34,10 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1152921504606846976 ≤ L)
     change atPoint (goal p a q t) (lo (point p (Closed p) .s)) ≠ 0
     rw [at_low]
     exact low_s a ht
-  have val : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp C) (N:Closed p) := by
+  have val : φ (lo z.y) = φ (lo z.s)^43 * (φ.comp C) (N:Closed p) := by
     rw [map_natCast]
     change atPoint (goal p a q t) (lo (point p (Closed p) .y)) =
-      atPoint (goal p a q t) (lo (point p (Closed p) .s))^55 * (N:Closed p)
+      atPoint (goal p a q t) (lo (point p (Closed p) .s))^43 * (N:Closed p)
     rw [at_low,at_low]
     exact ratio a q t
   have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)
