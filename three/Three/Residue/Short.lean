@@ -6,7 +6,7 @@ import P.M78262
 
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
 The precision is δ, the amplification is 16384 δ⁻² and the error entering
-the tower induction is δ⁵/10¹². The logarithmic height budget is 1000λ⁴t³².
+the tower induction is δ⁵/10¹². The logarithmic height budget is `1000 * credit s`.
 -/
 
 set_option autoImplicit false

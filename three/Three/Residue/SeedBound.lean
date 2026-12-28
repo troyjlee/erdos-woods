@@ -6,7 +6,7 @@ import Three.Residue.Harness
 In the balanced iteration the number of steps k is controlled by
 200(pulse s)²/ε². Angular tests grow by just 2/mesh at each step.
 Bounding the perturbation in the energy by ε²λ gives the
-required control with λ ≥ t⁵³/2. The arithmetic estimates below
+required control with λ ≥ t⁴¹/2. The arithmetic estimates below
 adapt Project 11's P.M09101 to this scale.
 -/
 

@@ -3,7 +3,7 @@ import Three.Residue.Addition
 /-!
 # The sampling budget at the restricted scale
 
-The forty-eighth moment estimate allows a common choice of ⌈λ³/t⁴⌉
+The bound on the 192nd moment allows a common choice of ⌈λ³/t⁴⌉
 for both projections at the reduced level size.
 -/
 
