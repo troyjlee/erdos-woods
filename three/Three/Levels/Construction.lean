@@ -25,7 +25,7 @@ theorem construct {n b C : ℕ} {c₀ : ℝ} (hc : d.w339979 c₀)
     (𝔖 : Finset ℝ) (h𝔖 : ∀ z ∈ 𝔖, t^2 ≤ z ∧ z ≤ 2*J)
     (card : 100*(n:ℝ)*𝔖.card ≤ t^3) :
     ∃ S : w403962.w361980 d n, Budget S b J t ∧ S.sizes = 𝔖 ∧ S.w888671 = c₀ := by
-  have ht : 20 ≤ t := by linarith only [hs.w959163.2.1, Nat.cast_nonneg (α:=ℝ) n]
+  have ht : 100 ≤ t := by linarith only [hs.w959163.2.1, Nat.cast_nonneg (α:=ℝ) n]
   have range := (pow_le_pow_right₀ (show 1 ≤ t by linarith)
     (show b+1 ≤ 2*b+18 by omega)).trans hs.w845750
   obtain ⟨ζ,ζ',hζ,hζ'⟩ := w439130.E.w790156.Single.selectBand (b:=b)
@@ -43,7 +43,7 @@ theorem scalesSonata (r : Residue.Scaled J t) : Scales 2 40 137 2000 J t := by
   · push_cast
     exact ⟨by linarith,by linarith,ht.trans (le_self_pow₀ hs.one (by decide))⟩
   · calc
-      _ = 4 * (t ^ 40 * (t ^ 99 * (2 * 10^47 * (2 * Real.log J + 4)^7))) := by ring
+      _ = 4 * (t ^ 40 * (t ^ 99 * (2 * 10^40 * (2 * Real.log J + 4)^7))) := by ring
       _ ≤ _ := by gcongr; exact r.allowance
 
 theorem levelsSonata (hc : d.w339979 2000) (r : Residue.Scaled J t) (hr : Residue.SoloLevel d 41 137 J t)

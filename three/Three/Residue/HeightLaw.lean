@@ -2,7 +2,7 @@ import P.M40786
 
 /-!
 Adapted from Project 11, P.M40786, under the Apache License 2.0.
-The height loss in these statements is 100/t.
+The height loss in these statements is 4 / t.
 -/
 open Filter Topology MeasureTheory
 open scoped NNReal ENNReal BigOperators
@@ -22,7 +22,7 @@ def TightResidues {A : v746865} (d : v622112 A)
       ∀ (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ), C * t ≤ z → z ≤ C₁ * J → v322820 J z L →
         ∃ (y : A.M.F) (w757149 : Finset ℕ), A.w152852 y ∧ y.v463997 = 0 ∧
           y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-          d.D y ≤ (1 + 100 / t) * (j + 1) * lo (t⁻¹ ^ 2) l * v489123 (t⁻¹ ^ 2) * z +
+          d.D y ≤ (1 + 4 / t) * (j + 1) * lo (t⁻¹ ^ 2) l * v489123 (t⁻¹ ^ 2) * z +
             t ^ C / 4 ∧
           (w757149.card : ℝ) ≤ t⁻¹ ^ 5 *
             ((Finset.Icc ⌈J ^ C₀⌉₊ ⌊2 * J ^ C₀⌋₊).filter Nat.Prime).card ∧
@@ -45,14 +45,14 @@ def SingleResidues {A : v746865} (d : v622112 A)
       ∀ (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ), C * t ≤ z → z ≤ C₁ * J → v322820 J z L →
         ∃ (y : A.M.F) (w757149 : Finset ℕ), A.w152852 y ∧ y.v463997 = 0 ∧
           y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-          d.D y ≤ (1 + 100 / t) * (j + 1) * lo (t⁻¹ ^ 2) l * v489123 (t⁻¹ ^ 2) * z +
-            t ^ C * (8 * 10^47 * (2 * Real.log J + 4)^7) / 4 ∧
-          (w757149.card : ℝ) ≤ 5 * t⁻¹ ^ 4 *
+          d.D y ≤ (1 + 4 / t) * (j + 1) * lo (t⁻¹ ^ 2) l * v489123 (t⁻¹ ^ 2) * z +
+            t ^ C * (8 * 10^40 * (2 * Real.log J + 4)^7) / 4 ∧
+          (w757149.card : ℝ) ≤ 10 * t⁻¹ ^ 4 *
             ((Finset.Icc ⌈J ^ C₀⌉₊ ⌊2 * J ^ C₀⌋₊).filter Nat.Prime).card ∧
           ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →
             v973332.w662836 (Setoid.ker E) I → v973332.w662836 (Setoid.ker L) I →
             w631387 I (fun ω => E ω ≠ L ω) ≤ J⁻¹ ^ 4 →
             dist (A.w420401 p y) ((𝒥 p h h').comb (fun _ : Unit => E) fun q => if q.2 = (l, j) then 1 else 0) ≤
-              5 * t⁻¹ ^ 4
+              10 * t⁻¹ ^ 4
 
 end w439130.w181769

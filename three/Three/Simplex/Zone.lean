@@ -1,7 +1,7 @@
 import Three.Volume.Profile
 import Three.Simplex.Content
 
-/-! # The simplex window with extra space at the first Witt digit -/
+/-! # The simplex window with a single sum bound -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 1100000
@@ -18,7 +18,7 @@ variable {B : Type} [Fintype B]
 
 def zone [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) : Set (B → ℝ) :=
   {z | (∀ i, (if i ∈ D then c else P.Δ+c) ≤ z i - h i) ∧
-    ∑ i, max 0 (z i - h i - (P.Δ + c)) ≤ Fintype.card B * (P.Δ + 6 - 2*c)}
+    ∑ i, (z i - h i) ≤ Fintype.card B * (2*P.Δ + 6 - c)}
 
 def chamber [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) :
     Set (v080436 B) := P.w682062 ∩ {ω | P.y ω ∈ zone P c h D}
@@ -55,7 +55,7 @@ theorem chamber_measurable (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B
   have hy := P.w880542 (B := B)
   refine P.w041753.inter (hy ?_)
   change MeasurableSet {z : B → ℝ | (∀ i, (if i ∈ D then c else P.Δ+c) ≤ z i - h i) ∧
-    ∑ i, max 0 (z i - h i - (P.Δ + c)) ≤ Fintype.card B * (P.Δ + 6 - 2*c)}
+    ∑ i, (z i - h i) ≤ Fintype.card B * (2*P.Δ + 6 - c)}
   rw [Set.ofPred_and,Set.ofPred_forall]
   exact MeasurableSet.inter (MeasurableSet.iInter fun i =>
     measurableSet_le measurable_const ((measurable_pi_apply i).sub_const _))
@@ -63,20 +63,15 @@ theorem chamber_measurable (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B
 
 variable {P : w478944} {c : ℝ} {h z z' : B → ℝ} {D : Finset B}
 
-theorem local_bounds (hz : z ∈ zone P c h D) (i : B) :
-    (if i ∈ D then c else P.Δ+c) ≤ z i - h i ∧
-    z i - h i ≤ P.Δ + c + Fintype.card B * (P.Δ + 6 - 2*c) := by
-  have b := (Finset.single_le_sum (s := Finset.univ)
-    (fun j _ => le_max_left (0:ℝ) (z j - h j - (P.Δ+c))) (Finset.mem_univ i)).trans hz.2
-  exact ⟨hz.1 i, by linarith only [(le_max_right _ _).trans b]⟩
 
-theorem subset (hz : z ∈ zone P c 0 D) (T : Finset B) :
-    ∑ i ∈ T, (z i - (P.Δ+c)) ≤ Fintype.card B * (P.Δ + 6 - 2*c) := by
-  have h := hz.2
-  simp only [Pi.zero_apply,sub_zero] at h
-  exact le_trans (Finset.sum_le_sum fun _ _ => le_max_right (0:ℝ) _)
-    ((Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ T)
-      fun _ _ _ => le_max_left _ _).trans h)
+theorem local_bounds (hz : z ∈ zone P c h D) (hd : 0 ≤ P.Δ) (hc : 0 ≤ c) (i : B) :
+    (if i ∈ D then c else P.Δ+c) ≤ z i - h i ∧
+    z i - h i ≤ Fintype.card B * (2*P.Δ + 6 - c) := by
+  have pos (j : B) : 0 ≤ z j - h j := by
+    refine le_trans ?_ (hz.1 j)
+    split <;> linarith
+  exact ⟨hz.1 i,(Finset.single_le_sum (s := Finset.univ)
+    (fun j _ => pos j) (Finset.mem_univ i)).trans hz.2⟩
 
 theorem thickening (hz : z ∈ zone P c h D) (hd : ∀ i, |z i - z' i| ≤ 3) :
     z' ∈ zone P (c-3) h D := by
@@ -84,11 +79,9 @@ theorem thickening (hz : z ∈ zone P c h D) (hd : ∀ i, |z i - z' i| ≤ 3) :
   · have t := hz.1 i
     split_ifs at t ⊢ <;> linarith only [t,(abs_le.mp (hd i)).2]
   · calc
-      _ ≤ ∑ i, (max 0 (z i - h i - (P.Δ+c)) + 6) := by
-        refine Finset.sum_le_sum fun i _ => max_le ?_ ?_
-        · linarith only [le_max_left (0:ℝ) (z i - h i - (P.Δ+c))]
-        · linarith only [(abs_le.mp (hd i)).1,le_max_right (0:ℝ) (z i - h i - (P.Δ+c))]
-      _ = (∑ i, max 0 (z i - h i - (P.Δ+c))) + Fintype.card B * 6 := by
+      _ ≤ ∑ i, (z i - h i + 3) := Finset.sum_le_sum fun i _ => by
+        linarith only [(abs_le.mp (hd i)).1]
+      _ = (∑ i, (z i - h i)) + Fintype.card B * 3 := by
         rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,nsmul_eq_mul]
       _ ≤ _ := by linarith only [hz.2]
 

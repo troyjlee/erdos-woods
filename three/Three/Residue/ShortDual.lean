@@ -30,11 +30,11 @@ theorem shortDual : ShortDual := by
     have b : t ≤ t ^ 15 := le_self_pow₀ t1 (by norm_num)
     have : t ^ 5 * t ≤ t ^ 5 * t ^ 15 := mul_le_mul_of_nonneg_left b (by positivity)
     nlinarith [w654594.pow, pow_add t 5 15, w654594.w641148]
-  have hh : (shortCount t : ℝ) < t ^ 5 + 1 := Nat.ceil_lt_add_one (by positivity)
+  have hh : (shortCount t : ℝ) < t ^ 5 / 256 + 1 := Nat.ceil_lt_add_one (by positivity)
   generalize hk : ⌈l⌉₊ = k at w002935 hl w794563
   generalize hH : shortCount t = h at hh ⊢
   have hp : h + 1 + k < p := by
-    have : (h : ℝ) + 1 + k < p := by linarith [w654594.par.lp]
+    have : (h : ℝ) + 1 + k < p := by linarith [w654594.par.lp,pow_pos t0 5]
     exact_mod_cast this
   have w303567 : 3 ≤ k := by
     have : (3 : ℝ) ≤ k := by linarith [pow_pos t0 5]

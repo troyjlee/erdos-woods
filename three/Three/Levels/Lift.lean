@@ -79,10 +79,10 @@ theorem lift : CanLift := by
       Real.log_nonneg ((by norm_num : (1:ℝ) ≤ 20).trans W.scales.w310904)
     unfold Lift.w513643 Lift.w676101
     refine cost.trans ((mul_le_mul_of_nonneg_left h.2.2.2.2.1 u0).trans ?_)
-    change u * ((1 + 100 / W.t) * ((j : ℕ) + 1) * u * _ * z + _) ≤ _
-    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (8 * 10^47 * (2 * Real.log W.J + 4)^7) by positivity)]
+    change u * ((1 + 4 / W.t) * ((j : ℕ) + 1) * u * _ * z + _) ≤ _
+    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (8 * 10^40 * (2 * Real.log W.J + 4)^7) by positivity)]
   · refine hB1.trans (h.2.2.2.2.2.1.trans ?_)
-    have e : 5 * W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := by
+    have e : 10 * W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := by
       rw [pow_succ,←mul_assoc]
       have b : W.t⁻¹ ≤ 1 / 20 := by rw [one_div]; exact inv_anti₀ (by norm_num) w739633
       linarith only [mul_le_mul_of_nonneg_left b (show 0 ≤ W.t⁻¹ ^ 3 by positivity),

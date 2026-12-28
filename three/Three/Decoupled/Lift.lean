@@ -30,7 +30,7 @@ def normRateDec (Q _k_sym : ℕ) : ℝ :=
   21 * ((Q : ℝ) ^ 5 * Real.sqrt Q)
 
 def normRateFine (Q _k_sym_fine : ℕ) : ℝ :=
-  958 / 100 * ((Q : ℝ) ^ 5 * Real.sqrt Q)
+  2802 / 1000 * ((Q : ℝ) ^ 5 * Real.sqrt Q)
 
 section Definitions
 variable {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -1226,30 +1226,20 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
     fun hij => mul_le_mul_of_nonneg_right (h.w216088 hij) w513829.le
   have w745764 : ∀ {i j : ℕ}, i < j → 100 * (K.w717789 j * K.J) ≤ K.w717789 i * K.J :=
     fun hij => by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (h.w057182 hij) w513829.le
-  have c₁ : (A0 / (2 : ℝ) ^ k_sym + 2 * (K.w717789 22 * K.J) +
+  have step : ((2 * k_sym : ℕ) : ℝ) * K.w717789 22 ≤ 10 * K.w717789 21 :=
+    calc _ ≤ 10 * K.Q * K.w717789 22 :=
+            mul_le_mul_of_nonneg_right w792315 (h.w978070 22).le
+      _ = _ := by rw [mul_assoc, h.w716782 21]
+  have c₁ : (A0 / (2 : ℝ) ^ k_sym + ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J) +
       (307 / 100) * K.w717789 11 * K.J) * w225675 y.w219048 ≤
       (A0 / (2 : ℝ) ^ k_sym + 309 / 100 * K.w717789 11 * K.J) * w225675 y.w219048 := by
-    have h22_11 := w745764 (i := 11) (j := 22) (by decide)
-    exact mul_le_mul_of_nonneg_right
-      (by linarith [mul_pos (h.w978070 11) w513829]) hY
-  have hB : (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) ≤
-      normRateFine K.Q k_sym * K.w014017 * K.J := by
-    have hsq1 : (1 : ℝ) ≤ (K.Q : ℝ) ^ 5 * Real.sqrt K.Q :=
-      one_le_mul_of_one_le_of_one_le (h.w429866 5) (Real.one_le_sqrt.2 h.w521076)
-    have step : ((2 * k_sym : ℕ) : ℝ) * K.w717789 22 ≤ 10 * K.w717789 21 :=
-      calc _ ≤ 10 * K.Q * K.w717789 22 :=
-              mul_le_mul_of_nonneg_right w792315 (h.w978070 22).le
-        _ = _ := by rw [mul_assoc, h.w716782 21]
-    have dlo1 := h.w057182 (i := 0) (j := 1) (by decide)
-    have dlo2 := h.w057182 (i := 1) (j := 21) (by decide)
-    rw [K.w346492] at dlo1
-    have bound : 4 * ((2 * k_sym : ℕ) : ℝ) * K.w717789 22 ≤ 1 / 250 * K.w014017 := by
-      linarith only [dlo1, dlo2, step]
-    have hb' := mul_le_mul_of_nonneg_right bound w513829.le
-    have hs' := mul_le_mul_of_nonneg_right hsq1 (mul_nonneg h.w355061.le w513829.le)
-    unfold normRateFine
-    dsimp only [A0]
-    linarith only [hb', hs', mul_nonneg h.w355061.le w513829.le]
+    have h21 := w745764 (i := 12) (j := 21) (by decide)
+    have h12 := w745764 (i := 11) (j := 12) (by decide)
+    exact mul_le_mul_of_nonneg_right (by
+      linarith only [mul_le_mul_of_nonneg_right step w513829.le, h21, h12,
+        mul_pos (h.w978070 11) w513829]) hY
+  have hB : 2 * A0 = normRateFine K.Q k_sym * K.w014017 * K.J := by
+    unfold normRateFine A0; ring
   have hrate7 : normRateFine K.Q k_sym ≤ (K.Q : ℝ) ^ 8 := by
     unfold normRateFine
     have hk_le : (k_sym : ℝ) ≤ 5 * K.Q := by push_cast at w792315; linarith
@@ -1261,19 +1251,19 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       calc (105 : ℝ) * (K.Q : ℝ) ^ 7 ≤ K.Q * (K.Q : ℝ) ^ 7 :=
             mul_le_mul_of_nonneg_right hq105 (h.w108856 7).le
         _ = (K.Q : ℝ) ^ 8 := (pow_succ' _ 7).symm
-    calc 958 / 100 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q)
+    calc 2802 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q)
         ≤ 21 * (5 * K.Q) * ((K.Q : ℝ) ^ 5 * K.Q) := by
-          have : 958 / 100 ≤ 21 * (5 * (K.Q:ℝ)) := by linarith [h.w521076]
+          have : 2802 / 1000 ≤ 21 * (5 * (K.Q:ℝ)) := by linarith [h.w521076]
           exact mul_le_mul this (mul_le_mul_of_nonneg_left hsq_le (by positivity))
             (by positivity) (by have := h.w955518; positivity)
       _ = 105 * (K.Q : ℝ) ^ 7 := by ring
       _ ≤ (K.Q : ℝ) ^ 8 := h105
-  have c₂ : (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * K.level.w675907 ≤
+  have c₂ : (2 * A0) * K.level.w675907 ≤
       K.w717789 52 * K.J :=
-    calc _ ≤ (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * (1 / (K.Q : ℝ) ^ 60) :=
+    calc _ ≤ (2 * A0) * (1 / (K.Q : ℝ) ^ 60) :=
           mul_le_mul_of_nonneg_left h.trace.1 (by positivity)
       _ ≤ ((K.Q : ℝ) ^ 8 * K.w014017 * K.J) * (1 / (K.Q : ℝ) ^ 60) :=
-          mul_le_mul_of_nonneg_right (hB.trans (mul_le_mul_of_nonneg_right
+          mul_le_mul_of_nonneg_right (hB.le.trans (mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hrate7 h.w355061.le) w513829.le)) (by positivity)
       _ = K.w717789 52 * K.J := by
           have := h.w955518.ne'; rw [K.w057680]; field_simp
@@ -1283,20 +1273,20 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       exact le_mul_of_one_le_left w513829.le h.w416030
     linarith [hE (i := 41) (j := 52) (by norm_num), hE (i := 41) (j := 60) (by norm_num),
       w745764 (i := 40) (j := 41) (by norm_num), mul_pos (h.w978070 41) w513829]
-  have hadd_Y : (A0 / (2 : ℝ) ^ k_sym + 2 * (K.w717789 22 * K.J)) * w225675 y.w219048 +
+  have hadd_Y : (A0 / (2 : ℝ) ^ k_sym + ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * w225675 y.w219048 +
       (307 / 100) * K.w717789 11 * K.J * w225675 y.w219048 =
-      (A0 / (2 : ℝ) ^ k_sym + 2 * (K.w717789 22 * K.J) +
+      (A0 / (2 : ℝ) ^ k_sym + ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J) +
         (307 / 100) * K.w717789 11 * K.J) * w225675 y.w219048 := by ring
-  have hadd_e : (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) *
+  have hadd_e : (2 * A0) *
       (e + K.level.w675907) =
-      (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * e +
-        (683 / 100 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * K.level.w675907 :=
+      (2 * A0) * e +
+        (2 * A0) * K.level.w675907 :=
     mul_add _ _ _
-  have hBe := mul_le_mul_of_nonneg_right hB he
+  have hBe := mul_le_mul_of_nonneg_right hB.le he
   have hdiscount : 0 ≤ A0 / 2 ^ k_sym * (e + K.level.w675907) := by
     have he' : 0 ≤ K.level.w675907 := Real.sqrt_nonneg _
     positivity
-  dsimp only [A0] at c₁ c₂ main hadd_Y hadd_e hBe hdiscount
+  dsimp only [A0] at c₁ c₂ main hadd_Y hadd_e hBe
   linarith
 
 private theorem top_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)

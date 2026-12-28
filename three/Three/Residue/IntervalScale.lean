@@ -24,7 +24,7 @@ def accuracy [v080436] (s : Sc) := (20 * cycles s * v594492 s ^ 4)⁻¹
 /-- Row two is used only once. It consumes 96 percent of the budget.
 Its starting tolerance is independent of the number of extensions.
 The first row and the transfer errors share the remaining four percent. -/
-def diagonalAcc [v080436] (s : Sc) := ((5:ℝ)/24 * v594492 s ^ 4)⁻¹
+def diagonalAcc [v080436] (s : Sc) := ((5:ℝ)/48 * v594492 s ^ 4)⁻¹
 
 def initialAcc [v080436] (s : Sc) (j : ℕ) :=
   if j = 1 then accuracy s else diagonalAcc s
@@ -35,7 +35,7 @@ def stepAccuracy [v080436] (s : Sc) := (200 * cycles s ^ 2 * v594492 s ^ 4)⁻¹
 /-- Row zero is exact, so the initial accuracy is spent only linearly in the
 number of extension steps, even at the second row. -/
 def rowError [v080436] (s : Sc) (j : ℕ) :=
-  if j = 0 then 0 else if j = 1 then 3 * accuracy s else 100 * cycles s * accuracy s
+  if j = 0 then 0 else if j = 1 then 3 * accuracy s else 200 * cycles s * accuracy s
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
 
@@ -112,7 +112,7 @@ theorem epsilon : 0 < accuracy s := by
   unfold accuracy
   positivity
 
-theorem diagonal_eq : diagonalAcc s = 96 * cycles s * accuracy s := by
+theorem diagonal_eq : diagonalAcc s = 192 * cycles s * accuracy s := by
   have := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [diagonalAcc,accuracy]
@@ -155,11 +155,11 @@ theorem row_nonneg (j : ℕ) : 0 ≤ rowError s j := by
   unfold rowError
   split_ifs <;> positivity
 
-theorem error {j : ℕ} (_hj : j ≤ 2) : rowError s j ≤ 5 * w485201 s 4 := by
+theorem error {j : ℕ} (_hj : j ≤ 2) : rowError s j ≤ 10 * w485201 s 4 := by
   have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
   have hp := h.pos
   have hs := le_mul_of_one_le_left h.epsilon.le h.cycle_one
-  refine le_trans (b := 100 * cycles s * accuracy s) ?_ (le_of_eq ?_)
+  refine le_trans (b := 200 * cycles s * accuracy s) ?_ (le_of_eq ?_)
   · unfold rowError
     split_ifs <;> linarith only [hs,h.epsilon]
   rw [w485201,inv_pow,accuracy]
@@ -200,7 +200,7 @@ theorem total_height {j : ℕ} (hj : j ≤ 2) :
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
     2 * cycles s ^ j * reserve s + extra s j ≤
-      v594492 s ^ (3*n+14) * (8 * 10^47 * (2 * Real.log s.J + 4)^7) / 4 := by
+      v594492 s ^ (3*n+14) * (8 * 10^40 * (2 * Real.log s.J + 4)^7) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
@@ -208,7 +208,7 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
   unfold narrow
   calc
     _ ≤ (2 * cycles s ^ 3) * ((v594492 s ^ n)^3 *
-        (v594492 s ^ 14 * (10^47 * cycles s^4))) := by gcongr
+        (v594492 s ^ 14 * (10^40 * cycles s^4))) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

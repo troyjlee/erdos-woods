@@ -6,7 +6,8 @@ import P.M81580
 
 The grid and the source use the same set of axes, so no shift of
 threshold is needed to pass between them. When going to a strict
-subset we still charge the full width. At a degree cutoff only the
+subset we still charge the full width and retain the lower test
+at its original threshold of 3e. At a degree cutoff only the
 rounding of each coordinate is needed. We leave one millionth
 of the usual fee for that purpose.
 
@@ -51,7 +52,7 @@ structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι
       (∀ v ∈ w :: ws, F ∈ w084218 dep (w702044 p) (w664217 p (w702044 p) (y v)) (w502878 T) ((c - a - fee e T T') * N)) →
       ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F = 0) →
     len (.atom (.t z T' a)) (w213154 w ws T c) ≤ 1 / k
-  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → 20001/10000 * e ≤ a →
+  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → 20001/10000 * e ≤ a → (T = Finset.univ ∨ 3*e ≤ a) →
     K.v783589 (w667447.v364617 k) → w756867 K ≤ k → ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F ≠ 0 →
     (∀ G ∈ w240864 p dep (w702044 p) 1 (20001/10000 * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
       (⟨F * G, h⟩ : w722469 p dep (w702044 p) N) ∈ w949381.w465421 p dep N y (K.map (refund e))) →
@@ -86,7 +87,7 @@ theorem Tuned.original (h : Tuned p dep N e k y len) (hn : 0 ≤ N) (he : 0 ≤ 
     unfold fee
     split <;> linarith
   · intro z T a K F ht ha hk sz nz hyp
-    refine h.lower z T a K F ht (by linarith) hk sz nz ?_
+    refine h.lower z T a K F ht (by linarith) (Or.inr ha) hk sz nz ?_
     intro G hG
     obtain ⟨hg,mem⟩ := hyp G (w376082 (mul_le_mul_of_nonneg_right (by linarith) hn) hG)
     exact ⟨hg,relax hn he K mem⟩

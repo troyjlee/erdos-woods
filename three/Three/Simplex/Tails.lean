@@ -23,7 +23,7 @@ open private w870226 w750709 w416304 w841902 w877779 w229621 from P.M28370
 /-- Any one-coordinate tail estimate can be substituted in the kernel bound. -/
 def SimplexTail : Prop := EveryChart fun p _ _ _ _ dep n a _ σ _ S b P =>
   ∀ (I : Finset (v973332 dep)), ∀ β ∉ I, ∀ r δ : ℝ, 0 ≤ r →
-    (β.1.2 + 1) * (r + δ) ≤ (n:ℝ) * a → (3 * b + 3) * P.Δ + P.N + 6*b + 24 ≤ δ * σ →
+    (β.1.2 + 1) * (r + δ) ≤ (n:ℝ) * a → (6 * b + 3) * P.Δ + P.N + 6*b + 24 ≤ δ * σ →
   ∀ τ : ℝ, (∀ E : Set (v080436 (v973332 dep)), ∀ c : ℝ, MeasurableSet E →
     (∀ ω ∈ E, (ω β).1 + (w957165 dep β * (ω β).1 + (ω β).2) / (w957165 dep β + 1) + r*σ ≤ c) →
     w553964 (S.X.C.cell E ⊓ S.X.Ξ β c) ≤ τ * S.X.C.ν.real E) →
@@ -54,14 +54,14 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
   set F := Polynomial.aeval g f
   set H : Set (v973332 dep → ℕ) := lattice p P (offset P I)
   let cost := fun t : v973332 dep → ℕ =>
-    ∑ i, max 0 (w614340 p t i - offset P I i - (P.Δ+3))
-  set U := {t : v973332 dep → ℕ | b * (P.Δ + 6 - 2 * 3) < cost t}
+    ∑ i, (w614340 p t i - offset P I i)
+  set U := {t : v973332 dep → ℕ | b * (2*P.Δ + 6 - 3) < cost t}
   have w794317 : ∀ t ∈ H, (if β ∈ free dep then 3 else P.Δ + 3) ≤ w614340 p t β ∧
-      w614340 p t β ≤ P.Δ + 3 + b * P.Δ := by
+      w614340 p t β ≤ b * (2*P.Δ + 3) := by
     intro t ht
-    have top := local_bounds (D := free dep) (c := 3) (P := P) (h := offset P I) (z := w614340 p t) ht β
+    have top := local_bounds (D := free dep) (c := 3) (P := P) (h := offset P I) (z := w614340 p t) ht (by linarith) (by norm_num) β
     simp only [offset,hβ,↓reduceIte,sub_zero] at top
-    change (if β ∈ free dep then 3 else P.Δ + 3) ≤ _ ∧ _ ≤ P.Δ + 3 + (Fintype.card (v973332 dep):ℝ) * P.Δ
+    change (if β ∈ free dep then 3 else P.Δ + 3) ≤ _ ∧ _ ≤ (Fintype.card (v973332 dep):ℝ) * (2*P.Δ+3)
     exact ⟨top.1,by linarith only [top.2]⟩
   have hdisj : Disjoint H U :=
     Set.disjoint_left.2 fun _ ht hu => (not_lt.mpr ht.2) hu
@@ -70,9 +70,9 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
   have w674590 : V ≤ S.Z.G.v121055 H := inf_le_left
   have aboveU : ∀ t ∈ U, ∀ t', (∀ i, w614340 p t i ≤ w614340 p t' i) → t' ∈ U := by
     intro t ht t' hlt
-    refine lt_of_lt_of_le (show (b:ℝ) * (P.Δ + 6 - 2 * 3) < cost t from ht)
+    refine lt_of_lt_of_le (show (b:ℝ) * (2*P.Δ + 6 - 3) < cost t from ht)
       (show cost t ≤ cost t' from ?_)
-    exact Finset.sum_le_sum fun i _ => max_le_max le_rfl (by linarith only [hlt i])
+    exact Finset.sum_le_sum fun i _ => by linarith only [hlt i]
   have w492985 : (S.Z.G.v121055 U).v945542 g ≤ S.Z.G.v121055 U := by
     have := w229621 S.Z.tow404550 β 1 (H := U) (H' := U) fun t ht t' ht' => by
       refine aboveU t ht t' fun i => ?_
@@ -93,8 +93,8 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
     rwa [pow_one] at this
   have step₁ : w553964 V = w553964 ((V.v945542 F).v945542 (S.Z.G.v780494 H)) :=
     w877779 hdisj w492985 w107961 w029106 w674590 w441061
-  set a' := P.A - b*P.Δ - 9 with ha'
-  set a₀ := P.A - b*P.Δ - h - 6 with ha₀
+  set a' := P.A - 2*b*P.Δ - 9 with ha'
+  set a₀ := P.A - 2*b*P.Δ - h - 6 with ha₀
   set w461455 := S.X.Y (Pi.single β (p ^ β.1.2)) (Pi.single β 1) 0 a'
   set Ξ := S.X.Ξ β (a₀ + a')
   set E := P.w682062 ∩ {ω : v080436 (v973332 dep) | a₀ ≤ (ω β).1}
@@ -205,7 +205,7 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
     have h₄ := priced w277572 (a₀ + a') w396022
       fun ω hω => by
       obtain ⟨w073579, hy⟩ := hω
-      have w928946 := local_bounds hy β
+      have w928946 := local_bounds hy (by linarith) le_rfl β
       simp only [offset,hβ, ↓reduceIte, sub_zero, w478944.y,add_zero,mul_zero] at w928946
       have w573381 := (w073579.1 β).2
       simp only [w340883] at w573381
@@ -216,18 +216,18 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
       suffices (β.1.2 * (ω β).1 + (ω β).2) / (β.1.2 + 1) ≤ a₀ + a' - r * σ - (ω β).1 by
         linarith
       rw [div_le_iff₀ hJ1]
-      change (3 * b + 3) * P.Δ + P.N + 6*b + 24 ≤ δ * σ at gap
+      change (6 * b + 3) * P.Δ + P.N + 6*b + 24 ≤ δ * σ at gap
       have p₁ : 0 ≤ n*a*σ - (β.1.2+1)*(r+δ)*σ :=
         sub_nonneg.mpr (mul_le_mul_of_nonneg_right width hσ.le)
       have xl : (ω β).1 ≤ n * a * σ + P.Δ := by
         have hz := (w073579.2 β).1
         linarith only [hA,hz,w573381]
-      have p₂ : 0 ≤ (β.1.2:ℝ) * (δ*σ - 2*b * P.Δ - h - 15 - 2*P.Δ) :=
+      have p₂ : 0 ≤ (β.1.2:ℝ) * (δ*σ - 4*b * P.Δ - h - 15 - 2*P.Δ) :=
         mul_nonneg w632629 (by linarith)
       have p₃ : 0 ≤ (2 * β.1.2 + 1) * (n * a * σ + P.Δ - (ω β).1) :=
         mul_nonneg (by linarith) (by linarith)
-      have lin : (ω β).2 ≤ δ*σ - 2*b * P.Δ - h - 15 - P.Δ := by
-        change _ ∧ _ ≤ P.Δ + (Fintype.card (v973332 dep):ℝ) * (P.Δ + 6) at w928946
+      have lin : (ω β).2 ≤ δ*σ - 4*b * P.Δ - h - 15 - P.Δ := by
+        change _ ∧ _ ≤ (Fintype.card (v973332 dep):ℝ) * (2*P.Δ + 6) at w928946
         linarith
       rw [ha₀, ha', hA]
       linear_combination p₁ + p₂ + p₃ + lin

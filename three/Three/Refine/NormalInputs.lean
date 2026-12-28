@@ -26,7 +26,8 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
   · intro p _ hp Ω Y hx π E hd Z
     let S : Chart p depth 2 a e σ apertures := ⟨coordinates,hs,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
-    exact ⟨tests.1 p Axis depth 2 a e σ S, tests.2 p Axis depth 2 a e σ S _ (retains hσ S hx)⟩
+    exact ⟨tests.1 p Axis depth 2 a e σ S,
+      fun z T x K ht hx' _ => tests.2 p Axis depth 2 a e σ S _ (retains hσ S hx) z T x K ht hx'⟩
 
 theorem inputs : Inputs s F m :=
   box_inputs gaussian_cost (by decide +kernel : 0 < D) rfl mass N_lower m_lower good

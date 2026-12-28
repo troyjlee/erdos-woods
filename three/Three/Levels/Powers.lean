@@ -28,8 +28,8 @@ theorem huge : 4000 ≤ t := le_trans (by norm_num) h.ht.huge
 theorem height : 4000 ≤ J := h.huge.trans h.ht.tJ
 theorem q100 : (100:ℝ) ≤ Q := by exact_mod_cast h.hQ
 theorem q1 : (1:ℝ) ≤ Q := by linarith only [h.q100]
-theorem price_bound : 262144 * (Q:ℝ)^33 ≤ t^3 :=
-  (mul_le_mul_of_nonneg_right (by norm_num : (262144:ℝ) ≤ 258474853) (by positivity)).trans h.prec
+theorem price_bound : 524288 * (Q:ℝ)^33 ≤ t^3 :=
+  (mul_le_mul_of_nonneg_right (by norm_num : (524288:ℝ) ≤ 258474853) (by positivity)).trans h.prec
 
 theorem precision : 637 * (Q:ℝ)^11 ≤ t := by
   apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le

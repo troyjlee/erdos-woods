@@ -38,7 +38,8 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
   · exact add_nonneg (sq_nonneg _) (le_trans (by positivity) q.1)
   · intro p _ hp Ω Y hx π E hd Z
     let S : Chart p depth 2 a e σ apertures := ⟨coordinates,hs,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
-    exact ⟨tests.1 p Axis depth 2 a e σ S, Simplex.test p Axis depth 2 a e σ S _ (retains hσ S hx)⟩
+    have count_small : (Fintype.card (G.w036615 depth) : ℝ) ≤ 16 := by rw [coordinate_count]; norm_num
+    exact ⟨tests.1 p Axis depth 2 a e σ S, Simplex.test p Axis depth 2 a e σ S count_small _ (retains hσ S hx)⟩
 
 theorem inputs : Inputs s F m := by
   have hk : 0 < Bridge.scale := by decide +kernel

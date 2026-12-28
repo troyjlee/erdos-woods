@@ -34,8 +34,8 @@ theorem full {s : ℝ} (hs : s ≤ 106*t^2) : s ≤ t^3 := by
   exact mul_le_mul_of_nonneg_right (by linarith only [h.huge]) (sq_nonneg _)
 
 theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
-    (hpay : 512 * u * (512 * (Q:ℝ)^p) ≤ t^3) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p) := by
+    (hpay : 1024 * u * (512 * (Q:ℝ)^p) ≤ t^3) :
+    8*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p) := by
   have ht := h.ht.pos
   have hq := h.q100
   have h₂ : 2 ≤ t := by linarith only [h.huge]
@@ -46,23 +46,23 @@ theorem price {u s : ℝ} {p : ℕ} (h₁ : 1 ≤ u) (hs : s ≤ 106*u)
       _ ≤ _ := mul_le_mul_of_nonneg_left h₂ (by linarith only [h₁])
   rw [pow_succ' t 3, ← div_div, ← add_div,
     div_le_div_iff₀ (by positivity) (by positivity), one_mul]
-  exact (mul_le_mul_of_nonneg_right (by linarith only [hs,htail] :
-    4*s+(1+s)/t ≤ 512*u) (by positivity)).trans hpay
+  exact (mul_le_mul_of_nonneg_right (by linarith only [hs,htail,h₁] :
+    8*s+(1+s)/t ≤ 1024*u) (by positivity)).trans hpay
 
 theorem error {s : ℝ} (hs : s ≤ 106 * (Q:ℝ)^22) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^11) :=
+    8*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^11) :=
   h.price (one_le_pow₀ h.q1) hs (by
     convert h.price_bound using 1
     ring)
 
 theorem small_error {s : ℝ} (hs : s ≤ 106) :
-    4*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^33) := by
+    8*s/t^3 + (1+s)/t^4 ≤ 1/(512*(Q:ℝ)^33) := by
   apply h.price (u:=1) le_rfl (by linarith)
   convert h.price_bound using 1
   ring
 
 theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2 * J) * (106*t^2)) :
-    (1 + 100 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t ≤ J ^ (30/16:ℝ) := by
+    (1 + 4 / t) * M + (1+s)*((S.lam:ℝ)^2 * J) / t ≤ J ^ (30/16:ℝ) := by
   have ht := h.ht.pos
   have ht₁ := h.ht.one
   have hJ := h.ht.Jpos
@@ -72,8 +72,8 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
   have hX : 0 ≤ X := by unfold X; positivity
   have hw : L^2 * (1000*t^2) ≤ J ^ (14/16:ℝ) := h.lam2
   have t2 : 4000 ≤ t^2 := h.huge.trans (le_self_pow₀ h.ht.one (by decide))
-  have hs : 100 ≤ t := by linarith only [h.huge]
-  have he : 1 + 100 / t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
+  have hs : 4 ≤ t := by linarith only [h.huge]
+  have he : 1 + 4 / t ≤ 2 := by linarith only [(div_le_one (by positivity)).mpr hs]
   have hh : (1+s) * X / t ≤ (107*t^2) * X := by
     rw [div_le_iff₀ ht]
     refine le_trans ?_ (le_mul_of_one_le_right (by positivity) ht₁)
@@ -89,16 +89,16 @@ theorem coarse {M s : ℝ} (hsum : s ≤ 106*t^2) (hM : M ≤ 2 * ((S.lam:ℝ)^2
     _ = J^(30/16:ℝ) := by rw [← Real.rpow_add_one hJ.ne']; norm_num
 
 theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X) (hM : M ≤ 212 * X) :
-    (1 + 100 / t) * M + (1+s) * X / t ≤ M + X / (Q:ℝ)^10 := by
+    (1 + 4 / t) * M + (1+s) * X / t ≤ M + X / (Q:ℝ)^10 := by
   have ht := h.ht.pos
   have hq := h.q100
   have hsq : 65536 * (Q:ℝ)^10 ≤ t := by
     have charge : (65536:ℝ) ≤ Q := by exact_mod_cast hlarge
     exact (mul_le_mul_of_nonneg_right charge (by positivity : (0:ℝ) ≤ (Q:ℝ)^10)).trans
       (by rw [← pow_succ']; exact h.qpow (by decide))
-  have h₁ : 100 / t * M ≤ 21200 * X / (65536 * (Q:ℝ)^10) := by
+  have h₁ : 4 / t * M ≤ 848 * X / (65536 * (Q:ℝ)^10) := by
     calc
-      _ ≤ 100 / (65536 * (Q:ℝ)^10) * (212*X) :=
+      _ ≤ 4 / (65536 * (Q:ℝ)^10) * (212*X) :=
         (mul_le_mul_of_nonneg_left hM (by positivity)).trans
           (mul_le_mul_of_nonneg_right (by gcongr) (by positivity))
       _ = _ := by ring
@@ -106,8 +106,8 @@ theorem fine (hlarge : 65536 ≤ Q) {M X s : ℝ} (hs : s ≤ 106) (hX : 0 ≤ X
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       (by linarith only [hs] : 1+s ≤ 107) hX) ht.le).trans
       (div_le_div_of_nonneg_left (by positivity) (by positivity) hsq)
-  have hc : (21307:ℝ) ≤ 65536 := by norm_num
-  have h₃ : 21307 * X / (65536 * (Q:ℝ)^10) ≤ X / (Q:ℝ)^10 := by
+  have hc : (955:ℝ) ≤ 65536 := by norm_num
+  have h₃ : 955 * X / (65536 * (Q:ℝ)^10) ≤ X / (Q:ℝ)^10 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     calc
       _ ≤ 65536 * X * (Q:ℝ)^10 := by gcongr

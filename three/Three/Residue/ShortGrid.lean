@@ -16,12 +16,12 @@ open w439130.E.w999802 (w875686)
 
 /-- The fourth-order accuracy uses only t⁵ auxiliary slots.
 The quadratic loss scales as t⁵(t⁻⁴)². -/
-def shortCount (t : ℝ) : ℕ := ⌈t ^ 5⌉₊
+def shortCount (t : ℝ) : ℕ := ⌈t ^ 5 / 256⌉₊
 
 def shortSum (t : ℝ) : ℝ≥0 := 2 + shortCount t / 2
 
 def shortLoss (t η l ν e r : ℝ) : ℝ := w469999 η l / (ν - 1) + 4 * e + shortCount t * e ^ 2 / ν + r * (shortCount t + 2)
-def shortTolerance (t : ℝ) : ℝ := t⁻¹ ^ 4 / √t
+def shortTolerance (t : ℝ) : ℝ := 16 * (t⁻¹ ^ 4 / √t) + 255 * t⁻¹ ^ 6
 
 def ShortDual : Prop := ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {V : w630197 p} {n : ℕ} {t η l ν : ℝ} {q : ℤ → V.M.F},
   w111917 p n t η l → 2 ≤ ν → w593731 V t η l ν q → ∃ (γ : ℤ → V.M.F) (μ : ℝ), ∀ σ, w225675 (γ σ) = μ ∧
@@ -43,7 +43,7 @@ theorem shortSum_coe (t : ℝ) : (shortSum t : ℝ) = 2 + (shortCount t : ℝ) /
 
 theorem shortCount_le {t l : ℝ} (ht : 10 ^ 6 ≤ t) (hl : t ^ 20 ≤ l) : ((shortCount t + 2 : ℕ) : ℝ) ≤ l := by
   have h1 : (1 : ℝ) ≤ t := by linarith
-  have hc : (shortCount t : ℝ) < t ^ 5 + 1 := Nat.ceil_lt_add_one (by positivity)
+  have hc : (shortCount t : ℝ) < t ^ 5 / 256 + 1 := Nat.ceil_lt_add_one (by positivity)
   have a : t ≤ t ^ 15 := le_self_pow₀ h1 (by norm_num)
   have b : 1 ≤ t ^ 5 := one_le_pow₀ h1
   have e : t ^ 20 = t ^ 5 * t ^ 15 := by ring
@@ -64,8 +64,11 @@ theorem shortTolerance_cap {t l : ℝ} (ht : 10 ^ 6 ≤ t) (hl : t ^ 20 ≤ l) :
       _ ≤ _ := by gcongr
   have e2 : t⁻¹ ^ 5 ≤ shortTolerance t := by
     have hs : √t ≤ t := Real.sqrt_le_iff.2 ⟨t0.le, by nlinarith⟩
-    rw [shortTolerance, pow_succ, div_eq_mul_inv]
-    gcongr
+    have h : t⁻¹ ^ 5 ≤ t⁻¹ ^ 4 / √t := by
+      rw [pow_succ, div_eq_mul_inv]
+      gcongr
+    unfold shortTolerance
+    linarith only [h, pow_pos x0 5, pow_pos x0 6]
   have w694113 : t⁻¹ ^ 20 ≤ t⁻¹ ^ 6 := pow_le_pow_of_le_one x0.le (x1.trans (by norm_num)) (by norm_num)
   have w033666 : 62 * t⁻¹ ^ 1 ≤ 1 := by
     have : t⁻¹ ^ 1 ≤ (10⁻¹ ^ 6) ^ 1 := by gcongr

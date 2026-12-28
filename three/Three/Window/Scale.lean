@@ -22,7 +22,7 @@ def apertures : ℝ × ℝ := (1/7,7/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
-def D : ℕ := 10987989
+def D : ℕ := 10683986
 /-- A larger comparison scale pays for all but 1/65536 of one unit of
 the additive allowance, saving a factor of two in the normalization. -/
 def F : ℝ := factor 59 D
@@ -76,7 +76,7 @@ theorem reserved_mass : (1+1/65536)*(box (2*a) (1/D)/4) ≤ surplus := by
   unfold surplus
   rw [box_eq,box_eq]
   have rat : (1+1/65536)*((((1:ℝ)/D)^2/8)^16/4) ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16*11/500 := by
-    norm_num [D,W,Simplex.boost,Simplex.allCost,Simplex.indexCost,
+    norm_num [D,W,Simplex.boost,Simplex.pooledCost,Simplex.sectionCost,
       Finset.sum_range_succ,Nat.choose,Nat.factorial]
   have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le
   linarith only [z]

@@ -44,7 +44,7 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
         d.D y ≤ K.w557612 z a + K.w717789 10 * K.w014017 * K.J) ∧
       (∑ x, (a x : ℝ) ≤ 16 →
         K.w876224 Z a y (K.w014017 * (130 / t^3)) 100 1 ∧
-        d.D y ≤ K.w557612 z a + (3217/t) * K.w014017 ^ 2 * K.J) := by
+        d.D y ≤ K.w557612 z a + (114/t) * K.w014017 ^ 2 * K.J) := by
   dsimp only
   intro σ _ _ Z z a hz hcard hsum
   set K := frame S J t Q
@@ -75,18 +75,20 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
   let X := L^2 * J
   have hL : 0 ≤ L := S.lam.2
   have hX : 0 ≤ X := by unfold X; positivity
-  have hM : K.w557612 z a ≤ 2 * X * s := by
+  have tight : K.w557612 z a ≤ (3751/2500) * X * s := by
     have hz' : ∀ α, 0 ≤ z α ∧ z α ≤ 2 * J :=
       fun α => ⟨S.w261875 _ (hz α).1, (h.num.sizes _ (hz α).1).2⟩
-    have hκ : S.κ ≤ 2 / 5 * L ^ 2 := h.num.w001460.2.1.trans h.num.w001460.2.2.2
+    have hκ : S.κ ≤ 3751 / 10000 * L ^ 2 := h.num.w001460.2.1.trans h.num.tight.2
     calc
       _ ≤ 2 * J * (((2:ℕ):ℝ) * S.κ) * s := (w444176.w541863 K z a hz').2
-      _ ≤ 2 * J * (2 * (2 / 5 * L ^ 2)) * s := by push_cast; gcongr
-      _ = 8 / 5 * X * s := by unfold X; ring
-      _ ≤ 2 * X * s := by gcongr; norm_num
+      _ ≤ 2 * J * (2 * (3751 / 10000 * L ^ 2)) * s := by push_cast; gcongr
+      _ = 3751 / 2500 * X * s := by unfold X; ring
+  have hM : K.w557612 z a ≤ 2 * X * s := by
+    refine tight.trans ?_
+    gcongr; norm_num
   have hy : d.D y ≤ J ^ (30/16 : ℝ) :=
     hD.trans (h.coarse hs (hM.trans (mul_le_mul_of_nonneg_left hs (by positivity))))
-  have rowAt (e : ℝ) (err : L * (4*s/t^3+(1+s)/t^4) ≤ e) :
+  have rowAt (e : ℝ) (err : L * (8*s/t^3+(1+s)/t^4) ≤ e) :
       K.w876224 Z a y e 100 1 := by
     refine ⟨⟨fin, rnk.mono ?_, ?_⟩, ?_⟩
     · rw [one_mul]
@@ -107,7 +109,7 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
       · change J ^ 5 ≤ ((1 : ℕ) : ℝ) * J ^ 6
         rw [Nat.cast_one, one_mul]
         exact pow_le_pow_right₀ hJ₁ (by decide)
-  have row (p : ℕ) (err : 4*s/t^3+(1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p)) :
+  have row (p : ℕ) (err : 8*s/t^3+(1+s)/t^4 ≤ 1/(512*(Q:ℝ)^p)) :
       K.w876224 Z a y (K.rowRadius p) 100 1 := by
     apply rowAt
     exact (mul_le_mul_of_nonneg_left err hL).trans_eq
@@ -127,34 +129,40 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
     constructor
     · apply rowAt
       apply mul_le_mul_of_nonneg_left _ hL
-      have tail : (1+s)/t ≤ 66 := by
+      have tail : (1+s)/t ≤ 2 := by
         rw [div_le_iff₀ ht0]
-        linarith only [hsmall,ht]
+        linarith only [hsmall,h.huge]
       rw [pow_succ' t 3, ← div_div, ← add_div]
       exact div_le_div_of_nonneg_right (by linarith only [hsmall,tail]) (by positivity)
-    · have hM' : K.w557612 z a ≤ 32 * X := by
-        refine hM.trans ?_
-        nlinarith only [mul_le_mul_of_nonneg_left hsmall hX]
+    · have hM' := tight.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       refine hD.trans ?_
-      change (1 + 100/t) * K.w557612 z a + (1+s)*X/t ≤
-        K.w557612 z a + (3217/t) * L^2 * J
-      rw [show (3217/t) * L^2 * J = (3217/t) * X by unfold X;ring]
+      change (1 + 4 / t) * K.w557612 z a + (1+s)*X/t ≤
+        K.w557612 z a + (114/t) * L^2 * J
+      rw [show (114/t) * L^2 * J = (114/t) * X by unfold X;ring]
       have hs' := mul_le_mul_of_nonneg_right hsmall hX
       field_simp
-      linarith only [hM',hs']
+      linarith only [hM',hs',hX]
 
 theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   intro σ _ _ Z z a hz hc ha
   obtain ⟨y, good, row, small, _⟩ := h.supplyRows hlarge Z z a hz hc ha
   exact ⟨y, good, row, small⟩
 
-theorem supplyDec (hlarge : 65536 ≤ Q) {H : ℝ} (hH : 3217/t ≤ H) :
+theorem supplyDecShort (hlarge : 65536 ≤ Q) {H : ℝ} (hH : 114/t ≤ H) :
     Decoupled.SupplyDec (frame S J t Q) ((S.lam : ℝ) * (130/t^3)) H := by
   intro σ _ _ Z z a hz hc ha
   obtain ⟨y, good, row, small, fine⟩ := h.supplyRows hlarge Z z a hz hc ha
   refine ⟨y, good, row, fun hs => ⟨(fine hs).1, (small (by linarith only [hs])).1, ?_⟩⟩
   refine (fine hs).2.trans (add_le_add le_rfl ?_)
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hH (sq_nonneg _)) h.ht.Jpos.le
+
+theorem supplyDecTight (hlarge : 65536 ≤ Q) {H : ℝ} (hH : 2418/t ≤ H) :
+    Decoupled.SupplyDec (frame S J t Q) ((S.lam : ℝ) * (130/t^3)) H :=
+  h.supplyDecShort hlarge ((div_le_div_of_nonneg_right (by norm_num) h.ht.pos.le).trans hH)
+
+theorem supplyDec (hlarge : 65536 ≤ Q) {H : ℝ} (hH : 3217/t ≤ H) :
+    Decoupled.SupplyDec (frame S J t Q) ((S.lam : ℝ) * (130/t^3)) H :=
+  h.supplyDecTight hlarge ((div_le_div_of_nonneg_right (by norm_num) h.ht.pos.le).trans hH)
 
 end Parameters
 

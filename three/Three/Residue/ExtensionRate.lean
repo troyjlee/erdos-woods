@@ -98,8 +98,9 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
   have fp := win.factor_pos
   have step : (stages s:ℝ) ≤ v594492 s ^ 8 := by
     have hc : (shortCount (v594492 s) : ℝ) < v594492 s ^ 7 + 1 :=
-      (Nat.ceil_lt_add_one (pow_nonneg ht.le 5)).trans_le
-        (add_le_add_left (pow_le_pow_right₀ win.one (by decide : 5 ≤ 7)) 1)
+      (Nat.ceil_lt_add_one (by positivity : 0 ≤ v594492 s ^ 5 / 256)).trans_le
+        (add_le_add_left ((div_le_self (by positivity) (by norm_num : (1:ℝ) ≤ 256)).trans
+          (pow_le_pow_right₀ win.one (by decide : 5 ≤ 7))) 1)
     have hy := one_le_pow₀ win.one (n := 7)
     have hy' := mul_le_mul_of_nonneg_right (show 4 ≤ v594492 s by linarith only [win.big])
       (pow_nonneg ht.le 7)

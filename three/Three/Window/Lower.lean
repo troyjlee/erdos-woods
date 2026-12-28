@@ -66,7 +66,7 @@ theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
     1 ≤ len source main := by
   obtain ⟨F,hf,works⟩ := h
   refine data.lower .goal Finset.univ (20001/10000*e) main F
-    ⟨.s,Finset.mem_univ _⟩ le_rfl main_valid main_small ?_ ?_
+    ⟨.s,Finset.mem_univ _⟩ le_rfl (.inl rfl) main_valid main_small ?_ ?_
   · exact (ev_eq (goal p a q t) F).trans_ne hf
   intro G hG
   have he := e_pos

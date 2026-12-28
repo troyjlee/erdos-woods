@@ -33,7 +33,7 @@ structure Tests (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (e σ v : ℝ) (P : 
     w919496.rel (w185648 X.tow207321 P (.t z T' x'))
       ((w213154 w ws T (x+x'+gap e T T')).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
   lower : ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
-    T.Nonempty → e ≤ x → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1-e)*P.N) ≤
+    T.Nonempty → e ≤ x → (T = Finset.univ ∨ 199/100*e ≤ x) → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1-e)*P.N) ≤
       w451021 p dep P.N ((1-e)*P.N) (K.map (loosen e) ⊓ .atom (.t z Finset.univ (2*e))) →
     v - (w756867 K + 1) * (5 * Fintype.card (v973332 dep) / σ) ≤
       w919496.rel (w185648 X.tow207321 P (.t z T x)) (K.eval (w185648 X.tow207321 P))
@@ -132,14 +132,18 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
           · exact List.mem_cons_of_mem _ (List.mem_map_of_mem h)
       rw [← w417832 degrees] at h0
       exact h0
-  · intro z T a' K Q hT ha' hK hwK hQ hA
+  · intro z T a' K Q hT ha' hsplit hK hwK hQ hA
     rw [readout, readout]
     have hx : e ≤ (1 - e) * a' - e := by
       linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (by linarith : 0 ≤ a' - 20001/10000 * e),
         mul_nonneg he0.le (by linarith : 0 ≤ 1 - 20001 * e)]
+    have hpart : T = Finset.univ ∨ 199/100*e ≤ (1 - e) * a' - e := by
+      refine hsplit.imp_right fun h => ?_
+      linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (sub_nonneg.mpr h),
+        mul_nonneg he0.le (by linarith : 0 ≤ 1 - 300 * e)]
     have key := lower (fun l => (((y z l : ZMod (p ^ n))).val : ℤ)) T
       ((1 - e) * a' - e)
-      ((K.map (w300223 e)).map (G.w984794 fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))) hT hx
+      ((K.map (w300223 e)).map (G.w984794 fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))) hT hx hpart
       (w139220 e _ hK) (fun G' hG' => ?_)
     · set K' := (K.map (w300223 e)).map (G.w984794 fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))
         with hK'

@@ -56,7 +56,7 @@ theorem good (σ : ℝ) (hσ : m ≤ σ) :
     let S : Two.Chart p depth 2 4 e σ := ⟨coordinates,hs.geometryOnly,hp,Ω,Y,E,⟨π,hd⟩,Z⟩
     have kept := retain bounds (gaussian bounds) (tails bounds w923424)
       p Axis depth 2 4 e σ S hs.tail.2
-    exact ⟨tests.1 p Axis depth 2 4 e σ S, tests.2 p Axis depth 2 4 e σ S _ kept⟩
+    exact ⟨tests.1 p Axis depth 2 4 e σ S, fun z T x K ht hx _ => tests.2 p Axis depth 2 4 e σ S _ kept z T x K ht hx⟩
 
 theorem inputs : Inputs s F m :=
   box_inputs gaussian_cost (by decide +kernel : 0 < D) rfl mass.le N_lower m_lower good

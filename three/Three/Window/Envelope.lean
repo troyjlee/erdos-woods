@@ -68,13 +68,13 @@ theorem free_card : (Simplex.free depth).card = 12 := by
 open Refine.Tilt (surcharge fee fee_prefix)
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
-    (3*(Fintype.card Labels:ℝ)+3)*(params σ).Δ + (params σ).N +
+    (6*(Fintype.card Labels:ℝ)+3)*(params σ).Δ + (params σ).N +
       6*Fintype.card Labels + 24 ≤ 14287/100000*σ := by
   norm_num [count,params,parameters,apertures,radius,W]
   linarith only [huge σ h]
 
 theorem variance {σ : ℝ} (h : m ≤ σ) (I : Finset Labels) (β : Labels) :
-    2*((params σ).A+(params σ).Δ)*(17*(params σ).Δ+96+shift σ I β)+(17*(params σ).Δ)^2 - 2*(shift σ I β)^2 ≤
+    2*((params σ).A+(params σ).Δ)*(32*(params σ).Δ+96+shift σ I β)+(32*(params σ).Δ)^2 - 2*(shift σ I β)^2 ≤
       2 * (((w957165 depth β:ℝ)+1)*σ^2) * (fee I β - 1/100000) := by
   have hσ : 0 ≤ σ := by linarith only [huge σ h]
   have h2 := mul_le_mul_of_nonneg_left (huge σ h) hσ
@@ -90,7 +90,7 @@ theorem variance {σ : ℝ} (h : m ≤ σ) (I : Finset Labels) (β : Labels) :
 
 private theorem ranges {σ : ℝ} (h : m ≤ σ) :
     let P := params σ
-    2500000 ≤ P.Δ ∧ 1000000 * P.Δ ≤ σ ∧ 16*P.Δ ≤ P.A ∧ 17*P.Δ ≤ P.R := by
+    2500000 ≤ P.Δ ∧ 1000000 * P.Δ ≤ σ ∧ 16*P.Δ ≤ P.A ∧ 32*P.Δ ≤ P.R := by
   have hσ := huge σ h
   have h₂ := mul_le_mul_of_nonneg_left hσ (by linarith : 0 ≤ σ)
   norm_num [params,parameters,apertures,radius,W,a]

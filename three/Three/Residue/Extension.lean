@@ -35,7 +35,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have ep := win.step_pos
   have htp := win.pos
   have t1 := win.one
-  have w764235 : 16 ≤ v594492 s := by linarith only [win.big]
+  have w764235 : 32 ≤ v594492 s := by linarith only [win.big]
   obtain ⟨hQ, -, w463900⟩ := w401774 (show 0 ≤ z by linarith)
   have m₁ : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
@@ -57,10 +57,10 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   let U : w439130.w181769.v232698 d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ := ⟨_, _, w686601.v807956, sY.v807956, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
     w405995, fun p v => w389734 (by linarith) (w405995 p) (w305471 p) (hg v)⟩
   obtain ⟨w, w775088, w418967⟩ := win.fibre hA (Q := w288375 z) U w204204 hj hQ (by linarith) hε w731726 w027689
-  have w574061 : (v594492 s)⁻¹ ^ 4 ≤ 1 / 16 := by
-    have : (v594492 s)⁻¹ ≤ 16⁻¹ := by gcongr
+  have w574061 : (v594492 s)⁻¹ ^ 4 ≤ 1 / 32 := by
+    have : (v594492 s)⁻¹ ≤ 32⁻¹ := by gcongr
     calc (v594492 s)⁻¹ ^ 4 ≤ (v594492 s)⁻¹ := pow_le_of_le_one (by positivity) (by linarith) (by norm_num)
-      _ ≤ 1 / 16 := by linarith
+      _ ≤ 1 / 32 := by linarith
   have w634972 := win.tiny 1
   have high : overhead s ≤ s.lam * s.J := by
     exact win.coverage (win.ord.trans (le_self_pow₀ win.one (by decide)))
@@ -70,11 +70,29 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have hd : shortTolerance (v594492 s) ≤ stepAccuracy s := by
     have p := win.pos
     have z : 0 < cycles s := zero_lt_one.trans_le win.cycle_one
-    unfold shortTolerance stepAccuracy
-    rw [inv_pow,div_eq_mul_inv,← mul_inv]
-    exact inv_anti₀ (by positivity) (by
-      rw [mul_comm (v594492 s ^ 4)]
-      exact mul_le_mul_of_nonneg_right win.cycle_bound (by positivity))
+    have bound : 54200 * cycles s ^ 2 ≤ √(v594492 s) := by
+      refine Real.le_sqrt_of_sq_le ?_
+      calc
+        _ = 54200 ^ 2 * cycles s ^ 4 := by ring
+        _ ≤ 2 * 10 ^ 144 * cycles s ^ 72 := by
+          have cp := win.cycle_one
+          gcongr <;> norm_num
+        _ ≤ _ := win.size.window
+    set x := v594492 s
+    have a : x⁻¹ ^ 6 ≤ x⁻¹ ^ 4 / √x := by
+      have hs : √x ≤ x ^ 2 := Real.sqrt_le_iff.2
+        ⟨sq_nonneg x,by rw [← pow_mul]; exact le_self_pow₀ win.one (by norm_num)⟩
+      rw [show 6 = 4+2 by decide,pow_add,inv_pow x 2,div_eq_mul_inv]
+      gcongr
+    refine le_trans (b:=271 * (x⁻¹ ^ 4 / √x)) ?_ ?_
+    · unfold shortTolerance
+      linarith only [a]
+    unfold stepAccuracy
+    change 271 * (x⁻¹ ^ 4 / √x) ≤ (200 * cycles s ^ 2 * x ^ 4)⁻¹
+    have xs := Real.sqrt_pos.2 p
+    rw [inv_pow]
+    field_simp
+    linarith only [bound]
   have ht := win.step_le.trans win.tol
   have hfin := win.recover hA 𝒮 j 1 z _ _ (ε₁ + ε₂ + 4 * (2 * stepAccuracy s)) _ _ w _
     hj m₁ (by linarith) w041028 w775088 ?_ w418967 hu

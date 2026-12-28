@@ -17,16 +17,19 @@ open w439130.E.w999802 (w875686)
 
 open w625785
 
-private theorem shortParameters {t u L K : ℝ} (ht : 10 ^ 6 ≤ t) (htu : t * u = 1) (hK : t ^ 5 ≤ K) (hK' : K ≤ t ^ 5 + 1)
-    (hL : t ^ 20 / 2 ≤ L) : 0 < u ∧ u ≤ 1 ∧ 1 ≤ K * u ^ 5 ∧ 10 ^ 6 ≤ K ∧ 44 * K ≤ L * u ^ 3 ∧ 44 * K ≤ L * u := by
+private theorem shortParameters {t u L K : ℝ} (ht : 10 ^ 6 ≤ t) (htu : t * u = 1) (hK : t ^ 5 / 256 ≤ K) (hK' : K ≤ t ^ 5 + 1)
+    (hL : t ^ 20 / 2 ≤ L) : 0 < u ∧ u ≤ 1 ∧ 1/256 ≤ K * u ^ 5 ∧ 10 ^ 6 ≤ K ∧ 44 * K ≤ L * u ^ 3 ∧ 44 * K ≤ L * u := by
   have w038255 : (1 : ℝ) ≤ t := by linarith
   have hu0 : 0 < u := by nlinarith
   have hu1 : u ≤ 1 := by nlinarith
   have h7 : t ≤ t ^ 5 := by simpa using pow_le_pow_right₀ w038255 (show 1 ≤ 5 by norm_num)
+  have h51 : t ^ 2 ≤ t ^ 5 := pow_le_pow_right₀ w038255 (by norm_num)
+  have h52 : 256 * t ≤ t ^ 2 := by nlinarith
   have w754179 : t ≤ t ^ 12 := by simpa using pow_le_pow_right₀ w038255 (show 1 ≤ 12 by norm_num)
-  have hKu : 1 ≤ K * u ^ 5 := by
+  have hKu : 1/256 ≤ K * u ^ 5 := by
     have := mul_le_mul_of_nonneg_right hK (pow_nonneg hu0.le 5)
-    rwa [← mul_pow, htu, one_pow] at this
+    rw [div_mul_eq_mul_div, ← mul_pow, htu, one_pow] at this
+    exact this
   have w643367 : 44 * K ≤ L * u ^ 3 := by
     have e : t ^ 20 * u ^ 3 = t ^ 5 * t ^ 12 := by
       rw [show t ^ 20 = t ^ 5 * t ^ 12 * t ^ 3 by ring, mul_assoc, ← mul_pow, htu, one_pow, mul_one]
@@ -37,39 +40,39 @@ private theorem shortParameters {t u L K : ℝ} (ht : 10 ^ 6 ≤ t) (htu : t * u
   have w262360 : 0 ≤ L := by nlinarith [pow_pos hu0 3]
   exact ⟨hu0, hu1, hKu, by linarith, w643367, w643367.trans (mul_le_mul_of_nonneg_left hu3 w262360)⟩
 
-private theorem shortDistance {t u L K A B : ℝ} (ht : 0 < t) (hu : u = t⁻¹) (hKu : 1 ≤ K * u ^ 5) (hK : 0 ≤ K)
+private theorem shortDistance {t u L K A B : ℝ} (ht : 0 < t) (hu : u = t⁻¹) (hKu : 1/256 ≤ K * u ^ 5) (hK : 0 ≤ K)
     (hL : 0 ≤ L) (hA : A ^ 2 ≤ 2 * (K / 2) * (2 * L ^ 2 * u ^ 4))
     (hB : B ^ 2 ≤ 2 * L ^ 2 * u ^ 2) :
-    (2 + K / 2)⁻¹ * (A + B) ≤ 3 * L * (u ^ 4 / √t + u ^ 6) := by
+    (2 + K / 2)⁻¹ * (A + B) ≤ 3 * L * (16 * (u ^ 4 / √t) + 255 * u ^ 6 + u ^ 6) := by
   have hu0 : 0 < u := hu ▸ inv_pos.2 ht
   have hs : (u ^ 4 / √t) ^ 2 = u ^ 9 := by
     rw [div_pow, Real.sq_sqrt ht.le, div_eq_mul_inv, ← hu]; ring
   have hs0 : 0 ≤ u ^ 4 / √t := by positivity
   set W := K / 2 with hW
-  have w527015 : 1 / 2 ≤ W * u ^ 5 := by rw [hW]; linarith
+  have w527015 : 1 / 512 ≤ W * u ^ 5 := by rw [hW]; linarith
   have w547309 : 0 ≤ W := by positivity
-  have hA' : A ≤ (2 + W) * (3 * L * (u ^ 4 / √t)) := by
+  have hA' : A ≤ (2 + W) * (48 * L * (u ^ 4 / √t)) := by
     refine w986281 (by positivity) (hA.trans ?_)
     rw [mul_pow, mul_pow, hs]
     have h1 : W ^ 2 ≤ (2 + W) ^ 2 := by nlinarith
-    have h2 : 2 * W * (2 * L ^ 2 * u ^ 4) ≤ 9 * L ^ 2 * u ^ 4 * (W * (W * u ^ 5)) := by
-      have := mul_le_mul_of_nonneg_left w527015 (show 0 ≤ 9 * L ^ 2 * u ^ 4 * W by positivity)
+    have h2 : 2 * W * (2 * L ^ 2 * u ^ 4) ≤ 2304 * L ^ 2 * u ^ 4 * (W * (W * u ^ 5)) := by
+      have := mul_le_mul_of_nonneg_left w527015 (show 0 ≤ 2304 * L ^ 2 * u ^ 4 * W by positivity)
       nlinarith [sq_nonneg L, pow_pos hu0 4]
-    have h3 : 9 * L ^ 2 * u ^ 4 * (W * (W * u ^ 5)) = W ^ 2 * (3 * L) ^ 2 * u ^ 9 := by ring
-    have h4 := mul_le_mul_of_nonneg_right h1 (show 0 ≤ (3 * L) ^ 2 * u ^ 9 by positivity)
+    have h3 : 2304 * L ^ 2 * u ^ 4 * (W * (W * u ^ 5)) = W ^ 2 * (48 * L) ^ 2 * u ^ 9 := by ring
+    have h4 := mul_le_mul_of_nonneg_right h1 (show 0 ≤ (48 * L) ^ 2 * u ^ 9 by positivity)
     nlinarith
-  have hB' : B ≤ (2 + W) * (3 * L * u ^ 6) := by
+  have hB' : B ≤ (2 + W) * (768 * L * u ^ 6) := by
     refine w986281 (by positivity) (hB.trans ?_)
-    have h1 : 1 / 4 ≤ (W * u ^ 5) ^ 2 := by nlinarith
+    have h1 : 1 / 262144 ≤ (W * u ^ 5) ^ 2 := by nlinarith
     have h2 : W ^ 2 ≤ (2 + W) ^ 2 := by nlinarith
-    have h3 := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 9 * L ^ 2 * u ^ 2 by positivity)
-    have h4 := mul_le_mul_of_nonneg_right h2 (show 0 ≤ 9 * L ^ 2 * u ^ 12 by positivity)
+    have h3 := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 589824 * L ^ 2 * u ^ 2 by positivity)
+    have h4 := mul_le_mul_of_nonneg_right h2 (show 0 ≤ 589824 * L ^ 2 * u ^ 12 by positivity)
     nlinarith [sq_nonneg L, pow_pos hu0 2]
   rw [inv_mul_le_iff₀ (by positivity)]
   nlinarith
 
 private theorem shortData {p n j : ℕ} {t η l : ℝ} (hR : w111917 p n t η l) (hj : j < n) :
-    0 < t⁻¹ ∧ t⁻¹ ≤ 1 / 2 ∧ 1 ≤ (shortCount t : ℝ) * t⁻¹ ^ 5 ∧ 10 ^ 6 ≤ (shortCount t : ℝ) ∧
+    0 < t⁻¹ ∧ t⁻¹ ≤ 1 / 2 ∧ 1/256 ≤ (shortCount t : ℝ) * t⁻¹ ^ 5 ∧ 10 ^ 6 ≤ (shortCount t : ℝ) ∧
     44 * (shortCount t : ℝ) ≤ lo η l * t⁻¹ ^ 3 ∧ 44 * (shortCount t : ℝ) ≤ lo η l * t⁻¹ ∧ 0 ≤ lo η l ∧
     lo η l * t⁻¹ / 2 ≤ w771743 η l j ∧ w771743 η l j ≤ lo η l ∧ 0 ≤ w469999 η l ∧
     w469999 η l ≤ lo η l ^ 2 * v489123 η + lo η l ^ 2 * t⁻¹ ^ 4 ∧ w469999 η l ≤ 2 * (lo η l * t⁻¹) ^ 2 ∧
@@ -77,8 +80,9 @@ private theorem shortData {p n j : ℕ} {t η l : ℝ} (hR : w111917 p n t η l)
   have w247121 : v645675.w875043 η l := v645675.w247121 hR.par.w512593 hR.par.w173977 (by linarith [hR.par.w079641])
   have w217079 : (0 : ℝ) < t := by linarith [hR.w641148]
   have htu : t * t⁻¹ = 1 := mul_inv_cancel₀ w217079.ne'
-  have w679507 : t ^ 5 ≤ (shortCount t : ℝ) := Nat.le_ceil _
-  have w563712 : (shortCount t : ℝ) ≤ t ^ 5 + 1 := (Nat.ceil_lt_add_one (by positivity)).le
+  have w679507 : t ^ 5 / 256 ≤ (shortCount t : ℝ) := Nat.le_ceil _
+  have w563712 : (shortCount t : ℝ) ≤ t ^ 5 + 1 :=
+    (Nat.ceil_lt_add_one (by positivity : 0 ≤ t ^ 5 / 256)).le.trans (by linarith [pow_pos w217079 5])
   have w039229 : t ^ 20 / 2 ≤ lo η l := le_trans (by linarith [hR.pow]) w247121.w406919
   obtain ⟨hu0, hu1, hKu, hK, hM3, hM⟩ := shortParameters hR.w641148 htu w679507 w563712 w039229
   have hu2 : t⁻¹ ≤ 1 / 2 := by nlinarith [hR.w641148]

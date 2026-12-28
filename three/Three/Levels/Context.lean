@@ -30,7 +30,7 @@ structure Scales (n b C : ℕ) (c₀ J t : ℝ) : Prop where
   w959163 : (C : ℝ) ≤ t ∧ 11 * (n : ℝ) + 100 ≤ t ∧ c₀ ≤ t ^ 2
   /-- A unit interpolation cost is charged with one factor of the
   coefficient. The target height carries two, yielding the gain b−2 after charging the frequency factor t. -/
-  allowance : t ^ 2 * t ^ C * (8 * 10^47 * (2 * Real.log J + 4)^7) ≤ 4 * (t ^ b * J)
+  allowance : t ^ 2 * t ^ C * (8 * 10^40 * (2 * Real.log J + 4)^7) ≤ 4 * (t ^ b * J)
   w845750 : t ^ (2 * b + 18) ≤ J
 
 structure Lift {A : v746865} (d : v622112 A) (n : ℕ) where
@@ -57,10 +57,10 @@ def Covariance : Prop := ∀ {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d
 namespace Lift
 variable {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n)
 def w690414 : ℕ := ⌊W.t ^ (W.b + 5)⌋₊
-def w676101 : ℝ := 100 / W.t
-def w513643 : ℝ := W.t ^ (W.b + 1) * W.t ^ W.C * (8 * 10^47 * (2 * Real.log W.J + 4)^7) / 4
-def w302694 : ℝ := 2 + W.t ^ (W.b + 1) * (18 / 5 * W.t⁻¹ ^ 4)
-def w721885 : ℝ := √(2 * n) * v066965 W.t * (w682037 W.b W.t : ℝ)
+def w676101 : ℝ := 4 / W.t
+def w513643 : ℝ := W.t ^ (W.b + 1) * W.t ^ W.C * (8 * 10^40 * (2 * Real.log W.J + 4)^7) / 4
+def w302694 : ℝ := 2 + W.t ^ (W.b + 1) * (36 / 5 * W.t⁻¹ ^ 4)
+def w721885 : ℝ := 613/1000 * √(n:ℝ) * v066965 W.t * (w682037 W.b W.t : ℝ)
 def w832852 (k : ℕ) (s : ℝ) : ℝ := v066965 W.t * (n * w927159 W.t W.Λ) +
   2 * n * k * (2 + 2 * n + n * s) * (W.Λ.card + 1) ^ 2 * (cap W.b W.t : ℝ) ^ 2 / ⌈W.J ^ 10⌉₊
 end Lift

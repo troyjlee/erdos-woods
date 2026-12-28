@@ -34,7 +34,7 @@ theorem grid {j Q : ℕ}
     {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
     (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
-    (he : ε₁ + ε₂ ≤ 5 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
+    (he : ε₁ + ε₂ ≤ 10 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ h, IsRat d h (factor s * (32 * v594492 s))
         (factor s * (D₁ + D₂ + slopeCost s * Real.log Q + overhead s)) ∧
@@ -83,7 +83,7 @@ theorem grid {j Q : ℕ}
     exact inv_anti₀ (by norm_num) (by linarith)
   obtain ⟨p, w752278, w643903⟩ := (w305471.v873474 w418967).w284972 (by linarith) w683593
   have w080981 := win.valid p
-  have w992630 : ε₁ + ε₂ ≤ 5 * (v594492 s)⁻¹ ^ 4 := by
+  have w992630 : ε₁ + ε₂ ≤ 10 * (v594492 s)⁻¹ ^ 4 := by
     have w574061 : w485201 s 4 = (v594492 s)⁻¹ ^ 4 := rfl
     linarith
   obtain ⟨hν, w813991, w728137⟩ := w898510 w080981 hj hε0 w992630
@@ -137,7 +137,7 @@ theorem grid {j Q : ℕ}
     linarith
   have w721472 : 0 ≤ v489123 (v066965 s) := by linarith [hw.w622578, hw.pos]
   have w784412 : (shortSum (v594492 s) : ℝ) * lo (v066965 s) s.lam * slopeCost s =
-      shortSum (v594492 s) * ((1 + 100 / (v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
+      shortSum (v594492 s) * ((1 + 4 / (v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
     rw [slopeCost]
     ring
   have hfac : w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048) ≤ shortSum (v594492 s) * lo (v066965 s) s.lam * slopeCost s := by

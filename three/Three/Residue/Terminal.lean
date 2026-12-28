@@ -24,12 +24,12 @@ open private w439130.E.w999802.w993482 from P.M56764
 allowance even after multiplying its price by the cube of the step count. -/
 theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
     {j : ℕ} (hj : j ≤ 1) :
-    60 * boost s ^ j * cycles s ^ 3 ≤ (10^6) * v594492 s ^ 16 := by
+    60 * boost s ^ j * cycles s ^ 3 ≤ (10^5) * v594492 s ^ 16 := by
   have hp := h.pos
   have hz := zero_lt_one.trans_le h.cycle_one
   have a : boost s ^ j ≤ 2196 * (accuracy s)⁻¹ ^ 2 :=
     (pow_le_pow_right₀ h.boost_one hj).trans (by rw [pow_one]; exact h.boost_le)
-  have b := (h.poly (a:=60) (j:=5) (by norm_num) (by decide)).trans
+  have b := (h.poly (a:=600) (j:=5) (by norm_num) (by decide)).trans
     (le_self_pow₀ h.one (by decide : 8 ≠ 0))
   have bf := mul_le_mul_of_nonneg_right b (show 0 ≤ v594492 s ^ 8 by positivity)
   calc
@@ -37,7 +37,7 @@ theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
     _ = (60 * 2196 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
       rw [accuracy,inv_inv]
       ring
-    _ ≤ (10^6) * (v594492 s ^ 8 * v594492 s ^ 8) :=
+    _ ≤ (10^5) * (v594492 s ^ 8 * v594492 s ^ 8) :=
       by linarith only [bf, show 0 ≤ cycles s ^ 5 * v594492 s ^ 8 by positivity]
     _ = _ := by ring
 
@@ -67,11 +67,11 @@ theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
       (le_add_of_nonneg_right (h.extra_nonneg j)) pp.le)
     calc
       _ = (60 * boost s ^ j * cycles s ^ 3) *
-          (s.lam^4 / v594492 s^2 * (10^41 * cycles s^4)) := by
+          (s.lam^4 / v594492 s^2 * (10^35 * cycles s^4)) := by
         unfold tariff spread friction
         ring
-      _ ≤ ((10^6) * v594492 s ^ 16) *
-          (s.lam^4 / v594492 s^2 * (10^41 * cycles s^4)) :=
+      _ ≤ ((10^5) * v594492 s ^ 16) *
+          (s.lam^4 / v594492 s^2 * (10^35 * cycles s^4)) :=
         mul_le_mul_of_nonneg_right (h.early_budget (by omega : j ≤ 1)) (by positivity)
       _ = s.lam * narrow s := by
         unfold narrow

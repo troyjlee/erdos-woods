@@ -33,7 +33,7 @@ theorem fibre {j Q : ℕ}
     {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
     (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (w204204 : ∀ p, w875686 (𝒮 p)) (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
-    (he : ε₁ + ε₂ ≤ 5 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
+    (he : ε₁ + ε₂ ≤ 10 * w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ w, IsRat d w (32 * v594492 s) (D₁ + D₂ + slopeCost s * Real.log Q + overhead s) ∧
       w953472 (ε₁ + ε₂ + 3 * s.w109547 1) fun p => dist (A.w420401 p.1 w) ((𝒮 p).v133105
