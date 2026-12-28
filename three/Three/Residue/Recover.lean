@@ -5,7 +5,7 @@ import P.M71891
 # Return from a fixed comparison to the interval predicate
 
 Specialization of M71891. The projection on the span of L raises
-height by at most λ³t⁵³. Truncation followed by transport handles all other
+height by at most the narrow budget defined in Scale. Truncation followed by transport handles all other
 representatives of the same interval law.
 -/
 

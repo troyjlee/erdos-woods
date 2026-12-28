@@ -1,5 +1,5 @@
-import Three.Bridge.Accumulate
-import Three.Bridge.BoxDet
+import Three.Bridge.Tight
+import Three.Bridge.SylvesterBox
 
 /-! # Interpolation on a line with a vertical degree bound -/
 
@@ -45,10 +45,10 @@ private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 2 ≤ d)
     (hp : 8*d*(2*M+1)^2 ≤ p)
     {θ : ℝ} {Q : v129527 K Plane} (ht : 0 < θ)
     (hQ : Q ∈ w271546 p _ K 1 ((M*θ)*d)) (hv : (degreeOf vertical Q:ℝ) ≤ M*θ)
-    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
+    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ ((2*d-1)*(M+1)^2:ℕ)) →
       Q ∈ w084218 _ K (w664217 p K ω) 1 θ) : Q = 0 := by
   by_contra ne
-  obtain ⟨i,γ,r,δ,hi,hr,hδ,hrγ,hδγ,hγ,ht',hf,he⟩ := orders hM ht
+  obtain ⟨i,γ,r,δ,hi,hr,hδ,hrγ,_,hγ,ht',hf,he⟩ := orders hM ht
   have dg : Q ^ i ∈ w271546 p _ K 1 (d*γ:ℕ) := by
     apply w606670.2
     intro a ha
@@ -62,17 +62,17 @@ private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 2 ≤ d)
     refine le_trans (mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg _)) ?_
     rwa [mul_left_comm]
   have basic := first (pow_ne_zero _ ne) dg hr (by omega) hrγ hf hp
-  obtain ⟨R,hR,h₀,mem,deg⟩ := Side.box hd dg dv basic hδγ
-  have sm : 2*(d-1)*(2*M+1)^2 < p := lt_of_lt_of_le
-    (Nat.mul_lt_mul_of_pos_right (by omega) (by positivity)) hp
-  refine hR (w200089 p K 1 (2*(d-1)*(2*M+1)^2) (2*(δ:ℝ)^2) R
+  have hmul : γ ≤ (M+1)*(2*δ) := by
+    exact le_trans (Nat.le_of_succ_le he) (by nlinarith only [Nat.zero_le δ])
+  obtain ⟨ρ,R,pos,hR,h₀,deg,rows⟩ := Side.eliminate (pow_ne_zero _ ne)
+    (by omega : 1 ≤ d) hM (by omega : 0 < 2*δ) hmul dg dv (by positivity) basic
+  have sm : (2*d-1)*(M+1)^2 < p := lt_of_lt_of_le
+    (lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left
+      (show M+1 ≤ 2*M+1 by omega) 2))
+      (Nat.mul_lt_mul_of_pos_right (by omega) (by positivity))) hp
+  refine hR (w200089 p K 1 ((2*d-1)*(M+1)^2) (ρ:ℝ) R
     sm (by positivity) h₀ ?_ fun ω h => ?_)
-  · refine w606670.2 fun a ha => (w606670.1 deg a ha).trans ?_
-    have h : 4*(d-1)*γ*(γ+1) ≤ 2*(d-1)*(2*M+1)^2*(2*δ^2) := by
-      calc 4*(d-1)*γ*(γ+1) ≤ 4*(d-1)*((2*M+1)*δ)*((2*M+1)*δ) :=
-              Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.le_of_succ_le he)) he
-        _ = _ := by ring
-    exact_mod_cast h
+  · simpa only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat] using deg
   let q := RingHom.ker (ev K (w158898 1 2) (w664217 p K ω))
   have big : Q ^ i ∈ w084218 _ K (w664217 p K ω) 1 (i * θ) := by
     refine Submodule.mem_comap.2 ?_
@@ -82,7 +82,9 @@ private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 2 ≤ d)
     apply Ideal.span_le.2
     rintro _ ⟨I,hI,rfl⟩
     exact RingHom.mem_ker.2 ((w162881.1 big) I (hI.trans ht'))
-  have zero := Side.accumulated hδ van mem
+  have zero := rows q (by
+    rw [show 2*(r:ℝ)+((2*δ:ℕ):ℝ) = 2*r+δ+δ by push_cast;ring]
+    exact van)
   exact w162881.2 fun I hI => RingHom.mem_ker.1 (zero I hI)
 
 omit [IsAlgClosed K] [CharP K p] in
@@ -94,7 +96,7 @@ theorem thinLine (M d p : ℕ) [Fact p.Prime] (hM : 0 < M) (hd : 2 ≤ d) (hp : 
     (N θ θ' : ℝ) (Q : v129527 K dep) (hn : ∀ l, dep l ≤ 2)
     (hΞ : ∀ l, (Ξ l).totalDegree ≤ d) (ht : 0 < θ) (h0 : 0 ≤ N) (hN : N ≤ M * θ)
     (hQ : Q ∈ w271546 p dep K 1 N)
-    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
+    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ ((2*d-1)*(M+1)^2:ℕ)) →
       Q ∈ w084218 dep K (w664217 p K fun l => eval ω (Ξ l)) (w502878 T) (θ' + θ)) :
     ∀ z : Fin 1 → ℤ, Q ∈ w084218 dep K
       (w664217 p K fun l => eval z (Ξ l)) (w502878 T) θ' := by
@@ -103,7 +105,7 @@ theorem thinLine (M d p : ℕ) [Fact p.Prime] (hM : 0 < M) (hd : 2 ≤ d) (hp : 
   have deg : D p K I Q ∈ w271546 p dep K 1 N := w606670.2 fun a ha =>
     (w606670.1 (w780248 I hQ) a ha).trans
       (sub_le_self _ (w073840 (fun _ => zero_le_one) I))
-  have small : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
+  have small : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ ((2*d-1)*(M+1)^2:ℕ)) →
       D p K I Q ∈ w084218 dep K (w664217 p K fun l => eval ω (Ξ l)) 1 θ :=
     fun ω h => w230301.2 fun a ha => by
       have a₁ := w230301.1 (w080979 I (hω ω h)) a ha

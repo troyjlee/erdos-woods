@@ -26,7 +26,7 @@ theorem height (g : Geometry s F m (r*2^l)) (below : r*2^l ≤ Rule.R)
   intro J hj
   rw [Nat.cast_pow,Nat.cast_ofNat] at hj
   obtain ⟨t,sizes,prec⟩ := Balance.chooseHeight (by omega : 0 < C) hu wide small sum hj
-  have hq : 1725436586697640946858688965569256363112777243042596638790631055949824 ≤ r*2^l := le_trans (by decide +kernel : 1725436586697640946858688965569256363112777243042596638790631055949824 ≤ scale) g.enough
+  have hq : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ r*2^l := le_trans (by decide +kernel : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ scale) g.enough
   obtain ⟨A,d,K,h,hQ,rfl⟩ := Cutoff.solutionExact hc sizes hq below prec
   have new : Geometry s F m K.Q := hQ.symm ▸ g
   simpa only [hQ] using atFrame new h

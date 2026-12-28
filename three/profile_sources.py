@@ -17,7 +17,7 @@ M98938, M39455 and M24522 pass the label count through the construction.
 M17789, M38777, M21430, M61457 and M79862 propagate the distance errors.
 M60317 and M38777 bound the norm with a logarithmic factor and 2^96 saved.
 M78515 counts at most 44 Q^11 steps and budgets 512 Q^11 / 9 for their distance cost.
-M19756 reduces the error multiplier to Q^6 / 2^96 when Q ≥ 2^230.
+M19756 reduces the error multiplier to Q^6 / 2^96 when Q ≥ 2^228.
 M21430, M70656 and M79862 save 2^192 in the height losses.
 M72146, M86149, M11911 and M40186 propagate the local comparison and its
 square-root estimate. M70656, M98575 and M99090 use the small rows.
@@ -188,7 +188,7 @@ def rowRadius (i : ℕ) : ℝ := K.w717789 i / 512
 def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (67, 66, r'''  largeQ : 1099511627776 ≤ K.Q
-  savingQ : 2^230 ≤ K.Q
+  savingQ : 2^228 ≤ K.Q
   short : n ≤ 2
 '''),
         (73, 73, r'''  w598881 : 0 ≤ K.level.w199728 ∧
@@ -219,7 +219,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))
 '''),
         (165, 164, r'''  largeQ : 1099511627776 ≤ Q
-  savingQ : 2^230 ≤ Q
+  savingQ : 2^228 ≤ Q
   short : n ≤ 2
 '''),
     ]),
@@ -261,7 +261,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     · have := (b _ h5).trans (Nat.pow_log_le_self 2 (by omega : K.Q ≠ 0))
       omega
     · omega
-  have hslog : 8 * (2 * (19 * (Nat.log 2 K.Q + 1))) * 79228162514264337593543950336 = logFactor K.Q := by
+  have hslog : 9 * (19 * (Nat.log 2 K.Q + 1)) * 79228162514264337593543950336 = logFactor K.Q := by
     unfold logFactor
     ring
   generalize 19 * (Nat.log 2 K.Q + 1) = k at hk₁ hk₂ hk₃ hslog
@@ -302,20 +302,20 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (134, 153, r'''  have hB : 4 * ((2 * k : ℕ) : ℝ) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q +
       2 * (K.w717789 22 * K.J)) ≤ K.normRate * K.w014017 * K.J := by
-    have small : 8 * ((2 * k : ℕ) : ℝ) * 79228162514264337593543950336 = logFactor K.Q := by exact_mod_cast hslog
+    have small : 9 * (k : ℝ) * 79228162514264337593543950336 = logFactor K.Q := by exact_mod_cast hslog
     have dlo := h.w057182 (i := 0) (j := 22) (by decide)
     rw [K.w346492] at dlo
     have d := mul_le_mul_of_nonneg_right dlo h.w705503.le
     have e := (logFactor_le h).trans (le_self_pow₀ h.w521076 (by decide : 6 ≠ 0))
-    have ee : 2 * (K.w717789 22 * K.J) ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q := by
+    have ee : 16 * (K.w717789 22 * K.J) ≤ (K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q := by
       rw [le_div_iff₀ hp,mul_assoc ((K.Q : ℝ)^6),mul_comm ((K.Q : ℝ)^6)]
       exact mul_le_mul (by linarith only [d,ha']) e hp.le (mul_pos h.w355061 h.w705503).le
-    calc _ ≤ (4 * ((2 * k : ℕ) : ℝ)) * (2 * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q)) :=
+    calc _ ≤ (4 * ((2 * k : ℕ) : ℝ)) * (9/8 * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q)) :=
             mul_le_mul_of_nonneg_left (by linarith only [ee]) (by positivity)
-         _ = (8 * ((2 * k : ℕ) : ℝ)) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q) := by ring
+         _ = (9 * (k : ℝ)) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q) := by push_cast; ring
          _ = K.normRate * K.w014017 * K.J := by
             unfold w444176.normRate
-            have zz : 8 * ((2 * k : ℕ) : ℝ) = (logFactor K.Q:ℝ) / 79228162514264337593543950336 := (eq_div_iff (by norm_num)).mpr small
+            have zz : 9 * (k : ℝ) = (logFactor K.Q:ℝ) / 79228162514264337593543950336 := (eq_div_iff (by norm_num)).mpr small
             rw [zz]
             field_simp
   have c₂ : 4 * ((2 * k : ℕ) : ℝ) * ((K.Q : ℝ) ^ 6 * K.w014017 * K.J / logFactor K.Q +
@@ -1378,7 +1378,7 @@ theorem w486559 : (K.Q : ℝ) ^ 11 * K.w861225 = K.J :=
 '''),
         (127, 127, r'''    (m * (2 * 16 * K.w014017))
 '''),
-        (142, 142, r'''def logFactor (Q : ℕ) : ℕ := 16 * (19 * (Nat.log 2 Q + 1)) * 79228162514264337593543950336
+        (142, 142, r'''def logFactor (Q : ℕ) : ℕ := 9 * (19 * (Nat.log 2 Q + 1)) * 79228162514264337593543950336
 
 theorem logFactor_two (Q : ℕ) : 2 ≤ (logFactor Q : ℝ) := by
   exact_mod_cast (show 2 ≤ logFactor Q by unfold logFactor; omega)
@@ -1387,7 +1387,7 @@ theorem logFactor_pos (Q : ℕ) : 0 < (logFactor Q : ℝ) := lt_of_lt_of_le (by 
 
 variable {K} in
 theorem logFactor_small (h : K.w919035) : 38 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.Q:ℝ) := by
-  have hpow (j : ℕ) (hj : 230 ≤ j) : 38 * (16 * (19 * (j + 1)) * 79228162514264337593543950336) ^ 2 ≤ 2 ^ j := by
+  have hpow (j : ℕ) (hj : 228 ≤ j) : 38 * (9 * (19 * (j + 1)) * 79228162514264337593543950336) ^ 2 ≤ 2 ^ j := by
     induction j, hj using Nat.le_induction with
     | base => decide
     | succ j hj ih =>
@@ -1395,7 +1395,7 @@ theorem logFactor_small (h : K.w919035) : 38 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.
       nlinarith only [ih,hj,Nat.mul_le_mul hj hj]
   unfold logFactor
   have hQ := h.savingQ
-  have hlog : 230 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
+  have hlog : 228 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
   exact_mod_cast (hpow _ hlog).trans (Nat.pow_log_le_self 2 (by omega : K.Q ≠ 0))
 
 variable {K} in

@@ -22,7 +22,7 @@ open ErdosWoods.Three.Grouped (Data level weight)
 variable {N q : ℕ} {t : ℤ}
 
 
-def scale : ℕ := 2^230
+def scale : ℕ := 2^228
 
 abbrev Closed (p : ℕ) [Fact p.Prime] := AlgebraicClosure (ZMod p)
 

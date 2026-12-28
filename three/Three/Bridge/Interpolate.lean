@@ -85,7 +85,7 @@ theorem propagate (Ξ : Integral) (h : Slices Ξ)
         · rw [show edgeAt i = quota i by simp [edgeAt,ne,hj]] at bound ht
           exact short (quota i) p bound K Axis depth f (axisDegree i) Finset.univ
             ((1+3*e)*L) _ r P depth_le hdegf hpos (budget hl i) hdeg (hsh hj) ht
-        · rw [show edgeAt i = 2*(axisDegree i-1)*(2*498502+1)^2 by simp [edgeAt,ne,hj]] at ht
+        · rw [show edgeAt i = (2*axisDegree i-1)*(498502+1)^2 by simp [edgeAt,ne,hj]] at ht
           refine thinLine 498502 (axisDegree i) p (by decide) (axis_large i (by omega)) ((thin_enough i).trans hp.le)
             K Axis depth f Finset.univ ((1+3*e)*L) _ r P depth_le hdegf hpos ?_ ?_ hdeg ht
           · unfold e;positivity
