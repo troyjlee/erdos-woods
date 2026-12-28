@@ -3,7 +3,8 @@ import Lean
 /-!
 From the source root run `lean -j2 -s65536 --run Three/MeanScale/Verify.lean`
 with Main and Reference built on LEAN_PATH.
-Pass `interval` to check the two joint statements after compiling Interval.lean.
+After compiling Interval.lean, `interval` checks the joint statements on top of
+the two imported bounds and `interval-full` replays everything from scratch.
 The two imports are separate. Neither environment is the kernel replay base.
 -/
 
@@ -46,7 +47,23 @@ private def closure (proof reference : Environment) (ns : Name) (targets : List 
       unless all.contains dep do pending := dep :: pending
   return all
 
-private def verify (proofModule ns : Name) (targets : List Name) : IO Unit := do
+/-- Replay only the interval argument after independently verifying the two bounds.
+The base imports neither the interval proof nor the reference statements. -/
+private def combine (all : Std.HashMap Name ConstantInfo) : IO Kernel.Environment := do
+  let base ← importModules #[{module := `Three.MeanScale.Main}, {module := `Large}] {}
+  for n in [`ErdosWoods.Three.ordered_interval, `ErdosWoods.Three.ordered_interval_iff] do
+    if base.contains n then throw <| IO.userError s!"Interval target already in base {n}"
+  let mut fresh : Std.HashMap Name ConstantInfo := {}
+  for (n, c) in all do
+    if let some b := base.find? n then
+      unless b.toConstantVal == c.toConstantVal && b.value? == c.value? do
+        throw <| IO.userError s!"Changed declaration in interval imports {n}"
+    else
+      fresh := fresh.insert n c
+  IO.println s!"Replaying {fresh.size} declarations over the two imported bounds."
+  base.toKernelEnv.replay fresh
+
+private def verify (proofModule ns : Name) (targets : List Name) (useBounds := false) : IO Unit := do
   initSearchPath (← findSysroot)
   let reference ← importModules #[{module := `Three.MeanScale.Reference}] {}
   let proof ← importModules #[{module := proofModule}] {}
@@ -57,9 +74,10 @@ private def verify (proofModule ns : Name) (targets : List Name) : IO Unit := do
     let absent := r.value.getUsedConstants.filter fun n => !all.contains n
     unless absent.isEmpty do
       throw <| IO.userError s!"Missing dependencies of {t} in the proof closure {absent}"
-  IO.println s!"Replaying {all.size} declarations from an empty kernel."
-  (← IO.getStdout).flush
-  let checked ← (← mkEmptyEnvironment).toKernelEnv.replay all
+  let checked ← if useBounds then combine all else do
+    IO.println s!"Replaying {all.size} declarations from an empty kernel."
+    (← IO.getStdout).flush
+    (← mkEmptyEnvironment).toKernelEnv.replay all
   for (n, c) in all do
     let some v := checked.find? n | throw <| IO.userError s!"Failed to replay {n}"
     unless v.toConstantVal == c.toConstantVal do
@@ -84,5 +102,6 @@ private def verify (proofModule ns : Name) (targets : List Name) : IO Unit := do
 def main (args : List String) : IO Unit := do
   match args with
   | [] => verify `Three.MeanScale.Main `ErdosWoods.Three.MeanScale upperTargets
-  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
-  | _ => throw <| IO.userError "Expected no arguments or the word interval"
+  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true
+  | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
+  | _ => throw <| IO.userError "Expected no arguments, interval or interval-full"

@@ -72,9 +72,13 @@ lake env sh -ec '
 ~~~
 
 The first Lean command checks both interval theorems and prints their axioms.
-The second replays the joint proof from an empty kernel and checks
-`ordered_interval` and `ordered_interval_iff` against their
-[independent statements](three/Three/MeanScale/Reference.lean).
+The second replays the new declarations over the two imported bounds
+and checks `ordered_interval` and `ordered_interval_iff` against their
+[independent statements](three/Three/MeanScale/Reference.lean). This
+assumes the lower and upper bounds have already been verified separately.
+To replay all dependencies from an empty kernel in one run, replace
+`interval` with `interval-full`. Repeating the computations in the
+lower bound can take several hours.
 
 ## Why four terms suffice
 
