@@ -48,6 +48,6 @@ structure Parameters (S : w361980 d 2) (J t : ℝ) (Q : ℕ) : Prop where
   ht : Residue.Sonata J t
   hQ : 100 ≤ Q
   upper : Q ≤ 2^960
-  prec : 1073741824 * (Q : ℝ)^33 ≤ t^3
+  prec : 258474853 * (Q : ℝ)^33 ≤ t^3
 
 end ErdosWoods.Three.Levels

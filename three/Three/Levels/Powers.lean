@@ -4,8 +4,9 @@ import Three.Levels.Frame
 # Power comparisons for the arithmetic construction
 
 In place of requiring Q^52428800 ≤ t, use the precision inequality
-2^30 Q^33 ≤ t^3. In particular the number 52428800 Q^66 of nodes is at most
-t^6. All logarithmic comparisons use log J ≤ t.
+637³ Q^33 ≤ t^3. The comparison of the two level errors needs
+2 · 792 · 256 ≤ 637². The same choice bounds the 52428800 Q^66 nodes
+by t^6. All logarithmic comparisons use log J ≤ t.
 -/
 
 set_option autoImplicit false
@@ -28,9 +29,9 @@ theorem height : 4000 ≤ J := h.huge.trans h.ht.tJ
 theorem q100 : (100:ℝ) ≤ Q := by exact_mod_cast h.hQ
 theorem q1 : (1:ℝ) ≤ Q := by linarith only [h.q100]
 theorem price_bound : 262144 * (Q:ℝ)^33 ≤ t^3 :=
-  (mul_le_mul_of_nonneg_right (by norm_num : (262144:ℝ) ≤ 1073741824) (by positivity)).trans h.prec
+  (mul_le_mul_of_nonneg_right (by norm_num : (262144:ℝ) ≤ 258474853) (by positivity)).trans h.prec
 
-theorem precision : 1024 * (Q:ℝ)^11 ≤ t := by
+theorem precision : 637 * (Q:ℝ)^11 ≤ t := by
   apply le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) h.ht.pos.le
   refine le_trans ?_ h.prec
   rw [mul_pow, ←pow_mul]
@@ -38,13 +39,13 @@ theorem precision : 1024 * (Q:ℝ)^11 ≤ t := by
 
 theorem qpow {r : ℕ} (hr : r ≤ 11) : (Q:ℝ)^r ≤ t :=
   (pow_le_pow_right₀ h.q1 hr).trans ((le_mul_of_one_le_left (by positivity)
-    (by norm_num : (1:ℝ) ≤ 1024)).trans h.precision)
+    (by norm_num : (1:ℝ) ≤ 637)).trans h.precision)
 
 theorem nodes : 52428800*(Q:ℝ)^66 ≤ t^6 := by
   rw [show (6:ℕ) = 3*2 by decide, pow_mul t]
   refine le_trans ?_ (pow_le_pow_left₀ (by positivity) h.prec 2)
   rw [mul_pow,←pow_mul]
-  exact mul_le_mul_of_nonneg_right (by norm_num : (52428800:ℝ) ≤ 1073741824^2) (by positivity)
+  exact mul_le_mul_of_nonneg_right (by norm_num : (52428800:ℝ) ≤ 258474853^2) (by positivity)
 
 theorem q28 : (Q:ℝ)^28 ≤ t^3 := by
   calc

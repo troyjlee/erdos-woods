@@ -50,7 +50,7 @@ theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
     calc
       _ ≤ (100 * (Q:ℝ)^11) * (106 * (Q:ℝ)^22) := mul_le_mul kc hsum hs₀ (by positivity)
       _ = 10600 * (Q:ℝ)^33 := by ring
-      _ ≤ 1073741824 * (Q:ℝ)^33 / 2 := by
+      _ ≤ 258474853 * (Q:ℝ)^33 / 2 := by
         linarith only [pow_nonneg (Nat.cast_nonneg (α:=ℝ) Q) 33]
       _ ≤ t^3 / 2 := div_le_div_of_nonneg_right h.prec (by norm_num)
   obtain ⟨y,fin,rnk,-,hD,hrep⟩ :=

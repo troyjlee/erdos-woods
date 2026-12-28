@@ -49,7 +49,7 @@ structure Solution (K : w444176 d 2) : Prop where
   neg : K.w291762
 
 theorem solutionExact {C : ℕ} (hc : 100 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (upper : Q ≤ 2^960) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+    (hQ : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (upper : Q ≤ 2^960) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
   obtain ⟨model⟩ := G.w148654
   obtain ⟨A⟩ := w811547 model

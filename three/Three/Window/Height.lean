@@ -35,8 +35,8 @@ theorem geometry : Geometry s F m R := by
   exact pays (W:=7) (V:=Volume.factor 60 D) (by decide)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^252398) := by
-  exact height (r:=1602148377600) (l:=188) (C:=100) (H:=252398) (j:=136794) geometry below
+theorem estimate : Threshold.Estimate ((2:ℝ)^252329) := by
+  exact height (r:=1602148377600) (l:=188) (C:=100) (H:=252329) (j:=136587) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
 #print axioms estimate

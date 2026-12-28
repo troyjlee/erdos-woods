@@ -16,7 +16,7 @@ variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 variable {S : w361980 d 2} {J t : ℝ} {Q : ℕ}
 
 
-theorem gridSonata (r : Residue.Sonata J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridSonata (r : Residue.Sonata J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -54,76 +54,76 @@ theorem gridSonata (r : Residue.Sonata J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
       _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^11) := by gcongr
-      _ ≤ 1073741824 * (Q:ℝ)^33 := by
+      _ ≤ 258474853 * (Q:ℝ)^33 := by
         linarith only [h11, pow_le_pow_right₀ one (by decide : 11 ≤ 33)]
       _ ≤ _ := h
 
-theorem gridPartita (r : Residue.Partita J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridPartita (r : Residue.Partita J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridSonata (r.lower (by decide)) hQ h
 
-theorem gridOratorio (r : Residue.Oratorio J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridOratorio (r : Residue.Oratorio J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridPartita (r.lower (by decide)) hQ h
 
-theorem gridMinuet (r : Residue.Minuet J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridMinuet (r : Residue.Minuet J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridOratorio (r.lower (by decide)) hQ h
 
-theorem gridIris (r : Residue.Iris J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridIris (r : Residue.Iris J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridMinuet (r.lower (by decide)) hQ h
 
-theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridHarp (r : Residue.Harp J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridIris (r.lower (by decide)) hQ h
 
-theorem gridGale (r : Residue.Gale J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridGale (r : Residue.Gale J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridHarp (r.lower (by decide)) hQ h
 
-theorem gridFlight (r : Residue.Flight J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridFlight (r : Residue.Flight J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridGale (r.lower (by decide)) hQ h
 
-theorem gridEcho (r : Residue.Echo J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridEcho (r : Residue.Echo J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridFlight (r.lower (by decide)) hQ h
 
-theorem gridDune (r : Residue.Dune J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridDune (r : Residue.Dune J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridEcho (r.lower (by decide)) hQ h
 
-theorem gridCrest (r : Residue.Crest J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridCrest (r : Residue.Crest J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridDune (r.lower (by decide)) hQ h
 
-theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridFlat (r : Residue.Flat J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridCrest (r.lower (by decide)) hQ h
 
-theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridPacked (r : Residue.Packed J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridFlat (r.lower (by decide)) hQ h
 
-theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridBalanced (r : Residue.Balanced J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridPacked (r.lower (by decide)) hQ h
 
-theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 := by
   have j := r.Jpos
@@ -161,23 +161,23 @@ theorem gridSwift (r : Residue.Swift J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:�
       (Nat.cast_le.2 hc).trans (by push_cast; linarith)
     calc
       _ ≤ 100 * (2:ℝ) * (2 * (Q:ℝ)^11) := by gcongr
-      _ ≤ 1073741824 * (Q:ℝ)^33 := by
+      _ ≤ 258474853 * (Q:ℝ)^33 := by
         linarith only [h11, pow_le_pow_right₀ one (by decide : 11 ≤ 33)]
       _ ≤ _ := h
 
-theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem gridBrief (r : Residue.Brief J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridSwift (r.lower (by decide)) hQ h
 
-theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     (∀ z ∈ w799146 J t Q, t^2 ≤ z ∧ z ≤ 2*J) ∧
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridBrief (r.toAt.lower (by decide)) hQ h
 
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
     (hC : 100 ≤ C) (r : Residue.SizesAt C J t)
-    (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     Q ≤ 2^960 → ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
   intro upper
   have hs := r.lower hC
@@ -186,7 +186,7 @@ theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
   exact ⟨S,num,sizes,hs,hQ,upper,h⟩
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)
-    (hQ : 100 ≤ Q) (h : 1073741824*(Q:ℝ)^33 ≤ t^3) :
+    (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     Q ≤ 2^960 → ∃ S : w361980 d 2, Levels.Parameters S J t Q :=
   parametersAt d hc (by decide) r.toAt hQ h
 
