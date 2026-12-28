@@ -40,7 +40,7 @@ theorem price {W V z : ℕ} (hw : 0 < W) (hz : 0 < z)
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz
   rw [Balance.error,square_rate,scale_eq,e]
   field_simp
-  linarith only [h]
+  linarith only [h,pow_pos q 9]
 
 structure Geometry (s : Volume.Scale) (F : ℝ) (m Q : ℕ) : Prop where
   base : Volume.Inputs s F m

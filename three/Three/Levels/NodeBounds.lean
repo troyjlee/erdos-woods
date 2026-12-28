@@ -1,3 +1,4 @@
+import Three.Decoupled.Frame
 import Three.Levels.Nodes
 import P.M04019
 
@@ -34,7 +35,7 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
   have hJ := h.ht.Jpos
   have h1 : 1 ≤ J := h.ht.one.trans h.ht.tJ
   have hk : ((frame S J t Q).k : ℝ) ≤ J :=
-    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 100)).trans h.ht.height)
+    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 99)).trans h.ht.height)
   have he : Real.exp x ≤ J⁻¹ * J⁻¹ := by
     refine le_trans ?_ (mul_self_le_mul_self (Real.exp_nonneg _) h.log_exp)
     rw [← Real.exp_add, Real.exp_le_exp]
@@ -48,7 +49,7 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
       exact Real.rpow_le_rpow_of_exponent_le h1 (by norm_num)
 
 /-- The smaller sample uses the square root estimate of Project 11, P.M04019. -/
-theorem node_precision (hN : (frame S J t Q).w919035) :
+theorem node_precision (hN : Decoupled.ValidBase (frame S J t Q)) :
     let K := frame S J t Q
     K.rowRadius 33 + 1 + K.level.lam * √(((2:ℕ):ℝ) / K.k) ≤ 2 * K.rowRadius 33 := by
   set K := frame S J t Q

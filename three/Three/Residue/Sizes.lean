@@ -22,7 +22,12 @@ structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
-abbrev Sonata := SizesAt 100
+abbrev Sonata := SizesAt 99
+
+/-- We keep the terminal logarithmic factor in the interpolation allowance. -/
+structure Scaled (J t : ℝ) : Prop where
+  base : Sonata J t
+  allowance : t^99 * (2 * 10^144 * (2 * Real.log J + 4)^72) ≤ J
 abbrev Quaver := SizesAt 125
 abbrev Rondo := SizesAt 124
 abbrev Partita := SizesAt 126

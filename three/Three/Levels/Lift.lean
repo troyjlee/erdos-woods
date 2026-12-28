@@ -38,7 +38,7 @@ theorem lift : CanLift := by
   have size := w080701.w355114 w632629 w333658 0
   obtain ⟨ht, mem, _, 𝒥, hζ, get⟩ := W.w647818
   obtain ⟨hη, hη'⟩ := w684300 ht
-  let l : W.Λ := ⟨7/10 * W.t^(W.b+1),by simp [Lift.Λ,band]⟩
+  let l : W.Λ := ⟨7071/10000 * W.t^(W.b+1),by simp [Lift.Λ,band]⟩
   have unique (a : W.Λ) : a = l := by
     apply Subtype.ext
     exact Finset.mem_singleton.mp a.property
@@ -78,7 +78,7 @@ theorem lift : CanLift := by
     unfold Lift.w513643 Lift.w676101
     refine cost.trans ((mul_le_mul_of_nonneg_left h.2.2.2.2.1 u0).trans ?_)
     change u * ((1 + 100 / W.t) * ((j : ℕ) + 1) * u * _ * z + _) ≤ _
-    linarith only [mul_le_mul_of_nonneg_right up (pow_nonneg t0.le W.C)]
+    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (2 * 10^144 * (2 * Real.log W.J + 4)^72) by positivity)]
   · refine hB1.trans (h.2.2.2.2.2.1.trans ?_)
     have e : W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := pow_le_pow_of_le_one (by positivity)
       (inv_le_one_of_one_le₀ t1) (by decide)

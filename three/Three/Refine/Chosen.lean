@@ -16,7 +16,7 @@ open Ambient Threshold Volume Volume.Two
 
 def s : Scale :=
   ⟨⟨6,6/768,by norm_num,by norm_num⟩,e/32,by have := e_pos; positivity⟩
-def D : ℕ := 32 * 997000 * 768
+def D : ℕ := 32 * 951000 * 768
 def F : ℝ := factor 459 D
 def m : ℕ := size 459 D
 

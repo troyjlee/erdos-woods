@@ -3,7 +3,7 @@ import P.M27798
 
 /-!
 Adapted from Project 11, P.M27798, under the Apache License 2.0.
-The raw frequency is 7 t^(b+1)/10. Its variance has scale t^(2b).
+The raw frequency is 7071 t^(b+1)/10000. Its variance has scale t^(2b).
 Only one interval contributes to the approximation error.
 -/
 set_option autoImplicit false
@@ -20,7 +20,7 @@ variable {A : v746865} (d : v622112 A) {n : ℕ} {J t : ℝ} {Λ : Finset ℝ} (
 open Classical in
 def OneLift (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ) (y : A.M.F) (w757149 : Finset ℕ) : Prop :=
   A.w152852 y ∧ y.v463997 = 0 ∧ y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C / 4 ∧
+    d.D y ≤ (1 + 100 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C * (2 * 10^144 * (2 * Real.log J + 4)^72) / 4 ∧
     (w757149.card : ℝ) ≤ t⁻¹ ^ 4 * w473136 J ∧
     ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →
       v973332.w662836 (Setoid.ker E) I → v973332.w662836 (Setoid.ker L) I → w080701.w631387 I (fun ω => E ω ≠ L ω) ≤ J⁻¹ ^ 4 →
@@ -38,7 +38,7 @@ structure TightLevel (b C : ℕ) (J t : ℝ) (Λ : Finset ℝ) (ζ : ∀ P : Nat
 
 variable {d 𝒥} {C b : ℕ}
 
-def band (b : ℕ) (t : ℝ) : Finset ℝ := {7/10 * t^(b+1)}
+def band (b : ℕ) (t : ℝ) : Finset ℝ := {7071/10000 * t^(b+1)}
 
 def cap (b : ℕ) (t : ℝ) : ℝ≥0 := t.toNNReal * (w682037 b t)
 

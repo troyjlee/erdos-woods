@@ -48,6 +48,16 @@ structure Solution (K : w444176 d 2) : Prop where
   pos : K.w007501
   neg : K.w291762
 
+theorem solutionScaled (r : Residue.Scaled J t)
+    (hQ : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (upper : Q ≤ 2^960) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
+    ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
+  obtain ⟨model⟩ := G.w148654
+  obtain ⟨A⟩ := w811547 model
+  obtain ⟨d⟩ := w378748 A
+  obtain ⟨S,p⟩ := parametersScaled d (w403962.w233010.w619976.w196616 d) r (by omega) h upper
+  have hn := p.validBase (by omega) (comparison p)
+  exact ⟨A,d,Levels.frame S J t Q,⟨Levels.withSaving hn (by change 2^228 ≤ Q; exact hQ),p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
+
 theorem solutionExact {C : ℕ} (hc : 100 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (upper : Q ≤ 2^960) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     ∃ (A : v746865) (d : v622112 A) (K : w444176 d 2), Solution K ∧ K.Q = Q ∧ K.J = J := by
@@ -55,8 +65,8 @@ theorem solutionExact {C : ℕ} (hc : 100 ≤ C) (r : Residue.SizesAt C J t)
   obtain ⟨A⟩ := w811547 model
   obtain ⟨d⟩ := w378748 A
   obtain ⟨S,p⟩ := parametersAt d (w403962.w233010.w619976.w196616 d) hc r (by omega) h upper
-  have hn := p.valid hQ (comparison p)
-  exact ⟨A,d,Levels.frame S J t Q,⟨hn,p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
+  have hn := p.validBase (by omega) (comparison p)
+  exact ⟨A,d,Levels.frame S J t Q,⟨Levels.withSaving hn (by change 2^228 ≤ Q; exact hQ),p.supply (by omega),p.positive hn,p.negative hn⟩,rfl,rfl⟩
 
 theorem solutionSharp {C : ℕ} (hc : 100 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (upper : Q ≤ 2^960) (h : 512*(Q:ℝ)^34 ≤ t^3) :

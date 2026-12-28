@@ -21,8 +21,13 @@ open w439130.E.w790156.w178017
 open private w087914 from P.M28769
 open private w758436 from P.M33051
 
-theorem covariance : Covariance := by
-  intro A d n W
+/-- The centre 7071/10000 puts the variance within 1/10000 of 3/8,
+including the effect of rounding the level parameter. -/
+theorem covarianceTight {A : v746865} {d : v622112 A} {n : ℕ} (W : Lift d n) :
+    3749/10000 * ((w682037 W.b W.t : ℕ) : ℝ)^2 ≤ w927159 W.t W.Λ ∧
+    w927159 W.t W.Λ ≤ w560388.w262536 (v066965 W.t) W.Λ ∧
+    w560388.w262536 (v066965 W.t) W.Λ ≤ (1 + 3 / W.t ^ 2) * w927159 W.t W.Λ ∧
+    w560388.w262536 (v066965 W.t) W.Λ ≤ 3751/10000 * ((w682037 W.b W.t : ℕ) : ℝ)^2 := by
   have hB := W.scales
   have w426652 : (100 : ℝ) ≤ W.t := by
     have h := hB.w959163.2.1
@@ -35,8 +40,8 @@ theorem covariance : Covariance := by
     rw [inv_pow]
   have w305939 : 0 < v066965 W.t := by rw [hη]; positivity
   have w830093 : v066965 W.t * W.t ^ 2 = 1 := by rw [hη]; field_simp
-  have w625558 : (400 : ℝ) ≤ W.t ^ 2 := by nlinarith
-  have w552169 : v066965 W.t ≤ 1 / 400 := by nlinarith [mul_le_mul_of_nonneg_left w625558 w305939.le]
+  have w625558 : (10000 : ℝ) ≤ W.t ^ 2 := by nlinarith
+  have w552169 : v066965 W.t ≤ 1 / 10000 := by nlinarith [mul_le_mul_of_nonneg_left w625558 w305939.le]
   have w035484 : v066965 W.t < 1 / 4 := by linarith
   have w855689 : (100 : ℝ) ≤ W.t ^ W.b := by
     have := pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ W.t) w747348
@@ -46,7 +51,7 @@ theorem covariance : Covariance := by
   have hΛ : ∀ l ∈ W.Λ, 0 < l := fun l hl => (W.w647818.mem l hl).1
   have hX := w560388.w480668.w365669 w305939 w035484 hΛ
   have variance : w560388.w262536 (v066965 W.t) W.Λ =
-      (3 / 4 + 3 * v066965 W.t / 32) * (49 / 100) * (W.t ^ W.b) ^ 2 := by
+      (3 / 4 + 3 * v066965 W.t / 32) * (49999041 / 100000000) * (W.t ^ W.b) ^ 2 := by
     simp only [Lift.Λ,band,w560388.w262536,Finset.sum_singleton,w080701.lo,
       w080701.v579514,pow_succ W.t W.b,hη]
     field_simp
@@ -60,20 +65,25 @@ theorem covariance : Covariance := by
   set X := w560388.w262536 (v066965 W.t) W.Λ with w836095
   set η := v066965 W.t with w978582
   set lam := ((w682037 W.b W.t : ℕ) : ℝ) with w605702
-  have ηsmall : η * L ^ 2 ≤ L ^ 2 / 400 := by nlinarith [sq_nonneg L]
-  have low : 147 / 400 * L ^ 2 ≤ X := by
+  have ηsmall : η * L ^ 2 ≤ L ^ 2 / 10000 := by nlinarith [sq_nonneg L]
+  have low : 37499 / 100000 * L ^ 2 ≤ X := by
     rw [variance]
     nlinarith only [mul_nonneg w305939.le (sq_nonneg L)]
-  have high : X ≤ 3 / 8 * L ^ 2 := by
+  have high : X ≤ 3751 / 10000 * L ^ 2 := by
     rw [variance]
     nlinarith only [ηsmall,sq_nonneg L]
   have w146188 : 0 ≤ lam := by positivity
   have w249061 : lam ^ 2 ≤ (L + 1) ^ 2 := by nlinarith
-  have L1 : (L + 1) ^ 2 ≤ 10201 / 10000 * L ^ 2 := by nlinarith
+  have Lbig : 1000000 ≤ L := by
+    calc
+      _ ≤ W.t ^ 3 := by nlinarith only [pow_le_pow_left₀ (by norm_num) w426652 3]
+      _ ≤ L := pow_le_pow_right₀ (by linarith only [w426652]) (by have := hB.w376248; omega)
+  have L1 : (L + 1) ^ 2 ≤ 1000003 / 1000000 * L ^ 2 := by
+    nlinarith only [Lbig, sq_nonneg (L-1000000)]
   have K1 : 0 ≤ K := nonneg_of_mul_nonneg_right
     ((le_trans (by positivity) low).trans hX.2) (by positivity)
-  have factor : (1 + η) ^ 2 ≤ 101 / 100 := by nlinarith
-  have one : lam ^ 2 / 3 ≤ K := by
+  have factor : (1 + η) ^ 2 ≤ 1000201 / 1000000 := by nlinarith only [w552169,w305939]
+  have one : 3749/10000 * lam ^ 2 ≤ K := by
     linarith only [w249061,L1,low,hX.2,mul_le_mul_of_nonneg_right factor K1,sq_nonneg L]
   have K0 : 0 ≤ K := le_trans (by positivity) one
   have w415079 : (1 + η) ^ 2 ≤ 1 + 3 * η := by nlinarith
@@ -83,9 +93,16 @@ theorem covariance : Covariance := by
       rw [hη, div_eq_mul_inv]
     rw [e]
     exact hX.2.trans (mul_le_mul_of_nonneg_right w415079 K0)
-  have four : X ≤ 2 / 5 * lam ^ 2 := by
+  have four : X ≤ 3751 / 10000 * lam ^ 2 := by
     nlinarith only [high,pow_le_pow_left₀ w643698.le w069379 2,sq_nonneg L]
   exact ⟨one, hX.1, three, four⟩
+
+theorem covariance : Covariance := by
+  intro A d n W
+  obtain ⟨lo, mid, ratio, hi⟩ := covarianceTight W
+  refine ⟨le_trans ?_ lo, mid, ratio, hi.trans ?_⟩
+  · nlinarith only [sq_nonneg (((w682037 W.b W.t : ℕ) : ℝ))]
+  · exact mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
 
 
 /-- Only the second term of the accuracy estimate uses the larger frequency.

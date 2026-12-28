@@ -23,8 +23,10 @@ def apertures : ℝ × ℝ := (1/7,7/W)
 def s : Scale :=
   ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
 def D : ℕ := 12636000
-def F : ℝ := factor 60 D
-def m : ℕ := size 60 D
+/-- A larger comparison scale pays for all but 1/65536 of one unit of
+the additive allowance, saving a factor of two in the normalization. -/
+def F : ℝ := factor 59 D
+def m : ℕ := size 75 D
 
 theorem m_lower : 2^890 ≤ m := by decide +kernel
 theorem m_upper : m < 2^1920 := by decide +kernel
@@ -42,7 +44,7 @@ theorem N_lower : 1 ≤ (Bridge.scale:ℝ)*s.base.N := by
 
 theorem F_upper : F < 2^931 := by
   unfold F
-  exact_mod_cast (show factor 60 D < 2^931 by decide +kernel)
+  exact_mod_cast (show factor 59 D < 2^931 by decide +kernel)
 
 theorem huge (σ : ℝ) (hσ : m ≤ σ) : 1267650600228229401496703205376 ≤ σ := by
   have h100 : (2:ℝ)^100 ≤ m := by exact_mod_cast (by decide +kernel : 2^100 ≤ m)
@@ -70,10 +72,10 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
   rw [d,Nat.cast_ofNat,mul_div_cancel₀ _ (by norm_num : (4:ℝ) ≠ 0)]
   rfl
 
-theorem mass : box (2*a) (1/D)/4 ≤ surplus := by
+theorem reserved_mass : (1+1/65536)*(box (2*a) (1/D)/4) ≤ surplus := by
   unfold surplus
   rw [box_eq,box_eq]
-  have rat : (((1:ℝ)/D)^2/8)^16/4 ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16*11/500 := by
+  have rat : (1+1/65536)*((((1:ℝ)/D)^2/8)^16/4) ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16*11/500 := by
     norm_num [D,W,Simplex.boost,Simplex.allCost,Simplex.indexCost,
       Finset.sum_range_succ,Nat.choose,Nat.factorial]
   have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le

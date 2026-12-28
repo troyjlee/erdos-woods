@@ -14,21 +14,22 @@ variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {P : RingAt K} {L : ℝ}
 /-- Maximum degree on a line parallel to each of the six axes. -/
 def axisDegree : Fin 6 → ℕ := ![3,9,37,10,113,1]
 
-def parts (i : Fin 6) : ℕ := if 5 ≤ i.val then 1 else 2
+/-- Each quadratic edge receives two shares, each linear edge one. -/
+def parts (i : Fin 6) : ℕ := if i = 3 ∨ 5 ≤ i.val then 1 else 2
 
-theorem parts_sum : ∑ i, parts i = 11 := by decide +kernel
+theorem parts_sum : ∑ i, parts i = 10 := by decide +kernel
 
-def quota (i : Fin 6) : ℕ := (if 5 ≤ i.val then 997003 else 498502) * axisDegree i
-def slices : ℕ := 997003
+def quota (i : Fin 6) : ℕ := (if i = 3 ∨ 5 ≤ i.val then 864549 else 432275) * axisDegree i
+def slices : ℕ := 1729097
 def edgeAt (i : Fin 6) : ℕ := if i = 3 then slices + 1 else if 5 ≤ i.val then quota i else
-  (2*axisDegree i-1)*(498502+1)^2
-def G₀ : ℕ := 8*(2*498502*113 + 1)^2
+  (2*axisDegree i-1)*(432275+1)^2
+def G₀ : ℕ := 8*(2*432275*113 + 1)^2
 
 theorem quota_pos : ∀ i, 0 < quota i := by decide +kernel
 
 theorem enough : ∀ i, 8*(2*quota i + 1)^2 ≤ G₀ := by decide +kernel
 
-theorem thin_enough : ∀ i, 8*axisDegree i*(2*498502+1)^2 ≤ G₀ := by decide +kernel
+theorem thin_enough : ∀ i, 8*axisDegree i*(2*432275+1)^2 ≤ G₀ := by decide +kernel
 theorem axis_large : ∀ i : Fin 6, i.val < 5 → 2 ≤ axisDegree i := by decide +kernel
 theorem axis_pos : ∀ i, 0 < axisDegree i := by decide +kernel
 

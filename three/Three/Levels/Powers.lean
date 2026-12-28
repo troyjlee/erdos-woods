@@ -79,7 +79,7 @@ theorem log_exp : Real.exp (-t) ≤ J⁻¹ := by
   rw [Real.exp_neg]
   exact inv_anti₀ h.ht.Jpos ((Real.exp_log h.ht.Jpos).symm.le.trans (Real.exp_le_exp.2 h.ht.logJ))
 
-theorem rpow16 {r k : ℕ} (hr : r*16 ≤ 100*k) :
+theorem rpow16 {r k : ℕ} (hr : r*16 ≤ 99*k) :
     t^r ≤ J^((k:ℝ)/16) := by
   have ht := h.ht.pos
   apply le_of_pow_le_pow_left₀ (by decide : (16:ℕ) ≠ 0) (Real.rpow_nonneg h.ht.Jpos.le _)

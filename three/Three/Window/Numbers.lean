@@ -3,7 +3,7 @@ import Three.Threshold.Lower
 /-!
 # Constants for the refined local window
 
-The same 16-coordinate polynomial and the same 997005 reciprocal
+The 16-coordinate polynomial and the rebalanced 1729099 reciprocal
 samples work. The normalized box width is based on ε = 1/205700.
 The degree cost in the rule and the degree available to the polynomial
 differ by the recovered 24ε/25.

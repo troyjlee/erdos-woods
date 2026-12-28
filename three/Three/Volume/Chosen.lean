@@ -17,7 +17,7 @@ open Ambient Threshold Two
 
 def s : Scale :=
   ⟨⟨8,8/1024,by norm_num,by norm_num⟩,e/32,by have := e_pos; positivity⟩
-def D : ℕ := 32 * 997000 * 1024
+def D : ℕ := 32 * 951000 * 1024
 def F : ℝ := factor 809 D
 def m : ℕ := size 809 D
 

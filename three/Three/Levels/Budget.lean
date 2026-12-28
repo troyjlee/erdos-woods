@@ -43,5 +43,6 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   w128037 : S.w128037 = ⌊J ^ (1 / 4 : ℝ)⌋₊
   w710886 : S.w710886 = J ^ 3
   η : S.η = J⁻¹ ^ 2
+  tight : 3749/10000 * (S.lam : ℝ)^2 ≤ S.κ ∧ S.κ' ≤ 3751/10000 * (S.lam : ℝ)^2
 
 end ErdosWoods.Three.Levels

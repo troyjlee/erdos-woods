@@ -15,7 +15,7 @@ namespace ErdosWoods.Three.Threshold
 open Real
 variable {L r d : ℝ} {p j n : ℕ}
 
-def e : ℝ := 1/997000
+def e : ℝ := 1/951000
 def price : ℝ := 4999/1481230 - 2101/100*e
 def gamma : ℝ := 480673 * (100001/38500000) / 1481230 + 3*e
 def allowance : ℝ := 1/(2:ℝ)^228

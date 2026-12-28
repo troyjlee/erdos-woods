@@ -1,4 +1,5 @@
 import Three.Levels.Powers
+import Three.Decoupled.Frame
 
 /-!
 # Frame admissibility
@@ -26,8 +27,8 @@ open private w587685 w038936 w034372 w138563 from P.M20073
 
 include h
 
-theorem valid (hlarge : 431359146674410236714672241392314090778194310760649159697657763987456 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
-    (frame S J t Q).w919035 := by
+theorem validBase (hlarge : 1099511627776 ≤ Q) (hD : S.w199728 * 792 * 256 ≤ (S.lam:ℝ)/(Q:ℝ)^22) :
+    Decoupled.ValidBase (frame S J t Q) := by
   have w574991 := h.huge
   have w605702 := h.lam
   have w825814 := h.lam_rpow
@@ -82,8 +83,7 @@ theorem valid (hlarge : 43135914667441023671467224139231409077819431076064915969
     exact (tuck (by decide)).trans (le_self_pow₀ hw1 (by norm_num))
   refine
     { w118401 := h.hQ
-      largeQ := le_trans (by decide) hlarge
-      savingQ := hlarge
+      largeQ := hlarge
       short := le_rfl
       w054410 := by decide
       w804391 := le_trans (by decide) h.hQ
@@ -101,8 +101,7 @@ theorem valid (hlarge : 43135914667441023671467224139231409077819431076064915969
       w911584 := ?_
       w599225 := ?_
       nodes := ?_ }
-  · obtain ⟨w456038, w475049, -, w824431⟩ := h.num.w001460
-    exact ⟨w456038, w475049, w824431⟩
+  · exact ⟨h.num.tight.1, h.num.w001460.2.1, h.num.tight.2⟩
   ·
     change (expanded S J t).w675907 ≤ 1 / (Q : ℝ) ^ 60 ∧ S.η ≤ 1 / (Q : ℝ) ^ 60
     refine ⟨?_, ?_⟩
@@ -234,7 +233,7 @@ theorem valid (hlarge : 43135914667441023671467224139231409077819431076064915969
       calc (t ^ 2 + 11 * t) * (Q : ℝ) ^ 60 ≤ t ^ 3 * t ^ 6 := by
             gcongr; exact h.q60
         _ = t ^ 9 := by ring
-        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 100)).trans h.ht.height
+        _ ≤ J := (pow_le_pow_right₀ w038255 (by decide : 9 ≤ 99)).trans h.ht.height
     · have h2t : 2 * t ^ 2 ≤ J / (Q : ℝ) ^ 12 := by
         rw [le_div_iff₀ (by positivity)]
         have h12 : 2 * (Q : ℝ) ^ 12 ≤ t^2 := by
@@ -284,5 +283,12 @@ theorem valid (hlarge : 43135914667441023671467224139231409077819431076064915969
         _ = (w ^ 16) ^ 2 := by ring
 
 end Parameters
+
+/-- Recover the original admissibility statement at the coarser cutoff. -/
+theorem withSaving {K : w444176 d 2} (h : Decoupled.ValidBase K)
+    (big : 2^228 ≤ K.Q) : K.w919035 :=
+  ⟨h.w118401, h.largeQ, big, h.short, h.w054410, h.w804391, h.w144903, h.w212723,
+    h.cov_coarse, h.w598881, h.trace, h.w194281, h.low, h.w456622, h.w654594,
+    h.w987722, h.w169921, h.w911584, h.w599225, h.nodes⟩
 
 end ErdosWoods.Three.Levels

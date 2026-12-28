@@ -48,16 +48,16 @@ private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) 
     _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
     _ = _ := by ring
 
-private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 17 ≤ t^18) (w568345 : 10 ^ 6 ≤ l)
-    (w446294 : l^2 * t^18 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 15) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
+private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 16 ≤ t^17) (w568345 : 10 ^ 6 ≤ l)
+    (w446294 : l^2 * t^17 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 14) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
     2 * H * (k * R₀) ≤ J ^ 11 := by
   have w702372 : 0 ≤ l := by linarith
   calc
-    _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 15) * (3 * l * t ^ 2)) :=
+    _ ≤ 2 * (9 * J ^ 10) * ((2 * l * t ^ 14) * (3 * l * t ^ 2)) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hH (by norm_num))
         (mul_le_mul hk hR w669257 (w450000.trans hk)) (mul_nonneg w450000 w669257) (by positivity)
-    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 17)) := by ring
-    _ ≤ J ^ 10 * (l ^ 2 * t^18) := by gcongr
+    _ = J ^ 10 * (l ^ 2 * (108 * t ^ 16)) := by ring
+    _ ≤ J ^ 10 * (l ^ 2 * t^17) := by gcongr
     _ ≤ J ^ 10 * J := by gcongr
     _ = J ^ 11 := by ring
 
@@ -133,7 +133,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
     (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * order s)).le.trans (by linarith only [hmul])
   have hku : (k : ℝ) ≤ 2 * s.lam * mesh s :=
     hko.trans (mul_le_mul_of_nonneg_left hs.order_le (by positivity))
-  have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 15 :=
+  have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 14 :=
     hko.trans (mul_le_mul_of_nonneg_left (hs.order_small.trans (one_le_pow₀ hs.one)) (by positivity))
   have hkj : (k : ℝ) ≤ s.J := hku.trans (by
     refine le_trans (mul_le_mul_of_nonneg_left hs.mesh_bound (by positivity)) ?_
@@ -178,7 +178,7 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   have ht := hs.pos
   have hR0' : (R₀ : ℝ) ≤ 3 * s.lam * v594492 s ^ 2 :=
     w870891.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs.pulse_pos.le hs.pulse_le _) (by positivity))
-  have h108 : 108 * v594492 s^17 ≤ v594492 s^18 := by
+  have h108 : 108 * v594492 s^16 ≤ v594492 s^17 := by
     refine (mul_le_mul_of_nonneg_right (by linarith only [hs.big] : 108 ≤ v594492 s) (pow_nonneg ht.le _)).trans ?_
     rw [←pow_succ']
   have hX := w216896 h108 w568345 hs.parent hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
@@ -193,9 +193,9 @@ theorem Window.improve [v080436] {s : Sc} (hs : Window s)
   set y := (k : ℝ≥0)⁻¹ • Z.v892529 (v385319 (0, 1)) with hy
   have w181890 : 16 * (Z.w492462 : ℝ) ≤ s.lam ^ 3 := by
     rw [w480155]
-    calc 16 * ((k:ℝ) * R₀) ≤ 16 * ((2 * s.lam * v594492 s ^ 15) * (3 * s.lam * v594492 s ^ 2)) :=
+    calc 16 * ((k:ℝ) * R₀) ≤ 16 * ((2 * s.lam * v594492 s ^ 14) * (3 * s.lam * v594492 s ^ 2)) :=
           mul_le_mul_of_nonneg_left (mul_le_mul hkMesh hR0' (Nat.cast_nonneg _) (by positivity)) (by norm_num)
-      _ = (96 * v594492 s ^ 17) * s.lam ^ 2 := by ring
+      _ = (96 * v594492 s ^ 16) * s.lam ^ 2 := by ring
       _ ≤ s.lam * s.lam ^ 2 := mul_le_mul_of_nonneg_right
         (hs.absorb (by linarith only [hs.big]) (by decide)) (sq_nonneg _)
       _ = s.lam ^ 3 := by ring

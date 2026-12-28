@@ -26,7 +26,7 @@ theorem gridSonata (r : Residue.Sonata J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:�
     calc
       _ ≤ t*t^2 := mul_le_mul_of_nonneg_right (le_trans (by norm_num) r.huge) (sq_nonneg _)
       _ = t^3 := by ring
-      _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 100)).trans r.height
+      _ ≤ J := (pow_le_pow_right₀ r.one (by decide : 3 ≤ 99)).trans r.height
   have h12 : 100 ≤ (Q:ℝ)^12 := q.trans (le_self_pow₀ one (by decide))
   have h11 : 100 ≤ (Q:ℝ)^11 := q.trans (le_self_pow₀ one (by decide))
   have a := div_le_div_of_nonneg_left j.le (by norm_num) h12
@@ -175,15 +175,23 @@ theorem grid (r : Residue.Sizes J t) (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 
       100*(2:ℝ)*(w799146 J t Q).card ≤ t^3 :=
   gridBrief (r.toAt.lower (by decide)) hQ h
 
+theorem parametersScaled (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Scaled J t)
+    (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
+    Q ≤ 2^960 → ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
+  intro upper
+  have hs := r.base
+  obtain ⟨bounds,count⟩ := gridSonata hs hQ h
+  obtain ⟨S,num,sizes,_⟩ := Levels.levelsSonata hc r (Residue.sonata d hc hs) _ bounds count
+  exact ⟨S,num,sizes,hs,hQ,upper,h⟩
+
 theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
     (hC : 100 ≤ C) (r : Residue.SizesAt C J t)
     (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :
     Q ≤ 2^960 → ∃ S : w361980 d 2, Levels.Parameters S J t Q := by
-  intro upper
-  have hs := r.lower hC
-  obtain ⟨bounds,count⟩ := gridSonata hs hQ h
-  obtain ⟨S,num,sizes,_⟩ := Levels.levelsSonata hc hs (Residue.sonata d hc hs) _ bounds count
-  exact ⟨S,num,sizes,hs,hQ,upper,h⟩
+  apply parametersScaled d hc _ hQ h
+  refine ⟨r.lower (by omega), ?_⟩
+  exact (mul_le_mul_of_nonneg_left r.window (pow_nonneg r.pos.le 99)).trans
+    (by rw [←pow_succ];exact (pow_le_pow_right₀ r.one hC).trans r.height)
 
 theorem parameters (d : v622112 A) (hc : d.w339979 2000) (r : Residue.Sizes J t)
     (hQ : 100 ≤ Q) (h : 258474853*(Q:ℝ)^33 ≤ t^3) :

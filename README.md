@@ -37,7 +37,7 @@ offset $i=0,1,2$. This includes a pair of different starts with identical
 prime sets. For $N=y+1$, the larger middle term, the Lean proofs give
 
 $$
-2^{56}<y \qquad\text{and}\qquad \ln N<2^{252{,}329}.
+2^{56}<y \qquad\text{and}\qquad \ln N<2^{223{,}570}.
 $$
 
 The [lower bound](lower/README.md) uses a finite search certified in Lean.
@@ -48,13 +48,14 @@ The [original cutoff](three/Three/Cutoff/Main.lean) and the
 
 [Interval.lean](Interval.lean) combines the estimates. It also proves that
 three terms suffice exactly when there is no match with
-$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{252{,}330}}$. This finite range is
+$0<x<y$, $2^{56}<y$ and $y+1<2^{2^{223{,}571}}$. This finite range is
 far too large for direct search.
 
-This branch uses a [single angular interval](three/Three/Levels/Joint.lean)
-and a [Sylvester determinant](three/Three/Bridge/SylvesterEstimate.lean).
-The independent argument using [two scales](https://github.com/troyjlee/erdos-woods/tree/073284a02eaf554c34bcde589c6c72d1895c120d/three/Three/Decoupled)
-is preserved on the main branch.
+This bound combines a [single angular interval](three/Three/Levels/Joint.lean)
+and a [Sylvester determinant](three/Three/Bridge/SylvesterEstimate.lean)
+with the [two-scale comparison](three/Three/Decoupled/Criterion.lean).
+The [proof guide](three/README.md#how-the-exponent-decreases) explains how
+the numerical estimates give the new exponent.
 
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and

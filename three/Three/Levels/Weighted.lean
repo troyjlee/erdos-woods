@@ -168,7 +168,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
     have hRJ : ((expanded S J t).w128037 : ℝ) ≤ J := by
       apply le_of_pow_le_pow_left₀ two_ne_zero w632629.le
       exact w037866.trans ((mul_le_mul_of_nonneg_left
-        ((w064040 (by decide : 12 ≤ 100)).trans ht.height) w632629.le).trans_eq (sq J).symm)
+        ((w064040 (by decide : 12 ≤ 99)).trans ht.height) w632629.le).trans_eq (sq J).symm)
     rw [hN.η,inv_pow,←div_eq_mul_inv,div_le_iff₀ (by positivity)]
     linarith only [hRJ,le_self_pow₀ hJ1 two_ne_zero,hJ1]
   obtain ⟨w914423, w216166⟩ := w547209 (J := J) (by linarith)
@@ -203,7 +203,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
   have hbound' : w340560 (expanded S J t) z a ≤ J ^ 3 / 2 := by
     have w836084 : L ≤ 2 * t ^ 40 := by linarith [one_le_pow₀ (n := 40) w038255]
     have w531709 : (t ^ 40) ^ 2 * t ^ 7 ≤ J := by
-      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 40*2 + 7 ≤ 100)).trans ht.height
+      rw [← pow_mul, ← pow_add]; exact (w064040 (by decide : 40*2 + 7 ≤ 99)).trans ht.height
     exact hbound.trans (row_height w579674 ha (by positivity) ((div_le_one (by linarith)).2 hsq) hM
       (by positivity) w836084 w531709 w022844)
   have htr : 0 ≤ (expanded S J t).w675907 := Real.sqrt_nonneg _

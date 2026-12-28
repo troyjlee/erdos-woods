@@ -73,7 +73,7 @@ theorem reciprocal [IsAlgClosed K] (k : Row) (hp : G₀ < p)
   obtain ⟨b,hb,hv,hx,hj⟩ := samples K hp' (weight k) hs
   have ep := e_pos
   have h2 := (Grouped.ranges k).2.1.1
-  refine Curve.interpolate (L:=(1+3*e)*L) (θ:=2*e*L)
+  refine Curve.interpolate (L:=(1+3*e)*L) (θ:=11*e*L/10)
     (lift p K f) (values (red K) (weight k) u) (by positivity) (by positivity) ?_
     deg (fun i _ => degree_values _ _ _ _) _ hx hj
     (fun j => lift p K (identify (graph (weight k)) (reps (b j))))

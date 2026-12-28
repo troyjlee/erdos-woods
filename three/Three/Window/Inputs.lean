@@ -45,14 +45,27 @@ theorem inputs : Inputs s F m := by
   have hn : 16*Bridge.scale+1 ≤ m := by decide +kernel
   have h : (16:ℝ)*Bridge.scale ≤ (m:ℝ) := by
     exact_mod_cast (show 16*Bridge.scale ≤ m by omega)
-  have vol : 2 ≤ F*surplus :=
-    le_trans (factor_pays gaussian_cost (by decide +kernel : 0 < D) rfl)
-      (mul_le_mul_of_nonneg_left mass (Nat.cast_nonneg _))
+  have vol : 1 + 1/65536 ≤ F*surplus := by
+    have half : (factor 60 D:ℝ) = 2*F := by
+      unfold F
+      exact_mod_cast (show factor 60 D = 2*factor 59 D by decide +kernel)
+    have v := factor_pays gaussian_cost (by decide +kernel : 0 < D) rfl
+    rw [half] at v
+    have hf : 0 ≤ F := Nat.cast_nonneg _
+    linarith only [v,mul_le_mul_of_nonneg_left reserved_mass hf]
+  have price : F*(Bridge.scale+1)*5*Fintype.card (G.w036615 depth) ≤ (1/65536)*(m:ℝ) := by
+    have hF : (factor 75 D:ℝ) = 65536*F := by
+      unfold F
+      exact_mod_cast (show factor 75 D = 65536*factor 59 D by decide +kernel)
+    have hb := Volume.price 75 D
+    rw [hF] at hb
+    unfold m
+    linarith only [hb]
   refine ⟨Nat.cast_nonneg _,by omega,?_,?_⟩
   · rw [width,e]
     linarith only [h,Nat.cast_nonneg (α:=ℝ) Bridge.scale]
-  refine calibrate ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _) vol ?_
-    (Volume.price 60 D) good
+  refine calibrateWith (δ:=1/65536) (by norm_num) (by norm_num) ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _) vol ?_
+    price good
   exact_mod_cast (by decide +kernel : 5 ≤ m)
 
 #print axioms inputs

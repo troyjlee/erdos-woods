@@ -49,7 +49,7 @@ theorem sqrt_error :
     _ ≤ t ^ 30 * t ^ 6 := mul_le_mul_of_nonneg_left h.seven (by positivity)
     _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 30+6 ≤ 40)).trans h.lam
 
-theorem positive (hN : (frame S J t Q).w919035) :
+theorem positive (hN : Decoupled.ValidBase (frame S J t Q)) :
     (frame S J t Q).w007501 := by
   obtain ⟨-, -, w273730, -, w674138, -, -, w878374, -⟩ := w466854.w855664
   obtain ⟨-, -, -, -, -, -, -, -, -, -, w546358, -, -, -, -, -, -, -, -, -, -, -, -, -, -, w946861,

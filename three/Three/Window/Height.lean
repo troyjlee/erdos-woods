@@ -1,4 +1,5 @@
 import Three.Window.Criterion
+import Three.Decoupled.Criterion
 
 /-! # The height cutoff after the rounding refund -/
 
@@ -17,8 +18,8 @@ open Arithmetic (Bounded)
 namespace Application
 open Broad
 
-def z : ℕ := 1265760 * 2^94
-def R : ℕ := 1602148377600 * 2^188
+def z : ℕ := 1074505 * 2^94
+def R : ℕ := 1154560995025 * 2^188
 
 theorem eq : R = z^2 := by decide +kernel
 
@@ -32,12 +33,15 @@ theorem bounded : Bounded adjusted s.base scale := by
 theorem geometry : Geometry s F m R := by
   refine ⟨inputs,bounded,δ_upper,N_upper,by decide +kernel,by decide +kernel,?_⟩
   rw [eq]
-  exact pays (W:=7) (V:=Volume.factor 60 D) (by decide)
+  exact pays (W:=7) (V:=Volume.factor 59 D) (by decide)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
-theorem estimate : Threshold.Estimate ((2:ℝ)^252329) := by
-  exact height (r:=1602148377600) (l:=188) (C:=100) (H:=252329) (j:=136587) geometry below
+theorem single_scale : Threshold.Estimate ((2:ℝ)^251810) := by
+  exact height (r:=1154560995025) (l:=188) (C:=100) (H:=251810) (j:=135030) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
+
+theorem estimate : Threshold.Estimate ((2:ℝ)^223570) :=
+  ErdosWoods.Three.Decoupled.estimate_dec
 
 #print axioms estimate
 end Application

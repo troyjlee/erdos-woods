@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic factor is at most t².
-Together with kρ₀ ≤ t^49 this gives a tail of at most t^100.
+Together with kρ₀ ≤ t^49 this gives a tail of at most t^99.
 -/
 
 set_option autoImplicit false
@@ -39,10 +39,10 @@ theorem tail :
     rw [Nat.cast_mul, show 49 = 6 + 43 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
-  have hl : Real.log (2 * K.k * X) ≤ 56*t := by
+  have hl : Real.log (2 * K.k * X) ≤ 56*Real.log t := by
     rcases eq_or_ne (2 * (K.k:ℝ) * X) 0 with e|e
     · rw [e,Real.log_zero]
-      positivity
+      exact mul_nonneg (by norm_num) (Real.log_nonneg h1)
     have he : 0 < 2 * (K.k:ℝ) * X := lt_of_le_of_ne (by positivity) e.symm
     have cmp : 2 * (K.k:ℝ) * X ≤ t^56 := calc
       _ ≤ t * t^6 * t^49 := by gcongr
@@ -50,16 +50,24 @@ theorem tail :
     refine (Real.log_le_log he cmp).trans ?_
     rw [Real.log_pow]
     push_cast
-    exact mul_le_mul_of_nonneg_left (Real.log_le_self ht.le) (by norm_num)
+    exact le_rfl
+  have hlog : 10416 * Real.log t ≤ t := by
+    have ht' := Real.log_le_sub_one_of_pos (show 0 < t/21000 by positivity)
+    rw [Real.log_div ht.ne' (by norm_num)] at ht'
+    have h' := Real.log_le_log (by norm_num : (0:ℝ) < 21000) (by norm_num : (21000:ℝ) ≤ 2^15)
+    rw [Real.log_pow] at h'
+    push_cast at h'
+    linarith only [ht', h', Real.log_le_sub_one_of_pos (show (0:ℝ)<2 by norm_num), h.ht.large]
+  have hl0 := Real.log_nonneg h1
   calc
-    _ ≤ 186 * (X:ℝ)^2 * (56*t) := mul_le_mul_of_nonneg_left hl (by positivity)
-    _ ≤ 186 * (t^49)^2 * (56*t) := by gcongr
-    _ = 10416 * t^99 := by ring
-    _ ≤ t * t^99 := mul_le_mul_of_nonneg_right (le_trans (by norm_num) h.ht.huge) (by positivity)
-    _ = t^100 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 100 ≤ 100)).trans h.ht.height
+    _ ≤ 186 * (X:ℝ)^2 * (56*Real.log t) := mul_le_mul_of_nonneg_left hl (by positivity)
+    _ ≤ 186 * (t^49)^2 * (56*Real.log t) := by gcongr
+    _ = (10416 * Real.log t) * t^98 := by ring
+    _ ≤ t * t^98 := mul_le_mul_of_nonneg_right hlog (by positivity)
+    _ = t^99 := by ring
+    _ ≤ J := h.ht.height
 
-theorem negative (hN : (frame S J t Q).w919035) :
+theorem negative (hN : Decoupled.ValidBase (frame S J t Q)) :
     (frame S J t Q).w291762 := by
   obtain ⟨-, -, w273730, w479898, w674138, -⟩ := w466854.w855664
   obtain ⟨-, -, -, -, -, -, -, -, -, -, w546358, -, -, -, -, -, -, -, -, -, -, -, -, -, -, w946861,

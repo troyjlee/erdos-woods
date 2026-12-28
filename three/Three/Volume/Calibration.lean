@@ -49,11 +49,13 @@ structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) : Pro
     v411299 p dep (w646443 p) π E → w128386 Y.tow207321 P (1/(4*σ)) E →
       Tests p dep e σ v P Y
 
-theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
+/-- At a larger comparison scale a smaller part of the Gaussian budget
+is sufficient to absorb the additive error from the lower test. -/
+theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
     (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/300) (hF0 : 0≤F)
-    (volume : 2 ≤ F*v) (hm : (5:ℝ) ≤ m)
-    (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ (m:ℝ))
+    (volume : 1 + δ ≤ F*v) (hm : (5:ℝ) ≤ m)
+    (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ δ * (m:ℝ))
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
     StrictLaw dep n s e k F m := by
   have cells : w714895 := w662427
@@ -63,7 +65,9 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
   intro p _ _ W ζ σ X V y ex uniform hσ hp
   obtain ⟨P,hP⟩ := good σ hσ
   let b := (Fintype.card (v973332 dep):ℝ)
-  have hσ' : F*(k+1)*5*b ≤ σ := price.trans hσ
+  have paid : F*(k+1)*5*b ≤ δ * σ := price.trans (mul_le_mul_of_nonneg_left hσ hd)
+  have hσ' : F*(k+1)*5*b ≤ σ :=
+    paid.trans (mul_le_of_le_one_left ((Nat.cast_nonneg _).trans hσ) hd')
   have large := hm.trans hσ
   have positive : 0<σ := by linarith
   have parts : Nonempty (G.w036615 dep) := ⟨⟨(ne.some,0),(depth ne.some).1⟩⟩
@@ -142,11 +146,11 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
       have hw : (w756867 K' : ℝ) ≤ k := by
         rw [hK', w935253, w935253]
         exact_mod_cast hwK
-      have discard : F * ((w756867 K' + 1) * (5 * b / σ)) ≤ 1 := by
-        rw [← mul_div_assoc, mul_div_assoc', div_le_one positive]
+      have discard : F * ((w756867 K' + 1) * (5 * b / σ)) ≤ δ := by
+        rw [← mul_div_assoc, mul_div_assoc', div_le_iff₀ positive]
         have h1 := mul_le_mul_of_nonneg_right
           (add_le_add_left hw 1) (show 0 ≤ 5*b by positivity)
-        linarith only [mul_le_mul_of_nonneg_left h1 hF0,hσ']
+        linarith only [mul_le_mul_of_nonneg_left h1 hF0,paid]
       calc (1 : ℝ) ≤ F * v - F * ((w756867 K' + 1) * (5 * b / σ)) := by linarith
         _ = F * (v - (w756867 K' + 1) * (5 * b / σ)) := by ring
         _ ≤ F * w919496.rel _ _ := mul_le_mul_of_nonneg_left key hF0
@@ -165,5 +169,15 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
       rw [← hPN] at hFH
       rw [show G' = Q * H + (G' - Q * H) by ring]
       exact Submodule.add_mem_sup hFH ⟨hGH, Submodule.sub_mem _ hG' (w344028 _ _ _ hFH)⟩
+
+theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
+    (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
+    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/300) (hF0 : 0≤F)
+    (volume : 2 ≤ F*v) (hm : (5:ℝ) ≤ m)
+    (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ (m:ℝ))
+    (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
+    StrictLaw dep n s e k F m := by
+  exact calibrateWith (δ := 1) zero_le_one le_rfl ne depth hk he0 small hF0
+    (by norm_num; exact volume) hm (by simpa using price) good
 
 end ErdosWoods.Three.Volume
