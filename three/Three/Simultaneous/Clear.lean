@@ -62,16 +62,16 @@ theorem remove (hs : E.deg.le 6 s) (ht : E.deg.le p T)
   exact few hs ht hf good (by omega) u
 
 /-- The clearing identity removes six ordinary powers per step. We
-round the gap 827623 up to 6·137938 by inserting five more powers. -/
+round the gap 165477794 up to 6·27579633 by inserting four more powers. -/
 theorem remove_fixed (hs : E.deg.le 1 s) (ht : E.deg.le p T)
-    (hf : E.deg.le (480673*p) F)
-    (budget : Pieces E (1308296*p) (4999*p) (s^(827623*p)*F))
+    (hf : E.deg.le (96126358*p) F)
+    (budget : Pieces E (261604152*p) (999999*p) (s^(165477794*p)*F))
     (good : Pieces E (7*p) p B) (identity : (s^6)^p*T + B = 1) :
-    Pieces E (1481225*p) (4999*p) F := by
-  refine remove (b:=480673) (j:=137938) (g:=4999) (E.deg.mono (E.deg.pow hs 6) (by omega))
+    Pieces E (296183775*p) (999999*p) F := by
+  refine remove (b:=96126358) (j:=27579633) (g:=999999) (E.deg.mono (E.deg.pow hs 6) (by omega))
     ht hf ?_ good identity
-  rw [←pow_mul, ←Nat.mul_assoc, show 6*137938=5+827623 by decide,Nat.add_mul 5 827623,pow_add,mul_assoc (s^(5*p))]
-  exact ((small (E:=E) (E.deg.pow hs (5*p))).mul budget).mono (by omega) (by omega)
+  rw [←pow_mul, ←Nat.mul_assoc, show 6*27579633=4+165477794 by decide,Nat.add_mul 4 165477794,pow_add,mul_assoc (s^(4*p))]
+  exact ((small (E:=E) (E.deg.pow hs (4*p))).mul budget).mono (by omega) (by omega)
 
 end Pieces
 #print axioms Pieces.remove_fixed

@@ -1,3 +1,4 @@
+import Three.Decoupled.Geometric
 import Three.Decoupled.Supply
 import Three.WeightsLift.Bounds
 import Three.Charts.Split
@@ -25,11 +26,11 @@ open w439130.G (w036615 w536022)
 open w403962 w403962.w816080
 open w357961.w560388 (w689164)
 
-def normRateDec (Q k_sym : ℕ) : ℝ :=
-  21 * (k_sym : ℝ) * ((Q : ℝ) ^ 5 * Real.sqrt Q)
+def normRateDec (Q _k_sym : ℕ) : ℝ :=
+  21 * ((Q : ℝ) ^ 5 * Real.sqrt Q)
 
-def normRateFine (Q k_sym_fine : ℕ) : ℝ :=
-  141 / 10 * (k_sym_fine : ℝ) * ((Q : ℝ) ^ 5 * Real.sqrt Q)
+def normRateFine (Q _k_sym_fine : ℕ) : ℝ :=
+  113 / 10 * ((Q : ℝ) ^ 5 * Real.sqrt Q)
 
 section Definitions
 variable {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -62,7 +63,7 @@ structure PrimeLiftDec (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0
   w299417 : ∀ z, w989505 K q w734448 z →
     w587580 (w982874 (move z) frame) (G.v099498 dep z frame) K.π
   dist_o : Real.log (q : ℕ) * dist Λ v887503.o ≤
-    1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J
+    1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J
   top_dec : ∀ (y : A.M.F) (e : ℝ), K.w410513 y → 0 ≤ e →
     v288354.w836350 K.level frame y e (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ) →
     -w620020.w680012 d q Λ y ≤
@@ -78,7 +79,7 @@ structure PrimeLiftDec (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0
   top_dec_fine : ∀ (y : A.M.F) (e : ℝ), K.w410513 y → 0 ≤ e →
     v288354.w836350 K.level frame y e (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ) →
     -w620020.w680012 d q Λ y ≤
-      (1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J /
+      (1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J /
           (2 : ℝ) ^ k_sym_fine +
         33 / 10 * K.w717789 11 * K.J) * w225675 y.w219048 +
         normRateFine K.Q k_sym_fine * K.w014017 * K.J * e +
@@ -86,7 +87,7 @@ structure PrimeLiftDec (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0
   lower_dec : ∀ (N : ℕ) (s t : w036615 dep → ℝ≥0) (y : A.M.F), 0 < N →
     (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
     K.w876224 frame ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10) →
-    N * (K.w557612 w683768 (G.wt dep s t) - 2 * K.w717789 11 * K.w014017 * K.J) ≤
+    N * (K.w557612 w683768 (G.wt dep s t) - 2 / 100 * K.w717789 11 * K.w014017 * K.J) ≤
       Real.log (q : ℕ) * (A.pl q).b y Λ
   small : w634958 K q w734448 Λ frame
 
@@ -385,32 +386,43 @@ private lemma sum_ite_range_eq {M r : ℕ} (hr : r ≤ M) (f : ℕ → ℝ) :
     · rw [Finset.sum_range_succ, ite_eq_right_iff.2 (fun h => by omega), add_zero,
         ih (Nat.le_of_lt_succ hlt)]
 
+/-- Squared norm of a unit spike in the two-step covariance matrix. -/
+def spikeCost (β : w036615 dep) : ℝ :=
+  if G.w036615.v879376 β = 1 then 2 else 1
+
 theorem short_norm_tau (h : ValidBase K) (hs : w554842 K dep τ)
     (h16 : Fintype.card (w036615 dep) ≤ 16)
-    (hτ_cub : ∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 309 / 25) :
+    (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5) :
     K.w861225 * w982958.w530450 K.level (w507064 K dep τ) 0 ≤
-      44 / 25 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J := by
+      7 / 5 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J := by
   have hc : (Fintype.card (w036615 dep) : ℝ) ≤ 16 := by exact_mod_cast h16
   have hgd : w982958.w530450 K.level (w507064 K dep τ) 0 ≤
-      44 / 25 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017 := by
-    refine w403157 K.level _ _
-      (Sum.elim (fun x : w480783 K dep =>
-        if (x.2 : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 x.1) then ((x.2 : ℕ) : ℝ) + 3 else 0)
-        fun _ => 0) ?_
-      (by have := h.w355061; positivity) ?_
-    · rintro (⟨β, i⟩ | x)
-      · by_cases hi : (i : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 β)
-        · calc ∑ j, |(w507064 K dep τ (.inl (β, i), j) : ℝ) - (0 : ℝ≥0)|
-              ≤ ∑ j : Fin 2, (w646265 (G.w036615.v879376 β) ((i : ℕ) + 1) j : ℝ) := by
-                gcongr with j
-                rw [NNReal.coe_zero, sub_zero, NNReal.abs_eq]
-                simp only [w507064, w575901, hi, ↓reduceIte]
-                exact le_rfl
-            _ ≤ (((i : ℕ) + 1 : ℕ) : ℝ) + (2 : ℕ) := w310542 _ _
-            _ ≤ _ := by simp only [Sum.elim_inl, hi, ↓reduceIte]; push_cast; linarith
-        · have hi' : ¬ ((i : ℕ) < w183528 K τ (G.w036615.v153197 β)) := by omega
-          simp [w507064, w575901, hi, hi']
-      · simp [w507064]
+      7 / 5 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017 := by
+    rw [w982958.w530450, gram_two]
+    refine Real.sqrt_le_iff.2 ⟨by have := h.w355061; positivity, ?_⟩
+    let f := fun x => (w507064 K dep τ x : ℝ) - ((0 : w028244 K dep × Fin 2 → ℝ≥0) x : ℝ)
+    let g := fun x : w480783 K dep =>
+      if (x.2 : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 x.1) then ((x.2 : ℕ) : ℝ) + 3 else 0
+    have hc1 (β : w036615 dep) : 0 ≤ spikeCost β := by unfold spikeCost; split_ifs <;> norm_num
+    have hc2 (β : w036615 dep) : spikeCost β ≤ 2 := by unfold spikeCost; split_ifs <;> norm_num
+    have htwo : (∑ α, ((f (α, 0) + f (α, 1)) ^ 2 + f (α, 1) ^ 2)) ≤
+        ∑ β : w036615 dep, spikeCost β * ∑ i, g (β,i) ^ 2 := by
+      rw [Fintype.sum_sum_type]
+      simp only [f, w507064, Pi.zero_apply, NNReal.coe_zero, sub_zero, add_zero, zero_pow,
+        ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, Finset.sum_const_zero]
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_le_sum fun β _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_le_sum fun i _ => ?_
+      have hj := G.w838611 (fun l => (hs.w036579 l).2) β
+      have hi : 0 ≤ ((i : ℕ) : ℝ) := Nat.cast_nonneg _
+      by_cases hmem : (i : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 β)
+      · have hi' : (i : ℕ) < w183528 K τ (G.w036615.v153197 β) := hmem
+        interval_cases h' : G.w036615.v879376 β <;>
+          norm_num [spikeCost, w575901, w646265, g, h', hmem, hi'] <;> nlinarith
+      · have hi' : ¬ (i : ℕ) < w183528 K τ (G.w036615.v153197 β) := hmem
+        simp [w575901, g, hmem, hi']
+    refine (mul_le_mul_of_nonneg_left htwo K.level.w963999).trans ?_
     · set U : ℝ := (K.Q : ℝ) ^ 11
       have hU : 1000000 ≤ U :=
         (by norm_num : (1000000 : ℝ) ≤ 100 ^ 3).trans
@@ -419,15 +431,10 @@ theorem short_norm_tau (h : ValidBase K) (hs : w554842 K dep τ)
       have hU2 : 1000000 * U ≤ U ^ 2 := by nlinarith
       have hU3' : 1000000 * U ^ 2 ≤ U ^ 3 := by
         rw [pow_succ' U 2]; exact mul_le_mul_of_nonneg_right hU (sq_nonneg U)
-      have hsum : ∑ α : w028244 K dep,
-          (Sum.elim (fun x : w480783 K dep =>
-            if (x.2 : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 x.1) then ((x.2 : ℕ) : ℝ) + 3 else 0)
-            (fun _ : w536022 dep => (0 : ℝ)) α) ^ 2 =
-          ∑ β : w036615 dep,
+      have hsum (β : w036615 dep) :
+          ∑ i, g (β,i) ^ 2 =
             ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2 := by
-        simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, zero_pow two_ne_zero,
-          Finset.sum_const_zero, add_zero, Fintype.sum_prod_type]
-        refine Finset.sum_congr rfl fun β _ => ?_
+        dsimp only [g]
         have hsq_ite : ∀ i : Fin (K.Q ^ 11 + 1),
             (if (i : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 β) then ((i : ℝ) + 3) else 0) ^ 2 =
             (if (i : ℕ) + 1 ≤ w183528 K τ (G.w036615.v153197 β) then ((i : ℝ) + 3) ^ 2 else 0) := by
@@ -437,7 +444,7 @@ theorem short_norm_tau (h : ValidBase K) (hs : w554842 K dep τ)
           (fun k : ℕ => if k + 1 ≤ w183528 K τ (G.w036615.v153197 β) then ((k : ℝ) + 3) ^ 2 else 0)
           (K.Q ^ 11 + 1)]
         exact sum_ite_range_eq (w614258 hs (G.w036615.v153197 β)).2.1 _
-      rw [hsum]
+      simp_rw [hsum]
       have hper (β : w036615 dep) :
           ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2 ≤
             (τ (G.w036615.v153197 β) : ℝ) ^ 3 * (U ^ 3 / 3) + 6 / 1000000 * U ^ 3 := by
@@ -464,42 +471,49 @@ theorem short_norm_tau (h : ValidBase K) (hs : w554842 K dep τ)
         rw [hexp, htb3]
         linarith
       have htot : ∑ β : w036615 dep,
-          ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2 ≤
-          4121 / 1000 * U ^ 3 := by
+          spikeCost β * ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2 ≤
+          5201 / 1000 * U ^ 3 := by
         calc ∑ β : w036615 dep,
-              ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2
+              spikeCost β * ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2
             ≤ ∑ β : w036615 dep,
-                ((τ (G.w036615.v153197 β) : ℝ) ^ 3 * (U ^ 3 / 3) + 6 / 1000000 * U ^ 3) :=
-              Finset.sum_le_sum fun β _ => hper β
-          _ = (∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3) * (U ^ 3 / 3) +
-                Fintype.card (w036615 dep) * (6 / 1000000 * U ^ 3) := by
+                (spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 * (U ^ 3 / 3) +
+                12 / 1000000 * U ^ 3) := by
+              refine Finset.sum_le_sum fun β _ => ?_
+              refine (mul_le_mul_of_nonneg_left (hper β) (hc1 β)).trans ?_
+              linarith only [mul_le_mul_of_nonneg_right (hc2 β) (by positivity : (0 : ℝ) ≤ U ^ 3)]
+          _ = (∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3) * (U ^ 3 / 3) +
+                Fintype.card (w036615 dep) * (12 / 1000000 * U ^ 3) := by
               rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ,
                 nsmul_eq_mul]
-          _ ≤ (309 / 25) * (U ^ 3 / 3) + 16 * (6 / 1000000 * U ^ 3) :=
+          _ ≤ (78 / 5) * (U ^ 3 / 3) + 16 * (12 / 1000000 * U ^ 3) :=
               add_le_add (mul_le_mul_of_nonneg_right hτ_cub (by positivity))
                 (mul_le_mul_of_nonneg_right hc (by positivity))
-          _ ≤ 4121 / 1000 * U ^ 3 := by nlinarith [pow_nonneg (by positivity : (0 : ℝ) ≤ U) 3]
+          _ ≤ 5201 / 1000 * U ^ 3 := by nlinarith [pow_nonneg (by positivity : (0 : ℝ) ≤ U) 3]
       have hU3 : U ^ 3 = (K.Q : ℝ) ^ 33 := by dsimp only [U]; ring
-      have hsq : ((44 / 25 : ℝ) * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017) ^ 2 =
-          1936 / 625 * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by
+      have hsq : ((7 / 5 : ℝ) * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017) ^ 2 =
+          49 / 25 * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by
         rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt h.w955518.le]
         ring
       rw [hsq]
-      calc ((2 : ℕ) : ℝ) * K.level.κ *
+      have hk : K.level.κ ≤ 3751 / 10000 * K.w014017 ^ 2 := by
+        have hk' := h.two_kappa_le
+        push_cast at hk'
+        linarith
+      calc K.level.κ *
             ∑ β : w036615 dep,
-              ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2
-          ≤ (3751 / 5000 * K.w014017 ^ 2) * (4121 / 1000 * U ^ 3) :=
-            mul_le_mul h.two_kappa_le htot
-              (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+              spikeCost β * ∑ k ∈ Finset.range (w183528 K τ (G.w036615.v153197 β)), ((k : ℝ) + 3) ^ 2
+          ≤ (3751 / 10000 * K.w014017 ^ 2) * (5201 / 1000 * U ^ 3) :=
+            mul_le_mul hk htot
+              (Finset.sum_nonneg fun β _ => mul_nonneg (hc1 β) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
               (by positivity)
-        _ = (3751 * 4121 / 5000000) * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by rw [hU3]; ring
-        _ ≤ 1936 / 625 * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by
+        _ = (3751 * 5201 / 10000000) * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by rw [hU3]; ring
+        _ ≤ 49 / 25 * (K.Q : ℝ) ^ 33 * K.w014017 ^ 2 := by
             nlinarith [mul_nonneg (h.w108856 33).le (sq_nonneg K.w014017)]
   calc K.w861225 * w982958.w530450 K.level (w507064 K dep τ) 0
-      ≤ K.w861225 * (44 / 25 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017) := by
+      ≤ K.w861225 * (7 / 5 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) * K.w014017) := by
         gcongr; exact h.w026634.le
     _ = (K.Q : ℝ) ^ 11 * K.w861225 *
-          (44 / 25 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017) := by ring
+          (7 / 5 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017) := by ring
     _ = _ := by rw [h.w486559]; ring
 
 theorem short_norm16 (h : ValidBase K) (h16 : Fintype.card (w036615 dep) ≤ 16) :
@@ -986,10 +1000,10 @@ private theorem fix_inl_dec (h : ValidBase K) (hs : w554842 K dep τ) (_hg : w31
 
 private theorem dist_o_dec (h : ValidBase K) (hs : w554842 K dep τ)
     (h16 : Fintype.card (w036615 dep) ≤ 16)
-    (hτ_cub : ∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 309 / 25)
+    (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5)
     (hg : w319818 R q m) :
     Real.log (q : ℕ) * dist (R.v922057 q m) v887503.o ≤
-      1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J := by
+      1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J := by
   have w887369 := (h.frame_good (Z' := R.Z) 1 R.w024166 (fun α => (h.size_mem α).2)
     (h.card_bounds hs).1).2.1
   have hc : 1 + 1 ≤ K.Q ^ 59 := by
@@ -1089,28 +1103,28 @@ private theorem cond_indep_dec (h : ValidBase K) (hs : w554842 K dep τ)
 private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
     (h16 : Fintype.card (w036615 dep) ≤ 16)
     (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5)
-    (hτ_cub : ∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 309 / 25)
+    (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5)
     (hg : w319818 R q m) {k_sym : ℕ}
     (hk2 : 2 ^ (2 * k_sym) * 2 ≤ K.Q ^ 50)
     (hk3 : 2 * k_sym ≤ 10 * K.Q) :
     ∀ (y : A.M.F) (e : ℝ), K.w410513 y → 0 ≤ e →
       v288354.w836350 K.level R.v761929 y e (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ) →
       -w620020.w680012 d q (R.v922057 q m) y ≤
-        (1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym +
+        (1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym +
           33 / 10 * K.w717789 11 * K.J) * w225675 y.w219048 +
           normRateFine K.Q k_sym * K.w014017 * K.J * e +
           K.w717789 40 * K.J := by
   intro y e hy he w305054
   set Λ := R.v922057 q m
   obtain ⟨g, hoff, hdist⟩ := ramp_sym_dec h hs h16 h5 hg
-  obtain ⟨-, -, -, -, w797374, -, -, w365464, -⟩ := v288354.w819794 w776761 w464206 w982958.w485728
+  obtain ⟨-, -, -, -, -, -, -, w365464, -⟩ := v288354.w819794 w776761 w464206 w982958.w485728
   have hsym : v288354.w672840 K.level R.I (g • y) e ((K.Q : ℝ) ^ 10 * K.μ + 1) := by
     simpa using w365464 K.level R.I R.v761929 g⁻¹ y e _ _ 1 w305054
       (cond_indep_dec h hs g hoff)
   have hgy := h.w410513_smul g hy
   have hnorm : w225675 (g • y).w219048 = w225675 y.w219048 := w444176.w969131 g hy.1
   have hY : 0 ≤ w225675 y.w219048 := w603083 _
-  set A0 : ℝ := 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J
+  set A0 : ℝ := 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J
   have hvol : (A.pl q).w907786 Λ = 0 := ((A.pl q).w453492 _ 0).2.1
   have hfunc : v288354.w175935 K.level R.I (fun y' => -w620020.w680012 d q Λ y')
       A0 (K.w717789 22 * K.J) (K.J / (K.Q : ℝ) ^ 60) := by
@@ -1189,7 +1203,7 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
   have hA0_pos : 0 ≤ A0 := by
     dsimp only [A0]; have := h.w355061; have := h.w705503; positivity
   have ha' : 0 ≤ K.w717789 22 * K.J := mul_nonneg (h.w978070 22).le h.w705503.le
-  have main := w797374 K.level R.I _ _ _ _ hfunc hA0_pos ha'
+  have main := v288354.geometric w982958.w485728 K.level R.I _ _ _ _ hfunc hA0_pos ha'
     (div_nonneg h.w705503.le (h.w108856 60).le) h.w456622.1 (2 * k_sym) (g • y) _ _ e _
     hgy.1 hgy.2.1 hgy.2.2 w907243 w866059 hsym he hcard
   rw [w977415, hnorm] at main
@@ -1218,29 +1232,24 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
     have h22_11 := w745764 (i := 11) (j := 22) (by decide)
     exact mul_le_mul_of_nonneg_right
       (by linarith [mul_pos (h.w978070 11) w513829]) hY
-  have hB : 4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) ≤
+  have hB : (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) ≤
       normRateFine K.Q k_sym * K.w014017 * K.J := by
     have hsq1 : (1 : ℝ) ≤ (K.Q : ℝ) ^ 5 * Real.sqrt K.Q :=
       one_le_mul_of_one_le_of_one_le (h.w429866 5) (Real.one_le_sqrt.2 h.w521076)
+    have step : ((2 * k_sym : ℕ) : ℝ) * K.w717789 22 ≤ 10 * K.w717789 21 :=
+      calc _ ≤ 10 * K.Q * K.w717789 22 :=
+              mul_le_mul_of_nonneg_right w792315 (h.w978070 22).le
+        _ = _ := by rw [mul_assoc, h.w716782 21]
     have dlo1 := h.w057182 (i := 0) (j := 1) (by decide)
-    have dlo2 := h.w057182 (i := 1) (j := 22) (by decide)
+    have dlo2 := h.w057182 (i := 1) (j := 21) (by decide)
     rw [K.w346492] at dlo1
-    have ee : 2 * (K.w717789 22 * K.J) ≤
-        1 / 5000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J := by
-      have d1 : 2 * (K.w717789 22 * K.J) ≤ 1 / 5000 * K.w014017 * K.J := by
-        nlinarith [mul_le_mul_of_nonneg_right dlo1 w513829.le,
-          mul_le_mul_of_nonneg_right dlo2 w513829.le, ha']
-      calc 2 * (K.w717789 22 * K.J) ≤ (1 / 5000 * K.w014017 * K.J) * 1 := by linarith
-        _ ≤ (1 / 5000 * K.w014017 * K.J) * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) :=
-            mul_le_mul_of_nonneg_left hsq1 (by have := h.w355061; positivity)
-        _ = _ := by ring
+    have bound : 4 * ((2 * k_sym : ℕ) : ℝ) * K.w717789 22 ≤ 1 / 250 * K.w014017 := by
+      linarith only [dlo1, dlo2, step]
+    have hb' := mul_le_mul_of_nonneg_right bound w513829.le
+    have hs' := mul_le_mul_of_nonneg_right hsq1 (mul_nonneg h.w355061.le w513829.le)
     unfold normRateFine
     dsimp only [A0]
-    push_cast
-    have hk_nn : (0 : ℝ) ≤ k_sym := Nat.cast_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_left ee hk_nn,
-      mul_nonneg (mul_nonneg hk_nn (by positivity : (0 : ℝ) ≤ (K.Q : ℝ) ^ 5 * Real.sqrt K.Q))
-        (mul_nonneg h.w355061.le w513829.le)]
+    linarith only [hb', hs', mul_nonneg h.w355061.le w513829.le]
   have hrate7 : normRateFine K.Q k_sym ≤ (K.Q : ℝ) ^ 8 := by
     unfold normRateFine
     have hk_le : (k_sym : ℝ) ≤ 5 * K.Q := by push_cast at w792315; linarith
@@ -1252,17 +1261,17 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       calc (105 : ℝ) * (K.Q : ℝ) ^ 7 ≤ K.Q * (K.Q : ℝ) ^ 7 :=
             mul_le_mul_of_nonneg_right hq105 (h.w108856 7).le
         _ = (K.Q : ℝ) ^ 8 := (pow_succ' _ 7).symm
-    calc 141 / 10 * (k_sym : ℝ) * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q)
+    calc 113 / 10 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q)
         ≤ 21 * (5 * K.Q) * ((K.Q : ℝ) ^ 5 * K.Q) := by
-          have : 141 / 10 * (k_sym : ℝ) ≤ 21 * (5 * K.Q) := by linarith [Nat.cast_nonneg (α := ℝ) k_sym]
+          have : 113 / 10 ≤ 21 * (5 * (K.Q:ℝ)) := by linarith [h.w521076]
           exact mul_le_mul this (mul_le_mul_of_nonneg_left hsq_le (by positivity))
             (by positivity) (by have := h.w955518; positivity)
       _ = 105 * (K.Q : ℝ) ^ 7 := by ring
       _ ≤ (K.Q : ℝ) ^ 8 := h105
-  have c₂ : 4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) * K.level.w675907 ≤
+  have c₂ : (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * K.level.w675907 ≤
       K.w717789 52 * K.J :=
-    calc _ ≤ 4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) * (1 / (K.Q : ℝ) ^ 60) :=
-          mul_le_mul_of_nonneg_left h.trace.1 (mul_nonneg (by positivity) (by linarith))
+    calc _ ≤ (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * (1 / (K.Q : ℝ) ^ 60) :=
+          mul_le_mul_of_nonneg_left h.trace.1 (by positivity)
       _ ≤ ((K.Q : ℝ) ^ 8 * K.w014017 * K.J) * (1 / (K.Q : ℝ) ^ 60) :=
           mul_le_mul_of_nonneg_right (hB.trans (mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hrate7 h.w355061.le) w513829.le)) (by positivity)
@@ -1278,19 +1287,22 @@ private theorem top_core_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       (16 / 5) * K.w717789 11 * K.J * w225675 y.w219048 =
       (A0 / (2 : ℝ) ^ k_sym + 2 * (K.w717789 22 * K.J) +
         (16 / 5) * K.w717789 11 * K.J) * w225675 y.w219048 := by ring
-  have hadd_e : 4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) *
+  have hadd_e : (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) *
       (e + K.level.w675907) =
-      4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) * e +
-        4 * ((2 * k_sym : ℕ) : ℝ) * (A0 + 2 * (K.w717789 22 * K.J)) * K.level.w675907 :=
+      (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * e +
+        (8 * A0 + 4 * ((2 * k_sym : ℕ) : ℝ) * (K.w717789 22 * K.J)) * K.level.w675907 :=
     mul_add _ _ _
   have hBe := mul_le_mul_of_nonneg_right hB he
-  dsimp only [A0] at c₁ c₂ main hadd_Y hadd_e hBe
+  have hdiscount : 0 ≤ A0 / 2 ^ k_sym * (e + K.level.w675907) := by
+    have he' : 0 ≤ K.level.w675907 := Real.sqrt_nonneg _
+    positivity
+  dsimp only [A0] at c₁ c₂ main hadd_Y hadd_e hBe hdiscount
   linarith
 
 private theorem top_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
     (h16 : Fintype.card (w036615 dep) ≤ 16)
     (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5)
-    (hτ_cub : ∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 309 / 25)
+    (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5)
     (hg : w319818 R q m) {k_sym : ℕ}
     (hk1 : 3 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) ≤ (2 : ℝ) ^ k_sym)
     (hk2 : 2 ^ (2 * k_sym) * 2 ≤ K.Q ^ 50)
@@ -1303,16 +1315,16 @@ private theorem top_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
           K.w717789 40 * K.J := by
   intro y e hy he hrep
   have hcore := top_core_of_good h hs h16 h5 hτ_cub hg hk2 hk3 y e hy he hrep
-  have hA0 : 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym ≤
+  have hA0 : 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym ≤
       7 / 10 * (K.w717789 11 * K.J) := by
     have hpos3 : 0 < 3 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) := by
       have := h.w955518; positivity
-    calc 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym
-        ≤ 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J /
+    calc 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym
+        ≤ 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J /
             (3 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q)) :=
           div_le_div_of_nonneg_left
             (by have := h.w955518; have := h.w355061; have := h.w705503; positivity) hpos3 hk1
-      _ = 587 / 1000 * (K.w717789 11 * K.J) := by
+      _ = 467 / 1000 * (K.w717789 11 * K.J) := by
           have hsqne : Real.sqrt (K.Q : ℝ) ≠ 0 := (Real.sqrt_pos.2 h.w955518).ne'
           have hqne := h.w955518.ne'
           rw [K.w057680]
@@ -1330,7 +1342,7 @@ private theorem top_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
     have := h.w355061; have := h.w705503; positivity
   refine hcore.trans ?_
   have h1 := mul_le_mul_of_nonneg_right
-    (show 1761 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym +
+    (show 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J / (2 : ℝ) ^ k_sym +
         33 / 10 * K.w717789 11 * K.J ≤ 4 * K.w717789 11 * K.J by linarith) hY
   have h2 : normRateFine K.Q k_sym * K.w014017 * K.J * e ≤
       normRateDec K.Q k_sym * K.w014017 * K.J * e := by
@@ -1343,7 +1355,7 @@ private theorem lower_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
       K.w876224 R.v761929 ((N : ℝ≥0) • G.wt dep s t) y (N * K.w717789 33) 10 (K.Q ^ 10) →
       N * (K.w557612 (w719274 K dep ∘ w766202 K dep τ) (G.wt dep s t) -
-          2 * K.w717789 11 * K.w014017 * K.J) ≤
+          2 / 100 * K.w717789 11 * K.w014017 * K.J) ≤
         Real.log (q : ℕ) * (A.pl q).b y (R.v922057 q m) := by
   intro N s t y hN hst hy
   have w463900 := Real.log_natCast_nonneg (q : ℕ)
@@ -1418,15 +1430,18 @@ private theorem lower_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
         w197139 β hr]
       nlinarith
   have hgram : (N : ℝ) * (K.w557612 (w719274 K dep ∘ w766202 K dep τ) (G.wt dep s t) -
-      K.w717789 11 * K.w014017 * K.J) ≤
+      1 / 100 * K.w717789 11 * K.w014017 * K.J) ≤
       ℓ * w982958.w028521 K.level (fun x => (a_ext x : ℝ)) fun x => (w507064 K dep τ x : ℝ) := by
     rw [w395761 K.level hf, w144874]
     have hle := Finset.sum_le_sum fun p (_ : p ∈ Finset.univ) => hterm p
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul] at hle
     have hsum32 := wt_sum16 h16 s t hst
     have h64 : (∑ p, (G.wt (n := 2) dep s t p : ℝ)) * (2 * K.w717789 12 * K.w014017 * K.J) ≤
-        K.w717789 11 * K.w014017 * K.J := by
-      have h100 := h.w057182 (i := 11) (j := 12) (by decide)
+        1 / 100 * K.w717789 11 * K.w014017 * K.J := by
+      have h100 : 10000 * K.w717789 12 ≤ K.w717789 11 := by
+        have hq : (10000 : ℝ) ≤ K.Q := by
+          exact_mod_cast le_trans (by decide : 10000 ≤ 1099511627776) h.largeQ
+        exact (mul_le_mul_of_nonneg_right hq (h.w978070 12).le).trans_eq (h.w716782 11)
       calc (∑ p, (G.wt (n := 2) dep s t p : ℝ)) * (2 * K.w717789 12 * K.w014017 * K.J)
           ≤ 32 * (2 * K.w717789 12 * K.w014017 * K.J) :=
             mul_le_mul_of_nonneg_right hsum32
@@ -1434,7 +1449,7 @@ private theorem lower_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
         _ ≤ (100 * K.w717789 12) * (K.w014017 * K.J) := by
             have := mul_nonneg (h.w978070 12).le (mul_nonneg h.w355061.le h.w705503.le)
             linarith
-        _ ≤ K.w717789 11 * K.w014017 * K.J := by
+        _ ≤ 1 / 100 * K.w717789 11 * K.w014017 * K.J := by
             have := mul_nonneg h.w355061.le h.w705503.le
             nlinarith
     simp only [Pi.smul_apply, smul_eq_mul, NNReal.coe_mul, NNReal.coe_natCast,
@@ -1473,7 +1488,7 @@ private theorem lower_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
   have herr_rem :
       ℓ * (N * K.w717789 33 * X₀ +
         K.rowRadius 11 * (w982958.w530450 K.level a_ext 0 + 2 * (N * K.w717789 33)) + 1) ≤
-      (N : ℝ) * (K.w717789 11 * K.w014017 * K.J) := by
+      (N : ℝ) * (1 / 100 * K.w717789 11 * K.w014017 * K.J) := by
     have hN1 : (1 : ℝ) ≤ N := Nat.one_le_cast.2 hN
     set P := (N : ℝ) * (K.w014017 * K.J)
     have hP0 : 0 ≤ P := by have := h.w355061; have := h.w705503; positivity
@@ -1514,8 +1529,9 @@ private theorem lower_dec_of_good (h : ValidBase K) (hs : w554842 K dep τ)
       calc ℓ ≤ K.J := w453151.trans w065034
         _ ≤ K.w717789 18 * N * K.w014017 * K.J := le_mul_of_one_le_left h.w705503.le h1
         _ = K.w717789 18 * P := by dsimp only [P]; ring
-    have hm18 : 3 * K.w717789 18 ≤ K.w717789 11 := by
-      have c2 := h.w057182 (i := 11) (j := 18) (by norm_num)
+    have hm18 : 3 * K.w717789 18 ≤ 1 / 100 * K.w717789 11 := by
+      have c2 := h.w057182 (i := 11) (j := 12) (by norm_num)
+      have c3 := h.w057182 (i := 12) (j := 18) (by norm_num)
       linarith [h.w978070 18]
     have hb := mul_le_mul_of_nonneg_right (h.w216088 (by decide : 18 ≤ 25)) hP0
     have hmP := mul_le_mul_of_nonneg_right hm18 hP0
@@ -1893,7 +1909,7 @@ theorem primeDec {e_small H_supply : ℝ} {k_sym k_sym_fine : ℕ}
     (hu : ValidBase K) (supply : SupplyDec K e_small H_supply) (hp : K.w007501)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16)
     (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5)
-    (hτ_cub : ∑ β : w036615 dep, (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 309 / 25)
+    (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5)
     (hk1 : 3 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) ≤ (2 : ℝ) ^ k_sym)
     (hk2 : 2 ^ (2 * k_sym) * 2 ≤ K.Q ^ 50)
     (hk3 : 2 * k_sym ≤ 10 * K.Q)

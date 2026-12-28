@@ -7,7 +7,7 @@ import P.M78262
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
 Each diagonal row chooses its own upper tower. The precision is δ for
 that row and the amplification is 2196 δ⁻². Both towers use the
-same coarser seed precision based on the final row. The logarithmic height budget is `1000 * credit s`.
+same coarser seed precision based on the final row. The logarithmic height budget is `10 * credit s`.
 -/
 
 set_option autoImplicit false
@@ -21,8 +21,8 @@ open w439130.E.w999802
 variable [v080436] {A : v746865} (d : v622112 A)
 
 def slender (s : Sc) : ℝ := (10^10 * v594492 s ^ 20)⁻¹
-def depth (s : Sc) : ℝ := slender s * s.lam / 100
-def fund (s : Sc) : ℝ := 1000 * credit s
+def depth (s : Sc) : ℝ := slender s * s.lam / 52
+def fund (s : Sc) : ℝ := 10 * credit s
 
 /-- The high tower is private to the row being approximated. Its low
 tower agrees exactly with the given scale, independently of the row. -/

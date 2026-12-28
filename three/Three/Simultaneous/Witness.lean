@@ -32,8 +32,8 @@ structure Weighted (z : Chart p R) (L : Size R) : Prop where
 variable {z : Chart p R} {L : Size R} {f : K →+* R} {P : K[X][Y]}
 
 theorem cost (t : Weighted z L) (base : ∀ r, L.le 0 (f r))
-    (ok : CanClear p (480673*p) P) :
-    L.le (480673*p*100001) (body (480673*p) f z.s z.y P) := by
+    (ok : CanClear p (96126358*p) P) :
+    L.le (96126358*p*100001) (body (96126358*p) f z.s z.y P) := by
   refine body_cost ok L base t.s.low t.s.high t.y.low ?_
   rw [Nat.mul_left_comm]
   exact t.y.high
@@ -44,16 +44,16 @@ end Chart
 structure Witness (p : ℕ) (E : Tests R) (L : Size R) {F : Type*} [Field F]
     (φ : R →+* F) (A : R) : Prop where
   alive : φ A ≠ 0
-  ordinary : E.deg.le (480673*p) A
-  weighted : L.le (480673*p*100001) A
-  terms : Pieces E (1481225*p) (4999*p) A
+  ordinary : E.deg.le (96126358*p) A
+  weighted : L.le (96126358*p*100001) A
+  terms : Pieces E (296183775*p) (999999*p) A
 
 namespace Chart
 variable [CharP K p] [CharP R p] [IsDomain R] {z : Chart p R}
 variable {L : Size R} {f : K →+* R} {F : Type*} [Field F] {φ : R →+* F}
 
 /-- Only the first coordinates of S and Y are prescribed at the target. -/
-theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 30)
+theorem witness (hp : 1152921504606846976 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w i) ≤ 30)
     (c : Costs z E.deg) (t : Local z w E) (r : Weighted z L)
     (base : ∀ a, E.deg.le 0 (f a)) (other : ∀ a, L.le 0 (f a))
     (nz : φ (lo z.s) ≠ 0) {x : K} (ratio : φ (lo z.y) = φ (lo z.s)^55 * (φ.comp f) x)
@@ -62,7 +62,7 @@ theorem witness (hp : 32768 ≤ p) (pos : ∀ i, 1 ≤ w i) (budget : (∑ i, w 
   obtain ⟨P,small,unit,rep⟩ := Cubic.scaled (p:=p) (by omega) outside
   have ok := first_bill hp small
   have nonzero : lo z.s ≠ 0 := fun e => nz (e ▸ map_zero φ)
-  refine ⟨body (480673*p) f z.s z.y P,?_,?_,cost r other ok,
+  refine ⟨body (96126358*p) f z.s z.y P,?_,?_,cost r other ok,
     terms c t pos budget nonzero base ok rep⟩
   · rw [body_at φ ok unit nz ratio]
     exact pow_ne_zero _ nz

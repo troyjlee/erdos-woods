@@ -4,7 +4,7 @@ import Three.Residue.Harness
 # Energy iteration estimates
 
 In the balanced iteration the number of steps k is controlled by
-200(pulse s)²/ε². Angular tests grow by just 2/mesh at each step.
+2(pulse s)²/(5ε²). Angular tests grow by just 2/mesh at each step.
 Bounding the perturbation in the energy by ε²λ gives the
 required control with λ ≥ t⁴¹/2. The arithmetic estimates below
 adapt Project 11's P.M09101 to this scale.
@@ -19,9 +19,9 @@ open scoped NNReal BigOperators
 open w439130.E.w999802
 theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w316566 : ε ≤ 1)
     (hP : 10^6 * t ^ 2 ≤ ε ^ 2 * l)
-    (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 50 * ε ^ 2 * k ≤ 10000 * t ^ 2) :
-    4 * k ≤ l ∧ 46 * l * t ^ 2 ≤ (ε * l / 100) ^ 2 ∧
-      n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε ∧ 2 * k * l⁻¹ ^ 3 ≤ ε ∧ l⁻¹ ≤ t / 20 := by
+    (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 5 * ε ^ 2 * k ≤ 2 * t ^ 2) :
+    4 * k ≤ l ∧ 46 * l * t ^ 2 ≤ (ε * l / 52) ^ 2 ∧
+      n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε ∧ 2 * k * l⁻¹ ^ 3 ≤ ε ∧ l⁻¹ ≤ t / 2000 := by
   have tp : 0 < t := by linarith only [ht]
   have hl : 0 < l := pos_of_mul_pos_right ((by positivity : 0 < 10^6 * t ^ 2).trans_le hP) (sq_nonneg _)
   have he : ε ^ 2 * l ≤ ε * l := by nlinarith
@@ -30,7 +30,7 @@ theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w31
   have hll : l ≤ l ^ 2 := by nlinarith
   have nsmall : 5000 * k ≤ l := by
     apply le_of_mul_le_mul_left _ (pow_pos hε 2)
-    linarith only [hk,hP]
+    linarith only [hk,hP,sq_nonneg t]
   have tw : 2 * k + 2 ≤ l := by linarith
   have q : n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε := by
     have e : n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) = n * (2 * k + 2) / l ^ 3 := by field_simp
@@ -56,7 +56,7 @@ theorem start_score {L a : ℝ} (hL : 10 ≤ L) (ha : 0 ≤ a) (ha' : a ≤ 1) :
   nlinarith only [h,hL,mul_le_mul_of_nonneg_right Real.log_two_gt_d9.le hl.le]
 
 theorem Window.angular [v080436] {s : Sc} (h : Window s) {k : ℝ}
-    (e : 50 * slender s ^ 2 * k ≤ 10000 * pulse s ^ 2) : 2*k / rim s ≤ depth s/2 := by
+    (e : 5 * slender s ^ 2 * k ≤ 2 * pulse s ^ 2) : 2*k / rim s ≤ depth s/2 := by
   rw [div_le_iff₀ h.rim_pos]
   linarith only [h.steps_max e,sq_nonneg (mesh s),h.rim_capacity]
 

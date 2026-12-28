@@ -79,7 +79,7 @@ theorem boost_error {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
 /-- A diagonal estimate suffices for height even though the first row
 has a larger amplification factor than the second. -/
 theorem diagonal_budget {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
-    6000 * boost s ^ j ≤ (5 * 10^12) * v594492 s ^ 16 := by
+    60 * boost s ^ j ≤ (5 * 10^10) * v594492 s ^ 16 := by
   have he := (h.boost_error hj hr).trans
     (div_le_div_of_nonneg_right (h.initial_hi _) (by norm_num))
   have hp := h.pos
@@ -159,7 +159,9 @@ theorem boost_fund {k : ℕ} (hk : k ≤ 2) :
   have hp := h.pos
   have lp := h.positive
   calc
-    _ = 10^6 * boost s ^ k * credit s := by unfold fund; ring
+    _ ≤ 10^6 * boost s ^ k * credit s := by
+      unfold fund
+      linarith only [mul_nonneg (pow_nonneg (zero_le_one.trans h.boost_one) k) h.credit_pos.le]
     _ ≤ s.J^2 / 1000 := h.funded
       ((mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ) ≤ 10^6)).trans h.boost_full)
     _ ≤ s.J^2 / 10 := by linarith only [sq_nonneg s.J]

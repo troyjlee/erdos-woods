@@ -23,25 +23,25 @@ def bill (p i j : ℕ) := 55*j + (56*p)*i
 def CanClear (p n : ℕ) (P : K[X][Y]) : Prop :=
   ∀ i ∈ P.support, ∀ j ∈ (P.coeff i).support, bill p i j ≤ n
 
-theorem first_bill (hp : 32768 ≤ p)
+theorem first_bill (hp : 1152921504606846976 ≤ p)
     (size : Bound (Count.Scaled.weight p) (Count.Scaled.limit p) P) :
-    CanClear p (480673*p) P := by
+    CanClear p (96126358*p) P := by
   intro i hi j hj
   have a := size i (mem_support_iff.mp hi)
   have b := le_natDegree_of_mem_supp j hj
   have c := Nat.mul_le_mul_right i (show 56*p ≤ 55*Count.Scaled.weight p by
     unfold Count.Scaled.weight;omega)
-  have d : 55*Count.Scaled.limit p ≤ 480673*p := by
+  have d : 55*Count.Scaled.limit p ≤ 96126358*p := by
     unfold Count.Scaled.limit Count.Scaled.weight
     have w := Nat.div_mul_le_self (56*p+54) 55
-    have t := Nat.div_mul_le_self (37507500*p) 8539
+    have t := Nat.div_mul_le_self (1500001500000*p) 1707215
     linarith only [w,t,hp]
   rw [Nat.mul_assoc 55] at c
   unfold bill
   omega
 
-theorem rest_bill (size : Bound p (8541*p) P) :
-    CanClear p (478296*p) P := by
+theorem rest_bill (size : Bound p (1707217*p) P) :
+    CanClear p (95604152*p) P := by
   intro i hi j hj
   have a := size i (mem_support_iff.mp hi)
   have b := le_natDegree_of_mem_supp j hj

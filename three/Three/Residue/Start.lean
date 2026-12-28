@@ -34,7 +34,7 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w463900 := hadm.size_log
   have ht : 10^6 * ((2:ℝ) + 1) ≤ v594492 s := by linarith only [hadm.size.huge]
   have he0 := hadm.slender_pos
-  have hτ : depth s * 100 = slender s * s.lam :=
+  have hτ : depth s * 52 = slender s * s.lam :=
     div_mul_cancel₀ _ (by norm_num)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
   have w493113 := hadm.power (show 2 ≤ 2 by decide)
@@ -84,7 +84,7 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ]
   have w393059 : (ρ : ℝ) * credit s + fund s ≤ 3 * fund s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (hadm.credit_pos.le),
-      show 1000 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
+      show 10 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
   have hR : 2 * ((ρ : ℝ) * (2 * s.lam * v594492 s ^ 2)) ≤ stageWidth s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (show 0 ≤ 2*s.lam*v594492 s^2 by positivity),
       hadm.stage_floor,hadm.product_floor]

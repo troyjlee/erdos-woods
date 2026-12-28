@@ -24,7 +24,7 @@ open private w439130.E.w999802.w993482 from P.M56764
 allowance even after multiplying its price by the cube of the step count. -/
 theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
     {j : ℕ} (hj : j ≤ 1) :
-    6000 * boost s ^ j * cycles s ^ 3 ≤ (5 * 10^12) * v594492 s ^ 16 := by
+    60 * boost s ^ j * cycles s ^ 3 ≤ (5 * 10^10) * v594492 s ^ 16 := by
   have hp := h.pos
   have hz := zero_lt_one.trans_le h.cycle_one
   have a : boost s ^ j ≤ 2196 * (accuracy s)⁻¹ ^ 2 :=
@@ -33,11 +33,11 @@ theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
     (le_self_pow₀ h.one (by decide : 8 ≠ 0))
   rw [one_mul] at b
   calc
-    _ ≤ 6000 * (2196 * (accuracy s)⁻¹ ^ 2) * cycles s ^ 3 := by gcongr
-    _ = (6000 * 2196 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
+    _ ≤ 60 * (2196 * (accuracy s)⁻¹ ^ 2) * cycles s ^ 3 := by gcongr
+    _ = (60 * 2196 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
       rw [accuracy,inv_inv]
       ring
-    _ ≤ (5 * 10^12) * (v594492 s ^ 8 * v594492 s ^ 8) :=
+    _ ≤ (5 * 10^10) * (v594492 s ^ 8 * v594492 s ^ 8) :=
       mul_le_mul (by norm_num) (mul_le_mul_of_nonneg_right b (by positivity)) (by positivity) (by positivity)
     _ = _ := by ring
 
@@ -51,7 +51,7 @@ theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
   have hτ := h.tariff_pos
   rw [inv_mul_le_iff₀ pp]
   have eq : 3 * boost s ^ j * fund s =
-      (6000 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by
+      (60 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by
     unfold fund credit
     ring
   rw [eq]
@@ -66,12 +66,12 @@ theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
   · refine le_trans ?_ (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_right (h.extra_nonneg j)) pp.le)
     calc
-      _ = (6000 * boost s ^ j * cycles s ^ 3) *
-          (s.lam^4 / v594492 s^2 * (2*10^70 * cycles s^4)) := by
+      _ = (60 * boost s ^ j * cycles s ^ 3) *
+          (s.lam^4 / v594492 s^2 * (2*10^62 * cycles s^4)) := by
         unfold tariff spread friction
         ring
-      _ ≤ ((5 * 10^12) * v594492 s ^ 16) *
-          (s.lam^4 / v594492 s^2 * (2*10^70 * cycles s^4)) :=
+      _ ≤ ((5 * 10^10) * v594492 s ^ 16) *
+          (s.lam^4 / v594492 s^2 * (2*10^62 * cycles s^4)) :=
         mul_le_mul_of_nonneg_right (h.early_budget (by omega : j ≤ 1)) (by positivity)
       _ = s.lam * narrow s := by
         unfold narrow

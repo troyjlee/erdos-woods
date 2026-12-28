@@ -198,7 +198,7 @@ theorem total_height {j : ℕ} (hj : j ≤ 2) :
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
     2 * cycles s ^ j * reserve s + extra s j ≤
-      v594492 s ^ (3*n+14) * (8 * 10^83 * (2 * Real.log s.J + 4)^7) / 4 := by
+      v594492 s ^ (3*n+14) * (8 * 10^73 * (2 * Real.log s.J + 4)^7) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
@@ -206,7 +206,7 @@ theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) 
   unfold narrow
   calc
     _ ≤ (2 * cycles s ^ 3) * ((v594492 s ^ n)^3 *
-        (v594492 s ^ 14 * (10^83 * cycles s^4))) := by gcongr
+        (v594492 s ^ 14 * (10^73 * cycles s^4))) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

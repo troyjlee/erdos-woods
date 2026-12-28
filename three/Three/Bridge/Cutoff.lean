@@ -48,10 +48,10 @@ theorem grid_upper (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
 theorem exclude (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p)
     (hl : scale ≤ L) (avoid : ¬p ∣ Grouped.cubic N) (ht : Inverse q p t)
     (cmp : Lengths p L a q t) : False := by
-  have big : (1099511627776:ℝ) ≤ L := by
+  have big : (1152921504606846976:ℝ) ≤ L := by
     apply le_trans _ hl
-    exact_mod_cast (show 1099511627776 ≤ scale by decide +kernel)
-  have large : 32768 ≤ p := le_trans (by decide +kernel : 32768 ≤ scale) hp.le
+    exact_mod_cast (show 1152921504606846976 ≤ scale by decide +kernel)
+  have large : 1152921504606846976 ≤ p := le_trans (by decide +kernel : 1152921504606846976 ≤ scale) hp.le
   exact exclude_at a hn big large avoid (on_nodes a.row) (low_s a ht) (ratio a q t)
     (grid_upper a hn hq hp (by linarith only [big]) avoid ht) cmp
 

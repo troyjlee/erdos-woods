@@ -79,7 +79,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
-    R ≤ s.lam * (160 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
+    R ≤ s.lam * (160 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 100 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
     Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 129/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + depth s ^ 2 / 2 ∧
@@ -395,9 +395,9 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       unfold w225675
       linarith only [dist_triangle w u 0, w598256]
     rw [← w716559] at w100907
-    have hp : 4 ≤ s.lam * pulse s :=
+    have hp : 200 ≤ s.lam * pulse s :=
       le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le t1)
-    have hR2 : w225675 w ≤ 2 * s.lam * pulse s := by linarith only [hr,hu,hp]
+    have hR2 : w225675 w ≤ 1/50 * s.lam * pulse s := by linarith only [hr,hu,hp]
     have grow : w225675 w ^ 2 ≤ w225675 u ^ 2 + 4 * w225675 u + 4 := by
       linarith only [pow_le_pow_left₀ (w603083 w) hr 2]
     have small : 7 * s.lam * pulse s ^ 2 ≤ depth s ^ 2 / 4 := by
@@ -406,7 +406,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
         mul_nonneg w702372.le (sq_nonneg (pulse s))]
     have growCost : 4 * w225675 u + 4 ≤ 7 * s.lam * pulse s ^ 2 := by
       linarith only [hu,hp,mul_le_mul_of_nonneg_left (le_self_pow₀ t1 (by decide : 2 ≠ 0)) w702372.le]
-    have prod : depth s ^ 2 * mesh s ^ 2 = 4 * s.lam ^ 2 * pulse s ^ 2 := by
+    have prod : depth s ^ 2 * mesh s ^ 2 = 4/169 * s.lam ^ 2 * pulse s ^ 2 := by
       unfold mesh depth
       have hsp := hs.slender_pos
       field_simp

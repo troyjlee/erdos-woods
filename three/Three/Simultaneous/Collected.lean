@@ -4,7 +4,7 @@ import Three.Simultaneous.Clear
 /-!
 # Simultaneous order after extraction of the repeated factor
 
-The 5000 choices of Witt coordinate are all multiplied before any
+The 1000000 choices of Witt coordinate are all multiplied before any
 unpaid residue of the common factor is discarded.
 -/
 
@@ -26,9 +26,9 @@ variable {E : Tests R} {D : R} {m : ℕ}
 
 omit [Fact p.Prime] in
 theorem high_product {A B Z : R} (ha : Reserve E D m (166*p) p A)
-    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (478296*p) Z)
-    (le : i ≤ 5000) : Reserve E D m (1308296*p) (5000*p) (Z * A^(5000-i) * B^i) := by
-  have h := ((Reserve.small (E:=E) (D:=D) (m:=m) hz).mul (ha.pow (5000-i))).mul (hb.pow i)
+    (hb : Reserve E D m (166*p) p B) (hz : E.deg.le (95604152*p) Z)
+    (le : i ≤ 1000000) : Reserve E D m (261604152*p) (1000000*p) (Z * A^(1000000-i) * B^i) := by
+  have h := ((Reserve.small (E:=E) (D:=D) (m:=m) hz).mul (ha.pow (1000000-i))).mul (hb.pow i)
   rw [Nat.zero_add,← Nat.add_mul,Nat.sub_add_cancel le,Nat.add_assoc,← Nat.add_mul,
     Nat.sub_add_cancel le,← Nat.mul_assoc,← Nat.add_mul] at h
   exact h
@@ -37,12 +37,12 @@ theorem simultaneous [IsDomain R] [CharP R p] (nz : lo s ≠ 0)
     (base : ∀ z, E.deg.le 0 (f z))
     (hs : E.deg.le 1 (lo s)) (hs' : E.deg.le p (hi s))
     (hy : E.deg.le 1 (lo y₀)) (hy' : E.deg.le p (hi y₀))
-    (ok : CanClear p (480673*p) P)
-    (rep : Expansion p (8541*p) 5000 (Cubic.first K p) (Cubic.second K p) P)
+    (ok : CanClear p (96126358*p) P)
+    (rep : Expansion p (1707217*p) 1000000 (Cubic.first K p) (Cubic.second K p) P)
     (ha : Reserve E D m (166*p) p (top₀ s y₀))
     (hb : Reserve E D m (166*p) p (top₁ s y₀))
     (size : E.deg.le m D) (extract : Pieces E (p*m) p (D^p)) :
-    Pieces E (1308296*p) (4999*p) (lo s^(827623*p) * body (480673*p) f s y₀ P) := by
+    Pieces E (261604152*p) (999999*p) (lo s^(165477794*p) * body (96126358*p) f s y₀ P) := by
   obtain ⟨T,t,u⟩ := common f nz y₀ ok rep
   rw [u]
   apply Pieces.sum

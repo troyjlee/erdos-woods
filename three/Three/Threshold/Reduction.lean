@@ -34,7 +34,7 @@ theorem outside (K : Type*) [Field K] [CharP K p]
 The scale and prime here are weaker than in Section 5. -/
 theorem exclude {K : Type*} [Field K] [Fact p.Prime] [CharP K p]
     [IsDomain R] [CharP R p] {f : K →+* R} {z : Chart p R} {W : Order R}
-    (a : Data N) (hn : 2 ≤ N) (big : 1099511627776 ≤ L) (hp : 32768 ≤ p)
+    (a : Data N) (hn : 2 ≤ N) (big : 1152921504606846976 ≤ L) (hp : 1152921504606846976 ≤ p)
     (avoid : ¬p ∣ cubic N)
     (plain : z.Costs E.deg) (weighted : z.Weighted τ)
     (zero : ∀ u, E.deg.le 0 (f u)) (other : ∀ u, τ.le 0 (f u))

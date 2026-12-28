@@ -36,7 +36,7 @@ def Admitted (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (U : R) : Prop :=
 def LowerTest (p : ℕ) (L : ℝ) (E : Tests R) (τ : Size R) (φ : R →+* F) : Prop :=
   ∃ A : R, φ A ≠ 0 ∧ ∀ G : R, Below E.deg ((3*e)*L*p) G → Admitted p L E τ (A*G)
 
-theorem lower {A : R} (w : Witness p E τ φ A) (big : 1099511627776 ≤ L) (pp : 0 < p)
+theorem lower {A : R} (w : Witness p E τ φ A) (big : 1152921504606846976 ≤ L) (pp : 0 < p)
     (dom : Dominated E.deg τ) : LowerTest p L E τ φ := by
   refine ⟨A^power L, by rw [map_pow]; exact pow_ne_zero _ w.alive,?_⟩
   rintro G ⟨n,bound,tiny⟩

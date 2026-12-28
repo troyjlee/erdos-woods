@@ -37,7 +37,7 @@ structure Comparison (p : ℕ) (L d : ℝ) (E : Tests R) (τ : Size R) (W : Orde
   at_target : UpperTest p L 0 E.deg W φ → target ≤ allowance
   lower : LowerTest p L E τ φ → 1 ≤ main
 
-theorem local_upper {O : Order R} (big : 1099511627776 ≤ L)
+theorem local_upper {O : Order R} (big : 1152921504606846976 ≤ L)
     (vanish : ∀ A, O.ge 1 A → φ A = 0) :
     UpperTest p L e E.deg O φ := by
   rintro A _ ⟨n,t,u⟩
@@ -57,7 +57,7 @@ theorem local_zero {O : Order R}
 
 theorem incompatible {W : Order R} (c : Comparison p L d E τ W φ)
     (low : 177299/700000 ≤ d) (up : d ≤ 3/7)
-    (big : 1099511627776 ≤ L) (test : LowerTest p L E τ φ)
+    (big : 1152921504606846976 ≤ L) (test : LowerTest p L E τ φ)
     (grid : UpperTest p L (11*e) E.deg E.grid φ)
     (origin : ∀ A, E.origin.ge 1 A → φ A = 0)
     (target : ∀ A, W.ge 1 A → φ A = 0) : False := by

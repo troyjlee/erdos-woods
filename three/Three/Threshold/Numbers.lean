@@ -4,7 +4,7 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Constants for the three-order test
 
-These bounds apply already at L ≥ 2^40. The comparison hypotheses in
+These bounds apply already at L ≥ 2^60. The comparison hypotheses in
 the preprint use 2^600. The six-parameter grid here permits 2^228.
 -/
 
@@ -16,10 +16,10 @@ open Real
 variable {L r d : ℝ} {p j n : ℕ}
 
 def e : ℝ := 1/951000
-def price : ℝ := 4999/1481230 - 2101/100*e
-def gamma : ℝ := 480673 * (100001/38500000) / 1481230 + 3*e
+def price : ℝ := 999999/296184710 - 2101/100*e
+def gamma : ℝ := 96126358 * (100001/38500000) / 296184710 + 3*e
 def allowance : ℝ := 1/(2:ℝ)^228
-def power (L : ℝ) := ⌊L/1481230⌋₊
+def power (L : ℝ) := ⌊L/296184710⌋₊
 
 theorem allowance_pos : 0 < allowance := by unfold allowance;positivity
 
@@ -57,50 +57,50 @@ theorem charge_nonneg (low : 177299/700000 ≤ d) : 0 ≤ d*price :=
   mul_nonneg (by linarith only [low]) price_pos.le
 
 theorem room : 4*allowance < 101/100*e := by
-  have u : (2:ℝ)^40 ≤ 2^228 := by
+  have u : (2:ℝ)^60 ≤ 2^228 := by
     apply pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
     decide
-  have v := one_div_le_one_div_of_le (by positivity : (0:ℝ) < 2^40) u
+  have v := one_div_le_one_div_of_le (by positivity : (0:ℝ) < 2^60) u
   unfold allowance e
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left v (by norm_num : (0:ℝ) ≤ 4)) (by norm_num)
 
-theorem scale_ok (h : (2:ℝ)^228 ≤ L) : 1099511627776 ≤ L := by
+theorem scale_ok (h : (2:ℝ)^228 ≤ L) : 1152921504606846976 ≤ L := by
   apply le_trans _ h
   calc
-    _ = (2:ℝ)^40 := by norm_num
-    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 40 ≤ 228)
+    _ = (2:ℝ)^60 := by norm_num
+    _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by decide : 60 ≤ 228)
 
-theorem power_le (big : 1099511627776 ≤ L) : (power L:ℝ) ≤ L/1481230 :=
+theorem power_le (big : 1152921504606846976 ≤ L) : (power L:ℝ) ≤ L/296184710 :=
   Nat.floor_le (by linarith only [big])
 
-theorem available (big : 1099511627776 ≤ L) :
-    (16*e)*L + (0*e)*L + (price+5*e)*L < 4999 * (power L:ℝ) := by
-  have t := Nat.lt_floor_add_one (L/1481230)
+theorem available (big : 1152921504606846976 ≤ L) :
+    (16*e)*L + (0*e)*L + (price+5*e)*L < 999999 * (power L:ℝ) := by
+  have t := Nat.lt_floor_add_one (L/296184710)
   unfold power price e
   linarith only [t,big]
 
-theorem degree_room (big : 1099511627776 ≤ L) :
-    1481225 * (power L:ℝ) + (3*e)*L < L := by
+theorem degree_room (big : 1152921504606846976 ≤ L) :
+    296183775 * (power L:ℝ) + (3*e)*L < L := by
   unfold e
   linarith only [power_le big,big]
 
-theorem ordinary (big : 1099511627776 ≤ L) (pp : 0 < p)
+theorem ordinary (big : 1152921504606846976 ≤ L) (pp : 0 < p)
     (tiny : (n:ℝ) < (3*e)*L*p) :
-    ((power L * (1481225*p) + n : ℕ):ℝ) < L*p := by
+    ((power L * (296183775*p) + n : ℕ):ℝ) < L*p := by
   have u := mul_lt_mul_of_pos_right (degree_room big) (by exact_mod_cast pp : (0:ℝ) < p)
   push_cast
   linarith only [tiny,u]
 
-theorem weighted (big : 1099511627776 ≤ L)
+theorem weighted (big : 1152921504606846976 ≤ L)
     (tiny : (n:ℝ) < (3*e)*L*p) :
-    ((power L * (480673*p*100001) + n*38500000 : ℕ):ℝ) < gamma*L*p*38500000 := by
+    ((power L * (96126358*p*100001) + n*38500000 : ℕ):ℝ) < gamma*L*p*38500000 := by
   have u := mul_le_mul_of_nonneg_right (power_le big) (Nat.cast_nonneg (α:=ℝ) p)
   unfold gamma
   push_cast
   linarith only [u,tiny]
 
-theorem order_room (big : 1099511627776 ≤ L) (pp : 0 < p) :
-    ⌊(16*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+5*e)*L*p⌋₊ < power L * (4999*p) := by
+theorem order_room (big : 1152921504606846976 ≤ L) (pp : 0 < p) :
+    ⌊(16*e)*L*p⌋₊ + ⌊(0*e)*L*p⌋₊ + ⌊(price+5*e)*L*p⌋₊ < power L * (999999*p) := by
   have lp : 0 < L := by linarith only [big]
   have ep := e_pos
   have pr := price_pos
