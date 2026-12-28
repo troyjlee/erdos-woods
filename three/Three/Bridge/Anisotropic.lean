@@ -1,4 +1,4 @@
-import Three.Bridge.Tight
+import Three.Bridge.Accumulate
 import Three.Bridge.BoxDet
 
 /-! # Interpolation on a line with a vertical degree bound -/
@@ -41,11 +41,11 @@ private theorem first {Q : v129527 K Plane} {γ M r d : ℕ}
     (hrγ.trans (Nat.le_mul_of_pos_left _ hd)) h₁ (by simpa) start
   rwa [zero_add,eq] at out
 
-private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 0 < d)
+private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 2 ≤ d)
     (hp : 8*d*(2*M+1)^2 ≤ p)
     {θ : ℝ} {Q : v129527 K Plane} (ht : 0 < θ)
     (hQ : Q ∈ w271546 p _ K 1 ((M*θ)*d)) (hv : (degreeOf vertical Q:ℝ) ≤ M*θ)
-    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (4*d*(2*M+1)^2:ℕ)) →
+    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
       Q ∈ w084218 _ K (w664217 p K ω) 1 θ) : Q = 0 := by
   by_contra ne
   obtain ⟨i,γ,r,δ,hi,hr,hδ,hrγ,hδγ,hγ,ht',hf,he⟩ := orders hM ht
@@ -61,17 +61,16 @@ private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 0 < d)
     rw [Nat.cast_mul]
     refine le_trans (mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg _)) ?_
     rwa [mul_left_comm]
-  have basic := first (pow_ne_zero _ ne) dg hr hd hrγ hf hp
-  obtain ⟨R,hR,h₀,mem,deg⟩ := Side.box dg dv basic hδγ
-  have sm : 4*d*(2*M+1)^2 < p := lt_of_lt_of_le
+  have basic := first (pow_ne_zero _ ne) dg hr (by omega) hrγ hf hp
+  obtain ⟨R,hR,h₀,mem,deg⟩ := Side.box hd dg dv basic hδγ
+  have sm : 2*(d-1)*(2*M+1)^2 < p := lt_of_lt_of_le
     (Nat.mul_lt_mul_of_pos_right (by omega) (by positivity)) hp
-  refine hR (w200089 p K 1 (4*d*(2*M+1)^2) ((δ+1:ℕ) * (δ:ℝ)) R
+  refine hR (w200089 p K 1 (2*(d-1)*(2*M+1)^2) (2*(δ:ℝ)^2) R
     sm (by positivity) h₀ ?_ fun ω h => ?_)
   · refine w606670.2 fun a ha => (w606670.1 deg a ha).trans ?_
-    have h : 4*d*γ*(γ+1) ≤ 4*d*(2*M+1)^2*((δ+1)*δ) := by
-      calc 4*d*γ*(γ+1) ≤ 4*d*((2*M+1)*δ)*((2*M+1)*(δ+1)) :=
-              Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.le_of_succ_le he))
-                (he.trans (Nat.mul_le_mul_left _ (Nat.le_succ δ)))
+    have h : 4*(d-1)*γ*(γ+1) ≤ 2*(d-1)*(2*M+1)^2*(2*δ^2) := by
+      calc 4*(d-1)*γ*(γ+1) ≤ 4*(d-1)*((2*M+1)*δ)*((2*M+1)*δ) :=
+              Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.le_of_succ_le he)) he
         _ = _ := by ring
     exact_mod_cast h
   let q := RingHom.ker (ev K (w158898 1 2) (w664217 p K ω))
@@ -83,19 +82,19 @@ private theorem thinRoots {M d : ℕ} (hM : 0 < M) (hd : 0 < d)
     apply Ideal.span_le.2
     rintro _ ⟨I,hI,rfl⟩
     exact RingHom.mem_ker.2 ((w162881.1 big) I (hI.trans ht'))
-  have zero := w547751 p K 1 2 q (Q^i) R _ _ (δ+1) (Nat.succ_pos _) van mem
+  have zero := Side.accumulated hδ van mem
   exact w162881.2 fun I hI => RingHom.mem_ker.1 (zero I hI)
 
 omit [IsAlgClosed K] [CharP K p] in
 /-- Specialization of the line-substitution argument in M78561. -/
-theorem thinLine (M d p : ℕ) [Fact p.Prime] (hM : 0 < M) (hd : 0 < d) (hp : 8*d*(2*M+1)^2 ≤ p)
+theorem thinLine (M d p : ℕ) [Fact p.Prime] (hM : 0 < M) (hd : 2 ≤ d) (hp : 8*d*(2*M+1)^2 ≤ p)
     (K : Type) [Field K] [IsAlgClosed K] [CharP K p]
     (ι : Type) [Fintype ι] [DecidableEq ι] (dep : ι → ℕ)
     (Ξ : ι → MvPolynomial (Fin 1) ℤ) (T : Finset ι)
     (N θ θ' : ℝ) (Q : v129527 K dep) (hn : ∀ l, dep l ≤ 2)
     (hΞ : ∀ l, (Ξ l).totalDegree ≤ d) (ht : 0 < θ) (h0 : 0 ≤ N) (hN : N ≤ M * θ)
     (hQ : Q ∈ w271546 p dep K 1 N)
-    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (4*d*(2*M+1)^2:ℕ)) →
+    (hω : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
       Q ∈ w084218 dep K (w664217 p K fun l => eval ω (Ξ l)) (w502878 T) (θ' + θ)) :
     ∀ z : Fin 1 → ℤ, Q ∈ w084218 dep K
       (w664217 p K fun l => eval z (Ξ l)) (w502878 T) θ' := by
@@ -104,7 +103,7 @@ theorem thinLine (M d p : ℕ) [Fact p.Prime] (hM : 0 < M) (hd : 0 < d) (hp : 8*
   have deg : D p K I Q ∈ w271546 p dep K 1 N := w606670.2 fun a ha =>
     (w606670.1 (w780248 I hQ) a ha).trans
       (sub_le_self _ (w073840 (fun _ => zero_le_one) I))
-  have small : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (4*d*(2*M+1)^2:ℕ)) →
+  have small : ∀ ω : Fin 1 → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ (2*(d-1)*(2*M+1)^2:ℕ)) →
       D p K I Q ∈ w084218 dep K (w664217 p K fun l => eval ω (Ξ l)) 1 θ :=
     fun ω h => w230301.2 fun a ha => by
       have a₁ := w230301.1 (w080979 I (hω ω h)) a ha

@@ -15,7 +15,7 @@ M98938, M39455 and M24522 pass the label count through the construction.
 M17789, M38777, M21430, M61457 and M79862 propagate the distance errors.
 M60317 and M38777 bound the norm with a logarithmic factor and 2^96 saved.
 M78515 counts at most 44 Q^11 steps and budgets 512 Q^11 / 9 for their distance cost.
-M19756 reduces the error multiplier to Q^6 / 2^96 when Q ≥ 2^231.
+M19756 reduces the error multiplier to Q^6 / 2^96 when Q ≥ 2^230.
 M21430, M70656 and M79862 save 2^192 in the height losses.
 M72146, M86149, M11911 and M40186 propagate the local comparison and its
 square-root estimate. M70656, M98575 and M99090 use the small rows.
@@ -182,7 +182,7 @@ def rowRadius (i : ℕ) : ℝ := K.w717789 i / 512
 def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (67, 66, r'''  largeQ : 1099511627776 ≤ K.Q
-  savingQ : 2^231 ≤ K.Q
+  savingQ : 2^230 ≤ K.Q
   short : n ≤ 2
 '''),
         (73, 73, r'''  w598881 : 0 ≤ K.level.w199728 ∧
@@ -213,7 +213,7 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
     fun i : ℕ => w227886 J t Q + i * (J / (Q : ℝ) ^ 11))
 '''),
         (165, 164, r'''  largeQ : 1099511627776 ≤ Q
-  savingQ : 2^231 ≤ Q
+  savingQ : 2^230 ≤ Q
   short : n ≤ 2
 '''),
     ]),
@@ -1365,8 +1365,8 @@ theorem logFactor_two (Q : ℕ) : 2 ≤ (logFactor Q : ℝ) := by
 theorem logFactor_pos (Q : ℕ) : 0 < (logFactor Q : ℝ) := lt_of_lt_of_le (by norm_num) (logFactor_two Q)
 
 variable {K} in
-theorem logFactor_small (h : K.w919035) : 64 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.Q:ℝ) := by
-  have hpow (j : ℕ) (hj : 231 ≤ j) : 64 * (16 * (19 * (j + 1)) * 79228162514264337593543950336) ^ 2 ≤ 2 ^ j := by
+theorem logFactor_small (h : K.w919035) : 38 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.Q:ℝ) := by
+  have hpow (j : ℕ) (hj : 230 ≤ j) : 38 * (16 * (19 * (j + 1)) * 79228162514264337593543950336) ^ 2 ≤ 2 ^ j := by
     induction j, hj using Nat.le_induction with
     | base => decide
     | succ j hj ih =>
@@ -1374,7 +1374,7 @@ theorem logFactor_small (h : K.w919035) : 64 * (logFactor K.Q : ℝ) ^ 2 ≤ (K.
       nlinarith only [ih,hj,Nat.mul_le_mul hj hj]
   unfold logFactor
   have hQ := h.savingQ
-  have hlog : 231 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
+  have hlog : 230 ≤ Nat.log 2 K.Q := Nat.le_log_of_pow_le (by decide) (by simpa using hQ)
   exact_mod_cast (hpow _ hlog).trans (Nat.pow_log_le_self 2 (by omega : K.Q ≠ 0))
 
 variable {K} in
