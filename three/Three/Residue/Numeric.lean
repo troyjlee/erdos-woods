@@ -34,7 +34,7 @@ theorem target_tol : target s ≤ 1 / 1000 := (h.initial_hi _).trans h.diagonal_
 theorem target_lam : 1000 ≤ s.lam * target s :=
   h.lam_eps.trans (mul_le_mul_of_nonneg_left (h.initial_lo _) h.positive.le)
 
-theorem rho_eq : (rho s : ℝ) = 64 * (target s)⁻¹ ^ 2 := by
+theorem rho_eq : (rho s : ℝ) = 36 * (target s)⁻¹ ^ 2 := by
   have ep := h.target_pos
   exact Real.coe_toNNReal _ (by positivity)
 
@@ -43,7 +43,7 @@ theorem rho_one : 1 ≤ rho s := by
   have hi := one_le_inv₀ h.target_pos |>.mpr (show target s ≤ 1 by linarith only [h.target_tol])
   linarith only [one_le_pow₀ (n:=2) hi]
 
-theorem shadow_eq : shadow s = v066965 s + target s ^ 2 / 32 := by
+theorem shadow_eq : shadow s = v066965 s + target s ^ 2 / 18 := by
   have ep := h.target_pos
   rw [shadow, h.rho_eq]
   field_simp
@@ -58,7 +58,7 @@ theorem shadow_range : 0 < shadow s ∧ shadow s < 1/4 := by
   have he : v066965 s ≤ ((4:ℝ)⁻¹)^2 := pow_le_pow_left₀ (by positivity) it 2
   linarith only [he,pow_le_pow_left₀ h.target_pos.le h.target_tol 2]
 
-theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ target s ^ 2 / 16 := by
+theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ target s ^ 2 / 9 := by
   have h₁ := w439130.E.w999802.w470457 h.eta.1.le
     (show v066965 s ≤ shadow s by rw [h.shadow_eq]; exact le_add_of_nonneg_right (by positivity))
     (by linarith only [h.shadow_range.2])
@@ -99,6 +99,18 @@ theorem pulse_log_size : 800 * Real.log (w439130.E.w999802.size 2 s 0) ≤ pulse
   have ht : 4 * 10^6 ≤ pulse s := by linarith only [h.pulse_big]
   norm_num at h₃
   nlinarith only [h₃, h.pulse_log, ht]
+
+theorem seed_log_size : 2 * Real.log (w439130.E.w999802.size 2 s 0) ≤ 225 * pulse s := by
+  have h₁ := w439130.E.w999802.v022012 (n := 2) (s := s)
+    (by linarith only [h.big,h.size.tJ])
+  have h₂ : 0 < (w439130.E.w999802.size 2 s 0 : ℝ) := by
+    unfold w439130.E.w999802.size Sc.v115716
+    positivity
+  have h₃ := Real.log_le_log h₂ h₁
+  rw [Real.log_pow] at h₃
+  norm_num at h₃
+  unfold pulse cycles
+  linarith only [h₃, Real.log_nonneg (h.one.trans h.size.tJ)]
 
 theorem numeric [TowerRow] (p : w353565 10 s.J) : w626514 p.1 2 s.w900349 (w938979 (shadow s) s.w900349) (w999028 (shadow s) s.w900349) (v594492 s) s.J ∧
     w080701.w478944 p.1 (v066965 s) s.w900349 ∧ w080701.w478944 p.1 (shadow s) s.w900349 ∧ ((p.1 : ℕ) : ℝ) ^ 2 ≤ s.v115716 2 10 1 := by

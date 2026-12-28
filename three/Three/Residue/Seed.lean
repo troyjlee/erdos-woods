@@ -48,7 +48,7 @@ private theorem w985891 (h : Tally d T c I u uo R ς δ B) (hc : ∀ i < 2, c'.i
 
 private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
   ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
-    Tally d T c I u uo (s.lam * pulse s ^ 2 + 4 * k) (2 * k * s.w109547 3) (2 * k / rim s) (cap s k) ∧
+    Tally d T c I u uo (s.lam * (160 * pulse s) + 4 * k) (2 * k * s.w109547 3) (2 * k / rim s) (cap s k) ∧
     c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * pulse s / 10) ^ 2
 end w075883
 
@@ -62,7 +62,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w694053 : w204106 := w206512
   have w911673 := hadm.slender_room
   have w240261 := hadm.step_size
-  have w463900 := hadm.pulse_log_size
+  have w463900 := hadm.seed_log_size
   have hT : (10:ℝ)^6 ≤ pulse s := le_trans (by norm_num) hadm.pulse_big
   have w846707 := hadm.pulse_pos
   have hl := hadm.pulse_le.trans hadm.tl
@@ -106,7 +106,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     exact Finset.mem_image.2 ⟨⟨i, hi⟩, Finset.mem_univ _, rfl⟩
   set Z := fun ω (i : Fin 2) => c₁.X i ω
   have w512847 : Loc Z := (w063112.w977788 I₁).w966344 (w439130.E.w999802.w077078 mem₁)
-  have hH : H Z ≤ pulse s ^ 2 / 400 := by
+  have hH : H Z ≤ 225 * pulse s := by
     refine (w075803.w110713.w093035 w512847).trans ?_
     have hQ : (Fintype.card (∀ i : Fin 2, ZMod (w439130.E.w999802.size 2 s i)) : ℝ) ≤ (w439130.E.w999802.size 2 s 0 : ℝ) ^ 2 := by
       rw [Fintype.card_pi]
@@ -117,8 +117,9 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     calc Real.log (Fintype.card (∀ i : Fin 2, ZMod (w439130.E.w999802.size 2 s i))) ≤ Real.log ((w439130.E.w999802.size 2 s 0 : ℝ) ^ 2) :=
           Real.log_le_log (Nat.cast_pos.2 Fintype.card_pos) hQ
       _ = 2 * Real.log (w439130.E.w999802.size 2 s 0) := Real.log_pow _ _
-      _ ≤ pulse s ^ 2 / 400 := by linarith
-  obtain ⟨w, hw, near⟩ := hadm.fixed_frequency hd hT hadm.pulse_le hadm.pulse_scale Z w512847 (by nlinarith)
+      _ ≤ 225 * pulse s := w463900
+  have hH' : H Z ≤ pulse s ^ 2 / 400 := by nlinarith only [hH,hT]
+  obtain ⟨w, hw, near⟩ := hadm.seed_frequency hd hT hadm.pulse_le hadm.pulse_scale Z w512847 hH
   have w631577 := near.trans (hadm.shrink (by decide : 1 ≤ 2))
   set ℓ := w170394 (v066965 s) s.w900349
   have hlo : (ℓ : ℝ) ≤ s.lam := by
@@ -131,7 +132,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     (abs_le_of_sq_le_sq' (by rw [w761826 w512847]; nlinarith) (by positivity)).2
   have start : w038715 d T 0 := by
     obtain ⟨-, -, -, -, hinv⟩ := hnum 0 (by simp; positivity)
-    have startRat : IsRat d (ℓ • w) (s.lam * pulse s ^ 2 + 4 * ((0:ℕ):ℝ)) (s.lam^2) := by
+    have startRat : IsRat d (ℓ • w) (s.lam * (160 * pulse s) + 4 * ((0:ℕ):ℝ)) (s.lam^2) := by
       refine (hw.smul hd ℓ).mono ?_ ?_ <;> push_cast <;> nlinarith [ℓ.2]
     let _ := Fintype.ofFinite (w353565 10 s.J)
     refine ⟨c₁, I₁, ℓ • w, fun p => ℓ • w851296 (𝒮 p).W Z,
@@ -204,8 +205,9 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   · left
     have w740289 : ∀ i, Ψ i ≤ depth s ^ 2 := fun i => not_lt.1 fun h => w619423 ⟨i, h⟩
     have w551961 : 0 ≤ depth s := by linarith
-    have prelim := w786642 hS (show s.lam * pulse s ^ 2 + 4 * k ≤ 2 * s.lam * pulse s ^ 2 by
-      linarith only [hR]) w423365 le_rfl le_rfl hadm.sites_pos
+    have prelim := w786642 hS (show s.lam * (160 * pulse s) + 4 * k ≤ 2 * s.lam * pulse s ^ 2 by
+      linarith only [hR, mul_le_mul_of_nonneg_left hT (mul_pos hadm.positive hadm.pulse_pos).le,
+        mul_le_mul_of_nonneg_left hT hadm.positive.le, hadm.positive]) w423365 le_rfl le_rfl hadm.sites_pos
     obtain ⟨M,hM,done⟩ := prelim.result hadm capGood hd angular
     have fit : (M:ℝ) * (2 * s.lam * pulse s ^ 2) ≤ 2 * s.lam * v594492 s ^ 2 := by
       have s1 := mul_le_mul_of_nonneg_left

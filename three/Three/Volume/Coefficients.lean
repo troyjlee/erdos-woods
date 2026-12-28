@@ -31,7 +31,7 @@ private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507
     (f : Module.Dual (w646443 p) w065886.N.tov747052.W) {e : ℝ} (heN : 0 ≤ e * P.N) (w807147 : (1 - e) * P.N ≤ h) (w291740 : (1 - e) * P.N ≤ p)
     (hO : w065886.L.lift (X.v129527 P) ≤ w065886.G.v121055 {t | (1 - e) * P.N ≤ w404436 p 1 t})
     (hc : ∀ (ω : ι → ℝ≥0) (γ : ℝ), (∀ l, ω l ≤ 1) → w065886.L.lift (w185648 X P (.c ω γ)) ≤
-      w065886.G.v121055 {t | (γ - e/25) * P.N ≤ w404436 p (fun l => ω l) t ∨
+      w065886.G.v121055 {t | (γ - e/1000000) * P.N ≤ w404436 p (fun l => ω l) t ∨
         (1 - e) * P.N ≤ w404436 p 1 t})
     (hT : ∀ T : Finset ι, ((v834982 dep T).card : ℝ) * (P.Δ - 6) ≤ e * P.N)
     (K : w689164 (w667447 ι (ι → ℤ))) :
@@ -52,13 +52,13 @@ private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507
         · left; exact le_trans (by linarith only [heN]) ht
         · exact .inr ht
     | c ω γ =>
-      have w232266 : F ∈ w240864 p dep (w646443 p) (fun l => (ω l : ℝ)) ((γ - e/25) * P.N) ⊓
+      have w232266 : F ∈ w240864 p dep (w646443 p) (fun l => (ω l : ℝ)) ((γ - e/1000000) * P.N) ⊓
         w240864 p dep (w646443 p) 1 ((1 - e) * P.N) := w379302
       have w577641 := (Submodule.mem_inf.1 w232266).1
-      have hg := w602300 ρ f (hc ω γ hK hx) (Q := {a | (γ - e/25) * P.N ≤
+      have hg := w602300 ρ f (hc ω γ hK hx) (Q := {a | (γ - e/1000000) * P.N ≤
         w935783 p (fun l => (ω l : ℝ)) a} ∪ {a | (1 - e) * P.N ≤ w935783 p 1 a}) fun a t ht hat => by
           rcases ht with ht | ht
-          · exact Or.inl (show (γ - e/25) * P.N ≤ w935783 p (fun l => (ω l : ℝ)) a by rw [hat]; exact ht)
+          · exact Or.inl (show (γ - e/1000000) * P.N ≤ w935783 p (fun l => (ω l : ℝ)) a by rw [hat]; exact ht)
           · exact Or.inr (show (1 - e) * P.N ≤ w935783 p 1 a by rw [hat]; exact ht)
       rw [restrictSupport_eq_span, Set.image_union, Submodule.span_union, ← restrictSupport_eq_span,
         ← restrictSupport_eq_span] at hg

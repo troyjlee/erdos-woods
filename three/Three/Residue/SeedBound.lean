@@ -20,7 +20,7 @@ open w439130.E.w999802
 theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w316566 : ε ≤ 1)
     (hP : 10^6 * t ^ 2 ≤ ε ^ 2 * l)
     (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 50 * ε ^ 2 * k ≤ 10000 * t ^ 2) :
-    4 * k ≤ l * t ^ 2 ∧ 46 * l * t ^ 2 ≤ (ε * l / 100) ^ 2 ∧
+    4 * k ≤ l ∧ 46 * l * t ^ 2 ≤ (ε * l / 100) ^ 2 ∧
       n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε ∧ 2 * k * l⁻¹ ^ 3 ≤ ε ∧ l⁻¹ ≤ t / 20 := by
   have tp : 0 < t := by linarith only [ht]
   have hl : 0 < l := pos_of_mul_pos_right ((by positivity : 0 < 10^6 * t ^ 2).trans_le hP) (sq_nonneg _)
@@ -38,8 +38,7 @@ theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w31
     have : n * (2 * k + 2) ≤ t * l := mul_le_mul hn tw (by linarith) tp.le
     exact this.trans ((mul_le_mul hs hll hl.le (by positivity)).trans_eq (by ring))
   refine ⟨?_, ?_, q, ?_, ?_⟩
-  · have : 1 ≤ t ^ 2 := one_le_pow₀ (by linarith : 1 ≤ t)
-    linarith only [nsmall, w532320, le_mul_of_one_le_right hl.le this]
+  · linarith only [nsmall, w532320]
   · linarith only [mul_le_mul_of_nonneg_right hP hl.le,mul_nonneg hl.le (sq_nonneg t)]
   · refine le_trans ?_ q
     exact (le_add_of_nonneg_right (by positivity)).trans (le_mul_of_one_le_left (by positivity) hn1)

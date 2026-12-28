@@ -53,7 +53,7 @@ structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) : Pro
 is sufficient to absorb the additive error from the lower test. -/
 theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
-    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/300) (hF0 : 0≤F)
+    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/30000) (hF0 : 0≤F)
     (volume : 1 + δ ≤ F*v) (hm : (5:ℝ) ≤ m)
     (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ δ * (m:ℝ))
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
@@ -124,7 +124,7 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
           unfold fee gap
           split
           · apply le_of_eq;ring
-          linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 101 * e)]
+          linarith only [mul_nonneg (mul_nonneg he0.le posN.le) (by linarith : 0 ≤ 1 - 10001 * e)]
         · rw [G.w762771.w053617 degrees]
           refine vanishes _ ?_
           rcases List.mem_cons.1 hv' with rfl | h
@@ -135,8 +135,8 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
   · intro z T a' K Q hT ha' hK hwK hQ hA
     rw [readout, readout]
     have hx : e ≤ (1 - e) * a' - e := by
-      linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (by linarith : 0 ≤ a' - 201/100 * e),
-        mul_nonneg he0.le (by linarith : 0 ≤ 1 - 201 * e)]
+      linarith only [mul_nonneg (by linarith : 0 ≤ 1 - e) (by linarith : 0 ≤ a' - 20001/10000 * e),
+        mul_nonneg he0.le (by linarith : 0 ≤ 1 - 20001 * e)]
     have key := lower (fun l => (((y z l : ZMod (p ^ n))).val : ℤ)) T
       ((1 - e) * a' - e)
       ((K.map (w300223 e)).map (G.w984794 fun v l => (((y v l : ZMod (p ^ n))).val : ℤ))) hT hx
@@ -161,7 +161,7 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
       obtain ⟨H, hH, hGH⟩ := unit p ι dep _ Q G' (2 * e * P.N) hQ'
       obtain ⟨h, hmem⟩ := hA H (w816255 (by
         rw [← hPN]
-        linarith only [mul_pos (mul_pos he0 posN) (show 0 < 1 - 201 * e by linarith)]) hH)
+        linarith only [mul_pos (mul_pos he0 posN) (show 0 < 1 - 20001 * e by linarith)]) hH)
       have hFH := shift p ι V dep (s.base.N * σ) e (by rw [←hPN];exact posN.le) y
         (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) K
         (fun v l => (G.w764462.w350706 (depth l).2 _).symm) ⟨Q * H, h⟩ hmem
@@ -172,7 +172,7 @@ theorem calibrateWith {δ : ℝ} (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} 
 
 theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
-    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/300) (hF0 : 0≤F)
+    (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/30000) (hF0 : 0≤F)
     (volume : 2 ≤ F*v) (hm : (5:ℝ) ≤ m)
     (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ (m:ℝ))
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :

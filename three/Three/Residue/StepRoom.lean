@@ -33,7 +33,7 @@ theorem step_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k
   intro P Θ ρ l t D
   have hρ : 1 ≤ ρ := by exact_mod_cast h.rho_one
   have hP : 1 ≤ P := one_le_pow₀ h.boost_one
-  have hΘ : 202 * ρ ≤ Θ := h.boost_lower
+  have hΘ : 61 * ρ ≤ Θ := h.boost_lower
   have fp : 0 < D := h.fund_pos
   have floor : 10^6 ≤ l * t^2 := h.product_floor
   have a : 0 ≤ l*t^2 := by linarith only [floor]

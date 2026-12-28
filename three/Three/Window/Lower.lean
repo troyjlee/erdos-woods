@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (2197/500*e) : Expr).map (Volume.refund e) =
-      w213154 (.node first) ws Finset.univ (2197/500*e) := by
+    (w213154 (.node first) ws Finset.univ (435151/100000*e) : Expr).map (Volume.refund e) =
+      w213154 (.node first) ws Finset.univ (435151/100000*e) := by
   induction ws with
   | nil => rfl
   | cons v ws ih =>
@@ -40,7 +40,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=2197/500*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=435151/100000*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -50,11 +50,11 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
     have hjp : 0 < j := by exact_mod_cast (lt_of_le_of_lt (show (0:ℝ) ≤ _ by positivity) ht)
     exact Subtype.ext (hj.resolve_left hjp.ne')
   have hc' : C' ∈ piece p L a q t atOrigin :=
-    zero_part (c:=price+151/50*e) (T:=flagSet) a q t (by positivity) oc
+    zero_part (c:=price+30002/10000*e) (T:=flagSet) a q t (by positivity) oc
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (2197/500*e)).map (Volume.refund e)
+    (((w213154 (.node first) others Finset.univ (435151/100000*e)).map (Volume.refund e)
       ⊓ atOrigin) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩
@@ -65,7 +65,7 @@ theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
     (h : LowerTest p L (filters p a) (cost (Closed p) (prices p)) (atPoint (goal p a q t))) :
     1 ≤ len source main := by
   obtain ⟨F,hf,works⟩ := h
-  refine data.lower .goal Finset.univ (201/100*e) main F
+  refine data.lower .goal Finset.univ (20001/10000*e) main F
     ⟨.s,Finset.mem_univ _⟩ le_rfl main_valid main_small ?_ ?_
   · exact (ev_eq (goal p a q t) F).trans_ne hf
   intro G hG

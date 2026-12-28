@@ -83,10 +83,13 @@ theorem clip {L : Type} [w694147 L] (x : w560912 L) (a : ℝ≥0) (hx : w523772 
 variable {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
 include hA
 
-theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (hlr : 40 * Real.log s.lam ≤ r)
+/-- Clip at a specified range after establishing the subgaussian tail estimate.
+The smoothing parameter r controls accuracy independently of the chosen width. -/
+theorem rat_range {r W : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (hlr : 40 * Real.log s.lam ≤ r)
     (x : w142571 v642603) (hx : x.v818032)
-    (norm : w225675 (A.F x) ^ 2 ≤ r ^ 2) :
-    ∃ w, IsRat d w (r ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
+    (norm : w225675 (A.F x) ^ 2 ≤ r ^ 2)
+    (hW : W ≤ r^2) (fall : 10 * √r * w225675 (A.F x) ≤ W - 1) :
+    ∃ w, IsRat d w W s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
   have hl := (pow_le_pow_left₀ (show 0 ≤ r by linarith) hr 2).trans (h.room (show 2 ≤ 40 by decide))
   have hC : 2 * 2000 * r ^ 1 ≤ s.lam :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) hr 1) (by norm_num)).trans
@@ -96,13 +99,11 @@ theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (h
   have δ₁ := h.step h.scale 2
   have δ₂ := h.tiny_one 2
   have hn : w225675 (A.F x) ≤ (r) := (pow_le_pow_iff_left₀ (w603083 _) (by linarith) two_ne_zero).1 norm
-  obtain ⟨a, ha⟩ : ∃ a : ℝ≥0, (a : ℝ) = (r) ^ 2 - 1 := ⟨⟨_, by nlinarith⟩, rfl⟩
-  have w278090 : 10 * √(r) * w225675 (A.F x) ≤ a := by
-    have root : 11 ≤ √(r) := Real.le_sqrt_of_sq_le (by linarith)
-    have sq : √(r) * √(r) = (r) := Real.mul_self_sqrt (by linarith)
-    calc 10 * √(r) * w225675 (A.F x) ≤ 10 * √(r) * (r) := by gcongr
-      _ ≤ ((r) - 1) * (r) := by gcongr; nlinarith
-      _ ≤ a := by nlinarith
+  have a0 : 0 ≤ W-1 := le_trans
+    (mul_nonneg (by positivity : (0:ℝ) ≤ 10 * √r) (w603083 _)) fall
+  let a : ℝ≥0 := ⟨W-1,a0⟩
+  have ha : (a:ℝ) = W-1 := rfl
+  have w278090 : 10 * √r * w225675 (A.F x) ≤ a := fall
   have tail := h.clip_budget (by linarith only [ht]) hlr (A.F x) a (w407632 hx) (by linarith [le_self_pow₀ hl₁ (show (3 : ℕ) ≠ 0 by decide)]) w278090
   obtain ⟨fin, height⟩ := hA.w780036 x _ 0 δ₀ a hx
   have w305471 : dist (((A.F x).v189190 _ 0 δ₀).v311397 a) (A.F x) ≤ s.w109547 2 := by
@@ -117,6 +118,34 @@ theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (h
   have := mul_le_mul_of_nonneg_left (show w225675 (A.F x) + s.w109547 (2 + 1) ≤ 2 * (r) by linarith) hA.nonneg
   rw [pow_one] at hC
   linarith
+
+theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (hlr : 40 * Real.log s.lam ≤ r)
+    (x : w142571 v642603) (hx : x.v818032)
+    (norm : w225675 (A.F x) ^ 2 ≤ r ^ 2) :
+    ∃ w, IsRat d w (r ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
+  apply h.rat_range hA ht hr hlr x hx norm le_rfl
+  have hn := (pow_le_pow_iff_left₀ (w603083 _) (by linarith : 0 ≤ r) two_ne_zero).1 norm
+  have root : 11 ≤ √r := Real.le_sqrt_of_sq_le (by linarith)
+  have sq : √r * √r = r := Real.mul_self_sqrt (by linarith)
+  calc 10 * √r * w225675 (A.F x) ≤ 10 * √r * r := by gcongr
+    _ ≤ (r-1) * r := by gcongr; nlinarith
+    _ ≤ _ := by nlinarith
+
+/-- The two entries of the seed have joint entropy at most 225r.
+This gives width linear in r for the clipped frequency. -/
+theorem seed_frequency {r : ℝ} (ht : (10:ℝ)^6 ≤ r) (hr : r ≤ v594492 s)
+    (hlr : 40 * Real.log s.lam ≤ r) {Γ : Type} (Z : w131897 → Γ)
+    (hZ : Loc Z) (hH : H Z ≤ 225*r) :
+    ∃ w, IsRat d w (160*r) s.lam ∧ dist w (w851296 A.tow058570 Z) ≤ s.w109547 2 := by
+  have hsize := (w761826 (W := A.tow058570) hZ).trans_le hH
+  refine h.rat_range hA ht hr hlr _ (w437213 hZ) (hsize.trans (by nlinarith)) (by nlinarith) ?_
+  have hp : 0 < r := by linarith
+  refine le_trans (b := 150 * r) ?_ (by linarith)
+  refine (pow_le_pow_iff_left₀ (mul_nonneg (by positivity) (w603083 _))
+    (by positivity) two_ne_zero).1 ?_
+  rw [mul_pow,mul_pow, Real.sq_sqrt hp.le]
+  change 10 ^ 2 * r * w225675 (w851296 A.tow058570 Z) ^ 2 ≤ _
+  linarith only [mul_le_mul_of_nonneg_left hsize hp.le]
 
 theorem rat (x : w142571 v642603) (hx : x.v818032)
     (norm : w225675 (A.F x) ^ 2 ≤ v594492 s ^ 2) :

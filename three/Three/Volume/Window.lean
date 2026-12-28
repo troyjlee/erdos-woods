@@ -7,7 +7,7 @@ import P.M81580
 The grid and the source use the same set of axes, so no shift of
 threshold is needed to pass between them. When going to a strict
 subset we still charge the full width. At a degree cutoff only the
-rounding of each coordinate is needed. We leave one twenty-fifth
+rounding of each coordinate is needed. We leave one millionth
 of the usual fee for that purpose.
 
 The interface tracks the two changes at once. Its weaker consequence
@@ -29,14 +29,14 @@ variable {ι V : Type}
 
 def refund (e : ℝ) : w667447 ι V → w667447 ι V
   | .t z T θ => .t z T θ
-  | .c ω γ => .c ω (γ + 24/25 * e)
+  | .c ω γ => .c ω (γ + 999999/1000000 * e)
 
 def loosen (e : ℝ) : w667447 ι (ι → ℤ) → w667447 ι (ι → ℤ)
   | .t z T θ => .t z T (θ + e)
-  | .c ω γ => .c ω (γ - e/25)
+  | .c ω γ => .c ω (γ - e/1000000)
 
 def fee [DecidableEq ι] (e : ℝ) (T T' : Finset ι) : ℝ :=
-  if T = T' then 0 else 101/100*e
+  if T = T' then 0 else 10001/10000*e
 
 def gap [DecidableEq ι] (e : ℝ) (T T' : Finset ι) : ℝ :=
   if T = T' then 0 else e
@@ -51,9 +51,9 @@ structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι
       (∀ v ∈ w :: ws, F ∈ w084218 dep (w702044 p) (w664217 p (w702044 p) (y v)) (w502878 T) ((c - a - fee e T T') * N)) →
       ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F = 0) →
     len (.atom (.t z T' a)) (w213154 w ws T c) ≤ 1 / k
-  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → 201/100 * e ≤ a →
+  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → 20001/10000 * e ≤ a →
     K.v783589 (w667447.v364617 k) → w756867 K ≤ k → ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F ≠ 0 →
-    (∀ G ∈ w240864 p dep (w702044 p) 1 (201/100 * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
+    (∀ G ∈ w240864 p dep (w702044 p) 1 (20001/10000 * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
       (⟨F * G, h⟩ : w722469 p dep (w702044 p) N) ∈ w949381.w465421 p dep N y (K.map (refund e))) →
     1 ≤ len (.atom (.t z T a)) K
 
@@ -70,7 +70,7 @@ private theorem relax (hn : 0 ≤ N) (he : 0 ≤ e) (K : w689164 (w667447 ι V))
     | t => exact le_rfl
     | c ω γ =>
       intro f hf
-      exact w376082 (γ:=γ*N) (γ':=(γ+24/25*e)*N)
+      exact w376082 (γ:=γ*N) (γ':=(γ+999999/1000000*e)*N)
         (mul_le_mul_of_nonneg_right (by linarith) hn) hf
   | sup _ _ h g => exact inf_le_inf h g
   | inf _ _ h g => exact sup_le_sup h g
@@ -117,8 +117,8 @@ theorem shifted : Shifted := by
     | c ω γ =>
       intro F hF
       refine ⟨?_, F.2⟩
-      change F.1 ∈ w240864 p dep (w646443 p) (fun l => (ω l : ℝ)) (((1 - e) * γ + e - e/25) * N)
-      exact w376082 (γ:=(γ+24/25*e)*((1-e)*N)) (by nlinarith only [mul_nonneg (sq_nonneg e) hn]) hF
+      change F.1 ∈ w240864 p dep (w646443 p) (fun l => (ω l : ℝ)) (((1 - e) * γ + e - e/1000000) * N)
+      exact w376082 (γ:=(γ+999999/1000000*e)*((1-e)*N)) (by nlinarith only [mul_nonneg (sq_nonneg e) hn]) hF
   | sup x x' ih ih' =>
     intro F hF
     exact ⟨ih hF.1, ih' hF.2⟩

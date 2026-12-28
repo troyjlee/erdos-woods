@@ -190,12 +190,14 @@ theorem supply : FinalStep := by
     exact (w155199 W).2 k s hk hs0 hs
   · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t
     rw [hl]
+    have hlog : 0 ≤ Real.log W.J :=
+      Real.log_nonneg ((by norm_num : (1:ℝ) ≤ 20).trans W.scales.w310904)
     unfold Lift.w513643
     refine ⟨by positivity, (le_div_iff₀ tpos).mpr ?_⟩
     rw [pow_succ W.t W.b]
     have e := mul_le_mul_of_nonneg_left hB.allowance (pow_nonneg t0 W.b)
     have k := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (pow_nonneg t0 W.b) w605702 2) w571582.le
-    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (8 * 10^95 * (2 * Real.log W.J + 4)^10) by positivity]
+    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (8 * 10^83 * (2 * Real.log W.J + 4)^7) by positivity]
   · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (4 / W.t ^ 3 + 1 / W.t ^ 5)
     rw [hl]
     unfold Lift.w302694

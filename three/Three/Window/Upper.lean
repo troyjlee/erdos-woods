@@ -6,7 +6,7 @@ import Three.Rule.Length
 
 After a change of length by a factor 100002/100000, the existing
 reciprocal interpolation theorem suffices. The full grid test uses no
-gap and the one-axis flag uses 101ε/100. In the lower test only the
+gap and the one-axis flag uses 10001ε/10000. In the lower test only the
 coefficient cut changes upon recovering the rounding margin.
 -/
 
@@ -36,7 +36,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
       (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (201/100*e) (2197/500*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (435151/100000*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -50,8 +50,8 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 2197/500*e-201/100*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
-      298/125*e by simp [Volume.fee];ring] at hj
+  rw [show 435151/100000*e-20001/10000*e-Volume.fee e (Finset.univ : Finset Axis) Finset.univ =
+      235141/100000*e by simp [Volume.fee];ring] at hj
   apply w230301.mpr
   intro u hu
   apply lt_of_le_of_lt _ (w230301.mp hj u hu)
@@ -61,7 +61,7 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
 theorem upper_goal (data : Family p L a q t len) :
     len source atGoal ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal .goal [] flagSet Finset.univ (201/100*e) (151/50*e)
+  apply data.upper .goal .goal [] flagSet Finset.univ (20001/10000*e) (30002/10000*e)
     ⟨.W,by decide⟩ (Finset.subset_univ _)
   intro F _ ho
   have h₀ := ho .goal (by simp)
@@ -69,7 +69,7 @@ theorem upper_goal (data : Family p L a q t len) :
     intro h
     have a : Axis.s ∈ flagSet := h.symm ▸ Finset.mem_univ _
     exact (by decide : Axis.s ∉ flagSet) a
-  rw [show 151/50*e-201/100*e-Volume.fee e flagSet Finset.univ = 0 by
+  rw [show 30002/10000*e-20001/10000*e-Volume.fee e flagSet Finset.univ = 0 by
     simp only [Volume.fee,ne,↓reduceIte];ring] at h₀
   change ev (Closed p) depth (goal p a q t) F = 0
   refine (ev_eq (goal p a q t) F).trans (at_target (T:=flagSet) ?_)

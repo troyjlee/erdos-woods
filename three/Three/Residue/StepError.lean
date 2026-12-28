@@ -17,7 +17,7 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w439130.E.w999802
 
-theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 202 * ρ ≤ Θ)
+theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 61 * ρ ≤ Θ)
     (hε : 0 < ε) (w911673 : 10^6 ≤ ε ^ 2 * l) (w316566 : ε ≤ 1) (hP : 1 ≤ P)
     (hl : 40 * ρ * P * t ^ 2 ≤ l) (he : e = P * ε * l) :
     30 ≤ e ∧

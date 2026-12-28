@@ -6,7 +6,7 @@ import Three.Residue.BalancedRound
 # Quantitative reserve for the balanced energy argument
 
 We choose interpolation order ⌈λ · ratio/t⌉. The degree increment at
-each step is at most λ³ pulse⁶ times the mesh factor. The scalar multiplying the degree in
+each step is at most λ³ pulse³ times the mesh factor. The scalar multiplying the degree in
 the potential is chosen so that a single such increment is
 negligible compared with its reserve.
 -/
@@ -21,10 +21,10 @@ open scoped NNReal BigOperators
 def mesh [v080436] (s : Sc) := 200 * pulse s / slender s
 /-- The angular drift is linear in the number of steps, whereas the
 smooth loss accumulates quadratically in its own mesh scale. -/
-def ratio (s : Sc) := 3 * 10^37 * cycles s^2
+def ratio (s : Sc) := 3 * 10^30 * cycles s^2
 def rim [v080436] (s : Sc) := mesh s * ratio s / v594492 s
 def order [v080436] (s : Sc) : ℝ := ratio s / v594492 s
-def energyFee [v080436] (s : Sc) := s.lam^3 * pulse s ^ 6 * order s
+def energyFee [v080436] (s : Sc) := s.lam^3 * (3*10^7 * pulse s ^ 3) * order s
 def countSites (s : Sc) : ℝ := w716020 10 s.J
 def chargeRate [v080436] (s : Sc) := 8 * countSites s / credit s
 def cap [v080436] (s : Sc) (k : ℕ) : ℝ := 5 + (k:ℝ) * (129/(mesh s)^2)
@@ -34,9 +34,8 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem slender_le : slender s ≤ 1 := by
-  rw [slender,div_le_iff₀ (by norm_num : (0:ℝ) < 3072 * 10^8),one_mul]
-  exact (pow_le_one₀ (h.epsilon.trans_le h.diagonal_le).le (show diagonalAcc s ≤ 1 by linarith only [h.diagonal_tol])).trans
-    (by norm_num)
+  exact inv_le_one_of_one_le₀ (one_le_mul_of_one_le_of_one_le
+    (by norm_num : (1:ℝ) ≤ 10^10) (one_le_pow₀ h.one))
 
 theorem mesh_floor : 100 ≤ mesh s := by
   rw [mesh,le_div_iff₀ h.slender_pos]
@@ -76,11 +75,11 @@ theorem probe : 768 * (mesh s)^2 ≤ s.lam * order s := by
   have hz := zero_lt_one.trans_le h.cycle_one
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower h.order_pos.le)
   calc
-    _ = 12192768 * 10^30 * cycles s^2 * v594492 s^40 := by
-      unfold mesh slender diagonalAcc pulse
+    _ = 1354752 * 10^24 * cycles s^2 * v594492 s^40 := by
+      unfold mesh slender pulse
       field_simp
       ring
-    _ ≤ 15000000 * 10^30 * cycles s^2 * v594492 s^40 := by gcongr; norm_num
+    _ ≤ 1500000 * 10^24 * cycles s^2 * v594492 s^40 := by gcongr; norm_num
     _ = _ := by unfold order ratio; field_simp; ring
 
 theorem probe_big : 100 ≤ s.lam * order s := by
@@ -98,13 +97,13 @@ theorem mesh_high : mesh s ≤ v594492 s ^ 29 := by
   have p := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   calc
-    _ = (126*10^15 * cycles s) * v594492 s^20 := by
-      rw [mesh,slender,diagonalAcc,pulse]
+    _ = (42*10^12 * cycles s) * v594492 s^20 := by
+      rw [mesh,slender,pulse]
       field_simp
       ring
     _ ≤ v594492 s * v594492 s^20 := by
       refine mul_le_mul_of_nonneg_right (le_trans ?_ h.size.window) (by positivity)
-      change 126*10^15 * cycles s ≤ 2 * 10 ^ 144 * cycles s ^ 72
+      change 42*10^12 * cycles s ≤ 2 * 10 ^ 144 * cycles s ^ 72
       exact mul_le_mul (by norm_num) (le_self_pow₀ h.cycle_one (by decide))
         hz.le (by norm_num)
     _ ≤ _ := by rw [←pow_succ']; exact pow_le_pow_right₀ h.one (by decide)
@@ -125,14 +124,14 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have hf := h.tariff_pos
   have hz := h.cycle_one
   have hzp : 0 < cycles s := by linarith
-  have b : 4 * pulse s^6 * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
+  have b : 4 * (3*10^7 * pulse s^3) * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ = (4*21^6*(126*10^15)^2*(3*10^37)) * cycles s^10 * v594492 s^41 := by
-        unfold mesh slender diagonalAcc pulse ratio
+      _ = (4*(3*10^7*21^3)*(42*10^12)^2*(3*10^30)) * cycles s^7 * v594492 s^41 := by
+        unfold mesh slender pulse ratio
         field_simp
         ring
-      _ ≤ (5*10^80) * cycles s^10 * v594492 s^41 := by
+      _ ≤ 10^70 * cycles s^7 * v594492 s^41 := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
         exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
       _ = _ := by unfold tariff spread friction; ring
@@ -162,7 +161,7 @@ theorem rim_capacity : (mesh s)^2 ≤ depth s * rim s := by
   have hε : 100 * mesh s * v594492 s ≤ slender s * s.lam * ratio s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left h.lower he.le) (by unfold ratio; positivity : 0 ≤ ratio s))
-    rw [mesh,slender,diagonalAcc,pulse,ratio]
+    rw [mesh,slender,pulse,ratio]
     field_simp
     linarith only [hc]
   have hm := h.mesh_pos

@@ -6,7 +6,7 @@ import P.M78262
 
 Specialize the Project 11 internal interfaces (P.M78262) to two levels.
 Each diagonal row chooses its own upper tower. The precision is δ for
-that row and the amplification is 16384 δ⁻². Both towers use the
+that row and the amplification is 2196 δ⁻². Both towers use the
 same coarser seed precision based on the final row. The logarithmic height budget is `1000 * credit s`.
 -/
 
@@ -20,7 +20,7 @@ open w439130.E.w999802
 
 variable [v080436] {A : v746865} (d : v622112 A)
 
-def slender (s : Sc) : ℝ := diagonalAcc s ^ 5 / (3072 * 10^8)
+def slender (s : Sc) : ℝ := (10^10 * v594492 s ^ 20)⁻¹
 def depth (s : Sc) : ℝ := slender s * s.lam / 100
 def fund (s : Sc) : ℝ := 1000 * credit s
 
@@ -32,9 +32,9 @@ class TowerRow where
 variable [row : TowerRow]
 
 def target (s : Sc) : ℝ := initialAcc s row.index
-def rho (s : Sc) : ℝ≥0 := (64 * (target s)⁻¹ ^ 2).toNNReal
+def rho (s : Sc) : ℝ≥0 := (36 * (target s)⁻¹ ^ 2).toNNReal
 def shadow (s : Sc) : ℝ := v066965 s + 2 / rho s
-def boost (s : Sc) : ℝ := 16384 * (target s)⁻¹ ^ 2
+def boost (s : Sc) : ℝ := 2196 * (target s)⁻¹ ^ 2
 
 structure Towers {s : Sc} (𝒮 : w181769.w889322 A 2 10 s) where
   D : ∀ p, v873289 (𝒮 p).W

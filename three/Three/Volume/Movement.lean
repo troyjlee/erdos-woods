@@ -96,8 +96,8 @@ theorem move : MovementStep := by
       change _ ≤ w404436 p (fun l => (w l : ℝ)) t
       simp only [w404436]
       have hb : (1:ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
-      have hΔ : 80 ≤ P.Δ := by
-        have h := (scale _ n a e σ _ S.sizes rfl).1
+      have hΔ : 3000000 ≤ P.Δ := by
+        have h : 3000000 * (Fintype.card (v973332 dep):ℝ) ≤ P.Δ := S.sizes.geometry.1
         linarith
       change _ ≤ e * P.N at w328243
       nlinarith

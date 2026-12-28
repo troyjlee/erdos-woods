@@ -8,7 +8,7 @@ import P.M98521
 Adapted from the fixed-prime and rational-box argument in
 Project 11 (P.M46881). The logarithmic error and bad-prime
 counts need only λ⁴ ≤ J. We evaluate the interpolation charge
-as λ³t⁶ times the mesh factor, allowing a larger interpolation order while using
+as λ³ pulse³ times the mesh factor, allowing a larger interpolation order while using
 the joint potential to bound the cost of the iteration.
 -/
 
@@ -32,21 +32,19 @@ open private w439130.E.w999802.w282232.v630472 from P.M46881
 open private w439130.E.w999802.w282232.w871998 from P.M46881
 open private w439130.E.w999802.w282232.w134043 from P.M46881
 
-private theorem energy_fee {C t l k R₀ X B : ℝ} (hB : 0 < B) (C0 : 0 ≤ C) (hC : 198 * C ≤ t)
-    (t1 : 1 ≤ t) (w344057 : t ^ 6 ≤ l)
-    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * B) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2)
-    (hX : Real.log X ≤ 11 * t) :
-    C * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * t ^ 6 * B) := by
-  have t0 : 0 ≤ t := by linarith
-  have w702372 : 0 ≤ l := le_trans (by positivity) w344057
+/-- The seed and every subsequent interpolation have range O(λ·pulse).
+The logarithm of the coefficient height contributes one further pulse. -/
+private theorem energy_fee {t l k R₀ X B : ℝ} (hB : 0 < B)
+    (t0 : 0 < t) (hl : 0 < l)
+    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * B) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 161 * l * t)
+    (hX : Real.log X ≤ 11 * (t/42)) :
+    2000 * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * (3*10^7 * t^3) * B) := by
   calc
-    _ ≤ C * (k * R₀) ^ 2 * (11 * t) := mul_le_mul_of_nonneg_left hX (by positivity)
-    _ = k * (11 * C * (k * R₀ ^ 2 * t)) := by ring
-    _ ≤ k * (11 * C * ((2 * l * B) * (3 * l * t ^ 2) ^ 2 * t)) := by
-      gcongr
-    _ = k * ((198 * C) * (l ^ 3 * t ^ 5 * B)) := by ring
-    _ ≤ k * (t * (l ^ 3 * t ^ 5 * B)) := by gcongr
-    _ = _ := by ring
+    _ ≤ 2000 * (k * R₀) ^ 2 * (11 * (t/42)) := mul_le_mul_of_nonneg_left hX (by positivity)
+    _ = k * (22000 * (k * R₀ ^ 2 * (t/42))) := by ring
+    _ ≤ k * (22000 * ((2 * l * B) * (161 * l * t) ^ 2 * (t/42))) := by gcongr
+    _ ≤ _ := by
+      linarith only [mul_nonneg w450000 (show 0 ≤ l^3 * t^3 * B by positivity)]
 
 private theorem w216896 {t l J H k R₀ : ℝ} (w344057 : 108 * t ^ 16 ≤ t^17) (w568345 : 10 ^ 6 ≤ l)
     (w446294 : l^2 * t^17 ≤ J) (hH : H ≤ 9 * J ^ 10) (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * t ^ 14) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 3 * l * t ^ 2) :
@@ -81,7 +79,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
-    R ≤ 2 * s.lam * pulse s ^ 2 → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
+    R ≤ s.lam * (160 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 3 / 2 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
     Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 129/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + depth s ^ 2 / 2 ∧
@@ -95,8 +93,6 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
   have w344057 := hs.pulse_room (show 32 ≤ 40 by decide)
   have w446294 := hs.power (show 2 ≤ 2 by decide)
   have w479897 := hs.pulse_log
-  have hC : 198 * (2000:ℝ) ≤ pulse s := by linarith only [hs.pulse_big]
-  have C0 : 0 ≤ (2000:ℝ) := hA.nonneg
   have t1 : (1 : ℝ) ≤ pulse s := le_trans (by norm_num) w673434
   have w954714 : pulse s ^ 6 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans w344057
   have w562294 : pulse s ≤ s.lam := (le_self_pow₀ t1 (by norm_num)).trans w344057
@@ -170,7 +166,11 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     omega⟩
   have w682158 : 2 ≤ s.lam * pulse s ^ 2 :=
     le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le (one_le_pow₀ t1))
-  have w870891 : (R₀ : ℝ) ≤ 3 * s.lam * pulse s ^ 2 := by linarith only [w314851, hR, w682158]
+  have wR_seed : (R₀ : ℝ) ≤ 161 * s.lam * pulse s := by
+    linarith only [w314851, hR, w568345, mul_le_mul_of_nonneg_left w673434 w702372.le]
+  have w870891 : (R₀ : ℝ) ≤ 3 * s.lam * pulse s ^ 2 := by
+    nlinarith only [wR_seed, mul_le_mul_of_nonneg_left w673434
+      (mul_pos w702372 hs.pulse_pos).le, mul_pos w702372 hs.pulse_pos]
   have hH : (Z.H : ℝ) ≤ 9 * s.J ^ 10 := by
     show (((k * m' : ℕ)) : ℝ) ≤ _
     push_cast
@@ -182,9 +182,10 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     refine (mul_le_mul_of_nonneg_right (by linarith only [hs.big] : 108 ≤ v594492 s) (pow_nonneg ht.le _)).trans ?_
     rw [←pow_succ']
   have hX := w216896 h108 w568345 hs.parent hH (Nat.cast_nonneg _) hkMesh (Nat.cast_nonneg _) hR0'
-  have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 w479897
+  have tight : Real.log s.J ≤ pulse s / 42 := by unfold pulse cycles; linarith
+  have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 tight
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
-    energy_fee ho C0 hC t1 w954714 (Nat.cast_nonneg _) hko (Nat.cast_nonneg _) w870891 w764872
+    energy_fee ho hs.pulse_pos hs.positive (Nat.cast_nonneg _) hko (Nat.cast_nonneg _) wR_seed w764872
   have w480155 : (Z.w492462 : ℝ) = k * R₀ := by simp [w904492.v999155.w492462, Z, w439130.E.w999802.w282232.w444893, w120792]
   obtain ⟨w617307, mean'⟩ := w439130.E.w999802.w282232.w559988 hA w450000 Z w479898 (fun a => w120792 a) (B := B) (L := energyFee s) (μ := w.v463997)
     (fun a => by show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640)
@@ -201,7 +202,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       _ = s.lam ^ 3 := by ring
   have w700731 : Real.log (2 * Z.H * Z.w492462) ≤ s.lam := by
     rw [w480155]
-    exact w764872.trans t11
+    linarith only [w764872,t11,t1]
   have w881833 : ∑ a, d.D (Z.z a) ≤ s.J ^ 3 := by
     have hle : ∀ a, d.D (Z.z a) ≤ B := fun a => by
       show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640

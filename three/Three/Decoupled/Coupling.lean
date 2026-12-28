@@ -423,15 +423,19 @@ theorem w122264.sym_dec {a : PrimeLiftDec K dep τ k_sym k_sym_fine} (h : ValidB
   change w919496.val (T ⊔ T') - w919496.val (T ⊓ T') ≤ _
   linarith [v₁.1, v₁.2, v₂.1, v₂.2]
 
-theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
+/-- For a row of large Gram norm, measure the shift against that norm.
+The unit coordinate gives a lower bound for the other rows. -/
+theorem step_coarse_scaled (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (N c : ℕ) (z : ι → ℤ)
     (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N)
     (hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y
       (N * (2 * K.rowRadius 33)) 90 c)
-    (hl : |(l : ℝ) / N - b| ≤ δ) :
+    (hl : |(l : ℝ) / N - b| ≤ δ)
+    {U : ℝ} (hU : 0 < U)
+    (hub : U ≤ max 1 (w982958.w530450 K.level (G.wt (n:=2) dep s t) 0 / K.w338779)) :
     a.w122264 (y.step l) (a.w696550 z s t b)
-      (1 / (K.Q : ℝ) ^ 22 + 2 / 5 * δ / K.w338779) (c + 2) := by
+      (1 / (K.Q : ℝ) ^ 22 + 2 / 5 * δ / (U * K.w338779)) (c + 2) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨-, -, -, -, -, -, -, -, -, -, w690640, w788802, -, w751008⟩ := w683092.w658903
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -515,11 +519,32 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : Vali
     exact Real.le_sqrt_of_sq_le (by nlinarith [Real.pi_gt_three])
   have w227713 : K.w014017 / 2 ≤ Real.sqrt (2 * Real.pi * v) := by
     rwa [mul_comm (2 * Real.pi), Real.sqrt_mul w961853.le]
-  have hsq_σ : 5 / 2 * K.w338779 ≤ Real.sqrt v * Real.sqrt (2 * Real.pi) := by
+  have hU_v : (U * K.w338779)^2 ≤ (v : ℝ) := by
+    rcases le_max_iff.mp hub with hu | hu
+    · refine le_trans ?_ hσ_v
+      exact pow_le_pow_left₀ (mul_pos hU hσ_pos).le (mul_le_of_le_one_left hσ_pos.le hu) 2
+    have hu' := (le_div_iff₀ hσ_pos).mp hu
+    rw [← Real.le_sqrt (mul_pos hU hσ_pos).le w961853.le]
+    refine hu'.trans (Real.sqrt_le_sqrt ?_)
+    obtain ⟨κ₁, l₁, hz⟩ := hex.zeta
+    have he : w225675 w ^ 2 = ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
+        v376252 (w536022 dep) 2 K.level.κ' x y * G.wt dep s t y := by
+      rw [← w903466.w206583]
+      exact hz.gram _ _ _ w062544
+    rw [w826706, Real.coe_toNNReal _ (sq_nonneg _), he]
+    unfold w982958.w028521
+    simp only [Pi.zero_apply, NNReal.coe_zero, sub_zero]
+    refine Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => ?_
+    refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ (by positivity)) (by positivity)
+    unfold v376252
+    split_ifs
+    · exact mul_le_mul_of_nonneg_left hκ₂ (by positivity)
+    · exact le_rfl
+  have hsq_σ : 5 / 2 * (U * K.w338779) ≤ Real.sqrt v * Real.sqrt (2 * Real.pi) := by
     rw [← Real.sqrt_mul w961853.le]
     refine Real.le_sqrt_of_sq_le ?_
-    have h1 : K.w338779 ^ 2 * (25 / 4 : ℝ) ≤ (v : ℝ) * (2 * Real.pi) :=
-      mul_le_mul hσ_v (by linarith [Real.pi_gt_d4]) (by norm_num) w961853.le
+    have h1 : (U * K.w338779) ^ 2 * (25 / 4 : ℝ) ≤ (v : ℝ) * (2 * Real.pi) :=
+      mul_le_mul hU_v (by linarith [Real.pi_gt_d4]) (by norm_num) w961853.le
     nlinarith
   have w424931 : y'.step ((l : ℝ) / N) = y.step l := by
     rw [w132041, w560912.w927538 (inv_ne_zero w128625.ne')]
@@ -528,13 +553,13 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : Vali
   have hR := w751008 A P y' w v e (K.w717789 22 / 6) ((l : ℝ) / N) w598398 hr hnorm w469865
   rw [w424931] at hR
   have hshift : w919496.v560712 (w.step ((l : ℝ) / N)) (w.step b) ≤
-      2 / 5 * δ / K.w338779 := by
+      2 / 5 * δ / (U * K.w338779) := by
     refine (step_val_diff w _ _).trans ?_
     rw [w788802 _ w v w598398 hnorm, w788802 _ w v w598398 hnorm]
     refine (w690640 _ _ _ (Real.sqrt_pos.2 w961853)).trans ?_
     have hδ : 0 ≤ δ := (abs_nonneg _).trans hl
-    rw [div_le_div_iff₀ (lt_of_lt_of_le (by positivity) hsq_σ) hσ_pos]
-    nlinarith [mul_le_mul_of_nonneg_left hsq_σ hδ, mul_le_mul_of_nonneg_right hl hσ_pos.le]
+    rw [div_le_div_iff₀ (lt_of_lt_of_le (by positivity) hsq_σ) (mul_pos hU hσ_pos)]
+    nlinarith [mul_le_mul_of_nonneg_left hsq_σ hδ, mul_le_mul_of_nonneg_right hl (mul_pos hU hσ_pos).le]
   have w062432 : 2 * (K.w717789 22 / 6) / Real.sqrt (2 * Real.pi * v) ≤
       (2 / 3) / (K.Q : ℝ) ^ 22 := by
     rw [div_le_div_iff₀ (lt_of_lt_of_le (by positivity) w227713) (h.w108856 22)]
@@ -595,6 +620,18 @@ theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : Vali
           2 * ((1 / 12) / (K.Q : ℝ) ^ 22) +
           2 * (K.w717789 22 / 6) / Real.sqrt (2 * Real.pi * v) ≤ _) fee
   exact (w919496.w654087 _ (w.step ((l : ℝ) / N)) _).trans (add_le_add direct hshift)
+
+theorem step_coarse_sigma (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
+    (hs : w554842 K dep τ) (N c : ℕ) (z : ι → ℤ)
+    (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ) (b δ : ℝ) (hN : 0 < N)
+    (hw : w092124 s t) (htight : Charts.TightWeight s t)
+    (hy : K.w876224 (G.v099498 dep z a.frame) ((N : ℝ≥0) • G.wt dep s t) y
+      (N * (2 * K.rowRadius 33)) 90 c)
+    (hl : |(l : ℝ) / N - b| ≤ δ) :
+    a.w122264 (y.step l) (a.w696550 z s t b)
+      (1 / (K.Q : ℝ) ^ 22 + 2 / 5 * δ / K.w338779) (c + 2) := by
+  simpa only [one_mul] using
+    a.step_coarse_scaled h hs N c z s t y l b δ hN hw htight hy hl zero_lt_one (le_max_left _ _)
 
 theorem step_coarse (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (N c : ℕ) (z : ι → ℤ)

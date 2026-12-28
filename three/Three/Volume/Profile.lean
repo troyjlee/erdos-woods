@@ -37,7 +37,7 @@ def quarter {ι : Type} [Fintype ι] (dep : ι → ℕ) (n : ℕ) (a e : ℝ)
     radius (Fintype.card (v973332 dep)) n a e w ^ 2 / (8*(β.1.2+1))) / 4
 
 def Geometry (b n : ℕ) (e σ : ℝ) (P : w478944) : Prop :=
-  80 * b ≤ P.Δ ∧ 32 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 6 * P.N ≤ σ ∧
+  3000000 * b ≤ P.Δ ∧ 32 * P.Δ ≤ P.N ∧ b * (P.Δ + 9) ≤ e * P.N ∧ 6 * P.N ≤ σ ∧
     2 * σ ≤ P.A ∧ 0 ≤ P.N ∧
     1000 * b * n ≤ σ ∧ b * (P.R + P.Δ + 2) < σ ^ 3
 
@@ -89,7 +89,8 @@ def Bounds : Prop := ∀ (b n : ℕ) (a e σ : ℝ) (P : w478944) {w : ℝ × �
 
 theorem bounds : Bounds := by
   rintro b n a e σ _ _ h rfl
-  exact h.geometry
+  exact ⟨le_trans (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg b))
+    h.geometry.1, h.geometry.2⟩
 
 def Gaussian : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n : ℕ) (a e σ : ℝ) (P : w478944) {w : ℝ × ℝ},
   (∀ l, dep l ≤ n) → Admissible (Fintype.card (v973332 dep)) n a e σ True w → P = parameters (Fintype.card (v973332 dep)) n a e σ w →
@@ -102,7 +103,7 @@ def Movement : Prop := EveryChart fun p _ ι _ _ _ _ _ e _ _ S _ P => S.X.v43613
   S.Z.G.v121055 {t | (1 + e) * P.N ≤ w404436 p 1 t} ≤ S.Z.L.lift (S.X.v129527 P) ∧
   S.Z.L.lift (S.X.v129527 P) ≤ S.Z.G.v121055 {t | (1 - e) * P.N ≤ w404436 p 1 t} ∧
   ∀ (ω : ι → ℝ≥0) (γ : ℝ), (∀ l, ω l ≤ 1) → S.Z.L.lift (w185648 S.X.tow207321 P (.c ω γ)) ≤
-    S.Z.G.v121055 {t | (γ - e/25) * P.N ≤ w404436 p (fun l => ω l) t ∨ (1 - e) * P.N ≤ w404436 p 1 t}
+    S.Z.G.v121055 {t | (γ - e/1000000) * P.N ≤ w404436 p (fun l => ω l) t ∨ (1 - e) * P.N ≤ w404436 p 1 t}
 def FirstLift : Prop := EveryChart fun _ _ _ _ _ _ _ _ _ σ _ S b P => ∀ z T (θ : ℝ), T.Nonempty →
   S.Z.v452872 (.t z T θ) ≤ S.Z.L.lift (w185648 S.X.tow207321 P (.t z T θ)) ∧
     w919496.rel (S.Z.L.lift (w185648 S.X.tow207321 P (.t z T θ))) (S.Z.v452872 (.t z T θ)) ≤ (18 / 5 * b + 3 / 4) / σ
