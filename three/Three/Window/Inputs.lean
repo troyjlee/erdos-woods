@@ -19,12 +19,12 @@ structure Inputs (s : Scale) (F : ℝ) (m : ℕ) : Prop where
   nonneg : 0 ≤ F
   km : Bridge.scale+1 ≤ m
   low : (Bridge.scale:ℝ) ≤ (1-e)*(s.base.N*m)
-  law : StrictLaw depth 2 s e Bridge.scale F m
+  law : StrictLaw depth 2 s e Bridge.scale F m (17/16)
 
 namespace Broad
 
 theorem good (σ : ℝ) (hσ : m ≤ σ) :
-    ∃ P, Good depth s e σ surplus P := by
+    ∃ P, Good depth s e σ surplus P (17/16) := by
   let b := Fintype.card (G.w036615 depth)
   let P := parameters b 2 a e σ apertures
   have hs := admissible σ hσ
@@ -65,7 +65,7 @@ theorem inputs : Inputs s F m := by
   refine ⟨Nat.cast_nonneg _,by omega,?_,?_⟩
   · rw [width,e]
     linarith only [h,Nat.cast_nonneg (α:=ℝ) Bridge.scale]
-  refine calibrateWith (δ:=1/65536) (by norm_num) (by norm_num) ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _) vol ?_
+  refine calibrateWith (r:=17/16) (by norm_num) (δ:=1/65536) (by norm_num) (by norm_num) ⟨.s⟩ coordinates hk e_pos (by norm_num [e]) (Nat.cast_nonneg _) vol ?_
     price good
   exact_mod_cast (by decide +kernel : 5 ≤ m)
 

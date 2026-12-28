@@ -61,7 +61,7 @@ private theorem rate {T : w673368} {w441847 : T.V → ℝ} {e : ℝ}
 
 theorem transfer (I : Inputs s F m) (b : Bounded adjusted s.base scale)
     (hd : s.δ ≤ 1) (hn : s.base.N ≤ 1) (he : 0 ≤ ε) (hj : 0 < J)
-    (pay : F * error s ε ≤ (1-e)*(e/5))
+    (pay : F * error s ε ≤ (1-e)*(e/10))
     (frames : Arithmetic.Frames adjusted s.base scale capacity m D J ε (graph.list s initial)) :
     Required D J := by
   have km := I.km

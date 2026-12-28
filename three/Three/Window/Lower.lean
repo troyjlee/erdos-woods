@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (379891/100000*e) : Expr).map (Volume.refund depth e) =
-      w213154 (.node first) ws Finset.univ (379891/100000*e) := by
+    (w213154 (.node first) ws Finset.univ (201647/100000*e) : Expr).map (Volume.refund depth e) =
+      w213154 (.node first) ws Finset.univ (201647/100000*e) := by
   have card : (w779380.v834982 depth Finset.univ).card = 16 := by
     have t : w779380.v834982 depth Finset.univ = Finset.univ := by
       ext; simp [w779380.v834982]
@@ -36,8 +36,8 @@ private theorem refund_grid (ws : List Label) :
   | cons v ws ih =>
     simp only [w213154,w689164.v350108,List.map_cons,List.foldr_cons] at ih ⊢
     have head :
-        (w689164.atom (.t v Finset.univ (379891/100000*e)) : Expr).map (Volume.refund depth e) =
-        w689164.atom (.t v Finset.univ (379891/100000*e)) := by
+        (w689164.atom (.t v Finset.univ (201647/100000*e)) : Expr).map (Volume.refund depth e) =
+        w689164.atom (.t v Finset.univ (201647/100000*e)) := by
       simp [w689164.map,Volume.refund,none]
     exact congrArg₂ w689164.sup head ih
 
@@ -52,7 +52,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=379891/100000*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=201647/100000*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -62,15 +62,15 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
     have hjp : 0 < j := by exact_mod_cast (lt_of_le_of_lt (show (0:ℝ) ≤ _ by positivity) ht)
     exact Subtype.ext (hj.resolve_left hjp.ne')
   have hc' : C' ∈ piece p L a q t (atOrigin.map (Volume.refund depth e)) := by
-    change C' ∈ piece p L a q t (.atom (.t .orig flagSet (price+29377/10000*e -
+    change C' ∈ piece p L a q t (.atom (.t .orig flagSet (price+20002/10000*e -
       Volume.rebate depth flagSet e)))
-    rw [show price+29377/10000*e - Volume.rebate depth flagSet e =
-        price+20002/10000*e by simp only [Volume.rebate,flag_share,↓reduceIte];ring]
-    exact zero_part (c:=price+20002/10000*e) (T:=flagSet) a q t (by positivity) oc
+    rw [show price+20002/10000*e - Volume.rebate depth flagSet e =
+        price+10627/10000*e by simp only [Volume.rebate,flag_share,↓reduceIte];ring]
+    exact zero_part (c:=price+10627/10000*e) (T:=flagSet) a q t (by positivity) oc
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (379891/100000*e)).map (Volume.refund depth e)
+    (((w213154 (.node first) others Finset.univ (201647/100000*e)).map (Volume.refund depth e)
       ⊓ atOrigin.map (Volume.refund depth e)) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩
@@ -81,10 +81,11 @@ theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
     (h : LowerTest p L (filters p a) (cost (Closed p) (prices p)) (atPoint (goal p a q t))) :
     1 ≤ len source main := by
   obtain ⟨F,hf,works⟩ := h
-  refine data.lower .goal Finset.univ (20001/10000*e) main F
-    ⟨.s,Finset.mem_univ _⟩ le_rfl (.inl rfl) main_valid main_small ?_ ?_
+  refine data.lower .goal Finset.univ (10626/10000*e) main F
+    ⟨.s,Finset.mem_univ _⟩ (by norm_num [e]) (.inl rfl) main_valid main_small ?_ ?_
   · exact (ev_eq (goal p a q t) F).trans_ne hf
   intro G hG
+  rw [show (17/16 + 1/10000:ℝ) = 10626/10000 by norm_num] at hG
   have he := e_pos
   exact admit q t hl (works G ((Bridge.ordinary (by positivity)).mpr hG))
 

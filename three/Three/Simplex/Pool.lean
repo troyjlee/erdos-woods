@@ -6,7 +6,8 @@ import Three.Simplex.Clipped
 For twelve free coordinates use y and the unused strip width q − x − y.
 In the other four coordinates use b − x and that same width. The second
 variable has a separate upper bound in every coordinate. Only twelve
-of them contribute to the simplex constraint.
+of them contribute to the simplex constraint. After reserving the four
+mandatory widths, thirteen of the seventeen units remain.
 -/
 
 set_option autoImplicit false
@@ -67,11 +68,11 @@ def cuts (D : Finset B) : Finset (B ⊕ Free D) := Finset.univ.map
 def pool (q d : ℝ) (b : B → ℝ) (D : Finset B) : Set (B → ℝ × ℝ) :=
   {ω | (∀ i, 0 ≤ (if i ∈ D then (ω i).2 else b i - (ω i).1)) ∧
     (∀ i, q - ((ω i).1 + (ω i).2) ∈ Ico 0 d) ∧
-    (∑ i, if i ∈ D then q - (ω i).1 else b i - (ω i).1) ≤ 28*d}
+    (∑ i, if i ∈ D then q - (ω i).1 else b i - (ω i).1) ≤ 13*d}
 
 private theorem pool_eq (q d : ℝ) (b : B → ℝ) (D : Finset B) :
     pool q d b D = (fun ω => pack D (fun i => plane (i ∈ D) q (b i) (ω i))) ⁻¹'
-      (clipped (cuts D) (28*d) d ×ˢ Set.univ.pi fun _ : Other D => Ico 0 d) := by
+      (clipped (cuts D) (13*d) d ×ˢ Set.univ.pi fun _ : Other D => Ico 0 d) := by
   ext ω
   let z := fun i => plane (i ∈ D) q (b i) (ω i)
   have eq : ∑ i, (pack D z).1 i =
@@ -85,7 +86,7 @@ private theorem pool_eq (q d : ℝ) (b : B → ℝ) (D : Finset B) :
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases hi : i ∈ D <;> simp [z,plane,hi]
     ring
-  change _ ↔ (((∀ j, 0 ≤ (pack D z).1 j) ∧ ∑ j, (pack D z).1 j ≤ 28*d) ∧
+  change _ ↔ (((∀ j, 0 ≤ (pack D z).1 j) ∧ ∑ j, (pack D z).1 j ≤ 13*d) ∧
     (∀ j ∈ cuts D, (pack D z).1 j < d)) ∧ (pack D z).2 ∈ Set.univ.pi _
   rw [eq,mem_univ_pi]
   constructor

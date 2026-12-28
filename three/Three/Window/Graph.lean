@@ -29,7 +29,9 @@ theorem quarter : e ≤ 1/4 := by norm_num [e]
 theorem origin : OriginBound adjusted initial := by
   intro r' hr'
   obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hr'
-  exact w010178 e_pos.le quarter (start_ok r hr).1 (start_ok r hr).2.1
+  change 0 ≤ (1-e)*(10626/10000*e)-e ∧ (1-e)*(10626/10000*e)-e ≤ (scale:ℝ)
+  unfold e
+  constructor <;> linarith only [Rule.scale_big]
 
 theorem size (hs : scale ≤ k) (ha : s.A ≤ k) (he : s.ε ≤ 1)
     (hn : s.N ≤ 1) (inv : 1 ≤ k * s.N) : Bounded adjusted s k :=

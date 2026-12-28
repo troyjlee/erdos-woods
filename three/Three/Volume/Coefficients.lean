@@ -106,7 +106,7 @@ end w731238
 
 
 theorem coefficients : CoefficientStep := by
-  intro scale w278090 p _ ι _ _ dep n a e σ width₀ S ρ z K U hK w629422 hU hUK c hc
+  intro scale w278090 p _ ι _ _ dep n a e σ width₀ S r ρ z K U hK w629422 hU hUK c hc
   obtain ⟨h80, w376869, h2, w777271, -, -, w850987, -⟩ := scale _ n a e σ _ S.sizes rfl
   obtain ⟨-, -, -, hO, w469651⟩ := w278090 p ι dep n a e σ S
   obtain ⟨π, hd⟩ := S.dist
@@ -144,15 +144,15 @@ theorem coefficients : CoefficientStep := by
     rw [← hd.ker _ w291740, LinearMap.mem_ker]
     ext ⟨F, hF⟩
     have hF' : F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e)) ⊔
-      (w084218 dep (w646443 p) (w664217 p (w646443 p) z) (w502878 Finset.univ) (2 * e * P.N) ⊓
+      (w084218 dep (w646443 p) (w664217 p (w646443 p) z) (w502878 Finset.univ) (r * e * P.N) ⊓
         w240864 p dep (w646443 p) 1 ((1 - e) * P.N)) := w629422 hF
     obtain ⟨F₁, hF₁, F₂, hF₂, rfl⟩ := Submodule.mem_sup.1 hF'
     have h₁ := w344028 _ _ _ hF₁
     rw [show (⟨F₁ + F₂, hF⟩ : w722469 p dep (w646443 p) ((1 - e) * P.N)) = ⟨F₁, h₁⟩ + ⟨F₂, hF₂.2⟩ from rfl,
       map_add, LinearMap.zero_apply]
-    have hg : w173951 ρ f (x ()) ∈ w582451 p dep (w646443 p) (w502878 Finset.univ) (2 * e * P.N) :=
+    have hg : w173951 ρ f (x ()) ∈ w582451 p dep (w646443 p) (w502878 Finset.univ) (r * e * P.N) :=
       w602300 ρ f (hU hx) fun a t ht hat => by
-        change w935783 p (w502878 Finset.univ) a ≤ 2 * e * P.N
+        change w935783 p (w502878 Finset.univ) a ≤ r * e * P.N
         have h1 : w502878 (Finset.univ : Finset ι) = 1 := funext fun l => by simp [w502878]
         rw [hat, h1]
         exact ht

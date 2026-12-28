@@ -5,7 +5,7 @@ import Three.Volume.Coordinates
 /-!
 # Applying the refined tests
 
-After a change of length by a factor 100002/100000, the existing
+After a change of length by a factor 100004/100000, the existing
 reciprocal interpolation theorem suffices. The full grid test uses no
 gap and the one-axis flag pays for the other fifteen coordinates.
 The lower test uses the complementary fraction of the width.
@@ -30,14 +30,14 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure} {F : Cut p L}
 
 abbrev Family (p : ℕ) [Fact p.Prime] (L : ℝ) (a : Data N) (q : ℕ) (t : ℤ) (len : Measure) :=
-  Volume.Tuned p depth L e scale (sites a q t) len
+  Volume.Tuned p depth L e scale (sites a q t) len (17/16)
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
-    (h : Threshold.UpperTest p (100002/100000*L) (11*Threshold.e)
+    (h : Threshold.UpperTest p (100004/100000*L) (11*Threshold.e)
       (filters p a).deg (filters p a).grid (atPoint (goal p a q t))) :
     len source each ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal (.node first) others Finset.univ Finset.univ (20001/10000*e) (379891/100000*e)
+  apply data.upper .goal (.node first) others Finset.univ Finset.univ (10626/10000*e) (201647/100000*e)
     ⟨.s,Finset.mem_univ _⟩ (Finset.Subset.refl _)
   intro F hf ho
   change ev (Closed p) depth (goal p a q t) F = 0
@@ -51,8 +51,8 @@ theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
   apply (grid_vanish (sampled p a) (by positivity)).mpr
   intro j
   have hj := ho (.node j) ((mem_nodes _).mpr ⟨j,rfl⟩)
-  rw [show 379891/100000*e-20001/10000*e-Volume.fee depth e (Finset.univ : Finset Axis) Finset.univ =
-      179881/100000*e by simp [Volume.fee];ring] at hj
+  rw [show 201647/100000*e-10626/10000*e-Volume.fee depth e (Finset.univ : Finset Axis) Finset.univ =
+      95387/100000*e by simp [Volume.fee];ring] at hj
   apply w230301.mpr
   intro u hu
   apply lt_of_le_of_lt _ (w230301.mp hj u hu)
@@ -79,7 +79,7 @@ theorem flag_share :
 theorem upper_goal (data : Family p L a q t len) :
     len source atGoal ≤ allowance := by
   rw [← allowance_eq]
-  apply data.upper .goal .goal [] flagSet Finset.univ (20001/10000*e) (29377/10000*e)
+  apply data.upper .goal .goal [] flagSet Finset.univ (10626/10000*e) (20002/10000*e)
     ⟨.W,by decide⟩ (Finset.subset_univ _)
   intro F _ ho
   have h₀ := ho .goal (by simp)
@@ -87,7 +87,7 @@ theorem upper_goal (data : Family p L a q t len) :
     intro h
     have a : Axis.s ∈ flagSet := h.symm ▸ Finset.mem_univ _
     exact (by decide : Axis.s ∉ flagSet) a
-  rw [show 29377/10000*e-20001/10000*e-Volume.fee depth e flagSet Finset.univ = 0 by
+  rw [show 20002/10000*e-10626/10000*e-Volume.fee depth e flagSet Finset.univ = 0 by
     simp only [Volume.fee,ne,flag_share,↓reduceIte];ring] at h₀
   change ev (Closed p) depth (goal p a q t) F = 0
   refine (ev_eq (goal p a q t) F).trans (at_target (T:=flagSet) ?_)

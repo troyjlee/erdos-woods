@@ -19,13 +19,13 @@ open Rule (Label Expr Atom Measure first others mem_nodes sites filters goal sam
   scale_big count_list others_length Valid)
 open Threshold (Below Above allowance)
 
-def source : Expr := .atom (.t .goal Finset.univ (20001/10000*e))
+def source : Expr := .atom (.t .goal Finset.univ (10626/10000*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (379891/100000*e)
+def each : Expr := w213154 (.node first) others Finset.univ (201647/100000*e)
 
-def atGoal : Expr := .atom (.t .goal flagSet (29377/10000*e))
+def atGoal : Expr := .atom (.t .goal flagSet (20002/10000*e))
 
-def atOrigin : Expr := .atom (.t .orig flagSet (price+29377/10000*e))
+def atOrigin : Expr := .atom (.t .orig flagSet (price+20002/10000*e))
 
 def degree : Expr := .atom (.c coeff gamma)
 
@@ -39,7 +39,7 @@ def factor : w793557 Axis Label where
 def single : v922959 Axis Label where
   z := .goal
   T := Finset.univ
-  θ := 29377/10000*e
+  θ := 20002/10000*e
   ω := coeff
   γ := gamma
   pl := [factor]
@@ -59,7 +59,7 @@ def table : w673368 where
   small := {v | v ≠ .goal}
   rules := [single]
 
-def start : Label → ℝ := fun _ => 20001/10000*e
+def start : Label → ℝ := fun _ => 10626/10000*e
 
 theorem each_count : w756867 each = nodeCount := by
   rw [each,count_list,others_length]
@@ -75,8 +75,8 @@ theorem main_small : w756867 main ≤ scale := by
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (379891/100000*e)))
-    (flag : P (.t .orig flagSet (price+29377/10000*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (201647/100000*e)))
+    (flag : P (.t .orig flagSet (price+20002/10000*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _
   refine ⟨⟨?_,flag⟩,deg⟩
@@ -129,20 +129,22 @@ theorem table_ok : table.v855993 := by
   intro r hr
   obtain rfl := one_rule hr
   refine ⟨⟨⟨.s,Finset.mem_univ _⟩,?_,?_⟩,main_ok,?_⟩
-  · change 0 ≤ 29377/10000*e;unfold e;norm_num
-  · change 29377/10000*e ≤ scale;unfold e;linarith only [scale_big]
+  · change 0 ≤ 20002/10000*e;unfold e;norm_num
+  · change 20002/10000*e ≤ scale;unfold e;linarith only [scale_big]
   intro f hf
   obtain rfl := one_factor hf
   exact ⟨rfl,price_pos.le⟩
 
-theorem start_ok : w522312 table start e := by
+-- The bound on the rules uses only an auxiliary starting width.
+-- The actual initial values are checked separately in Graph.origin.
+theorem start_ok : w522312 table (fun _ => 2*e) e := by
   intro r hr
   obtain rfl := one_rule hr
-  change 2*e ≤ 20001/10000*e ∧ 20001/10000*e ≤ scale ∧ 2*e ≤ 29377/10000*e ∧ main.v783589 (w714560 (2*e))
+  change 2*e ≤ 2*e ∧ 2*e ≤ scale ∧ 2*e ≤ 20002/10000*e ∧ main.v783589 (w714560 (2*e))
   refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
   apply condition
-  · intro j;change 2*e ≤ 379891/100000*e;linarith only [e_pos]
-  · change 2*e ≤ price+29377/10000*e;linarith only [price_pos,e_pos]
+  · intro j;change 2*e ≤ 201647/100000*e;linarith only [e_pos]
+  · change 2*e ≤ price+20002/10000*e;linarith only [price_pos,e_pos]
   trivial
 
 #print axioms table_ok

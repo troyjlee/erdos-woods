@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < \frac{9}{16}\,2^{217{,}245}.$$
+$$\ln N < \frac{9}{16}\,2^{216{,}220}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp\!\left(\frac{9}{16}\,2^{217{,}245}\right) < 2^{2^{217{,}245}}.$$
+$$N < \exp\!\left(\frac{9}{16}\,2^{216{,}220}\right) < 2^{2^{216{,}220}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $217{,}245$ is a refinement developed in this Lean project.
+The exponent $216{,}220$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -49,7 +49,8 @@ The following proofs use the same threshold $\ln N<(9/16)\,2^E$ for the larger m
 | [Earlier single-interval bound](https://github.com/troyjlee/erdos-woods/blob/be7853377b90d90e157db979870067fce1213533/Interval.lean#L16-L18) | 219,898 | |
 | [Weight 43 and a smaller interpolation grid](https://github.com/troyjlee/erdos-woods/blob/7207f5ee6f5676d96f720a72df305be5636a65f8/Interval.lean#L16-L18) | 219,299 | 599 |
 | [Common simplex, paired rows and a smaller height allowance](https://github.com/troyjlee/erdos-woods/blob/e84c6f14f0f8de546e6c9c7b6496bbbca3c18194/Interval.lean#L16-L18) | 218,748 | 551 |
-| [One-coordinate correction, integrated estimates and delayed ramp](Three/MeanScale/Main.lean) | 217,245 | 1,503 |
+| [One-coordinate correction, integrated estimates and delayed ramp](https://github.com/troyjlee/erdos-woods/blob/9c097924766f149fc33dc3201b2d091015f3bf8c/Interval.lean#L16-L18) | 217,245 | 1,503 |
+| [Seventeen widths for sixteen displacements](Three/MeanScale/Main.lean) | 216,220 | 1,025 |
 
 #### The arithmetic construction
 
@@ -74,9 +75,9 @@ The [auxiliary polynomial](Three/Orders/Scaled.lean) has order $10^6$ and degree
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(4417750\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{99720883532718766795038138625366864657502699520}{2^{4532}},\qquad
-t_{\min}=3533644\cdot 2^{2170}.$$
+$$Q=(3187896\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{171180271605853780217601069633217523150416729384958976}{2^{4532}},\qquad
+t_{\min}=2828061446\cdot 2^{2150}.$$
 
 The [paired construction](Three/Decoupled/Orbit.lean) follows two rows through the doublings. One respects the prescribed coordinates. The other doubles independently, multiplying its centered norm by $\sqrt 2$ at each step. A permutation matches their residue approximations. This lets the [prime lift](Three/Decoupled/Lift.lean) compare the norms once at the end, paying twice the final discrepancy.
 
@@ -86,15 +87,17 @@ The [threshold comparison](Three/Decoupled/Trim.lean) treats the two directions 
 
 #### The polynomial tests and the Gaussian volume
 
-The axis $W$ contributes one of the sixteen coordinates. In the [upper test](Three/Volume/Upper.lean) the restriction to this axis loses at most $15e/16$ before rescaling. The [lower test](Three/Volume/Coefficients.lean) only has to cover the one coordinate on $W$. It recovers $15e/16$ of the previous allowance. In the [bound at the origin](Three/Window/Lower.lean) the amount added to the [price](Three/Window/Numbers.lean) is therefore $(2.9377-15/16)e=2.0002e$. The full grid is unchanged by this correction.
+The axis $W$ contributes one of the sixteen coordinates. In the [upper test](Three/Volume/Upper.lean) the restriction to this axis loses at most $15e/16$ before rescaling. The [lower test](Three/Volume/Coefficients.lean) only has to cover the one coordinate on $W$. It recovers $15e/16$ of the previous allowance. In the [bound at the origin](Three/Window/Lower.lean) the amount added to the [price](Three/Window/Numbers.lean) is therefore $(2.0002-15/16)e=1.0627e$. The full grid is unchanged by this correction.
 
-Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). A single sum now bounds all sixteen displacements. The [lower polynomial test](Three/Simplex/Lower.lean) uses the sum over all indices at the small threshold. For proper subsets it keeps the original threshold. After a [change of variables](Three/Simplex/Pool.lean), four coordinates vary independently in intervals. The other 28 form a simplex with twelve coordinate cuts. Its [normalized volume](Three/Simplex/Clipped.lean) is
+Reserving the final shift of depth one gives [twelve free coordinates](Three/Simplex/Zone.lean). The sum of all sixteen lattice displacements is at most $17\Delta-96$. The [lower polynomial test](Three/Simplex/Lower.lean) subtracts $\Delta-6$ in each coordinate, leaving at most $\Delta$. This lets the [multiplier](Three/Volume/Window.lean) use $(17/16)e$ plus a margin of $e/10000$. The [initial value](Three/Window/Graph.lean) stays positive after rounding. For proper subsets the proof keeps the previous threshold.
 
-$$\frac{1}{28!}\sum_{i=0}^{12}(-1)^i{12\choose i}(28-i)^{28}.$$
+Four displacements must each cover a full width. This leaves thirteen widths for the remaining sum. After a [change of variables](Three/Simplex/Pool.lean), four coordinates vary independently in intervals. The other 28 form a simplex with twelve coordinate cuts. Its [normalized volume](Three/Simplex/Clipped.lean) is
 
-Lean [proves](Three/Simplex/Cover.lean) that this is more than $2.45$ times the previous volume factor. The [volume estimate](Three/Window/Scale.lean) uses $D=9190765$ and the [comparison](Three/Window/Comparison.lean) uses $e=1/155512$. The [degree estimate](Three/Volume/Movement.lean) bounds the rounding cost by $e/1000000$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
+$$\frac{1}{28!}\sum_{i=0}^{12}(-1)^i{12\choose i}(13-i)^{28}.$$
 
-The [fine Gaussian estimate](Three/Decoupled/Coupling.lean) uses Cauchy–Schwarz on the active coordinates. There are at most 16 of them, so the displacement bound uses a factor of 4 times the square root of the Gram form. In the coarse comparison the averaging interval scales with the standard deviation of each row. The [ramp estimate](Three/Decoupled/Lift.lean) counts the five coordinates that affect the first derivatives. The [graph comparison](Three/Window/Comparison.lean) checks that the available error is at least $(203866/1000000)e$ after rounding.
+The previous simplex had side length $28$. Lean [proves](Three/Simplex/Cover.lean) that after rescaling the widths by $32/17$ to compare at a fixed multiplier budget, the new volume factor is more than $36$ times the old one. The [volume estimate](Three/Window/Scale.lean) uses $D=8199581$ and the [comparison](Three/Window/Comparison.lean) uses $e=1/82463$. The [degree estimate](Three/Volume/Movement.lean) bounds the rounding cost by $e/1000000$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
+
+The [fine Gaussian estimate](Three/Decoupled/Coupling.lean) uses Cauchy–Schwarz on the active coordinates. There are at most 16 of them, so the displacement bound uses a factor of 4 times the square root of the Gram form. In the coarse comparison the averaging interval scales with the standard deviation of each row. The [ramp estimate](Three/Decoupled/Lift.lean) counts the five coordinates that affect the first derivatives. The [graph comparison](Three/Window/Comparison.lean) checks that the available error is at least $(101528/1000000)e$ after rounding.
 
 #### From the height to the exponent
 
@@ -116,13 +119,13 @@ The [terminal lift](Three/Residue/Terminal.lean) has a recurring allowance of $A
 
 Set $T=t_{\min}$ and $B_0=2\cdot10^{40}\cdot302000^7$. The bound $T\le 2^{2192}$ and the inequality $T/B_0\ge 2^{1700}$ give $2\ln(T^{99}B_0)+4\le 435000\ln 2+4<302000$. The [numerical certificate](Three/Decoupled/Criterion.lean) checks the single integer inequality
 
-$$1000\cdot 3533644^{99}\cdot B_0 \le 997\cdot 2^{2415}.$$
+$$1000\cdot 2828061446^{99}\cdot B_0 \le 997\cdot 2^{3370}.$$
 
-If $\ln N\ge (9/16)\,2^{217245}$, then $J\ge(997/1000)\,2^{217245}$ by the height budget. Since $2415+2170\cdot 99=217245$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+If $\ln N\ge (9/16)\,2^{216220}$, then $J\ge(997/1000)\,2^{216220}$ by the height budget. Since $3370+2150\cdot 99=216220$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
 
 $$Z\le 302000+200\ln(t/T)\le 302000(t/T)^{1/72}.$$
 
-It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $217245$.
+It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $216220$.
 
 ## Specialization of Project 11
 

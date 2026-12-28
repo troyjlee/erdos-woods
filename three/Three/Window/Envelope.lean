@@ -90,7 +90,7 @@ theorem variance {σ : ℝ} (h : m ≤ σ) (I : Finset Labels) (β : Labels) :
 
 private theorem ranges {σ : ℝ} (h : m ≤ σ) :
     let P := params σ
-    2500000 ≤ P.Δ ∧ 1000000 * P.Δ ≤ σ ∧ 16*P.Δ ≤ P.A ∧ 32*P.Δ ≤ P.R := by
+    6000000 ≤ P.Δ ∧ 1000000 * P.Δ ≤ σ ∧ 16*P.Δ ≤ P.A ∧ 32*P.Δ ≤ P.R := by
   have hσ := huge σ h
   have h₂ := mul_le_mul_of_nonneg_left hσ (by linarith : 0 ≤ σ)
   norm_num [params,parameters,apertures,radius,W,a]

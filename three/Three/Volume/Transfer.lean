@@ -26,12 +26,12 @@ def Law {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n : ℕ)
 
 /-- The lower and upper polynomial tests with normalization F. -/
 def StrictLaw {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n : ℕ)
-    (s : Scale) (e : ℝ) (k : ℕ) (F : ℝ) (m : ℕ) : Prop :=
+    (s : Scale) (e : ℝ) (k : ℕ) (F : ℝ) (m : ℕ) (r : ℝ := 2) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : w080701.w630197 p) (ζ : w745122 W n) (σ : ℝ)
       (X : G.w536022 dep → w080701.w131897 → ZMod (p ^ n)) {V : Type} (y : V → ι → ℤ),
     w560388.v307400 ζ (σ ^ 2) → w080701.w369767 (fun ω α => X α ω) → m ≤ σ → σ ^ 3 ≤ p →
-    Tuned p dep ((1 - e) * (s.base.N * σ)) e k y fun x x' => F *
-      w919496.rel (realize s ζ X σ y (x.map (w300223 e))) (realize s ζ X σ y (x'.map (w300223 e)))
+    Tuned p dep ((1 - e) * (s.base.N * σ)) e k y (fun x x' => F *
+      w919496.rel (realize s ζ X σ y (x.map (w300223 e))) (realize s ζ X σ y (x'.map (w300223 e)))) r
 
 theorem StrictLaw.original {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} {n : ℕ}
     {s : Scale} {e : ℝ} {k : ℕ} {F : ℝ} {m : ℕ} (law : StrictLaw dep n s e k F m)

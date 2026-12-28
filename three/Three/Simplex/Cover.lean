@@ -13,10 +13,13 @@ open w357961.w560388.w779380 (w478944 v080436 w340883)
 
 variable {B : Type} [Fintype B] [DecidableEq B] {P : w478944} {h : B → ℝ} {D : Finset B}
 
-/-- The volume factor more than doubles when the free coordinates share the budget. -/
-theorem pooled_gain : 245/100 * allCost < pooledCost := by
-  norm_num [allCost, indexCost, pooledCost, sectionCost, Finset.sum_range_succ,
-    Nat.choose, Nat.factorial]
+/-- The gain from a narrower region after rescaling its linear size.
+In both cases the same twelve cuts are made in a 28-dimensional simplex. -/
+theorem pooled_gain :
+    36 * (∑ k ∈ Finset.range (12+1), (12:ℕ).choose k •
+      ((-1:ℝ)^k * ((28-(k:ℝ))^28 / (Nat.factorial 28:ℝ)))) <
+    (32/17)^32 * pooledCost := by
+  norm_num [pooledCost, sectionCost, Finset.sum_range_succ, Nat.choose, Nat.factorial]
 
 private theorem pool_sum (q : ℝ) (ω : v080436 B) (b : B → ℝ) (hD : D.card = 12)
     (fit : ∀ i ∈ D, q = b i + P.Δ) :
@@ -34,10 +37,10 @@ private theorem pool_sum (q : ℝ) (ω : v080436 B) (b : B → ℝ) (hD : D.card
 
 theorem inside (hB : Fintype.card B = 16) (hD : D.card = 12) (hd : 6 ≤ P.Δ)
     (hr : 32*P.Δ ≤ P.R) :
-    pool (P.A+P.Δ-6) (P.Δ-6) (fun _ : B => P.A-6) D ⊆ chamber P 6 0 D := by
+    pool (P.A+P.Δ-6) (P.Δ-20) (fun _ : B => P.A-6) D ⊆ chamber P 6 0 D := by
   rintro ω ⟨pos,strip',bound⟩
   rw [pool_sum (P := P) _ _ _ hD (by intros; ring)] at bound
-  have costs : (∑ i, (P.y ω i - (0 : B → ℝ) i)) ≤ Fintype.card B * (2*P.Δ+6-6) := by
+  have costs : (∑ i, (P.y ω i - (0 : B → ℝ) i)) ≤ Fintype.card B * (17/16*P.Δ-3-6) := by
     simp only [w478944.y,Pi.zero_apply,sub_zero,Finset.sum_sub_distrib,
       Finset.sum_const,Finset.card_univ,nsmul_eq_mul,hB,Nat.cast_ofNat] at bound ⊢
     linarith only [bound]

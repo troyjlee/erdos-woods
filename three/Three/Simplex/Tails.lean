@@ -55,7 +55,7 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
   set H : Set (v973332 dep → ℕ) := lattice p P (offset P I)
   let cost := fun t : v973332 dep → ℕ =>
     ∑ i, (w614340 p t i - offset P I i)
-  set U := {t : v973332 dep → ℕ | b * (2*P.Δ + 6 - 3) < cost t}
+  set U := {t : v973332 dep → ℕ | b * (17/16*P.Δ - 3 - 3) < cost t}
   have w794317 : ∀ t ∈ H, (if β ∈ free dep then 3 else P.Δ + 3) ≤ w614340 p t β ∧
       w614340 p t β ≤ b * (2*P.Δ + 3) := by
     intro t ht
@@ -70,7 +70,7 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
   have w674590 : V ≤ S.Z.G.v121055 H := inf_le_left
   have aboveU : ∀ t ∈ U, ∀ t', (∀ i, w614340 p t i ≤ w614340 p t' i) → t' ∈ U := by
     intro t ht t' hlt
-    refine lt_of_lt_of_le (show (b:ℝ) * (2*P.Δ + 6 - 3) < cost t from ht)
+    refine lt_of_lt_of_le (show (b:ℝ) * (17/16*P.Δ - 3 - 3) < cost t from ht)
       (show cost t ≤ cost t' from ?_)
     exact Finset.sum_le_sum fun i _ => by linarith only [hlt i]
   have w492985 : (S.Z.G.v121055 U).v945542 g ≤ S.Z.G.v121055 U := by
@@ -206,7 +206,7 @@ theorem priced_tail : Bounds → w093435 → SimplexTail := by
       fun ω hω => by
       obtain ⟨w073579, hy⟩ := hω
       have w928946 := local_bounds hy (by linarith) le_rfl β
-      simp only [offset,hβ, ↓reduceIte, sub_zero, w478944.y,add_zero,mul_zero] at w928946
+      simp only [offset,hβ, ↓reduceIte, sub_zero, w478944.y,add_zero] at w928946
       have w573381 := (w073579.1 β).2
       simp only [w340883] at w573381
       have w513829 : (w957165 dep β : ℝ) = β.1.2 := rfl

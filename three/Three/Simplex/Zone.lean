@@ -1,7 +1,14 @@
 import Three.Volume.Profile
 import Three.Simplex.Content
 
-/-! # The simplex window with a single sum bound -/
+/-!
+# A budget of seventeen widths in sixteen coordinates
+
+For the full lower test the term subtracted in each coordinate is Δ − 6.
+With c = 3 the total allowance is 17Δ − 96. Subtracting all sixteen
+terms leaves just Δ. The original looser local bounds still suffice to
+control the Gaussian tails.
+-/
 
 set_option autoImplicit false
 set_option maxHeartbeats 1100000
@@ -18,7 +25,7 @@ variable {B : Type} [Fintype B]
 
 def zone [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) : Set (B → ℝ) :=
   {z | (∀ i, (if i ∈ D then c else P.Δ+c) ≤ z i - h i) ∧
-    ∑ i, (z i - h i) ≤ Fintype.card B * (2*P.Δ + 6 - c)}
+    ∑ i, (z i - h i) ≤ Fintype.card B * (17/16*P.Δ - 3 - c)}
 
 def chamber [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) :
     Set (v080436 B) := P.w682062 ∩ {ω | P.y ω ∈ zone P c h D}
@@ -55,7 +62,7 @@ theorem chamber_measurable (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B
   have hy := P.w880542 (B := B)
   refine P.w041753.inter (hy ?_)
   change MeasurableSet {z : B → ℝ | (∀ i, (if i ∈ D then c else P.Δ+c) ≤ z i - h i) ∧
-    ∑ i, (z i - h i) ≤ Fintype.card B * (2*P.Δ + 6 - c)}
+    ∑ i, (z i - h i) ≤ Fintype.card B * (17/16*P.Δ - 3 - c)}
   rw [Set.ofPred_and,Set.ofPred_forall]
   exact MeasurableSet.inter (MeasurableSet.iInter fun i =>
     measurableSet_le measurable_const ((measurable_pi_apply i).sub_const _))
@@ -71,7 +78,8 @@ theorem local_bounds (hz : z ∈ zone P c h D) (hd : 0 ≤ P.Δ) (hc : 0 ≤ c) 
     refine le_trans ?_ (hz.1 j)
     split <;> linarith
   exact ⟨hz.1 i,(Finset.single_le_sum (s := Finset.univ)
-    (fun j _ => pos j) (Finset.mem_univ i)).trans hz.2⟩
+    (fun j _ => pos j) (Finset.mem_univ i)).trans (hz.2.trans
+      (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)))⟩
 
 theorem thickening (hz : z ∈ zone P c h D) (hd : ∀ i, |z i - z' i| ≤ 3) :
     z' ∈ zone P (c-3) h D := by

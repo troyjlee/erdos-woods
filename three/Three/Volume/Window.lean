@@ -26,7 +26,7 @@ open private w376082 w592518 from P.M77216
 
 variable {ι V : Type}
 
-/-- The fraction of coordinates used by the one-axis test in the application. -/
+/-- Return the unused fraction of the width for a one-coordinate test in dimension sixteen. -/
 def rebate [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (T : Finset ι) (e : ℝ) : ℝ :=
   if 16 * (v834982 dep T).card = Fintype.card (v973332 dep) then 15/16*e else 0
 
@@ -46,8 +46,10 @@ def gap [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (e : ℝ) (T T' : Finse
   if T = T' then 0 else
     if 16 * (v834982 dep T).card = Fintype.card (v973332 dep) then 15/16*e else e
 
+/-- The lower test spends a fraction r of the tolerance on the auxiliary
+multiplier. A full box uses r = 2. The smaller simplex uses r = 17/16. -/
 structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (N e : ℝ) (k : ℕ)
-    (y : V → ι → ℤ) (len : w689164 (w667447 ι V) → w689164 (w667447 ι V) → ℝ) : Prop where
+    (y : V → ι → ℤ) (len : w689164 (w667447 ι V) → w689164 (w667447 ι V) → ℝ) (r : ℝ := 2) : Prop where
   nonneg : ∀ x x', 0 ≤ len x x'
   triangle : ∀ x x' x'', len x x'' ≤ len x x' + len x' x''
   inf_le : ∀ x x' x'', len x (x' ⊓ x'') ≤ len x x' + len x x''
@@ -56,9 +58,9 @@ structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι
       (∀ v ∈ w :: ws, F ∈ w084218 dep (w702044 p) (w664217 p (w702044 p) (y v)) (w502878 T) ((c - a - fee dep e T T') * N)) →
       ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F = 0) →
     len (.atom (.t z T' a)) (w213154 w ws T c) ≤ 1 / k
-  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → 20001/10000 * e ≤ a → (T = Finset.univ ∨ 3*e ≤ a) →
+  lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → (r + 1/10000) * e ≤ a → (T = Finset.univ ∨ 3*e ≤ a) →
     K.v783589 (w667447.v364617 k) → w756867 K ≤ k → ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F ≠ 0 →
-    (∀ G ∈ w240864 p dep (w702044 p) 1 (20001/10000 * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
+    (∀ G ∈ w240864 p dep (w702044 p) 1 ((r + 1/10000) * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
       (⟨F * G, h⟩ : w722469 p dep (w702044 p) N) ∈ w949381.w465421 p dep N y (K.map (refund dep e))) →
     1 ≤ len (.atom (.t z T a)) K
 

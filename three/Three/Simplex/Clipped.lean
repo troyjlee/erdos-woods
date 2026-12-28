@@ -76,7 +76,7 @@ theorem clipped_volume (J : Finset I) {a d : ℝ} (hd : 0 ≤ d) (ha : J.card * 
       (measurableSet_le measurable_const (measurable_pi_apply i))
     have eq : clipped (insert i J) a d = clipped J a d \ S := by
       ext f
-      simp [S,clipped] <;> tauto
+      simp [S,clipped]; tauto
     have shift : volume.real S = volume.real (clipped J (a-d) d) := by
       rw [measureReal_def,measureReal_def,e,(measurePreserving_add_right volume (-u)).measure_preimage
         (measurable_clipped _ _ _).nullMeasurableSet]
@@ -90,7 +90,7 @@ theorem clipped_volume (J : Finset I) {a d : ℝ} (hd : 0 ≤ d) (ha : J.card * 
     ring
 
 def sectionCost (k : ℕ) : ℝ :=
-  (-1:ℝ)^k * ((28-(k:ℝ))^28 / (Nat.factorial 28:ℝ))
+  (-1:ℝ)^k * ((13-(k:ℝ))^28 / (Nat.factorial 28:ℝ))
 
 def pooledCost : ℝ := ∑ k ∈ Finset.range (12+1), (12:ℕ).choose k • sectionCost k
 
@@ -99,8 +99,8 @@ theorem pooled_pos : 0 ≤ pooledCost := by
 
 theorem twelve_cuts (J : Finset I) (h : Fintype.card I = 28) (hj : J.card = 12)
     {d : ℝ} (hd : 0 ≤ d) :
-    volume (clipped J (28*d) d) = ENNReal.ofReal (pooledCost * d^28) := by
-  rw [← ENNReal.ofReal_toReal (clipped_finite J (by positivity : 0 ≤ 28*d)),← measureReal_def,
+    volume (clipped J (13*d) d) = ENNReal.ofReal (pooledCost * d^28) := by
+  rw [← ENNReal.ofReal_toReal (clipped_finite J (by positivity : 0 ≤ 13*d)),← measureReal_def,
     clipped_volume J hd (by rw [hj];push_cast;linarith),h]
   have eq := Finset.sum_powerset_apply_card sectionCost (x := J)
   rw [hj] at eq
