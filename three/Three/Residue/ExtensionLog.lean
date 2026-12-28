@@ -1,3 +1,4 @@
+import Three.Residue.ShortDual
 import Three.Residue.ExtensionRate
 import P.M75696
 import P.M46390
@@ -31,17 +32,17 @@ open w601711
 
 theorem grid {j Q : ℕ}
     {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
-    (U : w181769.v232698 d 𝒮 j (w124642 (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
+    (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (hj : j < 2) (hQ : 1 ≤ Q) (w463900 : Real.log Q ≤ 2 * s.J)
-    (he₁ : ε₁ ≤ w485201 s 5) (he₂ : ε₂ ≤ w485201 s 5) (w731726 : D₁ ≤ s.J ^ 2 / 2)
+    (he₁ : ε₁ ≤ w485201 s 4) (he₂ : ε₂ ≤ w485201 s 4) (w731726 : D₁ ≤ s.J ^ 2 / 2)
     (w027689 : D₂ ≤ s.J ^ 2 / 2) :
     ∃ h, IsRat d h (factor s * (32 * v594492 s))
         (factor s * (D₁ + D₂ + slopeCost s * Real.log Q + overhead s)) ∧
       w953472 (ε₁ + ε₂ + 3 * s.w109547 1) fun p => dist (A.w420401 p.1 h)
         ((𝒮 p).v133105 (w512847 p.1 (v272779 _) (fun v => v467792 v • U.x p v) Q)) ≤
-          v333875 (v594492 s) * (lo (v066965 s) s.lam * (ε₁ + ε₂) + 14) := by
+          shortSum (v594492 s) * (lo (v066965 s) s.lam * (ε₁ + ε₂) + 14) := by
   have lines : w850933 := v094498
-  have w316019 : w937330 := w144272 w108575 w775235
+  have w316019 : ShortEstimate := shortEstimate shortDual w775235
   have w898510 : QuadraticLoss := quadraticLoss
   have ht := win.big
   have hl : v594492 s ^ 20 ≤ s.lam := win.room (by decide)
@@ -50,13 +51,13 @@ theorem grid {j Q : ℕ}
   have hw := win.window
   have w683593 := win.prime_pos
   have w513829 : 10 ^ 6 ≤ s.J := ht.trans win.size.tJ
-  have hk : ((w124642 (v594492 s) + 2 : ℕ) : ℝ) ≤ s.lam := v728609 ht hl
-  have hk' : (w124642 (v594492 s) : ℝ) + 2 ≤ s.lam := by exact_mod_cast hk
-  have w404670 : (v333875 (v594492 s) : ℝ) = 2 + (w124642 (v594492 s) : ℝ) / 2 := w941356 _
-  have w152520 : (0 : ℝ) ≤ w124642 (v594492 s) := Nat.cast_nonneg _
+  have hk : ((shortCount (v594492 s) + 2 : ℕ) : ℝ) ≤ s.lam := shortCount_le ht hl
+  have hk' : (shortCount (v594492 s) : ℝ) + 2 ≤ s.lam := by exact_mod_cast hk
+  have w404670 : (shortSum (v594492 s) : ℝ) = 2 + (shortCount (v594492 s) : ℝ) / 2 := shortSum_coe _
+  have w152520 : (0 : ℝ) ≤ shortCount (v594492 s) := Nat.cast_nonneg _
   have hlo : s.lam / 2 ≤ lo (v066965 s) s.lam := hw.w406919
   have w888618 : lo (v066965 s) s.lam ≤ s.lam := hw.lo_le
-  have w352372 : 1 ≤ (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam := by rw [w404670]; nlinarith
+  have w352372 : 1 ≤ (shortSum (v594492 s) : ℝ) * lo (v066965 s) s.lam := by rw [w404670]; nlinarith
   obtain ⟨y, z, R, r, hR, w573381, hDz, w305471⟩ := win.expand hA U hj w731726 w027689
   choose hf hz w850081 hy hzy w924030 using w573381
   have w673276 : ∑ v, d.D (z v) ≤ s.J ^ 3 :=
@@ -64,7 +65,7 @@ theorem grid {j Q : ℕ}
   have hrange : 16 * (R:ℝ) ≤ s.lam ^ 2 := by
     refine le_trans (mul_le_mul_of_nonneg_left (win.range R hR) (by norm_num)) ?_
     linarith only [mul_le_mul_of_nonneg_left
-      (win.absorb (by linarith only [win.big] : 16 ≤ v594492 s) (show 2 < 50 by decide)) win.positive.le]
+      (win.absorb (by linarith only [win.big] : 16 ≤ v594492 s) (show 2 < 40 by decide)) win.positive.le]
   have w418967 := win.evaluate hA z R Q hf hz hQ hk hrange w463900 w673276
   obtain ⟨w371883, w775088⟩ := v645675.w976932 hA hf hz hQ w850081
   have hhf := (w482066 hA (w220366 z R hf hz) (R := R) hQ (fun _ => rfl) (fun _ => rfl)).trans
@@ -74,7 +75,7 @@ theorem grid {j Q : ℕ}
     at hhf
   push_cast at w371883
   have hε0 : 0 ≤ ε₁ + ε₂ := add_nonneg (v645675.w147666 U.w135209 w683593) (v645675.w147666 U.lift₂ w683593)
-  have w270717 : w485201 s 5 ≤ 10⁻¹ := by
+  have w270717 : w485201 s 4 ≤ 10⁻¹ := by
     have h1 : (v594492 s)⁻¹ ≤ 10⁻¹ := inv_anti₀ (by norm_num) (by linarith)
     exact (pow_le_of_le_one (by positivity) (h1.trans (by norm_num)) (by norm_num)).trans h1
   have hti : s.w109547 1 ≤ 10⁻¹ := by
@@ -82,8 +83,8 @@ theorem grid {j Q : ℕ}
     exact inv_anti₀ (by norm_num) (by linarith)
   obtain ⟨p, w752278, w643903⟩ := (w305471.v873474 w418967).w284972 (by linarith) w683593
   have w080981 := win.valid p
-  have w992630 : ε₁ + ε₂ ≤ 2 * (v594492 s)⁻¹ ^ 5 := by
-    have w574061 : w485201 s 5 = (v594492 s)⁻¹ ^ 5 := rfl
+  have w992630 : ε₁ + ε₂ ≤ 2 * (v594492 s)⁻¹ ^ 4 := by
+    have w574061 : w485201 s 4 = (v594492 s)⁻¹ ^ 4 := rfl
     linarith
   obtain ⟨hν, w813991, w728137⟩ := w898510 w080981 hj hε0 w992630
   have w706694 := (lines (𝒮 p) w080981 hj (U.w405995 p)).2
@@ -97,13 +98,13 @@ theorem grid {j Q : ℕ}
     have h2 : w225675 ((𝒮 p).v133105 (U.x p 0)) = w771743 (v066965 s) s.lam j := (w706694 _).1
     rw [(w194888 p.1 (y 0)).2, hy 0] at h1
     linarith [w752278 0]
-  have hS : ∑ v, w225675 (z v).w219048 ≤ 2 * ((w124642 (v594492 s) : ℝ) + 2) + (2 + (w124642 (v594492 s) : ℝ) / 2) * r := by
+  have hS : ∑ v, w225675 (z v).w219048 ≤ 2 * ((shortCount (v594492 s) : ℝ) + 2) + (2 + (shortCount (v594492 s) : ℝ) / 2) * r := by
     rw [← w849655]
     refine Finset.sum_le_sum fun v _ => ?_
     have h1 : w225675 (z v).w219048 ≤ dist (z v).w219048 (v467792 v • y v) + w225675 (v467792 v • y v) := dist_triangle _ _ _
     rw [w889675, hy v] at h1
     linarith [w924030 v]
-  have hza : ∑ v, dist (A.w420401 p.1 (z v)) (A.w420401 p.1 (z v).w219048) ≤ 2 * ((w124642 (v594492 s) : ℝ) + 2) := by
+  have hza : ∑ v, dist (A.w420401 p.1 (z v)) (A.w420401 p.1 (z v).w219048) ≤ 2 * ((shortCount (v594492 s) : ℝ) + 2) := by
     refine (Finset.sum_le_sum (g := fun _ => (2 : ℝ)) fun v _ => ?_).trans_eq (by
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring)
     rw [dist_comm]
@@ -120,26 +121,26 @@ theorem grid {j Q : ℕ}
   have hsa : ∑ v, w225675 (A.w420401 p.1 (z v).w219048) = ∑ v, w225675 (z v).w219048 :=
     Finset.sum_congr rfl fun v _ => (w194888 p.1 _).2
   rw [hsa] at w799057
-  have w188591 : w053433 (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) (2 * 2) +
-      5 * ((w124642 (v594492 s) : ℝ) + 2) =
-      w053433 (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) 9 := by
-    unfold w053433
+  have w188591 : shortLoss (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) (2 * 2) +
+      5 * ((shortCount (v594492 s) : ℝ) + 2) =
+      shortLoss (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) 9 := by
+    unfold shortLoss
     ring
   have hdiff : ∑ v, w225675 (z v).w219048 - w225675 h₀.w219048 ≤
-      w053433 (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) 9 := by
+      shortLoss (v594492 s) (v066965 s) s.lam (w771743 (v066965 s) s.lam j) (lo (v066965 s) s.lam * (ε₁ + ε₂) + 6) 9 := by
     linarith
-  have hT : (0 : ℝ) ≤ v333875 (v594492 s) := by rw [w404670]; positivity
+  have hT : (0 : ℝ) ≤ shortSum (v594492 s) := by rw [w404670]; positivity
   have w971163 : 0 ≤ lo (v066965 s) s.lam := by linarith
-  have hX : ∑ v, w225675 (z v).w219048 ≤ v333875 (v594492 s) * (w771743 (v066965 s) s.lam j + lo (v066965 s) s.lam * (ε₁ + ε₂) + 14) := by
+  have hX : ∑ v, w225675 (z v).w219048 ≤ shortSum (v594492 s) * (w771743 (v066965 s) s.lam j + lo (v066965 s) s.lam * (ε₁ + ε₂) + 14) := by
     rw [w404670]
     have := w657519 w152520 (show r ≤ w771743 (v066965 s) s.lam j + lo (v066965 s) s.lam * (ε₁ + ε₂) + 5 by linarith)
     linarith
   have w721472 : 0 ≤ v489123 (v066965 s) := by linarith [hw.w622578, hw.pos]
-  have w784412 : (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam * slopeCost s =
-      v333875 (v594492 s) * ((1 + 100 / (v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
+  have w784412 : (shortSum (v594492 s) : ℝ) * lo (v066965 s) s.lam * slopeCost s =
+      shortSum (v594492 s) * ((1 + 100 / (v594492 s)) * lo (v066965 s) s.lam ^ 2 * v489123 (v066965 s)) := by
     rw [slopeCost]
     ring
-  have hfac : w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048) ≤ v333875 (v594492 s) * lo (v066965 s) s.lam * slopeCost s := by
+  have hfac : w225675 h₀.w219048 * (∑ v, w225675 (z v).w219048 - w225675 h₀.w219048) ≤ shortSum (v594492 s) * lo (v066965 s) s.lam * slopeCost s := by
     rw [w784412]
     refine w965740 dist_nonneg hT (by have := mul_nonneg w971163 hε0; linarith) hX hdiff w728137 (by positivity)
   have w119461 := mul_le_mul_of_nonneg_left hfac (Real.log_natCast_nonneg Q)
@@ -151,13 +152,13 @@ theorem grid {j Q : ℕ}
     change _ ≤ factor s * (D₁ + D₂ + narrow s) at hDz
     linarith only [hDz,w119461,mul_le_mul_of_nonneg_left (Window.charge_grid (s:=s)) win.factor_pos.le]
   · refine (w305471.v873474 w418967).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
-    have hkp : w124642 (v594492 s) + 2 ≤ (q.1 : ℕ) := by
+    have hkp : shortCount (v594492 s) + 2 ≤ (q.1 : ℕ) := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by norm_num)
       exact_mod_cast hk.trans (win.lJ.trans (this.trans q.2.1))
     have hc := v645675.w224038 (AlgebraicClosure (ZMod q.1)) q.1 hkp
     rw [w379801.w233226 _ hc]
     have h4 : ∑ v, dist (A.w420401 q.1 (z v)) ((𝒮 q).v133105 (v467792 v • U.x q v)) ≤
-        2 * ((w124642 (v594492 s) : ℝ) + 2) + (2 + (w124642 (v594492 s) : ℝ) / 2) * (lo (v066965 s) s.lam * (ε₁ + ε₂) + 5) := by
+        2 * ((shortCount (v594492 s) : ℝ) + 2) + (2 + (shortCount (v594492 s) : ℝ) / 2) * (lo (v066965 s) s.lam * (ε₁ + ε₂) + 5) := by
       rw [← w849655]
       refine Finset.sum_le_sum fun v _ => ?_
       rw [w379801.w460046]

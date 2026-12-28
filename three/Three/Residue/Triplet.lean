@@ -28,16 +28,16 @@ theorem at_least_seven (p : w353565 10 s.J) : 7 ≤ p.1.1 :=
 theorem cubic_cost : (6 + 6 * 2000) * (4 * shortWidth s) ^ 3 ≤ credit s / 10 := by
   have p := h.pos
   have l := h.positive
-  have b : 3841920 * v594492 s ^ 41 ≤ s.lam :=
+  have b : 3841920 * v594492 s ^ 35 ≤ s.lam :=
     h.absorb (le_trans (by norm_num) h.size.huge) (by decide)
   refine le_trans ?_ (div_le_div_of_nonneg_right (show s.lam^4 * (2/v594492 s^2) ≤ credit s by
     unfold credit
     rw [←mul_assoc _ _ (tariff s)]
     exact le_mul_of_one_le_right (by positivity) h.tariff_one) (by norm_num))
-  refine le_trans (show _ ≤ (6 + 6 * 2000) * (4 * (s.lam * v594492 s ^ 13)) ^ 3 by
+  refine le_trans (show _ ≤ (6 + 6 * 2000) * (4 * (s.lam * v594492 s ^ 11)) ^ 3 by
     have wp := h.short_pos
-    have a : shortWidth s ≤ s.lam * v594492 s ^ 13 := by
-      rw [shortWidth,pow_succ _ 12,←mul_assoc]
+    have a : shortWidth s ≤ s.lam * v594492 s ^ 11 := by
+      rw [shortWidth,pow_succ _ 10,←mul_assoc]
       exact mul_le_mul_of_nonneg_left h.spread_small (by positivity)
     gcongr) ?_
   field_simp

@@ -24,40 +24,40 @@ variable [v080436] {s : Sc} (h : Window s)
 include h
 
 theorem trade {μ R : ℝ} (hm : 1 ≤ μ) (hr : 0 ≤ R) (hu : μ * R ≤ width s) :
-    3 * (3000 ^ 24 * (R ^ 2 / samples s)^24) / dust s ≤ fine μ ^ 48 := by
+    3 * (40000 ^ 96 * (R ^ 2 / samples s)^96) / dust s ≤ fine μ ^ 192 := by
   have mp : 0 < μ := lt_of_lt_of_le zero_lt_one hm
   have lp := h.positive
   have tp := h.pos
   have np := h.count
-  have huge : (2:ℝ)^23 * (3 * 3000^24 * 1000^48) ≤ v594492 s ^ 12 :=
-    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (h.size.huge) 12)
-  have w : (spread s)^48 ≤ (v594492 s)^8 := by
-    refine (pow_le_pow_right₀ h.spread_one (by decide : 48 ≤ 6*8)).trans ?_
+  have huge : (2:ℝ)^95 * (3 * 40000^96 * 1000^192) ≤ v594492 s ^ 22 :=
+    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) (h.size.huge) 22)
+  have w : (spread s)^192 ≤ (v594492 s)^32 := by
+    refine (pow_le_pow_right₀ h.spread_one (by decide : 192 ≤ 6*32)).trans ?_
     rw [pow_mul]
-    refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 8
+    refine pow_le_pow_left₀ (by have := h.spread_one; positivity) ?_ 32
     rw [spread,mul_pow,←pow_mul,←pow_mul]
     exact h.poly (by norm_num) (by decide)
-  have g : 3 * 3000^24 * 1000^48 * v594492 s ^ 1161 ≤ s.lam^23 := by
-    apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 23)
+  have g : 3 * 40000^96 * 1000^192 * v594492 s ^ 3873 ≤ s.lam^95 := by
+    apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 2 ^ 95)
     calc
-      _ = 2^23 * (3 * 3000^24 * 1000^48) * v594492 s ^ 1161 := by ring
-      _ ≤ v594492 s ^ 12 * v594492 s ^ 1161 := by
+      _ = 2^95 * (3 * 40000^96 * 1000^192) * v594492 s ^ 3873 := by ring
+      _ ≤ v594492 s ^ 22 * v594492 s ^ 3873 := by
         exact mul_le_mul_of_nonneg_right (huge) (by positivity)
-      _ = (v594492 s ^ 51)^23 := by ring
-      _ ≤ (2*s.lam)^23 := by gcongr; linarith only [h.lower]
+      _ = (v594492 s ^ 41)^95 := by ring
+      _ ≤ (2*s.lam)^95 := by gcongr; linarith only [h.lower]
       _ = _ := mul_pow _ _ _
-  have q : (1000 * μ)^48 * (3*3000^24) * R^48 * (s.lam * v594492 s) ≤
-      (samples s : ℝ)^24 := by
-    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (qlow (s:=s)) 24)
+  have q : (1000 * μ)^192 * (3*40000^96) * R^192 * (s.lam * v594492 s) ≤
+      (samples s : ℝ)^96 := by
+    refine le_trans ?_ (pow_le_pow_left₀ (by positivity) (qlow (s:=s)) 96)
     rw [div_pow,le_div_iff₀ (by positivity)]
     calc
-      _ = (3*3000^24*1000^48) * (μ * R)^48 * (s.lam * v594492 s^97) := by ring
-      _ ≤ (3*3000^24*1000^48) * (width s)^48 * (s.lam * v594492 s^97) := by gcongr
-      _ = (3*3000^24*1000^48) * (v594492 s ^ 1153 * spread s^48) * s.lam ^ 49 := by unfold width; ring
-      _ ≤ (3*3000^24*1000^48) * (v594492 s ^ 1153 * v594492 s^8) * s.lam ^ 49 := by gcongr
-      _ = (3*3000^24*1000^48 * v594492 s ^ 1161) * s.lam ^ 49 := by ring
-      _ ≤ s.lam^23 * s.lam ^ 49 := mul_le_mul_of_nonneg_right g (by positivity)
-      _ = (s.lam ^ 3)^24 := by ring
+      _ = (3*40000^96*1000^192) * (μ * R)^192 * (s.lam * v594492 s^385) := by ring
+      _ ≤ (3*40000^96*1000^192) * (width s)^192 * (s.lam * v594492 s^385) := by gcongr
+      _ = (3*40000^96*1000^192) * (v594492 s ^ 3841 * spread s^192) * s.lam ^ 193 := by unfold width; ring
+      _ ≤ (3*40000^96*1000^192) * (v594492 s ^ 3841 * v594492 s^32) * s.lam ^ 193 := by gcongr
+      _ = (3*40000^96*1000^192 * v594492 s ^ 3873) * s.lam ^ 193 := by ring
+      _ ≤ s.lam^95 * s.lam ^ 193 := mul_le_mul_of_nonneg_right g (by positivity)
+      _ = (s.lam ^ 3)^96 := by ring
   unfold dust fine
   field_simp
   linarith only [q]
@@ -79,12 +79,12 @@ theorem dust_bad : dust s + dust s ≤ loss s.lam := by
   linarith only [h.dust_loss (by linarith only [h.scale]) le_rfl,p]
 
 theorem high : s.lam * (32 * v594492 s) ≤ width s := by
-  refine le_trans ?_ h.width_floor22
+  refine le_trans ?_ h.width_floor18
   refine mul_le_mul_of_nonneg_left ?_ h.positive.le
-  rw [show 22 = 21 + 1 by decide,pow_succ]
+  rw [show 18 = 17 + 1 by decide,pow_succ]
   exact mul_le_mul_of_nonneg_right
     ((show 32 ≤ v594492 s by linarith only [h.big]).trans
-      (le_self_pow₀ h.one (show 21 ≠ 0 by decide))) h.pos.le
+      (le_self_pow₀ h.one (show 17 ≠ 0 by decide))) h.pos.le
 
 end Window
 end ErdosWoods.Three.Residue

@@ -1,3 +1,4 @@
+import Three.Residue.ShortGrid
 import Three.Residue.Evaluation
 import P.M55760
 
@@ -35,21 +36,21 @@ theorem combine {y z : A.M.F} {B B' : ℝ}
     (by linarith [sq_nonneg s.J]) (by linarith [sq_nonneg s.J])
   have b : charge s ≤ narrow s := by
     refine win.charge_height.trans (le_trans ?_ win.narrow_floor)
-    rw [show (23:ℕ) = 5 + 18 by decide, pow_add, ←mul_assoc, pow_succ' _ 2]
+    rw [show (19:ℕ) = 5 + 14 by decide, pow_add, ←mul_assoc, pow_succ' _ 2]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-      ((win.room (show 5 ≤ 50 by decide)).trans (le_self_pow₀ (by linarith only [win.scale])
-        (by decide : 2 ≠ 0))) win.positive.le) (pow_nonneg win.pos.le 18)
+      ((win.room (show 5 ≤ 40 by decide)).trans (le_self_pow₀ (by linarith only [win.scale])
+        (by decide : 2 ≠ 0))) win.positive.le) (pow_nonneg win.pos.le 14)
   refine ⟨w, r.mono (by linarith only [win.radius_bound,win.tiny_one 5]) (by linarith only [b]),
     g.mono (win.shrink (by decide)) fun p hp => hp.trans
       (win.radius_bound.trans (win.shrink (by decide)))⟩
 
 theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D₂ : ℝ}
-    (U : w181769.v232698 d 𝒮 j (w124642 (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
+    (U : w181769.v232698 d 𝒮 j (shortCount (v594492 s) + 2) 1 ε₁ ε₂ D₁ D₂)
     (hj : j < 2) (w731726 : D₁ ≤ s.J ^ 2 / 2) (w027689 : D₂ ≤ s.J ^ 2 / 2) :
-    ∃ (y z : Fin (w124642 (v594492 s) + 2) → A.M.F) (R : ℕ) (r : ℝ), (R : ℝ) + 2 ≤ 4 * s.lam * v594492 s ∧
+    ∃ (y z : Fin (shortCount (v594492 s) + 2) → A.M.F) (R : ℕ) (r : ℝ), (R : ℝ) + 2 ≤ 4 * s.lam * v594492 s ∧
     (∀ v, A.w152852 (z v) ∧ w904492.w327685 (z v) R ∧ |(z v).v463997| ≤ 2 ∧ w225675 (y v) = r ∧ dist (z v) (v467792 v • y v) ≤ 2 ∧
       dist (z v).w219048 (v467792 v • y v) ≤ 2) ∧
-    ∑ v, d.D (z v) ≤ v333875 (v594492 s) * (lo (v066965 s) s.lam * (D₁ + D₂ + narrow s)) ∧
+    ∑ v, d.D (z v) ≤ shortSum (v594492 s) * (lo (v066965 s) s.lam * (D₁ + D₂ + narrow s)) ∧
     w953472 (ε₁ + ε₂ + s.w109547 1) fun p => ∀ v,
       dist (A.w420401 p.1 (y v)) ((𝒮 p).v133105 (U.x p v)) ≤ lo (v066965 s) s.lam * (ε₁ + ε₂) + 5 := by
   have hw := win.window
@@ -58,7 +59,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
   have w308795 := win.lJ
   have w376869 : 8 * v594492 s ≤ s.lam := by
     simpa only [pow_one] using win.absorb (show 8 ≤ v594492 s by linarith only [win.big])
-      (show 1 < 50 by decide)
+      (show 1 < 40 by decide)
   have hlo : 0 ≤ lo (w439130.w181769.v066965 s) s.lam := by linarith [hw.w406919]
   have e : (w170394 (w439130.w181769.v066965 s) s.lam : ℝ) = lo (w439130.w181769.v066965 s) s.lam := Real.coe_toNNReal _ hlo
   have w513829 : 1 ≤ s.J := by linarith
@@ -66,7 +67,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
   set c := w170394 (w439130.w181769.v066965 s) s.lam
   have hz := hw₀.smul hA c
   set R := ⌈(c : ℝ) * (v594492 s + 1 + (v594492 s + 1) + 1) + 2⌉₊
-  have round : ∀ v : Fin (w124642 (v594492 s) + 2), ∃ u, A.w152852 u ∧ w322661 u 1 R ∧
+  have round : ∀ v : Fin (shortCount (v594492 s) + 2), ∃ u, A.w152852 u ∧ w322661 u 1 R ∧
       d.D u ≤ v467792 v * (c * (D₁ + D₂ + narrow s)) ∧ dist u (v467792 v • c • w) ≤ 2 ∧ |u.v463997| ≤ 2 := by
     intro v
     have w573381 : (v467792 v : ℝ) ≤ 1 := by unfold v467792; split_ifs <;> norm_num
@@ -95,7 +96,7 @@ theorem expand {j : ℕ} {𝒮 : w181769.w889322 A 2 10 s} {ε₁ ε₂ D₁ D�
   · calc ∑ v, d.D (U.g v • u v) = ∑ v, d.D (u v) := Finset.sum_congr rfl fun v _ => d.w316874 _ (fin v)
       _ ≤ ∑ v, (v467792 v : ℝ) * (c * (D₁ + D₂ + narrow s)) := Finset.sum_le_sum fun v _ => hD v
       _ = _ := by
-        rw [← Finset.sum_mul, w809233.w887932, e, v333875]
+        rw [← Finset.sum_mul, w809233.w887932, e, shortSum]
         push_cast
         ring
   · have hti : lo (w439130.w181769.v066965 s) s.lam * s.w109547 1 ≤ 1 := by

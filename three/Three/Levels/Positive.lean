@@ -5,7 +5,7 @@ import P.M44105
 # Translation on the positive half-line
 
 Adapted from P.M44105. The error paid in the prime-power bound fits
-into λ / Q^60 because the input rank is at most t^60.
+into λ / Q^60 because the input rank is at most t^43.
 -/
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ theorem sqrt_error :
   have ht0 := h.ht.pos
   have h63 : 1 ≤ t ^ 30 := one_le_pow₀ ht
   have h126 : 1 ≤ t ^ 60 := one_le_pow₀ ht
-  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hρ : ((frame S J t Q).ρ₀ : ℝ) ≤ t ^ 60 := (Nat.floor_le (pow_nonneg h.ht.pos.le 43)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have hs : √(12 * ((frame S J t Q).ρ₀ : ℝ) + 8) ≤ 5 * t ^ 30 := by
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rw [mul_pow, ← pow_mul]
@@ -47,7 +47,7 @@ theorem sqrt_error :
       mul_le_mul_of_nonneg_right (by linarith only [h63, hs]) (by positivity)
     _ = t ^ 30 * (7 * (Q : ℝ) ^ 60) := by ring
     _ ≤ t ^ 30 * t ^ 6 := mul_le_mul_of_nonneg_left h.seven (by positivity)
-    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 30+6 ≤ 51)).trans h.lam
+    _ ≤ _ := by rw [← pow_add]; exact (pow_le_pow_right₀ ht (by decide : 30+6 ≤ 40)).trans h.lam
 
 theorem positive (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w007501 := by
@@ -57,7 +57,7 @@ theorem positive (hN : (frame S J t Q).w919035) :
   obtain ⟨-, -, -, -, -, -, -, w645205, -, -, -, -, w644084, -⟩ := w464206
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 54 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 43 := (Nat.floor_le (pow_nonneg h.ht.pos.le 43)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1
@@ -107,10 +107,10 @@ theorem positive (hN : (frame S J t Q).w919035) :
         push_cast
         linarith [pow_le_pow_right₀ hJ1 (by norm_num : 5 ≤ 6)]
   · obtain ⟨τ₀, w551961, w441409, w408700⟩ := w878374 F S hfin w053627 fun v => by omega
-    have w446516 : F.w247197 S ≤ J ^ (38 / 20 : ℝ) := (hnum 0 (by simpa using (Real.exp_pos J).le)).1
-    have w892596 := w644084 S τ₀ (J ^ (38 / 20 : ℝ)) 1 w551961 one_pos fun s => (w441409 s).trans w446516
-    have hμ : 2 * J ^ (38 / 20 : ℝ) / 1 ≤ K.μ := by
-      have h1 : J ^ (38 / 20 : ℝ) ≤ J ^ 2 := by
+    have w446516 : F.w247197 S ≤ J ^ (31/16 : ℝ) := (hnum 0 (by simpa using (Real.exp_pos J).le)).1
+    have w892596 := w644084 S τ₀ (J ^ (31/16 : ℝ)) 1 w551961 one_pos fun s => (w441409 s).trans w446516
+    have hμ : 2 * J ^ (31/16 : ℝ) / 1 ≤ K.μ := by
+      have h1 : J ^ (31/16 : ℝ) ≤ J ^ 2 := by
         rw [← Real.rpow_natCast]
         exact Real.rpow_le_rpow_of_exponent_le hJ1 (by norm_num)
       have h2 : (2 : ℝ) ≤ J ^ 4 :=

@@ -76,11 +76,11 @@ theorem probe : 768 * (mesh s)^2 ≤ s.lam * order s := by
   have hz := zero_lt_one.trans_le h.cycle_one
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower h.order_pos.le)
   calc
-    _ = 3072 * 10^42 * cycles s^22 * v594492 s^50 := by
+    _ = 3072 * 10^42 * cycles s^22 * v594492 s^40 := by
       unfold mesh slender accuracy pulse
       field_simp
       ring
-    _ ≤ 5000 * 10^42 * cycles s^22 * v594492 s^50 := by gcongr <;> norm_num
+    _ ≤ 5000 * 10^42 * cycles s^22 * v594492 s^40 := by gcongr <;> norm_num
     _ = _ := by unfold order ratio; field_simp; ring
 
 theorem probe_big : 100 ≤ s.lam * order s := by
@@ -98,11 +98,11 @@ theorem mesh_high : mesh s ≤ v594492 s ^ 29 := by
   have p := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   calc
-    _ = (2*10^21 * cycles s^11) * v594492 s^25 := by
+    _ = (2*10^21 * cycles s^11) * v594492 s^20 := by
       rw [mesh,slender,accuracy,pulse]
       field_simp
       ring
-    _ ≤ v594492 s * v594492 s^25 := by
+    _ ≤ v594492 s * v594492 s^20 := by
       refine mul_le_mul_of_nonneg_right (le_trans ?_ h.size.window) (by positivity)
       change 2*10^21 * cycles s^11 ≤ 2 * 10 ^ 144 * cycles s ^ 72
       have hz := h.cycle_one
@@ -128,11 +128,11 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have b : 4 * pulse s^6 * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ = (16*10^100) * cycles s^50 * v594492 s^51 := by
+      _ = (16*10^100) * cycles s^50 * v594492 s^41 := by
         unfold mesh slender accuracy pulse ratio
         field_simp
         ring
-      _ ≤ (5*10^124) * cycles s^61 * v594492 s^51 := by
+      _ ≤ (5*10^124) * cycles s^61 * v594492 s^41 := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
         exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
       _ = _ := by unfold tariff spread friction; ring

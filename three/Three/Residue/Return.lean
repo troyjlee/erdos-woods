@@ -26,13 +26,13 @@ filter associated to it plays no role in the fixed-window arguments. -/
 abbrev localScale (t : ℝ) : v080436 := ⟨2000,2004,530,t,by decide,le_rfl⟩
 
 theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
-    (hb : 51 ≤ b) (hb' : b ≤ 190) (hC : 3*b+19 ≤ C) (h : SizesAt (3*b-29) J t)
+    (hb : 41 ≤ b) (hb' : b ≤ 190) (hC : 3*b+15 ≤ C) (h : SizesAt (3*b-23) J t)
     (inputs : letI := localScale t
       ∀ (s : Sc), Window s → ∀ B : w181769.w889322 A 2 10 s,
       (∀ p, w875686 (B p)) → First d B ∧ Extend d B) :
-    ResultLevel d b C J t := by
+    SoloLevel d b C J t := by
   let _ := localScale t
-  have hc' : 124 ≤ 3*b-29 := by omega
+  have hc' : 100 ≤ 3*b-23 := by omega
   have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
     fun _ lo hi => ⟨h.lower hc',
       (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,
@@ -59,20 +59,20 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
   have a : Window s := frame l (hΛ l l.2).1 (hΛ l l.2).2
   have hz₀ : 10 * cutoff s ≤ z := by
     have hi : cutoff s ≤ 10 * t := a.base.2.1
-    have bound : (172 : ℝ) ≤ C := by exact_mod_cast (show 172 ≤ C by omega)
+    have bound : (138 : ℝ) ≤ C := by exact_mod_cast (show 138 ≤ C by omega)
     linarith only [hi,hz,ht,mul_le_mul_of_nonneg_right bound h.pos.le]
   let B : w181769.w889322 A 2 10 s := fun p => S p.1 p.2.1 p.2.2 l
   obtain ⟨first,ext⟩ := inputs s a B (fun p => hL p.1 p.2.1 p.2.2 l)
   have hj : (j : ℕ) + 1 ≤ 2 := j.2
   obtain ⟨y, hy, hl⟩ := enlarge d B hc a first ext _ hj z hz₀ hz' L hL'
-  have accuracy' : (5 * cycles s ^ (j.val+1) - 4) * (2 * accuracy s) ≤ w485201 s 5 := by
+  have accuracy' : (5 * cycles s ^ (j.val+1) - 4) * (2 * accuracy s) ≤ w485201 s 4 := by
     linarith only [a.error hj,a.epsilon]
-  obtain ⟨yset,card,main⟩ := hl.mono (w424522 := w485201 s 5) (e' := w485201 s 5) accuracy' accuracy'
+  obtain ⟨yset,card,main⟩ := hl.mono (w424522 := w485201 s 4) (e' := w485201 s 4) accuracy' accuracy'
   refine ⟨y,yset,hy.fin,hy.mean,hy.range.2 _ (by simp [e_t]), ?_, hy.ht.trans ?_, card, ?_⟩
   · exact top_le_iff.1 (hy.range.1 ▸ y.anti (by simp [e_t]))
   · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s ≤ t ^ C / 4 := by
       have nonneg : 0 ≤ reserve s := mul_nonneg (by norm_num) a.narrow_pos.le
-      have raw : 2 * cycles s ^ (j.val+1) * reserve s ≤ t ^ (3*b+19) / 4 := a.height_raw hj (hΛ l l.2).2
+      have raw : 2 * cycles s ^ (j.val+1) * reserve s ≤ t ^ (3*b+15) / 4 := a.height_raw hj (hΛ l l.2).2
       exact le_trans (by linarith only [nonneg,raw]) (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hC) (by norm_num))
     simp only [slopeCost,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢
     exact add_le_add (le_of_eq (by ring)) bound
@@ -81,7 +81,7 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
       fun ω ω' hω => by simp only [w398963, w736670.2 hI hω, w736670.2 hI' hω]
     have q := main ⟨p,h₁,h₂⟩ hp E ⟨hE,(w432888 hdep).trans_le hpr⟩
     rw [hS p h₁ h₂ l j E hE]
-    have h5 : (0 : ℝ) ≤ t⁻¹ ^ 5 := by positivity
+    have h5 : (0 : ℝ) ≤ t⁻¹ ^ 4 := by positivity
     exact q.trans (by simp only [w485201,e_t];linarith)
 
 end ErdosWoods.Three.Residue

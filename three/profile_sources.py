@@ -5,6 +5,8 @@ writing a separate tree, and Lean checks all proofs in the tree.
 
 M44363 asks that each factor have logarithmic height at most J, which is
 the hypothesis used in M72925. The local admissibility proofs supply it.
+M32193 distinguishes the frequency bound from the standard deviation scale.
+M13860 and M56624 carry that distinction through the entropy and moment estimates.
 M11504, M62188 and M06879 track the Gaussian translation error through
 the mesh and its transport. M14276, M20073 and M88351 support two ways
 to obtain local error Q^(-22). The coupled case uses a Gaussian tail and
@@ -170,6 +172,10 @@ theorem GaussianGap.image (c : Core W) (x y : c.W'.M.F) (h : GaussianGap x y) :
     linarith [h.w216088 (i := 4) (j := 5) (by norm_num),
 '''),
         (132, 132, r'''  have h7 := mul_pos (h.w978070 5) w513829
+'''),
+    ]),
+    "M13860": ("b64c570e606c0095f5723acd1f3f38b6d9cb9088b01bfff5d3cc58c854a61c84", [
+        (105, 105, r'''    rw [w361980.w565653,hS.same]
 '''),
     ]),
     "M14276": ("4f2624ea2c113ecdd789a4d38fd5b677b8411a71642199508e64a8834f3de886", [
@@ -434,6 +440,17 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
         (331, 331, r'''  w807575 hH hl w632629 (w363199 pre narrow hH tol (fun x hx => (ok.1 x hx).1) ok.2.1)
 '''),
     ]),
+    "M32193": ("4dd5e4e46412549ee21ac1e651b192bd524e402ba5b982fd5c3fb7f40d5d3100", [
+        (22, 21, r'''  /-- Upper bound on a frequency. Can exceed the scale of the variance. -/
+  rawLam : ℝ≥0 := lam
+'''),
+        (29, 29, r'''  w026591 : ∀ P ∈ w473136, w216828 (w515110 P) κ κ₁ rawLam
+'''),
+        (68, 68, r'''def w565653 (p : ℝ) : ℝ := 4 * S.rawLam * √(Real.binEntropy p + p * (n * S.w768481))
+'''),
+        (83, 82, r'''  same : S.rawLam = S.lam := by rfl
+'''),
+    ]),
     "M38777": ("f7cdf08adfa509be1ec72f26a31aaa5ba96d4519cfa1cfacdaa5b592466ec86c", [
         (26, 32, r''''''),
         (52, 52, r'''      m * (7 / 10 * 16 * K.w014017 + (K.rowRadius 11 + K.rowRadius 11 + 1)) := by
@@ -577,6 +594,10 @@ def w861225 : ℝ := K.J / (K.Q : ℝ) ^ 11
 '''),
         (145, 146, r'''    _ ≤ m * (4 * K.rowRadius 11) + m * K.rowRadius 11 + m * (4 * K.rowRadius 11) := by gcongr
     _ ≤ m * (9 * K.rowRadius 11) := by linarith
+'''),
+    ]),
+    "M56624": ("52ae7b8018392e57bf3464b7d05ab56c1c2db16a5d1e707757627bbba2421823", [
+        (64, 64, r'''  refine w814542 (P : ℕ) (A.res P) n (S.w515110 P) S.κ S.κ₁ S.rawLam α γ a k _ e _ E N s.1 s.2
 '''),
     ]),
     "M60317": ("7a7c152bb3ef2ae24a99b46de785aabc2306e00baf79d5427d4e6100d93c575b", [

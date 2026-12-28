@@ -16,27 +16,9 @@ namespace ErdosWoods.Three.Levels
 open w357961 w357961.w075803 w903466
 open w357961.w075803.w700974 hiding v066965 w682037 w556548 w927159 w394330
 open w439130 w439130.E w439130.E.w790156
+open w439130.E.w790156.Single
 open w439130.E.w790156.w178017
 open private w758436 from P.M33051
-
-private theorem weightedHeight (t X Y J c L : ℝ) (ht : 20 ≤ t) (hx : 0 ≤ X)
-    (hy : 0 ≤ Y) (hY : t ^ 3 * Y ≤ X * J) (hJ : 8 * t ^ 31 ≤ J)
-    (hc : c ≤ t ^ 2) (hL : X ≤ L) :
-    2 * t ^ 2 * (X * Y / 4 + 2 * c * (X * X * t ^ 10)) ≤ L ^ 2 * J / t := by
-  rw [le_div_iff₀ (by positivity)]
-  have h2 : 8 * c * t ^ 13 ≤ J := calc
-    _ ≤ 8 * t ^ 2 * t ^ 13 := by gcongr
-    _ = 8 * t ^ 15 := by ring
-    _ ≤ 8 * t ^ 31 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) (by decide)) (by norm_num)
-    _ ≤ J := hJ
-  calc
-    _ ≤ X * X * J := by
-      linarith only [mul_le_mul_of_nonneg_left hY hx,
-        mul_le_mul_of_nonneg_right h2 (mul_nonneg hx hx)]
-    _ ≤ L ^ 2 * J := by
-      have hJ0 : 0 ≤ J := le_trans (by positivity) hJ
-      rw [sq]
-      exact mul_le_mul_of_nonneg_right (mul_self_le_mul_self hx hL) hJ0
 
 theorem supply : FinalStep := by
   intro w685318 w467514 w155199 w512847 hK A d n W 𝔖 h𝔖 hc
@@ -108,7 +90,6 @@ theorem supply : FinalStep := by
   have hl : ((w682037 W.b W.t : ℝ≥0) : ℝ) = ((w682037 W.b W.t : ℕ) : ℝ) := NNReal.coe_natCast _
   have w605702 : W.t ^ W.b ≤ ((w682037 W.b W.t : ℕ) : ℝ) := Nat.le_ceil _
   have hKW := hK W
-  have c0 : 0 ≤ W.c₀ := W.hA.nonneg
   refine ⟨{
     w888671 := W.c₀
     w872210 := W.hA
@@ -117,6 +98,7 @@ theorem supply : FinalStep := by
     w768481 := 11 * W.t
     w535101 := fun P hP => ⟨(w054873 P (hsub P hP)).2.2.1, (w054873 P (hsub P hP)).2.2.2.trans (by linarith [hB.w115411])⟩
     lam := (w682037 W.b W.t : ℝ≥0)
+    rawLam := cap W.b W.t
     κ := w927159 W.t W.Λ
     κ₁ := w394330 W.t W.Λ
     κ' := w560388.w262536 (v066965 W.t) W.Λ
@@ -160,6 +142,7 @@ theorem supply : FinalStep := by
       w475238 := Nat.le_ceil _
       w768481 := rfl
       w888671 := hB.w959163.2.2
+      raw := by exact (cap_coe t0).trans (congrArg (W.t * ·) hl.symm)
       lam := ?_
       w001460 := ?_
       moment := fun P hP _ _ _ E a he => by
@@ -202,26 +185,23 @@ theorem supply : FinalStep := by
     exact (w155199 W).2 k s hk hs0 hs
   · show 0 ≤ W.w513643 ∧ W.w513643 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) ^ 2 * W.J / W.t
     rw [hl]
-    have eA : W.w513643 = 2 * W.t ^ 2 * (W.t ^ W.b * W.t ^ W.C / 4 + 2 * W.c₀ * (W.t ^ W.b * W.t ^ W.b * W.t ^ 10)) := by
-      unfold Lift.w513643
-      ring
-    rw [eA]
-    refine ⟨by positivity, ?_⟩
-    have w011952 : 8 * W.t ^ 31 ≤ W.J := by
-      have h32 := w737277 32 (by norm_num)
-      have h31 := pow_nonneg t0 31
-      calc 8 * W.t ^ 31 ≤ 20 * W.t ^ 31 := by linarith
-        _ ≤ W.t * W.t ^ 31 := mul_le_mul_of_nonneg_right w426652 h31
-        _ = W.t ^ 32 := by ring
-        _ ≤ W.J := h32
-    exact weightedHeight W.t (W.t ^ W.b) (W.t ^ W.C) W.J W.c₀ _ w426652
-      (pow_nonneg t0 _) (pow_nonneg t0 _) hB.allowance w011952 hB.w959163.2.2 w605702
+    unfold Lift.w513643
+    refine ⟨by positivity, (le_div_iff₀ tpos).mpr ?_⟩
+    rw [pow_succ W.t W.b]
+    have e := mul_le_mul_of_nonneg_left hB.allowance (pow_nonneg t0 W.b)
+    have k := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (pow_nonneg t0 W.b) w605702 2) w571582.le
+    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t by positivity]
   · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (4 / W.t ^ 3 + 1 / W.t ^ 5)
     rw [hl]
     unfold Lift.w302694
-    have w957859 : 5 ≤ W.b := by have := hB.w376248; omega
-    refine w819754 W.t _ (W.b - 5) w426652 (by have := hB.w376248; omega) ?_
-    rw [← pow_add, Nat.sub_add_cancel w957859]
-    exact w605702
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right w605702 (by positivity))
+    have t3 : W.t^3 ≤ W.t^W.b := pow_le_pow_right₀ t1 (by have := hB.w376248; omega)
+    rw [pow_succ W.t W.b]
+    have a : W.t ^ W.b * W.t * (2 * W.t⁻¹ ^ 4) = 2 * W.t^W.b / W.t^3 := by
+      field_simp
+    rw [a,mul_add]
+    refine le_add_of_le_of_nonneg ?_ (by positivity)
+    field_simp
+    linarith
 
 end ErdosWoods.Three.Levels

@@ -4,7 +4,7 @@ import P.M13860
 /-!
 # Entropy error in the elementary lift
 
-The trace and entropy parts of P.M13860 only require t^46 ≤ J and
+The trace and entropy parts of P.M13860 only require t^52 ≤ J and
 log J ≤ t. Here we derive them directly from the scales of §11.
 -/
 
@@ -21,7 +21,7 @@ variable {A : v746865} {d : v622112 A}
 open private w028649 from P.M13860
 
 theorem trace_entropy {n : ℕ} (S : w361980 d n) {J t : ℝ}
-    (hS : Budget S 51 J t) (h : Residue.Rondo J t) (hn : 11 * (n:ℝ) + 20 ≤ t) :
+    (hS : Budget S 40 J t) (h : Residue.Sonata J t) (hn : 11 * (n:ℝ) + 20 ≤ t) :
     S.w675907 ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
     ∀ p : ℝ, 0 ≤ p → p ≤ 2 * J ^ (-1 / 3 : ℝ) → S.w565653 p ≤ S.lam / t ^ 6 := by
   have w632629 := h.Jpos.le
@@ -49,17 +49,17 @@ theorem trace_entropy {n : ℕ} (S : w361980 d n) {J t : ℝ}
   ·
     intro p hp0 hp
     rw [w011952] at hp
-    have hwt : 32 * t ^ 14 ≤ w ^ 8 := by
-      have h3 : (32 * t ^ 14) ^ 3 ≤ (w ^ 8) ^ 3 :=
-        calc (32 * t ^ 14) ^ 3 = 32768 * t ^ 42 := by ring
-          _ ≤ t ^ 4 * t ^ 42 := by
+    have hwt : 32 * t ^ 16 ≤ w ^ 8 := by
+      have h3 : (32 * t ^ 16) ^ 3 ≤ (w ^ 8) ^ 3 :=
+        calc (32 * t ^ 16) ^ 3 = 32768 * t ^ 48 := by ring
+          _ ≤ t ^ 4 * t ^ 48 := by
             gcongr
             exact (by norm_num : (32768 : ℝ) ≤ 20 ^ 4).trans (pow_le_pow_left₀ (by norm_num) ht 4)
-          _ = t ^ 46 := by ring
+          _ = t ^ 52 := by ring
           _ ≤ J := (pow_le_pow_right₀ w038255 (by norm_num)).trans h.height
           _ = (w ^ 8) ^ 3 := by rw [← w976717]; ring
       exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num)).mp h3
-    have w562518 : (32 : ℝ) ≤ w ^ 8 := by linarith [one_le_pow₀ (n := 14) w038255]
+    have w562518 : (32 : ℝ) ≤ w ^ 8 := by linarith [one_le_pow₀ (n := 16) w038255]
     set q : ℝ := 2 * (w ^ 8)⁻¹ with hq
     have w190203 : 0 < q := by positivity
     have w423175 : q ≤ 2⁻¹ :=
@@ -74,20 +74,20 @@ theorem trace_entropy {n : ℕ} (S : w361980 d n) {J t : ℝ}
         _ ≤ q * (Real.log q⁻¹ + 1) := w028649 (by linarith)
         _ ≤ q * (t + 1) := by
             gcongr; exact (Real.log_le_log (by positivity) w768266).trans h.logJ
-    have hsum : Real.binEntropy p + p * (n * S.w768481) ≤ (1 / (4 * t ^ 6)) ^ 2 := by
+    have hsum : Real.binEntropy p + p * (n * S.w768481) ≤ (1 / (4 * t ^ 7)) ^ 2 := by
       rw [hS.w768481]
       have hpn : p * (n * (11 * t)) ≤ q * (n * (11 * t)) := by gcongr
       have w147913 : t + 1 + n * (11 * t) ≤ t ^ 2 := by
         linarith [mul_le_mul_of_nonneg_left hn (by linarith : (0 : ℝ) ≤ t)]
-      have hqt : q * t ^ 2 ≤ (1 / (4 * t ^ 6)) ^ 2 := by
-        rw [hq, show (1 / (4 * t ^ 6)) ^ 2 = 1 / (16 * t ^ 12) by ring,
+      have hqt : q * t ^ 2 ≤ (1 / (4 * t ^ 7)) ^ 2 := by
+        rw [hq, show (1 / (4 * t ^ 7)) ^ 2 = 1 / (16 * t ^ 14) by ring,
           le_div_iff₀ (by positivity)]
-        calc 2 * (w ^ 8)⁻¹ * t ^ 2 * (16 * t ^ 12) = 32 * t ^ 14 / w ^ 8 := by ring
+        calc 2 * (w ^ 8)⁻¹ * t ^ 2 * (16 * t ^ 14) = 32 * t ^ 16 / w ^ 8 := by ring
           _ ≤ 1 := (div_le_one (by positivity)).2 hwt
       linarith [mul_le_mul_of_nonneg_left w147913 w190203.le]
-    rw [w361980.w565653]
-    calc 4 * (S.lam : ℝ) * √(Real.binEntropy p + p * (n * S.w768481))
-        ≤ 4 * S.lam * (1 / (4 * t ^ 6)) := by
+    rw [w361980.w565653,hS.raw]
+    calc 4 * (t * (S.lam : ℝ)) * √(Real.binEntropy p + p * (n * S.w768481))
+        ≤ 4 * (t * S.lam) * (1 / (4 * t ^ 7)) := by
           gcongr; exact Real.sqrt_le_iff.mpr ⟨by positivity, hsum⟩
       _ = S.lam / t ^ 6 := by field_simp
 

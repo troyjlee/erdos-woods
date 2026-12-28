@@ -22,6 +22,7 @@ structure SizesAt (C : ℕ) (J t : ℝ) : Prop where
   window : 2 * 10 ^ 144 * (2 * Real.log J + 4) ^ 72 ≤ t
   distance : 5 * (2 * Real.log J + 4) ^ 2 ≤ √t
 
+abbrev Sonata := SizesAt 100
 abbrev Quaver := SizesAt 125
 abbrev Rondo := SizesAt 124
 abbrev Partita := SizesAt 126
@@ -46,6 +47,9 @@ abbrev Compact := SizesAt 971
 /-- The length-two specialization of the approximation statement. -/
 abbrev ResultLevel {A : v746865} (d : v622112 A) (b C : ℕ) (J t : ℝ) : Prop :=
   w181769.TightResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
+
+abbrev SoloLevel {A : v746865} (d : v622112 A) (b C : ℕ) (J t : ℝ) : Prop :=
+  w181769.SingleResidues d (fun p _ _ _ 𝒥 => w560388.w071719 (p := p) 𝒥) 2 10 2 b C J t
 
 abbrev ResultAt {A : v746865} (d : v622112 A) := ResultLevel d 190
 

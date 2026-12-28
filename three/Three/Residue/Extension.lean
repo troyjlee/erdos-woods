@@ -41,7 +41,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have one : (fun p => (𝒮 p).T.w950745 j 1) = fun p => (𝒮 p).T.G (j + 1) := funext fun p => w917709 _ j
   have zero : ∀ p, (𝒮 p).T.w950745 j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [v298554.w950745, w213991]
-  set k := w124642 (v594492 s) + 2 with hk
+  set k := shortCount (v594492 s) + 2 with hk
   have w686601 := w355114 (J := s.J) (z := z / 2 + s.w637976 2 10) (by linarith) (by linarith) 0
   have sY := w355114 (J := s.J) (z := z - Real.log (w288375 z)) (by linarith) (by linarith) 1
   obtain ⟨w041028, hg, w745764⟩ := win.incidence z 0 1 hz fun h => zero_ne_one (congrArg Prod.snd h)
@@ -57,9 +57,9 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   let U : w439130.w181769.v232698 d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ := ⟨_, _, w686601.v807956, sY.v807956, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
     w405995, fun p v => w389734 (by linarith) (w405995 p) (w305471 p) (hg v)⟩
   obtain ⟨w, w775088, w418967⟩ := win.fibre hA (Q := w288375 z) U w204204 hj hQ (by linarith) hε₁ hε₂ w731726 w027689
-  have w574061 : (v594492 s)⁻¹ ^ 5 ≤ 1 / 16 := by
+  have w574061 : (v594492 s)⁻¹ ^ 4 ≤ 1 / 16 := by
     have : (v594492 s)⁻¹ ≤ 16⁻¹ := by gcongr
-    calc (v594492 s)⁻¹ ^ 5 ≤ (v594492 s)⁻¹ := pow_le_of_le_one (by positivity) (by linarith) (by norm_num)
+    calc (v594492 s)⁻¹ ^ 4 ≤ (v594492 s)⁻¹ := pow_le_of_le_one (by positivity) (by linarith) (by norm_num)
       _ ≤ 1 / 16 := by linarith
   have w634972 := win.tiny 1
   have high : overhead s ≤ s.lam * s.J := by
@@ -67,7 +67,14 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have active := win.affordable (i:=1) (z:=Real.log (w288375 z)) zero_le_one one_le_two
     (Real.log_natCast_nonneg _) (by linarith only [w463900,hzJ,win.size.Jpos]) high
   rw [mul_one] at active
-  have hd := win.precise
+  have hd : shortTolerance (v594492 s) ≤ accuracy s := by
+    have p := win.pos
+    have z : 0 < cycles s := zero_lt_one.trans_le win.cycle_one
+    unfold shortTolerance accuracy
+    rw [inv_pow,div_eq_mul_inv,← mul_inv]
+    exact inv_anti₀ (by positivity) (by
+      rw [mul_comm (v594492 s ^ 4)]
+      exact mul_le_mul_of_nonneg_right win.cycle_bound (by positivity))
   have ht := win.tol
   have hfin := win.recover hA 𝒮 j 1 z _ _ (ε₁ + ε₂ + 4 * (2 * accuracy s)) _ _ w _
     hj m₁ (by linarith) w041028 w775088 ?_ w418967 hu
@@ -75,7 +82,7 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   · rw [one] at hfin
     exact w181769.w603088 hfin le_rfl (by linarith only [Window.reserve_grid (s:=s)])
   · linarith only [active,w731726,w027689,sq_nonneg s.J]
-  · have : w485201 s 5 = (v594492 s)⁻¹ ^ 5 := rfl
+  · have : w485201 s 4 = (v594492 s)⁻¹ ^ 4 := rfl
     linarith only [this,hε₁,hε₂,w574061,ht]
 
 end Window

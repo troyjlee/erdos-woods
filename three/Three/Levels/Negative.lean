@@ -4,7 +4,7 @@ import Three.Levels.NodeBounds
 # Translation on the negative half-line
 
 Adapted from P.M04019. The logarithmic factor is at most t².
-Together with kρ₀ ≤ t^60 this gives a tail of at most t^123.
+Together with kρ₀ ≤ t^49 this gives a tail of at most t^100.
 -/
 
 set_option autoImplicit false
@@ -33,30 +33,31 @@ theorem tail :
   have h1 := h.ht.one
   have ht := h.ht.pos
   have hk : (K.k:ℝ) ≤ t ^ 6 := h.count
-  have hρ : (K.ρ₀:ℝ) ≤ t ^ 54 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
-  have hX : (X:ℝ) ≤ t ^ 60 := by
+  have hρ : (K.ρ₀:ℝ) ≤ t ^ 43 := (Nat.floor_le (pow_nonneg h.ht.pos.le 43)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hX : (X:ℝ) ≤ t ^ 49 := by
     dsimp only [X]
-    rw [Nat.cast_mul, show 60 = 6 + 54 by decide, pow_add]
+    rw [Nat.cast_mul, show 49 = 6 + 43 by decide, pow_add]
     exact mul_le_mul hk hρ (by positivity) (by positivity)
   have h₂ : 2 ≤ t := by linarith only [h.huge]
-  have h₁₈₆ : 186 ≤ t := by linarith only [h.huge]
-  have hl : Real.log (2 * K.k * X) ≤ t^2 := by
+  have hl : Real.log (2 * K.k * X) ≤ 56*t := by
     rcases eq_or_ne (2 * (K.k:ℝ) * X) 0 with e|e
     · rw [e,Real.log_zero]
-      exact sq_nonneg _
+      positivity
     have he : 0 < 2 * (K.k:ℝ) * X := lt_of_le_of_ne (by positivity) e.symm
-    have cmp : 2 * (K.k:ℝ) * X ≤ t^67 := calc
-      _ ≤ t * t^6 * t^60 := by gcongr
+    have cmp : 2 * (K.k:ℝ) * X ≤ t^56 := calc
+      _ ≤ t * t^6 * t^49 := by gcongr
       _ = _ := by ring
     refine (Real.log_le_log he cmp).trans ?_
-    rw [Real.log_pow,sq]
-    exact (mul_le_mul_of_nonneg_left (Real.log_le_self ht.le) (Nat.cast_nonneg _)).trans
-      (mul_le_mul_of_nonneg_right (by push_cast; linarith only [h.huge]) ht.le)
+    rw [Real.log_pow]
+    push_cast
+    exact mul_le_mul_of_nonneg_left (Real.log_le_self ht.le) (by norm_num)
   calc
-    _ ≤ 186 * (X:ℝ)^2 * t^2 := mul_le_mul_of_nonneg_left hl (by positivity)
-    _ ≤ t * (t^60)^2 * t^2 := by gcongr
-    _ = t^123 := by ring
-    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 123 ≤ 124)).trans h.ht.height
+    _ ≤ 186 * (X:ℝ)^2 * (56*t) := mul_le_mul_of_nonneg_left hl (by positivity)
+    _ ≤ 186 * (t^49)^2 * (56*t) := by gcongr
+    _ = 10416 * t^99 := by ring
+    _ ≤ t * t^99 := mul_le_mul_of_nonneg_right (le_trans (by norm_num) h.ht.huge) (by positivity)
+    _ = t^100 := by ring
+    _ ≤ J := (pow_le_pow_right₀ h1 (by decide : 100 ≤ 100)).trans h.ht.height
 
 theorem negative (hN : (frame S J t Q).w919035) :
     (frame S J t Q).w291762 := by
@@ -65,7 +66,7 @@ theorem negative (hN : (frame S J t Q).w919035) :
     -⟩ := w982958.w485728
   set K := frame S J t Q
   have hJ1 : (1 : ℝ) ≤ J := hN.w388164
-  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 54 := (Nat.floor_le (pow_nonneg h.ht.pos.le 54)).trans (pow_le_pow_right₀ h.ht.one (by decide))
+  have hρ : (K.ρ₀ : ℝ) ≤ t ^ 43 := (Nat.floor_le (pow_nonneg h.ht.pos.le 43)).trans (pow_le_pow_right₀ h.ht.one (by decide))
   have ht20 : 20 ≤ t := by linarith only [h.huge]
   have hJ20 : 20 ≤ J := by linarith only [h.height]
   have w053627 : 2 ≤ K.k := hN.nodes.1

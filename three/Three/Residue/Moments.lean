@@ -133,4 +133,24 @@ theorem orbit_fortyEight (S : Subgroup w328301) [Fintype S] (hu : w225675 u ≤ 
         _ = _ := by ring
   simpa only [←pow_mul, Nat.reduceMul] using bound 24 le_rfl
 
+theorem orbit_high (S : Subgroup w328301) [Fintype S] (hu : w225675 u ≤ R)
+    (hN : 0 < N) :
+    (𝔼 θ : Fin N → S, dist (w114542 (w341542 θ u) N) (w123375 S u) ^ 192) ≤
+      40000 ^ 96 * (R ^ 2 / N)^96 := by
+  have bound (k : ℕ) (hk : k ≤ 96) :
+      (𝔼 θ : Fin N → S, (dist (w114542 (w341542 θ u) N) (w123375 S u) ^ k)^2) ≤
+        40000 ^ k * (R ^ 2 / N)^k := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have hh : (k:ℝ) + 1 ≤ 96 := by exact_mod_cast hk
+      have c : 1+4*((k:ℝ)+1)^2 ≤ 40000 :=
+        (show 1+4*((k:ℝ)+1)^2 ≤ 1+4*(96:ℝ)^2 by gcongr).trans (by norm_num)
+      refine (orbit_next S hu hN k).trans ?_
+      refine (mul_le_mul_of_nonneg_left (ih (by omega)) (by positivity)).trans ?_
+      calc
+        _ ≤ 40000 * (R ^ 2 / N) * (40000 ^ k * (R ^ 2 / N)^k) := by gcongr
+        _ = _ := by ring
+  simpa only [←pow_mul, Nat.reduceMul] using bound 96 le_rfl
+
 end ErdosWoods.Three.Residue

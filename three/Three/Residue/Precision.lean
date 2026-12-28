@@ -32,8 +32,12 @@ theorem precise : w349483 (v594492 s) ≤ accuracy s := by
   unfold w349483 accuracy
   rw [inv_pow, div_eq_mul_inv, ←mul_inv]
   exact inv_anti₀ (by positivity) (by
-    rw [mul_comm (v594492 s ^ 5)]
-    exact mul_le_mul_of_nonneg_right h.cycle_bound (by positivity))
+    refine le_trans ?_ (show 10 * cycles s ^ 2 * v594492 s ^ 5 ≤ _ by
+      rw [mul_comm (v594492 s ^ 5)]
+      exact mul_le_mul_of_nonneg_right h.cycle_bound (by positivity))
+    gcongr
+    · exact h.one
+    · decide)
 
 theorem scale_eps : (v594492 s)⁻¹ ^ 6 ≤ accuracy s := by
   have p := h.pos
@@ -55,7 +59,7 @@ theorem almost : 1000 * s.w109547 1 ≤ accuracy s := by
 theorem tol : accuracy s ≤ 1 / 1000 := by
   have hp := h.pos
   have hz := h.cycle_one
-  have h1 : (1000:ℝ) ≤ v594492 s ^ 5 :=
+  have h1 : (1000:ℝ) ≤ v594492 s ^ 4 :=
     (show (1000:ℝ) ≤ v594492 s by linarith only [h.big]).trans (le_self_pow₀ h.one (by decide))
   rw [accuracy, one_div]
   refine inv_anti₀ (by norm_num) (h1.trans ?_)

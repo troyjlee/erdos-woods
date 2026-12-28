@@ -30,7 +30,7 @@ def First : Prop := ∀ j ≤ 2, ∀ z : ℝ, cutoff s ≤ z → z ≤ 30 * cuto
     Approx d B j z (2 * accuracy s) (reserve s)
 
 def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
-    30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 5 → ε₂ ≤ w485201 s 5 →
+    30 * cutoff s ≤ z → z ≤ 2 * s.J → ε₁ ≤ w485201 s 4 → ε₂ ≤ w485201 s 4 →
     D₁ ≤ s.J ^ 2 / 2 → D₂ ≤ s.J ^ 2 / 2 →
     Approx d B (j + 1) (z / 2 + cutoff s) ε₁ D₁ →
     Approx d B j (z - Real.log (w288375 z)) ε₂ D₂ →

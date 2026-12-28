@@ -14,7 +14,7 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
-def shortWidth [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 12 * spread s
+def shortWidth [v080436] (s : Sc) : ℝ := s.lam * v594492 s ^ 10 * spread s
 
 def stageWidth [v080436] (s : Sc) := 1000 * s.lam * v594492 s^2
 
@@ -48,7 +48,7 @@ theorem dust_one : dust s ≤ 1 := inv_le_one_of_one_le₀
 theorem short_pos : 0 < shortWidth s := by
   exact mul_pos (mul_pos h.positive (pow_pos h.pos _)) (zero_lt_one.trans_le h.spread_one)
 
-theorem tier_upper {U : ℝ} (hu : U ≤ v594492 s^10) : U * shortWidth s ≤ width s := by
+theorem tier_upper {U : ℝ} (hu : U ≤ v594492 s^8) : U * shortWidth s ≤ width s := by
   refine (mul_le_mul_of_nonneg_right hu h.short_pos.le).trans_eq ?_
   unfold width shortWidth; ring
 
@@ -88,7 +88,7 @@ theorem charge_sample : (samples s : ℝ) * charge s ≤ s.J^2 := by
   calc
     _ ≤ (2*s.lam^3 / v594492 s^4) * charge s := mul_le_mul_of_nonneg_right h.qshort
       (by unfold charge; positivity)
-    _ = v594492 s^20 * credit s := by unfold credit charge; field_simp
+    _ = v594492 s^16 * credit s := by unfold credit charge; field_simp
     _ ≤ _ := (h.funded (pow_le_pow_right₀ h.one (by decide))).trans (div_le_self (sq_nonneg _) (by norm_num))
 
 theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by
@@ -98,7 +98,7 @@ theorem radius_sample : (samples s : ℝ) * radius s ≤ dust s := by
   rw [dust, radius, Sc.w109547, inv_pow, ←one_div (s.lam ^ 6), ←one_div (s.lam * v594492 s)]
   field_simp
   have a := h.absorb (show (20:ℝ) ≤ v594492 s by linarith only [h.big])
-    (show 1 < 50 by decide)
+    (show 1 < 40 by decide)
   rw [pow_one] at a
   nlinarith only [a, h.scale, sq_nonneg (s.lam-1)]
 
@@ -108,7 +108,7 @@ theorem bad_sample : (samples s : ℝ) * s.w109547 5 ≤ dust s := by
   have ht := h.pos
   unfold dust Sc.w109547
   field_simp
-  simpa using h.absorb h.ord (by decide : 1 < 50)
+  simpa using h.absorb h.ord (by decide : 1 < 40)
 
 theorem small_dust : 10^6 * s.lam * dust s ≤ 1 := by
   have lp := h.positive

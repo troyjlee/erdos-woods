@@ -23,11 +23,11 @@ open private w439130.E.w999802.w993482 from P.M56764
 theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤ 2) :
     s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s := by
   have pp := h.positive
-  have hs : 6000 * boost s ^ j ≤ 10^17 * cycles s ^ 8 * v594492 s ^ 20 := by
+  have hs : 6000 * boost s ^ j ≤ 10^17 * cycles s ^ 8 * v594492 s ^ 16 := by
     calc
       _ ≤ 6000 * boost s ^ 2 := by
         exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.boost_one hj) (by norm_num)
-      _ = (6000 * 16384 ^ 2 * 10 ^ 4) * cycles s ^ 8 * v594492 s ^ 20 := by
+      _ = (6000 * 16384 ^ 2 * 10 ^ 4) * cycles s ^ 8 * v594492 s ^ 16 := by
         rw [boost,accuracy,inv_inv]
         ring
       _ ≤ _ := by
@@ -37,7 +37,7 @@ theorem Window.unit_cost [v080436] {s : Sc} (h : Window s) {j : ℕ} (hj : j ≤
   rw [inv_mul_le_iff₀ pp]
   calc
     _ = (6000 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by unfold fund credit; ring
-    _ ≤ (10^17 * cycles s ^ 8 * v594492 s ^ 20) * (s.lam^4 / v594492 s^2 * tariff s) :=
+    _ ≤ (10^17 * cycles s ^ 8 * v594492 s ^ 16) * (s.lam^4 / v594492 s^2 * tariff s) :=
       mul_le_mul_of_nonneg_right hs (by have := h.pos; have := h.tariff_pos; positivity)
     _ = s.lam * narrow s := by
       have := h.pos

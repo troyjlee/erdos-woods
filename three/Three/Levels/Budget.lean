@@ -21,6 +21,7 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   w475238 : J ^ 10 ≤ S.w475238
   w768481 : S.w768481 = 11 * t
   w888671 : S.w888671 ≤ t ^ 2
+  raw : (S.rawLam : ℝ) = t * S.lam
   lam : (S.lam : ℝ) = (⌈t ^ b⌉₊ : ℕ)
   w001460 : (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ S.κ' ∧ S.κ' ≤ (1 + 3 / t ^ 2) * S.κ ∧
     S.κ' ≤ 2 / 5 * (S.lam : ℝ) ^ 2

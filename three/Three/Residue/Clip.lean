@@ -87,7 +87,7 @@ theorem rat_budget {r : ℝ} (ht : (10 : ℝ)^6 ≤ r) (hr : r ≤ v594492 s) (h
     (x : w142571 v642603) (hx : x.v818032)
     (norm : w225675 (A.F x) ^ 2 ≤ r ^ 2) :
     ∃ w, IsRat d w (r ^ 2) s.lam ∧ dist w (A.F x) ≤ s.w109547 2 := by
-  have hl := (pow_le_pow_left₀ (show 0 ≤ r by linarith) hr 2).trans (h.room (show 2 ≤ 50 by decide))
+  have hl := (pow_le_pow_left₀ (show 0 ≤ r by linarith) hr 2).trans (h.room (show 2 ≤ 40 by decide))
   have hC : 2 * 2000 * r ^ 1 ≤ s.lam :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) hr 1) (by norm_num)).trans
       (h.absorb (by linarith only [ht,hr]) (by decide))

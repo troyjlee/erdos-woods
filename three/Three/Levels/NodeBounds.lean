@@ -34,7 +34,7 @@ theorem angle {x : ℝ} (hx : x ≤ -t^2) :
   have hJ := h.ht.Jpos
   have h1 : 1 ≤ J := h.ht.one.trans h.ht.tJ
   have hk : ((frame S J t Q).k : ℝ) ≤ J :=
-    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 124)).trans h.ht.height)
+    h.count.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 100)).trans h.ht.height)
   have he : Real.exp x ≤ J⁻¹ * J⁻¹ := by
     refine le_trans ?_ (mul_self_le_mul_self (Real.exp_nonneg _) h.log_exp)
     rw [← Real.exp_add, Real.exp_le_exp]
@@ -54,7 +54,7 @@ theorem node_precision (hN : (frame S J t Q).w919035) :
   set K := frame S J t Q
   have hk : (K.k : ℝ) = 52428800 * (K.Q : ℝ) ^ 66 := by simp [K, frame]
   have w605702 : (K.Q : ℝ) ^ 61 ≤ K.w014017 :=
-    h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 51)).trans h.lam)
+    h.q61.trans ((pow_le_pow_right₀ h.ht.one (by decide : 6 ≤ 40)).trans h.lam)
   have one : 1 ≤ K.w717789 61 := (one_le_div (hN.w108856 61)).2 w605702
   have u : 100 * K.w717789 60 ≤ K.rowRadius 33 := by
     have hQ : (51200:ℝ) ≤ K.Q := by exact_mod_cast (show 51200 ≤ K.Q from le_trans (by decide) hN.largeQ)

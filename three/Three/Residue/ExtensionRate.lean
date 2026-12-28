@@ -19,9 +19,9 @@ open scoped NNReal BigOperators
 
 open v645675 w439130.E.w969710
 
-def stages [v080436] (s : Sc) : ℕ := w124642 (v594492 s) + 2
+def stages [v080436] (s : Sc) : ℕ := shortCount (v594492 s) + 2
 def factor [v080436] (s : Sc) : ℝ :=
-  (v333875 (v594492 s) : ℝ) * lo (v066965 s) s.lam
+  (shortSum (v594492 s) : ℝ) * lo (v066965 s) s.lam
 def overhead [v080436] (s : Sc) : ℝ := 2 * narrow s
 
 namespace Window
@@ -29,7 +29,7 @@ variable [v080436] {s : Sc} (win : Window s)
 include win
 
 theorem steps : (stages s : ℝ) ≤ s.lam :=
-  w601711.v728609 win.big (win.room (by decide))
+  shortCount_le win.big (win.room (by decide))
 
 theorem range (R : ℕ) (h : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     (R:ℝ) ≤ s.lam * v594492 s ^ 2 := by
@@ -46,9 +46,9 @@ theorem stages_ratio : ((stages s : ℝ) + 1) * s.lam ≤ 4 * factor s := by
   have u := win.window.w406919
   have p := win.positive
   unfold factor stages
-  rw [w601711.w941356]
+  rw [shortSum_coe]
   push_cast
-  nlinarith [Nat.cast_nonneg (α := ℝ) (w124642 (v594492 s))]
+  nlinarith [Nat.cast_nonneg (α := ℝ) (shortCount (v594492 s))]
 
 theorem factor_pos : 0 < factor s := by
   have hp := mul_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) (stages s))
@@ -57,12 +57,12 @@ theorem factor_pos : 0 < factor s := by
 
 theorem factor_sq : factor s ≤ s.lam ^ 2 := by
   unfold factor
-  rw [w601711.w941356, sq]
+  rw [shortSum_coe, sq]
   have q := win.steps
   unfold stages at q
   push_cast at q
   have p := win.positive
-  exact mul_le_mul (by linarith only [q,Nat.cast_nonneg (α:=ℝ) (w124642 (v594492 s))])
+  exact mul_le_mul (by linarith only [q,Nat.cast_nonneg (α:=ℝ) (shortCount (v594492 s))])
     win.window.lo_le (by linarith only [p,win.window.w406919]) p.le
 
 theorem normalized_range (R : ℕ) (h : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
@@ -97,8 +97,9 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
   have ht := win.pos
   have fp := win.factor_pos
   have step : (stages s:ℝ) ≤ v594492 s ^ 8 := by
-    have hc : (w124642 (v594492 s) : ℝ) < v594492 s ^ 7 + 1 :=
-      Nat.ceil_lt_add_one (by positivity)
+    have hc : (shortCount (v594492 s) : ℝ) < v594492 s ^ 7 + 1 :=
+      (Nat.ceil_lt_add_one (pow_nonneg ht.le 5)).trans_le
+        (add_le_add_left (pow_le_pow_right₀ win.one (by decide : 5 ≤ 7)) 1)
     have hy := one_le_pow₀ win.one (n := 7)
     have hy' := mul_le_mul_of_nonneg_right (show 4 ≤ v594492 s by linarith only [win.big])
       (pow_nonneg ht.le 7)
@@ -124,8 +125,8 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
         have : 1 ≤ s.lam := by linarith only [win.scale]
         gcongr <;> norm_num
       _ = _ := by ring
-  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 18 := by
-    rw [show (36:ℕ) = 18+18 by decide, pow_add, ←mul_assoc]
+  have comp : 32000 * v594492 s ^ 36 ≤ s.lam * v594492 s ^ 14 := by
+    rw [show (36:ℕ) = 22+14 by decide, pow_add, ←mul_assoc]
     exact mul_le_mul_of_nonneg_right
       (win.absorb (by linarith only [win.big]) (by decide)) (pow_nonneg win.pos.le _)
   calc
@@ -134,8 +135,8 @@ theorem grid_cost {R : ℕ} (hR : (R:ℝ) + 2 ≤ 4 * s.lam * v594492 s) :
     _ ≤ 4 * factor s * (8000 * s.lam ^ 2 * v594492 s ^ 36) :=
       mul_le_mul_of_nonneg_right win.stages_ratio (by positivity)
     _ = (factor s * s.lam ^ 2) * (32000 * v594492 s ^ 36) := by ring
-    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 18) := by gcongr
-    _ = factor s * (s.lam ^ 3 * v594492 s ^ 18) := by ring
+    _ ≤ (factor s * s.lam ^ 2) * (s.lam * v594492 s ^ 14) := by gcongr
+    _ = factor s * (s.lam ^ 3 * v594492 s ^ 14) := by ring
     _ ≤ _ := by
       rw [pow_zero, mul_one]
       exact mul_le_mul_of_nonneg_left win.narrow_floor (by positivity)

@@ -56,7 +56,7 @@ theorem entropy {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N
   rw [Sc.w109547]
   field_simp
   have q := pow_le_pow_left₀ (by have := h.pos; positivity) h.parent 2
-  have t : 1280 ≤ (v594492 s) ^ 44 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
+  have t : 1280 ≤ (v594492 s) ^ 36 := le_trans (by linarith only [h.big]) (le_self_pow₀ h.one (by decide))
   linarith only [q,mul_le_mul_of_nonneg_left t (pow_nonneg hl.le 4)]
 
 theorem entropy_step {τ N : ℝ} (h0 : 0 ≤ τ) (hτ : τ ≤ s.J⁻¹ ^ 3) (hN : N ≤ s.J) :
@@ -87,7 +87,7 @@ theorem budget (p : w353565 10 s.J) : w181769.v037641 s 2 10 p.1 := by
     by linarith only [h.pos, show s.w637976 2 10 ≤ 10 * v594492 s from h.base.2.1]
   have hbase := h.base.2.2
   have w463900 := (h.absorb (show (2 * (2:ℝ) + 52) * ((2+4)*10+21) ≤ v594492 s
-    by linarith only [h.big]) (show 1 < 50 by decide)).trans h.lJ
+    by linarith only [h.big]) (show 1 < 40 by decide)).trans h.lJ
   rw [pow_one] at w463900
   have hc : ((2:ℝ) + 4) * 10 + 21 ≤ v594492 s := by linarith only [h.big]
   set b : ℝ := (s.v929462 2 10 : ℝ) with hb
