@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < 2^{223{,}176}.$$
+$$\ln N < 2^{222{,}735}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp(2^{223{,}176}) < 2^{2^{223{,}177}}.$$
+$$N < \exp(2^{222{,}735}) < 2^{2^{222{,}736}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $223{,}176$ is a refinement developed in this Lean project.
+The exponent $222{,}735$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -64,16 +64,22 @@ Reserving the final shift of depth one gives [twelve free coordinates](Three/Sim
 
 #### From the height to the exponent
 
-The [scaled construction](Three/Arithmetic/Scaled.lean) needs $t^{99}B(J)\le J$, with
+The [scaled construction](Three/Arithmetic/Scaled.lean) needs $t^{99} B(J)\le J$, with
 
-$$B(J)=32\cdot10^{119}(2\ln J+4)^{60}.$$
+$$Z=2\ln J+4,\qquad B(J)=32\cdot 10^{119} Z^{36}.$$
 
-The [terminal estimate](Three/Residue/Scale.lean) keeps the logarithmic factor in the cost of the final residue step. The coarser setup bound is checked separately. Take $t^{100}=2^{742}J$. The [last step](Three/Decoupled/Criterion.lean) uses the following two integer comparisons, both checked by the Lean kernel.
+[Row zero is exact](Three/Residue/IntervalScale.lean). The [recurrence](Three/Residue/Intervals.lean) allows different error bounds for the initial approximation and for each extension. Only a single factor of $Z$ multiplies the initial error by row two. This reduces the power of $Z$ in the final cost from 60 to 36. The setup still uses a separate bound involving $Z^{72}$.
 
-$$2367024^{300}\le 2^{6354},\qquad
-2^{742}\cdot 32\cdot 10^{119}(201\cdot1551)^{60}\cdot1000^{1551}\le2718^{1551}.$$
+Set $T=t_{\min}$ and $t^{100}=2^{1182}J$. The [numerical certificate](Three/Decoupled/Criterion.lean) uses two integer comparisons checked by the Lean kernel.
 
-The first gives $t_{\min}^{100}\le 2^{223918}$ because $6354+2218\cdot300=3\cdot223918$. If $\ln N\ge 2^{223176}$, then $2^{742}J\ge2^{223918}$, so $t\ge t_{\min}$ and $\ln t\ge1551$. The second comparison and the exponential growth estimate give $2^{742}B(J)\le t$. Thus $t^{99}B(J)\le J$. The radical inequality at this height rules out a match.
+$$2367024^{100}\le 7\cdot 2^{2115},\qquad
+2^{1182}\cdot 32\cdot 10^{119}\cdot 310000^{36}\le 2367024\cdot 2^{2218}.$$
+
+If $\ln N\ge 2^{222735}$, then $J\ge (7/4)\,2^{222735}$. The first comparison gives $T^{100}\le 2^{1182}J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+
+$$Z\le 310000+200\ln(t/T)\le 310000(t/T)^{1/72}.$$
+
+The second comparison now implies $2^{1182}B(J)\le t$. Thus $t^{99}B(J)\le J$, and the radical inequality at this height rules out a match.
 
 ## Specialization of Project 11
 

@@ -18,7 +18,16 @@ open scoped NNReal BigOperators
 def cutoff (s : Sc) := s.w637976 2 10
 /-- This logarithmic moment cutoff only appears in setting up the initial seed. -/
 def pulse (s : Sc) := 100 * cycles s
-def accuracy [v080436] (s : Sc) := (10 * cycles s ^ 2 * v594492 s ^ 4)⁻¹
+/-- Uniform accuracy for the initial tower. -/
+def accuracy [v080436] (s : Sc) := (10 * cycles s * v594492 s ^ 4)⁻¹
+
+/-- Each repeated extension is evaluated more accurately than the initial tower. -/
+def stepAccuracy [v080436] (s : Sc) := (100 * cycles s ^ 2 * v594492 s ^ 4)⁻¹
+
+/-- Row zero is exact, so the initial accuracy is spent only linearly in the
+number of extension steps, even at the second row. -/
+def rowError [v080436] (s : Sc) (j : ℕ) :=
+  if j = 0 then 0 else if j = 1 then 3 * accuracy s else 10 * cycles s * accuracy s
 def toll [v080436] (s : Sc) := 3 * narrow s
 def reserve [v080436] (s : Sc) := 4 * narrow s
 
@@ -90,16 +99,42 @@ theorem epsilon : 0 < accuracy s := by
   unfold accuracy
   positivity
 
-theorem error {j : ℕ} (hj : j ≤ 2) :
-    5 * cycles s ^ j * (2 * accuracy s) ≤ w485201 s 4 := by
+theorem step_pos : 0 < stepAccuracy s := by
+  have := h.pos
+  have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
+  unfold stepAccuracy
+  positivity
+
+theorem step_cost : cycles s * (8 * stepAccuracy s) ≤ accuracy s := by
   have ht := h.pos
-  have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
-  refine (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.cycle_one hj) (by norm_num : (0:ℝ) ≤ 5))
-    (mul_nonneg (by norm_num) h.epsilon.le)).trans ?_
-  rw [w485201,inv_pow,accuracy]
+  have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
+  rw [stepAccuracy,accuracy]
   field_simp
   norm_num
+
+theorem row_nonneg (j : ℕ) : 0 ≤ rowError s j := by
+  have p := h.epsilon
+  have q : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
+  unfold rowError
+  split_ifs <;> positivity
+
+theorem error {j : ℕ} (_hj : j ≤ 2) : rowError s j ≤ w485201 s 4 := by
+  have hz : 0 < cycles s := one_pos.trans_le h.cycle_one
+  have hp := h.pos
+  have hs := le_mul_of_one_le_left h.epsilon.le h.cycle_one
+  refine le_trans (b := 10 * cycles s * accuracy s) ?_ (le_of_eq ?_)
+  · unfold rowError
+    split_ifs <;> linarith only [hs,h.epsilon]
+  rw [w485201,inv_pow,accuracy]
+  field_simp
+
+theorem row_step {j r : ℕ} (hj : j+1 ≤ 2) (hr : (r:ℝ) ≤ cycles s) :
+    2 * accuracy s + r * (rowError s j + 8 * stepAccuracy s) ≤ rowError s (j + 1) := by
+  have hs := le_mul_of_one_le_left h.epsilon.le h.cycle_one
+  have b := mul_le_mul_of_nonneg_right hr
+    (add_nonneg (h.row_nonneg j) (mul_nonneg (by norm_num : (0:ℝ) ≤ 8) h.step_pos.le))
+  rcases (show j=0 ∨ j=1 by omega) with rfl|rfl <;>
+    norm_num [rowError] at b ⊢ <;> linarith only [b,h.step_cost,hs,h.epsilon]
 
 theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s := by
   have hz := h.cycle_one
@@ -109,17 +144,17 @@ theorem height_coeff {j : ℕ} (hj : j ≤ 2) : 8 * cycles s ^ j ≤ v594492 s :
     (pow_nonneg (by linarith) _) (by norm_num)
 
 theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
-    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^119 * (2 * Real.log s.J + 4)^60) / 4 := by
+    2 * cycles s ^ j * reserve s ≤ v594492 s ^ (3*n+14) * (32 * 10^119 * (2 * Real.log s.J + 4)^36) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
   rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
-  have b : (32*10^119)*cycles s^(j+58) ≤ 32 * 10^119 * cycles s^60 :=
+  have b : (32*10^119)*cycles s^(j+34) ≤ 32 * 10^119 * cycles s^36 :=
     mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by omega)) (by positivity) (by norm_num)
   unfold reserve narrow
   calc
-    _ = ((32*10^119)*cycles s^(j+58)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
-    _ ≤ (32*10^119 * cycles s^60) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
+    _ = ((32*10^119)*cycles s^(j+34)) * (s.lam ^ 3 * v594492 s ^ 14) := by rw [pow_add]; ring
+    _ ≤ (32*10^119 * cycles s^36) * ((v594492 s ^ n)^3 * v594492 s ^ 14) := by gcongr
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :

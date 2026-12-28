@@ -427,19 +427,30 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
     (by norm_num [Window.e]) I.nonneg paid ?_ rules⟩
   exact laws.nonneg
 
-/-- The binary certificate for t only uses the mantissa of the threshold. -/
-theorem chooseHeight_dec {J : ℝ} (hj : (2:ℝ)^223176 ≤ J) :
+/-- Keep the factor 7/4 from the comparison and pay for the last cycle at T. -/
+theorem chooseHeight_dec {J : ℝ} (hj : (7:ℝ)/4 * 2^222735 ≤ J) :
     ∃ t, Residue.Scaled J t ∧ t_min_dec ≤ t := by
-  have hi : (2:ℝ)^223918 ≤ 2^742 * J := by
-    rw [show (223918:ℕ) = 742+223176 by decide, pow_add]
-    exact mul_le_mul_of_nonneg_left hj (by positivity)
-  obtain ⟨t, sizes, ht⟩ := Arithmetic.scaledHeight (a:=1) (r:=2367024)
-      (p:=3) (l:=2218) (j:=6354) 742 1551 (by decide) (by decide +kernel)
-      (by decide) (by decide +kernel) (by decide) hi
-  refine ⟨t, sizes, le_of_pow_le_pow_left₀ (by decide : (3:ℕ) ≠ 0) sizes.base.pos.le ?_⟩
-  simpa only [t_min_dec,r_t_dec,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_one,one_mul] using ht
+  have hT : t_min_dec = (2367024:ℝ) * 2^2218 := by
+    rw [t_min_dec, r_t_dec, Nat.cast_ofNat]
+  refine Arithmetic.scaledHeight (bits:=1182) (by decide) ?_ ?_ ?_ ?_
+  · rw [hT]
+    exact le_mul_of_one_le_left (by positivity) (by norm_num)
+  · rw [hT]
+    exact_mod_cast (show 2367024 * (2:ℕ)^2218 ≤ 2^2240 by decide +kernel)
+  · rw [hT]
+    exact_mod_cast (show (2:ℕ)^1182 * (32 * 10^119 * 310000^36) ≤ 2367024 * 2^2218 by decide +kernel)
+  · have cert : (2367024:ℝ)^100 ≤ 7 * 2^2115 := by
+      exact_mod_cast (show (2367024:ℕ)^100 ≤ 7 * 2^2115 by decide +kernel)
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left hj (show (0:ℝ) ≤ 2^1182 by positivity))
+    rw [hT,mul_pow,← pow_mul]
+    calc
+      _ ≤ 7 * (2:ℝ)^2115 * 2^(2218*100) := mul_le_mul_of_nonneg_right cert (by positivity)
+      _ = (2:ℝ)^1182 * (7/4 * 2^222735) := by
+        rw [mul_assoc,← pow_add,mul_left_comm ((2:ℝ)^1182),← pow_add,
+          show (1182+222735:ℕ) = 2+(2115+2218*100) by decide, pow_add _ 2,
+          ← mul_assoc,show (7:ℝ)/4*2^2=7 by norm_num]
 
-theorem estimate_dec : Threshold.Estimate ((2 : ℝ) ^ 223176) := by
+theorem estimate_dec : Threshold.Estimate ((2 : ℝ) ^ 222735) := by
   refine Window.sharpAt ?_ charge_dec (by decide)
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj

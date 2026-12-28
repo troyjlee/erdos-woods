@@ -34,11 +34,11 @@ def Extend : Prop := ∀ {j : ℕ} (z ε₁ ε₂ D₁ D₂ : ℝ), j < 2 →
     D₁ ≤ s.J ^ 2 / 2 → D₂ ≤ s.J ^ 2 / 2 →
     Approx d B (j + 1) (z / 2 + cutoff s) ε₁ D₁ →
     Approx d B j (z - Real.log (w288375 z)) ε₂ D₂ →
-    Approx d B (j + 1) z (ε₁ + ε₂ + 4 * (2 * accuracy s))
+    Approx d B (j + 1) z (ε₁ + ε₂ + 4 * (2 * stepAccuracy s))
       (D₁ + D₂ + slopeCost s * Real.log (w288375 z) + toll s)
 
 def Enlarged : Prop := ∀ j ≤ 2, ∀ z : ℝ, 10 * cutoff s ≤ z → z ≤ 2 * s.J →
-    Approx d B j z ((5 * cycles s ^ j - 4) * (2 * accuracy s))
+    Approx d B j z (rowError s j)
       (slopeCost s * j * z + (2 * cycles s ^ j - 1) * reserve s)
 
 private theorem zero (hc : d.w339979 2000) (h : Window s) (z e D : ℝ)
@@ -73,19 +73,18 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
   | zero =>
     intro _ z _ _
     apply zero d B hc h
-    · simpa [show (5:ℝ)-4=1 by norm_num] using h.epsilon.le
+    · simp [rowError]
     · simpa using hL
   | succ j ih =>
     intro hj z hz₁ hz₂
     have hx : 1 ≤ R ^ j := one_le_pow₀ hR
     have hj' : (j : ℝ) + 1 ≤ 2 := by exact_mod_cast hj
     let P : ℕ → ℝ → ℝ → Prop := fun r _ w => Approx d B (j + 1) w
-      (u + r * ((5 * R ^ j - 4) * u + 4 * u))
+      (u + r * (rowError s j + 8 * stepAccuracy s))
       (slopeCost s * ((j : ℝ) + 1) * w + L + r * ((2 * R ^ j - 1) * L + L))
-    have hE : ∀ r : ℕ, r ≤ N → u + r * ((5 * R ^ j - 4) * u + 4 * u) ≤
-        (5 * R ^ (j + 1) - 4) * u := fun r hr => by
-      rw [pow_succ, mul_comm _ R]
-      exact w439130.E.w969710.w595755 hx hu le_rfl ((Nat.cast_le.2 hr).trans hN)
+    have hE : ∀ r : ℕ, r ≤ N → u + r * (rowError s j + 8 * stepAccuracy s) ≤
+        rowError s (j + 1) := fun r hr =>
+      h.row_step hj ((Nat.cast_le.2 hr).trans (hN.trans (sub_le_self _ (by norm_num))))
     have hH : ∀ r : ℕ, r ≤ N → L + r * ((2 * R ^ j - 1) * L + L) ≤
         (2 * R ^ (j + 1) - 1) * L := fun r hr => by
       rw [pow_succ, mul_comm _ R]
@@ -93,8 +92,8 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
     have base : ∀ (r : ℕ) (w : ℝ), 10 * cutoff s ≤ w → w ≤ 30 * cutoff s → P r 1 w :=
         fun r w h₁ h₂ => by
       refine w181769.w603088 (first (j + 1) hj w (by linarith) h₂) ?_ ?_
-      · have : 0 ≤ (r : ℝ) * ((5 * R ^ j - 4) * u + 4 * u) :=
-          mul_nonneg r.cast_nonneg (by nlinarith)
+      · have : 0 ≤ (r : ℝ) * (rowError s j + 8 * stepAccuracy s) :=
+          mul_nonneg r.cast_nonneg (add_nonneg (h.row_nonneg j) (mul_nonneg (by norm_num : (0:ℝ) ≤ 8) h.step_pos.le))
         linarith
       · have : 0 ≤ (r : ℝ) * ((2 * R ^ j - 1) * L + L) :=
           mul_nonneg r.cast_nonneg (by nlinarith)
@@ -111,8 +110,6 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
       have p₀ := h.error (show j ≤ 2 by omega)
       have g₁ := h.height hj
       have g₀ := h.height (show j ≤ 2 by omega)
-      have i₀ : (5 * R ^ j - 4) * u = 5 * R ^ j * u - 4 * u := by ring
-      have i₁ : (5 * R ^ (j + 1) - 4) * u = 5 * R ^ (j + 1) * u - 4 * u := by ring
       have i₂ : (2 * R ^ j - 1) * L = 2 * R ^ j * L - L := by ring
       have i₃ : (2 * R ^ (j + 1) - 1) * L = 2 * R ^ (j + 1) * L - L := by ring
       have a₁ := h.affordable (i:=(j:ℝ)+1) (z:=w/2 + cutoff s)
@@ -121,8 +118,8 @@ theorem enlarge (hc : d.w339979 2000) (h : Window s)
       have a₂ := h.affordable (i:=j) (z:=w - Real.log (w288375 w))
         (y:= (2*R^j-1)*L) (by positivity) (by linarith)
         (by linarith) (by linarith) (by linarith)
-      have D := extend (j := j) w (u + r * ((5 * R ^ j - 4) * u + 4 * u))
-        ((5 * R ^ j - 4) * u)
+      have D := extend (j := j) w (u + r * (rowError s j + 8 * stepAccuracy s))
+        (rowError s j)
         (slopeCost s * ((j : ℝ) + 1) * (w / 2 + cutoff s) + L + r * ((2 * R ^ j - 1) * L + L))
         (slopeCost s * j * (w - Real.log (w288375 w)) + (2 * R ^ j - 1) * L)
         (by omega) h₁ h₂ (by linarith) (by linarith) (by linarith) a₂ H H₂

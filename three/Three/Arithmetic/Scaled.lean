@@ -1,107 +1,95 @@
-import Three.Balance.Calculation
+import Three.Residue.Sizes
 
 /-!
-# Residue windows with a binary saving
+# Cost at the lower endpoint of the arithmetic scale
 
-Only the logarithmic factor in the terminal height estimate prevents us
-from using the power 99 directly. We certify a binary offset at a chosen
-lower bound for log t, and extend to larger t by exponential growth.
+For t^100 = 2^bits J, the quantity 2 log J + 4 grows by
+200 log(t/T) as t moves away from T. A single exponential majorant
+pays for both the 72nd power in the setup and the smaller terminal cost.
 -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
+set_option exponentiation.threshold 3000
 noncomputable section
 namespace ErdosWoods.Three.Arithmetic
 open Real
-variable {r l j H p a : ℕ} {J t : ℝ}
+variable {T J t : ℝ} {bits : ℕ}
 
-private theorem binary_window (bits L c e k : ℕ) (hl : 1000 ≤ L) (hk : k ≤ L)
-    (hb : 2^bits*(c*10^e*(201*L)^k)*1000^L ≤ 2718^L)
-    (ht : 0 < t) (wide : (L:ℝ) ≤ log t) {Z : ℝ} (hz : 0 ≤ Z) (hp : Z ≤ 201*log t) :
-    2^bits * ((c:ℝ) * 10^e * Z^k) ≤ t := by
-  have hl0 : (0:ℝ) < L := by exact_mod_cast (show 0 < L by omega)
-  let x := log t / L
-  have hx : 1 ≤ x := (one_le_div hl0).mpr wide
-  have px : 0 ≤ x := zero_le_one.trans hx
-  have hx' : (L:ℝ)*x = log t := mul_div_cancel₀ _ hl0.ne'
-  have ex : 2718/1000*x ≤ exp x := by
-    calc
-      _ ≤ exp 1 * exp (x-1) := mul_le_mul (by linarith only [exp_one_gt_d9])
-        (by simpa using add_one_le_exp (x-1)) px (exp_pos _).le
-      _ = exp x := by rw [←exp_add,show 1+(x-1) = x by ring]
-  have a : 2^bits * (c * (10:ℝ)^e * (201*L)^k) ≤ (2718/1000:ℝ)^L := by
-    rw [div_pow, le_div_iff₀ (by positivity)]
-    exact_mod_cast hb
-  have b : Z ≤ 201*L*x := by rw [mul_assoc,hx']; exact hp
+/-- Transport a numerical inequality at T to all larger scales. -/
+private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
+    (hT : 0 < T) (ht : T ≤ t) (hz : 0 ≤ Z)
+    (hZ : Z ≤ 310000 + 200 * (log t - log T))
+    (budget : c * 310000^k ≤ T) : c * Z^k ≤ t := by
+  let u := (log t - log T) / 72
+  have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (log_le_log hT ht)) (by norm_num)
+  have h1 : 1 ≤ exp u := one_le_exp hu
+  have h2 : Z ≤ 310000 * exp u := by
+    have a := add_one_le_exp u
+    have b : 72*u = log t - log T := by unfold u; ring
+    linarith only [a,b,hZ,hu]
   calc
-    _ ≤ 2^bits * ((c:ℝ) * 10^e * (201*L*x)^k) := by gcongr
-    _ = 2^bits * ((c:ℝ) * 10^e * (201*(L:ℝ))^k) * x^k := by simp only [mul_pow,mul_assoc]
-    _ ≤ (2718/1000:ℝ)^L * x^L :=
-      mul_le_mul a (pow_le_pow_right₀ hx hk) (by positivity) (by positivity)
-    _ = (2718/1000*x)^L := (mul_pow _ _ _).symm
-    _ ≤ exp x ^ L := by gcongr
-    _ = t := by rw [← exp_nat_mul,hx',exp_log ht]
+    _ ≤ c * (310000 * exp u)^k := by gcongr
+    _ = c * 310000^k * (exp u)^k := by rw [mul_pow,mul_assoc]
+    _ ≤ T * (exp u)^72 := mul_le_mul budget (pow_le_pow_right₀ h1 hk)
+      (by positivity) hT.le
+    _ = t := by
+      rw [← exp_nat_mul,show (↑(72:ℕ) : ℝ) * u = log t - log T by
+            push_cast; unfold u; ring,exp_sub,exp_log (hT.trans_le ht),exp_log hT]
+      field_simp
 
-theorem scaled_window (bits L : ℕ) (hl : 1000 ≤ L)
-    (hb : 2^bits*(2*10^144*(201*L)^72)*1000^L ≤ 2718^L)
-    (ht : 0 < t) (wide : (L:ℝ) ≤ log t) {Z : ℝ} (hz : 0 ≤ Z) (hp : Z ≤ 201*log t) :
-    2^bits * (2 * 10^144 * Z^72) ≤ t :=
-  binary_window bits L 2 144 72 hl (by omega) hb ht wide hz hp
-
-theorem scaledHeight (bits L : ℕ) (hl : 1450 ≤ L)
-    (hb : 2^bits*(32*10^119*(201*L)^60)*1000^L ≤ 2718^L)
-    (wide : 1000*L*100 ≤ 693*H)
-    (small : (a * r^p)^100 ≤ 2^j) (sum : j+l*p*100 = H*3)
-    (hi : (2:ℝ)^H ≤ 2^bits * J) :
-    ∃ t, Residue.Scaled J t ∧ (a:ℝ) * ((↑(r*2^l : ℕ)):ℝ)^p ≤ t^3 := by
-  have lp := log_le_log (by positivity) hi
-  rw [log_pow] at lp
-  let t := exp (log (2^bits*J) / 100)
+theorem scaledHeight (hb : 700 ≤ bits)
+    (lo : (2:ℝ)^2218 ≤ T) (hi : T ≤ (2:ℝ)^2240)
+    (pay : (2:ℝ)^bits * (32 * 10^119 * 310000^36) ≤ T)
+    (large : T^100 ≤ (2:ℝ)^bits * J) :
+    ∃ t, Residue.Scaled J t ∧ T ≤ t := by
+  have hT : 0 < T := lt_of_lt_of_le (by positivity) lo
+  have hj : 0 < 2^bits * J := lt_of_lt_of_le (by positivity) large
+  have jpos := pos_of_mul_pos_right hj (by positivity)
+  let t := exp (log (2^bits * J) / 100)
   have ht : 0 < t := exp_pos _
-  have pj : 0 < 2^bits * J := lt_of_lt_of_le (by positivity) hi
-  have pj' := pos_of_mul_pos_right pj (by positivity)
-  have hj : t^100 = 2^bits * J := by
-    dsimp [t]
-    rw [← exp_nat_mul,Nat.cast_ofNat,mul_div_cancel₀ _ (by norm_num : (100:ℝ) ≠ 0),exp_log pj]
-  have htL : (L:ℝ) ≤ log t := by
-    dsimp [t]
-    rw [log_exp]
-    have h : (1000:ℝ)*L*100 ≤ 693*H := by exact_mod_cast wide
-    have h' : (693:ℝ)/1000 ≤ log 2 := by linarith only [log_two_gt_d9]
-    linarith only [h,lp,mul_le_mul_of_nonneg_left h' (Nat.cast_nonneg H : (0:ℝ) ≤ H)]
-  have hl0 : 1000 ≤ L := by omega
-  have hl' : (1000:ℝ) ≤ log t := (by exact_mod_cast hl0 : (1000:ℝ) ≤ L).trans htL
-  have hx : 1 ≤ t := by linarith only [hl',log_le_sub_one_of_pos ht]
-  have bitsLe : (2:ℝ)^bits ≤ t := by
-    have u := binary_window bits L 32 119 60 hl0 (by omega) hb ht htL (show (0:ℝ) ≤ 1 by norm_num)
-      (by linarith only [hl'])
-    exact (le_mul_of_one_le_right (by positivity) (by norm_num)).trans u
+  have eq : t^100 = 2^bits * J := by
+    unfold t
+    rw [← exp_nat_mul, Nat.cast_ofNat, mul_div_cancel₀ _ (by norm_num : (100:ℝ) ≠ 0), exp_log hj]
+  have h : T ≤ t := le_of_pow_le_pow_left₀ (by decide : (100:ℕ) ≠ 0) ht.le (large.trans_eq eq.symm)
+  have hl : 1000 ≤ log t := by
+    have u := log_le_log (by positivity) (lo.trans h)
+    rw [log_pow] at u
+    push_cast at u
+    linarith only [u,log_two_gt_d9]
+  have h1 : 1 ≤ t := by linarith only [hl,log_le_sub_one_of_pos ht]
+  have bitsLe : (2:ℝ)^bits ≤ t :=
+    (le_mul_of_one_le_right (by positivity) (by norm_num)).trans (pay.trans h)
   have htJ : t^99 ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<2^bits)
-    rw [←hj,pow_succ' t 99]
+    rw [←eq,pow_succ' t 99]
     exact mul_le_mul_of_nonneg_right bitsLe (by positivity)
-  have j1 : 1 ≤ J := (one_le_pow₀ hx).trans htJ
-  have p1 : 1 ≤ 2 * log J + 4 := by linarith only [log_nonneg j1]
-  have hb1 : (1:ℝ) ≤ 2^bits := one_le_pow₀ (by norm_num)
-  have hp : 2 * log J + 4 ≤ 201 * log t := by
-    have ha := log_le_log pj' ((le_mul_of_one_le_left pj'.le hb1).trans_eq hj.symm)
-    rw [log_pow] at ha
-    push_cast at ha
-    linarith only [ha,hl']
-  have c := binary_window bits L 32 119 60 hl0 (by omega) hb ht htL (zero_le_one.trans p1) hp
-  have c' : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
-    have w := scaled_window 0 1450 (by decide) (by decide +kernel) ht
-      ((by exact_mod_cast hl : (1450:ℝ) ≤ L).trans htL) (zero_le_one.trans p1) hp
-    simpa only [pow_zero, one_mul] using w
-  have fee : t^99 * (32 * 10^119 * (2*log J+4)^60) ≤ J := by
+  have j1 : 1 ≤ J := (one_le_pow₀ h1).trans htJ
+  have hz : 1 ≤ 2 * log J + 4 := by linarith only [log_nonneg j1]
+  have hZ : 2 * log J + 4 ≤ 310000 + 200 * (log t - log T) := by
+    have top := log_le_log hT hi
+    have a := congrArg log eq
+    rw [log_pow,log_mul (by positivity) jpos.ne',log_pow] at a
+    rw [log_pow] at top
+    push_cast at a top
+    have off := mul_le_mul_of_nonneg_right (show (700:ℝ) ≤ bits by exact_mod_cast hb)
+      (log_nonneg (by norm_num : (1:ℝ) ≤ 2))
+    linarith only [a,top,off,log_two_lt_d9]
+  have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
+    apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
+    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 310000^72 ≤ (2:ℕ)^2218 by decide +kernel)) lo
+  have c : (2:ℝ)^bits * (32 * 10^119 * (2 * log J + 4)^36) ≤ t := by
+    rw [← mul_assoc]
+    apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
+    rwa [mul_assoc]
+  have fee : t^99 * (32 * 10^119 * (2 * log J + 4)^36) ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<2^bits)
-    rw [mul_left_comm,←hj,pow_succ]
+    rw [mul_left_comm,←eq,pow_succ]
     exact mul_le_mul_of_nonneg_left c (by positivity)
-  refine ⟨t,⟨⟨ht,hl',htJ,c',?_⟩,fee⟩,
-    Balance.residual (by decide) small sum ht hj hi⟩
-  refine le_sqrt_of_sq_le (le_trans ?_ c')
+  refine ⟨t,⟨⟨ht,hl,htJ,setup,?_⟩,fee⟩,h⟩
+  refine le_sqrt_of_sq_le (le_trans ?_ setup)
   rw [mul_pow,← pow_mul]
-  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ p1 (by decide)) (by positivity) (by positivity)
+  exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
 
 #print axioms scaledHeight
 end ErdosWoods.Three.Arithmetic

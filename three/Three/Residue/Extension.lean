@@ -31,8 +31,8 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   unfold cutoff at hz h₁
   have hΔ : 20 ≤ s.w637976 2 10 := win.base.1
   have w513829 : 16 ≤ s.J := by linarith only [win.big,win.size.tJ]
-  have hti := win.almost
-  have ep := win.epsilon
+  have hti := win.step_almost
+  have ep := win.step_pos
   have htp := win.pos
   have t1 := win.one
   have w764235 : 16 ≤ v594492 s := by linarith only [win.big]
@@ -67,16 +67,16 @@ theorem extend (𝒮 : w181769.w889322 A 2 10 s)
   have active := win.affordable (i:=1) (z:=Real.log (w288375 z)) zero_le_one one_le_two
     (Real.log_natCast_nonneg _) (by linarith only [w463900,hzJ,win.size.Jpos]) high
   rw [mul_one] at active
-  have hd : shortTolerance (v594492 s) ≤ accuracy s := by
+  have hd : shortTolerance (v594492 s) ≤ stepAccuracy s := by
     have p := win.pos
     have z : 0 < cycles s := zero_lt_one.trans_le win.cycle_one
-    unfold shortTolerance accuracy
+    unfold shortTolerance stepAccuracy
     rw [inv_pow,div_eq_mul_inv,← mul_inv]
     exact inv_anti₀ (by positivity) (by
       rw [mul_comm (v594492 s ^ 4)]
       exact mul_le_mul_of_nonneg_right win.cycle_bound (by positivity))
-  have ht := win.tol
-  have hfin := win.recover hA 𝒮 j 1 z _ _ (ε₁ + ε₂ + 4 * (2 * accuracy s)) _ _ w _
+  have ht := win.step_le.trans win.tol
+  have hfin := win.recover hA 𝒮 j 1 z _ _ (ε₁ + ε₂ + 4 * (2 * stepAccuracy s)) _ _ w _
     hj m₁ (by linarith) w041028 w775088 ?_ w418967 hu
     (by linarith) (by linarith) ?_
   · rw [one] at hfin

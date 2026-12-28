@@ -30,14 +30,14 @@ theorem ample_room : 10^9 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = 10 ^ 47 * cycles s ^ 22 * v594492 s ^ 40 := by
+    _ = 10 ^ 47 * cycles s ^ 12 * v594492 s ^ 40 := by
       rw [slender, accuracy, pulse]
       field_simp
       ring
     _ ≤ v594492 s ^ 41 / 2 := by
-      have hz : 2 * 10 ^ 47 * cycles s ^ 22 ≤ v594492 s := by
+      have hz : 2 * 10 ^ 47 * cycles s ^ 12 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * 10 ^ 47 * cycles s ^ 22 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * 10 ^ 47 * cycles s ^ 12 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
       rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 40]
@@ -67,7 +67,7 @@ theorem boost_full : 10^6 * boost s ^ 2 ≤ v594492 s ^ 21 := by
   have p := h.pos
   have z := h.cycle_one
   calc
-    _ = (10^6 * 16384 ^ 2 * 10 ^ 4 * cycles s ^ 8) * v594492 s ^ 16 := by
+    _ = (10^6 * 16384 ^ 2 * 10 ^ 4 * cycles s ^ 4) * v594492 s ^ 16 := by
       rw [boost,accuracy,inv_inv]
       ring
     _ ≤ (2 * 10 ^ 144 * cycles s ^ 72) * v594492 s ^ 16 := by
@@ -90,14 +90,14 @@ theorem short_width {k : ℕ} (hk : k ≤ 1) :
     rw [pow_one,boost,accuracy,inv_inv,spread]
     have z := h.cycle_one
     have cp : 0 ≤ cycles s := by linarith
-    linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_right₀ z (by decide : 4 ≤ 8)) (pow_nonneg hp.le 8),
+    linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_right₀ z (by decide : 2 ≤ 8)) (pow_nonneg hp.le 8),
       mul_nonneg (pow_nonneg hp.le 8) (pow_nonneg cp 8)]
   calc
     _ ≤ (v594492 s ^ 8 * spread s) * s.lam * v594492 s ^ 2 := by gcongr
     _ = shortWidth s := by unfold shortWidth; ring
 
 theorem boost_eight : v594492 s^8 ≤ boost s := by
-  have a : 1 ≤ 1638400 * cycles s ^ 4 := one_le_mul_of_one_le_of_one_le
+  have a : 1 ≤ 1638400 * cycles s ^ 2 := one_le_mul_of_one_le_of_one_le
     (by norm_num) (one_le_pow₀ h.cycle_one)
   rw [boost,accuracy,inv_inv]
   linarith only [mul_le_mul_of_nonneg_right a (pow_nonneg h.pos.le 8)]
@@ -111,7 +111,7 @@ theorem boost_width {k : ℕ} (hk : k ≤ 2) :
     refine (mul_le_mul_of_nonneg_left kb (by norm_num : (0:ℝ)≤1000)).trans ?_
     rw [boost,accuracy,inv_inv,spread]
     have := h.cycle_one
-    linarith only [mul_nonneg (pow_nonneg hp.le 16) (pow_nonneg (show 0 ≤ cycles s by linarith) 8)]
+    linarith only [mul_le_mul_of_nonneg_left (pow_le_pow_right₀ this (by decide : 4 ≤ 8)) (pow_nonneg hp.le 16), mul_nonneg (pow_nonneg hp.le 16) (pow_nonneg (show 0 ≤ cycles s by linarith) 8)]
   calc
     _ ≤ (v594492 s ^ 16 * spread s) * s.lam * v594492 s ^ 2 := by gcongr
     _ = width s := by unfold width; ring

@@ -124,12 +124,12 @@ def RequiredAt (Q : ℕ) (J : ℝ) : Prop :=
         Volume.Tuned p depth N e scale y' len ∧
         w903476 table start len (fun v l => v023688 (y v l) / J) (1001/1000 * e) (e/5)
 
-def LawAt (J₀ D : ℕ) : Prop := ∀ J : ℝ, J₀ ≤ J → RequiredAt D J
+def LawAt (J₀ D : ℕ) : Prop := ∀ J : ℝ, (7:ℝ)/4 * J₀ ≤ J → RequiredAt D J
 
 private theorem no_data_at (law : LawAt J₀ D) (hd : D ≤ Refine.smallCharge)
     (hn : 2 ≤ N) (high : floorHeight ≤ log N) (fit : J₀ ≤ log N) (a : Data N) : False := by
   have nz := Blocks.cubic_pos hn
-  have pay : J₀ ≤ activeHeight a := by linarith only [fit,(room a hn).1,Nat.cast_nonneg (α:=ℝ) J₀]
+  have pay : (7:ℝ)/4 * J₀ ≤ activeHeight a := by linarith only [fit,(room a hn).1,Nat.cast_nonneg (α:=ℝ) J₀]
   obtain ⟨q,hq,away,small,choose⟩ := law (activeHeight a) pay (Blocks.cubic N)
     (by exact_mod_cast nz.ne') (budget a hn)
   obtain ⟨p,hp,L,cop,big,large,_,compare⟩ :=

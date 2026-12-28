@@ -17,44 +17,55 @@ namespace Window
 variable [v080436] {s : Sc} (h : Window s)
 include h
 
-theorem cycle_bound : 10 * cycles s ^ 2 ≤ √(v594492 s) := by
+theorem cycle_bound : 100 * cycles s ^ 2 ≤ √(v594492 s) := by
   refine Real.le_sqrt_of_sq_le ?_
   calc
-    _ = 10 ^ 2 * cycles s ^ 4 := by ring
+    _ = 100 ^ 2 * cycles s ^ 4 := by ring
     _ ≤ 2 * 10 ^ 144 * cycles s ^ 72 := by
       have p : 1 ≤ cycles s := h.cycle_one
       gcongr <;> norm_num
     _ ≤ _ := h.size.window
 
-theorem precise : w349483 (v594492 s) ≤ accuracy s := by
+theorem step_precise : w349483 (v594492 s) ≤ stepAccuracy s := by
   have p := h.pos
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
-  unfold w349483 accuracy
+  unfold w349483 stepAccuracy
   rw [inv_pow, div_eq_mul_inv, ←mul_inv]
   exact inv_anti₀ (by positivity) (by
-    refine le_trans ?_ (show 10 * cycles s ^ 2 * v594492 s ^ 5 ≤ _ by
+    refine le_trans ?_ (show 100 * cycles s ^ 2 * v594492 s ^ 5 ≤ _ by
       rw [mul_comm (v594492 s ^ 5)]
       exact mul_le_mul_of_nonneg_right h.cycle_bound (by positivity))
     gcongr
     · exact h.one
     · decide)
 
-theorem scale_eps : (v594492 s)⁻¹ ^ 6 ≤ accuracy s := by
+theorem step_eps : (v594492 s)⁻¹ ^ 6 ≤ stepAccuracy s := by
   have p := h.pos
   have ht : √(v594492 s) ≤ v594492 s :=
     Real.sqrt_le_iff.mpr ⟨p.le,le_self_pow₀ h.one two_ne_zero⟩
   have hs := Real.sqrt_pos.2 p
-  refine le_trans ?_ h.precise
+  refine le_trans ?_ h.step_precise
   rw [w349483,pow_succ,div_eq_mul_inv]
   gcongr
 
-theorem almost : 1000 * s.w109547 1 ≤ accuracy s := by
+theorem step_almost : 1000 * s.w109547 1 ≤ stepAccuracy s := by
   have lp := h.positive
   have ht := h.pos
-  refine le_trans ?_ h.scale_eps
+  refine le_trans ?_ h.step_eps
   rw [Sc.w109547,pow_one,inv_pow,←div_eq_mul_inv,←one_div,div_le_div_iff₀ lp
     (by positivity),one_mul]
   exact h.absorb (by linarith only [h.big]) (by decide)
+
+theorem step_le : stepAccuracy s ≤ accuracy s := by
+  have a := mul_le_mul_of_nonneg_right h.cycle_one
+    (show 0 ≤ 8 * stepAccuracy s by have := h.step_pos; positivity)
+  linarith only [a,h.step_cost,h.step_pos]
+
+theorem precise : w349483 (v594492 s) ≤ accuracy s := h.step_precise.trans h.step_le
+
+theorem scale_eps : (v594492 s)⁻¹ ^ 6 ≤ accuracy s := h.step_eps.trans h.step_le
+
+theorem almost : 1000 * s.w109547 1 ≤ accuracy s := h.step_almost.trans h.step_le
 
 theorem tol : accuracy s ≤ 1 / 1000 := by
   have hp := h.pos
