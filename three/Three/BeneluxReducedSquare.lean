@@ -122,44 +122,66 @@ private theorem even_prod (b : ℕ) : 2 ∣ b*(b+1) := by
   · exact dvd_mul_of_dvd_left h _
   exact dvd_mul_of_dvd_right (by omega) _
 
+/-- Every odd common divisor of the two upper neighbours contributes
+its full square, with all prime powers retained. -/
+theorem upper_of_dvd {a b M : ℕ} (odd : M.Coprime 2)
+    (hx : M ∣ a+2) (hy : M ∣ b+2) (n k : ℕ) :
+    M^2 ∣ (upper_form a b n k).natAbs := by
+  have cy : M.Coprime b := by
+    apply Nat.dvd_one.mp
+    have d : M.gcd b ∣ 2 := by
+      simpa using Nat.dvd_sub ((Nat.gcd_dvd_left M b).trans hy) (Nat.gcd_dvd_right _ _)
+    exact (Nat.dvd_gcd (Nat.gcd_dvd_left _ _) d).trans (by rw [odd.gcd_eq_one])
+  have cd : M.Coprime (b+1) :=
+    Nat.Coprime.of_dvd_left hy (show (b+2).Coprime (b+1) by
+      rw [Nat.coprime_comm]; exact Nat.coprime_self_add_right.mpr (Nat.coprime_one_right _))
+  have x : (M:ℤ) ∣ (a:ℤ)-(-2) := by rw [sub_neg_eq_add];exact_mod_cast hx
+  have y : (M:ℤ) ∣ (b:ℤ)-(-2) := by rw [sub_neg_eq_add];exact_mod_cast hy
+  have h := rise (c:=a+1) (d:=b+1) n k x y (by push_cast; ring) (by push_cast; ring)
+    cy cd odd rfl (by decide)
+  apply Int.natCast_dvd.mp
+  unfold upper_form
+  simp only [show (-2:ℤ)/2 = -1 by decide,mul_neg_one,neg_mul,sub_neg_eq_add] at h
+  exact h
+
+/-- The analogous result for both lower neighbours. -/
+theorem lower_of_dvd {a b M : ℕ} (odd : M.Coprime 2)
+    (hx : a ≡ 1 [MOD M]) (hy : b ≡ 1 [MOD M]) (n k : ℕ) :
+    M^2 ∣ (lower_form a b n k).natAbs := by
+  have cop {t d : ℕ} (e : t ≡ d [MOD M]) (c : M.Coprime d) : M.Coprime t := by
+    have h : M.gcd t ∣ d := Nat.modEq_zero_iff_dvd.mp
+      ((e.of_dvd (Nat.gcd_dvd_left M t)).symm.trans (Nat.modEq_zero_iff_dvd.mpr
+        (Nat.gcd_dvd_right _ _)))
+    exact Nat.eq_one_of_dvd_coprimes c (Nat.gcd_dvd_left _ _) h
+  have x : (M:ℤ) ∣ ((a+1:ℕ):ℤ)-2 :=
+    Int.modEq_iff_dvd.mp (by exact_mod_cast (show 2 ≡ a+1 [MOD M] from (hx.add_right 1).symm))
+  have y : (M:ℤ) ∣ ((b+1:ℕ):ℤ)-2 :=
+    Int.modEq_iff_dvd.mp (by exact_mod_cast (show 2 ≡ b+1 [MOD M] from (hy.add_right 1).symm))
+  have h := rise (c:=a) (d:=b) n k x y (by push_cast; ring) (by push_cast; ring)
+    (cop (hy.add_right 1) odd) (cop hy (Nat.coprime_one_right _)) odd rfl (by decide)
+  apply Int.natCast_dvd.mp
+  unfold lower_form
+  simp only [show (2:ℤ)/2=1 by decide,mul_one] at h
+  exact h
+
 /-- Upper exterior square divisibility, with m = n+k+1. -/
 theorem upper_square {a b : ℕ} (lt : a < b) (n k : ℕ) :
     upper a b ^ 2 ∣ (upper_form a b n k).natAbs := by
   have cp : (upper a b).Coprime (b*(b+1)) :=
     ((cop_fresh a b).of_dvd_right (Nat.gcd_dvd_left _ _)).symm
-  have x : (upper a b:ℤ) ∣ (a:ℤ)-(-2) := by
-    rw [sub_neg_eq_add]
-    exact_mod_cast (upper_signs lt).x₂
-  have y : (upper a b:ℤ) ∣ (b:ℤ)-(-2) := by
-    rw [sub_neg_eq_add]
-    exact_mod_cast (upper_signs lt).y₂
-  have h := rise (c:=a+1) (d:=b+1) n k x y (by push_cast; ring) (by push_cast; ring)
-    (cp.of_dvd_right (dvd_mul_right _ _)) (cp.of_dvd_right (dvd_mul_left _ _))
-    (cp.of_dvd_right (even_prod _)) rfl (by decide)
-  apply Int.natCast_dvd.mp
-  unfold upper_form
-  simp only [show (-2:ℤ)/2 = -1 by decide,mul_neg_one,neg_mul,sub_neg_eq_add] at h
-  exact h
+  exact upper_of_dvd (cp.of_dvd_right (even_prod _)) (upper_signs lt).x₂
+    (upper_signs lt).y₂ n k
 
 /-- Lower exterior square divisibility, with m = n+k+1. -/
 theorem lower_square {a b : ℕ} (ha : 0 < a) (lt : a < b) (n k : ℕ) :
     lower a b ^ 2 ∣ (lower_form a b n k).natAbs := by
   have cp : (lower a b).Coprime (b*(b+1)) :=
     ((cop_fresh a b).of_dvd_right (Nat.gcd_dvd_left _ _)).symm
-  have x : (lower a b:ℤ) ∣ ((a+1:ℕ):ℤ)-2 :=
-    Int.modEq_iff_dvd.mp (by exact_mod_cast
-      (show 2 ≡ a+1 [MOD lower a b] from ((lower_signs ha lt).x₁.add_right 1).symm))
-  have y : (lower a b:ℤ) ∣ ((b+1:ℕ):ℤ)-2 :=
-    Int.modEq_iff_dvd.mp (by exact_mod_cast
-      (show 2 ≡ b+1 [MOD lower a b] from ((lower_signs ha lt).y₁.add_right 1).symm))
-  have h := rise (c:=a) (d:=b) n k x y (by push_cast; ring) (by push_cast; ring)
-    (cp.of_dvd_right (dvd_mul_left _ _)) (cp.of_dvd_right (dvd_mul_right _ _))
-    (cp.of_dvd_right (even_prod _)) rfl (by decide)
-  apply Int.natCast_dvd.mp
-  unfold lower_form
-  simp only [show (2:ℤ)/2=1 by decide,mul_one] at h
-  exact h
+  exact lower_of_dvd (cp.of_dvd_right (even_prod _)) (lower_signs ha lt).x₁
+    (lower_signs ha lt).y₁ n k
 
+#print axioms upper_of_dvd
+#print axioms lower_of_dvd
 #print axioms upper_square
 #print axioms lower_square
 end ErdosWoods.Three.Benelux.Reduced

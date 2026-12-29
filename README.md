@@ -161,6 +161,12 @@ $$
 for positive two-term matches $a<b$ with $6\mid b-a$.
 Lean verifies the reduction. The two inequalities remain open.
 
+A [second criterion](three/README.md#a-size-criterion-using-odd-parts-of-gcds)
+uses the whole odd part of each endpoint gcd. For any counterexample,
+one of two explicit expressions must exceed its threshold in absolute
+value for every choice of powers. Finding powers that always meet
+both thresholds on two-term matches remains open.
+
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and
 [upper](three/README.md#rebuild-and-verify) instructions. To check the

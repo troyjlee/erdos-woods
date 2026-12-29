@@ -616,6 +616,125 @@ def Reduced.lower_square : Prop :=
     let z := (b+1)^n/h
     (F.gcd (b-1))^2 ∣ ((w:ℤ)*v - 2^k*u*z - 2^k*z*v).natAbs
 
+def Reduced.lower_negative : Prop :=
+  ∀ {a b n k : ℕ}, 1 < a → a < b → 0 < n+k →
+    let m := n + (k+1)
+    let g := Nat.gcd (a^m) (b^n)
+    let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+    let u := a^m/g
+    let v := b^n/g
+    let w := (a+1)^m/h
+    let z := (b+1)^n/h
+    ((w:ℤ)*v - 2^k*u*z - 2^k*z*v) < 0
+
+def Reduced.lower_size : Prop :=
+  ∀ {a b n k : ℕ}, 1 < a → a < b → 0 < n+k →
+    let F := ∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p
+    let R := fun z : ℕ => ∏ p ∈ z.primeFactors.erase 2, p
+    let m := n + (k+1)
+    let g := Nat.gcd (a^m) (b^n)
+    let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+    let u := a^m/g
+    let v := b^n/g
+    let w := (a+1)^m/h
+    let z := (b+1)^n/h
+    ((w:ℤ)*v - 2^k*u*z - 2^k*z*v).natAbs ≤ R (b+1)^2 → F.gcd (b-1) ≤ R (b+1)
+
+def Reduced.upper_zero_eq : Prop :=
+  ∀ {a b n k : ℕ}, 1 < a → a < b → 0 < n+k →
+    let m := n + (k+1)
+    let g := Nat.gcd (a^m) (b^n)
+    let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+    let u := a^m/g
+    let v := b^n/g
+    let w := (a+1)^m/h
+    let z := (b+1)^n/h
+    ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z) = 0 → a^m = b^n
+
+def Reduced.upper_size : Prop :=
+  ∀ {a b n k : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    0 < n+k →
+    let F := ∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p
+    let R := fun z : ℕ => ∏ p ∈ z.primeFactors.erase 2, p
+    let m := n + (k+1)
+    let g := Nat.gcd (a^m) (b^n)
+    let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+    let u := a^m/g
+    let v := b^n/g
+    let w := (a+1)^m/h
+    let z := (b+1)^n/h
+    ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z).natAbs ≤ R b^2 → F.gcd (b+2) ≤ R b
+
+def Shared.oddGcd_ne : Prop :=
+  ∀ {x y : ℕ}, 0 < x → 2 < y →
+    x.primeFactors = y.primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    let G := fun a b : ℕ => Nat.gcd a b / 2^(Nat.gcd a b).factorization 2
+    G x y ≠ G (x+2) (y+2)
+
+def Shared.exterior_squares : Prop :=
+  ∀ {x y : ℕ}, 0 < x → ∀ n k : ℕ,
+    let G := fun a b : ℕ => Nat.gcd a b / 2^(Nat.gcd a b).factorization 2
+    let forms := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    G (x+2) (y+2)^2 ∣ (forms x y n k).1.natAbs ∧
+    G x y ^ 2 ∣ (forms (x+1) (y+1) n k).2.natAbs
+
+def Shared.all_sizes : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let G := fun a b : ℕ => Nat.gcd a b / 2^(Nat.gcd a b).factorization 2
+    let forms := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (∀ n k : ℕ, 0 < n+k → G x y ^ 2 < (forms x y n k).1.natAbs) ∨
+    (∀ n k : ℕ, 0 < n+k → G (x+2) (y+2)^2 < (forms (x+1) (y+1) n k).2.natAbs)
+
+def Shared.sizes_sufficient : Prop :=
+    let G := fun a b : ℕ => Nat.gcd a b / 2^(Nat.gcd a b).factorization 2
+    let forms := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (∀ a b : ℕ, 1 < a → a < b → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      (∃ n k : ℕ, 0 < n+k ∧ (forms a b n k).1.natAbs ≤ G a b ^ 2) ∧
+      (∃ n k : ℕ, 0 < n+k ∧ (forms a b n k).2.natAbs ≤ G (a+1) (b+1)^2)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
+def Reduced.first_forms : Prop :=
+  ∀ a b : ℕ,
+    let n := (1:ℕ)
+    let k := (0:ℕ)
+    let m := n + (k+1)
+    let g := Nat.gcd (a^m) (b^n)
+    let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+    let u := a^m/g
+    let v := b^n/g
+    let w := (a+1)^m/h
+    let z := (b+1)^n/h
+    let P := (u:ℤ)*z - 2^k*w*v + (-2)^k*v*z
+    let Q := (w:ℤ)*v - 2^k*u*z - 2^k*z*v
+    Q = -P ∧ ((a^2).gcd b : ℤ) * ((a+1)^2).gcd (b+1) * P = ((b:ℤ)-a)^2
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

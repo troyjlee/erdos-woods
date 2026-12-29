@@ -147,7 +147,11 @@ def main (args : List String) : IO Unit := do
        `Overlap.single_common, `Reduced.upper_minors, `Reduced.lower_minors,
        `Reduced.volume_eq, `Shared.centre_ne, `Shared.centre_minor,
        `Shared.even_centre, `Reduced.upper_double, `Reduced.lower_double,
-       `Reduced.upper_square, `Reduced.lower_square]
+       `Reduced.upper_square, `Reduced.lower_square,
+       `Reduced.lower_negative, `Reduced.lower_size, `Reduced.upper_zero_eq,
+       `Reduced.upper_size, `Shared.oddGcd_ne, `Shared.exterior_squares,
+       `Shared.all_sizes, `Shared.sizes_sufficient,
+       `Reduced.first_forms]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

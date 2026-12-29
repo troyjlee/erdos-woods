@@ -134,7 +134,7 @@ Since 2 and 7 are nonsquares modulo 5, none of the six entries could be divisibl
 
 ### If only one odd prime changes parity
 
-Assume there is just one odd prime $p$ for which $v_p(x+i)$ and $v_p(y+i)$ differ in parity at any position. The prime may occur at only one position. For the other two, the only possible classes are 1 and 2. [Lean proves](Three/BeneluxOverlapSingle.lean) that the three classes in some order are exactly $1,2,p$.
+Assume there is just one odd prime $p$ for which $v_p(x+i)$ and $v_p(y+i)$ differ in parity at any position. It divides just one position because it is odd. For the other two, the only possible classes are 1 and 2. [Lean proves](Three/BeneluxOverlapSingle.lean) that the three classes in some order are exactly $1,2,p$.
 
 | Condition on the starts | Restriction on $p$ | Further conclusion |
 | --- | --- | --- |
@@ -538,31 +538,58 @@ $$
 
 Let $e=1$ for like parity and $e=2$ otherwise. Applying the like-parity test to $(em,en)$ shows that [an exception requires](Three/BeneluxReducedSpread.lean) $(UV)^e>gR(b)+1$ in the first row, or $(UV)^e>hR(b+1)+1$ in the second, for **every** $p$ of that column.
 
-For the middle column $X=x+1,Y=y+1$ of a matching triple with support $\{p,q\}$, [Lean gives](Three/BeneluxCentreMinor.lean) $D_q>0$ and
+Suppose the middle column $X=x+1,Y=y+1$ of a matching triple has support $\{p,q\}$. Then [Lean gives](Three/BeneluxCentreMinor.lean) $D_q>0$ and
 
 $$
 g_0\mid q^{D_q}-1,\qquad
 g_2\mid q^{D_q}-(-1)^{m-n}.
 $$
 
-Here the sign is positive for like parity and negative otherwise. If $q=2$, the endpoints are odd and coprime. Each has at least two distinct prime factors, since a one-prime column would give $F=1$ on the corresponding overlap. Thus [at least four distinct primes](Three/BeneluxEvenCentre.lean) divide $2^{eD_2}-1$. The first possible exponent is 12. In particular $D_2\ge12$ for like parity and $D_2\ge6$ otherwise.
+The second divisor therefore divides $q^{D_q}-1$ for like parity and $q^{D_q}+1$ otherwise. If $q=2$, the endpoints are odd and coprime. Each has at least two distinct prime factors, since a one-prime column would give $F=1$ on the corresponding overlap. Thus [at least four distinct primes](Three/BeneluxEvenCentre.lean) divide $2^{eD_2}-1$. The first exponent with four distinct primes is 12, since $2^{12}-1=3^2\cdot5\cdot7\cdot13$. In particular $D_2\ge12$ for like parity and $D_2\ge6$ otherwise.
 
-### Squaring the two exterior divisors
+### A size criterion using odd parts of gcds
 
-Let $m=n+k+1$ for $n,k\ge0$ and reduce both ratios
+Write $G(a,b)$ for the odd part of $\gcd(a,b)$, keeping all odd prime powers. Let $1<a<b$, take any integers $n,j\ge0$ with $n+j>0$, put $m=n+j+1$ and reduce both ratios to lowest terms.
 
 $$
 \frac{a^m}{b^n}=\frac UV,\qquad \frac{(a+1)^m}{(b+1)^n}=\frac WZ.
 $$
 
-The [two congruences](Three/BeneluxReducedSquare.lean) hold for every $0<a<b$, even without a support assumption.
+Define the two integers
 
 $$
-H_+^2\mid UZ-2^k WV+(-2)^k VZ,\qquad
-H_-^2\mid WV-2^k UZ-2^k VZ.
+P_{n,j}=UZ-2^j WV+(-2)^j VZ,\qquad
+Q_{n,j}=WV-2^j UZ-2^j VZ.
 $$
 
-If the absolute value of one expression is positive and at most the square of its target radical, the corresponding bound follows. [Vanishing](Three/BeneluxReducedSquareTest.lean) requires $V=1$ and $Z\mid 2^k$ on the first side, or $Z=1$ and $V\mid 2^k$ on the second.
+The [two congruences](Three/BeneluxReducedSquare.lean) hold even without a support assumption. They include the earlier exterior products $H_+,H_-$, since $H_+$ divides $G(a+2,b+2)$ and $H_-$ divides $G(a-1,b-1)$.
+
+$$
+G(a+2,b+2)^2\mid P_{n,j},\qquad G(a-1,b-1)^2\mid Q_{n,j}.
+$$
+
+**It suffices to find two small values for every Benelux pair with $1<a<b$ and $6\mid b-a$.** The orders may be chosen independently for the two inequalities.
+
+$$
+\exists n,j\ge0,\quad n+j>0,\quad |P_{n,j}|\le G(a,b)^2,
+$$
+
+$$
+\exists n',j'\ge0,\quad n'+j'>0,\quad |Q_{n',j'}|\le G(a+1,b+1)^2.
+$$
+
+The [implication](Three/BeneluxExterior.lean) is verified. **Existence of these orders is open.** In a matching triple, the odd parts $G(x,y)$ and $G(x+2,y+2)$ are unequal. Each is divisible by the odd radical of its entry. They are coprime because any common divisor divides 2. If the right one is larger, the upper form on the left pair must exceed its target in absolute value for every choice of orders. If the left one is larger, the lower form on the right pair must do so. The proof needs both forms to be nonzero in a matching triple.
+
+* [The lower form is strictly negative](Three/BeneluxHolder.lean). The two-term Hölder inequality gives $(a+1)^m/(b+1)^n < 2^j(a^m/b^n+1)$. Strictness comes from $a<b$ if $n>0$ or $a>1$ if $j>0$.
+* When $j=0$, the upper form equals the negative of the lower form. When $j>0$, [a zero of the upper form](Three/BeneluxUpperForm.lean) would force $b^n\mid a^m$ and $a^m/b^n<2$, hence $a^m=b^n$. The dependent-pair theorem gives $b+1=(a+1)^2$, impossible for the middle column of a matching triple.
+
+For the [first choice of orders](Three/BeneluxFirstForms.lean), $(n,j)=(1,0)$, clearing denominators gives
+
+$$
+P_{1,0}=-Q_{1,0}=\frac{(b-a)^2}{\gcd(a^2,b)\gcd((a+1)^2,b+1)}.
+$$
+
+For $(a,b)=(75,1215)$, Lean checks $P_{1,0}=95$, $Q_{1,0}=-95$ and the two odd parts are 15 and 19. Thus both tests pass, since $95\le15^2$ and $95\le19^2$.
 
 ### What is proved for the proposed bound
 
@@ -944,7 +971,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 52 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 61 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -975,7 +1002,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 52 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 61 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 
