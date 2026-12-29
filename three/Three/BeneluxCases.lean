@@ -2,7 +2,8 @@ import Three.BeneluxInitial
 import Three.BeneluxMixed
 import Three.BeneluxFourth
 import Three.BeneluxSquareCube
-import Three.BeneluxRemainder
+import Three.BeneluxCubicHeight
+import Three.BeneluxSquareStep
 import Three.BeneluxMixedInterval
 
 /-!
@@ -29,6 +30,9 @@ theorem restrictions {a b : ℕ} (ha : 0 < a) (lt : a < b)
     (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) ∧
     (b ∣ a^3 → b+1 ∣ (a+1)^3 →
       346572 < a ∧ 5*b^3 < a^5 ∧
+      (b^2 < 89*a^3 ∨ b^7 < 13*a^11) ∧
+      (b^2 < 12900*a^3 ∨ b^11 < 100*a^17) ∧
+      (b ∣ a^2 → b^4 < 76*a^5) ∧ (b+1 ∣ (a+1)^2 → (b+1)^4 < 76*(a+1)^5) ∧
       (b ∣ a^2 → b^3 < 9*a^4) ∧
       (b+1 ∣ (a+1)^2 → (b+1)^3 < 9*(a+1)^4)) := by
   have high : 1000000000 < b :=
@@ -59,7 +63,12 @@ theorem restrictions {a b : ℕ} (ha : 0 < a) (lt : a < b)
       have up := Nat.pow_le_pow_left low 5
       exact (by decide : ¬5*1000000000^3 < (346572:ℕ)^5)
         ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_left high.le 3)).trans_lt (sharp.trans_le up))
-    exact ⟨lo, sharp,
+    have heights := CubicCaps.height (by omega : 300000 ≤ a) lt left right
+      (fun d => exclude (mixed (.inr ⟨d,r⟩)).1)
+      (fun d => exclude (mixed (.inl ⟨d,l⟩)).1) l r
+    exact ⟨lo, sharp, heights.1, heights.2,
+      fun s => SquareStep.first ha lt high.le s r,
+      fun s => SquareStep.second lt (by omega) l s,
       fun s => (SquareCube.first ha lt (by omega) s r).2,
       fun s => (SquareCube.second lt (by omega) l s).2⟩
 

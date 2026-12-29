@@ -181,6 +181,31 @@ def CubicCaps.sharp : Prop :=
     (¬ a ∣ b) → (¬ a+1 ∣ b+1) → b ∣ a^3 → b+1 ∣ (a+1)^3 →
     5*b^3 < a^5
 
+def SquareStep.first : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b → 1000000000 ≤ b →
+    b ∣ a^2 → b+1 ∣ (a+1)^3 → b^4 < 76*a^5
+
+def SquareStep.second : Prop :=
+  ∀ {a b : ℕ}, a < b → 1000000000 ≤ b+1 →
+    b ∣ a^3 → b+1 ∣ (a+1)^2 → (b+1)^4 < 76*(a+1)^5
+
+def CubicCaps.short_gap : Prop :=
+  ∀ {n t k : ℤ}, 32 ≤ n → 0 ≤ k →
+    k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27) →
+    t ≤ 44*n ∨ 2*t^2 ≤ n^3
+
+def CubicCaps.square_gap : Prop :=
+  ∀ {n t k : ℤ}, 32 ≤ n → 0 ≤ k →
+    k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27) →
+    t ≤ 6400*n ∨ t^4 < n^5
+
+def CubicCaps.height : Prop :=
+  ∀ {a b : ℕ}, 300000 ≤ a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (¬ a ∣ b) → (¬ a+1 ∣ b+1) → b ∣ a^3 → b+1 ∣ (a+1)^3 →
+    (b^2 < 89*a^3 ∨ b^7 < 13*a^11) ∧
+    (b^2 < 12900*a^3 ∨ b^11 < 100*a^17)
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -195,6 +220,9 @@ def restrictions : Prop :=
       a^3 < b^2 ∧ b+1 < (a+1)^3) ∧
     (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) ∧
     (b ∣ a^3 → b+1 ∣ (a+1)^3 → 346572 < a ∧ 5*b^3 < a^5 ∧
+      (b^2 < 89*a^3 ∨ b^7 < 13*a^11) ∧
+      (b^2 < 12900*a^3 ∨ b^11 < 100*a^17) ∧
+      (b ∣ a^2 → b^4 < 76*a^5) ∧ (b+1 ∣ (a+1)^2 → (b+1)^4 < 76*(a+1)^5) ∧
       (b ∣ a^2 → b^3 < 9*a^4) ∧ (b+1 ∣ (a+1)^2 → (b+1)^3 < 9*(a+1)^4))
 
 end MeanScaleReference

@@ -89,7 +89,19 @@ $$
 5 b^3 < a^5,\qquad a\ge 346{,}573.
 $$
 
-If either position $(X,Y)$ also satisfies $Y\mid X^2$, the [square and cube estimate](Three/BeneluxSquareCube.lean) gives $Y^3<9X^4$. It bounds a positive multiple of $\gcd(X,Y)$ by $3X^2/Y$ and uses $Y\mid\gcd(X,Y)^2$.
+The [sharper bounds](Three/BeneluxCubicHeight.lean) are
+
+$$
+\begin{aligned}
+ b^2<89a^3 &\quad\text{or}\quad b^7<13a^{11},\\
+ b^2<12900a^3 &\quad\text{or}\quad b^{11}<100a^{17}.
+\end{aligned}
+$$
+
+Both lines hold. The first has smaller constants and the second gives $b=O(a^{17/11})$.
+
+If either position $(X,Y)$ also satisfies $Y\mid X^2$, then $Y^4<76X^5$.
+The [first step](Three/BeneluxSquareCube.lean) bounds a positive multiple $M$ of $\gcd(X,Y)$ by $3X^2/Y$ in the first orientation, with a corresponding estimate in the second. Since $Y\mid\gcd(X,Y)^2$, the quantities $M^2/Y$ and $MX/Y$ are integers. Using both gives the [second step](Three/BeneluxSquareStep.lean), which works in either orientation for $Y\ge10^9$ without assumptions on prime supports.
 
 Here is how the cubic estimate works. Write $x=a^3/b$, $y=(a+1)^3/(b+1)$, $t=y-x$, $z=3x-(a-1)t$ and $n=9z-t^2$. The [exact identity](Three/BeneluxCubicCaps.lean) is
 
@@ -113,6 +125,38 @@ For $15\le n\le31$ one also has $n\equiv-t^2\pmod 9$. The following possibilitie
 | 29 | $(3,7)$ |
 
 For example, cubes modulo 7 are $0,1,-1$. If $n=18$, both consecutive entries would belong to $\{0,2,-2\}$ modulo 7, an impossibility.
+
+#### A square discriminant
+
+Write $A=2a+1$. The identity $27(x+y)=2(n+t^2)+9At$ and the equation
+$(x+y)(3A^2+1)-t(A^3+3A)=8xy$ yield a quadratic in $A$. [Completing the square](Three/BeneluxDiscriminant.lean) gives
+
+$$
+k^2=M^2+3n(n-288)t^2+n^2(4n-27),
+\qquad M=t(2t^2+3n+54),
+$$
+
+where $k=|9nA-2t(t^2+n+27)|$. The [integer remainders](Three/BeneluxCancellation.lean) are
+
+$$
+u=k-M,\qquad v=4tu-3n(n-288),\qquad w=8u^2+(9n+16200)v.
+$$
+
+For $t\ge10n$ the difference of squares first gives $u^2\le4n^2$. The identity
+
+$$
+(2t^2+3n+54)v +2u^2=n(46656+2376n-n^2)
+$$
+
+then gives $|v|\le n$ and $2t^2v\ge -n^3$. When $t>44n$, a positive $v$ is too large. If $v=0$, the same identity forces $n\le2395$ and $2u^2\ge1150n$, contradicting $|4u|\le n$ from the definition of $v$. Thus $t\le44n$ or $2t^2\le n^3$.
+
+For the second bound, the choice of $16200$ cancels the cubic term in $n$ in the next identity,
+
+$$
+(8t^2+9n+16200)w=158630400n^2+3023308800n+4v^2+(258940800+88344n-3n^2)v.
+$$
+
+The bounds on $v$ and $v\le3000$ make the right side positive. Using $w\ge1$ yields $8t^2+3n^2v\le262000000n^2$. Combining this with $2t^2v\ge -n^3$ gives $t\le6400n$ or $t^4<n^5$. Finally for $a\ge300000$ and $b\ge5000a$, the [conversion to heights](Three/BeneluxCubicHeight.lean) uses $299a^2\le100tb$ and $100nb^3\le601a^5$. Smaller ratios already satisfy $b^2<89a^3$.
 
 ### Why large values are excluded
 
@@ -342,7 +386,7 @@ LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-This uses only Mathlib and its dependencies. The verifier checks twenty statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean).
+This uses only Mathlib and its dependencies. The verifier checks twenty-five statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean).
 
 ### Rebuild the three-term upper bound
 
@@ -368,7 +412,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks twenty statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks twenty-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

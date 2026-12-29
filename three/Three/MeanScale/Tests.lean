@@ -60,3 +60,13 @@ example : MeanScaleReference.Divisible.crossed_fourth_interval := ErdosWoods.Thr
 example : MeanScaleReference.CubicCaps.thirty_two := ErdosWoods.Three.Benelux.CubicCaps.thirty_two
 
 example : MeanScaleReference.CubicCaps.sharp := ErdosWoods.Three.Benelux.CubicCaps.sharp
+
+example : MeanScaleReference.SquareStep.first := ErdosWoods.Three.Benelux.SquareStep.first
+
+example : MeanScaleReference.SquareStep.second := ErdosWoods.Three.Benelux.SquareStep.second
+
+example : MeanScaleReference.CubicCaps.short_gap := ErdosWoods.Three.Benelux.CubicCaps.short_gap
+
+example : MeanScaleReference.CubicCaps.square_gap := ErdosWoods.Three.Benelux.CubicCaps.square_gap
+
+example : MeanScaleReference.CubicCaps.height := ErdosWoods.Three.Benelux.CubicCaps.height
