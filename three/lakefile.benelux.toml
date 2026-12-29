@@ -28,4 +28,4 @@ name = "Three"
 
 [[lean_lib]]
 name = "Benelux"
-roots = ["Benelux.ABC", "Benelux.Main", "Benelux.Orders", "Benelux.Range", "Benelux.Reference", "Benelux.Tests"]
+roots = ["Benelux.ABC", "Benelux.Main", "Benelux.Orders", "Benelux.Allowance", "Benelux.Range", "Benelux.Reference", "Benelux.Tests"]

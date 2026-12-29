@@ -22,7 +22,7 @@ private def upperTargets : List Name :=
 
 private def intervalTargets : List Name :=
   [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube,
-   `no_reverse_ten, `no_outer_fourths]
+   `no_reverse_ten, `no_outer_fourths, `size_interval]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
@@ -118,7 +118,8 @@ def main (args : List String) : IO Unit := do
   | ["benelux-large"] =>
     verify `Benelux.Range `ErdosWoods.Three.Benelux
       [`abc_bound_strong, `witness, `reduced_gap_lt, `exception_bound, `above_cutoff, `finite_exceptions, `remaining,
-       `abc_power, `upper_cutoff, `upper_size_iff]
+       `abc_power, `upper_cutoff, `upper_size_iff,
+       `witness_scaled, `scaled_gap, `allowance_large, `allowance_interval]
       (refModule := `Benelux.Reference)
   | ["benelux-43"] =>
     verify `Three.BeneluxScanExclusion `ErdosWoods.Three.Benelux
@@ -161,7 +162,10 @@ def main (args : List String) : IO Unit := do
        `Reduced.Orders.upper_strict, `Reduced.Orders.lower_search, `Reduced.Orders.upper_search,
        `Reduced.Orders.upper_n, `Reduced.Orders.upper_spacing, `Descent.upper_lattice,
        `Descent.lower_lattice, `Descent.odd_failure, `Descent.prime_power_test,
-       `Reduced.Orders.upper_exception, `Reduced.Orders.lower_size_iff]
+       `Reduced.Orders.upper_exception, `Reduced.Orders.lower_size_iff,
+       `Shared.allowance_bound, `Shared.allowance_obstruction, `Shared.allowance_sufficient,
+       `Shared.first_implies_allowance,
+       `Shared.allowance_failure]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

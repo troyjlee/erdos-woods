@@ -3,6 +3,7 @@ import Large
 import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
+import Three.BeneluxAllowanceCases
 /-!
 # The interval left by the three-term estimates
 
@@ -112,4 +113,45 @@ theorem no_outer_fourths {x y : ℕ} (lt : x < y)
 
 #print axioms ordered_interval
 #print axioms ordered_interval_iff
+
+open Benelux Benelux.Shared Benelux.Reduced in
+/-- The relaxed size test need only be checked on explicitly bounded
+pairs. Every condition on the pairs uses integer arithmetic. -/
+theorem size_interval
+    (test : ∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      min (a.gcd b) ((a+1).gcd (b+1)) < 3*gap a b →
+      b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
+      (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) →
+      17 * gap a b ^ 2 ≤
+        min (coefficient b * (a.gcd b)^2 * allowance (a+1) (b+1))
+          (coefficient (b+1) * ((a+1).gcd (b+1))^2 * allowance a b)) :
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
+  have check {a b : ℕ} (ha : 1 < a) (lt : a < b) (low : 2^56 < b)
+      (high : b < 2^(2^214723)) (six : 6 ∣ b-a)
+      (left : a.primeFactors = b.primeFactors)
+      (right : (a+1).primeFactors = (b+1).primeFactors) :
+      17 * gap a b ^ 2 ≤ min (coefficient b * (a.gcd b)^2 * allowance (a+1) (b+1))
+        (coefficient (b+1) * ((a+1).gcd (b+1))^2 * allowance a b) := by
+    by_contra! bad
+    obtain ⟨gap,ind,cubes,four⟩ := allowance_failure ha lt six left right bad
+    have ne : b+1 ≠ (a+1)^2 :=
+      fun h => ind 1 (by decide) 2 1 (by decide) (by rw [pow_one,h])
+    exact bad.not_ge (test a b ha lt low high six left right gap ne cubes four)
+  apply ordered_interval_iff.mpr
+  intro x y hx lt low high same
+  have a : x.primeFactors = y.primeFactors := same 0 (by decide)
+  have b := same 1 (by decide)
+  have c := same 2 (by decide)
+  obtain ⟨p,pr,d⟩ := Nat.exists_prime_and_dvd ((show 1 < y from lt_of_le_of_lt (show 1 ≤ x from hx) lt).ne')
+  have dd := Nat.dvd_of_mem_primeFactors (a.symm.subset
+    (Nat.mem_primeFactors.mpr ⟨pr,d,(hx.trans lt).ne'⟩))
+  have h := pr.one_lt.trans_le (Nat.le_of_dvd hx dd)
+  have six := gap_six hx same
+  rcases allowance_obstruction h lt same with l|r
+  · exact l.not_ge (le_min_iff.mp (check h lt low ((Nat.lt_succ_self y).trans high) six a b)).1
+  exact r.not_ge (le_min_iff.mp (check (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt)
+    (low.trans (Nat.lt_succ_self y)) high (by rw [Nat.succ_sub_succ_eq_sub]; exact six) b c)).2
+
+#print axioms size_interval
 end ErdosWoods.Three

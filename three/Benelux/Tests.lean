@@ -17,3 +17,8 @@ example : MeanScaleReference.remaining := remaining
 example : MeanScaleReference.abc_power := abc_power
 example : MeanScaleReference.upper_cutoff := upper_cutoff
 example : MeanScaleReference.upper_size_iff := upper_size_iff
+
+example : MeanScaleReference.witness_scaled := witness_scaled
+example : MeanScaleReference.scaled_gap := scaled_gap
+example : MeanScaleReference.allowance_large := allowance_large
+example : MeanScaleReference.allowance_interval := allowance_interval

@@ -52,6 +52,19 @@ def ordered_interval : Prop :=
       log (y+1:ℕ) < ((7:ℕ):ℝ)/((12:ℕ):ℝ) * ((2:ℕ):ℝ)^214723 ∧
       y+1 < 2^(2^214723)
 
+def size_interval : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+      let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+      let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+      min (a.gcd b) ((a+1).gcd (b+1)) < 3*D a b →
+      b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
+      (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) →
+      17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+        (c (b+1) * ((a+1).gcd (b+1))^2 * A a b)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
 def ordered_interval_iff : Prop :=
   (∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y) ↔
     ∀ x y : ℕ, 0 < x → x < y → 2^56 < y → y+1 < 2^(2^214723) →
@@ -1073,6 +1086,60 @@ def Reduced.Orders.lower_size_iff : Prop :=
     let T := G (a+1) (b+1)^2
     (∃ n k, 0 < n+k ∧ (form a b n k).2.natAbs ≤ T) ↔
       ∃ n k, 0 < n+k ∧ k ≤ (T+1).log2 ∧ n ≤ max 1 k ∧ (form a b n k).2.natAbs ≤ T
+
+def Shared.allowance_bound : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    A (x+1) (y+1) ≤ C^2
+
+def Shared.allowance_obstruction : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+    c y * (x.gcd y)^2 * A (x+1) (y+1) < 17 * D x y ^ 2 ∨
+      c (y+2) * ((x+2).gcd (y+2))^2 * A (x+1) (y+1) < 17 * D (x+1) (y+1) ^ 2
+
+def Shared.allowance_sufficient : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+      let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+      let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+      17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+        (c (b+1) * ((a+1).gcd (b+1))^2 * A a b)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
+def Shared.first_implies_allowance : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → 6 ∣ b-a →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    17*(b-a)^2 ≤ 18 * (min (a.gcd b) ((a+1).gcd (b+1)))^2 *
+      (a^2).gcd b * ((a+1)^2).gcd (b+1) →
+    let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+    17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+      (c (b+1) * ((a+1).gcd (b+1))^2 * A a b)
+
+def Shared.allowance_failure : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → 6 ∣ b-a →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+    min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+      (c (b+1) * ((a+1).gcd (b+1))^2 * A a b) < 17 * D a b ^ 2 →
+    min (a.gcd b) ((a+1).gcd (b+1)) < 3*D a b ∧
+    (∀ i < 2, ∀ m n : ℕ, m ≠ 0 ∨ n ≠ 0 → (a+i)^m ≠ (b+i)^n) ∧
+    ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) ∧
+    (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4)
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

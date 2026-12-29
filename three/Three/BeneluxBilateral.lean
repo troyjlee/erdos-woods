@@ -1,3 +1,4 @@
+import Three.BeneluxAllowanceCases
 import Three.BeneluxBalance
 import Three.BeneluxDescentLattice
 import Three.BeneluxDescentParity

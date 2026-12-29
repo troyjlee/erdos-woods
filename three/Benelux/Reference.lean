@@ -102,4 +102,41 @@ def upper_size_iff : Prop :=
         n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1)) ∧
         (form a b n k).1.natAbs ≤ T
 
+def witness_scaled : Prop :=
+  ∀ {a b K : ℕ}, 0 < K → 0 < a → a < b → K^4107 < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    min (b.primeFactors.prod id) ((b+1).primeFactors.prod id) ≤
+      K*((b-a)/(a.gcd b * (a+1).gcd (b+1))) →
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ x+y = z ∧ x.Coprime y ∧
+      b^31 ≤ (K*z)^37 ∧ ((x*y*z).primeFactors.prod id)^37 < z^31
+
+def scaled_gap : Prop :=
+  ∀ {n K a b : ℕ}, 152 ≤ n → 0 < K → 0 < a → a < b → K^4107 < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (K*2^(2^(2^n:ℕ):ℕ))^37 ≤ b^31 →
+    K * ((b-a)/(a.gcd b * (a+1).gcd (b+1))) <
+      min (b.primeFactors.prod id) ((b+1).primeFactors.prod id)
+
+def allowance_large : Prop :=
+  ∀ {n a b : ℕ}, 152 ≤ n → 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (3*2^(2^(2^n:ℕ):ℕ))^37 ≤ b^31 →
+    let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+    17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+      (c (b+1) * ((a+1).gcd (b+1))^2 * A a b)
+
+def allowance_interval : Prop :=
+  ∀ {n : ℕ}, 152 ≤ n →
+  (∀ a b : ℕ, 1 < a → a < b → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      1000000000 ≤ b → b^31 < (3*2^(2^(2^n:ℕ):ℕ))^37 →
+      let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+      let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+      let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+      17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * A (a+1) (b+1))
+        (c (b+1) * ((a+1).gcd (b+1))^2 * A a b)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
 end MeanScaleReference

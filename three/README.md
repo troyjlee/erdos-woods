@@ -625,6 +625,53 @@ $$
 
 In particular $X^2\mid Y$ forces $X<C^2$. One can always take the least possible multiplier $M=X^2/\gcd(X^2,Y)$.
 
+### A relaxed size criterion on a finite interval
+
+For a column $X,Y$ define
+
+$$
+M(X,Y)=\frac{X^2}{\gcd(X^2,Y)},\qquad
+A(X,Y)=1+\left\lfloor\frac{X}{M(X,Y)^3}\right\rfloor.
+$$
+
+The coefficient $c(t)$ is $17$ for odd $t$, $6$ for $4\mid t$ and $3$ for $t\equiv2\pmod4$. Set $g=\gcd(a,b)$, $h=\gcd(a+1,b+1)$ and $D=(b-a)/(gh)$.
+
+**The remaining inequality is open.** For Benelux pairs with $1<a<b$ and $6\mid b-a$, it [suffices](Three/BeneluxAllowance.lean) to prove
+
+$$
+17D^2\le\min\bigl(c(b)g^2 A(a+1,b+1),\ c(b+1)h^2 A(a,b)\bigr).
+$$
+
+[Every pair passing the first inequality passes this one](Three/BeneluxAllowanceFirst.lean). The factor $A$ can be large. For instance $X^2\mid Y$ gives $A(X,Y)=X+1$. At $(75,1215)$ one gets $D=1$, $g=15$, $h=76$ and both $A$ values equal to $1$. The inequality reads $17\le\min(3825,34656)$.
+
+**Why it suffices.** For a matching triple with starts $x<y$ the two tests use the same middle factor $A=A(x+1,y+1)$. The center estimate gives $A\le C^2$. The two reduced gaps are $g_2 C/H$ and $g_0 C/H$. Applying the first term of the minimum on the left overlap and the second on the right gives
+
+$$
+17g_2^2\le c(y)g_0^2 H^2,\qquad
+17g_0^2\le c(y+2)g_2^2 H^2.
+$$
+
+If $y$ is odd, $H=1$ and the inequalities force $g_0=g_2$. This contradicts the inequality of their odd parts. If $y$ is even, the coefficients are $3$ and $6$ in some order. Multiplying the bounds is impossible because $3\cdot6\cdot2^4=288<289=17^2$.
+
+**Which pairs still need checking.** The combined theorem [size_interval](../Interval.lean) uses the existing bounds on the starts of a matching triple. It is enough to prove the inequality for pairs satisfying all the following conditions in addition to the support and gap hypotheses above.
+
+* $2^{56}< b < 2^{2^{214723}}$.
+* $\min(g,h)<3D$ and $b+1\ne(a+1)^2$.
+* At least one of $b\mid a^3$ and $b+1\mid(a+1)^3$ fails.
+* If $a\mid b$ and $a+1\mid b+1$, then both $b\nmid a^4$ and $b+1\nmid(a+1)^4$.
+
+The [pair restrictions](Three/BeneluxAllowanceCases.lean) also exclude equal positive powers in either column. The interval condition uses the fact that the larger pair entry is either $y$ or $y+1$. It bounds the cases needed for the three-term implication. It does not assert the pair inequality outside that interval.
+
+**A separate large-height theorem for the inequality itself.** Write $T=2^{2^{2^{152}}}$. For any positive integer $K$, the [scaled radical estimate](Benelux/Allowance.lean) gives
+
+$$
+K^{4107}<b,\quad (KT)^{37}\le b^{31}
+\quad\Longrightarrow\quad
+KD<\min\bigl(\operatorname{rad}(b),\operatorname{rad}(b+1)\bigr).
+$$
+
+These radicals include $2$. Taking $K=3$ proves the relaxed inequality for every Benelux pair with $(3T)^{37}\le b^{31}$. Indeed each radical divides its column gcd, each coefficient is at least $3$ and $3\cdot3^2>17$. This uses the original Project 11 estimate. The combined theorem above uses the much smaller upper bound for triples and the separate lower-bound proof.
+
 ### Cases and searches for the size tests
 
 * [Equal powers](Three/BeneluxSizeWitness.lean). If either column has equal positive powers, both original tests pass at $(1,0)$. In the classical family $a+2=2^t$, $b+1=(a+1)^2$ one has $S=a/2$, $G(a,b)=a/2$ and $G(a+1,b+1)=a+1$.
@@ -1031,7 +1078,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 85 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 90 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1062,9 +1109,9 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 85 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 90 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
-After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
+After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks seven statements, including the finite reduction for the relaxed size test.
 
 ### Rebuild the large-height Benelux proof
 
@@ -1077,4 +1124,4 @@ lake -f lakefile.benelux.toml env lean -j2 -s65536 --run Three/MeanScale/Verify.
 
 This [separate build](lakefile.benelux.toml) uses the unmodified Project 11 theorem [w439130.w319647](vendor/project-11/src/P/M51623.lean). It writes to `.lake/benelux-build`. The default build uses the specialized sources for the three-term estimate. Keep the two sets of compiled Project 11 modules separate.
 
-The verifier checks ten [independent statements](Benelux/Reference.lean), including the strict bound on the reduced gap, finiteness, the combined restrictions and the upper order cutoff. The pair height cutoff is written with a symbolic integer parameter $n\ge152$ to avoid evaluating the power tower. Taking $n=152$ gives the bound above.
+The verifier checks fourteen [independent statements](Benelux/Reference.lean), including the strict bound on the reduced gap, finiteness, the combined restrictions, the upper order cutoff and the relaxed size test at large height. The pair height cutoff is written with a symbolic integer parameter $n\ge152$ to avoid evaluating the power tower. Taking $n=152$ gives the bound above.

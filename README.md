@@ -180,6 +180,13 @@ for all two-term matches with $1<a<b$ and $6\mid b-a$.
 Lean proves the reduction and verifies the inequality for several
 families. The general inequality remains open.
 
+Lean also verifies a [weaker size criterion](three/README.md#a-relaxed-size-criterion-on-a-finite-interval).
+The [combined theorem](Interval.lean) reduces the three-term problem to
+one inequality on two-term matches with
+$2^{56}<b<2^{2^{214723}}$, $6\mid b-a$ and $\min(g,h)<3(b-a)/(gh)$,
+with further exclusions for squares, cubes and fourth powers.
+The general case in this range remains open.
+
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and
 [upper](three/README.md#rebuild-and-verify) instructions. To check the
@@ -194,10 +201,10 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the six theorems and prints their axioms.
+The first Lean command checks the seven theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`,
-`no_fourth_cube`, `no_reverse_ten` and `no_outer_fourths` against their
+`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths` and `size_interval` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

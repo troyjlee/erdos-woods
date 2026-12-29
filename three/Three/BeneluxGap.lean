@@ -12,6 +12,8 @@ either order, and let D = (b-a)/(UV). The two equations are
 1 + b = b+1 and D + a(b+1)/(UV) = b(a+1)/(UV).
 When D reaches the smaller odd radical and b > 2^4107, one equation
 has quality strictly greater than 37/31. Both equations are primitive.
+More generally this holds if K*D reaches the smaller full radical
+and b exceeds K^4107.
 -/
 
 set_option autoImplicit false
@@ -40,28 +42,28 @@ private theorem odd_le (n : ℕ) : rad n ≤ 2 * oddRad n := by
 
 /-- The numerical step. Here H and Q are the two radicals and C is
 the sum in the second equation. -/
-private theorem balance {a b C H Q U V D : ℕ} (ha : 0 < a) (lt : a < b)
+private theorem balance {a b C H Q U V D K : ℕ} (ha : 0 < a) (lt : a < b)
     (hu : 0 < U) (hv : 0 < V) (av : V ≤ a+1)
     (eq : D*U*V = b-a) (height : C*U*V = b*(a+1))
-    (full : H ≤ U*V) (small : H ≤ 2*D*V)
+    (full : H ≤ U*V) (small : H ≤ K*D*V)
     (mix : Q*V^2 ≤ D*U*(a+1)*(b+1))
-    (big : 2^4107 < b) (high : b^31 ≤ H^37) :
-    H ≤ 2*C ∧ Q^37 < C^31 := by
+    (big : K^4107 < b) (high : b^31 ≤ H^37) :
+    H ≤ K*C ∧ Q^37 < C^31 := by
   have bp : 0 < b := ha.trans lt
   have cp : 0 < C := by
     have h : 0 < C*U*V := height.symm ▸ Nat.mul_pos bp (Nat.succ_pos _)
     exact Nat.pos_of_mul_pos_right (Nat.pos_of_mul_pos_right h)
-  have huH : U*H ≤ 2*b := by
-    calc U*H ≤ U*(2*D*V) := Nat.mul_le_mul_left _ small
-         _ = 2*(D*U*V) := by ring
-         _ ≤ 2*b := by rw [eq]; omega
-  have hh : H^2 ≤ 2*b*V := by
+  have huH : U*H ≤ K*b := by
+    calc U*H ≤ U*(K*D*V) := Nat.mul_le_mul_left _ small
+         _ = K*(D*U*V) := by ring
+         _ ≤ K*b := by rw [eq];exact Nat.mul_le_mul_left _ (Nat.sub_le _ _)
+  have hh : H^2 ≤ K*b*V := by
     calc H^2 ≤ (U*V)*H := by rw [sq]; exact Nat.mul_le_mul_right _ full
          _ = U*H*V := by ring
-         _ ≤ 2*b*V := Nat.mul_le_mul_right _ huH
+         _ ≤ K*b*V := Nat.mul_le_mul_right _ huH
   have bc : b ≤ C*U := Nat.le_of_mul_le_mul_right
     ((Nat.mul_le_mul_left b av).trans_eq height.symm) hv
-  refine ⟨Nat.le_of_mul_le_mul_left (huH.trans (by nlinarith only [bc])) hu, ?_⟩
+  refine ⟨Nat.le_of_mul_le_mul_left (huH.trans ((Nat.mul_le_mul_left K bc).trans_eq (by ring))) hu, ?_⟩
   have ch : C*H ≤ b^2 := by
     calc C*H ≤ C*(U*V) := Nat.mul_le_mul_left _ full
          _ = b*(a+1) := by rw [← mul_assoc, height]
@@ -76,32 +78,32 @@ private theorem balance {a b C H Q U V D : ℕ} (ha : 0 < a) (lt : a < b)
          _ ≤ b^2*(a+1) := by rw [eq]; exact Nat.mul_le_mul_right _ fee
          _ = b*(C*U*V) := by rw [height]; ring
          _ = b*C*U*V := by ring
-  have qh : Q*H^5 ≤ 8*b^4*C := by
+  have qh : Q*H^5 ≤ K^3*b^4*C := by
     calc Q*H^5 = Q*(H^2)^2*H := by ring
-         _ ≤ Q*(2*b*V)^2*H := by gcongr
-         _ = 4*b^2*(Q*V^2)*H := by ring
-         _ ≤ 4*b^2*(b*C*U)*H := by gcongr
-         _ = 4*b^3*C*(U*H) := by ring
-         _ ≤ 4*b^3*C*(2*b) := by gcongr
-         _ = 8*b^4*C := by ring
-  have room : 2^111*b^5 < H^6 := by
+         _ ≤ Q*(K*b*V)^2*H := by gcongr
+         _ = K^2*b^2*(Q*V^2)*H := by ring
+         _ ≤ K^2*b^2*(b*C*U)*H := by gcongr
+         _ = K^2*b^3*C*(U*H) := by ring
+         _ ≤ K^2*b^3*C*(K*b) := by gcongr
+         _ = K^3*b^4*C := by ring
+  have room : K^111*b^5 < H^6 := by
     by_contra! h
-    have bad : b^31 * (b^31)^5 ≤ (2^111*b^5)^37 := by
+    have bad : b^31 * (b^31)^5 ≤ (K^111*b^5)^37 := by
       calc b^31 * (b^31)^5 = (b^31)^6 := by ring
            _ ≤ (H^37)^6 := Nat.pow_le_pow_left high _
            _ = (H^6)^37 := by ring
-           _ ≤ (2^111*b^5)^37 := Nat.pow_le_pow_left h _
-    have rev : (2^111*b^5)^37 < b^31 * (b^31)^5 := by
-      calc (2^111*b^5)^37 = 2^4107*b^185 := by ring
+           _ ≤ (K^111*b^5)^37 := Nat.pow_le_pow_left h _
+    have rev : (K^111*b^5)^37 < b^31 * (b^31)^5 := by
+      calc (K^111*b^5)^37 = K^4107*b^185 := by ring
            _ < b*b^185 := Nat.mul_lt_mul_of_pos_right big (by positivity)
            _ = b^31 * (b^31)^5 := by ring
     exact rev.not_ge bad
   apply Nat.lt_of_mul_lt_mul_right (a := H^191)
   calc Q^37*H^191 = (Q*H^5)^37*H^6 := by ring
-       _ ≤ (8*b^4*C)^37*H^6 := by gcongr
-       _ = 2^111*b^148*(C*H)^6*C^31 := by ring
-       _ ≤ 2^111*b^148*(b^2)^6*C^31 := by gcongr
-       _ = C^31*(b^31)^5*(2^111*b^5) := by ring
+       _ ≤ (K^3*b^4*C)^37*H^6 := by gcongr
+       _ = K^111*b^148*(C*H)^6*C^31 := by ring
+       _ ≤ K^111*b^148*(b^2)^6*C^31 := by gcongr
+       _ = C^31*(b^31)^5*(K^111*b^5) := by ring
        _ < C^31*(b^31)^5*H^6 := Nat.mul_lt_mul_of_pos_left room (by positivity)
        _ ≤ C^31*(H^37)^5*H^6 := by gcongr
        _ = C^31*H^191 := by ring
@@ -116,7 +118,7 @@ private theorem column {m n : ℕ} (mn : 0 < m) (nn : 0 < n)
 
 private theorem price {m n v f : ℕ} (hm : 0 < m) (hv : 0 < v)
     (hn : ∀ p : ℕ, p.Prime → p ∣ n → p ∣ v)
-    (small : oddRad m ≤ f) : rad (m*n) ≤ 2*f*v := by
+    (small : rad m ≤ f) : rad (m*n) ≤ f*v := by
   have pos : 0 < rad m := Nat.pos_of_dvd_of_pos (Nat.prod_primeFactors_dvd _) hm
   refine le_trans (b := rad m * v) (rad_le (by positivity) ?_) ?_
   · intro p pr hit
@@ -125,7 +127,7 @@ private theorem price {m n v f : ℕ} (hm : 0 < m) (hv : 0 < v)
         (Nat.mem_primeFactors.mpr ⟨pr,l,hm.ne'⟩)
       exact dvd_mul_of_dvd_left pd _
     · exact dvd_mul_of_dvd_right (hn p pr r) _
-  · exact Nat.mul_le_mul_right _ ((odd_le _).trans (Nat.mul_le_mul_left _ small))
+  · exact Nat.mul_le_mul_right _ small
 
 private theorem reduced_rad {D U V r s t w J C i j : ℕ}
     (pd : 0 < D) (pu : 0 < U) (pt : 0 < t) (pw : 0 < w)
@@ -155,20 +157,19 @@ theorem fresh_le_gap {a b : ℕ} (lt : a < b) :
   exact Nat.le_of_dvd (Nat.div_pos (Nat.le_of_dvd (by omega) dv)
     (Nat.pos_of_dvd_of_pos dv (by omega))) (Nat.dvd_div_of_mul_dvd (gap_dvd a b))
 
-/-- If the reduced gap reaches the smaller odd radical, one of the two
-primitive abc triples has quality strictly greater than 37/31. -/
-theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
+/-- Keep the scale of the radical comparison in the height estimate. -/
+theorem witness_scaled {a b K : ℕ} (hk : 0 < K) (ha : 0 < a) (lt : a < b) (hb : K^4107 < b)
     (left : a.primeFactors = b.primeFactors)
     (right : (a+1).primeFactors = (b+1).primeFactors)
-    (bad : min (oddRad b) (oddRad (b+1)) ≤
-      (b-a) / (Nat.gcd a b * Nat.gcd (a+1) (b+1))) :
+    (bad : min (rad b) (rad (b+1)) ≤
+      K * ((b-a) / (Nat.gcd a b * Nat.gcd (a+1) (b+1)))) :
     ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ x+y = z ∧ x.Coprime y ∧
-      b^31 ≤ (2*z)^37 ∧ rad (x*y*z)^37 < z^31 := by
+      b^31 ≤ (K*z)^37 ∧ rad (x*y*z)^37 < z^31 := by
   let H := rad (b*(b+1))
   by_cases first : H^37 < (b+1)^31
-  · refine ⟨1,b,b+1,by decide,by omega,by omega,by simp,?_,by simpa [H] using first⟩
-    exact (Nat.pow_le_pow_left (show b ≤ 2*(b+1) by omega) 31).trans
-      (Nat.pow_le_pow_right (by omega) (by decide))
+  · refine ⟨1,b,b+1,by decide,ha.trans lt,Nat.add_comm 1 b,Nat.coprime_one_left _,?_,by simpa [H] using first⟩
+    exact (Nat.pow_le_pow_left (show b ≤ K*(b+1) from (Nat.le_succ b).trans (Nat.le_mul_of_pos_left _ hk)) 31).trans
+      (Nat.pow_le_pow_right (Nat.mul_pos hk (Nat.succ_pos b)) (by decide))
   have high : b^31 ≤ H^37 :=
     (Nat.pow_le_pow_left (Nat.le_succ b) 31).trans (le_of_not_gt first)
   let u := Nat.gcd a b
@@ -181,7 +182,7 @@ theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
   have pu := Nat.pos_of_dvd_of_pos ua ha
   have pv := Nat.pos_of_dvd_of_pos va (Nat.succ_pos _)
   have dv : u*v ∣ b-a := dvd_trans (dvd_mul_right _ _) (gap_dvd a b)
-  have pd : 0 < D := Nat.div_pos (Nat.le_of_dvd (by omega) dv) (by positivity)
+  have pd : 0 < D := Nat.div_pos (Nat.le_of_dvd (Nat.sub_pos_of_lt lt) dv) (Nat.mul_pos pu pv)
   have du : D*u*v = b-a := by
     rw [mul_assoc, mul_comm D]
     exact Nat.mul_div_cancel' dv
@@ -193,8 +194,8 @@ theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
   let C := s*t
   have pr : 0 < r := Nat.div_pos (Nat.le_of_dvd ha ua) pu
   have ps : 0 < s := Nat.div_pos (Nat.le_of_dvd (ha.trans lt) ub) pu
-  have pt : 0 < t := Nat.div_pos (Nat.le_of_dvd (by omega) va) pv
-  have pw : 0 < w := Nat.div_pos (Nat.le_of_dvd (by omega) vb) pv
+  have pt : 0 < t := Nat.div_pos (Nat.le_of_dvd (Nat.succ_pos a) va) pv
+  have pw : 0 < w := Nat.div_pos (Nat.le_of_dvd (Nat.succ_pos b) vb) pv
   have ur : u*r = a := Nat.mul_div_cancel' ua
   have us : u*s = b := Nat.mul_div_cancel' ub
   have vt : v*t = a+1 := Nat.mul_div_cancel' va
@@ -216,22 +217,22 @@ theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
   have cu := column ha (ha.trans lt) left
   have cv := column (Nat.succ_pos a) (Nat.succ_pos b) right
   have full : H ≤ u*v := by
-    apply rad_le (by positivity)
+    apply rad_le (Nat.mul_pos pu pv)
     intro p hp h
     rcases hp.dvd_mul.mp h with l|r
     · exact dvd_mul_of_dvd_left (cu p hp (.inr l)) _
     · exact dvd_mul_of_dvd_right (cv p hp (.inr r)) _
-  have main : H ≤ 2*C ∧ rad (D*J*C)^37 < C^31 := by
+  have main : H ≤ K*C ∧ rad (D*J*C)^37 < C^31 := by
     rcases min_le_iff.mp bad with h|h
-    · have h₁ : H ≤ 2*D*v := price (ha.trans lt) pv
+    · have h₁ : H ≤ K*D*v := price (ha.trans lt) pv
         (fun p hp d => cv p hp (.inr d)) h
       have sm : ∀ p : ℕ, p.Prime → (p ∣ r ∨ p ∣ s) → p ∣ u := by
         intro p hp hit
         exact cu p hp (hit.imp (fun d => d.trans (Nat.div_dvd_of_dvd ua))
           (fun d => d.trans (Nat.div_dvd_of_dvd ub)))
       have mix := reduced_rad pd pu pt pw sm ((mul_comm J C).trans cj) vt vw
-      exact balance ha lt pu pv (Nat.le_of_dvd (by omega) va) du hc full h₁ mix hb high
-    · have h₁ : H ≤ 2*D*u := by
+      exact balance ha lt pu pv (Nat.le_of_dvd (Nat.succ_pos a) va) du hc full h₁ mix hb high
+    · have h₁ : H ≤ K*D*u := by
         unfold H
         rw [Nat.mul_comm b (b+1)]
         exact price (Nat.succ_pos _) pu (fun p hp d => cu p hp (.inr d)) h
@@ -248,5 +249,20 @@ theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
         (by rw [mul_comm]; exact full) h₁ mix' hb high
   exact ⟨D,J,C,pd,Nat.mul_pos pr pw,eq,cop,high.trans (Nat.pow_le_pow_left main.1 _),main.2⟩
 
+/-- If the reduced gap reaches the smaller odd radical, one of the two
+primitive abc triples has quality strictly greater than 37/31. -/
+theorem witness {a b : ℕ} (ha : 0 < a) (lt : a < b) (hb : 2^4107 < b)
+    (left : a.primeFactors = b.primeFactors)
+    (right : (a+1).primeFactors = (b+1).primeFactors)
+    (bad : min (oddRad b) (oddRad (b+1)) ≤
+      (b-a) / (Nat.gcd a b * Nat.gcd (a+1) (b+1))) :
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ x+y = z ∧ x.Coprime y ∧
+      b^31 ≤ (2*z)^37 ∧ rad (x*y*z)^37 < z^31 := by
+  apply witness_scaled (K:=2) (by decide) ha lt hb left right
+  rcases min_le_iff.mp bad with l|r
+  · exact min_le_iff.mpr (.inl ((odd_le _).trans (Nat.mul_le_mul_left 2 l)))
+  · exact min_le_iff.mpr (.inr ((odd_le _).trans (Nat.mul_le_mul_left 2 r)))
+
+#print axioms witness_scaled
 #print axioms witness
 end ErdosWoods.Three.Benelux

@@ -408,3 +408,13 @@ example : MeanScaleReference.Descent.prime_power_test := ErdosWoods.Three.Benelu
 example : MeanScaleReference.Reduced.Orders.upper_exception := ErdosWoods.Three.Benelux.Reduced.Orders.upper_exception
 
 example : MeanScaleReference.Reduced.Orders.lower_size_iff := ErdosWoods.Three.Benelux.Reduced.Orders.lower_size_iff
+
+example : MeanScaleReference.Shared.allowance_bound := ErdosWoods.Three.Benelux.Shared.allowance_bound
+
+example : MeanScaleReference.Shared.allowance_obstruction := ErdosWoods.Three.Benelux.Shared.allowance_obstruction
+
+example : MeanScaleReference.Shared.allowance_sufficient := ErdosWoods.Three.Benelux.Shared.allowance_sufficient
+
+example : MeanScaleReference.Shared.first_implies_allowance := ErdosWoods.Three.Benelux.Shared.first_implies_allowance
+
+example : MeanScaleReference.Shared.allowance_failure := ErdosWoods.Three.Benelux.Shared.allowance_failure
