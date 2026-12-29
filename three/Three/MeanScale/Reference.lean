@@ -468,6 +468,79 @@ def Reverse.central : Prop :=
     (x+2).primeFactors = (y+2).primeFactors →
     x ∣ y^2 → x+2 ∣ (y+2)^2 → ¬ y+1 ∣ (x+1)^3
 
+def Tight.adjacent : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → 2^106 ≤ y → i < 3 → (i+1=j ∨ j+1=i) →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y^9 ≤ 2^10*x^11
+
+def Tight.no_overlap : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)) →
+    2^129 < y ∧
+    ¬ (x+i ∣ (y+i)^42 ∧ x+j ∣ (y+j)^42 ∧ x+k ∣ (y+k)^42) ∧
+    ((i+1=j ∨ j+1=i) → ¬ (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44))
+
+def Tight.gap_ceiling : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → y < 2^804
+
+def Tight.adjacent_ceiling : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (i+1=j ∨ j+1=i) → (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → y < 2^468
+
+def Tight.comparison : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → x^70258 < 2^1413126*y^54326
+
+def Tight.smaller_ceiling : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → x < 2^642
+
+def Tight.adjacent_smaller : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → (i+1=j ∨ j+1=i) → x < 2^382
+
+def Tight.smooth : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^87 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) →
+    ∀ {p : ℕ}, 2^14 ≤ p ∨ (i+1=j ∨ j+1=i) ∧ 2^9 ≤ p →
+    (y+i).factorization p = 2*(x+i).factorization p ∧
+    (y+j).factorization p = 3*(x+j).factorization p ∧
+    (y+k).factorization p = 7*(x+k).factorization p
+
+def Reverse.no_cubes : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    (¬ y ∣ x^3) ∧ (¬ y+1 ∣ (x+1)^3) ∧ (¬ y+2 ∣ (x+2)^3)
+
+def Reverse.three_gains : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    ∃ p ∈ y.primeFactors, ∃ q ∈ (y+1).primeFactors, ∃ r ∈ (y+2).primeFactors,
+      p ≠ q ∧ q ≠ r ∧ p ≠ r ∧
+      3*x.factorization p < y.factorization p ∧
+      3*(x+1).factorization q < (y+1).factorization q ∧
+      3*(x+2).factorization r < (y+2).factorization r
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →

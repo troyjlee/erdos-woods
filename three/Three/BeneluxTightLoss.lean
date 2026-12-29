@@ -164,12 +164,12 @@ theorem costs {p q r : ℕ} (P : p.Prime) (Q : q.Prime) (R : r.Prime)
   · exact Nat.mul_le_mul (pair_cost P Q pq) a
 
 /-- Distinct decreases have costs with exponents 21, 28 and 36. -/
-theorem height {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+theorem cost_floor {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
     (same : ∀ n < 3, (x+n).primeFactors = (y+n).primeFactors)
     (hi : i < 3) (hj : j < 3) (hk : k < 3)
     (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
     (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) (seven : y+k ∣ (x+k)^7) :
-    2^87 < y ∧ y^3 ≤ 2^12*x^4 ∧
+    2^129*y^41 ≤ ((x+i).gcd (y+i)*(x+j).gcd (y+j)*(x+k).gcd (y+k))^42 ∧ y^3 ≤ 2^12*x^4 ∧
       (¬ x+i ∣ y+i) ∧ (¬ x+j ∣ y+j) ∧ (¬ x+k ∣ y+k) := by
   have high := size hx lt same
   have lower := square_cube hx lt (by omega) hi hj ij sq cube
@@ -185,23 +185,37 @@ theorem height {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
   obtain ⟨r,R,rd,rc⟩ := witness hx (same k hk) d.2.2 (by decide) c
   obtain ⟨t,u,v⟩ := costs P Q R (distinct hi hj ij P pd qd)
     (distinct hj hk jk Q qd rd) (distinct hi hk ik P pd rd)
-  have bill : 2^42*2^87 ≤ p^21*q^28*r^36 := by
+  have bill : 2^129 ≤ p^21*q^28*r^36 := by
     calc
       _ ≤ 30^21*6^7*2^8 := by decide
       _ ≤ (p*q*r)^21*(q*r)^7*r^8 := Nat.mul_le_mul
         (Nat.mul_le_mul (Nat.pow_le_pow_left t _) (Nat.pow_le_pow_left u _))
         (Nat.pow_le_pow_left v _)
       _ = _ := by ring
-  apply (Nat.mul_lt_mul_left (by decide : 0 < 2^42)).mp
-  apply (Nat.mul_lt_mul_right (by positivity : 0 < y^41)).mp
   calc
     _ ≤ (p^21*q^28*r^36)*y^41 := Nat.mul_le_mul_right _ bill
     _ = p^21*y^21*(q^28*y^14)*(r^36*y^6) := by
       rw [show 41 = 21+14+6 by decide, pow_add,pow_add]; ac_rfl
-    _ ≤ _ := Nat.mul_le_mul (Nat.mul_le_mul pa qb) rc
-    _ < (2*y)^42 := by
-      rw [←mul_pow, ←mul_pow]
-      exact Nat.pow_lt_pow_left small (by decide)
+    _ ≤ _ := by
+      rw [mul_pow,mul_pow]
+      exact Nat.mul_le_mul (Nat.mul_le_mul pa qb) rc
+
+theorem height {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+    (same : ∀ n < 3, (x+n).primeFactors = (y+n).primeFactors)
+    (hi : i < 3) (hj : j < 3) (hk : k < 3)
+    (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+    (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) (seven : y+k ∣ (x+k)^7) :
+    2^87 < y ∧ y^3 ≤ 2^12*x^4 ∧
+      (¬ x+i ∣ y+i) ∧ (¬ x+j ∣ y+j) ∧ (¬ x+k ∣ y+k) := by
+  obtain ⟨floor,rest⟩ := cost_floor hx lt same hi hj hk ij jk ik sq cube seven
+  have small := product hx lt hi hj hk ij jk ik
+  refine ⟨?_,rest⟩
+  apply (Nat.mul_lt_mul_left (by decide : 0 < 2^42)).mp
+  apply (Nat.mul_lt_mul_right (Nat.pow_pos (hx.trans lt) : 0 < y^41)).mp
+  calc
+    _ = 2^129*y^41 := by rw [←pow_add]
+    _ ≤ _ := floor
+    _ < (2*y)^42 := Nat.pow_lt_pow_left small (by decide)
     _ = 2^42*y*y^41 := by rw [mul_pow,mul_assoc,←pow_succ']
 
 #print axioms height

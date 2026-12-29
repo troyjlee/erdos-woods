@@ -144,3 +144,23 @@ example : MeanScaleReference.Reverse.fourth := ErdosWoods.Three.Benelux.Reverse.
 example : MeanScaleReference.Reverse.witness := ErdosWoods.Three.Benelux.Reverse.witness
 
 example : MeanScaleReference.Reverse.central := ErdosWoods.Three.Benelux.Reverse.central
+
+example : MeanScaleReference.Tight.adjacent := ErdosWoods.Three.Benelux.Tight.adjacent
+
+example : MeanScaleReference.Tight.no_overlap := ErdosWoods.Three.Benelux.Tight.no_overlap
+
+example : MeanScaleReference.Tight.gap_ceiling := ErdosWoods.Three.Benelux.Tight.gap_ceiling
+
+example : MeanScaleReference.Tight.adjacent_ceiling := ErdosWoods.Three.Benelux.Tight.adjacent_ceiling
+
+example : MeanScaleReference.Tight.comparison := ErdosWoods.Three.Benelux.Tight.comparison
+
+example : MeanScaleReference.Tight.smaller_ceiling := ErdosWoods.Three.Benelux.Tight.smaller_ceiling
+
+example : MeanScaleReference.Tight.adjacent_smaller := ErdosWoods.Three.Benelux.Tight.adjacent_smaller
+
+example : MeanScaleReference.Tight.smooth := ErdosWoods.Three.Benelux.Tight.smooth
+
+example : MeanScaleReference.Reverse.no_cubes := ErdosWoods.Three.Benelux.Reverse.no_cubes
+
+example : MeanScaleReference.Reverse.three_gains := ErdosWoods.Three.Benelux.Reverse.three_gains

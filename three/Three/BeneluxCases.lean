@@ -1,4 +1,6 @@
 import Three.BeneluxInitial
+import Three.BeneluxTightSmooth
+import Three.BeneluxReverseTriple
 import Three.BeneluxTightIndividual
 import Three.BeneluxTightFive
 import Three.BeneluxTightPowers
