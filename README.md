@@ -211,6 +211,11 @@ $$
 2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge218.
 $$
 
+In addition, $s+1$ has at least three distinct prime factors, and
+$y\nmid x^5$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^5$.
+These [restrictions](three/README.md#when-all-three-entries-divide)
+leave the general case of three divisibilities open.
+
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and
 [upper](three/README.md#rebuild-and-verify) instructions. To check the

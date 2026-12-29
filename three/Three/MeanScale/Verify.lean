@@ -179,7 +179,10 @@ def main (args : List String) : IO Unit := do
        `Shared.endpoint_support, `Shared.square_score_gap, `Shared.dividing_gap,
        `Shared.gap_candidate, `Shared.score_failure,
        `Shared.endpoint_no_squares, `Shared.endpoint_residue_prime, `Shared.multiplier_classes,
-       `Shared.dividing_gap_101]
+       `Shared.dividing_gap_101,
+       `Dividing.center_seven, `Dividing.endpoint_five, `Shared.multiplier_three,
+       `Shared.common_power_small, `Shared.quotient_independent, `Shared.centre_residue,
+       `Shared.centre_square]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

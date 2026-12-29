@@ -484,3 +484,17 @@ example : MeanScaleReference.Shared.endpoint_residue_prime := ErdosWoods.Three.B
 example : MeanScaleReference.Shared.multiplier_classes := ErdosWoods.Three.Benelux.Shared.multiplier_classes
 
 example : MeanScaleReference.Shared.dividing_gap_101 := ErdosWoods.Three.Benelux.Shared.dividing_gap_101
+
+example : MeanScaleReference.Dividing.center_seven := ErdosWoods.Three.Benelux.Dividing.center_seven
+
+example : MeanScaleReference.Dividing.endpoint_five := ErdosWoods.Three.Benelux.Dividing.endpoint_five
+
+example : MeanScaleReference.Shared.multiplier_three := ErdosWoods.Three.Benelux.Shared.multiplier_three
+
+example : MeanScaleReference.Shared.common_power_small := ErdosWoods.Three.Benelux.Shared.common_power_small
+
+example : MeanScaleReference.Shared.quotient_independent := ErdosWoods.Three.Benelux.Shared.quotient_independent
+
+example : MeanScaleReference.Shared.centre_residue := ErdosWoods.Three.Benelux.Shared.centre_residue
+
+example : MeanScaleReference.Shared.centre_square := ErdosWoods.Three.Benelux.Shared.centre_square

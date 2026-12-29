@@ -1488,6 +1488,56 @@ def Shared.dividing_gap_101 : Prop :=
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
     ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
 
+def Dividing.center_seven : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ¬ y+1 ∣ (x+1)^7
+
+def Dividing.endpoint_five : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ¬ y ∣ x^5 ∧ ¬ y+2 ∣ (x+2)^5
+
+def Shared.multiplier_three : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    3 ≤ (s+1).primeFactors.card
+
+def Shared.common_power_small : Prop :=
+  ∀ {x y s p q k l : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y=x*p^k → y+2=(x+2)*q^l →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    s < 8*(x+1)^3 → k.gcd l ≤ 3
+
+def Shared.quotient_independent : Prop :=
+  ∀ {x y s U W : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y=x*U → y+2=(x+2)*W →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    ∀ {i j k a b c : ℕ}, U^i*W^j*(s+1)^k = U^a*W^b*(s+1)^c → i=a ∧ j=b ∧ k=c
+
+def Shared.centre_residue : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    ∃ p e T A : ℕ, p.Prime ∧ 0 < e ∧ x+1 = p^e*T ∧ ¬p ∣ T ∧
+      s = 2 + p^(2*e)*A ∧ A % (p^(4*e+1)) = (s*T^2) % (p^(4*e+1)) ∧
+      A % (p^(2*e)) = (2*T^2) % (p^(2*e)) ∧
+      (p ≠ 2 → ¬p ∣ A) ∧ (p = 2 → 3 ≤ e ∧ A%16 = 2)
+
+def Shared.centre_square : Prop :=
+  ∀ {x y s n : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    s = 2 + n^2 → ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p ∣ x+1 ∧ (p%8 = 1 ∨ p%8 = 7)
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧
