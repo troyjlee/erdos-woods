@@ -17,6 +17,9 @@ open Lean
 private def upperTargets : List Name :=
   [`radical, `inclusion, `counterexample, `centres, `natural, `finite]
 
+private def intervalTargets : List Name :=
+  [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube, `no_reverse_ten]
+
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
 private def closure (proof reference : Environment) (ns : Name) (targets : List Name) :
@@ -55,9 +58,8 @@ private def closure (proof reference : Environment) (ns : Name) (targets : List 
 The base imports neither the interval proof nor the reference statements. -/
 private def combine (all : Std.HashMap Name ConstantInfo) : IO Kernel.Environment := do
   let base ← importModules #[{module := `Three.MeanScale.Main}, {module := `Large}] {}
-  for n in [`ErdosWoods.Three.ordered_interval,
-            `ErdosWoods.Three.ordered_interval_iff,
-            `ErdosWoods.Three.fourth_reverse, `ErdosWoods.Three.no_fourth_cube] do
+  for t in intervalTargets do
+    let n := `ErdosWoods.Three ++ t
     if base.contains n then throw <| IO.userError s!"Interval target already in base {n}"
   let mut fresh : Std.HashMap Name ConstantInfo := {}
   for (n, c) in all do
@@ -128,9 +130,15 @@ def main (args : List String) : IO Unit := do
        `weighted_sum, `reciprocal_sum, `three_primes,
        `joint_power, `joint_height, `Fourths.height,
        `Fourths.reverse_cubes, `Fourths.reverse_ratios, `Fourths.reverse_exponents,
-       `Fourths.decreasing, `Reverse.cubes, `Reverse.squares, `restrictions]
+       `Fourths.decreasing, `Reverse.cubes, `Reverse.squares,
+       `Joint.powers, `Joint.sum, `Joint.exponents,
+       `Tight.square_cube_sharp, `Tight.square_fourth, `Tight.height,
+       `Tight.losses_four, `Tight.individual, `Tight.individual_four,
+       `Tight.reverse_28, `Tight.gap_41, `Tight.reverse_9,
+       `Tight.reverse_10, `Tight.gap_13, `Reverse.fourth,
+       `Reverse.witness, `Reverse.central, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
-  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube] true
-  | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube]
+  | ["interval"] => verify `Interval `ErdosWoods.Three intervalTargets true
+  | ["interval-full"] => verify `Interval `ErdosWoods.Three intervalTargets
   | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, catalogue, certificate, interval or interval-full"

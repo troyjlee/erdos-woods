@@ -1,6 +1,7 @@
 import Three.MeanScale.Main
 import Large
 import Three.BeneluxReverseRatios
+import Three.BeneluxTightPowers
 /-!
 # The interval left by the three-term estimates
 
@@ -70,6 +71,19 @@ theorem no_fourth_cube {x y : ℕ} (lt : x < y)
     (back 0 (by decide)) (back 1 (by decide)) (back 2 (by decide))
   exact (lt_trans high low).not_ge (Nat.pow_le_pow_right (by decide) (by decide))
 
+/-- A forward square, fourth power and fifth power at distinct
+positions preclude a common reverse tenth power. -/
+theorem no_reverse_ten {x y i j k : ℕ} (lt : x < y)
+    (inc : ∀ n < 3, (y+n).primeFactors ⊆ (x+n).primeFactors)
+    (hi : i < 3) (hj : j < 3) (hk : k < 3)
+    (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+    (sq : y+i ∣ (x+i)^2) (quart : y+j ∣ (x+j)^4) (fifth : y+k ∣ (x+k)^5) :
+    ¬ (x+i ∣ (y+i)^10 ∧ x+j ∣ (y+j)^10 ∧ x+k ∣ (y+k)^10) := by
+  obtain ⟨hx,high,_⟩ := ordered_interval lt inc
+  exact Benelux.Tight.reverse_10 hx lt (le_trans (by decide) high.le)
+    hi hj hk ij jk ik sq quart fifth
+
+#print axioms no_reverse_ten
 #print axioms fourth_reverse
 #print axioms no_fourth_cube
 

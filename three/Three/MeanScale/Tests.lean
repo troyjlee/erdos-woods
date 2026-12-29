@@ -110,3 +110,37 @@ example : MeanScaleReference.Fourths.decreasing := ErdosWoods.Three.Benelux.Four
 example : MeanScaleReference.Reverse.cubes := ErdosWoods.Three.Benelux.Reverse.cubes
 
 example : MeanScaleReference.Reverse.squares := ErdosWoods.Three.Benelux.Reverse.squares
+
+example : MeanScaleReference.Joint.powers := ErdosWoods.Three.Benelux.Joint.powers
+
+example : MeanScaleReference.Joint.sum := ErdosWoods.Three.Benelux.Joint.sum
+
+example : MeanScaleReference.Joint.exponents := ErdosWoods.Three.Benelux.Joint.exponents
+
+example : MeanScaleReference.Tight.square_cube_sharp := ErdosWoods.Three.Benelux.Tight.square_cube_sharp
+
+example : MeanScaleReference.Tight.square_fourth := ErdosWoods.Three.Benelux.Tight.square_fourth
+
+example : MeanScaleReference.Tight.height := ErdosWoods.Three.Benelux.Tight.height
+
+example : MeanScaleReference.Tight.losses_four := ErdosWoods.Three.Benelux.Tight.losses_four
+
+example : MeanScaleReference.Tight.individual := ErdosWoods.Three.Benelux.Tight.individual
+
+example : MeanScaleReference.Tight.individual_four := ErdosWoods.Three.Benelux.Tight.individual_four
+
+example : MeanScaleReference.Tight.reverse_28 := ErdosWoods.Three.Benelux.Tight.reverse_28
+
+example : MeanScaleReference.Tight.gap_41 := ErdosWoods.Three.Benelux.Tight.gap_41
+
+example : MeanScaleReference.Tight.reverse_9 := ErdosWoods.Three.Benelux.Tight.reverse_9
+
+example : MeanScaleReference.Tight.reverse_10 := ErdosWoods.Three.Benelux.Tight.reverse_10
+
+example : MeanScaleReference.Tight.gap_13 := ErdosWoods.Three.Benelux.Tight.gap_13
+
+example : MeanScaleReference.Reverse.fourth := ErdosWoods.Three.Benelux.Reverse.fourth
+
+example : MeanScaleReference.Reverse.witness := ErdosWoods.Three.Benelux.Reverse.witness
+
+example : MeanScaleReference.Reverse.central := ErdosWoods.Three.Benelux.Reverse.central

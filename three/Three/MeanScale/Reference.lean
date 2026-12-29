@@ -277,6 +277,12 @@ def no_fourth_cube : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
     (∀ i < 3, y+i ∣ (x+i)^4) → (∀ i < 3, x+i ∣ (y+i)^3) → False
 
+def no_reverse_ten : Prop :=
+  ∀ {x y i j k : ℕ}, x < y → (∀ n < 3, (y+n).primeFactors ⊆ (x+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    ¬ (x+i ∣ (y+i)^10 ∧ x+j ∣ (y+j)^10 ∧ x+k ∣ (y+k)^10)
+
 def joint_power : Prop :=
   ∀ {X Y e f : ℕ}, 0 < e → 0 < f → Y ∣ X^e → X ∣ Y^f →
     X^(e-1)*Y^(f-1) ∣ (X.gcd Y)^(e*f-1)
@@ -344,6 +350,123 @@ def Reverse.squares : Prop :=
     (x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 → ¬ y ∣ x^2) ∧
     (x ∣ y^2 → x+2 ∣ (y+2)^2 → ¬ y+1 ∣ (x+1)^2) ∧
     (x ∣ y^2 → x+1 ∣ (y+1)^2 → ¬ y+2 ∣ (x+2)^2)
+
+def Joint.powers : Prop :=
+  ∀ {X Y a b e f : ℕ}, b ≤ e → a ≤ f → Y^b ∣ X^e → X^a ∣ Y^f →
+    X^(a*(e-b))*Y^(b*(f-a)) ∣ (X.gcd Y)^(e*f-a*b)
+
+def Joint.sum : Prop :=
+  ∀ {y g f r A B C s t u L M : ℕ}, 0 < y → 0 < A → 0 < B → 0 < C → 0 < M →
+    y^s ≤ g^A → y^t ≤ f^B → y^u ≤ r^C → (g*f*r)^M < y^L →
+    (s:ℚ)/A + (t:ℚ)/B + (u:ℚ)/C < (L:ℚ)/M
+
+def Joint.exponents : Prop :=
+  ∀ {x y i j k u v e f h p q r L M : ℕ}, 0 < x → x < y → 0 < v → y^u ≤ x^v →
+    1 < e*p → 1 < f*q → 1 < h*r →
+    y+i ∣ (x+i)^e → y+j ∣ (x+j)^f → y+k ∣ (x+k)^h →
+    x+i ∣ (y+i)^p → x+j ∣ (y+j)^q → x+k ∣ (y+k)^r → 0 < M →
+    ((x+i).gcd (y+i)*(x+j).gcd (y+j)*(x+k).gcd (y+k))^M < y^L →
+    ((u*(e-1)+v*(p-1) : ℕ) : ℚ)/↑(v*(e*p-1)) +
+    ((u*(f-1)+v*(q-1) : ℕ) : ℚ)/↑(v*(f*q-1)) +
+    ((u*(h-1)+v*(r-1) : ℕ) : ℚ)/↑(v*(h*r-1)) < (L:ℚ)/M
+
+def Tight.square_cube_sharp : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → x < y → 2^87 ≤ y → i < 3 → j < 3 → i ≠ j →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y^4 ≤ 2^7*x^5
+
+def Tight.square_fourth : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → x < y → 2^29 ≤ y → i < 3 → j < 3 → i ≠ j →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y^2 ≤ 2^7*x^3
+
+def Tight.height : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    2^87 < y ∧ y^3 ≤ 2^12*x^4 ∧
+    (¬ x+i ∣ y+i) ∧ (¬ x+j ∣ y+j) ∧ (¬ x+k ∣ y+k)
+
+def Tight.losses_four : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    2^42 < y ∧ y^2 ≤ 2^7*x^3 ∧
+    (¬ x+i ∣ y+i) ∧ (¬ x+j ∣ y+j) ∧ (¬ x+k ∣ y+k) ∧
+    2^19*((x+i).gcd (y+i))^20 < y^11
+
+def Tight.individual : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (¬ x+i ∣ (y+i)^6) ∧ (¬ x+j ∣ (y+j)^13) ∧ (¬ x+k ∣ (y+k)^23)
+
+def Tight.individual_four : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    (¬ x+i ∣ (y+i)^2) ∧ (¬ x+j ∣ (y+j)^6) ∧ (¬ x+k ∣ (y+k)^7)
+
+def Tight.reverse_28 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^87 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (x+i ∣ (y+i)^28 ∧ x+j ∣ (y+j)^28 ∧ x+k ∣ (y+k)^28)
+
+def Tight.gap_41 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^87 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) →
+    2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)
+
+def Tight.reverse_9 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^42 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    ¬ (x+i ∣ (y+i)^9 ∧ x+j ∣ (y+j)^9 ∧ x+k ∣ (y+k)^9)
+
+def Tight.reverse_10 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^52 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    ¬ (x+i ∣ (y+i)^10 ∧ x+j ∣ (y+j)^10 ∧ x+k ∣ (y+k)^10)
+
+def Tight.gap_13 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^42 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^4 → y+k ∣ (x+k)^5 →
+    (x+i ∣ (y+i)^13 ∧ x+j ∣ (y+j)^13 ∧ x+k ∣ (y+k)^13) →
+    2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)
+
+def Reverse.fourth : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    ∀ {i j : ℕ}, i < 3 → j < 3 → i ≠ j → y+i ∣ (x+i)^3 →
+      ¬ y+j ∣ (x+j)^4
+
+def Reverse.witness : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    ∀ {i j : ℕ}, i < 3 → j < 3 → i ≠ j → y+i ∣ (x+i)^3 →
+      ∃ p ∈ (y+j).primeFactors, 4*(x+j).factorization p < (y+j).factorization p
+
+def Reverse.central : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    x ∣ y^2 → x+2 ∣ (y+2)^2 → ¬ y+1 ∣ (x+1)^3
 
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →

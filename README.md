@@ -80,6 +80,13 @@ $$
 
 For example, this excludes reverse exponents $(2,3,7)$ in every order.
 
+The [mixed forward powers](three/README.md#mixed-forward-powers)
+give further restrictions. If the forward exponents are $(2,3,7)$
+in any order, a matching triple must have $y>2^{87}$. Its corresponding
+reverse exponents must be at least $(7,14,24)$, with at least one
+reaching 29. If $y$ is odd, one must reach 42. For forward $(2,4,5)$,
+the corresponding bounds are $(3,7,8)$, 11 and 14.
+
 A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-two-consecutive-positions)
 would settle the three-term equality problem. Lean proves that bound through
 one billion, above an explicit threshold and for every multiplicatively
@@ -106,10 +113,10 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the four theorems and prints their axioms.
+The first Lean command checks the five theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`
-and `no_fourth_cube` against their
+`no_fourth_cube` and `no_reverse_ten` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

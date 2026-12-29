@@ -1,4 +1,9 @@
 import Three.BeneluxInitial
+import Three.BeneluxTightIndividual
+import Three.BeneluxTightFive
+import Three.BeneluxTightPowers
+import Three.BeneluxReverseWindow
+import Three.BeneluxReverseCentral
 import Three.BeneluxJoint
 import Three.BeneluxReverse
 import Three.BeneluxReversePrimes

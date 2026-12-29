@@ -1,6 +1,5 @@
 import Three.BeneluxReverseSum
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Tactic.FieldSimp
+import Three.BeneluxJointSum
 
 /-!
 # A rational obstruction for the reverse divisibilities
@@ -23,15 +22,6 @@ private theorem scaled {X Y s p A B : ℕ} (hs : s ≤ p) (eq : 4*p-s=A) (h : X^
     rw [←pow_mul,←pow_mul, show s*(4*B)=4*(s*B) by ring,
       show p*(4*B) = A*B+s*B by rw [←add_mul,show A+s=4*p by omega];ring] at u
     exact u
-
-private theorem rational {A B C s t u L M : ℕ} (a : 0 < A) (b : 0 < B) (c : 0 < C)
-    (m : 0 < M)
-    (h : M*(s*(B*C)+t*(A*C)+u*(A*B)) < L*(A*B*C)) :
-    (s:ℚ)/A + (t:ℚ)/B + (u:ℚ)/C < (L:ℚ)/M := by
-  have q : (M:ℚ)*(s*(B*C : ℚ)+t*(A*C : ℚ)+u*(A*B : ℚ)) < L*(A*B*C : ℚ) := by
-    exact_mod_cast h
-  field_simp
-  nlinarith only [q]
 
 theorem reverse_ratios {x y s t u p q r : ℕ} (hx : 0 < x) (lt : x < y) (high : 2^56 < y)
     (a : y ∣ x^4) (b : y+1 ∣ (x+1)^4) (c : y+2 ∣ (x+2)^4)
@@ -57,9 +47,9 @@ theorem reverse_ratios {x y s t u p q r : ℕ} (hx : 0 < x) (lt : x < y) (high :
   have cc : (C:ℚ) = 4*r-u := by unfold C; rw [Nat.cast_sub (by omega)];push_cast;rfl
   rw [←ac,←bc,←cc]
   split
-  · exact rational pa pb pc (by decide) h.1
+  · exact Joint.fractions pa pb pc (by decide) h.1
   · rename_i odd
-    exact rational pa pb pc (by decide) (h.2 odd)
+    exact Joint.fractions pa pb pc (by decide) (h.2 odd)
 
 theorem reverse_exponents {x y p q r : ℕ} (hx : 0 < x) (lt : x < y) (high : 2^56 < y)
     (a : y ∣ x^4) (b : y+1 ∣ (x+1)^4) (c : y+2 ∣ (x+2)^4)
