@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 850000
 namespace ErdosWoods.Three.Benelux.Shared
 
-private theorem powered_factor {s U A b n : ℕ} (up : 1 < U) (bp : 0 < b)
+theorem powered_factor {s U A b n : ℕ} (up : 1 < U) (bp : 0 < b)
     (eq : U^b=A^n) (le : A ≤ U) (per : U ≡ 1 [MOD s]) :
     1 < A ∧ A ∣ U ∧ ∃ p k : ℕ, 0 < k ∧ U=p^k ∧ A^k ≡ 1 [MOD s] := by
   have big : 1 < A^n := eq ▸ one_lt_pow₀ up bp.ne'
@@ -41,7 +41,7 @@ private theorem powered_factor {s U A b n : ℕ} (up : 1 < U) (bp : 0 < b)
   rw [h]
   exact t
 
-private theorem period_even {s m U : ℕ} (h : 2*U=2+m*(m+1)*s) :
+theorem period_even {s m U : ℕ} (h : 2*U=2+m*(m+1)*s) :
     U ≡ 1 [MOD s] := by
   have even : 2 ∣ m*(m+1) := by
     rcases (show 2 ∣ m ∨ 2 ∣ m+1 by omega) with a|a

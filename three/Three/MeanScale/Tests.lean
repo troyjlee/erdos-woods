@@ -498,3 +498,13 @@ example : MeanScaleReference.Shared.quotient_independent := ErdosWoods.Three.Ben
 example : MeanScaleReference.Shared.centre_residue := ErdosWoods.Three.Benelux.Shared.centre_residue
 
 example : MeanScaleReference.Shared.centre_square := ErdosWoods.Three.Benelux.Shared.centre_square
+
+example : MeanScaleReference.Dividing.endpoint_six := ErdosWoods.Three.Benelux.Dividing.endpoint_six
+
+example : MeanScaleReference.Shared.quotient_four_independent := ErdosWoods.Three.Benelux.Shared.quotient_four_independent
+
+example : MeanScaleReference.Shared.centre_rigid := ErdosWoods.Three.Benelux.Shared.centre_rigid
+
+example : MeanScaleReference.Shared.centre_not_power := ErdosWoods.Three.Benelux.Shared.centre_not_power
+
+example : MeanScaleReference.Shared.dividing_gap_531 := ErdosWoods.Three.Benelux.Shared.dividing_gap_531

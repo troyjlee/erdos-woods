@@ -13,14 +13,14 @@ set_option autoImplicit false
 set_option maxHeartbeats 650000
 namespace ErdosWoods.Three.Benelux.Shared
 
-private theorem component_dvd {A U s x t : ℕ} (ds : A ∣ s+1) (du : A ∣ U)
+theorem component_dvd {A U s x t : ℕ} (ds : A ∣ s+1) (du : A ∣ U)
     (id : 2*U = 2*(s+1)+x*t*s) : A ∣ x*t := by
   have cs : A.Coprime s := Nat.Coprime.coprime_dvd_left ds (by simp)
   have h := dvd_mul_of_dvd_right du 2
   rw [id,←Nat.dvd_add_iff_right (dvd_mul_of_dvd_right ds 2)] at h
   exact cs.dvd_of_dvd_mul_right h
 
-private theorem component_short {A y x t : ℕ} (yp : 0 < y) (xp : 0 < x)
+theorem component_short {A y x t : ℕ} (yp : 0 < y) (xp : 0 < x)
     (same : y.primeFactors ⊆ x.primeFactors) (dy : A ∣ y)
     (d : A ∣ x*t) (nt : ¬3 ∣ A) (dist : t=x+3 ∨ x=t+3) : A ≤ x := by
   have cop : A.Coprime t := by

@@ -84,19 +84,19 @@ private theorem last {x a s : ℕ} (hx : 2 ≤ x) (ha : 2 ≤ a) (large : 218 �
   have h := Nat.mul_le_mul_left a large
   nlinarith [show x ≤ 320 by omega]
 
-private theorem not_equal {x y i : ℕ} (hx : 1 < x) (lt : x < y)
+theorem endpoint_ne_power {x y i n : ℕ} (large : 2 < n) (hx : 1 < x) (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) (hi : i=0 ∨ i=2) :
-    (x+i)^5 ≠ y+i := by
+    (x+i)^n ≠ y+i := by
   intro eq
   rcases hi with rfl|rfl
-  · have sq := (dependent_classification (i:=0) (m:=5) (n:=1) (by omega : 0<x) lt
+  · have sq := (dependent_classification (i:=0) (m:=n) (n:=1) (by omega : 0<x) lt
       (same 0 (by decide)).symm.subset (same 1 (by decide)).symm.subset
-      (by decide) (by decide) (by rw [pow_one,eq])).1
+      (by decide) (by omega) (by rw [pow_one,eq])).1
     exact centre_ne (m:=2) (n:=1) (by omega) lt same (by decide) (by rw [pow_one,sq])
-  have sq := (dependent_classification (i:=1) (m:=5) (n:=1) (by omega : 0<x+1)
+  have sq := (dependent_classification (i:=1) (m:=n) (n:=1) (by omega : 0<x+1)
     (Nat.succ_lt_succ lt) (same 1 (by decide)).symm.subset (same 2 (by decide)).symm.subset
-    (by decide) (by decide) (by rw [pow_one];exact eq)).1
-  have b := Nat.pow_lt_pow_right (show 1 < x+2 by omega) (by decide : 2 < 5)
+    (by decide) (by omega) (by rw [pow_one];exact eq)).1
+  have b := Nat.pow_lt_pow_right (show 1 < x+2 by omega) large
   change y+2 = (x+2)^2 at sq
   omega
 
@@ -109,13 +109,13 @@ theorem endpoint_five {x y : ℕ} (hx : 1 < x) (lt : x < y)
   constructor
   · rintro ⟨a,e⟩
     have ap : 0 < a := Nat.pos_of_mul_pos_left (e ▸ (Nat.pow_pos (by omega : 0 < x)))
-    have ha : a ≠ 1 := fun h => not_equal hx lt same (.inl rfl) (by simpa [h] using e)
+    have ha : a ≠ 1 := fun h => endpoint_ne_power (by decide : 2 < 5) hx lt same (.inl rfl) (by simpa [h] using e)
     apply first hx (show 2 ≤ a by omega) lo
     apply Nat.eq_of_mul_eq_mul_left (by omega : 0 < x)
     linarith only [e,congrArg (fun t : ℕ => t*a) det]
   rintro ⟨a,e⟩
   have ap : 0 < a := Nat.pos_of_mul_pos_left (e ▸ (Nat.pow_pos (by omega : 0 < x+2)))
-  have ha : a ≠ 1 := fun h => not_equal hx lt same (.inr rfl) (by simpa [h] using e)
+  have ha : a ≠ 1 := fun h => endpoint_ne_power (by decide : 2 < 5) hx lt same (.inr rfl) (by simpa [h] using e)
   apply last hx (show 2 ≤ a by omega) lo
   apply Nat.eq_of_mul_eq_mul_left (by omega : 0 < x+2)
   linarith only [e,congrArg (fun t : ℕ => t*a) det]

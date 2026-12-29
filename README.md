@@ -203,16 +203,16 @@ The [filtered reduction](three/README.md#further-restrictions-on-the-gcd-compari
 restricts the test to $D=(b-a)/(gh)\ge4$ and $\min(g,h)^4<32D^4$, with further
 conditions when a column divides. The comparisons remain open in general.
 
-A [lower bound on the gap](three/README.md#why-the-multiplier-is-at-least-218)
+A [lower bound on the gap](three/README.md#when-all-three-entries-divide)
 concerns matching triples with $1<x<y$ and $x+i\mid y+i$ for $0\le i<3$.
 In that case Lean proves
 
 $$
-2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge218.
+2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge531.
 $$
 
 In addition, $s+1$ has at least three distinct prime factors, and
-$y\nmid x^5$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^5$.
+$y\nmid x^6$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^6$.
 These [restrictions](three/README.md#when-all-three-entries-divide)
 leave the general case of three divisibilities open.
 

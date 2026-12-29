@@ -66,14 +66,13 @@ private theorem power_step (b n : ℕ) :
       _ ≤ _ := by rw [pow_succ (b+1) (n+1)]; exact Nat.mul_le_mul_right _ ih
 
 /-- A fifth or higher common power forces a multiplier of at least cubic size. -/
-theorem power_spacing {a b d s X : ℕ} (hd : 5 ≤ d) (hx : 0 < X) (hs : 0 < s)
-    (hb : 0 < b) (diff : a^d = b^d + X*s) (lo : X^2*s ≤ 4*b^d) :
+theorem power_spacing_le {a b d s X : ℕ} (hd : 5 ≤ d) (hx : 0 < X) (hs : 0 < s)
+    (hb : 0 < b) (ord : b^d < a^d) (diff : a^d ≤ b^d + X*s) (lo : X^2*s ≤ 4*b^d) :
     3125*X^3 ≤ 256*s := by
   have lt : b < a := by
     by_contra! ge
     have h := Nat.pow_le_pow_left ge d
-    have := Nat.mul_pos hx hs
-    omega
+    exact ord.not_ge h
   have aux := (power_step b (d-1)).trans (Nat.pow_le_pow_left lt _)
   rw [Nat.sub_add_cancel (by omega : 1 ≤ d)] at aux
   have step : 5*b^(d-1) ≤ X*s := (Nat.mul_le_mul_right _ hd).trans (by omega)
@@ -89,5 +88,11 @@ theorem power_spacing {a b d s X : ℕ} (hd : 5 ≤ d) (hx : 0 < X) (hs : 0 < s)
     _ = 256 * (5*b^(d-1))^5 := by ring
     _ ≤ 256 * (X*s)^5 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left step 5)
     _ = _ := by ring
+
+theorem power_spacing {a b d s X : ℕ} (hd : 5 ≤ d) (hx : 0 < X) (hs : 0 < s)
+    (hb : 0 < b) (diff : a^d = b^d + X*s) (lo : X^2*s ≤ 4*b^d) :
+    3125*X^3 ≤ 256*s := by
+  have h := Nat.mul_pos hx hs
+  exact power_spacing_le hd hx hs hb (by omega : b^d < a^d) diff.le lo
 
 end ErdosWoods.Three.Benelux.Shared

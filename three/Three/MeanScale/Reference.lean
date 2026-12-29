@@ -1538,6 +1538,37 @@ def Shared.centre_square : Prop :=
     2*(y-x) = x*(x+1)*(x+2)*s →
     s = 2 + n^2 → ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p ∣ x+1 ∧ (p%8 = 1 ∨ p%8 = 7)
 
+def Dividing.endpoint_six : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ¬ y ∣ x^6 ∧ ¬ y+2 ∣ (x+2)^6
+
+def Shared.quotient_four_independent : Prop :=
+  ∀ {x y s U V W : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    ∀ {i j k l a b c d : ℕ}, U^i*V^j*W^k*(s+1)^l = U^a*V^b*W^c*(s+1)^d →
+      i=a ∧ j=b ∧ k=c ∧ l=d
+
+def Shared.centre_rigid : Prop :=
+  ∀ {X V m : ℕ}, 0 < m → 0 < X → V+m^2 = (m^2+1)*X^2 →
+    (∀ p : ℕ, p.Prime → p ∣ V → p ∣ X) → m ∣ X → (∃ u : ℕ, V=u^2) → V = X^4
+
+def Shared.centre_not_power : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    ∀ {p : ℕ}, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)
+
+def Shared.dividing_gap_531 : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 531 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

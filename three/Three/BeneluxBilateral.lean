@@ -11,9 +11,11 @@ import Three.BeneluxOrdersLower
 import Three.BeneluxOrdersSpacing
 import Three.BeneluxOverlapCommon
 import Three.BeneluxOverlapFive
-import Three.BeneluxEndpointFive
+import Three.BeneluxEndpointSix
 import Three.BeneluxQuotThree
-import Three.BeneluxQuotFree
+import Three.BeneluxQuotRank
+import Three.BeneluxQuotBound
+import Three.BeneluxRecipPower
 import Three.BeneluxRecipSplit
 import Three.BeneluxScoreFilter
 
