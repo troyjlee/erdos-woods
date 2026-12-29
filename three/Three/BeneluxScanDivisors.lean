@@ -117,5 +117,38 @@ theorem mem_divisors {A D cap : ℕ} (low : 2 ≤ A) (high : A ≤ 3530)
   rw [←h] at div
   simpa only [one_mul] using in_list ok (a:=1) (cap:=cap) pd div (by simpa using cost)
 
+private theorem branch_eq {α : Type} {p cap : ℕ} {f : ℕ → Option α}
+    {run : ℕ → List α → List α} {ds : ℕ → List ℕ}
+    (same : ∀ a acc, run a acc = (ds a).filterMap f ++ acc)
+    (n a : ℕ) (acc : List α) :
+    branch run p cap n a acc = (Tight.branch ds p cap n a).filterMap f ++ acc := by
+  induction n generalizing a with
+  | zero => simp [branch,Tight.branch]
+  | succ n ih =>
+    rw [branch,Tight.branch]
+    cases h : Nat.ble a cap with
+    | false => simp
+    | true => simp [same,ih,List.filterMap_append]
+
+private theorem walk_eq {α : Type} (cap : ℕ) (f : ℕ → Option α)
+    (ps : List (ℕ × ℕ)) (a : ℕ) (acc : List α) :
+    walk cap f ps a acc = (Tight.enumerateAt 41 cap ps a).filterMap f ++ acc := by
+  induction ps generalizing a acc with
+  | nil =>
+    rw [walk,Tight.enumerateAt]
+    cases h : f a <;> simp [h]
+  | cons p ps ih =>
+    obtain ⟨p,k⟩ := p
+    rw [walk,Tight.enumerateAt]
+    exact branch_eq ih _ _ _
+
+/-- The fused traversal gives the same order and multiplicities as the
+filtered divisor list. -/
+theorem emits_eq {α : Type} (a cap : ℕ) (f : ℕ → Option α) :
+    emits a cap f = (divisors a cap).filterMap f := by
+  unfold emits divisors
+  cases h : Nat.ble 1 cap <;> simp [walk_eq]
+
 #print axioms mem_divisors
+#print axioms emits_eq
 end ErdosWoods.Three.Benelux.Search43.Trial

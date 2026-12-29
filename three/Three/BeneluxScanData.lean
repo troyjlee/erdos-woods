@@ -36,6 +36,20 @@ def collect : ℕ → ℕ → List (ℕ × ℕ) → List (ℕ × ℕ)
 def divisors (a cap : ℕ) : List ℕ :=
   if Nat.ble 1 cap then Tight.enumerateAt 41 cap (collect 11 a []) 1 else []
 
+/-- Append generated rows in one traversal, avoiding intermediate lists. -/
+def branch {α : Type} (f : ℕ → List α → List α) (p cap : ℕ) : ℕ → ℕ → List α → List α
+  | 0, _, acc => acc
+  | n+1, a, acc => bif Nat.ble a cap then f a (branch f p cap n (a*p) acc) else acc
+
+def walk {α : Type} (cap : ℕ) (f : ℕ → Option α) : List (ℕ × ℕ) → ℕ → List α → List α
+  | [], a, acc => match f a with
+    | some x => x::acc
+    | none => acc
+  | (p,k)::ps, a, acc => branch (walk cap f ps) p cap (41*k+1) a acc
+
+def emits {α : Type} (a cap : ℕ) (f : ℕ → Option α) : List α :=
+  bif Nat.ble 1 cap then walk cap f (collect 11 a []) 1 [] else []
+
 end Trial
 
 def squareCap (a i : ℕ) : ℕ :=
@@ -64,10 +78,12 @@ def admitCube (c j e : ℕ) : Bool :=
 
 def squares (a : ℕ) : List (ℕ × ℕ) :=
   [1,2,3,4].flatMap fun i =>
-    ((Trial.divisors a (squareCap a i)).filter (admitSquare a i)).map (square a i)
+    Trial.emits a (squareCap a i) fun d =>
+      bif admitSquare a i d then some (square a i d) else none
 
 def cubes (c : ℕ) : List ℕ :=
   [1,2,3,4,5,6,7,8,9].flatMap fun j =>
-    ((Trial.divisors c (cubeCap c j)).filter (admitCube c j)).map (cube c j)
+    Trial.emits c (cubeCap c j) fun e =>
+      bif admitCube c j e then some (cube c j e) else none
 
 end ErdosWoods.Three.Benelux.Search43

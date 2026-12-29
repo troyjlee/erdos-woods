@@ -87,24 +87,22 @@ The [mixed forward powers](three/README.md#mixed-forward-powers)
 give further restrictions. If the forward exponents are $(2,3,7)$
 in any order, a matching triple must have $y>2^{87}$. Its corresponding
 reverse exponents must be at least $(7,14,24)$, with at least one
-reaching **43**. In fact, [Lean proves](three/Three/BeneluxNextExclusion.lean)
+reaching **44**. In fact, [Lean proves](three/Three/BeneluxScanExclusion.lean)
 that some prime $p$ and position $s$ satisfy
 
 $$
-v_p(x+s)>42v_p(y+s)>0,\qquad p^{43}\mid x+s.
+v_p(x+s)>43v_p(y+s)>0,\qquad p^{44}\mid x+s.
 $$
 
-The [finite proof](three/README.md#excluding-the-common-reverse-exponent-42)
-checks pairs of possible square and cube quotients in Lean's kernel.
-The maximum reverse exponent must reach **45** unless $y$ is even and
-$\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. If the maximum is 43 or 44,
-[both starts](three/README.md#when-a-reverse-exponent-must-reach-45)
-must be $0$ or $6$ modulo 8. The larger start satisfies $y<2^{1027}$
-for 43 and $y<2^{2324}$ for 44.
+The [finite proof](three/README.md#excluding-the-common-reverse-exponent-43)
+checks 37 intervals of possible cube bases in Lean's kernel. It covers
+all six placements of the forward exponents. The two [Python searches](three/reverse-search/README.md)
+can reproduce the calculation independently.
 
-For 43, Lean has verified the reduction to a [finite search](three/reverse-search/README.md).
-Two Python searches found no survivors. The final enumeration for 43
-still needs a Lean proof.
+The maximum reverse exponent must reach **45** unless $y$ is even and
+$\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. If the maximum is 44, then
+$y<2^{2324}$ and [both starts](three/README.md#when-a-reverse-exponent-must-reach-45)
+must be $0$ or $6$ modulo 8.
 
 For forward $(2,4,5)$ the individual bounds are $(3,7,8)$ and the maximum
 is at least 11, rising to 14 for odd $y$.

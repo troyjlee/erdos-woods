@@ -224,9 +224,8 @@ theorem joint_trade {x y i j k R S : ℕ} (hx : 0 < x) (lt : x < y)
   exact both hx (Tight.product hx lt hi hj hk ij jk ik) hR hS
     (joint_power (by decide) (by decide) seven reverse)
 
-/-- Any matching pair with reverse powers 43 yields a pair of rows
-satisfying precisely the arithmetic filters used in the scan. -/
-theorem boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+/-- Both residual identities and their joint cost are available for comparing the rows. -/
+theorem joint_boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
     (same : ∀ n < 3, (x+n).primeFactors = (y+n).primeFactors)
     (hi : i < 3) (hj : j < 3) (hk : k < 3)
     (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
@@ -240,6 +239,8 @@ theorem boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
       2^47 ≤ K ∧ K < 2^654 ∧ 2^114 ≤ L ∧ L < 2^1495 ∧
       (K*(D*I^42)^8 < 2^710 ∨ (K < 2^193 ∧ D*I^42 < 2^91)) ∧
       (L*(E^2*J^42)^12 < 2^1603 ∨ (L < 2^414 ∧ E^2*J^42 < 2^137)) ∧
+      x^154680*((D*I^42)^38400*(E^2*J^42)^25500) < 2^3264000*y^123240 ∧
+      (A*I)^85 = K*(D*I^42)^2 ∧ (C^2*J)^128 = L^2*(E^2*J^42)^3 ∧
       (d=1 ∨ d=2) ∧ A.Coprime C ∧ d*L % A = d^3 % A ∧
       (d*K % C = d^2 % C ∨ (d*K+d^2) % C = 0) ∧
       K^2 ≤ 4*L ∧ (L/K+7) % (A*(A^42/D)) ≤ 14 := by
@@ -299,12 +300,36 @@ theorem boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
   have dr : A^42/D = r := by rw [u.split,Nat.mul_div_cancel _ u.pd]
   have et : C^42/E = t := by rw [v.split,Nat.mul_div_cancel _ v.pd]
   refine ⟨A,C,D,E,I,J,d,K,L,u.wide,aa,v.wide,cc,u.pi,v.pi,u.div,v.div,
-    ?_,?_,sk,cl,kl,ku,lb,lu,ks,ls,dd,cop,moda,modc,close,?_⟩
+    ?_,?_,sk,cl,kl,ku,lb,lu,ks,ls,both,by simpa only [pow_one] using idK,idL,
+    dd,cop,moda,modc,close,?_⟩
   · rw [dr]
   · rw [et]
   · have e := Nat.sub_add_cancel upper
     rw [dr,←e,Nat.add_mod,Nat.mod_eq_zero_of_dvd u.hit,Nat.add_zero,Nat.mod_mod]
     exact (Nat.mod_le _ _).trans (by omega)
+
+/-- Any matching pair with reverse powers 43 yields a pair of rows
+satisfying precisely the arithmetic filters used in the scan. -/
+theorem boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+    (same : ∀ n < 3, (x+n).primeFactors = (y+n).primeFactors)
+    (hi : i < 3) (hj : j < 3) (hk : k < 3)
+    (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+    (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) (seven : y+k ∣ (x+k)^7)
+    (back : x+i ∣ (y+i)^43 ∧ x+j ∣ (y+j)^43 ∧ x+k ∣ (y+k)^43) :
+    ∃ A C D E I J d K L : ℕ,
+      2 ≤ A ∧ A ≤ 232 ∧ 2 ≤ C ∧ C ≤ 3530 ∧ 0 < I ∧ 0 < J ∧
+      D ∣ A^41 ∧ E ∣ C^41 ∧
+      K = A*(A^42/D)^2*I ∧ L = C^2*(C^42/E)^3*J ∧
+      (x+i)^2 = (y+i)*K ∧ (x+j)^3 = (y+j)*L ∧
+      2^47 ≤ K ∧ K < 2^654 ∧ 2^114 ≤ L ∧ L < 2^1495 ∧
+      (K*(D*I^42)^8 < 2^710 ∨ (K < 2^193 ∧ D*I^42 < 2^91)) ∧
+      (L*(E^2*J^42)^12 < 2^1603 ∨ (L < 2^414 ∧ E^2*J^42 < 2^137)) ∧
+      (d=1 ∨ d=2) ∧ A.Coprime C ∧ d*L % A = d^3 % A ∧
+      (d*K % C = d^2 % C ∨ (d*K+d^2) % C = 0) ∧
+      K^2 ≤ 4*L ∧ (L/K+7) % (A*(A^42/D)) ≤ 14 := by
+  obtain ⟨A,C,D,E,I,J,d,K,L,a,aa,c,cc,pi,pj,dv,ev,k,l,sk,cl,kl,ku,ll,lu,ks,ls,_,_,_,rest⟩ :=
+    joint_boxes hx lt same hi hj hk ij jk ik sq cube seven back
+  exact ⟨A,C,D,E,I,J,d,K,L,a,aa,c,cc,pi,pj,dv,ev,k,l,sk,cl,kl,ku,ll,lu,ks,ls,rest⟩
 
 #print axioms boxes
 end ErdosWoods.Three.Benelux.Search43

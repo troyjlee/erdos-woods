@@ -1,3 +1,4 @@
+import Three.BeneluxScanExclusion
 import Three.BeneluxCases
 import Three.Blocks.Catalogue
 import Three.MeanScale.Reference
@@ -210,3 +211,7 @@ example : MeanScaleReference.Next.boxes := ErdosWoods.Three.Benelux.Next.boxes
 example : MeanScaleReference.Next.reverse_42 := ErdosWoods.Three.Benelux.Next.reverse_42
 
 example : MeanScaleReference.Next.large_drop := ErdosWoods.Three.Benelux.Next.large_drop
+
+example : MeanScaleReference.Search43.reverse_43 := ErdosWoods.Three.Benelux.Search43.reverse_43
+
+example : MeanScaleReference.Search43.large_drop := ErdosWoods.Three.Benelux.Search43.large_drop

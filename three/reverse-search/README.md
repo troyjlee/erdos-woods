@@ -1,21 +1,22 @@
-# Experimental test of reverse exponent 43
+# Checking reverse exponent 43
 
-For matching triples with forward exponents $(2,3,7)$, [Lean excludes the common reverse exponent 42](../Three/BeneluxNextExclusion.lean). The next exponent is 43.
+For matching triples with forward powers $(2,3,7)$ in any order, [Lean excludes the common reverse exponent 43](../Three/BeneluxScanExclusion.lean). In particular, at some position $s$ a prime $p$ has $v_p(x+s)>43v_p(y+s)>0$.
 
-**Lean verifies the reduction for 43.** The theorem `Search43.boxes` in [BeneluxScanBounds.lean](../Three/BeneluxScanBounds.lean) proves that any counterexample with those divisibilities yields a pair of rows satisfying the conditions below. [Lean also proves](../Three/BeneluxScanRows.lean) that every such square and cube quotient occurs in the generated lists. **The check of pairs for 43 is in Python.** Both implementations found zero survivors. The step from the finite conditions to a contradiction still needs a Lean proof.
+The theorem `Search43.boxes` in [BeneluxScanBounds.lean](../Three/BeneluxScanBounds.lean) supplies the necessary conditions used by both Python searches. Lean verifies the [row generation](../Three/BeneluxScanRows.lean), [interval filters](../Three/BeneluxScanSound.lean) and [all 37 interval checks](../Three/BeneluxScanChecked.lean) independently. The Python counts below describe the larger search before applying the interval filters.
 
 ## Reproduce the calculation
 
 From the `three/` directory, with the repository's Lean toolchain, Mathlib dependencies and Python 3.9 or newer available, run
 
 ```sh
-lake build Three.BeneluxScanBounds Three.BeneluxScanRows Three.BeneluxScanSizes
+lake build Three.BeneluxScanExclusion Three.MeanScale.Reference
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean reverse-search/Bounds.lean
 python3 -I reverse-search/scan.py
 python3 -I reverse-search/test.py
 ```
 
-The Lean file is a separate check outside the 95 arithmetic replay targets. Both Python commands use only the standard library.
+The `benelux-43` command replays the proof of the exclusion and the prime valuation statement from an empty kernel. `Bounds.lean` lists the axioms for those theorems and the reduction. Both Python commands use only the standard library.
 
 | Stage | Count |
 | --- | ---: |

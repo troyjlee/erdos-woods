@@ -729,6 +729,22 @@ def Next.large_drop : Prop :=
       0 < (y+s).factorization p ∧ 42*(y+s).factorization p < (x+s).factorization p ∧
       p^43 ∣ x+s
 
+def Search43.reverse_43 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (x+i ∣ (y+i)^43 ∧ x+j ∣ (y+j)^43 ∧ x+k ∣ (y+k)^43)
+
+def Search43.large_drop : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ∃ s < 3, ∃ p ∈ (x+s).primeFactors,
+      0 < (y+s).factorization p ∧ 43*(y+s).factorization p < (x+s).factorization p ∧
+      p^44 ∣ x+s
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →

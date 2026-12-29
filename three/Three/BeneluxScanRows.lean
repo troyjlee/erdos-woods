@@ -26,10 +26,12 @@ theorem mem_square {A D I K : ℕ} (a : 2 ≤ A) (aa : A ≤ 232)
     simp only [List.mem_cons,List.not_mem_nil,or_false]
     omega
   have h : square A I D = (A*(A^42/D),K) := by rw [k];rfl
-  refine List.mem_flatMap.mpr ⟨I,ir,List.mem_map.mpr ⟨D,List.mem_filter.mpr
-    ⟨Trial.mem_divisors a (by omega) div bound,?_⟩,h⟩⟩
-  simp only [admitSquare,h,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq]
-  omega
+  have pass : admitSquare A I D = true := by
+    simp only [admitSquare,h,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq]
+    omega
+  refine List.mem_flatMap.mpr ⟨I,ir,?_⟩
+  rw [Trial.emits_eq]
+  exact List.mem_filterMap.mpr ⟨D,Trial.mem_divisors a (by omega) div bound,by simp [pass,h]⟩
 
 theorem mem_cube {C E J L : ℕ} (c : 2 ≤ C) (cc : C ≤ 3530)
     (pj : 0 < J) (div : E ∣ C^41) (l : L = C^2*(C^42/E)^3*J)
@@ -44,10 +46,12 @@ theorem mem_cube {C E J L : ℕ} (c : 2 ≤ C) (cc : C ≤ 3530)
     simp only [List.mem_cons,List.not_mem_nil,or_false]
     omega
   have h : cube C J E = L := l.symm
-  refine List.mem_flatMap.mpr ⟨J,jr,List.mem_map.mpr ⟨E,List.mem_filter.mpr
-    ⟨Trial.mem_divisors c cc div bound,?_⟩,h⟩⟩
-  simp only [admitCube,h,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq]
-  omega
+  have pass : admitCube C J E = true := by
+    simp only [admitCube,h,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq]
+    omega
+  refine List.mem_flatMap.mpr ⟨J,jr,?_⟩
+  rw [Trial.emits_eq]
+  exact List.mem_filterMap.mpr ⟨E,Trial.mem_divisors c cc div bound,by simp [pass,h]⟩
 
 #print axioms mem_square
 #print axioms mem_cube

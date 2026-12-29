@@ -56,7 +56,7 @@ theorem window {C K L S : ℕ} (hc : 2 ≤ C) (id : C^256 ≤ L^2*S^3)
         (Nat.pow_le_pow_right (by omega) (by decide))
       _ = _ := by rw [pow_mul C,←mul_pow]
 
-private theorem shifted {x y i K e : ℕ} (big : 2048 ≤ x) (lt : x < y) (hi : i < 3)
+theorem shifted {x y i K e : ℕ} (big : 2048 ≤ x) (lt : x < y) (hi : i < 3)
     (pe : e ≤ 3) (eq : (x+i)^e = (y+i)*K) :
     63*(y*K) ≤ 64*x^e ∧ 63*x^e ≤ 64*(y*K) := by
   constructor
