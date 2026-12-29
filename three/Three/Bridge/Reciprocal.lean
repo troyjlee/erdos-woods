@@ -83,7 +83,7 @@ theorem reciprocal [IsAlgClosed K] (k : Row) (hp : G₀ < p)
   · intro j i hi
     rw [← red_lift K _ (reps_graph (weight k) (b j))]
     exact (hb j).eval_values _ h2 hs i hi
-  · exact fun j => propagate _ (graph_slices k) hp hl deg ord _ (within hp' (hv j))
+  · exact fun j => propagate k hp hl deg ord _ (within hp' (hv j))
   intro i hi
   rw [← red_lift K _ hf]
   exact (Fixed.refl _ _).eval_values _ h2 hs i hi

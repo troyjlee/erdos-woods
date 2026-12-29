@@ -163,4 +163,12 @@ theorem line_constant (k : Row) (hi : 5 ≤ i.val) (a : Axis) (ha : 1 < depth a)
   rw [(numeric k i a).2 hi ha] at h
   exact ⟨_,totalDegree_eq_zero_iff_eq_C.mp (Nat.eq_zero_of_le_zero h)⟩
 
+/-- T and V are the only coordinates that could need degree above 9
+on the first base line. W itself has degree at most three. -/
+theorem first_cost (k : Row) (a : Axis) (ha : a ≠ .T) (hb : a ≠ .V) :
+    (site (Grouped.weight k) (slice z 1) a).totalDegree ≤ 9 := by
+  have h : ∀ l b, b ≠ Axis.T → b ≠ Axis.V → price (Grouped.weight l) 1 b ≤ 9 := by
+    decide +kernel
+  exact (site_cost z 1 _ a).trans (h k a ha hb)
+
 end ErdosWoods.Three.Bridge.Fibre

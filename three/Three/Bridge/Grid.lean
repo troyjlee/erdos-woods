@@ -21,8 +21,12 @@ theorem parts_sum : ∑ i, parts i = 10 := by decide +kernel
 
 def quota (i : Fin 6) : ℕ := (if i = 3 ∨ 5 ≤ i.val then 864549 else 432275) * axisDegree i
 def slices : ℕ := 1729097
+/-- After the last parameter has been interpolated, the first base
+can vary with V fixed. Its largest required degree falls from 12 to 9. -/
+def gridDegree (i : Fin 6) := if i = 1 then 9 else axisDegree i
+
 def edgeAt (i : Fin 6) : ℕ := if i = 3 then slices + 1 else if 5 ≤ i.val then quota i else
-  (2*axisDegree i-1)*(432275+1)^2
+  (2*gridDegree i-1)*(432275+1)^2
 def G₀ : ℕ := 8*(2*432275*89 + 1)^2
 
 theorem quota_pos : ∀ i, 0 < quota i := by decide +kernel

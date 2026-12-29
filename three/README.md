@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < \frac{9}{16}\,2^{216{,}053}.$$
+$$\ln N < \frac{9}{16}\,2^{215{,}967}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp\!\left(\frac{9}{16}\,2^{216{,}053}\right) < 2^{2^{216{,}053}}.$$
+$$N < \exp\!\left(\frac{9}{16}\,2^{215{,}967}\right) < 2^{2^{215{,}967}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $216{,}053$ is a refinement developed in this Lean project.
+The exponent $215{,}967$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -51,7 +51,8 @@ The following proofs use the same threshold $\ln N<(9/16)\,2^E$ for the larger m
 | [Common simplex, paired rows and a smaller height allowance](https://github.com/troyjlee/erdos-woods/blob/e84c6f14f0f8de546e6c9c7b6496bbbca3c18194/Interval.lean#L16-L18) | 218,748 | 551 |
 | [One-coordinate correction, integrated estimates and delayed ramp](https://github.com/troyjlee/erdos-woods/blob/9c097924766f149fc33dc3201b2d091015f3bf8c/Interval.lean#L16-L18) | 217,245 | 1,503 |
 | [Seventeen widths for sixteen displacements](https://github.com/troyjlee/erdos-woods/blob/76d25e13186d0d6c8105170e28cabda84c61873a/Interval.lean#L16-L18) | 216,220 | 1,025 |
-| [Relative Gaussian error, later ramp and fifth-power logarithmic factor](Three/MeanScale/Main.lean) | 216,053 | 167 |
+| [Relative Gaussian error, later ramp and fifth-power logarithmic factor](https://github.com/troyjlee/erdos-woods/blob/91f506bb6718e958f2e1ebae319936b764764550/Interval.lean#L16-L18) | 216,053 | 167 |
+| [Holding V fixed on the first base line](Three/MeanScale/Main.lean) | 215,967 | 86 |
 
 #### The arithmetic construction
 
@@ -70,15 +71,15 @@ The [measured profile](Three/Residue/MeasureProfile.lean) keeps this bound throu
 
 #### Interpolation and the two error scales
 
-The [grid](Three/Bridge/Grid.lean) has six directions of degrees $3,12,37,11,89,1$. The [interpolation proof](Three/Bridge/Interpolate.lean) divides the available order into ten shares. Four directions take two shares each. The final coordinate and the [reciprocal direction](Three/Bridge/Reciprocal.lean) take one apiece. For the four long directions, a nonzero [Sylvester determinant](Three/Bridge/SylvesterEstimate.lean) gives an edge bound of $(2d-1)(432275+1)^2$ at degree $d$. The remaining two directions use $864550$ and $1729099$ points.
+The [grid](Three/Bridge/Grid.lean) uses degrees $3,9,37,11,89,1$. We interpolate the last parameter first. This lets us [hold $V$ fixed](Three/Bridge/Recenter.lean) while varying the first base parameter. The identity $S^{10}T+WV=1$ gives the same $T$ modulo $p^2$ since $S$ is a unit. The degree on this line drops from $12$ to $9$, cutting the factor $2d-1$ from $23$ to $17$. The [interpolation proof](Three/Bridge/Interpolate.lean) divides the available order into ten shares. Four directions take two shares each. The final coordinate and the [reciprocal direction](Three/Bridge/Reciprocal.lean) take one apiece. For the four long directions, a nonzero [Sylvester determinant](Three/Bridge/SylvesterEstimate.lean) gives an edge bound of $(2d-1)(432275+1)^2$ at degree $d$. The remaining two directions use $864550$ and $1729099$ points.
 
 The [auxiliary polynomial](Three/Orders/Scaled.lean) has order $10^6$ and degree at most $1704972$ in its second variable. Lean counts the coefficients by summing two arithmetic progressions symbolically. The [unit identity](Three/Blocks/BinaryUnit.lean) $S^{10}T+WV=1$ clears ten powers of the denominator per step. The [clearing argument](Three/Simultaneous/Clear.lean) then gives order $999999p$ at degree at most $228986778p$. The two Witt coordinates of the quotient $Y/S^{43}$ require denominator degrees $43$ and $44p$. Together with the weights in the [coefficient count](Three/Orders/Scaled.lean), this choice reduces the degree of the cleared witness and the number of samples in the fifth direction. The bounds for $p$ and $L$ in this calculation are $2^{60}$, covered by the existing threshold $2^{228}$.
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(3122305\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{228182486774460342417454546670529224605347252591624192}{2^{4532}},\qquad
-t_{\min}=1163195406\cdot 2^{2150}.$$
+$$Q=(3037672\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{764536023588373602993123910123338999850901113488051200}{2^{4532}},\qquad
+t_{\min}=635469713\cdot 2^{2150}.$$
 
 The [paired construction](Three/Decoupled/Orbit.lean) follows two rows through the doublings. One respects the prescribed coordinates. The other doubles independently, multiplying its centered norm by $\sqrt 2$ at each step. A permutation matches their residue approximations. This lets the [prime lift](Three/Decoupled/Lift.lean) compare the norms once at the end, paying twice the final discrepancy.
 
@@ -122,22 +123,22 @@ The [terminal lift](Three/Residue/Terminal.lean) uses the [allowance](Three/Resi
 
 Set $T=t_{\min}$ and $B_0=2\cdot10^{39}\cdot300000^5$. The bound $T\le 2^{2181}$ and the inequality $T/B_0\ge 2^{1700}$ give $2\ln(T^{99}B_0)+4\le 432800\ln 2+4<300000$. The [numerical certificate](Three/Decoupled/Criterion.lean) checks the single integer inequality
 
-$$1000\cdot 1163195406^{99}\cdot B_0 \le 997\cdot 2^{3203}.$$
+$$1000\cdot 635469713^{99}\cdot B_0 \le 997\cdot 2^{3117}.$$
 
-The integer $3203$ is minimal for this particular inequality with these fixed parameters. The following Python check uses only integer arithmetic.
+The integer $3117$ is minimal for this particular inequality with these fixed parameters. The following Python check uses only integer arithmetic.
 
 ~~~python
 B0 = 2 * 10**39 * 300000**5
-a = 1000 * 1163195406**99 * B0
+a = 1000 * 635469713**99 * B0
 j = ((a - 1) // 997).bit_length()
-assert j == 3203 and 2150 * 99 + j == 216053
+assert j == 3117 and 2150 * 99 + j == 215967
 ~~~
 
-If $\ln N\ge (9/16)\,2^{216053}$, then $J\ge(997/1000)\,2^{216053}$ by the height budget. Since $3203+2150\cdot 99=216053$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+If $\ln N\ge (9/16)\,2^{215967}$, then $J\ge(997/1000)\,2^{215967}$ by the height budget. Since $3117+2150\cdot 99=215967$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
 
 $$Z\le 300000+200\ln(t/T)\le 300000(t/T)^{1/72}.$$
 
-It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $216053$.
+It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $9/16<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $215967$.
 
 ## Specialization of Project 11
 
