@@ -22,7 +22,8 @@ private def upperTargets : List Name :=
 
 private def intervalTargets : List Name :=
   [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube,
-   `no_reverse_ten, `no_outer_fourths, `size_interval, `refined_size_interval, `score_interval]
+   `no_reverse_ten, `no_outer_fourths, `size_interval, `refined_size_interval, `score_interval,
+   `filtered_score_interval]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
@@ -172,7 +173,11 @@ def main (args : List String) : IO Unit := do
        `Shared.residual_height_except, `Shared.allowance_gt_residual_iff, `Shared.refined_gt_residual_iff,
        `Shared.score_obstruction, `Shared.score_sufficient, `Shared.score_of_refined,
        `Descent.odd_gap_ne, `Descent.odd_plural, `Descent.upper_jump,
-       `Descent.lower_jump]
+       `Descent.lower_jump,
+       `Descent.upper_comparison, `Descent.lower_comparison, `Shared.score_up_iff,
+       `Shared.score_up_match_iff, `Shared.score_down_iff, `Shared.score_down_even_iff,
+       `Shared.endpoint_support, `Shared.square_score_gap, `Shared.dividing_gap,
+       `Shared.gap_candidate, `Shared.score_failure]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

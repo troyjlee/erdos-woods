@@ -730,6 +730,50 @@ In a matching triple, the first comparison on the left pair and the second on th
 
 [Every match passing the cubic test passes both comparisons](Three/BeneluxScoreTest.lean). For example, the first bound gives $17 g_2^2\le c(y)g_0^2 H^2$ in the nonsquare case. Squaring gives the first comparison since $2\cdot12^2\le17^2$ and $24^2\le2\cdot17^2$. The proof treats $b+1=(a+1)^2$ directly.
 
+### Further restrictions on the gcd comparisons
+
+The [filtered_score_interval](../Interval.lean) theorem keeps the interval $2^{56}<b<2^{2^{214723}}$, the condition $6\mid b-a$, the nonsquare condition and the exclusion of simultaneous cubes. A [failed comparison](Three/BeneluxScoreFilter.lean) requires
+
+$$
+4\le D,\qquad \min(g,h)^4<32D^4,\qquad
+(a\mid b\Rightarrow b+1\nmid(a+1)^4),\qquad
+(a+1\mid b+1\Rightarrow b\nmid a^4).
+$$
+
+Indeed the exterior gcd is at most $2D$, and doubling its fourth power gives $32D^4$. Both interior gcds have at least two distinct prime factors. Thus each equals 6 or is at least 10. If $D\le3$, a failure would force both gcds in the comparison to equal 6, impossible at distance two.
+
+There are [exact tests at a dividing column](Three/BeneluxScoreDivides.lean).
+
+* If $a\mid b$, the first comparison fails exactly when $a+2\mid b+2$ and $4\nmid b$.
+* If $a+1\mid b+1$, the second fails exactly when $a-1\mid b-1$, $4\mid a-1$, $4\mid b-1$ and $a\ge13$.
+
+Consequently, if both interior entries divide their partners and this pair witnesses failure in a matching triple, all three entries divide. Only in this case does the interval theorem impose the following extra filter. At least one of the two choices $(x,y)=(a,b)$ and $(x,y)=(a-1,b-1)$ must satisfy the three conditions of [GapCandidate](Three/BeneluxScoreGap.lean).
+
+1. There is an integer $s\ge101$ with $2(y-x)=s x(x+1)(x+2)$.
+2. Two distinct primes dividing $s+1$ do not divide $x+1$.
+3. If $y=xu^2$ and $y+2=(x+2)v^2$ for integers $u,v$, then $s>(x+1)^2$.
+
+For a fixed pair the two possible multipliers are $2D/(a+2)$ and $2D/(a-1)$. This filter is a necessary condition on a pair witnessing a triple. It does not require that every individual pair failing a comparison extend to a triple.
+
+### Why the multiplier is at least 101
+
+Suppose $1<x<y$ form a matching triple and $x+i\mid y+i$ at every position. Set $X=x+1$, $Y=y+1$, $H=\gcd(x,2)$ and let $C$ be the common reduced gap. The [center identity](Three/BeneluxScoreFrame.lean) gives $s=2C/H$. The two [endpoint quotients](Three/BeneluxScorePrimes.lean) $U=y/x$ and $W=(y+2)/(x+2)$ are coprime integers greater than one. Every prime of $UW$ divides $s+1$ and is absent from $X$.
+
+Meanwhile, some prime $p\mid X$ satisfies $v_p(Y)>4v_p(X)$ and $v_p(|C-H|)=2v_p(X)$. For odd $x$, a [separate descent](Three/BeneluxEdgeNineteen.lean) gives $C\ge19$. Combining these restrictions with the center equation [excludes $s<51$](Three/BeneluxEdgeSieve.lean) and [leaves only two cases below 101](Three/BeneluxEdgeSieveNext.lean).
+
+| Multiplier | Required divisor of $X$ | Why $U,W$ are squares |
+| ---: | --- | --- |
+| 51 | 7 | [Only 2 and 13 can divide $UW$](Three/BeneluxScoreParity.lean). The two quotients are coprime, and the congruences modulo 7 and 13 force even exponents. |
+| 77 | 5 | [The squarefree parts divide 78](Three/BeneluxScoreSeventy.lean). Testing the eight divisors modulo 5, 7 and 11 leaves only 1. |
+
+To finish, write $U=u^2$, $W=v^2$ and $d=(u-v)^2$. Then $U-W=sX$ and $U+W=2+sX^2$, so
+
+$$
+(2d-s)sX^2=d(d-4).
+$$
+
+For $s\ge9$ the [square estimate](Three/BeneluxScoreSquares.lean) gives $4<d<s$. Then $2d-s$ is a positive integer, so $sX^2< s^2$. In each surviving case the congruences give $s\le X^2$, a contradiction. The earlier [Pell theorem](Three/BeneluxOverlapPair.lean) also rules out two square quotients in a matching triple, without a size condition. The square estimate above does not require matching prime supports. The existence of a triple with a larger multiplier remains open.
+
 ### Cases and searches for the size tests
 
 * [Equal powers](Three/BeneluxSizeWitness.lean). If either column has equal positive powers, both original tests pass at $(1,0)$. In the classical family $a+2=2^t$, $b+1=(a+1)^2$ one has $S=a/2$, $G(a,b)=a/2$ and $G(a+1,b+1)=a+1$.
@@ -737,6 +781,7 @@ In a matching triple, the first comparison on the left pair and the second on th
 * [Search for a small lower form](Three/BeneluxOrdersCompare.lean). For $a\ge4$, if the first test misses a threshold $T$, it suffices to try $1\le j$, $2^j\le T+1$ and $n\le j$ with $VZ$ smaller than at $(1,0)$. Along $j=0$ [both absolute values increase strictly](Three/BeneluxOrders.lean) with $n$.
 * [Search for a small upper form](Three/BeneluxOrdersFinite.lean). A value $|P_{n,j}|\le T$ bounds $n$ explicitly once $j$ is given. If $a$ is even and $v_2(b)\le v_2(a)$, then $2^j\le T$. In general, assume the second column has no equal positive powers. For [two successful choices](Three/BeneluxOrdersSpacing.lean) with $j<j'$ and $4(T+1)\le 2^j$, one has $n<n'$ and $2^j(b-a)<2(j'+1)(b+1)$.
 * [A direct gcd test](Three/BeneluxDescentLattice.lean). Two simultaneous congruences and a small nonzero determinant suffice for each comparison of odd gcds. For odd $a$ with $a\mid b$ and $a+1\mid b+1$, a failure $G(a+2,b+2)>G(a,b)$ [forces](Three/BeneluxEdgeRange.lean) $D=(a+2)E$, $E\ge13$ and $p^2q\mid E-1$ with distinct primes $p,q$ and $p\mid a+1$. A [Pell descent](Three/BeneluxEdgeOdd.lean) rules out every $D=(a+2)(1+p^j)$ for such pairs. The [valuation test](Three/BeneluxEdgeJump.lean) also applies with just one dividing column and $D>1$.
+* [Explicit bounds for both odd gcd comparisons](Three/BeneluxEdgeBounds.lean). When $a\mid b$ and $a+1\mid b+1$, use $(z,f)=(a,a+2)$ for the first comparison or $(a+1,a-1)$ for the second. The outside odd gcd is at most the inside odd gcd if $8\nmid z$ and $D<19f$, or if $16\nmid z$ and $6D<31f$.
 
 ### Finite searches for a fixed pair
 
@@ -1136,7 +1181,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 108 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 119 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1169,7 +1214,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 
 The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 95 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
-After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks nine statements, including all three finite reductions for the size tests.
+After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks ten statements, including four finite reductions for the size tests.
 
 ### Rebuild the large-height Benelux proof
 

@@ -3,7 +3,7 @@ import Large
 import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
-import Three.BeneluxScoreTest
+import Three.BeneluxScoreFilter
 /-!
 # The interval left by the three-term estimates
 
@@ -115,28 +115,25 @@ theorem no_outer_fourths {x y : ℕ} (lt : x < y)
 #print axioms ordered_interval_iff
 
 open Benelux Benelux.Shared Benelux.Reduced in
-/-- Comparing two pairs of ordinary gcds suffices on the same interval. -/
-theorem score_interval
+/-- The score test after the small-gap, mixed fourth-power and dividing-triple exclusions. -/
+theorem filtered_score_interval
     (test : ∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
       a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
-      min (a.gcd b) ((a+1).gcd (b+1)) < 3*gap a b →
+      4 ≤ gap a b → (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*gap a b ^4 →
       b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
-      (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) →
+      (a ∣ b → ¬ b+1 ∣ (a+1)^4) → (a+1 ∣ b+1 → ¬ b ∣ a^4) →
+      (a ∣ b → a+1 ∣ b+1 → GapCandidate a b ∨ GapCandidate (a-1) (b-1)) →
       score (a+2) (b+2) ≤ score a b ∧ score (a-1) (b-1) ≤ score (a+1) (b+1)) :
     ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
   have check {a b : ℕ} (ha : 1 < a) (lt : a < b) (low : 2^56 < b)
       (high : b < 2^(2^214723)) (six : 6 ∣ b-a)
       (left : a.primeFactors = b.primeFactors)
-      (right : (a+1).primeFactors = (b+1).primeFactors) :
+      (right : (a+1).primeFactors = (b+1).primeFactors)
+      (full : a ∣ b → a+1 ∣ b+1 → GapCandidate a b ∨ GapCandidate (a-1) (b-1)) :
       score (a+2) (b+2) ≤ score a b ∧ score (a-1) (b-1) ≤ score (a+1) (b+1) := by
     by_contra bad
-    have old : min (coefficient b * (a.gcd b)^2 * allowance (a+1) (b+1))
-        (coefficient (b+1) * ((a+1).gcd (b+1))^2 * allowance a b) < 17 * gap a b ^ 2 :=
-      lt_of_not_ge fun h => bad (score_of_refined ha lt left right (refine_test h))
-    obtain ⟨gap,ind,cubes,four⟩ := allowance_failure ha lt six left right old
-    have ne : b+1 ≠ (a+1)^2 :=
-      fun h => ind 1 (by decide) 2 1 (by decide) (by rw [pow_one,h])
-    exact bad (test a b ha lt low high six left right gap ne cubes four)
+    obtain ⟨gd,cut,ne,cubes,f,g⟩ := score_failure ha lt six left right bad
+    exact bad (test a b ha lt low high six left right gd cut ne cubes f g full)
   apply ordered_interval_iff.mpr
   intro x y hx lt low high same
   have a : x.primeFactors = y.primeFactors := same 0 (by decide)
@@ -148,9 +145,41 @@ theorem score_interval
   have h := pr.one_lt.trans_le (Nat.le_of_dvd hx dd)
   have six := gap_six hx same
   rcases score_obstruction h lt same with l|r
-  · exact l.not_ge (check h lt low ((Nat.lt_succ_self y).trans high) six a b).1
-  exact r.not_ge (check (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt)
-    (low.trans (Nat.lt_succ_self y)) high (by rw [Nat.succ_sub_succ_eq_sub]; exact six) b c).2
+  · apply l.not_ge
+    refine (check h lt low ((Nat.lt_succ_self y).trans high) six a b ?_).1
+    intro dx dm
+    have dr := ((score_up_match_iff h lt a b dx).mp l).1
+    exact .inl (gap_candidate h lt same dx dm dr)
+  apply r.not_ge
+  have ds : 6 ∣ y+1-(x+1) := by rw [Nat.succ_sub_succ_eq_sub];exact six
+  refine (check (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt)
+    (low.trans (Nat.lt_succ_self y)) high ds b c ?_).2
+  intro dm dr
+  have dx := ((score_down_iff (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt) dr).mp r).1
+  exact .inr (gap_candidate h lt same dx dm dr)
+
+#print axioms filtered_score_interval
+
+private theorem old_filter {m D : ℕ} (cut : m^4 < 32*D^4) : m < 3*D := by
+  by_contra! h
+  have t := Nat.pow_le_pow_left h 4
+  rw [mul_pow] at t
+  omega
+
+open Benelux Benelux.Shared Benelux.Reduced in
+/-- Comparing two pairs of ordinary gcds suffices on the same interval. -/
+theorem score_interval
+    (test : ∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      min (a.gcd b) ((a+1).gcd (b+1)) < 3*gap a b →
+      b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
+      (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) →
+      score (a+2) (b+2) ≤ score a b ∧ score (a-1) (b-1) ≤ score (a+1) (b+1)) :
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
+  apply filtered_score_interval
+  intro a b ha lt low high six left right _ cut ne cubes f g _
+  exact test a b ha lt low high six left right (old_filter cut) ne cubes
+    (fun l r => ⟨g r,f l⟩)
 
 #print axioms score_interval
 

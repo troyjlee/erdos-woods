@@ -454,3 +454,25 @@ example : MeanScaleReference.Descent.odd_plural := ErdosWoods.Three.Benelux.Desc
 example : MeanScaleReference.Descent.upper_jump := ErdosWoods.Three.Benelux.Descent.upper_jump
 
 example : MeanScaleReference.Descent.lower_jump := ErdosWoods.Three.Benelux.Descent.lower_jump
+
+example : MeanScaleReference.Descent.upper_comparison := ErdosWoods.Three.Benelux.Descent.upper_comparison
+
+example : MeanScaleReference.Descent.lower_comparison := ErdosWoods.Three.Benelux.Descent.lower_comparison
+
+example : MeanScaleReference.Shared.score_up_iff := ErdosWoods.Three.Benelux.Shared.score_up_iff
+
+example : MeanScaleReference.Shared.score_up_match_iff := ErdosWoods.Three.Benelux.Shared.score_up_match_iff
+
+example : MeanScaleReference.Shared.score_down_iff := ErdosWoods.Three.Benelux.Shared.score_down_iff
+
+example : MeanScaleReference.Shared.score_down_even_iff := ErdosWoods.Three.Benelux.Shared.score_down_even_iff
+
+example : MeanScaleReference.Shared.endpoint_support := ErdosWoods.Three.Benelux.Shared.endpoint_support
+
+example : MeanScaleReference.Shared.square_score_gap := ErdosWoods.Three.Benelux.Shared.square_score_gap
+
+example : MeanScaleReference.Shared.dividing_gap := ErdosWoods.Three.Benelux.Shared.dividing_gap
+
+example : MeanScaleReference.Shared.gap_candidate := ErdosWoods.Three.Benelux.Shared.gap_candidate
+
+example : MeanScaleReference.Shared.score_failure := ErdosWoods.Three.Benelux.Shared.score_failure

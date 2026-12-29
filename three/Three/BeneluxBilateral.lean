@@ -1,7 +1,7 @@
 import Three.BeneluxBalance
 import Three.BeneluxDescentLattice
 import Three.BeneluxDescentParity
-import Three.BeneluxEdgeRange
+import Three.BeneluxEdgeBounds
 import Three.BeneluxEvenCentre
 import Three.BeneluxFirstReduction
 import Three.BeneluxMiddleHeight
@@ -11,6 +11,6 @@ import Three.BeneluxOrdersLower
 import Three.BeneluxOrdersSpacing
 import Three.BeneluxOverlapCommon
 import Three.BeneluxOverlapFive
-import Three.BeneluxScoreTest
+import Three.BeneluxScoreFilter
 
 /-! # Restrictions using both orientations of a matching triple -/

@@ -52,6 +52,23 @@ def ordered_interval : Prop :=
       log (y+1:ℕ) < ((7:ℕ):ℝ)/((12:ℕ):ℝ) * ((2:ℕ):ℝ)^214723 ∧
       y+1 < 2^(2^214723)
 
+def filtered_score_interval : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+      let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
+      let P := fun x y : ℕ =>
+        ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+          (∃ u v : ℕ, u.Prime ∧ v.Prime ∧ u ≠ v ∧ u ∣ s+1 ∧ v ∣ s+1 ∧
+            ¬u ∣ x+1 ∧ ¬v ∣ x+1) ∧
+          ((∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) → (x+1)^2 < s)
+      4 ≤ D → (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*D^4 →
+      b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
+      (a ∣ b → ¬ b+1 ∣ (a+1)^4) → (a+1 ∣ b+1 → ¬ b ∣ a^4) →
+      (a ∣ b → a+1 ∣ b+1 → P a b ∨ P (a-1) (b-1)) →
+      S (a+2) (b+2) ≤ S a b ∧ S (a-1) (b-1) ≤ S (a+1) (b+1)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
 def score_interval : Prop :=
   (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
       a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -1353,6 +1370,89 @@ def Descent.lower_jump : Prop :=
     1 < D →
     ∃ p : ℕ, p.Prime ∧ p ∣ X ∧ 4*X.factorization p < Y.factorization p ∧
       (W-E+(E-W)).factorization p = 2*X.factorization p
+
+def Descent.upper_comparison : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let z := a
+    let f := a+2
+    ((¬8 ∣ z ∧ D < 19*f) ∨ (¬16 ∣ z ∧ 6*D < 31*f)) →
+    G f (b+2) ≤ G a b
+
+def Descent.lower_comparison : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let z := a+1
+    let f := a-1
+    ((¬8 ∣ z ∧ D < 19*f) ∨ (¬16 ∣ z ∧ 6*D < 31*f)) →
+    G f (b-1) ≤ G (a+1) (b+1)
+
+def Shared.score_up_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a ∣ b →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S a b < S (a+2) (b+2) ↔ a+2 ∣ b+2 ∧ (4 ∣ b → a ≤ 10)
+
+def Shared.score_up_match_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S a b < S (a+2) (b+2) ↔ a+2 ∣ b+2 ∧ ¬4 ∣ b
+
+def Shared.score_down_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → a+1 ∣ b+1 →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S (a+1) (b+1) < S (a-1) (b-1) ↔ a-1 ∣ b-1 ∧ 4 ∣ b-1 ∧ 12 ≤ a
+
+def Shared.score_down_even_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → 2 ∣ b-a → a+1 ∣ b+1 →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S (a+1) (b+1) < S (a-1) (b-1) ↔ a-1 ∣ b-1 ∧ 4 ∣ a-1 ∧ 4 ∣ b-1 ∧ 13 ≤ a
+
+def Shared.endpoint_support : Prop :=
+  ∀ {x y s U W : ℕ}, 0 < x → x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    y = x*U → y+2 = (x+2)*W →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    1 < U ∧ 1 < W ∧ U.Coprime W ∧
+    ∀ p : ℕ, p.Prime → p ∣ U*W → p ∣ s+1 ∧ ¬p ∣ x+1
+
+def Shared.square_score_gap : Prop :=
+  ∀ {x y s u v : ℕ}, 0 < x → x < y → 9 ≤ s →
+    2*(y-x) = x*(x+1)*(x+2)*s → y = x*u^2 → y+2 = (x+2)*v^2 → (x+1)^2 < s
+
+def Shared.dividing_gap : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
+def Shared.gap_candidate : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+      (∃ u v : ℕ, u.Prime ∧ v.Prime ∧ u ≠ v ∧ u ∣ s+1 ∧ v ∣ s+1 ∧
+        ¬u ∣ x+1 ∧ ¬v ∣ x+1) ∧
+      ((∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) → (x+1)^2 < s)
+
+def Shared.score_failure : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → 6 ∣ b-a →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
+    ¬(S (a+2) (b+2) ≤ S a b ∧ S (a-1) (b-1) ≤ S (a+1) (b+1)) →
+    4 ≤ D ∧ (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*D^4 ∧
+    b+1 ≠ (a+1)^2 ∧ ¬(b ∣ a^3 ∧ b+1 ∣ (a+1)^3) ∧
+    (a ∣ b → ¬ b+1 ∣ (a+1)^4) ∧ (a+1 ∣ b+1 → ¬ b ∣ a^4)
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
