@@ -673,6 +673,62 @@ def Tight.ordinary_drop : Prop :=
       0 < (y+s).factorization p ∧ 44*(y+s).factorization p < (x+s).factorization p ∧
       p^45 ∣ x+s
 
+def Next.ceiling_42 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^42 ∧ x+j ∣ (y+j)^42 ∧ x+k ∣ (y+k)^42) →
+    y < 2^649
+
+def Next.ceiling_43 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^43 ∧ x+j ∣ (y+j)^43 ∧ x+k ∣ (y+k)^43) →
+    y < 2^1027
+
+def Next.ceiling_44 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    y < 2^2324
+
+def Next.boxes : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^42 ∧ x+j ∣ (y+j)^42 ∧ x+k ∣ (y+k)^42) →
+    ∃ A C D E I J d K L : ℕ,
+      2 ≤ A ∧ A*I ≤ 34 ∧ 2 ≤ C ∧ C^2*J ≤ 211^2 ∧
+      0 < I ∧ I ≤ 4 ∧ 0 < J ∧ J ≤ 8 ∧
+      D ∣ A^40 ∧ E ∣ C^40 ∧ D*I^41 < 2^84 ∧ E*J^20 < 2^64 ∧
+      K = A*(A^41/D)^2*I ∧ L = C^2*(C^41/E)^3*J ∧
+      (x+i)^2 = (y+i)*K ∧ (x+j)^3 = (y+j)*L ∧
+      2^47 ≤ K ∧ K < 2^414 ∧ 2^114 ≤ L ∧ L < 2^946 ∧
+      (K*(D*I^41)^5 < 2^434 ∨ (K*(D*I^41)^10 < 2^886 ∧ K < 2^186)) ∧
+      (L*(E^2*J^41)^8 < 2^1045 ∨ (L*(E^2*J^41)^16 < 2^2135 ∧ L < 2^404)) ∧
+      (d=1 ∨ d=2) ∧ A.Coprime C ∧ d*L % A = d^3 % A ∧
+      (d*K % C = d^2 % C ∨ (d*K+d^2) % C = 0) ∧
+      K^2 ≤ 4*L ∧ (L/K+7) % (A*(A^41/D)) ≤ 14
+
+def Next.reverse_42 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (x+i ∣ (y+i)^42 ∧ x+j ∣ (y+j)^42 ∧ x+k ∣ (y+k)^42)
+
+def Next.large_drop : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ∃ s < 3, ∃ p ∈ (x+s).primeFactors,
+      0 < (y+s).factorization p ∧ 42*(y+s).factorization p < (x+s).factorization p ∧
+      p^43 ∣ x+s
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →

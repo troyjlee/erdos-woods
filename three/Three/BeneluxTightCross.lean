@@ -14,7 +14,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1300000
 namespace ErdosWoods.Three.Benelux.Tight
 
-private theorem bounds {X Y Z W K L d : ℕ} (lt : X < Y) (pw : 0 < W)
+theorem bounds {X Y Z W K L d : ℕ} (lt : X < Y) (pw : 0 < W)
     (large : 2^47 ≤ K) (sq : X^2=Y*K) (cube : Z^3=W*L) (le : d ≤ 2)
     (gap : X+d=Z ∧ Y+d=W ∨ Z+d=X ∧ W+d=Y) :
     K^2 ≤ 4*L ∧ L/K ≤ X+7 ∧ X ≤ L/K+7 ∧ 8 ≤ L/K := by
@@ -84,7 +84,7 @@ private theorem cube_mod {Z d A : ℕ} (h : A ∣ Z+d) : A ∣ Z^3+d^3 := by
   rw [show Z^3+d^3+3*Z*d*(Z+d)=(Z+d)^3 by ring]
   exact h.trans (dvd_pow_self _ (by decide))
 
-private theorem cross {X Y Z W A C K L d : ℕ}
+theorem cross {X Y Z W A C K L d : ℕ}
     (ax : A ∣ X) (ay : A ∣ Y) (cz : C ∣ Z) (cw : C ∣ W)
     (sq : X^2=Y*K) (cube : Z^3=W*L)
     (gap : X+d=Z ∧ Y+d=W ∨ Z+d=X ∧ W+d=Y) :
@@ -112,7 +112,7 @@ private theorem cross {X Y Z W A C K L d : ℕ}
     rw [zero_add] at c
     exact ⟨t,.inl (c.symm.trans b)⟩
 
-private theorem apart {A C r t X Z d : ℕ} (px : 0 < X)
+theorem apart {A C r t X Z d : ℕ} (px : 0 < X)
     (ar : A ∣ r) (ct : C ∣ t) (hit : A*r ∣ X) (other : C*t ∣ Z)
     (pd : 0 < d) (le : d ≤ 2) (near : X+d=Z ∨ Z+d=X) :
     A.Coprime C := by

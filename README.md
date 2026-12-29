@@ -87,18 +87,21 @@ The [mixed forward powers](three/README.md#mixed-forward-powers)
 give further restrictions. If the forward exponents are $(2,3,7)$
 in any order, a matching triple must have $y>2^{87}$. Its corresponding
 reverse exponents must be at least $(7,14,24)$, with at least one
-reaching **42**. In fact, [Lean proves](three/Three/BeneluxTightExclusion.lean)
+reaching **43**. In fact, [Lean proves](three/Three/BeneluxNextExclusion.lean)
 that some prime $p$ and position $s$ satisfy
 
 $$
-v_p(x+s)>41v_p(y+s)>0,\qquad p^{42}\mid x+s.
+v_p(x+s)>42v_p(y+s)>0,\qquad p^{43}\mid x+s.
 $$
 
-The [finite proof](three/README.md#a-finite-test-for-reverse-exponent-41)
-uses a kernel check of pairs of possible square and cube quotients.
+The [finite proof](three/README.md#excluding-the-common-reverse-exponent-42)
+checks pairs of possible square and cube quotients in Lean's kernel.
 The maximum reverse exponent must reach **45** unless $y$ is even and
-$\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. In this [exceptional case](three/README.md#when-a-reverse-exponent-must-reach-45)
-both starts must be $0$ or $6$ modulo 8 if the maximum is below 45.
+$\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. If the maximum is 43 or 44,
+[both starts](three/README.md#when-a-reverse-exponent-must-reach-45)
+must be $0$ or $6$ modulo 8. The larger start satisfies $y<2^{1027}$
+for 43 and $y<2^{2324}$ for 44.
+
 For forward $(2,4,5)$ the individual bounds are $(3,7,8)$ and the maximum
 is at least 11, rising to 14 for odd $y$.
 

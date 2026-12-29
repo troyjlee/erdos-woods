@@ -148,7 +148,9 @@ def main (args : List String) : IO Unit := do
        `Tight.reverse_41, `Tight.large_drop,
        `triple_mod_eight, `crossed_square_cube, `crossed_multiplier,
        `Tight.far_odd, `Tight.gap_44, `Tight.dyadic,
-       `Tight.residues_44, `Tight.ordinary_drop, `restrictions]
+       `Tight.residues_44, `Tight.ordinary_drop,
+       `Next.ceiling_42, `Next.ceiling_43, `Next.ceiling_44,
+       `Next.boxes, `Next.reverse_42, `Next.large_drop, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three intervalTargets true

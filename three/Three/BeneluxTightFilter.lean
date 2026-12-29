@@ -27,7 +27,7 @@ private theorem weigh {x y z t M e w R c m K : ℕ} (py : 0 < y) (pos : 0 < R)
     _ < 2^(e*c)*(2^M*y^t) := Nat.mul_lt_mul_of_pos_left joint (by positivity)
     _ = _ := by rw [pow_add, mul_left_comm (y^c),←pow_add y,Nat.add_sub_of_le yle]; ac_rfl
 
-private theorem sieve {x y z t M e w R c m K a b h H : ℕ}
+theorem sieve {x y z t M e w R c m K a b h H : ℕ}
     (px : 0 < x) (py : 0 < y) (pos : 0 < R)
     (joint : x^z*R^w < 2^M*y^t) (cap : y*K ≤ (2*x)^e)
     (low : y^a ≤ 2^h*x^b)

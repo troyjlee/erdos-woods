@@ -28,7 +28,7 @@ theorem reverse_41 {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
       (uniform_height hx lt hi hj ij sq cube)
   exact no_joint u v test ks ls ai hR cj hS
 
-private theorem loss {x y m : ℕ} (hx : 0 < x) (lt : x < y)
+theorem loss {x y m : ℕ} (hx : 0 < x) (lt : x < y)
     (same : ∀ n < 3, (x+n).primeFactors = (y+n).primeFactors)
     (fail : ¬ ∀ s < 3, x+s ∣ (y+s)^m) :
     ∃ s < 3, ∃ p ∈ (x+s).primeFactors,

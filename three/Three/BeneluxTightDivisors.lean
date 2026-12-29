@@ -1,10 +1,9 @@
 import Mathlib.Data.Nat.Prime.Basic
 
-
 /-!
 # Divisors supported on a small base
 
-The table contains factorizations of the bases from 2 through 146.
+The table contains factorizations of the bases from 2 through 211.
 Its entries are checked below. The enumeration stops a branch when
 the running product exceeds the supplied bound.
 -/
@@ -160,17 +159,86 @@ def factors : ℕ → List (ℕ × ℕ)
   | 144 => [(3,2),(2,4)]
   | 145 => [(29,1),(5,1)]
   | 146 => [(73,1),(2,1)]
+  | 147 => [(7,2),(3,1)]
+  | 148 => [(37,1),(2,2)]
+  | 149 => [(149,1)]
+  | 150 => [(5,2),(3,1),(2,1)]
+  | 151 => [(151,1)]
+  | 152 => [(19,1),(2,3)]
+  | 153 => [(17,1),(3,2)]
+  | 154 => [(11,1),(7,1),(2,1)]
+  | 155 => [(31,1),(5,1)]
+  | 156 => [(13,1),(3,1),(2,2)]
+  | 157 => [(157,1)]
+  | 158 => [(79,1),(2,1)]
+  | 159 => [(53,1),(3,1)]
+  | 160 => [(5,1),(2,5)]
+  | 161 => [(23,1),(7,1)]
+  | 162 => [(3,4),(2,1)]
+  | 163 => [(163,1)]
+  | 164 => [(41,1),(2,2)]
+  | 165 => [(11,1),(5,1),(3,1)]
+  | 166 => [(83,1),(2,1)]
+  | 167 => [(167,1)]
+  | 168 => [(7,1),(3,1),(2,3)]
+  | 169 => [(13,2)]
+  | 170 => [(17,1),(5,1),(2,1)]
+  | 171 => [(19,1),(3,2)]
+  | 172 => [(43,1),(2,2)]
+  | 173 => [(173,1)]
+  | 174 => [(29,1),(3,1),(2,1)]
+  | 175 => [(7,1),(5,2)]
+  | 176 => [(11,1),(2,4)]
+  | 177 => [(59,1),(3,1)]
+  | 178 => [(89,1),(2,1)]
+  | 179 => [(179,1)]
+  | 180 => [(5,1),(3,2),(2,2)]
+  | 181 => [(181,1)]
+  | 182 => [(13,1),(7,1),(2,1)]
+  | 183 => [(61,1),(3,1)]
+  | 184 => [(23,1),(2,3)]
+  | 185 => [(37,1),(5,1)]
+  | 186 => [(31,1),(3,1),(2,1)]
+  | 187 => [(17,1),(11,1)]
+  | 188 => [(47,1),(2,2)]
+  | 189 => [(7,1),(3,3)]
+  | 190 => [(19,1),(5,1),(2,1)]
+  | 191 => [(191,1)]
+  | 192 => [(3,1),(2,6)]
+  | 193 => [(193,1)]
+  | 194 => [(97,1),(2,1)]
+  | 195 => [(13,1),(5,1),(3,1)]
+  | 196 => [(7,2),(2,2)]
+  | 197 => [(197,1)]
+  | 198 => [(11,1),(3,2),(2,1)]
+  | 199 => [(199,1)]
+  | 200 => [(5,2),(2,3)]
+  | 201 => [(67,1),(3,1)]
+  | 202 => [(101,1),(2,1)]
+  | 203 => [(29,1),(7,1)]
+  | 204 => [(17,1),(3,1),(2,2)]
+  | 205 => [(41,1),(5,1)]
+  | 206 => [(103,1),(2,1)]
+  | 207 => [(23,1),(3,2)]
+  | 208 => [(13,1),(2,4)]
+  | 209 => [(19,1),(11,1)]
+  | 210 => [(7,1),(5,1),(3,1),(2,1)]
+  | 211 => [(211,1)]
   | _ => []
 
 def branch (f : ℕ → List ℕ) (p cap : ℕ) : ℕ → ℕ → List ℕ
   | 0, _ => []
   | n+1, a => if Nat.ble a cap then f a ++ branch f p cap n (a*p) else []
 
-def enumerate (cap : ℕ) : List (ℕ × ℕ) → ℕ → List ℕ
+def enumerateAt (e cap : ℕ) : List (ℕ × ℕ) → ℕ → List ℕ
   | [], a => [a]
-  | (p,k)::ps, a => branch (enumerate cap ps) p cap (39*k+1) a
+  | (p,k)::ps, a => branch (enumerateAt e cap ps) p cap (e*k+1) a
+
+def enumerate (cap : ℕ) := enumerateAt 39 cap
 
 def divisors (A cap : ℕ) := enumerate cap (factors A) 1
+
+def divisors40 (A cap : ℕ) := enumerateAt 40 cap (factors A) 1
 
 private def value : List (ℕ × ℕ) → ℕ
   | [] => 1
@@ -178,7 +246,7 @@ private def value : List (ℕ × ℕ) → ℕ
 
 private def primes (ps : List (ℕ × ℕ)) := ps.all fun t => decide t.1.Prime
 
-private theorem table : ∀ a : Fin 147, 2 ≤ a.val →
+private theorem table : ∀ a : Fin 212, 2 ≤ a.val →
     value (factors a.val) = a.val ∧ primes (factors a.val) = true := by
   decide +kernel
 
@@ -197,34 +265,43 @@ private theorem in_branch {f : ℕ → List ℕ} {p cap n a i t : ℕ}
       exact .inr (ih (by omega) bound h)
 
 private theorem in_list {ps : List (ℕ × ℕ)} (ok : primes ps = true)
-    {a d cap : ℕ} (pos : 0 < d) (div : d ∣ value ps ^ 39) (bound : a*d ≤ cap) :
-    a*d ∈ enumerate cap ps a := by
+    {a d cap e : ℕ} (pos : 0 < d) (div : d ∣ value ps ^ e) (bound : a*d ≤ cap) :
+    a*d ∈ enumerateAt e cap ps a := by
   induction ps generalizing a d with
   | nil =>
     have h := Nat.eq_one_of_dvd_one (by simpa [value] using div : d ∣ 1)
-    simp [h,enumerate]
+    simp [h,enumerateAt]
   | cons t ps ih =>
     obtain ⟨p,k⟩ := t
     change ((decide p.Prime) && primes ps) = true at ok
     obtain ⟨h₁,h₂⟩ := Bool.and_eq_true_iff.mp ok
     have pr : p.Prime := of_decide_eq_true h₁
-    rw [value, mul_pow,←pow_mul,mul_comm k 39] at div
+    rw [value, mul_pow,←pow_mul,mul_comm k e] at div
     obtain ⟨u,v,hg,hv,rfl⟩ := Nat.dvd_mul.mp div
     obtain ⟨i,hi,rfl⟩ := (Nat.dvd_prime_pow pr).mp hg
     have pv := Nat.pos_of_mul_pos_left pos
     rw [←mul_assoc] at bound ⊢
-    rw [enumerate]
+    rw [enumerateAt]
     exact in_branch (i:=i) pr.pos (by omega)
       ((Nat.le_mul_of_pos_right _ pv).trans bound) (ih h₂ pv hv bound)
 
-theorem mem_divisors {A D cap : ℕ} (low : 2 ≤ A) (high : A ≤ 146)
-    (div : D ∣ A^39) (cost : D ≤ cap) : D ∈ divisors A cap := by
+private theorem mem_power {A D cap e : ℕ} (low : 2 ≤ A) (high : A ≤ 211)
+    (div : D ∣ A^e) (cost : D ≤ cap) : D ∈ enumerateAt e cap (factors A) 1 := by
   have p := Nat.pos_of_dvd_of_pos div (Nat.pow_pos (by omega : 0 < A))
   obtain ⟨h,ok⟩ := table ⟨A,by omega⟩ low
   change value (factors A) = A at h
   change primes (factors A) = true at ok
   rw [←h] at div
-  simpa [divisors] using in_list ok (a:=1) (cap:=cap) p div (by simpa using cost)
+  simpa only [one_mul] using in_list ok (a:=1) (cap:=cap) p div (by simpa using cost)
+
+theorem mem_divisors {A D cap : ℕ} (low : 2 ≤ A) (high : A ≤ 146)
+    (div : D ∣ A^39) (cost : D ≤ cap) : D ∈ divisors A cap :=
+  mem_power low (by omega) div cost
+
+theorem mem_divisors40 {A D cap : ℕ} (low : 2 ≤ A) (high : A ≤ 211)
+    (div : D ∣ A^40) (cost : D ≤ cap) : D ∈ divisors40 A cap :=
+  mem_power low high div cost
 
 #print axioms mem_divisors
+#print axioms mem_divisors40
 end ErdosWoods.Three.Benelux.Tight
