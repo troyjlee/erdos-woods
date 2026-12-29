@@ -264,6 +264,10 @@ To keep the kernel computation short, first [bound the divisors](Three/BeneluxNe
 
 The [enumeration](Three/BeneluxNextTraversal.lean) uses $D\mid A^{40}$ and $E\mid C^{40}$. The [coverage proof](Three/BeneluxNextSound.lean) shows that the bounds and congruences retain every possible pair of quotients. Lean checks [seven consecutive ranges](Three/BeneluxNextChecked.lean) of thirty cube bases each, covering $2\le C\le211$. No pair survives the remainder test.
 
+### Computational evidence for reverse exponent 43
+
+[The reduction for 43](reverse-search/Bounds.lean) proves in Lean that a matching pair would have to produce two rows satisfying explicit bounds and congruences. [Two Python enumerations](reverse-search/README.md) found no surviving pair. The enumeration for 43 remains outside the Lean proof, so the verified lower bound on the maximum reverse exponent is still 43.
+
 ## Three reverse squares
 
 If $X_s\mid Y_s^2$ for $s=0,1,2$ and the prime supports match, then **none** of the three forward cubes can hold. In fact there are [three distinct primes](Three/BeneluxReverseTriple.lean) $p_s\mid Y_s$ satisfying

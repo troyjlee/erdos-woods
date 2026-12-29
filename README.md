@@ -102,6 +102,10 @@ $\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. If the maximum is 43 or 44,
 must be $0$ or $6$ modulo 8. The larger start satisfies $y<2^{1027}$
 for 43 and $y<2^{2324}$ for 44.
 
+For 43, Lean has verified the reduction to a [finite search](three/reverse-search/README.md).
+Two Python searches found no survivors. The final enumeration for 43
+still needs a Lean proof.
+
 For forward $(2,4,5)$ the individual bounds are $(3,7,8)$ and the maximum
 is at least 11, rising to 14 for odd $y$.
 
