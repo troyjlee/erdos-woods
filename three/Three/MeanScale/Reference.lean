@@ -1644,6 +1644,32 @@ def Shared.even_orders : Prop :=
     ∃ d z : ℕ, 1<d ∧ Squarefree d ∧ d ∣ s-2 ∧
       (2*d*z^2)%c = 2%c ∧ (2*d*z^2)%8 = 2%8
 
+def Shared.five_independent : Prop :=
+  ∀ {x y U V W N : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W →
+    1<N → y-x=x*(x+1)*(x+2)*(N+1) →
+    let M := N / 3^(N.factorization 3)
+    (¬3 ∣ N ∨ M%3 = 2 ∨ (¬IsSquare M ∧ Odd (N.factorization 3))) →
+    ∀ {i j k l r a b c d e : ℕ}, U^i*V^j*W^k*(2*N+3)^l*N^r = U^a*V^b*W^c*(2*N+3)^d*N^e →
+      i=a ∧ j=b ∧ k=c ∧ l=d ∧ r=e
+
+def Shared.dividing_gap_1155 : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
+def Shared.lift_conditions : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 → 2 < s → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let C := fun N d b c : ℕ => Squarefree d ∧ d ∣ N ∧
+      ∃ z : ℕ, 0 < z ∧ (∀ p : ℕ, p.Prime → p ∣ z → p ∣ N) ∧
+        (2*d*z^2)%(s*b*c) = 2%(s*b*c)
+    ∃ a b c : ℕ, C (s+1) a b c ∧ C (s-2) b a c ∧ C (s+1) c a b ∧
+      a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ a ∣ x ∧ b ∣ x+1 ∧ c ∣ x+2
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

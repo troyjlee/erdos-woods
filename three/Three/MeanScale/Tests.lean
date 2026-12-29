@@ -524,3 +524,9 @@ example : MeanScaleReference.Shared.dividing_gap_1154 := ErdosWoods.Three.Benelu
 example : MeanScaleReference.Shared.cubic_gap := ErdosWoods.Three.Benelux.Shared.cubic_gap
 
 example : MeanScaleReference.Shared.even_orders := ErdosWoods.Three.Benelux.Shared.even_orders
+
+example : MeanScaleReference.Shared.five_independent := ErdosWoods.Three.Benelux.Shared.five_independent
+
+example : MeanScaleReference.Shared.dividing_gap_1155 := ErdosWoods.Three.Benelux.Shared.dividing_gap_1155
+
+example : MeanScaleReference.Shared.lift_conditions := ErdosWoods.Three.Benelux.Shared.lift_conditions

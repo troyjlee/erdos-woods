@@ -208,11 +208,11 @@ concerns matching triples with $1<x<y$ and $x+i\mid y+i$ for $0\le i<3$.
 In that case Lean proves
 
 $$
-2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge1154.
+2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge1155.
 $$
 
 In particular, [the cubic gap bound](three/Three/BeneluxDividing.lean)
-is $y-x\ge577x(x+1)(x+2)$. The theorem `dividing_interval` in [Interval.lean](Interval.lean) also proves
+is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theorem `dividing_interval` in [Interval.lean](Interval.lean) also proves
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$. Each position requires a large jump in a prime
 exponent. In particular,

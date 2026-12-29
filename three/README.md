@@ -850,7 +850,21 @@ Since the endpoints have different squarefree parts, one of them must have part 
 
 The [order test for three primes](Three/BeneluxQuotEven.lean) excludes $s=1129$. Its successor factors as $2\cdot5\cdot113$. Each prime has even multiplicative order modulo 1129. Since the two endpoint quotients are coprime and greater than one, at least one is a power of just one prime. The congruence modulo $s$ makes that quotient a square. If any of the three primes were absent, both endpoint quotients would be squares.
 
-In particular 113 divides one endpoint quotient, so it divides $x(x+2)$ and $V\equiv1\pmod{113}$. Also $V\equiv1\pmod4$ since $s$ is odd. The center quotient cannot be a square because one endpoint quotient already is. Its squarefree part would have to be 7, 23 or 161, the nontrivial squarefree divisors of $1127=7^2\cdot23$. The first two are impossible modulo 4 and the last is impossible modulo 113. The [residue check](Three/BeneluxQuotRange.lean) excludes 1130 through 1153. This gives the lower bound 1154, with no claim that equality is attainable.
+In particular 113 divides one endpoint quotient, so it divides $x(x+2)$ and $V\equiv1\pmod{113}$. Also $V\equiv1\pmod4$ since $s$ is odd. The center quotient cannot be a square because one endpoint quotient already is. Its squarefree part would have to be 7, 23 or 161, the nontrivial squarefree divisors of $1127=7^2\cdot23$. The first two are impossible modulo 4 and the last is impossible modulo 113. The [residue check](Three/BeneluxQuotRange.lean) excludes 1130 through 1153. This first gives the lower bound 1154.
+
+### A strict gap and five independent numbers
+
+The [simultaneous congruences](Three/BeneluxLiftClasses.lean) for the three squarefree parts give a stronger test. For example, if the parts are $a,b,c$ in order and $U=az^2$, then $2az^2\equiv2\pmod{sbc}$. Every prime of $z$ divides $s+1$. If an odd divisor $M$ of $sbc$ satisfies $p^{2h}\equiv1\pmod M$ for every prime $p\mid s+1$, then $a^h\equiv1\pmod M$. The same argument works for each position, using $s-2$ for the center support.
+
+At [1154](Three/BeneluxLiftEleven.lean), reduction modulo 577 with $h=72$ leaves just 1 and 6 for the center. With $h=288$ it leaves eight endpoint choices. The conditions modulo the prime divisors of the other parts eliminate all triples. Thus [dividing_gap_1155](Three/BeneluxEvenRank.lean) gives $s\ge1155$, or $y-x>577x(x+1)(x+2)$.
+
+For even $s=2(N+1)$ put $M=N/3^{v_3(N)}$. Lean proves [multiplicative independence of $U,V,W,s+1,N$](Three/BeneluxEvenRank.lean) in any of the following cases.
+
+* $3\nmid N$.
+* $M\equiv2\pmod3$.
+* $M$ is nonsquare and $v_3(N)$ is odd.
+
+The [projection argument](Three/BeneluxRankProjection.lean) uses $\gcd(2N+3,N)\mid3$. Any dependence would equate positive powers of $M$ and $V/3^{v_3(V)}$. The [center equation](Three/BeneluxRankJump.lean) then restricts the square part and the valuation at 3. Independence alone does not exclude a matching triple.
 
 ### Cases and searches for the size tests
 
@@ -1259,7 +1273,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 143 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 146 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1290,7 +1304,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 143 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 146 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 
