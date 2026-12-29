@@ -15,7 +15,7 @@ theorem remaining {n : ℕ} (hn : 152 ≤ n) {a b : ℕ} (ha : 0 < a) (lt : a < 
     (bad : min (oddRad b) (oddRad (b+1)) < fresh a b) :
     let r := min (oddRad b) (oddRad (b+1))
     let q := max (oddRad b) (oddRad (b+1))
-    1000000 < b ∧ b^31 < (2*2^(2^(2^n : ℕ) : ℕ))^37 ∧
+    1000000000 < b ∧ b^31 < (2*2^(2^(2^n : ℕ) : ℕ))^37 ∧
     2*r^3 < b ∧ 2*r*(r+2)*q ≤ b-a ∧
     (∀ i < 2, 1 < (a+i).primeFactors.card ∧
       ∀ m k : ℕ, m ≠ 0 ∨ k ≠ 0 → (a+i)^m ≠ (b+i)^k) ∧

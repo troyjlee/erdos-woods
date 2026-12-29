@@ -1,7 +1,7 @@
 import Three.BeneluxRows
 import Mathlib.Tactic.Positivity
 
-/-! Coverage of the enumeration and the bound for b ≤ 1,000,000. -/
+/-! Coverage of the enumeration and the bound for b ≤ 1,000,000,000. -/
 
 set_option autoImplicit false
 namespace ErdosWoods.Three.Benelux
@@ -41,7 +41,6 @@ private theorem visit_sound {f : ℕ → Bool} {r m : ℕ} {ps : List ℕ}
         intro q hq hqt
         exact (List.mem_cons.mp (sub q hq hqt)).resolve_left (fun eq => d (eq ▸ hqt))
 
-
 private theorem check_sound {r n : ℕ} {f : ℕ → Bool} (ok : check r f = true)
     (hn : 0 < n) (bound : n ≤ cap) (eq : oddRad n = r) : f n = true := by
   have dv : r ∣ n := by
@@ -66,7 +65,7 @@ private theorem check_sound {r n : ℕ} {f : ℕ → Bool} (ok : check r f = tru
     simp [Nat.ble_eq.mpr (show 3 ≤ p by omega), Nat.mod_eq_zero_of_dvd hit, hp]
 
 private theorem supports {x y : ℕ} (hx : 0 < x) (hy : 0 < y) (hi : x ≤ cap)
-    (same : x.primeFactors = y.primeFactors) : x ∣ y^20 := by
+    (same : x.primeFactors = y.primeFactors) : x ∣ y^30 := by
   rw [← Nat.factorization_le_iff_dvd hx.ne' (Nat.pow_pos hy).ne', Nat.factorization_pow]
   intro p
   rw [Finsupp.smul_apply, smul_eq_mul]
@@ -75,7 +74,7 @@ private theorem supports {x y : ℕ} (hx : 0 < x) (hy : 0 < y) (hi : x ≤ cap)
     have pos := hp.factorization_pos_of_dvd hy.ne'
       (Nat.dvd_of_mem_primeFactors (same.subset mem))
     exact (Nat.factorization_le_of_le_pow (hi.trans
-      ((by decide : cap ≤ 2^20).trans (Nat.pow_le_pow_left hp.two_le 20)))).trans
+      ((by decide : cap ≤ 2^30).trans (Nat.pow_le_pow_left hp.two_le 30)))).trans
         (Nat.le_mul_of_pos_right _ pos)
   rw [← Nat.support_factorization,Finsupp.mem_support_iff,not_ne_iff] at mem
   rw [mem]
@@ -101,14 +100,24 @@ private theorem two {n : ℕ} (hn : 0 < n) (one : oddRad n ≤ 1) :
     omega
   exact Finset.card_le_one.mpr fun p hp q hq => (h p hp).trans (h q hq).symm
 
+private theorem affordable {a b n m r q : ℕ} (ha : 0 < a) (lt : b ≤ n) (pos : 0 < b)
+    (hm : 0 < m) (hi : m ≤ cap) (hq : oddRad m ≤ q)
+    (cost : 2*r*(r+2)*q ≤ b-a) : r*(r+2)*price m < n := by
+  calc r*(r+2)*price m ≤ r*(r+2)*(2*q) :=
+         Nat.mul_le_mul_left _ ((price_le hm hi).trans (Nat.mul_le_mul_left _ hq))
+       _ = 2*r*(r+2)*q := by ac_rfl
+       _ ≤ b-a := cost
+       _ < n := by omega
+
 private theorem screened {r n c : ℕ}
     (hn : 0 < n) (hc : 0 < c) (bn : n ≤ cap) (bc : c ≤ cap)
     (en : oddRad n = r) (ec : oddRad c = r) (low : 1 < r)
-    (cube : 2*r^3 < cap) (cost : 2*r*(r+2)*r ≤ n-c) :
+    (cube : 2*r^3 < cap) (cost : 2*r*(r+2)*r ≤ n-c)
+    (keep : r*(r+2)*price (n+1) < n ∨ r*(r+2)*price (n-1) < n) :
     mismatch (c+1) (n+1) = true ∧ mismatch (c-1) (n-1) = true := by
-  have hr : r < 80 := by
+  have hr : r < 794 := by
     by_contra! h
-    exact (by decide : ¬2*80^3 < cap)
+    exact (by decide : ¬2*794^3 < cap)
       ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h 3)).trans_lt cube)
   have ok := List.all_eq_true.mp checked r (List.mem_range.mpr hr)
   have odd : ¬ 2 ∣ r := en ▸ radical_odd n
@@ -118,8 +127,8 @@ private theorem screened {r n c : ℕ}
   · omega
   have a := check_sound ok hn bn en
   have pos : 0 < 2*r*(r+2)*r := by positivity
-  simp only [Bool.or_eq_true, Nat.ble_eq] at a
-  have b := check_sound (a.resolve_left (by omega)) hc bc ec
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.ble_eq] at a
+  have b := check_sound (a.resolve_left (by rcases keep with h|h <;> omega)) hc bc ec
   simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.ble_eq] at b
   exact b.resolve_left (by omega)
 
@@ -130,7 +139,7 @@ open Initial in
 satisfies the proposed bound. All computation is checked in the kernel. -/
 theorem initial_bound {a b : ℕ} (ha : 0 < a) (lt : a < b)
     (left : a.primeFactors = b.primeFactors)
-    (right : (a+1).primeFactors = (b+1).primeFactors) (hi : b ≤ 1000000) :
+    (right : (a+1).primeFactors = (b+1).primeFactors) (hi : b ≤ 1000000000) :
     fresh a b ≤ min (oddRad b) (oddRad (b+1)) := by
   by_contra! bad
   let r := min (oddRad b) (oddRad (b+1))
@@ -147,6 +156,7 @@ theorem initial_bound {a b : ℕ} (ha : 0 < a) (lt : a < b)
       exact bad.not_ge (single_prime_bound ha lt left right (i:=0) (by decide)
         (two ha (ec.le.trans le)))
     have screen := screened (by omega) ha (by omega) (by omega) m.symm ec hr hc hcost
+      (Or.inl (affordable ha le_rfl (by omega) (by omega) upper (le_max_right _ _) cost))
     have fail := same_support (by omega) (by omega) (by omega) upper right
     exact Bool.false_ne_true (fail.symm.trans screen.1)
   · have ec : oddRad (a+1) = r := by rw [show r = _ from m]; unfold oddRad; rw [right]
@@ -156,6 +166,9 @@ theorem initial_bound {a b : ℕ} (ha : 0 < a) (lt : a < b)
         (two (by omega) (ec.le.trans le)))
     have screen := screened (by omega) (by omega) upper (by omega) m.symm ec hr hc
       (by simpa using hcost)
+      (Or.inr (by simpa only [Nat.add_sub_cancel] using
+        (affordable ha (Nat.le_succ b) (by omega) (by omega : 0 < b) (by omega)
+          (le_max_left _ _) cost)))
     have fail := same_support ha (by omega) (by omega) (by omega) left
     exact Bool.false_ne_true (fail.symm.trans (by simpa using screen.2))
 

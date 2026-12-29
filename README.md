@@ -59,8 +59,9 @@ the numerical estimates give the new exponent.
 
 A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-two-consecutive-positions)
 would settle the three-term equality problem. Lean proves that bound through
-one million, above an explicit threshold and for every multiplicatively
-dependent pair. The [remaining interval](three/Benelux/Range.lean) is finite.
+one billion, above an explicit threshold and for every multiplicatively
+dependent pair. Further [divisibility tests](three/README.md#divisibility-restrictions-on-an-exception)
+exclude infinite families of independent pairs. The [remaining interval](three/Benelux/Range.lean) is finite.
 A separate [computational search](three/benelux-search) found no violation
 through $2^{64}-2$. The general inequality remains open.
 

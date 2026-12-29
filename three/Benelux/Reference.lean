@@ -54,7 +54,7 @@ def remaining : Prop :=
       (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) →
     let r := min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
     let q := max (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
-    1000000 < b ∧ b^31 < (2*2^(2^(2^n : ℕ) : ℕ))^37 ∧
+    1000000000 < b ∧ b^31 < (2*2^(2^(2^n : ℕ) : ℕ))^37 ∧
     2*r^3 < b ∧ 2*r*(r+2)*q ≤ b-a ∧
     (∀ i < 2, 1 < (a+i).primeFactors.card ∧
       ∀ m k : ℕ, m ≠ 0 ∨ k ≠ 0 → (a+i)^m ≠ (b+i)^k) ∧

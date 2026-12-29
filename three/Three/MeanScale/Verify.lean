@@ -5,7 +5,7 @@ From the source root run `lean -j2 -s65536 --run Three/MeanScale/Verify.lean`
 with Main and Reference built on LEAN_PATH.
 Use `certificate` to check the numerical lower limit separately.
 Use `catalogue` to check the least slope for the three multiplicities.
-Use `benelux` to check the two-term reduction, dependent pairs and finite search.
+Use `benelux` to check the two-term reduction, finite search and divisibility restrictions.
 Use `benelux-large` with the separate original Project 11 build.
 After compiling Interval.lean, `interval` checks the joint statements on top of
 the two imported bounds and `interval-full` replays everything from scratch.
@@ -112,9 +112,12 @@ def main (args : List String) : IO Unit := do
       [`abc_bound_strong, `witness, `reduced_gap_lt, `exception_bound, `above_cutoff, `finite_exceptions, `remaining]
       (refModule := `Benelux.Reference)
   | ["benelux"] =>
-    verify `Three.BeneluxInitial `ErdosWoods.Three.Benelux
+    verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,
-       `dependent_iff, `dependent_bound, `search_bound, `initial_bound]
+       `dependent_iff, `dependent_bound, `search_bound, `initial_bound,
+       `multiplier_gap, `power_gap, `Mixed.classification, `Cubic.power_seven,
+       `Divisible.fourth_cap, `SquareCube.first, `SquareCube.second,
+       `CubicCaps.size, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true

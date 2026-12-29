@@ -1,6 +1,4 @@
-import Three.BeneluxGap
-import Three.BeneluxInitial
-import Three.BeneluxPowers
+import Three.BeneluxCases
 import Three.Blocks.Catalogue
 import Three.MeanScale.Reference
 import Three.MeanScale.Main
@@ -38,3 +36,21 @@ example : MeanScaleReference.dependent_bound := ErdosWoods.Three.Benelux.depende
 example : MeanScaleReference.search_bound := ErdosWoods.Three.Benelux.search_bound
 
 example : MeanScaleReference.initial_bound := ErdosWoods.Three.Benelux.initial_bound
+
+example : MeanScaleReference.multiplier_gap := ErdosWoods.Three.Benelux.multiplier_gap
+
+example : MeanScaleReference.power_gap := ErdosWoods.Three.Benelux.power_gap
+
+example : MeanScaleReference.Mixed.classification := ErdosWoods.Three.Benelux.Mixed.classification
+
+example : MeanScaleReference.Cubic.power_seven := ErdosWoods.Three.Benelux.Cubic.power_seven
+
+example : MeanScaleReference.Divisible.fourth_cap := ErdosWoods.Three.Benelux.Divisible.fourth_cap
+
+example : MeanScaleReference.SquareCube.first := ErdosWoods.Three.Benelux.SquareCube.first
+
+example : MeanScaleReference.SquareCube.second := ErdosWoods.Three.Benelux.SquareCube.second
+
+example : MeanScaleReference.CubicCaps.size := ErdosWoods.Three.Benelux.CubicCaps.size
+
+example : MeanScaleReference.restrictions := ErdosWoods.Three.Benelux.restrictions

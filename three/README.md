@@ -53,24 +53,34 @@ The classical family $a=2^k-2$, $b=(a+1)^2-1$ with $k\ge2$ has $u=a$, $v=a+1$, s
 
 Write $r=\min(R(b),R(b+1))$, $q=\max(R(b),R(b+1))$ and $T=2^{2^{2^{152}}}$.
 
-* [Initial range](Three/BeneluxInitial.lean). Lean proves $F\le r$ for every $b\le 10^6$.
+* [Initial range](Three/BeneluxInitial.lean). Lean proves $F\le r$ for every $b\le 10^9$.
 * [Large values](Benelux/Main.lean). Lean proves the stronger conclusion $F\le D<r$ whenever $b^{31}\ge (2T)^{37}$. Thus the set of exceptional pairs is finite.
 * [Dependent pairs](Three/BeneluxDependent.lean). If either position has equal positive powers, the pair is in the classical family above. Conversely, each member of that family has matching supports and dependent second entries. In particular $F=1$ whenever either position has at most one prime divisor.
-* [Divisible pairs](Three/BeneluxPowers.lean). Suppose $a\mid b$ and $a+1\mid b+1$. If $b\mid a^3$ or $b+1\mid(a+1)^4$, then $b+1=(a+1)^2$ and $F=1$. For $D>1$, the [two quotient conditions](Three/BeneluxDivisible.lean) force one of two primitive $abc$ triples to have quality greater than $265/222$.
+* [Divisible pairs](Three/BeneluxFourth.lean). Suppose $a\mid b$ and $a+1\mid b+1$. If $b\mid a^4$ or $b+1\mid(a+1)^4$, then $b+1=(a+1)^2$ and $F=1$. For $D>1$, the [two quotient conditions](Three/BeneluxDivisible.lean) force one of two primitive $abc$ triples to have quality greater than $265/222$.
 
 The theorem [remaining](Benelux/Range.lean) collects necessary conditions for a violation. In particular both positions have at least two distinct primes and are multiplicatively independent. The verified interval still to investigate is
 
 $$
-10^6 < b \qquad\text{and}\qquad b^{31} < (2T)^{37}.
+10^9 < b \qquad\text{and}\qquad b^{31} < (2T)^{37}.
 $$
 
-A [separate C++ and Python search](benelux-search/README.md) found no violation through $b=2^{64}-2$. This is computational evidence. The Lean enumeration covers the first million. The two searches use the [same necessary inequalities](Three/BeneluxSearch.lean). Since $2rqF\mid b-a$ and $F>r$ would give $F\ge r+2$ by oddness,
+A [separate C++ and Python search](benelux-search/README.md) found no violation through $b=2^{64}-2$. This is computational evidence. The Lean enumeration covers the first billion. The two searches use the [same necessary inequalities](Three/BeneluxSearch.lean). Since $2rqF\mid b-a$ and $F>r$ would give $F\ge r+2$ by oddness,
 
 $$
 2r^3<b,\qquad 2r(r+2)q\le b-a.
 $$
 
-For $b\le10^6$ this forces $r<80$. For $r>1$ the [Lean computation](Three/BeneluxRows.lean) generates both entries of that position from $r$ by adding factors of 2 and primes dividing $r$. The other two entries would have to divide each other's twentieth powers because both are below $2^{20}$. The proof covers both placements, including $b+1=1{,}000{,}001$. The dependent case covers $r=1$.
+For $b\le10^9$ this forces $r<794$. For $r>1$ the [Lean computation](Three/BeneluxRows.lean) generates each large entry of that position from $r$ by adding factors of 2 and primes dividing $r$. First it bounds the radical of each possible neighbour $m$. Let $d$ be the product of its prime divisors through 3600. The [wheel calculation](Three/BeneluxWheel.lean) removes their powers using $t=m/\gcd(m,d^{30})$. Since $m<3600^3$, any repeated prime of $t$ would force $t$ to be a perfect square. This gives $dt\le 2R(m)$ for nonsquare $t$ and $d\le 2R(m)$ in general. When the resulting bounds leave an orientation open, Lean enumerates the smaller entry too. The remaining positions must divide each other's thirtieth powers since they are both below $2^{30}$. The proof includes $b+1=1{,}000{,}000{,}001$. The dependent case covers $r=1$.
+
+### Divisibility restrictions on an exception
+
+The [combined arithmetic theorem](Three/BeneluxCases.lean) uses only Mathlib and the elementary proofs. The following exclusions apply at arbitrarily large heights.
+
+* If $a\mid b$ and $b+1\mid(a+1)^3$, or $a+1\mid b+1$ and $b\mid a^3$, then $F=1$. The [mixed case](Three/BeneluxMixed.lean) forces the classical family.
+* If $a\mid b$ and $a+1\mid b+1$, a violation requires **both** $b\nmid a^4$ and $b+1\nmid(a+1)^4$. The [fourth-power argument](Three/BeneluxFourth.lean) reduces the last [quotient case](Three/BeneluxQuartic.lean) to $(D+1)^3-(D+1)+1=7^k$. In the [cubic ring](Three/BeneluxCubic.lean) with $T^3=T+1$, the norm of $x+T$ is $x^3-x+1$. The [unit calculation](Three/BeneluxUnits.lean), [residue tests](Three/BeneluxDigits.lean) and [5-adic argument](Three/BeneluxLift.lean) prove that every integer solution has $k\le1$.
+* For any $h>0$ satisfying $b\mid ha^2$ and $b+1\mid h(a+1)^2$, the [multiplier bound](Three/BeneluxMultiplier.lean) gives $b(b+1)D^2\le h(b-a)^2$. Indeed $b\mid hu^2$ and $b+1\mid hv^2$ imply $b(b+1)\mid h(uv)^2$. In particular $F^2\le D^2<h$, so $h\le r^2$ excludes a violation.
+
+If $b\mid a^3$ and $b+1\mid(a+1)^3$, any exception must therefore have **neither** $a\mid b$ nor $a+1\mid b+1$. It also has $a>1000$ and $b^3<4a^5$. For the [height estimate](Three/BeneluxCubicCaps.lean), put $x=a^3/b$, $y=(a+1)^3/(b+1)$, $t=y-x$ and $z=3x-(a-1)t$. The proof gives an exact expression for $9z-t^2$, a positive integer that cannot equal 1 modulo 3. If either position $(X,Y)$ also satisfies $Y\mid X^2$, the [sharper estimate](Three/BeneluxSquareCube.lean) gives $Y^3<9X^4$. It bounds a positive multiple of $\gcd(X,Y)$ by $3X^2/Y$ and uses $Y\mid\gcd(X,Y)^2$.
 
 ### Why large values are excluded
 
@@ -313,7 +323,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks eight statements, including the conditional reduction, the classification, the search inequalities and the initial range. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks seventeen statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

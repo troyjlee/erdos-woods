@@ -120,8 +120,60 @@ def search_bound : Prop :=
 def initial_bound : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
-    b ≤ 1000000 →
+    b ≤ 1000000000 →
     (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ≤
       min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
+
+def multiplier_gap : Prop :=
+  ∀ {a b h : ℕ}, a < b → 0 < h → b ∣ h*a^2 → b+1 ∣ h*(a+1)^2 →
+    let d := (b-a)/(Nat.gcd a b * Nat.gcd (a+1) (b+1))
+    b*(b+1)*d^2 ≤ h*(b-a)^2 ∧ d^2 < h
+
+def power_gap : Prop :=
+  ∀ {a b i j : ℕ}, a < b → b ∣ a^(i+2) → b+1 ∣ (a+1)^(j+2) →
+    ((b-a)/(Nat.gcd a b * Nat.gcd (a+1) (b+1)))^2 <
+      (Nat.gcd a b)^i * (Nat.gcd (a+1) (b+1))^j
+
+def Mixed.classification : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    ((a+1 ∣ b+1 ∧ b ∣ a^3) ∨ (a ∣ b ∧ b+1 ∣ (a+1)^3)) →
+    b+1 = (a+1)^2 ∧ (∃ k : ℕ, a+2 = 2^k) ∧
+      (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) = 1
+
+def Cubic.power_seven : Prop :=
+  ∀ {x : ℤ} {k : ℕ}, x^3-x+1 = 7^k → k ≤ 1
+
+def Divisible.fourth_cap : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 → (b ∣ a^4 ∨ b+1 ∣ (a+1)^4) →
+    b+1 = (a+1)^2 ∧
+      (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) = 1
+
+def SquareCube.first : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b → 32 ≤ b → b ∣ a^2 → b+1 ∣ (a+1)^3 →
+    Nat.gcd a b < 3*(a^2/b) ∧ b^3 < 9*a^4
+
+def SquareCube.second : Prop :=
+  ∀ {a b : ℕ}, a < b → 32 ≤ b+1 → b ∣ a^3 → b+1 ∣ (a+1)^2 →
+    Nat.gcd (a+1) (b+1) ≤ 3*((a+1)^2/(b+1)) ∧ (b+1)^3 < 9*(a+1)^4
+
+def CubicCaps.size : Prop :=
+  ∀ {a b : ℕ}, 1000 ≤ a → a < b → b ∣ a^3 → b+1 ∣ (a+1)^3 → b^3 < 4*a^5
+
+def restrictions : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p) <
+      (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) →
+    1000000000 < b ∧
+    (∀ h : ℕ, 0 < h → b ∣ h*a^2 → b+1 ∣ h*(a+1)^2 →
+      (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p)^2 < h) ∧
+    (a ∣ b → ¬ b+1 ∣ (a+1)^3) ∧
+    (a+1 ∣ b+1 → ¬ b ∣ a^3) ∧
+    (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) ∧
+    (b ∣ a^3 → b+1 ∣ (a+1)^3 → 1000 < a ∧ b^3 < 4*a^5 ∧
+      (b ∣ a^2 → b^3 < 9*a^4) ∧ (b+1 ∣ (a+1)^2 → (b+1)^3 < 9*(a+1)^4))
 
 end MeanScaleReference
