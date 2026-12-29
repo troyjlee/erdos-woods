@@ -50,8 +50,8 @@ theorem balance_le {u v : A.M.F} {Z : Finset ι} {y' : ∀ i, (A.res (P i)).M.F}
         balance d P y T β L u + (∑ i ∈ T, score L (dist (A.w420401 (P i) u) (y i))) * (16/L^2))
     (ht : Z ⊆ T) {v' : A.M.F}
     (near : ∀ i ∈ Z, dist (A.w420401 (P i) v') (y' i) ≤ dist (A.w420401 (P i) v) (y i) + 1/L)
-    (hD : d.D v' ≤ d.D v + F) (hF : β * F ≤ N / L^2) (hN : 0 ≤ N) :
-    balance d P y' Z β L v' ≤ (c + 129/L^2)*N := by
+    (hD : d.D v' ≤ d.D v + F) (hF : β * F ≤ 212 * N / L^2) (hN : 0 ≤ N) :
+    balance d P y' Z β L v' ≤ (c + 340/L^2)*N := by
   have small : (∑ i ∈ T, score L (dist (A.w420401 (P i) u) (y i))) ≤ 8 * N := by
     unfold balance at base
     linarith only [base, mul_nonneg hβ (d.w285291 fu),mul_le_mul_of_nonneg_right hc hN]

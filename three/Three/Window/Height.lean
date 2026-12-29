@@ -33,14 +33,14 @@ theorem bounded : Bounded adjusted s.base scale := by
 theorem geometry : Geometry s F m R := by
   refine ⟨inputs,bounded,δ_upper,N_upper,by decide +kernel,by decide +kernel,?_⟩
   rw [eq]
-  exact pays (W:=7) (V:=Volume.factor 59 D) (by decide)
+  exact pays (V:=Volume.factor 59 D)
     (by decide +kernel : 0 < z) Broad.width (by decide +kernel)
 
 theorem single_scale : Threshold.Estimate ((2:ℝ)^251732) := by
   exact height (r:=1099511627776) (l:=188) (C:=100) (H:=251732) (j:=134796) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
-theorem estimate : Threshold.Estimate ((9:ℝ)/16 * 2^215858) :=
+theorem estimate : Threshold.Estimate ((7:ℝ)/15 * 2^215737) :=
   ErdosWoods.Three.Decoupled.estimate_dec
 
 #print axioms estimate

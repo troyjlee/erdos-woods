@@ -5,9 +5,9 @@ import Three.Residue.MinorStep
 # A uniform taper budget through the energy iteration
 
 In each step the rescaling grows by a factor k/(k−4), where the order k
-is at least the mesh squared times seven halves. This cost fits in one hundredth
+is at least the mesh squared times seven tenths. This cost fits in one fiftieth
 of the increase in the normalized joint budget. Thus the total rescaling
-is at most 1.07, small enough to fit the remaining height and mass margins.
+is at most 1.14, small enough to fit the remaining height and mass margins.
 -/
 
 set_option autoImplicit false
@@ -21,8 +21,8 @@ open w439130.E.w999802
 variable [v080436] {s : Sc} {M : ℝ≥0} {a : ℝ}
 
 theorem Window.after_cost (h : Window s) (hM : 1 ≤ M) (ha : a ≤ 7)
-    (hMa : (M:ℝ) ≤ 1 + a/100) {k : ℕ} (hk : s.lam * order s ≤ k) :
-    1 ≤ after k M ∧ ((after k M):ℝ) ≤ 1 + (a + 129/(mesh s)^2)/100 := by
+    (hMa : (M:ℝ) ≤ 1 + a/50) {k : ℕ} (hk : s.lam * order s ≤ k) :
+    1 ≤ after k M ∧ ((after k M):ℝ) ≤ 1 + (a + 340/(mesh s)^2)/50 := by
   have big : (8:ℝ) ≤ k := by linarith only [h.probe_big,hk]
   have k₄ : (4:ℝ≥0) ≤ k := by exact_mod_cast (show (4:ℝ) ≤ k by linarith)
   have n : 0 < (k:ℝ)-4 := by linarith
@@ -32,22 +32,22 @@ theorem Window.after_cost (h : Window s) (hM : 1 ≤ M) (ha : a ≤ 7)
     push_cast
     field_simp
     ring
-  have bound : 4*(M:ℝ)/(k-4:ℝ) ≤ (129/100)/(mesh s)^2 := by
+  have bound : 4*(M:ℝ)/(k-4:ℝ) ≤ (340/50)/(mesh s)^2 := by
     have hh := h.mesh_pos
     rw [div_le_div_iff₀ n (by positivity)]
-    have b : 4*(M:ℝ) ≤ 9/2 := by linarith only [ha,hMa]
+    have b : 4*(M:ℝ) ≤ 23/5 := by linarith only [ha,hMa]
     linarith only [mul_le_mul_of_nonneg_right b (sq_nonneg (mesh s)),
       h.probe, hk,sq_nonneg (mesh s),
       show 1000 ≤ (mesh s)^2 by nlinarith only [h.mesh_floor]]
   constructor
   · rw [←NNReal.coe_le_coe,id,NNReal.coe_one]
     exact hM'.trans (le_add_of_nonneg_right (div_nonneg (by positivity) n.le))
-  rw [id,show 129/(mesh s)^2 = 100*((129/100)/(mesh s)^2) by ring]
+  rw [id,show 340/(mesh s)^2 = 50*((340/50)/(mesh s)^2) by ring]
   linarith only [bound,hMa]
 
 theorem Window.reserve_taper (h : Window s) {D : ℝ}
     (hb : chargeRate s * D ≤ a * countSites s)
-    (ha : a ≤ 7) (hMa : (M:ℝ) ≤ 1 + a/100) : M * D ≤ credit s := by
+    (ha : a ≤ 7) (hMa : (M:ℝ) ≤ 1 + a/50) : M * D ≤ credit s := by
   apply h.rate_bound
   rw [mul_left_comm]
   refine (mul_le_mul_of_nonneg_left hb (NNReal.coe_nonneg M)).trans ?_

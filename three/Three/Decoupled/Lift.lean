@@ -63,7 +63,7 @@ structure PrimeLiftDec (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0
   w903153 : move 0 = 1
   w299417 : ∀ z, w989505 K q w734448 z →
     w587580 (w982874 (move z) frame) (G.v099498 dep z frame) K.π
-  depth_count : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5
+  depth_count : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) = 5
   dist_o : Real.log (q : ℕ) * dist Λ v887503.o ≤
     1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J
   top_dec : ∀ (y : A.M.F) (e : ℝ), K.w410513 y → 0 ≤ e →
@@ -1917,7 +1917,7 @@ end FromGoodPrime
 theorem primeDec {e_small H_supply : ℝ} {k_sym k_sym_fine : ℕ}
     (hu : ValidBase K) (supply : SupplyDec K e_small H_supply) (hp : K.w007501)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16)
-    (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5)
+    (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) = 5)
     (hτ_cub : ∑ β : w036615 dep, spikeCost β * (τ (G.w036615.v153197 β) : ℝ) ^ 3 ≤ 78 / 5)
     (hk1 : 300 * ((K.Q : ℝ) ^ 16 * Real.sqrt K.Q) ≤ (2 : ℝ) ^ k_sym)
     (hk2 : 2 ^ (2 * k_sym) * 2 ≤ K.Q ^ 50)
@@ -1948,12 +1948,12 @@ theorem primeDec {e_small H_supply : ℝ} {k_sym k_sym_fine : ℕ}
     fun l => m * w183528 K τ l, move, hg.mem, ((A.pl q).w453492 _ 0).2.1, R.w495615,
     fun _ => hu.size_mem _, w938749, w354342, w399197, fun z hz => (hoff z hz).2,
     h5, dist_o_dec hu hs h16 hτ_cub hg,
-    fun y e hy he ht => (top_dec_of_good hu hs h16 h5 hτ_cub hg hk1 hk2 hk3 y e hy he ht).trans
+    fun y e hy he ht => (top_dec_of_good hu hs h16 h5.le hτ_cub hg hk1 hk2 hk3 y e hy he ht).trans
       (by have := hu.w978070 11; have := hu.w705503; have := w603083 y.w219048; gcongr; norm_num),
-    top_dec_of_good hu hs h16 h5 hτ_cub hg hk1 hk2 hk3,
-    top_core_of_good hu hs h16 h5 hτ_cub hg hk2_fine hk3_fine,
+    top_dec_of_good hu hs h16 h5.le hτ_cub hg hk1 hk2 hk3,
+    top_core_of_good hu hs h16 h5.le hτ_cub hg hk2_fine hk3_fine,
     lower_dec_of_good hu hs h16 hg,
-    small_dec_of_good hu hs h16 h5 hg⟩, hdvd, fun ω hω hτ =>
+    small_dec_of_good hu hs h16 h5.le hg⟩, hdvd, fun ω hω hτ =>
     ⟨R.w368079 q m ω, ((A.pl q).w453492 _ 0).2.1, point_dec_of_good hu hs h16 hg ω hτ (w597636 ω hω),
       fun z hz w465981 => point_move_dec hu hs hg ω z _ w465981 (hoff z hz).1⟩⟩
 

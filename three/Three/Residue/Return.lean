@@ -33,10 +33,10 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
     MeasuredLevel d b C J t := by
   let _ := localScale t
   have hc' : 99 ≤ 3*b-24 := by omega
-  have frame : ∀ l : ℝ, t ^ b / 2 ≤ l → l ≤ t ^ b → Window ⟨J,l⟩ :=
+  have frame : ∀ l : ℝ, 7/10 * t ^ b ≤ l → l ≤ 71/100 * t ^ b → Window ⟨J,l⟩ :=
     fun _ lo hi => ⟨h.lower hc',
-      (div_le_div_of_nonneg_right (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,
-      b,hb',hb,hi,h.height⟩
+      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.one hb) (by norm_num)).trans lo,
+      b,hb',hb,hi.trans (mul_le_of_le_one_left (pow_nonneg h.pos.le b) (by norm_num)),h.height⟩
   have e_t : ∀ s : Sc, v594492 s = t := fun _ => rfl
   have ht : 7 ≤ t := le_trans (by norm_num) h.huge
   have htJ := (h.lower hc').tJ
@@ -69,9 +69,9 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
   obtain ⟨yset,card,main⟩ := hl.mono (w424522 := 10 * w485201 s 4) (e' := 10 * w485201 s 4) accuracy' accuracy'
   refine ⟨y,yset,hy.fin,hy.mean,hy.range.2 _ (by simp [e_t]), ?_, hy.ht.trans ?_, card, ?_⟩
   · exact top_le_iff.1 (hy.range.1 ▸ y.anti (by simp [e_t]))
-  · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s + extra s (j.val+1) ≤ t ^ C * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 := by
+  · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s + extra s (j.val+1) ≤ t ^ C * (22 * 10^30 * (2 * Real.log J + 4)^5) / 4 := by
       have nonneg : 0 ≤ reserve s := mul_nonneg (by norm_num) a.narrow_pos.le
-      have raw : 2 * cycles s ^ (j.val+1) * reserve s + extra s (j.val+1) ≤ t ^ (3*b+14) * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 := a.height_raw hj (hΛ l l.2).2
+      have raw : 2 * cycles s ^ (j.val+1) * reserve s + extra s (j.val+1) ≤ t ^ (3*b+14) * (22 * 10^30 * (2 * Real.log J + 4)^5) / 4 := a.height_raw hj (hΛ l l.2).2
       have hz : 0 ≤ 2 * Real.log J + 4 := zero_le_one.trans a.cycle_one
       exact le_trans (by linarith only [nonneg,raw]) (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ h.one hC) (by positivity)) (by norm_num))
     simp only [slopeCost,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢

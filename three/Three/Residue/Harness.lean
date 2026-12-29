@@ -27,9 +27,9 @@ theorem Window.extra_mesh (hs : Window s) : 16 ≤ mesh s :=
   le_trans (by norm_num) hs.mesh_floor
 
 theorem Window.cost_sum (hs : Window s) {c : ℝ} (hc : c ≤ 7) :
-    c + 129/(mesh s)^2 ≤ 8 := by
-  have h : 129/(mesh s)^2 ≤ 1 := (div_le_one (pow_pos hs.mesh_pos 2)).2
-    (by nlinarith only [hs.extra_mesh])
+    c + 340/(mesh s)^2 ≤ 8 := by
+  have h : 340/(mesh s)^2 ≤ 1 := (div_le_one (pow_pos hs.mesh_pos 2)).2
+    (by nlinarith only [hs.mesh_floor])
   linarith only [hc,h]
 
 theorem Window.slack (hs : Window s) : slack s.w900349 s.J (mesh s) := by
@@ -138,7 +138,7 @@ structure Tally (d : v622112 A) (T : Towers 𝒮) (c : v887503 2 (size 2 s))
   mem : ∀ i < 2, c.name i ∈ I
   fix : ∀ p, v050344 (w886509 I) (uo p)
   centered : ∀ p, (uo p).v463997 = 0
-  small : ∃ M : ℝ≥0, 1 ≤ M ∧ (M:ℝ) ≤ 1 + a/100 ∧ ∃ Z : Finset (w353565 10 s.J), w953472 ς (fun p => p ∈ Z) ∧
+  small : ∃ M : ℝ≥0, 1 ≤ M ∧ (M:ℝ) ≤ 1 + a/50 ∧ ∃ Z : Finset (w353565 10 s.J), w953472 ς (fun p => p ∈ Z) ∧
     (∀ p ∈ Z, w652623 (T.low p) c I (M*δ) (M • uo p)) ∧ ledger d 𝒮 u uo Z ≤ a * countSites s
 
 
@@ -179,7 +179,7 @@ theorem Window.close_site (hs : Window s) (fin : A.w152852 u)
 
 theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a ≤ 7)
     (hd : d.w339979 2000) (hδ : δ ≤ depth s/2) :
-    ∃ M : ℝ≥0, (M:ℝ) ≤ 107/100 ∧
+    ∃ M : ℝ≥0, (M:ℝ) ≤ 114/100 ∧
       At d T c I (M • u) (fun p => M • uo p) (M * R) (credit s) ς (depth s) (depth s) := by
   obtain ⟨M,hm,hM,Z,hZ,stable,bill⟩ := st.small
   have b : chargeRate s * d.D u ≤ a * countSites s :=
@@ -191,7 +191,7 @@ theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a
     intro t ht
     have t' := mul_le_mul_of_nonneg_left ht (NNReal.coe_nonneg M)
     have m' := mul_le_mul_of_nonneg_right (le_trans hM
-      (by linarith only [ha] : 1+a/100 ≤ 2)) (show 0 ≤ depth s by linarith only [hs.depth_large])
+      (by linarith only [ha] : 1+a/50 ≤ 2)) (show 0 ≤ depth s by linarith only [hs.depth_large])
     linarith only [t',m']
   refine ⟨M,by linarith only [hM,ha],((rat'.smul hd M).mono le_rfl paid),st.mem,
     fun p => (w140289 _).1.smul M _ (st.fix p),hZ.mono le_rfl fun p hp => ⟨?_,?_⟩⟩
@@ -205,7 +205,7 @@ def Interpolates (d : v622112 A) (𝒮 : w181769.w889322 A 2 10 s)
     (∀ p ∈ Z', dist (A.w420401 p.1 u') ((𝒮 p).v133105 (uo' p)) ≤
       dist (A.w420401 p.1 v) ((𝒮 p).v133105 (uo p)) + 1/mesh s) →
     d.D u' ≤ d.D v + energyFee s →
-    ledger d 𝒮 u' uo' Z' ≤ (a + 129/(mesh s)^2)*countSites s
+    ledger d 𝒮 u' uo' Z' ≤ (a + 340/(mesh s)^2)*countSites s
 
 theorem Window.bootstrap {c : v887503 2 (w439130.E.w999802.size 2 s)} (hs : Window s) (st : Tally d T c I u uo R ς δ a)
     (ha : a ≤ 7) (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) :

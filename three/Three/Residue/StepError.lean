@@ -3,8 +3,10 @@ import Three.Residue.StepRoom
 /-!
 # Error propagation in the successor step
 
-The exact splitting and unit-cost source transfer leave two
-linear error inequalities. We remove the separate range and
+The lower shear costs at most 39ρ times the previous signal error,
+the upper costs at most 78ρ, and the new signal costs at most 31ρ
+before additive errors. Thus a multiplier 32ρ preserves the three
+allowances in the proportions 5/4, 5/2 and 1. We remove the separate range and
 height comparisons of Project 11, P.M79209. The latter
 are replaced by `Window.step_room`.
 -/
@@ -17,16 +19,16 @@ open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 open w439130.E.w999802
 
-theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 61 * ρ ≤ Θ)
+theorem step_error {P Θ ε ρ t l e : ℝ} (ht : 10 ^ 6 ≤ t) (hρ : 1 ≤ ρ) (hΘ : 32 * ρ ≤ Θ)
     (hε : 0 < ε) (w911673 : 10^6 ≤ ε ^ 2 * l) (w316566 : ε ≤ 1) (hP : 1 ≤ P)
     (hl : 40 * ρ * P * t ^ 2 ≤ l) (he : e = P * ε * l) :
     30 ≤ e ∧
     9 * P * ε + 9 * P * ε + (2 * (9 * P * ε) + l⁻¹ ^ 1) + (2 * (9 * P * ε) + l⁻¹ ^ 1 + 3 * l⁻¹ ^ 1) ≤
       9 * (P * Θ) * ε ∧
     2 * (9 * P * ε) + l⁻¹ ^ 1 + 2 * l⁻¹ ^ 1 ≤ 9 * (P * Θ) * ε ∧
-    2 * (ρ * (6 * e)) + 2 * ρ * (12 * e) + 1 + 1 ≤ P * Θ * ε * l ∧
-    2 * (ρ * (6 * e + 2 * (12 * e)) + 1) ≤ P * Θ * ε * l ∧
-    ρ * (7 * e) + 2 * ρ * (12 * e) + 5 ≤ 2 * (P * Θ * ε * l) ∧
+    2 * (ρ * (6 * (5/4 * e))) + 2 * ρ * (12 * e) + 1 + 1 ≤ 5/4 * (P * Θ * ε * l) ∧
+    2 * (ρ * (6 * (5/2 * e) + 2 * (12 * e)) + 1) ≤ 5/2 * (P * Θ * ε * l) ∧
+    ρ * (7 * e) + 2 * ρ * (12 * e) + 5 ≤ P * Θ * ε * l ∧
     ρ * (7 * e) + 2 * ρ * (12 * e) + 4 ≤ P * Θ * ε * l := by
   have w038255 : 1 ≤ t := le_trans (by norm_num) ht
   have w342257 : 1 ≤ t ^ 2 := one_le_pow₀ w038255

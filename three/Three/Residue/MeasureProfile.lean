@@ -1,3 +1,4 @@
+import Three.Residue.Exposed
 import Three.Residue.HeightLaw
 import P.M33960
 import Three.Residue.MeasureBand
@@ -52,6 +53,7 @@ def MeasuredBand (𝒥 : w090445 W n η Λ) : Prop :=
     w075803.w216828 ζ (w262536 η Λ) (w207313 η Λ) lam ∧ v307400 ζ (w262536 η Λ) ∧
     ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
       w369767 (fun ω α => E α ω) →
+      GaussianMid (ζ E a) (w075803.w158275 𝒥 E a) ∧
       GaussianGap (ζ E a) (w075803.w158275 𝒥 E a) ∧
       dist (ζ E a) (w075803.w158275 𝒥 E a) ^ 2 ≤ n * (∑ q, (a q : ℝ)) ^ 2 * (Λ.card * (9 / 64 * η ^ 3 * lam ^ 2)) ∧
       dist (ζ E a) (w075803.w158275 𝒥 E a) ^ 2 ≤
@@ -85,7 +87,7 @@ private theorem measured [W.IsDense] {D : v873289 W} (S : w911996 D) (h : w69552
     exact (S.link η l (h.par l l.2) (hI l l.2) (L l) _ _ (w551233.w185481 j.2 hE)).symm
   have steps : w727035 p (∑ l ∈ Λ, (lo η l).toNNReal • w609296 η l) := w727035.v078602 fun l hl => (w516697 (hI l hl)).smul _
   rw [S.w280015 hI 𝒥 link hE a]
-  exact ⟨S.gaussianGap ok.pf steps (mesh_le_identity h) hE a,
+  exact ⟨S.extrapolate ok.pf steps (mesh_le_identity h) hE a, S.gaussianGap ok.pf steps (mesh_le_identity h) hE a,
     (S.w343521 ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left w305471 (by positivity)),
     discrepancy_gram S ok.pf steps hE a w305471⟩
 
@@ -97,9 +99,9 @@ private theorem transfer (c : Core W) {𝒥 : w090445 c.W' n η Λ} (h : Measure
   refine ⟨w843581 c ζ, w097463 c zeta, exact.v133105 c, fun E a hE => ?_⟩
   have w158275 : w075803.w158275 w864376 E a = c.v133105 (w075803.w158275 𝒥 E a) := e _ _
   rw [w158275]
-  exact ⟨GaussianGap.image c _ _ (w305471 E a hE).1,
-    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.1,
-    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.2⟩
+  exact ⟨GaussianMid.image c _ _ (w305471 E a hE).1, GaussianGap.image c _ _ (w305471 E a hE).2.1,
+    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.2.1,
+    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.2.2⟩
 
 open Classical in
 theorem measuredGrid (W : w630197 p) (n : ℕ) (η : ℝ) (Λ : Finset ℝ) (h0 : 0 < η) (h4 : η < 1 / 4)

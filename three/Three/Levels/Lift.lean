@@ -80,7 +80,11 @@ theorem lift : CanLift := by
     unfold Lift.w513643 Lift.w676101
     refine cost.trans ((mul_le_mul_of_nonneg_left h.2.2.2.2.1 u0).trans ?_)
     change u * ((1 + 4 / W.t) * ((j : ℕ) + 1) * u * _ * z + _) ≤ _
-    linarith only [mul_le_mul_of_nonneg_right up (show 0 ≤ W.t^W.C * (8 * 10^39 * (2 * Real.log W.J + 4)^5) by positivity)]
+    have eu : 22 * u ≤ 16 * W.t^(W.b+1) := by
+      have le : u ≤ (l:ℝ) := mul_le_of_le_one_right hl.1.le (by linarith)
+      change u ≤ 7071/10000 * W.t^(W.b+1) at le
+      linarith only [le,pow_pos t0 (W.b+1)]
+    linarith only [mul_le_mul_of_nonneg_right eu (show 0 ≤ W.t^W.C * (10^30 * (2 * Real.log W.J + 4)^5) by positivity)]
   · refine hB1.trans (h.2.2.2.2.2.1.trans ?_)
     have e : 10 * W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := by
       rw [pow_succ,←mul_assoc]
@@ -112,7 +116,7 @@ theorem lift : CanLift := by
     rw [v746865.w817772] at round
     refine (dist_triangle _ _ _).trans (add_le_add round ?_)
     rw [w903466.v039638]
-    have u' : u ≤ 18 / 25 * W.t^(W.b+1) := by
+    have u' : u ≤ 7071 / 10000 * W.t^(W.b+1) := by
       have a : u ≤ (l:ℝ) := mul_le_of_le_one_right hl.1.le (by linarith)
       refine a.trans ?_
       change 7071/10000 * W.t^(W.b+1) ≤ _

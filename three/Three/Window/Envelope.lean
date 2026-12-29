@@ -7,7 +7,7 @@ import Three.Refine.WideMass
 
 Only the five depth-one shifts have a nonzero Gaussian loss.
 Each encounters at most four previous shifts of depth one, and
-each of these costs a factor at most exp(0.16711).
+each of these costs a factor at most exp(0.1683505).
 -/
 
 set_option autoImplicit false
@@ -69,7 +69,7 @@ open Refine.Tilt (surcharge fee fee_prefix)
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
     (6*(Fintype.card Labels:ℝ)+3)*(params σ).Δ + (params σ).N +
-      6*Fintype.card Labels + 24 ≤ 14287/100000*σ := by
+      6*Fintype.card Labels + 24 ≤ 144011/1000000*σ := by
   norm_num [count,params,parameters,apertures,radius,W]
   linarith only [huge σ h]
 

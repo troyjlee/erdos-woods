@@ -5,7 +5,7 @@ import Three.Window.Numbers
 /-!
 # Parameters for the exact Gaussian comparison
 
-The physical widths are N/σ = 1/7 and Δ/σ = 1/9076369.
+The physical widths are N/σ = 18/125 and Δ/σ = 1/9004334.
 The denominator D used in the final cost is slightly smaller.
 The Gaussian density estimate below will pay for that difference.
 -/
@@ -16,13 +16,13 @@ namespace ErdosWoods.Three.Window.Broad
 open w439130 w439130.w873140 w357961
 open Ambient Volume Volume.Two
 
-def a : ℝ := 124109/100000
-def W : ℕ := 9076369
-def apertures : ℝ × ℝ := (1/7,7/W)
+def a : ℝ := 12410991/10000000
+def W : ℕ := 9004334
+def apertures : ℝ × ℝ := (18/125,125/18/W)
 
 def s : Scale :=
-  ⟨⟨2*a,2*a/7,by norm_num [a],by norm_num [a]⟩,7/W,by norm_num [W]⟩
-def D : ℕ := 8057988
+  ⟨⟨2*a,2*a*18/125,by norm_num [a],by norm_num [a]⟩,125/18/W,by norm_num [W]⟩
+def D : ℕ := 8043459
 /-- A larger comparison scale pays for all but 1/65536 of one unit of
 the additive allowance, saving a factor of two in the normalization. -/
 def F : ℝ := factor 59 D
@@ -36,7 +36,7 @@ theorem A_upper : s.base.A ≤ Bridge.scale := by
 
 theorem ε_upper : s.base.ε ≤ 1 := by norm_num [s,a]
 theorem δ_upper : s.δ ≤ 1 := by norm_num [s,W]
-theorem width : s.base.N = 1/7 := by norm_num [s,a,w560388.w816080.N]
+theorem width : s.base.N = 18/125 := by norm_num [s,a,w560388.w816080.N]
 theorem N_upper : s.base.N ≤ 1 := by rw [width]; norm_num
 theorem N_lower : 1 ≤ (Bridge.scale:ℝ)*s.base.N := by
   rw [width]
@@ -63,7 +63,7 @@ theorem admissible (σ : ℝ) (hσ : m ≤ σ) :
     repeat' first | constructor | linarith only [h,h2,h3]
   · norm_num [apertures,lengthScale,W,e,a]
 
-def surplus : ℝ := ((1273/1000)^16 * Simplex.boost) * box (2*a) (1/W)*11/500
+def surplus : ℝ := ((1273/1000)^16 * Simplex.boost) * box (2*a) (1/W)*18062/1000000
 
 theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := by
   have d : radius (Fintype.card (G.w036615 depth)) 2 a e apertures = 1/W := by
@@ -75,7 +75,7 @@ theorem quarter_price : 4 * quarter depth 2 a e apertures = box (2*a) (1/W) := b
 theorem reserved_mass : (1+1/65536)*(box (2*a) (1/D)/4) ≤ surplus := by
   unfold surplus
   rw [box_eq,box_eq]
-  have rat : (1+1/65536)*((((1:ℝ)/D)^2/8)^16/4) ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16*11/500 := by
+  have rat : (1+1/65536)*((((1:ℝ)/D)^2/8)^16/4) ≤ ((1273/1000)^16 * Simplex.boost) * (((1:ℝ)/W)^2/8)^16*18062/1000000 := by
     norm_num [D,W,Simplex.boost,Simplex.pooledCost,Simplex.sectionCost,
       Finset.sum_range_succ,Nat.choose,Nat.factorial]
   have z := mul_le_mul_of_nonneg_left rat (Real.exp_pos (-27*(2*a)^2/4)).le

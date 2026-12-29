@@ -45,15 +45,17 @@ theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w31
   · rw [inv_le_iff_one_le_mul₀ hl]
     nlinarith
 
-theorem start_score {L a : ℝ} (hL : 10 ≤ L) (ha : 0 ≤ a) (ha' : a ≤ 1) :
-    score L a ≤ 4 := by
+theorem start_score {L a : ℝ} (hL : 100 ≤ L) (ha : 0 ≤ a) (ha' : a ≤ 1) :
+    score L a ≤ 3 := by
   have hl : 0 < L := by linarith
   have h := smooth_le (L:=L) ha zero_le_one (by simpa using ha' : a ≤ 0 + 1)
   rw [show smooth L 0 = L by rw [smooth, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hl.le]] at h
-  rw [score,← Real.log_le_log_iff (Real.exp_pos _) (by norm_num : (0:ℝ)<4),Real.log_exp,div_le_iff₀ hl,
-    show (4:ℝ) = 2^2 by norm_num, Real.log_pow]
-  push_cast
-  nlinarith only [h,hL,mul_le_mul_of_nonneg_right Real.log_two_gt_d9.le hl.le]
+  rw [score,← Real.log_le_log_iff (Real.exp_pos _) (by norm_num : (0:ℝ)<3),Real.log_exp,div_le_iff₀ hl]
+  have hh := Real.log_le_log (by norm_num : (0:ℝ) < 2^3) (show (2:ℝ)^3 ≤ 3^2 by norm_num)
+  rw [Real.log_pow,Real.log_pow] at hh
+  push_cast at hh
+  linarith only [h,hL,mul_le_mul_of_nonneg_right Real.log_two_gt_d9.le hl.le,
+    mul_le_mul_of_nonneg_right hh hl.le]
 
 theorem Window.angular [v080436] {s : Sc} (h : Window s) {k : ℝ}
     (e : 5 * slender s ^ 2 * k ≤ 2 * amplitude s ^ 2) : 2*k / rim s ≤ depth s/2 := by
@@ -68,8 +70,8 @@ theorem Window.initial_ledger [v080436] {A : v746865} {d : v622112 A}
     ledger d 𝒮 u uo Z ≤ cap s 0 * countSites s := by
   have h1 := (mul_le_mul_of_nonneg_left hu hs.rate_pos.le).trans hs.start_cost
   have h2 := Finset.sum_le_card_nsmul Z (fun p => score (mesh s)
-      (dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)))) 4
-    (fun p _ => start_score hs.mesh_large dist_nonneg (h p))
+      (dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)))) 3
+    (fun p _ => start_score hs.mesh_floor dist_nonneg (h p))
   rw [nsmul_eq_mul] at h2
   have h3 : (Z.card : ℝ) ≤ countSites s := Nat.cast_le.mpr (w353565.v728609 Z)
   rw [ledger,balance, cap,Nat.cast_zero,zero_mul,add_zero]

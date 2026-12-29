@@ -81,7 +81,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
     R ≤ s.lam * (20 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 100 * s.lam * amplitude s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
-    Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 129/(mesh s)^2) ∧
+    Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 340/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + depth s ^ 2 / 2 ∧
     w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * depth s + 5 := by
   intro st hR ha hu hn i

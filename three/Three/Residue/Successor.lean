@@ -69,16 +69,19 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w650868 := hadm.boost_one
   have w160814 := hadm.smul_scale
   have hk := lt_of_le_of_lt hkj hjn
-  have scale_bound {n : ℕ} (ne : n ≤ 2) : 10^6 * boost s ^ n ≤ v594492 s^21 :=
-    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ w650868 ne) (by norm_num)).trans hadm.boost_full
-  have box_width : boost s ^ k * stageWidth s ≤ shortWidth s := by
+  have scale_bound {n : ℕ} (ne : n ≤ 2) : 10^6 * price s ^ n ≤ v594492 s^21 :=
+    (mul_le_mul_of_nonneg_left ((hadm.price_pow n).trans (pow_le_pow_right₀ w650868 ne))
+      (by norm_num)).trans hadm.boost_full
+  have sw : 0 ≤ stageWidth s := (by norm_num : (0:ℝ) ≤ 2).trans hadm.stage_pos
+  have box_width : price s ^ k * stageWidth s ≤ shortWidth s := by
+    refine le_trans (mul_le_mul_of_nonneg_right (hadm.price_pow k) sw) ?_
     unfold stageWidth
     linarith only [hadm.short_width (show k ≤ 1 by omega)]
-  have exit_width : boost s ^ k * boost s * stageWidth s ≤ width s := by
+  have exit_width : price s ^ k * price s * stageWidth s ≤ width s := by
+    rw [←pow_succ]
+    refine le_trans (mul_le_mul_of_nonneg_right (hadm.price_pow (k+1)) sw) ?_
     unfold stageWidth
-    have b := hadm.boost_width (show k+1 ≤ 2 from hk)
-    rw [pow_succ] at b
-    linarith only [b]
+    linarith only [hadm.boost_width (show k+1 ≤ 2 from hk)]
   obtain ⟨w570428, w074350, w809400, w888237, w539055, w892391⟩ := hadm.step_room hk
   obtain ⟨n1, w533896, w211120, w002111, w282909, w829801, w861260⟩ :=
     step_error (e := boost s ^ k * slender s * s.lam) ht w168213
@@ -109,7 +112,7 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   obtain ⟨u0, w639214, w140355⟩ := w842990 (w136914 B.Y) (hadm.on_grid _ _ (hadm.size_bumps le_rfl) hY)
     fun ω => (w439130.E.w999802.w144679 B.Y ω).trans (by exact_mod_cast w448083 (by omega))
   obtain ⟨u, b, hu, w549478, w774095⟩ := hadm.paired hA (𝒮 := 𝒮) (k := 2 * 2 + 50 - k) (j := j)
-    (one_le_pow₀ w650868) box_width (scale_bound (by omega)) B (θ := θ) (y := y) (y₄ := y₄)
+    (one_le_pow₀ hadm.price_one) box_width (scale_bound (by omega)) B (θ := θ) (y := y) (y₄ := y₄)
     (y' := y') (by omega) (by omega) hjn hθ w251492 w639214 w570428 w074350 n1 (fun p => ⟨w716559 p, w229982 p⟩) w962612 w702955 w140355
   have hJ1 : (1 : ℝ) ≤ s.J := w239942.trans ((le_self_pow₀ w239942 (by norm_num)).trans w308795)
   have hj1 : j + 1 ≤ 2 := hjn
@@ -160,14 +163,14 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
       exact mul_le_mul_of_nonneg_left hp.1 (rho s).2, (w688135 p hp.2.2).1⟩
   obtain ⟨w962502, w695579⟩ := hadm.correct hA (𝒮 := 𝒮) (k := 2 * 2 + 49 - k) (j := j + 1) (Q := s.v115716 2 10 (2 * 2 + 50 - k))
     (Z := B.w864864) (x := id) (v := rho s • u) (b := fun p => rho s • b p) (Y := Y)
-    (boost s ^ k * boost s) (one_le_mul_of_one_le_of_one_le (one_le_pow₀ w650868) w650868)
+    (price s ^ k * price s) (one_le_mul_of_one_le_of_one_le (one_le_pow₀ hadm.price_one) hadm.price_one)
     (by rw [←pow_succ]; exact scale_bound hk) exit_width (by omega) (by omega)
     hj1 (w448083 (by omega)) (hu.smul hA _) w809400 w888237 w109255 w556062 w892596
   refine ⟨Y, fun p => (w556062 p).1, ?_, fun V hV w245832 => ?_⟩
   swap
   · rw [show 2 * 2 + 50 - (k + 1) = 2 * 2 + 49 - k by omega] at w245832
     obtain ⟨w, hw, w188908⟩ := w695579 V hV w245832
-    rw [pow_succ (boost s) k]
+    rw [pow_succ (boost s) k, pow_succ (price s) k]
     exact ⟨w, hw.mono w539055 w892391, w188908.mono w211120 w861260⟩
   rw [pow_succ (boost s) k, Nat.add_sub_add_right]
   refine (((w167360.v873474 w510323).v873474 w774095).v873474 w962502).mono w533896 fun p ⟨⟨⟨H1, H0⟩, Hc⟩, Hp⟩ => ⟨?_, ?_, fun E hE => (Hp E hE).trans w829801⟩

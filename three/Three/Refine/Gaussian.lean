@@ -60,7 +60,7 @@ private lemma derivative (x : ℝ) : HasDerivAt F₀ (T (x^2 / 2)) x := by
 variable {edge price : ℝ}
 
 private def Covers (edge price : ℝ) : Prop :=
-  1 - 2*price ≤ (2507/1000:ℝ)⁻¹ * (F₀ edge - F₀ (-edge))
+  1 - 2*price ≤ (250664/100000:ℝ)⁻¹ * (F₀ edge - F₀ (-edge))
 
 private lemma mass (h : 0 < edge) (hp : Covers edge price) (ht : 2*price ≤ 1) :
     1 - 2*price ≤ (gaussianReal 0 1).real (Ioo (-edge) edge) := by
@@ -73,13 +73,13 @@ private lemma mass (h : 0 < edge) (hp : Covers edge price) (ht : 2*price ≤ 1) 
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => derivative x) hf
   have hh : -edge ≤ edge := by linarith
   have hl : 1 - 2*price ≤ ∫ x in (-edge)..edge, gaussianPDFReal 0 1 x := by
-    apply le_trans (b := ∫ x in (-edge)..edge, (2507/1000:ℝ)⁻¹ * f x)
+    apply le_trans (b := ∫ x in (-edge)..edge, (250664/100000:ℝ)⁻¹ * f x)
     · rw [intervalIntegral.integral_const_mul, hh']
       exact hp
     refine intervalIntegral.integral_mono_on hh (hf.const_mul _)
       (integrable_gaussianPDFReal 0 1).intervalIntegrable ?_
     intro x _
-    have hu : Real.sqrt (2 * Real.pi) ≤ 2507/1000 := by
+    have hu : Real.sqrt (2 * Real.pi) ≤ 250664/100000 := by
       rw [Real.sqrt_le_iff]
       exact ⟨by norm_num, by linarith [Real.pi_lt_d4]⟩
     simp only [gaussianPDFReal, NNReal.coe_one, mul_one, sub_zero, neg_div]
@@ -141,7 +141,7 @@ theorem tail_one {σ : ℝ} (hs : 0 < σ) :
   scaled hs (by norm_num) (by norm_num [Covers,F₀]) (by norm_num)
 
 theorem tail_tilt {σ : ℝ} (hs : 0 < σ) :
-    residual 1 (σ^2) (109822/100000*σ) ≤ 13612/100000 :=
+    residual 1 (σ^2) (10970881/10000000*σ) ≤ 1363053/10000000 :=
   scaled hs (by norm_num) (by norm_num [Covers,F₀]) (by norm_num)
 
 end ErdosWoods.Three.Refine.Normal

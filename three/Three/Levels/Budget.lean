@@ -1,3 +1,4 @@
+import Three.Residue.Exposed
 import P.M32193
 
 /-!
@@ -28,6 +29,9 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   moment : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → w080701.w523772 (S.w515110 P E a)
+  midpoint : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
+    (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
+    w369767 (fun ω α => E α ω) → w560388.GaussianMid (S.w530544 P E a) (S.w515110 P E a)
   coupled : ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → w560388.GaussianGap (S.w530544 P E a) (S.w515110 P E a)
@@ -42,7 +46,7 @@ structure Budget (S : w361980 d n) (b : ℕ) (J t : ℝ) : Prop where
   w854715 : (S.w854715 : ℝ) ≤ t ^ (b + 5)
   w355152 : S.w355152 = 4 / t
   w192396 : 0 ≤ S.w192396 ∧ S.w192396 ≤ (S.lam : ℝ) ^ 2 * J / t
-  w262189 : S.w262189 ≤ S.lam * (8 / t ^ 3 + 1 / t ^ 5)
+  w262189 : S.w262189 ≤ S.lam * (7071/1000 / t ^ 3 + 1 / t ^ 5)
   w954447 : 0 ≤ S.w954447 ∧ S.w954447 ≤ J⁻¹ ^ 4
   sizes : ∀ z ∈ S.sizes, t ^ 2 ≤ z ∧ z ≤ 2 * J
   w128037 : S.w128037 = ⌊J ^ (1 / 4 : ℝ)⌋₊

@@ -49,10 +49,10 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   rcases Nat.eq_zero_or_pos j with rfl | hj0
   · have h0 : 0 ≤ slender s * s.lam := mul_nonneg he0.le w308160
     refine ⟨fun _ _ => 0, fun _ g _ _ => w834850 g, w953472.v586705 (by linarith) fun p =>
-      ⟨fun E E' _ => ?_, fun E E' _ => by rw [dist_self]; exact h0, fun E _ => ?_⟩,
+      ⟨fun E E' _ => ?_, fun E E' _ => by rw [dist_self]; exact mul_nonneg (by norm_num) h0, fun E _ => ?_⟩,
       fun V _ _ => ⟨0, (IsRat.v665726 hA).mono (by positivity) (by positivity), w953472.v586705 (by linarith) fun p E _ => ?_⟩⟩
     · simp only [(T.low p).zero, dist_self]
-      exact h0
+      exact mul_nonneg (by norm_num) h0
     · rw [w962033, v767560.w999090 ((w070370 (X := (𝒮 p).W.M.F)).1.w014900 w070370.2) (fun g => w834850 g)]
       exact (dist_self _).trans_le (by positivity)
     · calc dist (A.w420401 p.1 0) ((𝒮 p).v133105 ((fun _ => (0 : (𝒮 p).W.M.F)) (v040221 p.1 0 ∘ E)))
@@ -69,7 +69,7 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   let ρ : ℝ≥0 := s.w900349 / w170394 (v066965 s) s.w900349
   have hρ : (ρ : ℝ) ≤ 2 := w439130.E.w999802.w611502 w239942 w038255
   have hρτ := mul_le_mul_of_nonneg_right hρ ((by norm_num : (0:ℝ) ≤ 100).trans hadm.depth_large)
-  have w880662 : ρ * depth s + 4 * 2 * (6 * depth s) + 5 ≤ 2 * (slender s * s.lam) := by
+  have w880662 : ρ * depth s + 4 * 2 * (6 * depth s) + 5 ≤ slender s * s.lam := by
     linarith only [hρτ,hτ,hadm.depth_large]
   have w579747 : ρ * depth s + 4 * 2 * (6 * depth s) + 4 ≤ slender s * s.lam := by
     linarith only [hρτ,hτ,hadm.depth_large]
@@ -80,11 +80,11 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     rw [inv_le_iff_one_le_mul₀ hadm.positive]
     linarith only [hτ,hadm.depth_large]
   have rτ := mul_nonneg (show 0 ≤ (ρ:ℝ) from ρ.2) (le_trans (by norm_num) hadm.depth_large)
-  have hN2 : 2 * depth s + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ,hadm.depth_large]
-  have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ slender s * s.lam := by linarith only [w579747,rτ]
+  have hN2 : 2 * depth s + 1 ≤ 5/4 * (slender s * s.lam) := by linarith only [w579747,rτ,hadm.depth_large]
+  have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ 5/2 * (slender s * s.lam) := by linarith only [w579747,rτ,hadm.depth_large]
   have w393059 : (ρ : ℝ) * credit s + fund s ≤ 3 * fund s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (hadm.credit_pos.le),
-      show 10 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
+      show 3 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
   have hR : 2 * ((ρ : ℝ) * (2 * s.lam * v594492 s ^ 2)) ≤ stageWidth s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (show 0 ≤ 2*s.lam*v594492 s^2 by positivity),
       hadm.stage_floor,hadm.product_floor]

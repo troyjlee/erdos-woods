@@ -21,10 +21,10 @@ def pulse (s : Sc) := 21 * cycles s
 /-- Accuracy for the first row, which is reused at each extension. -/
 def accuracy [v080436] (s : Sc) := (20 * cycles s * v594492 s ^ 4)⁻¹
 
-/-- Row two is used only once. It consumes 96 percent of the budget.
+/-- Row two is used only once. It consumes 98 percent of the budget.
 Its starting tolerance is independent of the number of extensions.
-The first row and the transfer errors share the remaining four percent. -/
-def diagonalAcc [v080436] (s : Sc) := ((5:ℝ)/48 * v594492 s ^ 4)⁻¹
+The first row and the transfer errors share the remaining two percent. -/
+def diagonalAcc [v080436] (s : Sc) := ((5:ℝ)/49 * v594492 s ^ 4)⁻¹
 
 def initialAcc [v080436] (s : Sc) (j : ℕ) :=
   if j = 1 then accuracy s else diagonalAcc s
@@ -112,7 +112,7 @@ theorem epsilon : 0 < accuracy s := by
   unfold accuracy
   positivity
 
-theorem diagonal_eq : diagonalAcc s = 192 * cycles s * accuracy s := by
+theorem diagonal_eq : diagonalAcc s = 196 * cycles s * accuracy s := by
   have := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [diagonalAcc,accuracy]
@@ -142,7 +142,7 @@ theorem step_pos : 0 < stepAccuracy s := by
   unfold stepAccuracy
   positivity
 
-theorem step_cost : cycles s * (8 * stepAccuracy s) ≤ accuracy s := by
+theorem step_cost : cycles s * (8 * stepAccuracy s) ≤ 4/5 * accuracy s := by
   have ht := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [stepAccuracy,accuracy]
@@ -183,39 +183,43 @@ theorem extra_nonneg (j : ℕ) : 0 ≤ extra s j := by
   split <;> positivity
 
 theorem total_height {j : ℕ} (hj : j ≤ 2) :
-    2 * cycles s ^ j * reserve s + extra s j ≤ (2 * cycles s ^ 3) * narrow s := by
+    2 * cycles s ^ j * reserve s + extra s j ≤ (101/100 * cycles s ^ 3) * narrow s := by
   have hz := h.cycle_one
   have p : 0 < cycles s := zero_lt_one.trans_le hz
-  have a : 8 * cycles s ^ j ≤ cycles s ^ 3 := by
+  have a : 800 * cycles s ^ j ≤ cycles s ^ 3 := by
     rw [pow_succ]
     calc
-      _ ≤ 8 * cycles s ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hz hj) (by norm_num)
+      _ ≤ 800 * cycles s ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hz hj) (by norm_num)
       _ ≤ cycles s ^ 2 * cycles s := by
-        rw [mul_comm 8]
+        rw [mul_comm 800]
         exact mul_le_mul_of_nonneg_left (by linarith only [h.cycle_big]) (sq_nonneg _)
   have b := mul_le_mul_of_nonneg_right a h.narrow_pos.le
   have c := mul_nonneg (pow_nonneg p.le 3) h.narrow_pos.le
   unfold reserve extra
   split <;> linarith only [b,c]
 
-theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ v594492 s ^ n) :
+theorem height_raw {n j : ℕ} (hj : j ≤ 2) (upper : s.lam ≤ 71/100 * v594492 s ^ n) :
     2 * cycles s ^ j * reserve s + extra s j ≤
-      v594492 s ^ (3*n+14) * (8 * 10^39 * (2 * Real.log s.J + 4)^5) / 4 := by
+      v594492 s ^ (3*n+14) * (22 * 10^30 * (2 * Real.log s.J + 4)^5) / 4 := by
   have ht := h.pos
   have hl := h.positive
   have hz := h.cycle_one
   refine (h.total_height hj).trans ?_
   unfold narrow
   calc
-    _ ≤ (2 * cycles s ^ 3) * ((v594492 s ^ n)^3 *
-        (v594492 s ^ 14 * (10^39 * cycles s^2))) := by gcongr
+    _ ≤ (101/100 * cycles s ^ 3) * ((71/100 * v594492 s ^ n)^3 *
+        (v594492 s ^ 14 * (15*10^30 * cycles s^2))) := by gcongr
+    _ = (101/100 * (71/100)^3 * 15) * (v594492 s ^ (3*n+14) * 10^30 * cycles s^5) := by ring
+    _ ≤ (22/4) * (v594492 s ^ (3*n+14) * 10^30 * cycles s^5) :=
+      mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
     _ = _ := by unfold cycles; ring
 
 theorem height {j : ℕ} (hj : j ≤ 2) :
     2 * cycles s ^ j * reserve s + extra s j ≤ s.lam * s.J := by
   have c := (h.poly (a:=2) (j:=3) (by norm_num) (by decide)).trans
     (le_self_pow₀ h.one (by decide : 2 ≠ 0))
-  exact (h.total_height hj).trans (h.coverage c)
+  have cap := h.coverage c
+  linarith only [h.total_height hj,cap,mul_nonneg (pow_nonneg (zero_le_one.trans h.cycle_one) 3) h.narrow_pos.le]
 
 theorem affordable {i z y : ℝ} (hi : 0 ≤ i) (hi' : i ≤ 2)
     (hz : 0 ≤ z) (hz' : z ≤ 2*s.J) (hy : y ≤ s.lam * s.J) :

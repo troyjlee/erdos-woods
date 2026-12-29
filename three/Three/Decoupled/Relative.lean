@@ -21,6 +21,7 @@ def RelativeGap (K : w444176 d 2) (C ε : ℝ) : Prop :=
   ∀ P ∈ K.level.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ 2)) (a : σ × Fin 2 → ℝ≥0),
     w369767 (fun ω α => E α ω) →
+    w560388.GaussianMid (K.level.w530544 P E a) (K.level.w515110 P E a) ∧
     C * dist (K.level.w530544 P E a) (K.level.w515110 P E a) ≤
       757 / 1000 * ε * w225675 (K.level.w530544 P E a)
 
@@ -29,9 +30,11 @@ theorem relative_gap {S : w361980 d 2} {b : ℕ} {J t C ε : ℝ} (p : Levels.Bu
     ∀ P ∈ S.w473136, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
     (E : σ → w131897 → ZMod ((P : ℕ) ^ 2)) (a : σ × Fin 2 → ℝ≥0),
     w369767 (fun ω α => E α ω) →
+    w560388.GaussianMid (S.w530544 P E a) (S.w515110 P E a) ∧
     C * dist (S.w530544 P E a) (S.w515110 P E a) ≤
       757 / 1000 * ε * w225675 (S.w530544 P E a) := by
   intro P hP σ _ _ E a hE
+  refine ⟨p.midpoint P hP E a hE, ?_⟩
   obtain ⟨κ₁, l₁, hz⟩ := (S.isExact P hP).zeta
   have hval : w225675 (S.w530544 P E a) ^ 2 =
       ∑ x, ∑ y, (a x : ℝ) * v376252 σ 2 S.κ' x y * a y := by

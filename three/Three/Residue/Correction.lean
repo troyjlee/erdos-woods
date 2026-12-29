@@ -46,7 +46,7 @@ theorem Window.correct [v080436] [TowerRow] {s : Sc} (hs : Window s)
     have tt := hs.funded hhi
     unfold fund
     linarith only [tt,sq_nonneg s.J]
-  have fs : 10 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
+  have fs : 3 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
   have fu := le_mul_of_one_le_left hs.credit_pos.le hlo
   have fp : 0 < U * fund s := mul_pos (zero_lt_one.trans_le hlo) hs.fund_pos
   have h3 : R + s.lam * v594492 s ^ 2 + 2 ≤ U * stageWidth s := by linarith only [hR,wm,wl]

@@ -131,12 +131,12 @@ def RequiredAt (Q : ℕ) (J : ℝ) : Prop :=
         Volume.Tuned p depth N e scale y' len (17/16) ∧
         w903476 table start len (fun v l => v023688 (y v l) / J) (1001/1000 * e) (111140/1000000*e)
 
-def LawAt (J₀ D : ℕ) : Prop := ∀ J : ℝ, (997:ℝ)/1000 * J₀ ≤ J → RequiredAt D J
+def LawAt (J₀ D : ℕ) : Prop := ∀ J : ℝ, (827:ℝ)/1000 * J₀ ≤ J → RequiredAt D J
 
 private theorem no_data_at (law : LawAt J₀ D) (hd : D ≤ Refine.smallCharge)
-    (hn : 2 ≤ N) (high : floorHeight ≤ log N) (fit : (9:ℝ)/16 * J₀ ≤ log N) (a : Data N) : False := by
+    (hn : 2 ≤ N) (high : floorHeight ≤ log N) (fit : (7:ℝ)/15 * J₀ ≤ log N) (a : Data N) : False := by
   have nz := Blocks.cubic_pos hn
-  have pay : (997:ℝ)/1000 * J₀ ≤ activeHeight a := by linarith only [fit,(room a hn).1,Nat.cast_nonneg (α:=ℝ) J₀]
+  have pay : (827:ℝ)/1000 * J₀ ≤ activeHeight a := by linarith only [fit,(room a hn).1,Nat.cast_nonneg (α:=ℝ) J₀]
   obtain ⟨q,hq,away,small,choose⟩ := law (activeHeight a) pay (Blocks.cubic N)
     (by exact_mod_cast nz.ne') (budget a hn)
   obtain ⟨p,hp,L,cop,big,large,_,compare⟩ :=
@@ -152,15 +152,15 @@ private theorem no_data_at (law : LawAt J₀ D) (hd : D ≤ Refine.smallCharge)
   exact impossible_fee (a:=a) le_rfl hn hq.one_lt big large avoid ht h r
 
 theorem sharpAt {a : ℕ} (law : LawAt (2^a) D) (hd : D ≤ Refine.smallCharge) (ha : 11622 ≤ a) :
-    Estimate ((9:ℝ)/16 * 2^a) := by
-  have hfl : floorHeight ≤ (9:ℝ)/16 * 2^a := by
+    Estimate ((7:ℝ)/15 * 2^a) := by
+  have hfl : floorHeight ≤ (7:ℝ)/15 * 2^a := by
     calc
-      _ ≤ (9:ℝ)/16 * 2^(11620+1) := by
+      _ ≤ (7:ℝ)/15 * 2^(11620+2) := by
         unfold floorHeight
-        rw [pow_succ (2:ℝ) 11620, mul_comm ((2:ℝ)^11620) 2, ← mul_assoc]
+        rw [pow_add (2:ℝ) 11620 2, mul_comm ((2:ℝ)^11620) (2^2), ← mul_assoc]
         exact le_mul_of_one_le_left (by positivity) (by norm_num)
       _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num)
-        (by omega : 11620+1 ≤ a)) (by norm_num)
+        (by omega : 11620+2 ≤ a)) (by norm_num)
   apply estimate_of_exclusion (Refine.large.trans hfl)
   intro n hn high d
   apply no_data_at law hd hn (hfl.trans high) _ d

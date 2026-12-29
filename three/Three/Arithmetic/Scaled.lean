@@ -41,7 +41,7 @@ private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
 
 private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
     (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2181)
-    (pay : a * (2 * 10^39 * 300000^5) ≤ T)
+    (pay : a * (4 * 10^30 * 300000^5) ≤ T)
     (large : T^100 ≤ a * J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
   have hT : 0 < T := lt_of_lt_of_le (by positivity) lo
@@ -79,11 +79,11 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
   have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
     apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
     exact le_trans (by exact_mod_cast (show 2 * 10^144 * 300000^72 ≤ (2:ℕ)^2050 by decide +kernel)) lo
-  have c : a * (2 * 10^39 * (2 * log J + 4)^5) ≤ t := by
+  have c : a * (4 * 10^30 * (2 * log J + 4)^5) ≤ t := by
     rw [← mul_assoc]
     apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
     rwa [mul_assoc]
-  have fee : t^99 * (2 * 10^39 * (2 * log J + 4)^5) ≤ J := by
+  have fee : t^99 * (4 * 10^30 * (2 * log J + 4)^5) ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<a)
     rw [mul_left_comm,←eq,pow_succ]
     exact mul_le_mul_of_nonneg_left c (by positivity)
@@ -94,15 +94,15 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
 
 /-- Pay the terminal cost at T using its exact ratio to the available height. -/
 theorem scaledHeight (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2181)
-    (large : T^99 * (2 * 10^39 * 300000^5) ≤ J) :
+    (large : T^99 * (4 * 10^30 * 300000^5) ≤ J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
-  let B : ℝ := 2 * 10^39 * 300000^5
+  let B : ℝ := 4 * 10^30 * 300000^5
   have b : 0 < B := by unfold B; positivity
   refine scaledWith (a:=T/B) ?_ lo hi (div_mul_cancel₀ T b.ne').le ?_
   · apply (le_div_iff₀ b).mpr
     unfold B
     exact le_trans (by exact_mod_cast
-      (show (2:ℕ)^1700 * (2 * 10^39 * 300000^5) ≤ 2^2050 by decide +kernel)) lo
+      (show (2:ℕ)^1700 * (4 * 10^30 * 300000^5) ≤ 2^2050 by decide +kernel)) lo
   rw [div_mul_eq_mul_div, le_div_iff₀ b, pow_succ' T 99, mul_assoc]
   exact mul_le_mul_of_nonneg_left large (le_trans (by positivity) lo)
 

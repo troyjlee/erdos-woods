@@ -33,12 +33,12 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
     w553964 (S.Z.G.v121055 (lattice p P (offset P I)) ⊓ Sub.w884235 (S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ⊥)
         ≤ price σ β + step σ I.card := by
   intro P
-  let τ := Volume.residual β.1.2 (σ^2) (109822/100000*σ)
+  let τ := Volume.residual β.1.2 (σ^2) (10970881/10000000*σ)
   have hσ : 0 < σ := by linarith only [huge σ h]
   have j : β.1.2 = 0 ∨ β.1.2 = 1 := by have := order_le β; omega
   have key := Simplex.priced_tail bounds w923424 p Axis depth 2 a e σ S I β hβ
-    (109822/100000) (14287/100000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
-    (gap h) τ (fun E c => hx β E c (109822/100000*σ))
+    (10970881/10000000) (144011/1000000) (by norm_num) (by rcases j with j|j <;> norm_num [j,a])
+    (gap h) τ (fun E c => hx β E c (10970881/10000000*σ))
   unfold price step
   rw [add_comm _ (varying _ * home _),←add_assoc]
   refine key.trans (add_le_add (add_le_add ?_ le_rfl) le_rfl)
@@ -69,7 +69,7 @@ theorem single_price (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx :
 
 theorem sum_price (h : m ≤ σ) :
     (∑ β : Labels, price σ β) + (∑ i ∈ Finset.range (Fintype.card Labels), step σ i) ≤
-      489/500 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      981938/1000000 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   have pay := mul_le_mul_of_nonneg_right rate (by exact measureReal_nonneg : 0 ≤ home σ)
   have tail := mul_le_mul_of_nonneg_left (mass_bounds h).2
     (Nat.cast_nonneg (α := ℝ) (Fintype.card Labels))
@@ -82,7 +82,7 @@ theorem sum_price (h : m ≤ σ) :
 theorem removed (h : m ≤ σ) (S : Chart p depth 2 a e σ apertures) (hx : Exact S.X) :
     let P := params σ
     w553964 (S.Z.G.v121055 (lattice p P 0) ⊓ S.Z.kernel ⌈P.N⌉₊) ≤
-      489/500 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
+      981938/1000000 * home σ + 3/2 * (Fintype.card Labels:ℝ)/σ := by
   intro P
   let V : Finset Labels → S.Z.N.Sub Unit := fun I => S.Z.G.v121055 (lattice p P (offset P I))
   let f := fun β : Labels => S.Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)

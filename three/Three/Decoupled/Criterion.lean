@@ -1,4 +1,4 @@
-import Three.Decoupled.Numbers
+import Three.Decoupled.Certificate
 import Three.Arithmetic.Scaled
 import Three.Cutoff.Solution
 import Three.Window.Transfer
@@ -31,8 +31,8 @@ section ConcreteParameters
 private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
     {J t : ℝ} (p : Levels.Parameters S J t Q_dec) (ht : t_min_dec ≤ t) :
     QueryParams (Levels.frame S J t Q_dec) k_sym_dec k_sym_fine_dec w_single_dec sqrt_ws_dec
-      u0_dec ((Levels.frame S J t Q_dec).w014017 * (81 / 10 / t ^ 3))
-      (1 / 16 / (Q_dec : ℝ) ^ 11) rad_dec eps_dec C_gap_dec := by
+      u0_dec ((Levels.frame S J t Q_dec).w014017 * (708 / 100 / t ^ 3))
+      (1 / 25 / (Q_dec : ℝ) ^ 11) rad_dec eps_dec C_gap_dec := by
   let K := Levels.frame S J t Q_dec
   have hU : ValidBase K := p.validBase (le_trans (by decide) (Q_dec_bounds).1) (Cutoff.comparison p)
   have hz := z_dec_pos
@@ -93,11 +93,11 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
         rw [hQ_eq]; unfold eps_dec
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
         have h1 : (2 : ℝ) ^ 190 ≤ Q_dec := by exact_mod_cast (Q_dec_bounds).1
-        calc 1 * (2 : ℝ) ^ 4532 ≤ 3510396450211953569107552644147489258641495500945636352 * ((2 : ℝ) ^ 190) ^ 60 := by
+        calc 1 * (2 : ℝ) ^ 4532 ≤ 4678890969202109400588095950342268367235262412313496576 * ((2 : ℝ) ^ 190) ^ 60 := by
               rw [one_mul, ← pow_mul]
               exact le_trans (pow_le_pow_right₀ (by norm_num) (by decide : 4532 ≤ 190 * 60))
                 (le_mul_of_one_le_left (by positivity) (by norm_num))
-          _ ≤ 3510396450211953569107552644147489258641495500945636352 * (Q_dec : ℝ) ^ 60 :=
+          _ ≤ 4678890969202109400588095950342268367235262412313496576 * (Q_dec : ℝ) ^ 60 :=
               mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) h1 60) (by norm_num)
       hq22_u0 := by
         rw [hQ_eq]; unfold u0_dec Q_dec
@@ -125,7 +125,7 @@ private theorem queryParams_dec {A : v746865} {d : v622112 A} {S : w361980 d 2}
         exact_mod_cast this
       hsmall_gap := by
         exact relative_gap (S := S) p.num (by unfold C_gap_dec; norm_num) (t_small_gap_dec ht0 ht)
-      hexp_gap := hexp_gap_dec
+      hε_small := eps_dec_small
       herr_gap := t_err_gap_dec hU.w355061 ht0 ht
       hrow_rad := hrow_rad_dec
       hup_k := hup_k_dec hU rfl
@@ -315,9 +315,9 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
   have hpos : K.w007501 := p.positive hU
   have hneg : K.w291762 := p.negative hU
   have hcoup : CoupledFrame K := p.num.coupled
-  have hH_sum : 114 / t ≤ 1 / 16 / (Q_dec : ℝ)^11 := by
+  have hH_sum : 66 / t ≤ 1 / 25 / (Q_dec : ℝ)^11 := by
     exact t_H_dec p.ht.pos ht
-  have hsup : SupplyMass K (K.w014017 * (81 / 10 / t ^ 3)) (1 / 16 / (Q_dec : ℝ) ^ 11) :=
+  have hsup : SupplyMass K (K.w014017 * (708 / 100 / t ^ 3)) (1 / 25 / (Q_dec : ℝ) ^ 11) :=
     p.supplyMass (le_trans (by decide) (Q_dec_bounds).1) hH_sum
   have qp := queryParams_dec p ht
   have bnd := bounded_dec
@@ -330,7 +330,7 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
     ⟨bnd.wf.dep, bnd.tau, Window.graph.card22.trans big22, Window.graph.card22⟩
   have h16 : Fintype.card (w036615 Window.adjusted.dep) ≤ 16 := Window.graph.card.le
   have h5 : (∑ β : w036615 Window.adjusted.dep,
-      if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) ≤ 5 := by
+      if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) = 5 := by
     rw [← Equiv.sum_comp componentsDec, Fintype.sum_sum_type]
     decide +kernel
   have cnt : (Window.adjusted.rules.map (·.ω)).length ≤ K.Q := by
@@ -423,26 +423,26 @@ private theorem required_dec {A : v746865} {d : v622112 A} {S : w361980 d 2} {J 
     (by norm_num [Window.e]) I.nonneg paid ?_ rules⟩
   exact laws.nonneg
 
-/-- Pay the exact mantissa of the final cycle using the comparison at 9/16. -/
-theorem chooseHeight_dec {J : ℝ} (hj : (997:ℝ)/1000 * 2^215858 ≤ J) :
+/-- Pay the exact mantissa of the final cycle using the comparison at 7/15. -/
+theorem chooseHeight_dec {J : ℝ} (hj : (827:ℝ)/1000 * 2^215737 ≤ J) :
     ∃ t, Residue.Scaled J t ∧ t_min_dec ≤ t := by
-  have hT : t_min_dec = (296562169:ℝ) * 2^2150 := by
+  have hT : t_min_dec = (155578130:ℝ) * 2^2150 := by
     rw [t_min_dec, r_t_dec, Nat.cast_ofNat]
   refine Arithmetic.scaledHeight ?_ ?_ ?_
   · rw [hT]
-    exact_mod_cast (show (2:ℕ)^2050 ≤ 296562169 * 2^2150 by decide +kernel)
+    exact_mod_cast (show (2:ℕ)^2050 ≤ 155578130 * 2^2150 by decide +kernel)
   · rw [hT]
-    exact_mod_cast (show 296562169 * (2:ℕ)^2150 ≤ 2^2181 by decide +kernel)
-  have cert : (296562169:ℝ)^99 * (2 * 10^39 * 300000^5) ≤ 997/1000 * (2:ℝ)^3008 := by
+    exact_mod_cast (show 155578130 * (2:ℕ)^2150 ≤ 2^2181 by decide +kernel)
+  have cert : (155578130:ℝ)^99 * (4 * 10^30 * 300000^5) ≤ 827/1000 * (2:ℝ)^2887 := by
     rw [div_mul_eq_mul_div, le_div_iff₀ (by norm_num : (0:ℝ)<1000)]
-    exact_mod_cast (show (296562169:ℕ)^99 * (2 * 10^39 * 300000^5) * 1000 ≤
-      997 * 2^3008 by decide +kernel)
+    exact_mod_cast (show (155578130:ℕ)^99 * (4 * 10^30 * 300000^5) * 1000 ≤
+      827 * 2^2887 by decide +kernel)
   refine le_trans ?_ hj
   rw [hT,mul_pow,← pow_mul,mul_right_comm]
-  rw [show (215858:ℕ) = 3008+2150*99 by decide, pow_add, ← mul_assoc (997/1000:ℝ)]
+  rw [show (215737:ℕ) = 2887+2150*99 by decide, pow_add, ← mul_assoc (827/1000:ℝ)]
   exact mul_le_mul_of_nonneg_right cert (by positivity)
 
-theorem estimate_dec : Threshold.Estimate ((9:ℝ)/16 * 2^215858) := by
+theorem estimate_dec : Threshold.Estimate ((7:ℝ)/15 * 2^215737) := by
   refine Window.sharpAt ?_ charge_dec (by decide)
   intro J hj
   rw [Nat.cast_pow, Nat.cast_ofNat] at hj

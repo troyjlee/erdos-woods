@@ -24,34 +24,34 @@ open private w439130.E.w999802.w993482 from P.M56764
 allowance even after multiplying its price by the cube of the step count. -/
 theorem Window.early_budget [v080436] [TowerRow] {s : Sc} (h : Window s)
     {j : ℕ} (hj : j ≤ 1) :
-    60 * boost s ^ j * cycles s ^ 3 ≤ 700 * v594492 s ^ 16 := by
+    18 * price s ^ j * cycles s ^ 3 ≤ 6 * v594492 s ^ 16 := by
   have hp := h.pos
   have hz := zero_lt_one.trans_le h.cycle_one
-  have a : boost s ^ j ≤ 305 * (accuracy s)⁻¹ ^ 2 :=
-    (pow_le_pow_right₀ h.boost_one hj).trans (by rw [pow_one]; exact h.boost_le)
-  have b := (h.poly (a:=11000) (j:=5) (by norm_num) (by decide)).trans
+  have a : price s ^ j ≤ 160 * (accuracy s)⁻¹ ^ 2 :=
+    (pow_le_pow_right₀ h.price_one hj).trans (by rw [pow_one]; exact h.price_le.trans h.boost_le)
+  have b := (h.poly (a:=1000000) (j:=5) (by norm_num) (by decide)).trans
     (le_self_pow₀ h.one (by decide : 8 ≠ 0))
   have bf := mul_le_mul_of_nonneg_right b (show 0 ≤ v594492 s ^ 8 by positivity)
   calc
-    _ ≤ 60 * (305 * (accuracy s)⁻¹ ^ 2) * cycles s ^ 3 := by gcongr
-    _ = (60 * 305 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
+    _ ≤ 18 * (160 * (accuracy s)⁻¹ ^ 2) * cycles s ^ 3 := by gcongr
+    _ = (18 * 160 * 20^2) * (cycles s ^ 5 * v594492 s ^ 8) := by
       rw [accuracy,inv_inv]
       ring
-    _ ≤ 700 * (v594492 s ^ 8 * v594492 s ^ 8) :=
+    _ ≤ 6 * (v594492 s ^ 8 * v594492 s ^ 8) :=
       by linarith only [bf, show 0 ≤ cycles s ^ 5 * v594492 s ^ 8 by positivity]
     _ = _ := by ring
 
 set_option maxHeartbeats 1000000 in
 theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
     {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
-    s.lam⁻¹ * (3 * boost s ^ j * fund s) ≤ narrow s + extra s j := by
+    s.lam⁻¹ * (3 * price s ^ j * fund s) ≤ narrow s + extra s j := by
   have pp := h.positive
   have hp := h.pos
   have hz := zero_lt_one.trans_le h.cycle_one
   have hτ := h.tariff_pos
   rw [inv_mul_le_iff₀ pp]
-  have eq : 3 * boost s ^ j * fund s =
-      (60 * boost s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by
+  have eq : 3 * price s ^ j * fund s =
+      (18 * price s ^ j) * (s.lam^4 / v594492 s^2 * tariff s) := by
     unfold fund credit
     ring
   rw [eq]
@@ -59,7 +59,7 @@ theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
   · refine le_trans ?_ (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left h.narrow_pos.le) pp.le)
     rw [extra,ite_eq_left e]
-    refine le_trans (mul_le_mul_of_nonneg_right (h.diagonal_budget hj hr)
+    refine le_trans (mul_le_mul_of_nonneg_right (h.diagonal_budget e hr)
       (by positivity : 0 ≤ s.lam^4 / v594492 s^2 * tariff s)) ?_
     unfold narrow tariff spread friction
     field_simp
@@ -67,12 +67,12 @@ theorem Window.unit_cost [v080436] [row : TowerRow] {s : Sc} (h : Window s)
   · refine le_trans ?_ (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_right (h.extra_nonneg j)) pp.le)
     calc
-      _ = (60 * boost s ^ j * cycles s ^ 3) *
-          (s.lam^4 / v594492 s^2 * (14 * 10^35 * cycles s^2)) := by
+      _ = (18 * price s ^ j * cycles s ^ 3) *
+          (s.lam^4 / v594492 s^2 * (24 * 10^29 * cycles s^2)) := by
         unfold tariff spread friction
         ring
-      _ ≤ (700 * v594492 s ^ 16) *
-          (s.lam^4 / v594492 s^2 * (14 * 10^35 * cycles s^2)) :=
+      _ ≤ (6 * v594492 s ^ 16) *
+          (s.lam^4 / v594492 s^2 * (24 * 10^29 * cycles s^2)) :=
         mul_le_mul_of_nonneg_right (h.early_budget (by omega : j ≤ 1)) (by positivity)
       _ ≤ s.lam * narrow s := by
         unfold narrow
@@ -95,26 +95,26 @@ theorem Window.terminal [v080436] [row : TowerRow] {s : Sc} (adm : Window s)
     exact_mod_cast v887503.w622667 hbase (by unfold ex; omega))
   have w076856 := adm.target_pos
   have w400209 : target s ≤ 1 := by linarith only [adm.target_tol]
-  have hXE : boost s ^ j * slender s * 28 ≤ target s := by
+  have hXE : boost s ^ j * slender s * 27 ≤ target s := by
     linarith only [adm.boost_error hj hr]
-  have w076789 : 100 ≤ target s * s.lam := by linarith only [adm.target_lam]
-  have key : ∀ p : w353565 10 s.J, (w838105 (boost s ^ j * slender s * s.lam) (fun E => s.w900349 • (T.low p).G j E) (y p) ∧
-      (w838105 (boost s ^ j * slender s * s.lam) (y p) fun E => s.w900349 • v645221 (T.high p) (j - j) j E) ∧
-      ∀ E, w369767 E → w225675 (w962033 (y p E)) ≤ 2 * (boost s ^ j * slender s * s.lam)) →
-      ∀ E, w369767 E → dist (y p E) (s.w900349 • (T.low p).G j E) ≤ 19 / 20 * target s * s.lam := by
+  have w076789 : 1000 ≤ target s * s.lam := by linarith only [adm.target_lam]
+  have key : ∀ p : w353565 10 s.J, (w838105 (5/4 * (boost s ^ j * slender s * s.lam)) (fun E => s.w900349 • (T.low p).G j E) (y p) ∧
+      (w838105 (5/2 * (boost s ^ j * slender s * s.lam)) (y p) fun E => s.w900349 • v645221 (T.high p) (j - j) j E) ∧
+      ∀ E, w369767 E → w225675 (w962033 (y p E)) ≤ (boost s ^ j * slender s * s.lam)) →
+      ∀ E, w369767 E → dist (y p E) (s.w900349 • (T.low p).G j E) ≤ 239 / 250 * target s * s.lam := by
     rintro p ⟨lo, up, nu⟩ E hE
     rw [Nat.sub_self, w439130.E.w999802.w993482] at up
     have le : v066965 s ≤ shadow s := by
       rw [adm.shadow_eq]
       exact le_add_of_nonneg_right (by positivity)
     have hj' : (j : ℝ) ≤ 2 := by exact_mod_cast hj
-    have hdiff : (j : ℝ) * (v489123 (shadow s) - v489123 (v066965 s)) ≤ 16 * target s ^ 2 / 25 := by
+    have hdiff : (j : ℝ) * (v489123 (shadow s) - v489123 (v066965 s)) ≤ 1521 * target s ^ 2 / 2500 := by
       rcases le_total 0 (v489123 (shadow s) - v489123 (v066965 s)) with h | h
       · exact (mul_le_mul_of_nonneg_right hj' h).trans adm.shadow_gap
       · exact (mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg j) h).trans (by positivity)
     have hl := adm.positive
     have hclose : ∀ Z, w369767 Z → dist (s.w900349 • (T.low p).G j Z)
-        (s.w900349 • (T.high p).G j Z) ≤ 4 * target s * s.lam / 5 := by
+        (s.w900349 • (T.high p).G j Z) ≤ 39 * target s * s.lam / 50 := by
       intro Z hZ
       refine (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 ?_
       refine (nested_distance (T.low p) (T.high p) (adm.numeric p).2.1
@@ -128,7 +128,7 @@ theorem Window.terminal [v080436] [row : TowerRow] {s : Sc} (adm : Window s)
   have w308160 : 0 < s.lam := adm.positive
   have w048902 : s.w900349 ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at w160814; linarith
   have w135209 : w181769.w076961 𝒮 (9 * boost s ^ j * slender s + 9 * boost s ^ j * slender s)
-      (boost s ^ j * slender s + 19 / 20 * target s) (s.w900349⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
+      (boost s ^ j * slender s + 239 / 250 * target s) (s.w900349⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
     refine w953472.mono (w953472.v873474 lift w305471) le_rfl ?_
     rintro p ⟨hp₁, hp₂⟩ E hE
     have h₁ := key p hp₂ _ (w551233.w185481 hj hE.1)

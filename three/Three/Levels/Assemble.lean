@@ -151,6 +151,9 @@ theorem supply : FinalStep := by
         change w080701.w523772 (W.ζ P E a)
         rw [(f P lo hi).2]
         exact fun k => (𝒥 P lo hi).moment E _ k he
+      midpoint := fun P hP => by
+        obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
+        exact (W.w453731 P lo hi).midpoint
       coupled := fun P hP => by
         obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
         exact (W.w453731 P lo hi).gap
@@ -208,21 +211,17 @@ theorem supply : FinalStep := by
     rw [pow_succ W.t W.b]
     have e := mul_le_mul_of_nonneg_left hB.allowance (pow_nonneg t0 W.b)
     have k := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (pow_nonneg t0 W.b) w605702 2) w571582.le
-    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (8 * 10^39 * (2 * Real.log W.J + 4)^5) by positivity]
-  · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (8 / W.t ^ 3 + 1 / W.t ^ 5)
+    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (16 * 10^30 * (2 * Real.log W.J + 4)^5) by positivity]
+  · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (7071/1000 / W.t ^ 3 + 1 / W.t ^ 5)
     rw [hl]
     unfold Lift.w302694
     refine le_trans ?_ (mul_le_mul_of_nonneg_right w605702 (by positivity))
-    have t3 : 5 * W.t^3 ≤ W.t^W.b := by
-      refine le_trans ?_ (pow_le_pow_right₀ t1 (show 4 ≤ W.b by have := hB.w376248; omega))
-      rw [pow_succ' _ 3]
-      exact mul_le_mul_of_nonneg_right (by linarith only [hB.w959163.2.1,Nat.cast_nonneg (α:=ℝ) n]) (by positivity)
-    rw [pow_succ W.t W.b]
-    have a : W.t ^ W.b * W.t * (36 / 5 * W.t⁻¹ ^ 4) = 36 / 5 * W.t^W.b / W.t^3 := by
-      field_simp
-    rw [a,mul_add]
-    refine le_add_of_le_of_nonneg ?_ (by positivity)
-    field_simp
-    linarith only [t3, pow_nonneg t0 3]
+    have tail : 2 * W.t^5 ≤ W.t^W.b := by
+      refine le_trans ?_ (pow_le_pow_right₀ t1 (show 6 ≤ W.b by have := hB.w376248; omega))
+      rw [pow_succ' _ 5]
+      exact mul_le_mul_of_nonneg_right (by linarith only [w426652]) (by positivity)
+    rw [pow_succ W.t W.b, mul_add, add_comm]
+    exact add_le_add (le_of_eq (by field_simp))
+      (by rw [← mul_div_assoc,mul_one,le_div_iff₀ (by positivity)]; exact tail)
 
 end ErdosWoods.Three.Levels

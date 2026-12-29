@@ -26,13 +26,13 @@ open w403962.w982958
 open private w547209 w957093 w603958 w266498 from P.M87778
 
 private theorem joint_error {t L s K e f tr : ℝ} (ht : 20 ≤ t) (hL : t ^ 12 ≤ L) (hs : 0 ≤ s)
-    (hK0 : 0 ≤ K) (hK : K ≤ t ^ 7) (he : e ≤ L * (8 / t ^ 3 + 1 / t ^ 5)) (hf : f ≤ L / t ^ 6)
-    (htr : tr ≤ 3) : s * (e + f) + K * (2 + tr) ≤ L * (8 * (s / t ^ 3) + (1 + s) / t ^ 4) := by
-  have adj : e - L * (4 / t ^ 3) ≤ L * (4 / t ^ 3 + 1 / t ^ 5) := by
+    (hK0 : 0 ≤ K) (hK : K ≤ t ^ 7) (he : e ≤ L * (7071/1000 / t ^ 3 + 1 / t ^ 5)) (hf : f ≤ L / t ^ 6)
+    (htr : tr ≤ 3) : s * (e + f) + K * (2 + tr) ≤ L * (7071/1000 * (s / t ^ 3) + (1 + s) / t ^ 4) := by
+  have adj : e - L * (3071/1000 / t ^ 3) ≤ L * (4 / t ^ 3 + 1 / t ^ 5) := by
     exact sub_le_iff_le_add.mpr (he.trans_eq (by ring))
   have base := w266498 ht hL hs hK0 hK adj hf htr
   calc
-    _ = (s * (e - L * (4 / t ^ 3) + f) + K * (2 + tr)) + s * (L * (4 / t ^ 3)) := by ring
+    _ = (s * (e - L * (3071/1000 / t ^ 3) + f) + K * (2 + tr)) + s * (L * (3071/1000 / t ^ 3)) := by ring
     _ ≤ _ := add_le_add_left base _
     _ = _ := by ring
 
@@ -132,7 +132,7 @@ theorem weighted (S : w361980 d 2) {σ : Type} [Fintype σ] [DecidableEq σ]
       d.D y ≤ (1 + 4 / t) * ∑ α,
           v296260 2 S.κ (fun j => a (α, j)) * z α +
             (1 + ∑ x, (a x : ℝ)) * ((S.lam : ℝ) ^ 2 * J) / t ∧
-      w660772 S Z a y (S.lam * (8 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
+      w660772 S Z a y (S.lam * (7071/1000 * ∑ x, (a x : ℝ) / t ^ 3 + (1 + ∑ x, (a x : ℝ)) / t ^ 4))
         (J ^ (-1 / 3 : ℝ)) (J ^ 5) := by
   have ha : ∑ x, (a x : ℝ) ≤ t ^ 3 := ha'.trans (by
     rw [show t ^ 3 = t * t ^ 2 by ring]

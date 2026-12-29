@@ -38,7 +38,7 @@ theorem width_floor : 10^6 ≤ width s := h.big.trans (h.tl.trans h.wide)
 
 theorem fund_le : 1000 * fund s ≤ s.J^2 := by
   rw [fund, ← mul_assoc]
-  exact (h.funded (le_trans (by linarith only [h.big] : 1000 * 10 ≤ v594492 s)
+  exact (h.funded (le_trans (by linarith only [h.big] : 1000 * 3 ≤ v594492 s)
     (le_self_pow₀ h.one (by decide)))).trans (by linarith only [h.small_mass, sq_nonneg s.J])
 
 theorem fund_pos : 0 < fund s := by

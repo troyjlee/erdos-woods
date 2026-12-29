@@ -14,3 +14,5 @@ example : MeanScaleReference.centres := ErdosWoods.Three.MeanScale.centres
 example : MeanScaleReference.natural := ErdosWoods.Three.MeanScale.natural
 
 example : MeanScaleReference.finite := ErdosWoods.Three.MeanScale.finite
+
+example : MeanScaleReference.certificate_floor := ErdosWoods.Three.Decoupled.certificate_floor

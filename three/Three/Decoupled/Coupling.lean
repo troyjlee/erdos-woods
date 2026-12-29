@@ -1,3 +1,4 @@
+import Three.Decoupled.Direct
 import Three.Decoupled.Relative
 import Three.Decoupled.Trim
 import Three.Decoupled.Lift
@@ -247,52 +248,92 @@ private theorem gram_lower_tight {A : v746865} {d : v622112 A} {ι : Type} [Fint
   have hx : (1 : ℝ) ≤ G.wt (n := 2) dep s t x₀ := by exact_mod_cast hx₀
   nlinarith [mul_le_mul hx hx zero_le_one (by linarith)]
 
-/-- Cauchy on the active support bounds the total displacement by four
-times the square-root scale in the Gram form. -/
+/-- Five double-depth atoms have reciprocal weight one half. Applying
+Cauchy with the diagonal of the Gram form leaves 11 + 5/2 degrees of
+freedom on either side, or at most two for a paired singleton. -/
 private theorem gram_mass {ι : Type} [Fintype ι] [DecidableEq ι]
-    {dep : ι → ℕ} (h16 : Fintype.card (w036615 dep) ≤ 16) {κ : ℝ} (hκ : 0 ≤ κ)
+    {dep : ι → ℕ} (h16 : Fintype.card (w036615 dep) ≤ 16)
+    (h5 : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℕ) = 5)
+    {κ : ℝ} (hκ : 0 ≤ κ)
     {s t : w036615 dep → ℝ≥0} (hd : Charts.DisjWeight s t) :
     κ * (∑ x, (G.wt (n := 2) dep s t x : ℝ)) ^ 2 ≤
-      16 * ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
+      27 / 2 * ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
         v376252 (w536022 dep) 2 κ x y * G.wt dep s t y := by
-  let mark := fun (s : w036615 dep → ℝ≥0) β => if s β = 0 then (0 : ℝ≥0) else 1
-  have hm : Charts.DisjWeight (mark s) (mark t) := by
-    rcases hd with rfl | rfl | ⟨β, hs, ht⟩
-    · exact Or.inl (by ext; simp [mark])
-    · exact Or.inr (Or.inl (by ext; simp [mark]))
-    · refine Or.inr (Or.inr ⟨β, fun γ => ?_, fun γ => ?_⟩)
-      · simp [mark, hs]
-      · simp [mark, ht]
+  let r := fun (β : w036615 dep) => if G.w036615.v879376 β = 1 then (1:ℝ)/2 else 1
+  have hr : ∑ β, r β ≤ 27 / 2 := by
+    have hc : (Fintype.card (w036615 dep) : ℝ) ≤ 16 := by exact_mod_cast h16
+    have hcnt : (∑ β : w036615 dep, if G.w036615.v879376 β = 1 then 1 else 0 : ℝ) = 5 := by
+      exact_mod_cast h5
+    have e : ∑ β, r β = ∑ β : w036615 dep,
+        (1 - (if G.w036615.v879376 β = 1 then 1 else 0 : ℝ)/2) := by
+      refine Finset.sum_congr rfl fun β _ => ?_
+      unfold r; split_ifs <;> norm_num
+    rw [e, Finset.sum_sub_distrib, ← Finset.sum_div, hcnt, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul, mul_one]
+    linarith
   let f := fun i => (G.wt (n := 2) dep s t i : ℝ)
-  let g := fun i => (G.wt (n := 2) dep (mark s) (mark t) i : ℝ)
-  have hs : ∑ i, g i ^ 2 ≤ 16 := by
-    refine le_trans (Finset.sum_le_sum ?_) (wt_sum_tight h16 _ _ ?_ hm)
-    · intro i _
-      unfold g G.wt mark
-      split_ifs <;> norm_num
-    · intro β
-      unfold mark
-      split_ifs <;> simp
-  have he : ∑ i, g i * f i = ∑ i, f i := by
+  let c := fun i : w536022 dep × Fin 2 => ((i.2:ℕ):ℝ) + 1
+  let g := fun i => if f i = 0 then (0:ℝ) else 1 / Real.sqrt (c i)
+  have cp (i) : 0 < c i := by unfold c; positivity
+  have gs (i) : g i ^ 2 = if f i = 0 then 0 else 1 / c i := by
+    dsimp only [g]
+    split_ifs
+    · simp
+    rw [div_pow, one_pow, Real.sq_sqrt (cp i).le]
+  have row (β : w036615 dep) (b : Bool) :
+      (∑ j, g ((β,b),j) ^ 2) ≤ if (if b then t β else s β) = 0 then 0 else r β := by
+    simp only [Fin.sum_univ_two, gs, f, G.wt, c, r, Fin.val_zero, Fin.val_one,
+      Nat.cast_zero, Nat.cast_one, NNReal.coe_eq_zero]
+    by_cases a : G.w036615.v879376 β = 1
+    · simp [a, one_add_one_eq_two]
+    by_cases e : G.w036615.v879376 β = 0
+    · simp [e]
+    simp [a, Ne.symm a, Ne.symm e]
+    split_ifs <;> norm_num
+  have hsum : ∑ i, g i ^ 2 ≤ 27 / 2 := by
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+    rcases hd with e | e | ⟨β, he, he'⟩
+    · refine le_trans (Finset.sum_le_sum fun β _ => ?_) hr
+      rw [Fintype.sum_bool]
+      refine (add_le_add (row β true) (row β false)).trans ?_
+      simp [e]; unfold r; split_ifs <;> norm_num
+    · refine le_trans (Finset.sum_le_sum fun β _ => ?_) hr
+      rw [Fintype.sum_bool]
+      refine (add_le_add (row β true) (row β false)).trans ?_
+      simp [e]; unfold r; split_ifs <;> norm_num
+    · refine le_trans (b := ∑ γ, if γ = β then (2:ℝ) else 0)
+        (Finset.sum_le_sum fun γ _ => ?_) (by simp; norm_num)
+      rw [Fintype.sum_bool]
+      refine (add_le_add (row γ true) (row γ false)).trans ?_
+      by_cases eq : γ = β
+      · simp [eq,he,he',r]; split_ifs <;> norm_num
+      · simp [eq,he,he']
+  let u := fun i => f i * Real.sqrt (c i)
+  have he : ∑ i, g i * u i = ∑ i, f i := by
     refine Finset.sum_congr rfl fun i _ => ?_
-    unfold f g G.wt mark
-    split_ifs <;> simp_all only [NNReal.coe_zero, NNReal.coe_one, zero_mul, one_mul]
-  have hc := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ g f
+    dsimp only [u,g]
+    split_ifs with h
+    · simp [h]
+    have hcp := Real.sqrt_pos.mpr (cp i)
+    field_simp
+  have hc := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ g u
   rw [he] at hc
-  have hc' := hc.trans (mul_le_mul_of_nonneg_right hs
-    (Finset.sum_nonneg fun i _ => sq_nonneg (f i)))
+  have hc' := hc.trans (mul_le_mul_of_nonneg_right hsum
+    (Finset.sum_nonneg fun i _ => sq_nonneg (u i)))
   refine le_trans (mul_le_mul_of_nonneg_left hc' hκ) ?_
   rw [mul_left_comm]
   refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun i _ => ?_
-  have hdg : κ ≤ v376252 (w536022 dep) 2 κ i i := by simp [v376252]; nlinarith
   have hnn : ∀ j, 0 ≤ f i * v376252 (w536022 dep) 2 κ i j * f j := fun j => by
     have : 0 ≤ v376252 (w536022 dep) 2 κ i j := by unfold v376252; split_ifs <;> positivity
     unfold f
     positivity
   refine le_trans ?_ (Finset.single_le_sum (fun j _ => hnn j) (Finset.mem_univ i))
-  linarith only [mul_le_mul_of_nonneg_right hdg (sq_nonneg (f i))]
+  unfold u
+  rw [mul_pow, Real.sq_sqrt (cp i).le]
+  simp only [v376252, ite_true, min_self, c, f]
+  exact le_of_eq (by ring)
 
 private theorem sup_dist_le {L : Type*} [Lattice L] [w919496 L] (a a' b b' : L) :
     w919496.v560712 (a ⊔ a') (b ⊔ b') ≤ w919496.v560712 a b + w919496.v560712 a' b' := by
@@ -709,16 +750,16 @@ theorem step_coarse (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
 
 theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16)
-    (hcoup : CoupledFrame K)
+    (_hcoup : CoupledFrame K)
     {C_gap e_small ε_step : ℝ}
     (z : ι → ℤ) (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ)
     (_hw : w092124 s t) (htight : Charts.TightWeight s t)
     (hy : K.w876224 (G.v099498 dep z a.frame) (G.wt dep s t) y
       (e_small * max 1 (∑ x, (G.wt (n := 2) dep s t x : ℝ))) 90 1)
-    (hC : 0 ≤ C_gap) (hε : 0 < ε_step)
+    (hC : 285 / 10 ≤ C_gap) (hε : 0 < ε_step)
     (hsmall : RelativeGap K C_gap ε_step)
-    (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 580)
-    (herr : (4 * e_small / (3063 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 8) :
+    (hε₀ : ε_step ≤ 1 / 100)
+    (herr : (3675 / 1000 * e_small / (6780 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 3) :
     a.w122264 (y.step l) (a.w696550 z s t l) ε_step 3 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -767,25 +808,24 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     rw [w826706, Real.coe_toNNReal _ (sq_nonneg _), w156420]
     linarith [gram_lower_tight hs (K.level.w963999.trans hκ₂) htight.2]
   let W := ∑ x, (G.wt (n := 2) dep s t x : ℝ)
-  let U := max (1:ℝ) (W / 4)
+  let U := max (1:ℝ) (W / (3675 / 1000))
   have hU : 1 ≤ U := le_max_left _ _
   have hUp : 0 < U := zero_lt_one.trans_le hU
-  have hvar : K.level.κ' * W ^ 2 ≤ 16 * (v : ℝ) := by
+  have hvar : K.level.κ' * W ^ 2 ≤ 27 / 2 * (v : ℝ) := by
     obtain ⟨κ₁, l₁, hz⟩ := hex.zeta
     have he : w225675 w ^ 2 = ∑ x, ∑ y, (G.wt (n := 2) dep s t x : ℝ) *
         v376252 (w536022 dep) 2 K.level.κ' x y * G.wt dep s t y := by
       rw [← w903466.w206583]; exact hz.gram _ _ _ w062544
     rw [w826706, Real.coe_toNNReal _ (sq_nonneg _), he]
-    exact gram_mass h16 (K.level.w963999.trans hκ₂) htight.1
+    exact gram_mass h16 a.depth_count (K.level.w963999.trans hκ₂) htight.1
   have hscaled : 3749 / 10000 * (K.w014017 * U) ^ 2 ≤ (v : ℝ) := by
     unfold U
-    rcases max_choice (1:ℝ) (W/4) with eq | eq
+    rcases max_choice (1:ℝ) (W/(3675/1000)) with eq | eq
     · rw [eq, mul_one]
       exact w573381
     · rw [eq]
       linarith only [mul_le_mul_of_nonneg_right (hκ₁.trans hκ₂) (sq_nonneg W), hvar]
   have w961853 : (0 : ℝ) < v := lt_of_lt_of_le (by positivity) w573381
-  have w598398 : 0 < v := by exact_mod_cast w961853
   have hdens : 1534 / 1000 * (K.w014017 * U) ≤ Real.sqrt (2 * Real.pi * v) := by
     refine Real.le_sqrt_of_sq_le ?_
     have h1 : (2 * (31415 / 10000 : ℝ)) * (3749 / 10000 * (K.w014017 * U) ^ 2) ≤ 2 * Real.pi * v :=
@@ -794,40 +834,31 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
   have hσ : 0 < w225675 w := by
     rw [w826706, Real.coe_toNNReal _ (sq_nonneg _)] at w961853
     nlinarith only [w961853, w603083 w]
-  have hdensw : 2506 / 1000 * w225675 w ≤ Real.sqrt (2 * Real.pi * v) := by
-    refine Real.le_sqrt_of_sq_le ?_
-    rw [mul_pow, w826706, Real.coe_toNNReal _ (sq_nonneg _)]
-    exact mul_le_mul_of_nonneg_right (by linarith only [Real.pi_gt_d4]) (sq_nonneg _)
-  set r : ℝ := 757 / 1000 * ε_step * w225675 w
-  set δ : ℝ := 3063 / 10000 * (K.w014017 * U) * ε_step
-  have hr : 0 < r := by dsimp only [r]; positivity
-  have hδ : 0 < δ := by dsimp only [δ]; positivity
-  have gap : w560388.GaussianGap w (K.level.w515110 P E' (G.wt dep s t)) := by
-    rw [← hunit]; exact hcoup P hP _ _ w062544
-  have small : C_gap * dist w (K.level.w515110 P E' (G.wt dep s t)) ≤ r := by
+  have hden : 1534/1000 * (K.w014017 * U) ≤ w225675 w * Real.sqrt (2*Real.pi) := by
+    rw [mul_comm _ (v : ℝ), Real.sqrt_mul v.coe_nonneg, w826706,
+      Real.coe_toNNReal _ (sq_nonneg _), Real.sqrt_sq hσ.le] at hdens
+    exact hdens
+  let x := K.level.w515110 P E' (G.wt dep s t)
+  have hm : w560388.GaussianMid w x ∧ C_gap * dist w x ≤
+      757/1000*ε_step*w225675 w := by
+    unfold x
     rw [← hunit]
     exact hsmall P hP _ _ w062544
-  have actual : (e_small * max 1 W / δ) ^ 2 ≤ ε_step / 8 := by
+  have hd : dist w x ≤ 2657/100000*ε_step*w225675 w := by
+    linarith only [hm.2, mul_le_mul_of_nonneg_right hC (dist_nonneg (x:=w) (y:=x)),mul_pos hε hσ]
+  set δ : ℝ := 6780 / 10000 * (K.w014017 * U) * ε_step
+  have hδ : 0 < δ := by dsimp only [δ]; positivity
+  have actual : (e_small * max 1 W / δ) ^ 2 ≤ ε_step / 3 := by
     have hpos : (0 : ℝ) < max 1 W := lt_of_lt_of_le one_pos (le_max_left _ _)
     have he : 0 ≤ e_small := nonneg_of_mul_nonneg_left (dist_nonneg.trans hdy) hpos
     refine le_trans (pow_le_pow_left₀ (by positivity) ?_ 2) herr
     rw [div_le_div_iff₀ hδ (by positivity)]
-    have hw : max 1 W ≤ 4 * U := max_le (by linarith only [hU])
-      (by linarith only [show W / 4 ≤ U from le_max_right _ _])
+    have hw : max 1 W ≤ 3675 / 1000 * U := max_le (by linarith only [hU])
+      (by linarith only [show W / (3675 / 1000) ≤ U from le_max_right _ _])
     dsimp only [δ]
     linarith only [mul_le_mul_of_nonneg_left hw
       (show 0 ≤ e_small * K.w014017 * ε_step by positivity)]
-  have hstep := coupledStep_trim (l : ℝ) w598398 hC hr hδ hnorm gap hdy small hexp
-  change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ _ at hstep
-  have hdens_term : 2 * (r + 6694 / 10000 * δ) / Real.sqrt (2 * Real.pi * v) ≤
-      (2 * 757 / 2506 + 2 * (6694 / 10000) * 3063 / 15340) * ε_step := by
-    refine (div_le_iff₀ (lt_of_lt_of_le (by positivity) hdens)).2 ?_
-    dsimp only [r, δ]
-    linarith only [mul_le_mul_of_nonneg_right hdens hε.le,
-      mul_le_mul_of_nonneg_right hdensw hε.le]
-  change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ ε_step
-  change _ ≤ (e_small * max 1 W / δ) ^ 2 + _ + _ at hstep
-  linarith only [hstep, actual, hdens_term, hε]
+  exact Hinge.direct hm.1 hnorm hσ hε hε₀ hd (mul_pos hL hUp) hden hdy actual (l : ℝ)
 
 
 end PrimeLiftDec

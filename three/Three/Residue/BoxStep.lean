@@ -81,7 +81,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
   have cost := adm.cost_small
   have sq : 10 * s.J ≤ s.J ^ 2 := by nlinarith only [show 10 ≤ s.J by linarith only [adm.big,adm.size.tJ]]
   have six := adm.gap (show 3 ≤ v594492 s by linarith only [adm.big,adm.tl]) (show 2 < 3 by decide)
-  have pay : 10 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
+  have pay : 3 * (U * credit s) ≤ U * fund s := by unfold fund; exact le_of_eq (by ring)
   have inc := le_mul_of_one_le_left adm.credit_pos.le hlo
   have room := adm.close_radius
   obtain ⟨z, w813944, -, w216861⟩ := adm.rounded hA w573381 hv'

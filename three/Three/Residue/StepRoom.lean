@@ -19,8 +19,8 @@ open scoped NNReal BigOperators
 namespace Window
 
 theorem step_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k < 2) :
-    let P := boost s ^ k
-    let Θ := boost s
+    let P := price s ^ k
+    let Θ := price s
     let ρ := (rho s : ℝ)
     let l := s.lam
     let t := v594492 s
@@ -32,8 +32,8 @@ theorem step_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k
     ρ * (6 * (3 * P * D) + 2 * (P * D)) + (P * Θ) * D ≤ 3 * (P * Θ) * D := by
   intro P Θ ρ l t D
   have hρ : 1 ≤ ρ := by exact_mod_cast h.rho_one
-  have hP : 1 ≤ P := one_le_pow₀ h.boost_one
-  have hΘ : 61 * ρ ≤ Θ := h.boost_lower
+  have hP : 1 ≤ P := one_le_pow₀ h.price_one
+  have hΘ : 10 * ρ ≤ Θ := h.price_lower
   have fp : 0 < D := h.fund_pos
   have floor : 10^6 ≤ l * t^2 := h.product_floor
   have a : 0 ≤ l*t^2 := by linarith only [floor]
@@ -47,7 +47,10 @@ theorem step_room [v080436] [TowerRow] {s : Sc} (h : Window s) {k : ℕ} (hk : k
   have y₂ := mul_le_mul_of_nonneg_right hρ (mul_nonneg c fp.le)
   have y₃ := mul_le_mul_of_nonneg_right hΘ (mul_nonneg c fp.le)
   have y₄ := mul_le_mul_of_nonneg_left y₁ b
-  have pay := h.boost_fund (show k + 1 ≤ 2 from hk)
+  have pay : 1000 * price s ^ (k+1) * fund s ≤ s.J^2/10 := by
+    refine le_trans ?_ (h.boost_fund (show k+1 ≤ 2 from hk))
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (h.price_pow _) (by norm_num))
+      h.fund_pos.le
   rw [pow_succ] at pay
   change 1000 * (P * Θ) * D ≤ s.J^2/10 at pay
   refine ⟨?_,?_,?_,?_,?_,?_⟩

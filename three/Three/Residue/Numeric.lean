@@ -57,30 +57,36 @@ theorem shadow_range : 0 < shadow s ∧ shadow s < 1/4 := by
   have he : v066965 s ≤ ((4:ℝ)⁻¹)^2 := pow_le_pow_left₀ (by positivity) it 2
   linarith only [he,pow_le_pow_left₀ h.target_pos.le h.target_tol 2]
 
-/-- The logarithmic band mass has derivative at most 4/5 on [0,1/4].
+/-- The logarithmic band mass has derivative at most 19/25 on [0,1/20].
 We keep this bound when paying for the two nested displacements. -/
-theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ 16 * target s ^ 2 / 25 := by
+theorem shadow_gap : 2 * (v489123 (shadow s) - v489123 (v066965 s)) ≤ 1521 * target s ^ 2 / 2500 := by
   let η := v066965 s
   let η' := shadow s
   have h0 : 0 ≤ η := h.eta.1.le
   have hle : η ≤ η' := by
     unfold η η'
     rw [h.shadow_eq]; exact le_add_of_nonneg_right (by positivity)
-  have h1 : η' ≤ 1/4 := h.shadow_range.2.le
+  have h1 : η' ≤ 1/20 := by
+    have ht := h.pos
+    have it : (v594492 s)⁻¹ ≤ (10:ℝ)⁻¹ := inv_anti₀ (by norm_num) (by linarith only [h.big])
+    have he : v066965 s ≤ ((10:ℝ)⁻¹)^2 := pow_le_pow_left₀ (by positivity) it 2
+    unfold η'
+    rw [h.shadow_eq]
+    linarith only [he,pow_le_pow_left₀ h.target_pos.le h.target_tol 2]
   have hA : 0 < 1 + η / 2 := by linarith
   have hB : 0 < 1 - η / 4 := by linarith
   have hA' : 0 < 1 + η' / 2 := by linarith
   have hB' : 0 < 1 - η' / 4 := by linarith
-  have main : v489123 η' - v489123 η ≤ 4 / 5 * (η' - η) := by
+  have main : v489123 η' - v489123 η ≤ 19 / 25 * (η' - η) := by
     unfold v489123
     rw [← Real.log_div (div_pos hA' hB').ne' (div_pos hA hB).ne']
     refine (Real.log_le_sub_one_of_pos (div_pos (div_pos hA' hB') (div_pos hA hB))).trans ?_
     rw [div_div_div_eq, sub_le_iff_le_add, div_le_iff₀ (mul_pos hB' hA)]
-    nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.2 hle) h0) (by linarith : (0 : ℝ) ≤ 4 - η'),
+    nlinarith only [hle,mul_nonneg (mul_nonneg (sub_nonneg.2 hle) h0) (by linarith : (0 : ℝ) ≤ 4 - η'),
       mul_nonneg (sub_nonneg.2 hle) (sub_nonneg.2 h1)]
   have eq : η' = η + 2 * target s ^ 2 / 5 := h.shadow_eq
   change 2 * (v489123 η' - v489123 η) ≤ _
-  linarith only [main,eq]
+  linarith only [main,eq,sq_nonneg (target s)]
 
 theorem shadow_log : 2 * v489123 (shadow s) ≤ 1 := by
   have h₁ := w439130.E.w999802.w433810 h.shadow_range.1.le
