@@ -1,9 +1,9 @@
 # The general abc theorem needs the original Project 11 sources.
-name = "TripleRefined"
+name = "ErdosWoodsAlpoge"
 version = "0.1.0"
 defaultTargets = ["Benelux"]
 buildDir = ".lake/benelux-build"
-moreLeanArgs = ["-j2", "-s65536"]
+weakLeanArgs = ["-j2", "-s65536"]
 
 [leanOptions]
 autoImplicit = false
