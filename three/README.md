@@ -266,7 +266,7 @@ The [enumeration](Three/BeneluxNextTraversal.lean) uses $D\mid A^{40}$ and $E\mi
 
 ### Computational evidence for reverse exponent 43
 
-[The reduction for 43](reverse-search/Bounds.lean) proves in Lean that a matching pair would have to produce two rows satisfying explicit bounds and congruences. [Two Python enumerations](reverse-search/README.md) found no surviving pair. The enumeration for 43 remains outside the Lean proof, so the verified lower bound on the maximum reverse exponent is still 43.
+[The reduction for 43](Three/BeneluxScanBounds.lean) proves in Lean that a matching pair would have to produce two rows satisfying explicit bounds and congruences. [Two Python enumerations](reverse-search/README.md) found no surviving pair. The enumeration for 43 remains outside the Lean proof, so the verified lower bound on the maximum reverse exponent is still 43.
 
 ## Three reverse squares
 

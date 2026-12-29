@@ -2,14 +2,14 @@
 
 For matching triples with forward exponents $(2,3,7)$, [Lean excludes the common reverse exponent 42](../Three/BeneluxNextExclusion.lean). The next exponent is 43.
 
-**Lean verifies the reduction for 43.** The theorem `Search43.boxes` in [Bounds.lean](Bounds.lean) proves that any counterexample with those divisibilities yields a pair of rows satisfying the conditions below. **The enumeration for 43 is in Python.** Both implementations found zero survivors. The step from the finite conditions to a contradiction still needs a Lean proof.
+**Lean verifies the reduction for 43.** The theorem `Search43.boxes` in [BeneluxScanBounds.lean](../Three/BeneluxScanBounds.lean) proves that any counterexample with those divisibilities yields a pair of rows satisfying the conditions below. [Lean also proves](../Three/BeneluxScanRows.lean) that every such square and cube quotient occurs in the generated lists. **The check of pairs for 43 is in Python.** Both implementations found zero survivors. The step from the finite conditions to a contradiction still needs a Lean proof.
 
 ## Reproduce the calculation
 
 From the `three/` directory, with the repository's Lean toolchain, Mathlib dependencies and Python 3.9 or newer available, run
 
 ```sh
-lake build Three.BeneluxNextHeight Three.BeneluxTightFilter Three.BeneluxTightCross
+lake build Three.BeneluxScanBounds Three.BeneluxScanRows Three.BeneluxScanSizes
 lake env lean reverse-search/Bounds.lean
 python3 -I reverse-search/scan.py
 python3 -I reverse-search/test.py
