@@ -94,6 +94,249 @@ def sufficient : Prop :=
       min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)) →
   ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
 
+def Shared.split : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    let L := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p
+    let R := ∏ p ∈ ((y+1)-(x+1)).primeFactors.filter (fun p => ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    let E := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    L = (∏ p ∈ (y+2).primeFactors.erase 2, p) * E ∧ R = (∏ p ∈ y.primeFactors.erase 2, p) * E
+
+def Shared.common : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    let L := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p
+    let R := ∏ p ∈ ((y+1)-(x+1)).primeFactors.filter (fun p => ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    let E := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    Nat.gcd L R = E
+
+def Shared.project : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    let L := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p
+    let R := ∏ p ∈ ((y+1)-(x+1)).primeFactors.filter (fun p => ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    Nat.gcd L (y+2) = (∏ p ∈ (y+2).primeFactors.erase 2, p) ∧ Nat.gcd R y = (∏ p ∈ y.primeFactors.erase 2, p)
+
+def Shared.obstruction : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    2 < y →
+    let L := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p
+    let R := ∏ p ∈ ((y+1)-(x+1)).primeFactors.filter (fun p => ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    (∏ p ∈ y.primeFactors.erase 2, p) < Nat.gcd L (y+2) ∨ (∏ p ∈ (y+2).primeFactors.erase 2, p) < Nat.gcd R y
+
+def Shared.sufficient : Prop :=
+  (∀ a b : ℕ, 0 < a → a < b → 6 ∣ b-a → a.primeFactors = b.primeFactors →
+    (a+1).primeFactors = (b+1).primeFactors →
+    let F := ∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p
+    Nat.gcd F (b+2) ≤ (∏ p ∈ b.primeFactors.erase 2, p) ∧
+    Nat.gcd F (b-1) ≤ (∏ p ∈ (b+1).primeFactors.erase 2, p)) →
+  ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
+def Shared.determinant_identity : Prop :=
+  ∀ x y : ℕ,
+    let u := Nat.gcd x y
+    let v := Nat.gcd (x+1) (y+1)
+    let w := Nat.gcd (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    u*v*w*C = Nat.gcd u w * (y-x)
+
+def Shared.outside_dvd : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    let E := ∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1 ∧ ¬p ∣ y+2), p
+    let u := Nat.gcd x y
+    let v := Nat.gcd (x+1) (y+1)
+    let w := Nat.gcd (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    E ∣ C
+
+def Shared.stable : Prop :=
+  ∀ {x y p : ℕ}, 0 < x → x < y → p.Prime →
+    let u := Nat.gcd x y
+    let v := Nat.gcd (x+1) (y+1)
+    let w := Nat.gcd (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    p ∣ C →
+    ∀ i < 3, (x+i).factorization p = (y+i).factorization p
+
+def Shared.multiplier : Prop :=
+  ∀ {x y m : ℕ}, 0 < x → x < y → 0 < m →
+    (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
+    (∀ i < 3, y+i ∣ m*(x+i)^2) →
+    let u := Nat.gcd x y
+    let v := Nat.gcd (x+1) (y+1)
+    let w := Nat.gcd (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    let W := fun a b : ℕ => Nat.gcd a b / Nat.gcd (b / Nat.gcd a b) (Nat.gcd a b)
+    y*C^2*(W x y * W (x+1) (y+1) * W (x+2) (y+2)) < m * (Nat.gcd u w)^2
+
+def Overlap.pred_square : Prop :=
+  ∀ {X Y m n : ℕ}, 1 < m → m < n → m^2 = 1+X → n^2 = 1+Y →
+    X.primeFactors = Y.primeFactors → ¬ IsSquare (X*Y)
+
+def Overlap.pair : Prop :=
+  ∀ {x y k : ℕ}, 0 < x → x < y → (k=1 ∨ k=2) →
+    (x*(x+k)).primeFactors = (y*(y+k)).primeFactors → ¬ IsSquare ((x*(x+k))*(y*(y+k)))
+
+def Overlap.positions : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    i < j → j < 3 → ¬ IsSquare ((x+i)*(y+i)*((x+j)*(y+j)))
+
+def Shared.six_nonsquare : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    ¬ IsSquare (x*(x+1)*(x+2)*(y*(y+1)*(y+2)))
+
+def Overlap.residue : Prop :=
+  ∀ {x y i j p d b : ℕ}, i < 3 → j < 3 → i ≠ j → p.Prime → 2 < p →
+    p ∣ x+i → p ∣ y+i → b^2*d = (x+j)*(y+j) →
+    ∃ t : Fin p, t.val^2%p = d%p ∧ d%p ≠ 0
+
+def Overlap.eleven : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    ∃ i < 3, ∃ p : ℕ, p.Prime ∧ 11 ≤ p ∧
+      (x+i).factorization p % 2 ≠ (y+i).factorization p % 2
+
+def Shared.witness : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let u := Nat.gcd x y
+    let v := Nat.gcd (x+1) (y+1)
+    let w := Nat.gcd (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    ∃ i < 3, ∃ p : ℕ, p.Prime ∧ 11 ≤ p ∧ p ∣ y-x ∧ ¬p ∣ C ∧
+      (x+i).factorization p % 2 ≠ (y+i).factorization p % 2
+
+def Reduced.shifts : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    let r := b/g
+    let s := (b+1)/h
+    let L := (P-D)+(D-P)
+    Nat.gcd r g = Nat.gcd r (P+D) ∧ Nat.gcd s h = Nat.gcd s L
+
+def Reduced.square_or_separated : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    (a+1).primeFactors = (b+1).primeFactors →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    (b+1=(a+1)^2 ∧ D=1) ∨ 2 ≤ (P-D)+(D-P)
+
+def Reduced.support_iff : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    let r := b/g
+    let s := (b+1)/h
+    let L := (P-D)+(D-P)
+    (a.primeFactors = b.primeFactors ∧ (a+1).primeFactors = (b+1).primeFactors) ↔
+    (r.primeFactors.prod id ∣ P+D ∧ s.primeFactors.prod id ∣ L ∧
+      u.primeFactors.prod id ∣ r*s-D ∧ v.primeFactors.prod id ∣ r*s+D)
+
+def Reduced.powers : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    ∀ m k : ℕ,
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    let r := b/g
+    let s := (b+1)/h
+    let L := (P-D)+(D-P)
+    (b ∣ m*a^(k+1) ↔ r ∣ m*(P+D)^k) ∧
+    (b+1 ∣ m*(a+1)^(k+1) ↔ s ∣ m*L^k) ∧
+    (a ∣ m*b^(k+1) ↔ u ∣ m*(r*s-D)^k) ∧
+    (a+1 ∣ m*(b+1)^(k+1) ↔ v ∣ m*(r*s+D)^k)
+
+def Reduced.cost : Prop :=
+  ∀ {a b m : ℕ}, 0 < a → a < b →
+    0 < m → b ∣ m*a^2 → b+1 ∣ m*(a+1)^2 →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    D^2 * ((g / Nat.gcd (b/g) g) * (h / Nat.gcd ((b+1)/h) h)) < m
+
+def Reduced.costs : Prop :=
+  ∀ {a b m n : ℕ}, 0 < a → a < b →
+    0 < m → 0 < n →
+    b ∣ m*a^2 → b+1 ∣ n*(a+1)^2 →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    let L := (P-D)+(D-P)
+    0 < L → h*D < m*(P+D) ∧ g*D < n*L
+
+def Reduced.tall : Prop :=
+  ∀ {a b m n : ℕ}, 0 < a → a < b →
+    0 < m → 0 < n →
+    b ∣ m*a^2 → b+1 ∣ n*(a+1)^2 →
+    (a+1)^2 < b+1 → Nat.gcd (a+1) (b+1) < 2*m ∧ Nat.gcd a b < n
+
+def Reduced.fresh_bound : Prop :=
+  ∀ {a b m : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    0 < m → b ∣ m*a^2 → b+1 ∣ m*(a+1)^2 →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    let t := min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
+    m ≤ t^2 * P.primeFactors.prod id → (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) < t
+
+def Reduced.pressure : Prop :=
+  ∀ {a b m z k : ℕ}, 0 < a → a < b →
+    0 < m → b ∣ m*a^2 → b+1 ∣ m*(a+1)^2 →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let D := (b-a)/(g*h)
+    z ∣ D → z ∣ (b*(b+1))^k →
+    ((∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) * z)^2 *
+      (b.primeFactors.prod id * (b+1).primeFactors.prod id) <
+      m * ((b/g).primeFactors.prod id * ((b+1)/h).primeFactors.prod id)
+
+def Reduced.left_fresh : Prop :=
+  ∀ {a b m L : ℕ}, 0 < a → a < b →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    0 < m → b ∣ m*a^2 → m < h → m*P ≤ u+(h-m)*L →
+    (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ≤ L
+
+def Reduced.right_fresh : Prop :=
+  ∀ {a b n L : ℕ}, 0 < a → a < b →
+    let g := Nat.gcd a b
+    let h := Nat.gcd (a+1) (b+1)
+    let u := a/g
+    let v := (a+1)/h
+    let P := u*v
+    0 < L → (a+1).primeFactors = (b+1).primeFactors →
+    0 < n → b+1 ∣ n*(a+1)^2 → n ≤ g → n*P ≤ v+(g+n)*L →
+    (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ≤ L
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

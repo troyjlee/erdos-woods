@@ -8,6 +8,7 @@ Use `catalogue` to check the least slope for the three multiplicities.
 Use `benelux` to check the two-term reduction, finite search and divisibility restrictions.
 Use `benelux-43` for the larger reverse exponent 43 calculation.
 Use `benelux-44` for the height, valuation and reciprocity restrictions.
+Use `benelux-pairs` for the unrestricted results on two overlapping pairs.
 Use `benelux-large` with the separate original Project 11 build.
 After compiling Interval.lean, `interval` checks the joint statements on top of
 the two imported bounds and `interval-full` replays everything from scratch.
@@ -127,6 +128,17 @@ def main (args : List String) : IO Unit := do
        `Aligned.odd_change, `Aligned.neutral_three, `Aligned.neutral_location,
        `Cross.odd_parts, `Cross.cube_row,
        `Cross.cube_quotient, `Cross.middle_row_512, `Cross.middle_row]
+  | ["benelux-pairs"] =>
+    verify `Three.BeneluxPairs `ErdosWoods.Three.Benelux
+      [`Shared.split, `Shared.common, `Shared.project,
+       `Shared.obstruction, `Shared.sufficient, `Shared.determinant_identity,
+       `Shared.outside_dvd, `Shared.stable, `Shared.multiplier,
+       `Overlap.pred_square, `Overlap.pair, `Overlap.positions,
+       `Shared.six_nonsquare, `Overlap.residue, `Overlap.eleven,
+       `Shared.witness, `Reduced.shifts, `Reduced.square_or_separated,
+       `Reduced.support_iff, `Reduced.powers, `Reduced.cost,
+       `Reduced.costs, `Reduced.tall, `Reduced.fresh_bound,
+       `Reduced.pressure, `Reduced.left_fresh, `Reduced.right_fresh]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,
@@ -166,4 +178,4 @@ def main (args : List String) : IO Unit := do
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three intervalTargets true
   | ["interval-full"] => verify `Interval `ErdosWoods.Three intervalTargets
-  | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, benelux-43, benelux-44, catalogue, certificate, interval or interval-full"
+  | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, benelux-43, benelux-44, benelux-pairs, catalogue, certificate, interval or interval-full"

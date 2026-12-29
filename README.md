@@ -69,6 +69,13 @@ In particular, if $y+s\mid(x+s)^{e_s}$ at all three positions, then
 $\sum_s 1/e_s<1$. This rules out all permutations of $(2,3,6)$,
 $(2,4,4)$ and $(3,3,3)$. The full three-term problem remains open.
 
+[An unrestricted parity result](three/README.md#square-classes-of-matching-entries)
+shows that some prime $p\ge11$ changes multiplicity parity at one
+of the three positions. The product $(x+i)(y+i)(x+j)(y+j)$ cannot be
+a square for any $0\le i<j<3$, and the product of all six entries
+cannot be a square either. These results require no bounds on the
+forward or reverse powers.
+
 For every matching pair of positive triples, [quadratic reciprocity](three/README.md#residues-of-matching-triples)
 forces the starts to agree modulo 8 or to have residues 0 and 6 in some order.
 
@@ -134,6 +141,20 @@ In particular, $b^2<4030000a^3$ or $b^{15}<25a^{23}$.
 The [remaining interval](three/Benelux/Range.lean) is finite.
 A separate [computational search](three/benelux-search) found no violation
 through $2^{64}-2$. The general inequality remains open.
+
+[A weaker sufficient condition](three/README.md#using-the-two-overlapping-pairs)
+keeps only the gap primes that also divide the outside neighbour.
+Write $R(n)$ for the product of the distinct odd primes of $n$ and
+$F(a,b)$ for the product of the primes dividing $b-a$ but neither
+$b$ nor $b+1$. It suffices to prove
+
+$$
+\gcd(F(a,b),b+2)\le R(b),\qquad
+\gcd(F(a,b),b-1)\le R(b+1)
+$$
+
+for positive two-term matches $a<b$ with $6\mid b-a$.
+Lean verifies the reduction. The two inequalities remain open.
 
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and

@@ -106,6 +106,32 @@ $$
 
 Substituting the height estimate and $2^{56}<y$ gives the stated [bound on $S/n$](Three/BeneluxReverseSum.lean). The [more general version](Three/BeneluxReverseRatios.lean) replaces each summand by $a_s/(4f_s-a_s)$ if $X_s^{a_s}\mid Y_s^{f_s}$ and $0\le a_s\le f_s$. With matching supports there are [three distinct primes](Three/BeneluxReversePrimes.lean) decreasing in multiplicity for which this holds with $a_s=v_{p_s}(Y_s)$ and $f_s=v_{p_s}(X_s)$.
 
+## Square classes of matching entries
+
+Let $0<x<y$ be the starts of two triples with identical prime supports at corresponding positions. For each $i$ write
+
+$$
+(x+i)(y+i)=d_i t_i^2
+$$
+
+with $d_i$ squarefree. The following conclusions use no bound on exponents.
+
+* [The three $d_i$ are distinct](Three/BeneluxOverlapPair.lean). Equivalently the four entries in any two columns have nonsquare product.
+* [The product of all six entries is nonsquare](Three/BeneluxPairs.lean). The two middle entries together are coprime to the four endpoints, so a square product would force the product of the four endpoints to be square.
+* [Some prime $p\ge11$ divides one of the $d_i$](Three/BeneluxOverlapEleven.lean). That prime divides both entries of the column and their gap. Its multiplicity is odd in one entry and even in the other.
+
+### Why the square classes differ
+
+The [Pell argument](Three/BeneluxOverlapPell.lean) proves that a solution $A^2-D B^2=1$ with $A>1$, $B>0$ and every prime of $B$ dividing $D$ is fundamental. Indeed, a proper power would be a prime power step from another positive solution. A doubling introduces a prime of the earlier first coordinate, which is coprime to $D$. At a step of odd prime index $p$, the factor multiplying the second coordinate splits into two integers larger than one. Reduction modulo primes of $D$ forces both factors to be divisible by $p$, contradicting the Pell equation.
+
+For two positive integers $U<V$ one below squares with the same prime divisors, a square product $UV$ would give $U=D B_1^2$ and $V=D B_2^2$ with $D=\gcd(U,V)$. Both $B_i$ are supported on $D$, so the two solutions would have to be the same fundamental solution. Apply this observation to the two starts, using $4x(x+1)=(2x+1)^2-1$ for consecutive positions and $x(x+2)=(x+1)^2-1$ for the endpoints.
+
+### Why a prime at least eleven occurs
+
+At an odd prime on one column, [the other two squarefree representatives](Three/BeneluxOverlapResidue.lean) must be nonzero squares modulo that prime. If every change of parity were confined to $2,3,5,7$, the $d_i$ would all divide 210. Lean [checks triples drawn from the sixteen possible values](Three/BeneluxOverlapSmall.lean) against pairwise distinctness, these residue tests and the restrictions modulo 3 and 8. Only the middle class 7 with endpoint classes 1 and 2 in some order remains.
+
+Since 2 and 7 are nonsquares modulo 5, none of the six entries could be divisible by 5. Both middle entries must therefore be 2 or 3 modulo 5. Their product is a nonzero square modulo 5, contradicting the middle class 7.
+
 ## Residues of matching triples
 
 If $x$ and $y$ are **positive starts** of triples with matching prime supports, then [quadratic reciprocity](Three/BeneluxTripleParity.lean) gives
@@ -387,6 +413,79 @@ $$F(a,b)\ \bigg|\ D,\qquad D=\frac{b-a}{uv}
 =\frac b u\frac{a+1}v-\frac a u\frac{b+1}v.$$
 
 The classical family $a=2^k-2$, $b=(a+1)^2-1$ with $k\ge2$ has $u=a$, $v=a+1$, so $D=1$. For $(75,1215)$ we have $u=15$, $v=76$ and again $D=1$. These cover the first-kind pairs in [Hercher's Table 1](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher3/hercher15.pdf). The calculation for these examples supplies no universal bound on $D$.
+
+### Using the two overlapping pairs
+
+[Lean proves a weaker sufficient condition](Three/BeneluxShared.lean). For a Benelux pair $a<b$, only consider gaps divisible by 6 and ask for the two bounds
+
+$$
+\gcd(F(a,b),b+2)\le R(b),\qquad
+\gcd(F(a,b),b-1)\le R(b+1).
+$$
+
+These are open hypotheses. The original bound implies both. The new inequalities allow primes of $F$ that miss the relevant outside entry to be discarded.
+
+To see why they suffice, let $x<y$ be a three-term match and set $\Delta=y-x$. The matched positions containing 2 and 3 give $6\mid\Delta$. Let $E$ be the product of the distinct primes of $\Delta$ outside $y(y+1)(y+2)$. The fresh-prime products split exactly as
+
+$$
+F(x,y)=R(y+2)E,\qquad F(x+1,y+1)=R(y)E.
+$$
+
+Every odd prime of either endpoint divides the gap and misses the other two positions. All remaining primes in the two products are precisely those in $E$. Thus $E$ is the gcd of the two products. Taking their gcds with $y+2$ and $y$, respectively, removes $E$ completely. The proposed inequalities would force $R(y+2)\le R(y)$ and $R(y)\le R(y+2)$, giving the same contradiction as above.
+
+### Four tests on the reduced gap
+
+For a positive pair $a<b$ write $g=\gcd(a,b)$ and $h=\gcd(a+1,b+1)$. Use the reduced entries
+
+$$
+u=a/g,\quad v=(a+1)/h,\quad r=b/g,\quad s=(b+1)/h,
+\qquad P=uv,\quad D=(b-a)/(gh).
+$$
+
+Here $\operatorname{rad}$ includes 2. [Lean proves](Three/BeneluxReducedExact.lean) that matching supports in both positions are equivalent to all four divisibilities in the middle column below. For any $m,k\ge0$ the test in the last column is equivalent to the weighted power divisibility in the first column, even without a match.
+
+| Original divisibility | Support test | Equivalent power test |
+| --- | --- | --- |
+| $b\mid ma^{k+1}$ | $\operatorname{rad}(r)\mid P+D$ | $r\mid m(P+D)^k$ |
+| $b+1\mid m(a+1)^{k+1}$ | $\operatorname{rad}(s)\mid\lvert P-D\rvert$ | $s\mid m\lvert P-D\rvert^k$ |
+| $a\mid mb^{k+1}$ | $\operatorname{rad}(u)\mid rs-D$ | $u\mid m(rs-D)^k$ |
+| $a+1\mid m(b+1)^{k+1}$ | $\operatorname{rad}(v)\mid rs+D$ | $v\mid m(rs+D)^k$ |
+
+These tests follow from [gcd identities](Three/BeneluxReduced.lean) such as $\gcd(r,g)=\gcd(r,P+D)$. In particular a match at the second position forces either $b+1=(a+1)^2$ and $D=1$, or $\lvert P-D\rvert\ge2$.
+
+For the square multipliers put $W(a,b)=g/\gcd(r,g)$. If $b\mid ma^2$ and $b+1\mid m(a+1)^2$ with $m>0$, the [two-column bound](Three/BeneluxReducedCost.lean) gives
+
+$$D^2 W(a,b) W(a+1,b+1)<m.$$
+
+If $z\mid D$ and every prime of $z$ divides $b(b+1)$, a [bound retaining those factors](Three/BeneluxReducedFresh.lean) gives
+
+$$
+(F(a,b)z)^2\operatorname{rad}(b)\operatorname{rad}(b+1)
+<m\operatorname{rad}(r)\operatorname{rad}(s).
+$$
+
+There are also [two separate criteria](Three/BeneluxReducedOne.lean) for $F(a,b)\le L$ on a Benelux pair, for any $L>0$. Either line suffices. One can take $L=\min(R(b),R(b+1))$ for the original bound.
+
+* $b\mid ma^2$, $0<m<h$ and $mP\le u+(h-m)L$.
+* $b+1\mid n(a+1)^2$, $0<n\le g$ and $nP\le v+(g+n)L$.
+
+### Common factors of the reduced gaps
+
+Return to a matching triple and write $g_i=\gcd(x+i,y+i)$, $H=\gcd(g_0,g_2)$ and $C=\gcd(D(x,y),D(x+1,y+1))$. The [two determinants](Three/BeneluxPairs.lean) give
+
+$$
+C g_0g_1g_2=H(y-x),\qquad E\mid C.
+$$
+
+For $p\mid C$, we have $p g_i\mid y-x$ at every position. Thus the two multiplicities of $p$ are equal at each position, possibly both zero. In particular the prime $p\ge11$ with a parity change divides the gap but cannot divide $C$.
+
+For any $m>0$ with $y+i\mid m(x+i)^2$ at all three positions, the two determinants together give
+
+$$
+y C^2 \prod_{i=0}^2 W(x+i,y+i) < m H^2.
+$$
+
+The three individual least square multipliers are pairwise coprime. The only possible overlap would be at 2, and an even least multiplier requires a multiple of 4 in that position of the larger triple. This argument for the least multipliers and the displayed bound needs only the inclusion of the larger prime supports in the smaller ones.
 
 ### What is proved for the proposed bound
 
@@ -756,8 +855,9 @@ To check only the elementary Benelux results, use Lean v4.34.1 through Elan. Fro
 ~~~sh
 cd three
 lake exe cache get
-LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.BeneluxScanExclusion Three.MeanScale.Reference
+LEAN_NUM_THREADS=4 lake build Three.BeneluxPairs Three.BeneluxCases Three.BeneluxScanExclusion Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-pairs
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
@@ -767,6 +867,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
+| `benelux-pairs` | 27 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -792,11 +893,12 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean certificate
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-pairs
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 27 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

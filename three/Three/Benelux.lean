@@ -19,7 +19,7 @@ def oddRad (n : ℕ) : ℕ := ∏ p ∈ n.primeFactors.erase 2, p
 def fresh (a b : ℕ) : ℕ :=
   ∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p
 
-private theorem disjoint_prod {s : Finset ℕ} {m : ℕ}
+theorem disjoint_prod {s : Finset ℕ} {m : ℕ}
     (h : ∀ p ∈ s, Nat.Coprime m p) : Nat.Coprime m (∏ p ∈ s, p) := by
   induction s using Finset.induction_on with
   | empty => simp
@@ -67,7 +67,7 @@ theorem determinant {a b : ℕ} (lt : a < b) :
   rw [Nat.mul_add b, Nat.mul_add a, Nat.mul_one, Nat.mul_one, Nat.mul_comm b a]
   omega
 
-private theorem odd_mem {n p : ℕ} (hp : p ∈ n.primeFactors.erase 2) :
+theorem odd_mem {n p : ℕ} (hp : p ∈ n.primeFactors.erase 2) :
     p ∣ n ∧ ¬p ∣ 1 ∧ ¬p ∣ 2 := by
   obtain ⟨ne, mem⟩ := Finset.mem_erase.mp hp
   obtain ⟨pr, dv, _⟩ := Nat.mem_primeFactors.mp mem
@@ -87,11 +87,11 @@ private theorem has_odd_prime {n : ℕ} (hn : 2 < n) (h4 : ¬4 ∣ n) :
     exact ⟨p, Finset.mem_erase.mpr ⟨fun e => even (e ▸ hd),
       Nat.mem_primeFactors.mpr ⟨hp, hd, by omega⟩⟩⟩
 
-private theorem odd_dvd (n : ℕ) : oddRad n ∣ n :=
+theorem odd_dvd (n : ℕ) : oddRad n ∣ n :=
   (Finset.prod_dvd_prod_of_subset _ _ id (Finset.erase_subset 2 n.primeFactors)).trans
     (Nat.prod_primeFactors_dvd n)
 
-private theorem endpoints {y : ℕ} (hy : 2 < y) : oddRad y ≠ oddRad (y+2) := by
+theorem endpoints {y : ℕ} (hy : 2 < y) : oddRad y ≠ oddRad (y+2) := by
   intro eq
   by_cases h : 4 ∣ y
   · obtain ⟨p, hp⟩ := has_odd_prime (show 2 < y+2 by omega) (by omega)
@@ -137,12 +137,10 @@ theorem obstruction {x y : ℕ} (lt : x < y) (hy : 2 < y)
   · exact Or.inl (h.trans_le L)
   · exact Or.inr (h.trans_le R)
 
-/-- A sufficient condition for length three. The bound on all two-term
-matches remains to be proved. -/
-theorem sufficient
-    (bound : ∀ a b : ℕ, 0 < a → a < b → a.primeFactors = b.primeFactors →
-      (a+1).primeFactors = (b+1).primeFactors →
-      fresh a b ≤ min (oddRad b) (oddRad (b+1))) :
+/-- It suffices to exclude ordered positive matches with larger start above two. -/
+theorem of_ordered
+    (test : ∀ x y : ℕ, 0 < x → x < y → 2 < y →
+      (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → False) :
     ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
   have exclude {x y : ℕ} (lt : x < y)
       (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) : False := by
@@ -160,14 +158,28 @@ theorem sufficient
       have hit := Nat.dvd_of_mem_primeFactors (a.symm.subset
         (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, by omega, by omega⟩))
       omega
-    rcases obstruction lt hy a.symm.subset c.symm.subset with L | R
-    · exact L.not_ge (le_trans (bound x y pos lt a b) (min_le_left _ _))
-    · exact R.not_ge (le_trans (bound (x+1) (y+1) (by omega) (by omega) b c) (min_le_right _ _))
+    exact test x y pos lt hy same
   intro x y same
   rcases lt_trichotomy x y with lt | eq | gt
   · exact (exclude lt same).elim
   · exact eq
   · exact (exclude gt fun i hi => (same i hi).symm).elim
+
+/-- A sufficient condition for length three. The bound on all two-term
+matches remains to be proved. -/
+theorem sufficient
+    (bound : ∀ a b : ℕ, 0 < a → a < b → a.primeFactors = b.primeFactors →
+      (a+1).primeFactors = (b+1).primeFactors →
+      fresh a b ≤ min (oddRad b) (oddRad (b+1))) :
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
+  apply of_ordered
+  intro x y pos lt hy same
+  have a : x.primeFactors = y.primeFactors := same 0 (by decide)
+  have b : (x+1).primeFactors = (y+1).primeFactors := same 1 (by decide)
+  have c : (x+2).primeFactors = (y+2).primeFactors := same 2 (by decide)
+  rcases obstruction lt hy a.symm.subset c.symm.subset with L | R
+  · exact L.not_ge (le_trans (bound x y pos lt a b) (min_le_left _ _))
+  · exact R.not_ge (le_trans (bound (x+1) (y+1) (by omega) (by omega) b c) (min_le_right _ _))
 
 #print axioms gap_dvd
 #print axioms determinant
