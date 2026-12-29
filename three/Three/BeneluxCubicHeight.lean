@@ -1,10 +1,10 @@
-import Three.BeneluxCancellation
+import Three.BeneluxFourthRemainder
 
 /-!
 # A height estimate from the cubic discriminant
 
-For a ≥ 300000 we prove two bounds on b. The first improves the
-constants for moderate a. The second reduces the exponent to 17/11.
+For a ≥ 300000 we prove three bounds on b. The first two improve
+constants for moderate a. The third reduces the exponent to 23/15.
 -/
 
 set_option autoImplicit false
@@ -90,5 +90,34 @@ theorem height {a b : ℕ} (ha : 300000 ≤ a) (lt : a < b)
         Nat.mul_le_mul_right (a^2) ha,Nat.zero_le (a^2)]
     exact ⟨Or.inl low,Or.inl (by omega)⟩
 
+/-- The fourth remainder lowers the asymptotic exponent to 23/15. -/
+theorem finer_height {a b : ℕ} (ha : 300000 ≤ a) (lt : a < b)
+    (left : a.primeFactors = b.primeFactors)
+    (right : (a+1).primeFactors = (b+1).primeFactors)
+    (miss : ¬a ∣ b) (miss' : ¬a+1 ∣ b+1)
+    (cap : b ∣ a^3) (cap' : b+1 ∣ (a+1)^3) :
+    b^2 < 4030000*a^3 ∨ b^15 < 25*a^23 := by
+  have pa : 0 < a := by omega
+  by_cases wide : 5000*a ≤ b
+  · obtain ⟨n,hn,h⟩ := thirty_two pa lt left right miss miss' cap cap'
+    obtain ⟨t,ht,k,hk,eq⟩ := discriminant pa lt cap cap' h
+    obtain ⟨l,r⟩ := scale ha wide hn h ht
+    have u : t ≤ 2000000*n ∨ 16*t^6 ≤ n^7 := by
+      exact_mod_cast fourth_gap (by exact_mod_cast hn) hk eq
+    rcases u with u|u
+    · left
+      apply Nat.lt_of_mul_lt_mul_left (a:=a^2)
+      nlinarith only [l,r,Nat.mul_le_mul_right (b^3) u,Nat.pow_pos pa (n:=5)]
+    · right
+      have p := Nat.mul_le_mul_right (b^3) (Nat.pow_le_pow_left l 6)
+      have q := Nat.mul_le_mul_right (b^21) u
+      have s := Nat.pow_le_pow_left r 7
+      apply Nat.lt_of_mul_lt_mul_left (a:=a^12)
+      nlinarith only [p,q,s,Nat.pow_pos pa (n:=35)]
+  · left
+    nlinarith only [Nat.pow_lt_pow_left (lt_of_not_ge wide) (show 2 ≠ 0 by decide),
+      Nat.mul_le_mul_right (a^2) ha,Nat.zero_le (a^2)]
+
 #print axioms height
+#print axioms finer_height
 end ErdosWoods.Three.Benelux.CubicCaps

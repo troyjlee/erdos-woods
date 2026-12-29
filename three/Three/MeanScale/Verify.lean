@@ -119,7 +119,11 @@ def main (args : List String) : IO Unit := do
        `Divisible.fourth_cap, `SquareCube.first, `SquareCube.second,
        `CubicCaps.size, `Divisible.crossed_fourth_interval, `CubicCaps.thirty_two,
        `CubicCaps.sharp, `SquareStep.first, `SquareStep.second, `CubicCaps.short_gap,
-       `CubicCaps.square_gap, `CubicCaps.height, `restrictions]
+       `CubicCaps.square_gap, `CubicCaps.height, `Mixed.fourth,
+       `CubicCaps.fourth_gap, `CubicCaps.finer_height,
+       `SquareStep.first_eleven, `SquareStep.second_eleven,
+       `triple_square, `triple_cube, `Mixed.triple,
+       `weighted_sum, `reciprocal_sum, `three_primes, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true

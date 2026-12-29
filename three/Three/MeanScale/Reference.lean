@@ -206,6 +206,66 @@ def CubicCaps.height : Prop :=
     (b^2 < 89*a^3 ∨ b^7 < 13*a^11) ∧
     (b^2 < 12900*a^3 ∨ b^11 < 100*a^17)
 
+def Mixed.fourth : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    ((a ∣ b ∧ b+1 ∣ (a+1)^4) ∨ (a+1 ∣ b+1 ∧ b ∣ a^4)) →
+    b+1 = (a+1)^2 ∧ (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) = 1
+
+def CubicCaps.fourth_gap : Prop :=
+  ∀ {n t k : ℤ}, 32 ≤ n → 0 ≤ k →
+    k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27) →
+    t ≤ 2000000*n ∨ 16*t^6 ≤ n^7
+
+def CubicCaps.finer_height : Prop :=
+  ∀ {a b : ℕ}, 300000 ≤ a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (¬ a ∣ b) → (¬ a+1 ∣ b+1) → b ∣ a^3 → b+1 ∣ (a+1)^3 →
+    b^2 < 4030000*a^3 ∨ b^15 < 25*a^23
+
+def SquareStep.first_eleven : Prop :=
+  ∀ {a b : ℕ}, 0 < a → 4*10^31 ≤ b → b ∣ a^2 → b+1 ∣ (a+1)^3 → b^9 < 800*a^11
+
+def SquareStep.second_eleven : Prop :=
+  ∀ {a b : ℕ}, 4*10^31 ≤ b+1 → b ∣ a^3 → b+1 ∣ (a+1)^2 → (b+1)^9 < 800*(a+1)^11
+
+def triple_square : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y → x.primeFactors = y.primeFactors →
+    (x+1).primeFactors = (y+1).primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    ¬(y ∣ x^2 ∧ y+1 ∣ (x+1)^2) ∧ ¬(y+1 ∣ (x+1)^2 ∧ y+2 ∣ (x+2)^2) ∧
+    ¬(y ∣ x^2 ∧ y+2 ∣ (x+2)^2)
+
+def triple_cube : Prop :=
+  ∀ {x y : ℕ}, x < y → ¬ (y ∣ x^3 ∧ y+1 ∣ (x+1)^3 ∧ y+2 ∣ (x+2)^3)
+
+def Mixed.triple : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y → x.primeFactors = y.primeFactors →
+    (x+1).primeFactors = (y+1).primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    (x ∣ y → ¬ (y+1 ∣ (x+1)^4)) ∧
+    (x+1 ∣ y+1 → ¬ (y ∣ x^4) ∧ ¬ (y+2 ∣ (x+2)^4)) ∧
+    (x+2 ∣ y+2 → ¬ (y+1 ∣ (x+1)^4))
+
+def weighted_sum : Prop :=
+  ∀ {x y i j k n : ℕ}, 0 < x → x < y → x.primeFactors = y.primeFactors →
+    (x+1).primeFactors = (y+1).primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    0 < n → y^i ∣ x^n → (y+1)^j ∣ (x+1)^n → (y+2)^k ∣ (x+2)^n →
+    i+j+k < n
+
+def reciprocal_sum : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y → x.primeFactors = y.primeFactors →
+    (x+1).primeFactors = (y+1).primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    y ∣ x^i → y+1 ∣ (x+1)^j → y+2 ∣ (x+2)^k →
+    i*j + i*k + j*k < i*j*k
+
+def three_primes : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y → x.primeFactors = y.primeFactors →
+    (x+1).primeFactors = (y+1).primeFactors → (x+2).primeFactors = (y+2).primeFactors →
+    ∃ p ∈ y.primeFactors, ∃ q ∈ (y+1).primeFactors, ∃ r ∈ (y+2).primeFactors,
+      p ≠ q ∧ q ≠ r ∧ p ≠ r ∧
+      (x.factorization p : ℚ)/y.factorization p +
+      ((x+1).factorization q : ℚ)/(y+1).factorization q +
+      ((x+2).factorization r : ℚ)/(y+2).factorization r < 1
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -214,14 +274,14 @@ def restrictions : Prop :=
     1000000000 < b ∧
     (∀ h : ℕ, 0 < h → b ∣ h*a^2 → b+1 ∣ h*(a+1)^2 →
       (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p)^2 < h) ∧
-    (a ∣ b → ¬ b+1 ∣ (a+1)^3) ∧
-    (a+1 ∣ b+1 → ¬ b ∣ a^3) ∧
-    (((a ∣ b ∧ b+1 ∣ (a+1)^4) ∨ (a+1 ∣ b+1 ∧ b ∣ a^4)) →
-      a^3 < b^2 ∧ b+1 < (a+1)^3) ∧
-    (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) ∧
+    (a ∣ b → ¬ b+1 ∣ (a+1)^4) ∧
+    (a+1 ∣ b+1 → ¬ b ∣ a^4) ∧
     (b ∣ a^3 → b+1 ∣ (a+1)^3 → 346572 < a ∧ 5*b^3 < a^5 ∧
       (b^2 < 89*a^3 ∨ b^7 < 13*a^11) ∧
       (b^2 < 12900*a^3 ∨ b^11 < 100*a^17) ∧
+      (b^2 < 4030000*a^3 ∨ b^15 < 25*a^23) ∧
+      (b ∣ a^2 → 4*10^31 ≤ b → b^9 < 800*a^11) ∧
+      (b+1 ∣ (a+1)^2 → 4*10^31 ≤ b+1 → (b+1)^9 < 800*(a+1)^11) ∧
       (b ∣ a^2 → b^4 < 76*a^5) ∧ (b+1 ∣ (a+1)^2 → (b+1)^4 < 76*(a+1)^5) ∧
       (b ∣ a^2 → b^3 < 9*a^4) ∧ (b+1 ∣ (a+1)^2 → (b+1)^3 < 9*(a+1)^4))
 

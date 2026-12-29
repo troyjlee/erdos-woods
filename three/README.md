@@ -25,6 +25,48 @@ The remaining range is finite and far too large for enumeration. Whether any cou
 
 The Lean statements about starts also allow zero, using Mathlib's convention that `Nat.primeFactors 0` is empty. The implication from the radical inequality follows because each prime dividing $N^3-N$ divides $y-x$. Their product is therefore less than $N$.
 
+## A strict inequality for matching triples
+
+Suppose $0<x<y$ and $x+s$ and $y+s$ have the same prime divisors for each $s=0,1,2$. Write $v_p(m)$ for the multiplicity of $p$ in $m$. Lean proves that there are **three distinct primes** $p_s\mid y+s$ such that
+
+$$
+\sum_{s=0}^{2}\frac{v_{p_s}(x+s)}{v_{p_s}(y+s)}<1.
+$$
+
+The [proof](Three/BeneluxTriplePrimes.lean) selects a minimizing prime at each position. In particular every chosen prime increases in multiplicity. The middle prime is coprime to both endpoints. If the two endpoint primes were equal, their square would divide 2.
+
+The [integer form](Three/BeneluxTripleSum.lean) allows arbitrary nonnegative weights $i,j,k$ and a positive integer $n$.
+
+$$
+y^i\mid x^n,\quad (y+1)^j\mid(x+1)^n,\quad (y+2)^k\mid(x+2)^n
+\quad\Longrightarrow\quad i+j+k<n .
+$$
+
+To get the prime witnesses, take $n$ to be the product of the three denominators and the weights to be $n$ times the minimizing ratios. Conversely the sum of any three admissible weights divided by $n$ is bounded above by the sum of the three ratios.
+
+If $y+s\mid(x+s)^{e_s}$ for $s=0,1,2$, it follows that $\sum_s 1/e_s<1$. This rules out every permutation of $(2,3,6)$ and $(2,4,4)$, as well as $(3,3,3)$. It also rules out two square divisibilities regardless of the third exponent. The [square proof](Three/BeneluxTripleSquare.lean) needs only the middle support inclusion for the two endpoints. The [cube proof](Three/BeneluxTripleCube.lean) excludes simultaneous cubes with **no support assumption**.
+
+### Proof of the weighted inequality
+
+Reduce the weights if necessary to suppose that $i+j+k=n$. Put $g_s=\gcd(x+s,y+s)$. Each $g_s$ divides $y-x$. The middle gcd is coprime to the other two and the gcd of the endpoints divides 2. Thus [their product](Three/BeneluxTripleProduct.lean) satisfies
+
+$$
+g_0 g_1 g_2 < \begin{cases}y & y\text{ odd},\\ 2y & y\text{ even}.\end{cases}
+$$
+
+At a position of weight $w$ put $X=x+s$, $Y=y+s$ and $g=g_s$. The hypothesis $Y^w\mid X^n$ gives $Y^w\mid g^n$. Multiplying already contradicts the odd case. If $X\nmid Y$, choose a prime $p\mid X/g$. Matching supports give $p\mid Y$ and $p\nmid Y/g$. Consequently the [stronger divisibility](Three/BeneluxTripleLoss.lean) holds,
+
+$$
+p^{n-w}Y^w\mid g^n .
+$$
+
+For even $y$ there are two cases.
+
+* If neither endpoint divides its partner, the two extra factors contribute at least $2^{2n-i-k}\ge2^n$.
+* Otherwise the [mixed fourth-power exclusion](Three/BeneluxTripleMixed.lean) gives $y+1\nmid(x+1)^4$, so $4j<n$. If the middle entry also divided its partner, both $4i<n$ and $4k<n$ would follow, contradicting the sum of the weights. Hence the middle position has a decreasing prime. It is odd, so its contribution is at least $3^{n-j}\ge2^n$.
+
+In either case $(g_0g_1g_2)^n\ge(2y)^n$, a contradiction. This is a necessary condition on counterexamples. The three-term case remains open.
+
 ## A possible route through two consecutive positions
 
 [Benelux.lean](Three/Benelux.lean) gives a **conditional reduction**. Call $0<a<b$ a Benelux pair if $a,b$ have the same prime divisors and $a+1,b+1$ do too. Write
@@ -74,12 +116,21 @@ For $b\le10^9$ this forces $r<794$. For $r>1$ the [Lean computation](Three/Benel
 
 ### Divisibility restrictions on an exception
 
-The [combined arithmetic theorem](Three/BeneluxCases.lean) uses only Mathlib and the elementary proofs. The following exclusions apply at arbitrarily large heights.
+The [combined arithmetic theorem](Three/BeneluxCases.lean) uses only Mathlib and the elementary proofs. The following exclusions apply at every height.
 
-* If $a\mid b$ and $b+1\mid(a+1)^3$, or $a+1\mid b+1$ and $b\mid a^3$, then $F=1$. The [mixed case](Three/BeneluxMixed.lean) forces the classical family.
+* If $a\mid b$ and $b+1\mid(a+1)^4$, or $a+1\mid b+1$ and $b\mid a^4$, the [mixed fourth-power theorem](Three/BeneluxMixedFourth.lean) forces $b+1=(a+1)^2$ and $F=1$. This includes the earlier [cubic case](Three/BeneluxMixed.lean).
 * If $a\mid b$ and $a+1\mid b+1$, a violation requires **both** $b\nmid a^4$ and $b+1\nmid(a+1)^4$. The [fourth-power argument](Three/BeneluxFourth.lean) reduces the last [quotient case](Three/BeneluxQuartic.lean) to $(D+1)^3-(D+1)+1=7^k$. In the [cubic ring](Three/BeneluxCubic.lean) with $T^3=T+1$, the norm of $x+T$ is $x^3-x+1$. The [unit calculation](Three/BeneluxUnits.lean), [residue tests](Three/BeneluxDigits.lean) and [5-adic argument](Three/BeneluxLift.lean) prove that every integer solution has $k\le1$.
 * For any $h>0$ satisfying $b\mid ha^2$ and $b+1\mid h(a+1)^2$, the [multiplier bound](Three/BeneluxMultiplier.lean) gives $b(b+1)D^2\le h(b-a)^2$. Indeed $b\mid hu^2$ and $b+1\mid hv^2$ imply $b(b+1)\mid h(uv)^2$. In particular $F^2\le D^2<h$, so $h\le r^2$ excludes a violation.
-* In the [mixed fourth-power case](Three/BeneluxMixedInterval.lean), suppose $a\mid b$ and $b+1\mid(a+1)^4$, or $a+1\mid b+1$ and $b\mid a^4$. The [lower estimate](Three/BeneluxMixedRange.lean) and the upper estimate together force $a^3<b^2$ and $b+1<(a+1)^3$.
+
+#### The mixed fourth-power descent
+
+Use $(u,v)=(a+1,1-b/a)$ in the first orientation and $(u,v)=(-a,1-(b+1)/(a+1))$ in the second. Then $N=u+v-uv$ is $b+1$ or $-b$. Since $N\mid u^4$ and $u+v=u^2(v-1)+(u+1)N$, we have an integer $z$ satisfying $(u+v)^2=zN$.
+
+The [Vieta operation](Three/BeneluxVieta.lean) replaces $(u,v)$ by $(v,z-(z+2)v-u)$. The [descent](Three/BeneluxVietaDescent.lean) reaches a coordinate equal to one or zero for $z>0$ and for $z\le-5$ in the sign range of the proof. When the descent reaches one, the starting pair has the form $u=ts$, $v=tr$, $N=t^4$ with $s$ coprime to $t$. The support condition forces $|s|=1$, hence $u\mid N$.
+
+The [orbit through zero](Three/BeneluxVietaOrbit.lean) factors using $U_0=0$, $U_1=1$, $U_{m+2}=(z+2)U_{m+1}-U_m$. In the branch requiring every prime of $U_m$ to divide $z$, the [doubling identities](Three/BeneluxVietaSequence.lean) and $U_{m+1}-U_m\equiv1\pmod z$ force $m\le2$. [Residue tests](Three/BeneluxVietaPrimes.lean) eliminate the exceptional indices. The [remaining parameters](Three/BeneluxVietaClosure.lean) from $-4$ to $0$ also give $u\mid N$ whenever the support conditions hold. Both smaller entries now divide their partners, and the divisible fourth-power theorem applies.
+
+A square-family pair cannot occur on either side of a three-term match. The remaining larger entry is congruent to 2 modulo its partner, forcing it to be a power of 2. It exceeds 2 but a [square modulo 4](Three/BeneluxTripleMixed.lean) prevents it from being a multiple of 4.
 
 ### When both larger entries divide cubes
 
@@ -94,14 +145,23 @@ The [sharper bounds](Three/BeneluxCubicHeight.lean) are
 $$
 \begin{aligned}
  b^2<89a^3 &\quad\text{or}\quad b^7<13a^{11},\\
- b^2<12900a^3 &\quad\text{or}\quad b^{11}<100a^{17}.
+ b^2<12900a^3 &\quad\text{or}\quad b^{11}<100a^{17},\\
+ b^2<4030000a^3 &\quad\text{or}\quad b^{15}<25a^{23}.
 \end{aligned}
 $$
 
-Both lines hold. The first has smaller constants and the second gives $b=O(a^{17/11})$.
+All three lines hold. The first two have smaller constants. The third gives $b=O(a^{23/15})$.
 
 If either position $(X,Y)$ also satisfies $Y\mid X^2$, then $Y^4<76X^5$.
 The [first step](Three/BeneluxSquareCube.lean) bounds a positive multiple $M$ of $\gcd(X,Y)$ by $3X^2/Y$ in the first orientation, with a corresponding estimate in the second. Since $Y\mid\gcd(X,Y)^2$, the quantities $M^2/Y$ and $MX/Y$ are integers. Using both gives the [second step](Three/BeneluxSquareStep.lean), which works in either orientation for $Y\ge10^9$ without assumptions on prime supports.
+
+For $Y\ge10^6X$ or $Y\ge4\cdot10^{31}$ the [higher degree estimate](Three/BeneluxSquareEleven.lean) is
+
+$$Y^9<800X^{11}.$$
+
+Write $z=X/Y$ and $s=\pm Y/X^2$, using the minus sign when the square occurs second. For $z\le10^{-6}$ the [polynomial identities](Three/BeneluxSquarePoly.lean) and [coefficient bounds](Three/BeneluxSquareCosts.lean) force $z(z^3/s)^2>1/800$. Otherwise the first integer polynomial would vanish, and the second would contradict $|\delta^2+9504\delta-746496|\ge900$ for every integer $\delta$. For larger $z$ the threshold on $Y$ gives the estimate directly.
+
+#### The cubic remainder
 
 Here is how the cubic estimate works. Write $x=a^3/b$, $y=(a+1)^3/(b+1)$, $t=y-x$, $z=3x-(a-1)t$ and $n=9z-t^2$. The [exact identity](Three/BeneluxCubicCaps.lean) is
 
@@ -156,7 +216,24 @@ $$
 (8t^2+9n+16200)w=158630400n^2+3023308800n+4v^2+(258940800+88344n-3n^2)v.
 $$
 
-The bounds on $v$ and $v\le3000$ make the right side positive. Using $w\ge1$ yields $8t^2+3n^2v\le262000000n^2$. Combining this with $2t^2v\ge -n^3$ gives $t\le6400n$ or $t^4<n^5$. Finally for $a\ge300000$ and $b\ge5000a$, the [conversion to heights](Three/BeneluxCubicHeight.lean) uses $299a^2\le100tb$ and $100nb^3\le601a^5$. Smaller ratios already satisfy $b^2<89a^3$.
+The bounds on $v$ and $v\le3000$ make the right side positive. Using $w\ge1$ yields $8t^2+3n^2v\le262000000n^2$. Combining this with $2t^2v\ge -n^3$ gives $t\le6400n$ or $t^4<n^5$.
+
+For the third bound take $t>2000000n$. Write $r=-v$ locally and form the [fourth integer](Three/BeneluxFourthRemainder.lean)
+
+$$
+J=4(n+27072)w-3r^2-158630400r .
+$$
+
+The preceding estimates give $n>10^{20}$, $1\le w\le r$ and $10^{12}r\le n$. Multiplying $J$ by $8t^2+9n+16200$ cancels the leading terms. The resulting identity excludes $J>0$. If $J=0$ it gives
+
+$$
+(56092455936000-8w)n^2+1070976909312000n+(1129824n+35973849600)w
+=(34343481600n+152831619072000+9w)r .
+$$
+
+Both the right side and the sum of the lower order terms on the left are less than $n^2$. Hence $w=7011556992000$, and substituting this back contradicts $w\le r$. Thus $J\le-1$, giving $4t^2\le nr^2$. With $2t^2r\le n^3$ this yields $16t^6\le n^7$.
+
+Finally for $a\ge300000$ and $b\ge5000a$, the [conversion to heights](Three/BeneluxCubicHeight.lean) uses $299a^2\le100tb$ and $100nb^3\le601a^5$. Smaller ratios already satisfy $b^2<89a^3$.
 
 ### Why large values are excluded
 
@@ -386,7 +463,7 @@ LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-This uses only Mathlib and its dependencies. The verifier checks twenty-five statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean).
+This uses only Mathlib and its dependencies. The verifier checks thirty-six statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
 
 ### Rebuild the three-term upper bound
 
@@ -412,7 +489,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks twenty-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks thirty-six statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

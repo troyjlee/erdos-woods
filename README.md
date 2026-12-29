@@ -57,14 +57,26 @@ with the [two-scale comparison](three/Three/Decoupled/Criterion.lean).
 The [proof guide](three/README.md#how-the-exponent-decreases) explains how
 the numerical estimates give the new exponent.
 
+A [necessary condition for a matching triple](three/README.md#a-strict-inequality-for-matching-triples)
+is now verified. For $0<x<y$ there must be three distinct primes $p_s\mid y+s$
+whose multiplicities satisfy
+
+$$
+\sum_{s=0}^2 \frac{v_{p_s}(x+s)}{v_{p_s}(y+s)}<1.
+$$
+
+In particular, if $y+s\mid(x+s)^{e_s}$ at all three positions, then
+$\sum_s 1/e_s<1$. This rules out all permutations of $(2,3,6)$,
+$(2,4,4)$ and $(3,3,3)$. The full three-term problem remains open.
+
 A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-two-consecutive-positions)
 would settle the three-term equality problem. Lean proves that bound through
 one billion, above an explicit threshold and for every multiplicatively
 dependent pair. The [divisibility tests](three/README.md#divisibility-restrictions-on-an-exception)
-further restrict the independent pairs. A violation satisfying both
+exclude the entire mixed fourth-power case. A violation satisfying both
 $b\mid a^3$ and $b+1\mid(a+1)^3$ must obey
-[both cubic estimates](three/README.md#when-both-larger-entries-divide-cubes).
-In particular, $b^2<12900a^3$ or $b^{11}<100a^{17}$.
+[all three cubic estimates](three/README.md#when-both-larger-entries-divide-cubes).
+In particular, $b^2<4030000a^3$ or $b^{15}<25a^{23}$.
 The [remaining interval](three/Benelux/Range.lean) is finite.
 A separate [computational search](three/benelux-search) found no violation
 through $2^{64}-2$. The general inequality remains open.

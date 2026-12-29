@@ -15,7 +15,7 @@ namespace ErdosWoods.Three.Benelux.CubicCaps
 /-- Three exact identities for the successive remainders. -/
 theorem successive {n t k : ℤ}
     (hk : k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27)) :
-    ∃ u v w : ℤ, v = 4*t*u-3*n*(n-288) ∧
+    ∃ u v w : ℤ, w = 8*u^2+(9*n+16200)*v ∧ v = 4*t*u-3*n*(n-288) ∧
       u * (k+t*(2*t^2+3*n+54)) = 3*n*(n-288)*t^2 + n^2*(4*n-27) ∧
       (2*t^2+3*n+54)*v + 2*u^2 = n*(46656+2376*n-n^2) ∧
       (8*t^2+9*n+16200)*w = 158630400*n^2 + 3023308800*n +
@@ -29,13 +29,13 @@ theorem successive {n t k : ℤ}
   have h₂ : (2*t^2+3*n+54)*v + 2*u^2 = n*(46656+2376*n-n^2) := by
     unfold v u
     nlinarith only [hk]
-  refine ⟨u,v,w,rfl,h₁,h₂,?_⟩
+  refine ⟨u,v,w,rfl,rfl,h₁,h₂,?_⟩
   have h₃ : (v+3*n*(n-288))^2 = 16*t^2*u^2 := by unfold v; ring
   unfold w
   nlinarith only [h₃, congrArg (· * (9*n+16200)) h₂]
 
 /-- If t ≥ 10n, the first remainder has absolute value less than 2n. -/
-private theorem bound_u {n t k u : ℤ} (hn : 32 ≤ n) (ht : 10*n ≤ t) (hk : 0 ≤ k)
+theorem bound_u {n t k u : ℤ} (hn : 32 ≤ n) (ht : 10*n ≤ t) (hk : 0 ≤ k)
     (eq : u * (k+t*(2*t^2+3*n+54)) = 3*n*(n-288)*t^2 + n^2*(4*n-27)) :
     u^2 ≤ 4*n^2 := by
   have N : 0 < n := by omega
@@ -64,7 +64,7 @@ private theorem bound_u {n t k u : ℤ} (hn : 32 ≤ n) (ht : 10*n ≤ t) (hk : 
   nlinarith only [mul_nonneg (sub_nonneg.mpr a) (sub_nonneg.mpr b)]
 
 /-- Keep the factor t² on the left to use the bound twice. -/
-private theorem bound_v {n t u v : ℤ} (hn : 32 ≤ n) (ht : 10*n ≤ t)
+theorem bound_v {n t u v : ℤ} (hn : 32 ≤ n) (ht : 10*n ≤ t)
     (hu : u^2 ≤ 4*n^2)
     (eq : (2*t^2+3*n+54)*v + 2*u^2 = n*(46656+2376*n-n^2)) :
     -n ≤ v ∧ v ≤ n ∧ -n^3 ≤ 2*t^2*v := by
@@ -113,7 +113,7 @@ This gives a smaller constant at moderate heights. -/
 theorem short_gap {n t k : ℤ} (hn : 32 ≤ n) (hk : 0 ≤ k)
     (eq : k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27)) :
     t ≤ 44*n ∨ 2*t^2 ≤ n^3 := by
-  obtain ⟨u,v,w,r,hu,hv,hw⟩ := successive eq
+  obtain ⟨u,v,w,_,r,hu,hv,hw⟩ := successive eq
   by_cases small : t ≤ 44*n
   · exact Or.inl small
   right
@@ -155,7 +155,7 @@ The constant in the first alternative absorbs the lower degree terms. -/
 theorem square_gap {n t k : ℤ} (hn : 32 ≤ n) (hk : 0 ≤ k)
     (eq : k^2 = (t*(2*t^2+3*n+54))^2 + 3*n*(n-288)*t^2 + n^2*(4*n-27)) :
     t ≤ 6400*n ∨ t^4 < n^5 := by
-  obtain ⟨u,v,w,_,hu,hv,hw⟩ := successive eq
+  obtain ⟨u,v,w,_,_,hu,hv,hw⟩ := successive eq
   by_cases small : t ≤ 6400*n
   · exact Or.inl small
   right

@@ -70,3 +70,25 @@ example : MeanScaleReference.CubicCaps.short_gap := ErdosWoods.Three.Benelux.Cub
 example : MeanScaleReference.CubicCaps.square_gap := ErdosWoods.Three.Benelux.CubicCaps.square_gap
 
 example : MeanScaleReference.CubicCaps.height := ErdosWoods.Three.Benelux.CubicCaps.height
+
+example : MeanScaleReference.Mixed.fourth := ErdosWoods.Three.Benelux.Mixed.fourth
+
+example : MeanScaleReference.CubicCaps.fourth_gap := ErdosWoods.Three.Benelux.CubicCaps.fourth_gap
+
+example : MeanScaleReference.CubicCaps.finer_height := ErdosWoods.Three.Benelux.CubicCaps.finer_height
+
+example : MeanScaleReference.SquareStep.first_eleven := ErdosWoods.Three.Benelux.SquareStep.first_eleven
+
+example : MeanScaleReference.SquareStep.second_eleven := ErdosWoods.Three.Benelux.SquareStep.second_eleven
+
+example : MeanScaleReference.triple_square := ErdosWoods.Three.Benelux.triple_square
+
+example : MeanScaleReference.triple_cube := ErdosWoods.Three.Benelux.triple_cube
+
+example : MeanScaleReference.Mixed.triple := ErdosWoods.Three.Benelux.Mixed.triple
+
+example : MeanScaleReference.weighted_sum := ErdosWoods.Three.Benelux.weighted_sum
+
+example : MeanScaleReference.reciprocal_sum := ErdosWoods.Three.Benelux.reciprocal_sum
+
+example : MeanScaleReference.three_primes := ErdosWoods.Three.Benelux.three_primes
