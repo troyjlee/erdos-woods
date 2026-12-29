@@ -188,7 +188,12 @@ def main (args : List String) : IO Unit := do
        `Shared.even_dependence, `Shared.even_independent, `Shared.dividing_gap_1129,
        `Shared.dividing_jumps, `Shared.dividing_candidate,
        `Shared.dividing_gap_1154, `Shared.cubic_gap, `Shared.even_orders,
-       `Shared.five_independent, `Shared.dividing_gap_1155, `Shared.lift_conditions]
+       `Shared.five_independent, `Shared.dividing_gap_1155, `Shared.lift_conditions,
+       `Cube.separation, `Cube.second_spacing, `Cube.no_pair,
+       `Powers.spacing, `Powers.no_two_cubes, `Powers.common_gap,
+       `Powers.coprime_exponents, `Shared.pell_small, `Shared.dyadic_exclusion,
+       `Shared.balanced_exclusion, `Shared.five_restrictions, `Shared.power_residue,
+       `Shared.dividing_start, `Shared.dividing_powers, `Shared.dividing_exponents]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

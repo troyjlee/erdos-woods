@@ -54,9 +54,11 @@ def ordered_interval : Prop :=
 
 def dividing_interval : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
-    (∀ i < 3, x+i ∣ y+i) → 1 < x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
-    (∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+    (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
+    (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
+    (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
+      Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
       (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p
 
@@ -1669,6 +1671,99 @@ def Shared.lift_conditions : Prop :=
         (2*d*z^2)%(s*b*c) = 2%(s*b*c)
     ∃ a b c : ℕ, C (s+1) a b c ∧ C (s-2) b a c ∧ C (s+1) c a b ∧
       a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ a ∣ x ∧ b ∣ x+1 ∧ c ∣ x+2
+
+def Cube.separation : Prop :=
+  ∀ {A B a b : ℕ}, 0<A → A<B → B≤A+2 → 0<b → b≤a → A*a^3+B=B*b^3+A →
+    ∀ {n : ℕ}, 3≤n → A^n*b^2 ≤ 2*12^n*b^3 + 2*(48*B)^n*A^n
+
+def Cube.second_spacing : Prop :=
+  ∀ {A B a b : ℕ}, 4≤A → A<B → B≤A+2 → 1<b → A*a^3+B=B*b^3+A → A^3 < 4*b
+
+def Cube.no_pair : Prop :=
+  ∀ {A B a b : ℕ}, 1000≤A → A<B → B≤A+2 → 1<b → b≤a → A*a^3+B=B*b^3+A → False
+
+def Powers.spacing : Prop :=
+  ∀ {A B a b n : ℕ}, 4≤A → A<B → B≤A+2 → 1<b → 3≤n → Odd n →
+    A*a^n+B=B*b^n+A → A^2 < 2*b
+
+def Powers.no_two_cubes : Prop :=
+  ∀ {x y i j a b : ℕ}, 1000 ≤ x → x < y → i < j → j < 3 →
+    y+i=(x+i)*a^3 → y+j=(x+j)*b^3 → False
+
+def Powers.common_gap : Prop :=
+  ∀ {x y i j a b n : ℕ}, 4≤x → x<y →
+    (∀ k < 3, (x+k).primeFactors = (y+k).primeFactors) →
+    i<j → j<3 → 1<n → y+i=(x+i)*a^n → y+j=(x+j)*b^n →
+    x^10 < 128*(y-x) ∧ (1000 ≤ x → x^11 < 64*(y-x))
+
+def Powers.coprime_exponents : Prop :=
+  ∀ {x y i j a b m n s : ℕ}, 4≤x → x<y →
+    (∀ k < 3, (x+k).primeFactors = (y+k).primeFactors) →
+    i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n → 2*(y-x)=x*(x+1)*(x+2)*s →
+    (128*s ≤ x^7 ∨ (1000 ≤ x ∧ 64*s ≤ x^8)) → m.Coprime n
+
+def Shared.pell_small : Prop :=
+  ∀ {m w T d : ℕ}, d^2+2 ≤ 2*m →
+    (w^2+d^2=(m^2+1)*T^2 ∨ w^2=(m^2+1)*T^2+d^2) → d ∣ T ∧ d ∣ w
+
+def Shared.dyadic_exclusion : Prop :=
+  ∀ {x y s p k d : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s → p.Prime → (d=2 ∨ d=4) →
+    (p%8=5 ∨ (d=2 ∧ p%8=3)) → s ≠ 2*(1+d^2*p^k)
+
+def Shared.balanced_exclusion : Prop :=
+  ∀ {x y s p q a b : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s → p.Prime → q.Prime → 0<a → 0<b →
+    p^a < 2*q^b → q^b < 2*p^a → (p%8=3 ∨ p%8=5) → (q%8=3 ∨ q%8=5) →
+    (p*q%5=2 ∨ p*q%5=3) → 5 ∣ 1+(p^a*q^b)^2 → s ≠ 2*(1+(p^a*q^b)^2)
+
+def Shared.five_restrictions : Prop :=
+  ∀ {x y U V W N : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W →
+    1<N → y-x=x*(x+1)*(x+2)*(N+1) →
+    let M := N / 3^(N.factorization 3)
+    ∀ {i j k l r a b c d e : ℕ}, U^i*V^j*W^k*(2*N+3)^l*N^r = U^a*V^b*W^c*(2*N+3)^d*N^e →
+      (i=a ∧ j=b ∧ k=c ∧ l=d ∧ r=e) ∨
+      ((∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠3 ∧ q≠3 ∧ p≠q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+         p ∣ N ∧ p ∣ V ∧ ¬q ∣ N ∧ ¬q ∣ V) ∧
+        3 ∣ N ∧ (IsSquare M ∨
+          (9216 ∣ N ∧ 24 ∣ x+1 ∧ IsSquare V ∧
+            ∃ P u v : ℕ, 2 ∣ P ∧ P%3=1 ∧ 0<u ∧ 5≤v ∧ Odd v ∧ 3*u<v ∧
+              8 ∣ P^u ∧ V / 3^(V.factorization 3) = (P^u)^2 ∧ M=P^v)))
+
+def Shared.power_residue : Prop :=
+  ∀ {x y s n : ℕ}, 1000 ≤ x → x<y →
+    (∀ i < 3, (x+i).primeFactors=(y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → 1<n → (n≤3 ∨ 64*s≤x^8) →
+    ∃ d z q : ℕ, 1<d ∧ d ∣ (s+1)^(n-1) ∧ (∀ p : ℕ, p.Prime → ¬p^n ∣ d) ∧
+      q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ d*z ∧ ¬q ∣ x+1 ∧ d.Coprime (x+1) ∧
+      (∀ p : ℕ, p.Prime → p ∣ z → p ∣ s+1) ∧
+      (d*z^n)%s = 1%s ∧ (2*d*z^n)%(s*(x+1)*q) = 2%(s*(x+1)*q)
+
+def Shared.dividing_start : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    1000 ≤ x
+
+def Shared.dividing_powers : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∀ {i j a b n : ℕ}, i<j → j<3 → 1<n → y+i=(x+i)*a^n → y+j=(x+j)*b^n →
+      Nat.Coprime 6 n ∧ x^11 < 64*(y-x)
+
+def Shared.dividing_exponents : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∀ {i j a b m n : ℕ}, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
+      Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

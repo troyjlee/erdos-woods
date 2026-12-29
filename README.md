@@ -205,7 +205,7 @@ conditions when a column divides. The comparisons remain open in general.
 
 A [lower bound on the gap](three/README.md#when-all-three-entries-divide)
 concerns matching triples with $1<x<y$ and $x+i\mid y+i$ for $0\le i<3$.
-In that case Lean proves
+In that case Lean proves $x\ge1000$ and
 
 $$
 2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge1155.
@@ -217,6 +217,13 @@ that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$. Each position requires a large jump in a prime
 exponent. In particular,
 $y\nmid x^6$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^6$.
+
+[No two of the three quotients are cubes](three/README.md#excluding-two-cubes-at-any-two-positions).
+The proof combines a residue certificate below 1,000 with a cubic approximation
+argument above that threshold, including 1,000. If two quotients are $a^m,b^n$,
+then $\gcd(m,n)$ is coprime to 6. [The exponents are coprime](three/README.md#which-exponents-can-be-shared)
+when $64(y-x)\le x^{11}$. The proof uses no upper bound on $y$ to exclude two cubes.
+
 These [restrictions](three/README.md#when-all-three-entries-divide)
 leave the general case of three divisibilities open.
 

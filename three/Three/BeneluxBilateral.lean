@@ -12,8 +12,10 @@ import Three.BeneluxOrdersSpacing
 import Three.BeneluxOverlapCommon
 import Three.BeneluxOverlapFive
 import Three.BeneluxEvenRank
-import Three.BeneluxCubePrimitive
-import Three.BeneluxCubeHeight
+import Three.BeneluxRankResult
+import Three.BeneluxLiftDyadic
+import Three.BeneluxLiftBalance
+import Three.BeneluxPowerStrong
 import Three.BeneluxQuotBound
 import Three.BeneluxScoreFilter
 

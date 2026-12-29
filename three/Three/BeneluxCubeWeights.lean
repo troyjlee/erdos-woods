@@ -29,15 +29,12 @@ private theorem parts {n k : ℕ} (hk : k ≤ n) :
   rw [←step_add,←step_add,show k+1+(n-k)=n+1 by omega,Nat.sub_add_cancel hk]
   exact ⟨rfl,rfl⟩
 
-theorem scale_weight {n k : ℕ} (hk : k ≤ n) :
-    ∃ z : ℕ, 0 < z ∧ scale n * weight n k = z := by
+theorem scale_weight_value {n k z : ℕ} (hk : k ≤ n)
+    (value : 3^(n/2)*step (2+3*(k+1)) (n-k)*step (1+3*(n-k)) k =
+      ((n-k).factorial*k.factorial)*z) : scale n * weight n k = z := by
   let P := step (2+3*(k+1)) (n-k)
   let Q := step (1+3*(n-k)) k
-  have pp : 0 < P := step_pos (by omega) _
-  have qp : 0 < Q := step_pos (by omega) _
-  obtain ⟨z,hz⟩ := clear_pair hk (2+3*(k+1)) (1+3*(n-k))
-  change 3^(n/2)*P*Q = _*z at hz
-  refine ⟨z,Nat.pos_of_mul_pos_left (hz ▸ (by positivity : 0 < 3^(n/2)*P*Q)),?_⟩
+  have hz : 3^(n/2)*P*Q = ((n-k).factorial*k.factorial)*z := value
   obtain ⟨h₁,h₂⟩ := parts hk
   change _ = _ * P at h₁
   change _ = _ * Q at h₂
@@ -52,6 +49,16 @@ theorem scale_weight {n k : ℕ} (hk : k ≤ n) :
     _ = (3^(n/2)*(P:ℝ)*Q*n.choose k) *
         (((-1:ℝ)^k * diff n (3*k+2)) * (step 2 (k+1) * (step 1 (n-k):ℝ))) := by ring
     _ = _ := by rw [goal,diff_value n k hk];ring
+
+theorem scale_weight {n k : ℕ} (hk : k ≤ n) :
+    ∃ z : ℕ, 0 < z ∧ scale n * weight n k = z := by
+  let P := step (2+3*(k+1)) (n-k)
+  let Q := step (1+3*(n-k)) k
+  have pp : 0 < P := step_pos (by omega) _
+  have qp : 0 < Q := step_pos (by omega) _
+  obtain ⟨z,hz⟩ := clear_pair hk (2+3*(k+1)) (1+3*(n-k))
+  change 3^(n/2)*P*Q = _*z at hz
+  refine ⟨z,Nat.pos_of_mul_pos_left (hz ▸ (by positivity : 0 < 3^(n/2)*P*Q)),scale_weight_value hk hz⟩
 
 theorem weight_pos {n k : ℕ} (hk : k ≤ n) : 0 < weight n k := by
   obtain ⟨z,hz,e⟩ := scale_weight hk

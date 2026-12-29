@@ -530,3 +530,33 @@ example : MeanScaleReference.Shared.five_independent := ErdosWoods.Three.Benelux
 example : MeanScaleReference.Shared.dividing_gap_1155 := ErdosWoods.Three.Benelux.Shared.dividing_gap_1155
 
 example : MeanScaleReference.Shared.lift_conditions := ErdosWoods.Three.Benelux.Shared.lift_conditions
+
+example : MeanScaleReference.Cube.separation := ErdosWoods.Three.Benelux.Cube.separation
+
+example : MeanScaleReference.Cube.second_spacing := ErdosWoods.Three.Benelux.Cube.second_spacing
+
+example : MeanScaleReference.Cube.no_pair := ErdosWoods.Three.Benelux.Cube.no_pair
+
+example : MeanScaleReference.Powers.spacing := ErdosWoods.Three.Benelux.Powers.spacing
+
+example : MeanScaleReference.Powers.no_two_cubes := ErdosWoods.Three.Benelux.Powers.no_two_cubes
+
+example : MeanScaleReference.Powers.common_gap := ErdosWoods.Three.Benelux.Powers.common_gap
+
+example : MeanScaleReference.Powers.coprime_exponents := ErdosWoods.Three.Benelux.Powers.coprime_exponents
+
+example : MeanScaleReference.Shared.pell_small := ErdosWoods.Three.Benelux.Shared.pell_small
+
+example : MeanScaleReference.Shared.dyadic_exclusion := ErdosWoods.Three.Benelux.Shared.dyadic_exclusion
+
+example : MeanScaleReference.Shared.balanced_exclusion := ErdosWoods.Three.Benelux.Shared.balanced_exclusion
+
+example : MeanScaleReference.Shared.five_restrictions := ErdosWoods.Three.Benelux.Shared.five_restrictions
+
+example : MeanScaleReference.Shared.power_residue := ErdosWoods.Three.Benelux.Shared.power_residue
+
+example : MeanScaleReference.Shared.dividing_start := ErdosWoods.Three.Benelux.Shared.dividing_start
+
+example : MeanScaleReference.Shared.dividing_powers := ErdosWoods.Three.Benelux.Shared.dividing_powers
+
+example : MeanScaleReference.Shared.dividing_exponents := ErdosWoods.Three.Benelux.Shared.dividing_exponents

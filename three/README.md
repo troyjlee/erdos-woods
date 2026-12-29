@@ -800,13 +800,13 @@ Thus [dividing_gap](Three/BeneluxScoreGap.lean) gives $y-x\ge109x(x+1)(x+2)$ whe
 
 ### When all three entries divide
 
-Suppose $x<y$ have equal prime supports at each position and $x+i\mid y+i$ for $i=0,1,2$. The theorem [dividing_interval](../Interval.lean) proves $x>1$, the previously proved size bounds on $y$ and a stronger gap bound
+Suppose $x<y$ have equal prime supports at each position and $x+i\mid y+i$ for $i=0,1,2$. The theorem [dividing_interval](../Interval.lean) proves $x\ge1000$, the previously proved size bounds on $y$ and a stronger gap bound
 
 $$
-2(y-x)=s x(x+1)(x+2),\qquad s\ge1154.
+2(y-x)=s x(x+1)(x+2),\qquad s\ge1155.
 $$
 
-The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gives the equivalent lower bound $y-x\ge577x(x+1)(x+2)$ for a dividing triple. A complete exclusion of this case remains open.
+The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gives the earlier lower bound $y-x\ge577x(x+1)(x+2)$ for a dividing triple. A complete exclusion of this case remains open.
 
 The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](Three/BeneluxCenterSeven.lean) give
 
@@ -865,6 +865,56 @@ For even $s=2(N+1)$ put $M=N/3^{v_3(N)}$. Lean proves [multiplicative independen
 * $M$ is nonsquare and $v_3(N)$ is odd.
 
 The [projection argument](Three/BeneluxRankProjection.lean) uses $\gcd(2N+3,N)\mid3$. Any dependence would equate positive powers of $M$ and $V/3^{v_3(V)}$. The [center equation](Three/BeneluxRankJump.lean) then restricts the square part and the valuation at 3. Independence alone does not exclude a matching triple.
+
+### Excluding two cubes at any two positions
+
+Write $U=y/x$, $V=(y+1)/(x+1)$ and $W=(y+2)/(x+2)$. The [combined result](Three/BeneluxPowerStrong.lean) rules out two cubes among $U,V,W$. It uses two proofs with the same cutoff.
+
+* **Small starts.** For $2\le x<1000$ the [residue certificate](Three/BeneluxLiftTable.lean) excludes the whole dividing case. Write $y+i=(x+i)d_i z_i^2$ with $d_i$ squarefree. The $d_i$ are distinct divisors of their respective smaller entries, and the endpoint divisors are coprime. Every prime of $z_i$ divides $x+i$. For each chosen modulus, the [checker](Three/BeneluxLiftScan.lean) verifies that a set of residues contains $x+i$ and is closed under multiplication by squares of its divisors. Thus it contains $(x+i)z_i^2$. For every allowed triple of classes some modulus precludes the three scaled residues from being consecutive. The [soundness proof](Three/BeneluxLiftSound.lean) covers every $y>x$.
+* **Large starts.** If $x\ge1000$, the [cubic obstruction](Three/BeneluxCubeSecond.lean) works without any prime-support hypothesis. Two cubes at positions $i<j$ give $Aa^3+B=Bb^3+A$ with $A=x+i$, $B=x+j$, $A<B\le A+2$ and $1<b<a$. The [spacing calculation](Three/BeneluxCubeSpacing.lean) uses two positive integer corrections to obtain $A^3<4b$.
+
+Here is the approximation argument for the second step. For each $n$, integrate the following derivative between the positive cube roots of $A$ and $B$.
+
+$$
+t\left(\frac{(B-t^3)(t^3-A)}{t^3}\right)^n.
+$$
+
+The [primitive](Three/BeneluxCubePrimitive.lean) is a finite sum. Its values at the two ends are $P_n(A,B)/\sqrt[3]A$ and $P_n(B,A)/\sqrt[3]B$. The mean value theorem gives the sign of the error and a bound on its size. In particular,
+
+$$
+\frac ab < \sqrt[3]{B/A}<\frac{P_n(B,A)}{P_n(A,B)}.
+$$
+
+The [coefficient calculation](Three/BeneluxCubeFactor.lean) gives a common positive scale at most $H_n$ making both polynomial values integers. It cancels a common factor at orders 4 through 23. At higher orders $H_n=3^{n+\lfloor n/2\rfloor}$. The scaled difference $bP_n(B,A)-aP_n(A,B)$ is a positive integer, so the [error estimates](Three/BeneluxCubeEstimate.lean) imply
+
+$$
+A^n b^2\le 2H_n b^3+2H_n(4B)^n A^n.
+$$
+
+At $n=4$, spacing gives $4H_n(4B)^n<b^2$. The estimate then gives $A^n<4H_n b$. Since $64H_n^2 H_{n+1}(4B)^{n+1}\le A^{2n}$, the same strict inequality follows at $n+1$. This is impossible as $n$ grows. The comparison is checked at $A=1000$, $B=1002$ up to order 25 and propagated in steps of two. The ratio $B/A$ can only decrease as the lower cutoff on $A$ increases.
+
+Run `python3 -I benelux-search/dividing.py` from `three` to regenerate and compare all 998 rows. The largest modulus used is 868 at $x=248$. The kernel checks the rows independently of the Python search.
+
+### Which exponents can be shared
+
+Suppose any two quotients are $a^m,b^n$. Then $\gcd(m,n)$ is coprime to 6, by the square and cube exclusions. If $64(y-x)\le x^{11}$ then $\gcd(m,n)=1$. For the latter conclusion it also suffices that $64s\le x^8$.
+
+Indeed, a common exponent $r>1$ gives $Aa^r+B=Bb^r+A$ after renaming the roots. It must be odd and at least five. Put $d=a-b$ and $h=B-A$. The [uniform spacing proof](Three/BeneluxPowerTangent.lean) shows that $(2A+h)rd-h(a+b)$ is a positive even integer. A quadratic lower estimate for $(b+d)^r$ then gives $A^2<2b$. Raising this to the fifth power yields [the gap bound](Three/BeneluxPowerGap.lean) $x^{11}<64(y-x)$.
+
+There is a [residue test](Three/BeneluxPowerResidue.lean) for $r=2,3$ and for every $r>1$ when $64s\le x^8$. At least one endpoint quotient is $d z^r$ with $d>1$ free of $r$th powers and $d\mid(s+1)^{r-1}$. All primes of $z$ divide $s+1$. Some prime $q\mid s+1$ divides neither $dz$ nor $x+1$, and
+
+$$
+dz^r\equiv1\pmod s,\qquad 2dz^r\equiv2\pmod{s(x+1)q}.
+$$
+
+### Further restrictions for even multipliers
+
+With $s=2(N+1)$, [Pell descent](Three/BeneluxLiftPell.lean) proves $d\mid w,T$ whenever $w^2-(m^2+1)T^2=\pm d^2$ and $d^2+2\le2m$. Combined with period tests, it rules out the following families.
+
+* [Powers of two times prime powers](Three/BeneluxLiftDyadic.lean) give no match for $N=4p^k$ with $p\equiv3,5\pmod8$, or for $N=16p^k$ with $p\equiv5\pmod8$.
+* The [balanced case](Three/BeneluxLiftBalance.lean) excludes $N=(p^a q^b)^2$ when the two positive prime powers are each less than twice the other, both primes are 3 or 5 modulo 8, $pq$ is 2 or 3 modulo 5, and $5\mid N+1$. For example, this applies to $p=3,q=11$ and odd $a$ under the balance condition.
+
+The [five-number test](Three/BeneluxRankResult.lean) restricts any nontrivial multiplicative relation among $U,V,W,2N+3,N$. It requires $3\mid N$ and two distinct primes other than 3 dividing $x+1$. One divides both $N$ and $V$, the other neither. Moreover $M=N/3^{v_3(N)}$ must be a square or an odd power $P^j$ with $j\ge5$, $P$ even and $P\equiv1\pmod3$. In the nonsquare case $9216\mid N$, $24\mid x+1$ and $V$ is square. These restrictions concern possible relations. A matching triple can still have five independent numbers.
 
 ### Cases and searches for the size tests
 
@@ -1273,7 +1323,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 146 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 161 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1304,7 +1354,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 146 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 161 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 
