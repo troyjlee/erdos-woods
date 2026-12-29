@@ -12,13 +12,13 @@ import P.M99090
 # Decoupled arithmetic query bounds and `SplitLatticeData` construction
 
 Combines `SupplyMass`, `PrimeLiftDec`, and `step_fine` / `step_coarse_sigma` to prove:
-- `ideal_dec`, `average_dec`, `choose_dec`: centred level window of radius `242 * spread * u_0 * σ` and lower slope
-  `-(874395 / 14701000 * u_0 * σ * J)` under `Charts.DisjWeight`.
+- `ideal_dec`, `average_dec`, `choose_dec`: downward level window of width `12051 * spread * u_0 * σ` and lower slope
+  `-(874395 / 367525000 * u_0 * σ * J)` under `Charts.DisjWeight`.
 - `evaluate_dec`, `upper_dec`, `lower_dec`, `sub_box_dec`, `matrix_dec`, `liouville_dec`,
   `factor_dec`, `reduce_dec`.
 - `splitLattice_of_queries`: packages the resulting estimates into `Charts.SplitLatticeData`
-  with `(ε_up, ε_low, ε_add, ε_fac, ε_liou) = (39/1000, 87/1000, 1/1000, 8050, liouWidth) * u_0` and
-  reduction tolerance `δ_red = 97 * u_0`.
+  with `(ε_up, ε_low, ε_add, ε_fac, ε_liou) = (85/100000, 354/100000, 1/100000, 96100, liouWidth) * u_0` and
+  absolute reduction tolerance `4821 * u_0` and one-sided tolerance `u_0 / 500`.
 -/
 
 set_option autoImplicit false
@@ -37,7 +37,7 @@ open w357961.w560388.w779380 (w756867 w935253)
 
 def matWidth (sqrt_ws : ℕ) : ℕ := 4 * sqrt_ws + 244
 
-def liouWidth (sqrt_ws : ℕ) : ℕ := 2 * matWidth sqrt_ws + 90000
+def liouWidth (sqrt_ws : ℕ) : ℕ := 2 * matWidth sqrt_ws + 2400000
 
 section QueryDefs
 variable {A : v746865} {d : v622112 A} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -75,11 +75,12 @@ structure RepChoiceDec {K : w444176 d 2} {dep : ι → ℕ} {τ : ι → ℝ≥0
     w620020.w680012 d a.q a.Λ (rep s t) ≤
       (H_supply + (2 / 10000 + 376 / 1000 * lost s) / (K.Q : ℝ) ^ 11) * K.w014017 ^ 2 * K.J
   level_bounds : ∀ s t b,
-    b * K.w338779 - 2592 * (u_0 * K.w338779) ≤ level s t b ∧ level s t b ≤ b * K.w338779 + 3241 * (u_0 * K.w338779)
+    b * K.w338779 - 73000 * (u_0 * K.w338779) ≤ level s t b ∧ level s t b ≤ b * K.w338779 + 3241 * (u_0 * K.w338779)
+  level_below : ∀ s t b, level s t b ≤ b * K.w338779
   level_spread : ∀ s t b,
-    |(level s t b : ℝ) - b * K.w338779| ≤ 242 * spread K (G.wt dep s t) * (u_0 * K.w338779)
+    |(level s t b : ℝ) - b * K.w338779| ≤ 12051 * spread K (G.wt dep s t) * (u_0 * K.w338779)
   level_slope : ∀ s t b, (∀ β, s β ≤ 1 ∧ t β ≤ 1) → Charts.DisjWeight s t →
-    -(slopeRate s * 10287 / 147010 * u_0 * K.w338779 * K.J) ≤
+    -(slopeRate s * 10287 / 3675250 * u_0 * K.w338779 * K.J) ≤
       w620020.w653858 d a.q a.Λ ((rep s t).step (level s t b))
 
 namespace RepChoiceDec
@@ -98,8 +99,8 @@ end RepChoiceDec
 structure QueryParams (K : w444176 d 2) (k_sym k_sym_fine w_single sqrt_ws : ℕ)
     (u_0 e_small H_supply radius_dec ε_step C_gap : ℝ) : Prop where
   hu0_pos : 0 < u_0
-  hmat_u0 : ((4 * sqrt_ws + 3240 : ℕ) : ℝ) * u_0 ≤ 1
-  hu0_sigma : 4000 ≤ u_0 * K.w338779
+  hmat_u0 : ((4 * sqrt_ws + 50000 : ℕ) : ℝ) * u_0 ≤ 1
+  hu0_sigma : 400000 ≤ u_0 * K.w338779
   hH_small : H_supply ≤ 1 / 25 / (K.Q : ℝ) ^ 11
   hH_le : H_supply ≤ 1 / (K.Q : ℝ) ^ 11
   hS_u0 : 61 * (667 / 250) / (K.Q : ℝ) ^ 11 ≤ 3240 * (635 / 1000) * u_0 ^ 2
@@ -109,16 +110,16 @@ structure QueryParams (K : w444176 d 2) (k_sym k_sym_fine w_single sqrt_ws : ℕ
   hrad_pos : 0 < radius_dec
   hC : 285 / 10 ≤ C_gap
   hε_pos : 0 < ε_step
-  hq60_ε : 1 / (K.Q : ℝ) ^ 60 ≤ ε_step
+  hq60_ε : 100 / (K.Q : ℝ) ^ 60 ≤ ε_step
   hq22_u0 : 1 / (K.Q : ℝ) ^ 22 ≤ 1 / 1000 * u_0
-  hq10_u0 : 60 / (K.Q : ℝ) ^ 10 ≤ 1 / 2000 * u_0
+  hq10_u0 : 60 / (K.Q : ℝ) ^ 10 ≤ 1 / 200000 * u_0
   hsmall_gap : RelativeGap K C_gap ε_step
   hε_small : ε_step ≤ 1 / 100
   herr_gap : (3675 / 1000 * e_small / (6780 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 3
   hrow_rad : ε_step + 1 / (K.Q : ℝ) ^ 60 ≤ radius_dec ^ 2
   hup_k : 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 / (2 : ℝ) ^ k_sym_fine ≤
-    1 / 2000 * u_0 * K.w338779
-  hup_rad : normRateFine K.Q k_sym_fine * K.w014017 * radius_dec ≤ 38 / 1000 * u_0 * K.w338779
+    1 / 200000 * u_0 * K.w338779
+  hup_rad : normRateFine K.Q k_sym_fine * K.w014017 * radius_dec ≤ 84 / 100000 * u_0 * K.w338779
   hmat_rad : normRateDec K.Q k_sym * K.w014017 * radius_dec ≤ 3 / 2 * u_0 * K.w338779
 
 namespace QueryParams
@@ -149,7 +150,7 @@ theorem normRate_le_q8 (h : ValidBase K)
 
 theorem w11_le_wu (h : ValidBase K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap) :
-    100 * K.w717789 11 ≤ 1 / 1000 * (u_0 * K.w338779) := by
+    100 * K.w717789 11 ≤ 1 / 100000 * (u_0 * K.w338779) := by
   have h10 : 100 * K.w717789 11 ≤ K.w717789 10 := h.w057182 (by decide)
   have hLσ : K.w014017 ≤ 2 * K.w338779 := by linarith [h.w797536.1, h.w355061]
   have h2 : K.w717789 10 ≤ (60 / (K.Q : ℝ) ^ 10) * K.w338779 := by
@@ -157,7 +158,7 @@ theorem w11_le_wu (h : ValidBase K)
     calc K.w014017 / (K.Q : ℝ) ^ 10 ≤ (60 * K.w338779) / (K.Q : ℝ) ^ 10 :=
           div_le_div_of_nonneg_right (by linarith [h.w604020]) (h.w108856 10).le
       _ = (60 / (K.Q : ℝ) ^ 10) * K.w338779 := by ring
-  have h3 : (60 / (K.Q : ℝ) ^ 10) * K.w338779 ≤ (1 / 2000 * u_0) * K.w338779 :=
+  have h3 : (60 / (K.Q : ℝ) ^ 10) * K.w338779 ≤ (1 / 200000 * u_0) * K.w338779 :=
     mul_le_mul_of_nonneg_right qp.hq10_u0 h.w604020.le
   have hpos : 0 < u_0 * K.w338779 := mul_pos qp.hu0_pos h.w604020
   linarith
@@ -171,7 +172,7 @@ theorem w10_le_wu (h : ValidBase K)
     calc K.w014017 / (K.Q : ℝ) ^ 10 ≤ (60 * K.w338779) / (K.Q : ℝ) ^ 10 :=
           div_le_div_of_nonneg_right (by linarith [h.w604020]) (h.w108856 10).le
       _ = (60 / (K.Q : ℝ) ^ 10) * K.w338779 := by ring
-  have h3 : (60 / (K.Q : ℝ) ^ 10) * K.w338779 ≤ (1 / 2000 * u_0) * K.w338779 :=
+  have h3 : (60 / (K.Q : ℝ) ^ 10) * K.w338779 ≤ (1 / 200000 * u_0) * K.w338779 :=
     mul_le_mul_of_nonneg_right qp.hq10_u0 h.w604020.le
   have hpos : 0 < u_0 * K.w338779 := mul_pos qp.hu0_pos h.w604020
   linarith
@@ -266,9 +267,10 @@ theorem average_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
     (hx : K.w876224 a.frame w x (K.w717789 33) 100 1)
     (hn : 34 / 100 * w225675 x.w219048 + (41 / 1000 + loss) * K.w014017 ≤ rate * spread K w * K.w014017)
     (hD : w620020.w680012 d a.q a.Λ x ≤ (H_supply + (2 / 10000 + loss) / (K.Q : ℝ) ^ 11) * K.w014017 ^ 2 * K.J) :
-    ∃ l : ℤ, b - 2592 * (u_0 * K.w338779) ≤ l ∧ l ≤ b + 3241 * (u_0 * K.w338779) ∧
-      |(l : ℝ) - b| ≤ 242 * spread K w * (u_0 * K.w338779) ∧
-      -(rate * 10287 / 147010 * u_0 * K.w338779 * K.J) ≤ w620020.w653858 d a.q a.Λ (x.step l) := by
+    ∃ l : ℤ, b - 73000 * (u_0 * K.w338779) ≤ l ∧ l ≤ b + 3241 * (u_0 * K.w338779) ∧
+      (l : ℝ) ≤ b ∧
+      |(l : ℝ) - b| ≤ 12051 * spread K w * (u_0 * K.w338779) ∧
+      -(rate * 10287 / 3675250 * u_0 * K.w338779 * K.J) ≤ w620020.w653858 d a.q a.Λ (x.step l) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, w546358, hComp⟩ :=
     v288354.w819794 w776761 w464206 w982958.w485728
   have hw1 : 1 ≤ u_0 * K.w338779 := qp.u0_sigma_one
@@ -277,11 +279,11 @@ theorem average_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
   have hUp : 0 < U := zero_lt_one.trans_le hU
   have hU4 : U ≤ 6 := min_le_left _ _
   have hwu : 0 < u_0 * K.w338779 := zero_lt_one.trans_le hw1
-  have huL : 482 * U * (u_0 * K.w338779) ≤ 5184 * (u_0 * K.w338779) := by
+  have huL : 12050 * U * (u_0 * K.w338779) ≤ 80000 * (u_0 * K.w338779) := by
     exact mul_le_mul_of_nonneg_right (by linarith only [hU4]) hwu.le
-  set L : ℕ := ⌈482 * U * (u_0 * K.w338779)⌉₊
-  have hL_lo : 482 * U * (u_0 * K.w338779) ≤ (L : ℝ) := Nat.le_ceil _
-  have hL_hi := Nat.ceil_lt_add_one (by positivity : 0 ≤ 482 * U * (u_0 * K.w338779))
+  set L : ℕ := ⌈12050 * U * (u_0 * K.w338779)⌉₊
+  have hL_lo : 12050 * U * (u_0 * K.w338779) ≤ (L : ℝ) := Nat.le_ceil _
+  have hL_hi := Nat.ceil_lt_add_one (by positivity : 0 ≤ 12050 * U * (u_0 * K.w338779))
   have hL_pos : 0 < L := Nat.ceil_pos.2 (by positivity)
   have hL_ρ : L ≤ K.ρ := by
     refine Nat.ceil_le.2 ?_
@@ -289,15 +291,15 @@ theorem average_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
       have h₂ := h.w001460.2.2
       rw [← h.w877700] at h₂
       nlinarith only [h₂, sq_nonneg K.w014017, h.w355061]
-    have hu_3240 : 3240 * u_0 ≤ 1 := by
-      have hle : (3240 : ℝ) ≤ ((4 * sqrt_ws + 3240 : ℕ) : ℝ) := by
-        exact_mod_cast (Nat.le_add_left 3240 (4 * sqrt_ws))
+    have hu_3240 : 50000 * u_0 ≤ 1 := by
+      have hle : (50000 : ℝ) ≤ ((4 * sqrt_ws + 50000 : ℕ) : ℝ) := by
+        exact_mod_cast (Nat.le_add_left 50000 (4 * sqrt_ws))
       exact (mul_le_mul_of_nonneg_right hle qp.hu0_pos.le).trans qp.hmat_u0
     refine huL.trans ?_
-    calc 5184 * (u_0 * K.w338779) = (3240 * u_0) * (8 * K.w338779 / 5) := by ring
+    calc 80000 * (u_0 * K.w338779) = (50000 * u_0) * (8 * K.w338779 / 5) := by ring
       _ ≤ K.w014017 := by linarith only [hσL, mul_le_mul_of_nonneg_right hu_3240 h.w604020.le]
       _ ≤ K.ρ := h.low.2.2.2
-  let start := b - 241 * U * (u_0 * K.w338779)
+  let start := b - 12051 * U * (u_0 * K.w338779)
   obtain ⟨hfin, w833458, w252782⟩ := hx.1
   obtain ⟨hrf, w573582, w288570, hrn, -, c, hc1, w009678, w469651⟩ :=
     w620020.w805959.w299195 A d a.q a.Λ x (1 * K.ρ) L ⌊start⌋ a.w907786 hfin w833458 hL_pos
@@ -368,15 +370,18 @@ theorem average_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
   have low : start ≤ c := by
     have : (⌊start⌋ : ℝ) + 1 ≤ c := by exact_mod_cast hc1
     linarith only [this, Int.lt_floor_add_one start]
-  have high : (c : ℝ) ≤ start + 482 * U * (u_0 * K.w338779) + 1 := by
+  have high : (c : ℝ) ≤ start + 12050 * U * (u_0 * K.w338779) + 1 := by
     have : (c : ℝ) ≤ ⌊start⌋ + L := by exact_mod_cast w009678
     change (L : ℝ) < _ at hL_hi
     linarith only [this, Int.floor_le start, hL_hi]
   unfold start at low high
-  refine ⟨c, ?_, ?_, ?_, ?_⟩
-  · linarith only [low, huL]
-  · linarith only [high, huL, hw1]
-  · change |(c : ℝ) - b| ≤ 242 * U * (u_0 * K.w338779)
+  have hwu' := mul_le_mul_of_nonneg_right hU hwu.le
+  have hwu'' := mul_le_mul_of_nonneg_right hU4 hwu.le
+  refine ⟨c, ?_, ?_, ?_, ?_, ?_⟩
+  · linarith only [low, hwu'', hw1]
+  · linarith only [high, hwu', hw1]
+  · linarith only [high, hwu', hw1]
+  · change |(c : ℝ) - b| ≤ 12051 * U * (u_0 * K.w338779)
     rw [abs_le]
     constructor <;> linarith only [low, high, hw1, mul_le_mul_of_nonneg_right hU hwu.le]
   · by_contra hlt
@@ -385,13 +390,13 @@ theorem average_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase 
     have h1 : (L : ℝ) * w620020.w653858 d a.q a.Λ (x.step c) <
         -((rate * 10287 / 305) * U * (u_0 * K.w338779) ^ 2 * K.J) := by
       have hm1 : (L : ℝ) * w620020.w653858 d a.q a.Λ (x.step c) <
-          (L : ℝ) * -(rate * 10287 / 147010 * u_0 * K.w338779 * K.J) :=
+          (L : ℝ) * -(rate * 10287 / 3675250 * u_0 * K.w338779 * K.J) :=
         mul_lt_mul_of_pos_left hlt hL0
-      have hm2 : (L : ℝ) * -(rate * 10287 / 147010 * u_0 * K.w338779 * K.J) ≤
-          (482 * U * (u_0 * K.w338779)) * -(rate * 10287 / 147010 * u_0 * K.w338779 * K.J) :=
+      have hm2 : (L : ℝ) * -(rate * 10287 / 3675250 * u_0 * K.w338779 * K.J) ≤
+          (12050 * U * (u_0 * K.w338779)) * -(rate * 10287 / 3675250 * u_0 * K.w338779 * K.J) :=
         mul_le_mul_of_nonpos_right hL_lo
           (neg_nonpos.2 (by have := qp.hu0_pos; have := h.w604020; positivity))
-      have heq : (482 * U * (u_0 * K.w338779)) * -(rate * 10287 / 147010 * u_0 * K.w338779 * K.J) =
+      have heq : (12050 * U * (u_0 * K.w338779)) * -(rate * 10287 / 3675250 * u_0 * K.w338779 * K.J) =
           -((rate * 10287 / 305) * U * (u_0 * K.w338779) ^ 2 * K.J) := by ring
       linarith
     unfold w620020.w680012 at hdiff w469651
@@ -402,11 +407,12 @@ theorem choose_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap) :
     Nonempty (RepChoiceDec a u_0 e_small H_supply) := by
   choose x ok rep using ideal_dec a h hs h16 supply
-  have step : ∀ s t (b : ℝ), ∃ l : ℤ, b * K.w338779 - 2592 * (u_0 * K.w338779) ≤ l ∧
+  have step : ∀ s t (b : ℝ), ∃ l : ℤ, b * K.w338779 - 73000 * (u_0 * K.w338779) ≤ l ∧
       l ≤ b * K.w338779 + 3241 * (u_0 * K.w338779) ∧
-      |(l : ℝ) - b * K.w338779| ≤ 242 * spread K (G.wt dep s t) * (u_0 * K.w338779) ∧
+      (l : ℝ) ≤ b * K.w338779 ∧
+      |(l : ℝ) - b * K.w338779| ≤ 12051 * spread K (G.wt dep s t) * (u_0 * K.w338779) ∧
       ((∀ β, s β ≤ 1 ∧ t β ≤ 1) → Charts.DisjWeight s t →
-        -(slopeRate s * 10287 / 147010 * u_0 * K.w338779 * K.J) ≤
+        -(slopeRate s * 10287 / 3675250 * u_0 * K.w338779 * K.J) ≤
           w620020.w653858 d a.q a.Λ ((x s t).step l)) := by
     intro s t b
     by_cases bounded : (∀ β, s β ≤ 1 ∧ t β ≤ 1) ∧ Charts.DisjWeight s t
@@ -451,16 +457,16 @@ theorem choose_dec (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K
               mul_le_mul_of_nonneg_right hl hL.le, hL]
       obtain ⟨l, hl⟩ := average_dec a h qp _ _ (b * K.w338779) (376 / 1000 * lost s)
         (slopeRate s) (slopeRate_nonneg s) (h.rep_mono hy33 (h.radius_le 33) le_rfl le_rfl) hscaled hD
-      exact ⟨l, hl.1, hl.2.1, hl.2.2.1, fun _ _ => hl.2.2.2⟩
-    · refine ⟨⌈b * K.w338779⌉, ?_, ?_, ?_, fun h1 h2 => absurd ⟨h1, h2⟩ bounded⟩
-      linarith only [Int.le_ceil (b * K.w338779), qp.u0_sigma_one]
-      linarith [Int.ceil_lt_add_one (b * K.w338779), qp.u0_sigma_one]
+      exact ⟨l, hl.1, hl.2.1, hl.2.2.1, hl.2.2.2.1, fun _ _ => hl.2.2.2.2⟩
+    · refine ⟨⌊b * K.w338779⌋, ?_, ?_, Int.floor_le _, ?_, fun h1 h2 => absurd ⟨h1, h2⟩ bounded⟩
+      linarith only [Int.lt_floor_add_one (b * K.w338779), qp.u0_sigma_one]
+      linarith [Int.floor_le (b * K.w338779), qp.u0_sigma_one]
       have hu := mul_le_mul_of_nonneg_right (one_le_spread K (G.wt dep s t))
         (mul_pos qp.hu0_pos h.w604020).le
       rw [abs_le]
-      constructor <;> linarith only [hu, Int.le_ceil (b * K.w338779), Int.ceil_lt_add_one (b * K.w338779), qp.u0_sigma_one]
-  choose cut low high span slope using step
-  exact ⟨⟨x, cut, ok, rep, fun s t b => ⟨low s t b, high s t b⟩, span, slope⟩⟩
+      constructor <;> linarith only [hu, Int.lt_floor_add_one (b * K.w338779), Int.floor_le (b * K.w338779), qp.u0_sigma_one]
+  choose cut low high below span slope using step
+  exact ⟨⟨x, cut, ok, rep, fun s t b => ⟨low s t b, high s t b⟩, below, span, slope⟩⟩
 
 end IdealAndAverage
 
@@ -506,8 +512,9 @@ private theorem step_move_fine (V : RepChoiceDec a u_0 e_small H_supply) (h : Va
       (s ≤ t → a.w122264 (w620020.w861925 A g ((V.rep s t).step l))
         (a.w696550 0 s t l) ε_step 3) := by
   have hy := rep_shift_small V h hw.1 htight.1 hoff
-  refine ⟨a.step_fine h hs h16 hcoup z s t (g • V.rep s t) l hw htight hy
-      qp.hC qp.hε_pos qp.hsmall_gap qp.hε_small qp.herr_gap, fun hle => ?_⟩
+  refine ⟨(a.step_fine h hs h16 hcoup z s t (g • V.rep s t) l hw htight hy
+      qp.hC qp.hε_pos qp.hsmall_gap qp.hε_small qp.herr_gap).mono_dec h
+        (mul_le_of_le_one_left qp.hε_pos.le (Charts.rowCost_le s t)) le_rfl, fun hle => ?_⟩
   have hy0 : K.w876224 (G.v099498 dep (0 : ι → ℤ) a.frame) (G.wt dep s t) (g • V.rep s t)
       (e_small * max 1 (∑ x, (G.wt (n := 2) dep s t x : ℝ))) 90 1 := by
     have hy1 : K.w876224 (G.v099498 dep z a.frame) (((1 : ℕ) : ℝ≥0) • G.wt dep s t)
@@ -516,16 +523,18 @@ private theorem step_move_fine (V : RepChoiceDec a u_0 e_small H_supply) (h : Va
     have hy2 := (w444176.w067947 _ (0 : ι → ℤ) s t _ _ _ _ _ fun β => Or.inr rfl).2
       ((w444176.w067947 _ z s t _ _ _ _ _ fun β => Or.inl (hle β)).1 hy1)
     simpa using hy2
-  exact a.step_fine h hs h16 hcoup (0 : ι → ℤ) s t (g • V.rep s t) l hw htight hy0
-    qp.hC qp.hε_pos qp.hsmall_gap qp.hε_small qp.herr_gap
+  exact (a.step_fine h hs h16 hcoup (0 : ι → ℤ) s t (g • V.rep s t) l hw htight hy0
+    qp.hC qp.hε_pos qp.hsmall_gap qp.hε_small qp.herr_gap).mono_dec h
+      (mul_le_of_le_one_left qp.hε_pos.le (Charts.rowCost_le s t)) le_rfl
 
 private theorem atom_fine (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16) (hcoup : CoupledFrame K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
     (x : G.v995607 dep (ι → ℤ)) (hx : a.w736792 x) :
-    a.w122264 (V.evalAtom x) (V.modAtom x) ε_step 3 :=
-  (step_move_fine V h hs h16 hcoup qp (a.move x.y) x.y x.s x.t _ hx.2.1 hx.2.2
-    (a.w299417 x.y hx.1)).1
+    a.w122264 (V.evalAtom x) (V.modAtom x) (Charts.rowCost x.s x.t * ε_step) 3 :=
+  a.step_fine h hs h16 hcoup x.y x.s x.t (a.move x.y • V.rep x.s x.t) (V.level x.s x.t x.β)
+    hx.2.1 hx.2.2 (rep_shift_small V h hx.2.1.1 hx.2.2.1 (a.w299417 x.y hx.1))
+    qp.hC qp.hε_pos qp.hsmall_gap qp.hε_small qp.herr_gap
 
 private theorem atom_coarse (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hs : w554842 K dep τ) (x : G.v995607 dep (ι → ℤ)) (hx : a.w736792 x) :
@@ -539,38 +548,40 @@ private theorem atom_reduce (V : RepChoiceDec a u_0 e_small H_supply) (h : Valid
     (hs : w554842 K dep τ)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
     (x : G.v995607 dep (ι → ℤ)) (hx : a.w736792 x) :
-    a.w122264 (V.evalAtom x) (a.w696550 x.y x.s x.t (x.β * K.w338779)) (969 / 10 * u_0) 3 := by
+    a.w122264 (V.evalAtom x) (a.w696550 x.y x.s x.t (x.β * K.w338779)) (48205 / 10 * u_0) 3 := by
   have hoff := a.w299417 x.y hx.1
   let U := spread K (G.wt (n:=2) dep x.s x.t)
   have hup : 1 ≤ U := one_le_spread _ _
   have hσ := h.w604020
   have hU := zero_lt_one.trans_le hup
   have hl : |((V.level x.s x.t x.β : ℤ) : ℝ) / ((1 : ℕ) : ℝ) - x.β * K.w338779| ≤
-      242 * U * (u_0 * K.w338779) := by
+      12051 * U * (u_0 * K.w338779) := by
     rw [Nat.cast_one, div_one]
     exact V.level_spread x.s x.t x.β
   have hT := a.step_coarse_scaled h hs 1 1 x.y x.s x.t _ _ _ _ one_pos hx.2.1 hx.2.2
     (rep_shift_33 V h hx.2.1.1 hx.2.2.1 hoff) hl hU (min_le_right _ _)
   refine hT.mono_dec h ?_ le_rfl
-  have e : 2 / 5 * (242 * U * (u_0 * K.w338779)) / (U * K.w338779) = 484 / 5 * u_0 := by
+  have e : 2 / 5 * (12051 * U * (u_0 * K.w338779)) / (U * K.w338779) = 24102 / 5 * u_0 := by
     field_simp; ring
   rw [e]
   linarith [qp.hq22_u0, qp.hu0_pos]
 
-theorem evaluate_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
+private theorem evaluate_weighted (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16) (hcoup : CoupledFrame K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
     (x : w689164 (G.v995607 dep (ι → ℤ))) (hx : x.v783589 a.w736792)
-    (hw : w756867 x ≤ w_single) :
+    (hw : w756867 x ≤ w_single)
+    (r : ℝ) (hr : 0 ≤ r) (hcharge : Charts.leafMass (fun i => Charts.rowCost i.s i.t * ε_step) x +
+      ((w756867 x : ℝ) - 1) * (1 / (K.Q : ℝ) ^ 60) ≤ w756867 x * r ^ 2) :
     A.v968609 (x.eval V.evalAtom) ∧ -d.deg (x.eval V.evalAtom) ≤ (K.Q : ℝ) ^ 9 * K.D₀ ∧
       ∀ N : ℕ, v288354.w836350 K.level a.frame
         ((N : ℝ≥0) • w560912.v777704 (x.eval V.evalAtom))
-        (N * (Real.sqrt (w756867 x) * radius_dec)) (90 * K.π) ((K.Q : ℝ) ^ 9 * K.μ) := by
+        (N * (Real.sqrt (w756867 x) * r)) (90 * K.π) ((K.Q : ℝ) ^ 9 * K.μ) := by
   have hc : w756867 x * (3 + 1) ≤ K.Q ^ 9 := (Nat.mul_le_mul_right 4 hw).trans qp.hw_q9
   have hc' : ((w756867 x * (3 + 1) : ℕ) : ℝ) ≤ (K.Q : ℝ) ^ 9 := by exact_mod_cast hc
   obtain ⟨w601594, w795580, B, hB, w892596⟩ :=
-    PrimeLiftDec.w122264.eval_dec h V.evalAtom V.modAtom _ _ x
-      (hx.mono fun i hi => atom_fine V h hs h16 hcoup qp i hi) hc
+    (PrimeLiftDec.w122264.eval_rows h V.evalAtom V.modAtom (fun i => Charts.rowCost i.s i.t * ε_step) 3 x
+      (hx.mono fun i hi => atom_fine V h hs h16 hcoup qp i hi) hc).mono_dec h le_rfl (Nat.sub_le _ _)
   have hfix := a.fix_eval V.modAtom x fun i =>
     a.fix_atom i.y i.s i.t (V.level i.s i.t i.β)
   refine ⟨w601594, ?_, fun N => ⟨B, hB.trans (by gcongr; exact h.w837146),
@@ -582,29 +593,88 @@ theorem evaluate_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     rw [w058570.w527087, w824376 _ g (hfix P hP w158248 E hE.1 g hg)]
   · rw [v746865.w817772, w903466.v039638, v746865.w006805, NNReal.coe_natCast]
     gcongr
-    have hrad_x : 0 ≤ Real.sqrt (w756867 x) * radius_dec :=
-      mul_nonneg (Real.sqrt_nonneg _) qp.hrad_pos.le
+    have hrad_x : 0 ≤ Real.sqrt (w756867 x) * r :=
+      mul_nonneg (Real.sqrt_nonneg _) hr
     refine (pow_le_pow_iff_left₀ dist_nonneg hrad_x two_ne_zero).1 ?_
     rw [w560912.w047084.w403311, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
-    exact (hd E hE).trans (mul_le_mul_of_nonneg_left qp.hrow_rad (Nat.cast_nonneg _))
+    exact (hd E hE).trans hcharge
+
+private theorem row_total (x : w689164 (G.v995607 dep (ι → ℤ))) :
+    Charts.leafMass (fun i => Charts.rowCost i.s i.t) x ≤ (w756867 x : ℝ) := by
+  induction x with
+  | atom i => simpa only [Charts.leafMass_atom,w756867,Nat.cast_one] using Charts.rowCost_le i.s i.t
+  | inf x y ix iy | sup x y ix iy =>
+    simpa only [Charts.leafMass,Charts.supLeaves,List.map_append,List.sum_append,w756867,Nat.cast_add]
+      using add_le_add ix iy
+
+private theorem scale_rows (x : w689164 (G.v995607 dep (ι → ℤ))) (e : ℝ) :
+    Charts.leafMass (fun i => Charts.rowCost i.s i.t * e) x =
+      Charts.leafMass (fun i => Charts.rowCost i.s i.t) x * e := by
+  induction x with
+  | atom i => simp only [Charts.leafMass_atom]
+  | inf x y ix iy | sup x y ix iy =>
+    simp only [Charts.leafMass,Charts.supLeaves,List.map_append,List.sum_append] at *
+    rw [ix,iy,add_mul]
+
+theorem evaluate_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
+    (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16) (hcoup : CoupledFrame K)
+    (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
+    (x : w689164 (G.v995607 dep (ι → ℤ))) (hx : x.v783589 a.w736792)
+    (hw : w756867 x ≤ w_single) :
+    A.v968609 (x.eval V.evalAtom) ∧ -d.deg (x.eval V.evalAtom) ≤ (K.Q : ℝ) ^ 9 * K.D₀ ∧
+      ∀ N : ℕ, v288354.w836350 K.level a.frame
+        ((N : ℝ≥0) • w560912.v777704 (x.eval V.evalAtom))
+        (N * (Real.sqrt (w756867 x) * radius_dec)) (90 * K.π) ((K.Q : ℝ) ^ 9 * K.μ) := by
+  refine evaluate_weighted V h hs h16 hcoup qp x hx hw _ qp.hrad_pos.le ?_
+  rw [scale_rows]
+  have h60 := div_nonneg (by norm_num : (0:ℝ) ≤ 1) (h.w108856 60).le
+  linarith only [h60, mul_le_mul_of_nonneg_right (row_total x) qp.hε_pos.le,
+    mul_le_mul_of_nonneg_left qp.hrow_rad (Nat.cast_nonneg (α:=ℝ) (w756867 x))]
 
 theorem upper_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16) (hcoup : CoupledFrame K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
     (z : ι → ℤ) (x : w689164 (G.v995607 dep (ι → ℤ)))
-    (hz : a.v732368 z) (hx : x.v783589 a.w736792) (hw : w756867 x ≤ w_single) :
+    (hz : a.v732368 z) (hx : x.v783589 a.w736792) (hw : w756867 x ≤ w_single)
+    (thin : Bool)
+    (hthin : thin = true → Charts.leafMass (fun i => Charts.rowCost i.s i.t) x ≤ 58/100 * (w756867 x:ℝ)) :
     a.w653858 z (x.eval V.evalAtom) ≤
-      Real.sqrt (w756867 x) * (39 / 1000 * u_0) * (K.w338779 * K.J) := by
-  obtain ⟨w601594, w795580, w305054⟩ := evaluate_dec V h hs h16 hcoup qp x hx hw
+      Real.sqrt (w756867 x) * (if thin then 78/100 * (85 / 100000 * u_0) else 85 / 100000 * u_0) * (K.w338779 * K.J) := by
+  let rate : ℝ := if thin then 77/100 else 1
+  let r := rate * radius_dec
+  let c := rate * (84 / 100000)
+  have hr0 : 0 ≤ rate := by unfold rate; split <;> norm_num
+  have hr := mul_nonneg hr0 qp.hrad_pos.le
+  have hcharge : Charts.leafMass (fun i => Charts.rowCost i.s i.t * ε_step) x +
+      ((w756867 x : ℝ) - 1) * (1 / (K.Q : ℝ) ^ 60) ≤ w756867 x * r ^ 2 := by
+    rw [scale_rows]
+    have h60 := div_nonneg (by norm_num : (0:ℝ) ≤ 1) (h.w108856 60).le
+    have hcount : (0:ℝ) ≤ w756867 x := Nat.cast_nonneg _
+    have hc := mul_le_mul_of_nonneg_left qp.hrow_rad hcount
+    unfold r rate
+    cases thin with
+    | false =>
+      simp only [Bool.false_eq_true,↓reduceIte,one_mul]
+      linarith only [h60,hc,mul_le_mul_of_nonneg_right (row_total x) qp.hε_pos.le]
+    | true =>
+      simp only [↓reduceIte, mul_pow]
+      have h60' : 100 * (1 / (K.Q:ℝ)^60) ≤ ε_step := by
+        rw [← mul_div_assoc,mul_one]; exact qp.hq60_ε
+      linarith only [h60,hc,mul_le_mul_of_nonneg_right (hthin rfl) qp.hε_pos.le,
+        mul_le_mul_of_nonneg_left h60' hcount, mul_nonneg hcount h60]
+  have hrad : normRateFine K.Q k_sym_fine * K.w014017 * r ≤ c * u_0 * K.w338779 := by
+    unfold c r
+    linarith only [mul_le_mul_of_nonneg_left qp.hup_rad hr0]
+  obtain ⟨w601594, w795580, w305054⟩ := evaluate_weighted V h hs h16 hcoup qp x hx hw r hr hcharge
   set T := x.eval V.evalAtom
   set g := a.move z
   set y : A.M.F := ((1 : ℕ) : ℝ≥0) • w560912.v777704 T
   have hy : K.w410513 y := (h.indicator_bound 1 w601594 w795580 h.w886673
     (h.rank_mono h.rank_zero zero_le_one)).1
-  have hrad_x : 0 ≤ Real.sqrt (w756867 x) * radius_dec :=
-    mul_nonneg (Real.sqrt_nonneg _) qp.hrad_pos.le
+  have hrad_x : 0 ≤ Real.sqrt (w756867 x) * r :=
+    mul_nonneg (Real.sqrt_nonneg _) hr
   have w800729 : v288354.w836350 K.level a.frame (g⁻¹ • y)
-      (Real.sqrt (w756867 x) * radius_dec) (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ) := by
+      (Real.sqrt (w756867 x) * r) (10 * K.π) ((K.Q : ℝ) ^ 10 * K.μ) := by
     refine w131692 K.level a.w024166.1 (a.w299417 z hz) ?_
     refine v288354.w348231 w464206 K.level a.frame y _ _ _ _ _ _ (w305054 1)
       (by simp) (by linarith [h.w987722.1]) ?_
@@ -632,35 +702,40 @@ theorem upper_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
   have h11_wu := qp.w11_le_wu h
   have e_fix : 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 /
       (2 : ℝ) ^ k_sym_fine + 33 / 100 * K.w717789 11 + K.w717789 40 ≤
-      Real.sqrt (w756867 x) * (1 / 1000 * u_0 * K.w338779) := by
+      Real.sqrt (w756867 x) * (1 / 100000 * u_0 * K.w338779) := by
     have h1 : 1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 /
         (2 : ℝ) ^ k_sym_fine + 33 / 100 * K.w717789 11 + K.w717789 40 ≤
-        1 / 1000 * u_0 * K.w338779 := by
+        1 / 100000 * u_0 * K.w338779 := by
       linarith [qp.hup_k, h.w978070 11, mul_pos qp.hu0_pos h.w604020]
     exact h1.trans (le_mul_of_one_le_left
       (by have := qp.hu0_pos; have := h.w604020; positivity) hsq1)
   have e_rad : normRateFine K.Q k_sym_fine * K.w014017 *
-      (Real.sqrt (w756867 x) * radius_dec) ≤
-      Real.sqrt (w756867 x) * (38 / 1000 * u_0 * K.w338779) := by
-    calc normRateFine K.Q k_sym_fine * K.w014017 * (Real.sqrt (w756867 x) * radius_dec)
-        = Real.sqrt (w756867 x) * (normRateFine K.Q k_sym_fine * K.w014017 * radius_dec) := by
+      (Real.sqrt (w756867 x) * r) ≤
+      Real.sqrt (w756867 x) * (c * u_0 * K.w338779) := by
+    calc normRateFine K.Q k_sym_fine * K.w014017 * (Real.sqrt (w756867 x) * r)
+        = Real.sqrt (w756867 x) * (normRateFine K.Q k_sym_fine * K.w014017 * r) := by
           ring
-      _ ≤ Real.sqrt (w756867 x) * (38 / 1000 * u_0 * K.w338779) :=
-          mul_le_mul_of_nonneg_left qp.hup_rad (Real.sqrt_nonneg _)
+      _ ≤ Real.sqrt (w756867 x) * (c * u_0 * K.w338779) :=
+          mul_le_mul_of_nonneg_left hrad (Real.sqrt_nonneg _)
   have e₄ := mul_le_mul_of_nonneg_right (add_le_add e_fix e_rad) hJ.le
-  have e_eq : (Real.sqrt (w756867 x) * (1 / 1000 * u_0 * K.w338779) +
-      Real.sqrt (w756867 x) * (38 / 1000 * u_0 * K.w338779)) * K.J =
-      Real.sqrt (w756867 x) * (39 / 1000 * u_0) * (K.w338779 * K.J) := by ring
+  have e_eq : (Real.sqrt (w756867 x) * (1 / 100000 * u_0 * K.w338779) +
+      Real.sqrt (w756867 x) * (c * u_0 * K.w338779)) * K.J =
+      Real.sqrt (w756867 x) * ((1 / 100000 + c) * u_0) * (K.w338779 * K.J) := by ring
   have e_lhs : ((1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 /
       (2 : ℝ) ^ k_sym_fine + 33 / 100 * K.w717789 11 + K.w717789 40) +
-      normRateFine K.Q k_sym_fine * K.w014017 * (Real.sqrt (w756867 x) * radius_dec)) * K.J =
+      normRateFine K.Q k_sym_fine * K.w014017 * (Real.sqrt (w756867 x) * r)) * K.J =
       (1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 /
           (2 : ℝ) ^ k_sym_fine + 33 / 100 * K.w717789 11) * K.J +
         normRateFine K.Q k_sym_fine * K.w014017 * K.J *
-          (Real.sqrt (w756867 x) * radius_dec) + K.w717789 40 * K.J := by ring
+          (Real.sqrt (w756867 x) * r) + K.w717789 40 * K.J := by ring
   simp only [Nat.cast_one, NNReal.coe_one, one_mul] at w637352
   change w620020.w653858 d a.q (g • a.Λ) T ≤ _
-  linarith
+  refine le_trans (b := Real.sqrt (w756867 x) * ((1 / 100000 + c) * u_0) * (K.w338779 * K.J)) (by linarith) ?_
+  apply mul_le_mul_of_nonneg_right _ (mul_nonneg h.w604020.le hJ.le)
+  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
+  have hu := qp.hu0_pos
+  unfold c rate
+  cases thin <;> simp only [Bool.false_eq_true,↓reduceIte] <;> linarith only [hu]
 
 private theorem fine_sym_dist (h : ValidBase K) (hs : w554842 K dep τ)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
@@ -677,7 +752,7 @@ private theorem dist_o_pert (h : ValidBase K)
     {q : Nat.Primes} {δ r : ℝ} (hδ : δ ≤ 2 * radius_dec ^ 2) (hr0 : 0 ≤ r)
     (hr : Real.log (q : ℕ) * r ≤
       1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J) :
-    Real.log (q : ℕ) * (√δ * r) ≤ 269 / 10000 * u_0 * K.w338779 * K.J := by
+    Real.log (q : ℕ) * (√δ * r) ≤ 92 / 100000 * u_0 * K.w338779 * K.J := by
   have hs : √δ ≤ 1415 / 1000 * radius_dec := by
     refine Real.sqrt_le_iff.2 ⟨mul_nonneg (by norm_num) qp.hrad_pos.le, ?_⟩
     rw [mul_pow]
@@ -687,7 +762,7 @@ private theorem dist_o_pert (h : ValidBase K)
     _ ≤ (1415 / 1000 * radius_dec) *
           (1401 / 1000 * ((K.Q : ℝ) ^ 5 * Real.sqrt K.Q) * K.w014017 * K.J) :=
         mul_le_mul hs hr (mul_nonneg w463900 hr0) (mul_nonneg (by norm_num) qp.hrad_pos.le)
-    _ ≤ 269 / 10000 * u_0 * K.w338779 * K.J := by
+    _ ≤ 92 / 100000 * u_0 * K.w338779 * K.J := by
       have b := mul_le_mul_of_nonneg_right qp.hup_rad h.w705503.le
       unfold normRateFine at b
       linarith only [b, mul_pos (mul_pos qp.hu0_pos h.w604020) h.w705503]
@@ -695,7 +770,7 @@ private theorem dist_o_pert (h : ValidBase K)
 lemma untranslated (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (s t : w036615 dep → ℝ≥0) (b : ℝ) (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
     (hw : Charts.DisjWeight s t) :
-    -(slopeRate s * 10287 / 147010 * u_0) ≤
+    -(slopeRate s * 10287 / 3675250 * u_0) ≤
       a.w653858 0 (V.evalAtom ⟨0, s, t, b⟩) / (K.w338779 * K.J) := by
   have he : ∀ T, w620020.w861925 A (a.move 0) T = T := fun T => by
     rw [a.w903153]; exact A.act.one Unit T
@@ -706,14 +781,14 @@ lemma untranslated (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
 
 lemma base_price (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hu : 0 < u_0) (h16 : Fintype.card (w036615 dep) ≤ 16) (b : ℝ) :
-    -(9 * (87 / 1000 * u_0)) ≤ ∑ β : w036615 dep,
+    -(8 * (354 / 100000 * u_0)) ≤ ∑ β : w036615 dep,
       (a.w653858 0 (V.evalAtom (G.w816080.w907786 dep β b)) / (K.w338779 * K.J) +
        a.w653858 0 (V.evalAtom ⟨0, 0, Pi.single β 1, 0⟩) / (K.w338779 * K.J)) := by
   let depth := fun β : w036615 dep => if G.w036615.v879376 β = 1 then (1:ℝ) else 0
   have hs : ∑ β, depth β = 5 := by
     unfold depth
     exact_mod_cast a.depth_count
-  refine le_trans (b := ∑ β : w036615 dep, -(36 / 1000 * u_0 + depth β * (26 / 1000 * u_0))) ?_ ?_
+  refine le_trans (b := ∑ β : w036615 dep, -(144 / 100000 * u_0 + depth β * (104 / 100000 * u_0))) ?_ ?_
   · rw [Finset.sum_neg_distrib, Finset.sum_add_distrib, Finset.sum_const, ← Finset.sum_mul, hs,
       Finset.card_univ, nsmul_eq_mul]
     have hw : (Fintype.card (w036615 dep) : ℝ) ≤ 16 := by exact_mod_cast h16
@@ -742,10 +817,10 @@ theorem lower_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap)
     (z : ι → ℤ) (x : G.v995607 dep (ι → ℤ)) (hz : a.v732368 z) (hx : a.w736792 x)
     (w869464 : x.y = z ∨ (x.y = 0 ∧ x.s ≤ x.t) ∨ (z = 0 ∧ w874569 K a.q a.w734448 x.y)) :
-    -(87 / 1000 * u_0 * (K.w338779 * K.J)) ≤ a.w653858 z (V.evalAtom x) := by
+    -(354 / 100000 * u_0 * (K.w338779 * K.J)) ≤ a.w653858 z (V.evalAtom x) := by
   obtain ⟨hxa, hW, htight⟩ := hx
   set T₀ := (V.rep x.s x.t).step (V.level x.s x.t x.β)
-  have w985800 : -(874395 / 14701000 * u_0 * K.w338779 * K.J) ≤ w620020.w653858 d a.q a.Λ T₀ := by
+  have w985800 : -(874395 / 367525000 * u_0 * K.w338779 * K.J) ≤ w620020.w653858 d a.q a.Λ T₀ := by
     have hrs : slopeRate x.s ≤ 85 / 100 := min_le_left _ _
     have hp := mul_pos (mul_pos qp.hu0_pos h.w604020) h.w705503
     exact le_trans (by linarith only [mul_le_mul_of_nonneg_right hrs hp.le])
@@ -763,7 +838,7 @@ theorem lower_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
   have w795580 : ∀ g : w354531, d.deg (w620020.w861925 A g T₀) = d.deg T₀ :=
     fun g => d.act g T₀ w404670.1.1
   have hJ := h.w705503
-  have hw10_J : K.w717789 10 * K.J ≤ 1 / 2000 * u_0 * K.w338779 * K.J := by
+  have hw10_J : K.w717789 10 * K.J ≤ 1 / 200000 * u_0 * K.w338779 * K.J := by
     have hLσ : K.w014017 ≤ 2 * K.w338779 := by linarith [h.w797536.1, h.w355061]
     have h1 : K.w717789 10 ≤ (60 / (K.Q : ℝ) ^ 10) * K.w338779 := by
       rw [K.w057680]
@@ -773,7 +848,7 @@ theorem lower_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     exact mul_le_mul_of_nonneg_right
       (h1.trans (mul_le_mul_of_nonneg_right qp.hq10_u0 h.w604020.le)) hJ.le
   have hpos_wuJ : 0 < u_0 * K.w338779 * K.J := mul_pos (mul_pos qp.hu0_pos h.w604020) hJ
-  change -(87 / 1000 * u_0 * (K.w338779 * K.J)) ≤
+  change -(354 / 100000 * u_0 * (K.w338779 * K.J)) ≤
     w620020.w653858 d a.q (a.move z • a.Λ) (w620020.w861925 A (a.move x.y) T₀)
   rcases w869464 with hy | ⟨hy, hst⟩ | ⟨w333658, w387345⟩
   · rw [hy, hinv]; linarith
@@ -849,7 +924,7 @@ private theorem sub_box_ind (h : ValidBase K) (Z : w536022 dep → w226370)
 theorem sub_box_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     (hs : w554842 K dep τ) (h16 : Fintype.card (w036615 dep) ≤ 16)
     (hu : 0 < u_0) (t : w036615 dep → ℝ≥0) (ht : ∀ β, t β ≤ 1) :
-    ∃ x' : A.M.F, dist (V.rep 0 t) x' ≤ K.w717789 10 + 16 * (2592 * (u_0 * K.w338779)) ∧
+    ∃ x' : A.M.F, dist (V.rep 0 t) x' ≤ K.w717789 10 + 16 * (73000 * (u_0 * K.w338779)) ∧
       ∀ S : A.M.Sub Unit, (∀ β, S ≤ V.evalAtom ⟨0, 0, Pi.single β 1, 0⟩) → S ≤ x'.step 0 := by
   have hQ := h.w118401
   have w194011 : Fintype.card (w536022 dep) ≤ K.Q ^ 15 := (h.card_bounds hs).2.2
@@ -876,7 +951,7 @@ theorem sub_box_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     h.rep_mono (V.rep_spec 0 _ (fun β => ⟨by simp, by rw [Pi.single_apply]; split_ifs <;> simp⟩)
       (Or.inl rfl)).2.2.1
       (h.radius_le 33) le_rfl le_rfl
-  let Δ := 2592 * (u_0 * K.w338779)
+  let Δ := 73000 * (u_0 * K.w338779)
   have hΔ : 0 ≤ Δ := mul_nonneg (by norm_num) (mul_pos hu h.w604020).le
   obtain ⟨y, hy, w424931⟩ := sub_box_ind h a.frame
     (fun b => V.rep 0 (Pi.single b 1)) r N Δ hΔ (h.w978070 33).le hx hr Finset.univ w755268
@@ -1128,8 +1203,8 @@ theorem matrix_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     refine Nat.ceil_le.2 ?_
     have hσL : K.w338779 ≤ K.w014017 := by linarith [h.w797536.2, h.w355061]
     have hu_mw : (matWidth sqrt_ws : ℝ) * u_0 ≤ 1 := by
-      have hle : (matWidth sqrt_ws : ℝ) ≤ ((4 * sqrt_ws + 3240 : ℕ) : ℝ) := by
-        unfold matWidth; exact_mod_cast (by omega : 4 * sqrt_ws + 244 ≤ 4 * sqrt_ws + 3240)
+      have hle : (matWidth sqrt_ws : ℝ) ≤ ((4 * sqrt_ws + 50000 : ℕ) : ℝ) := by
+        unfold matWidth; exact_mod_cast (by omega : 4 * sqrt_ws + 244 ≤ 4 * sqrt_ws + 50000)
       exact (mul_le_mul_of_nonneg_right hle qp.hu0_pos.le).trans qp.hmat_u0
     calc (matWidth sqrt_ws : ℝ) * (u_0 * K.w338779)
         = ((matWidth sqrt_ws : ℝ) * u_0) * K.w338779 := by ring
@@ -1177,7 +1252,7 @@ private theorem liouville_errors_dec (h : ValidBase K)
     (qp : QueryParams K k_sym k_sym_fine w_single sqrt_ws u_0 e_small H_supply radius_dec ε_step C_gap) :
     4 + 2 * ((matWidth sqrt_ws : ℝ) * (u_0 * K.w338779) * K.J) +
       2 * (100 * K.w717789 11 * K.J) +
-      K.w717789 10 * K.J + K.J * (2 * K.w717789 33 + 1 + 2 * (K.w717789 10 + 16 * (2592 * (u_0 * K.w338779)))) +
+      K.w717789 10 * K.J + K.J * (2 * K.w717789 33 + 1 + 2 * (K.w717789 10 + 16 * (73000 * (u_0 * K.w338779)))) +
       3241 * (u_0 * K.w338779) * K.J ≤
     (liouWidth sqrt_ws : ℝ) * u_0 * (K.w338779 * K.J) := by
   set wu := u_0 * K.w338779
@@ -1191,11 +1266,11 @@ private theorem liouville_errors_dec (h : ValidBase K)
   have h10 := qp.w10_le_wu h
   have h33 : K.w717789 33 ≤ 1 / 1000 * wu := (h.w216088 (by decide : 10 ≤ 33)).trans h10
   have hsum : (2 * (matWidth sqrt_ws : ℝ) + 3241) * wu + 2 * (100 * K.w717789 11) + K.w717789 10 +
-      (2 * K.w717789 33 + 1 + 2 * (K.w717789 10 + 16 * (2592 * (u_0 * K.w338779)))) ≤ (2 * (matWidth sqrt_ws : ℝ) + 89990) * wu := by
+      (2 * K.w717789 33 + 1 + 2 * (K.w717789 10 + 16 * (73000 * (u_0 * K.w338779)))) ≤ (2 * (matWidth sqrt_ws : ℝ) + 2399990) * wu := by
     linarith
   have hsumJ := mul_le_mul_of_nonneg_right hsum hJ
   have hliou : (liouWidth sqrt_ws : ℝ) * u_0 * (K.w338779 * K.J) =
-      (2 * (matWidth sqrt_ws : ℝ) + 90000) * (wu * K.J) := by
+      (2 * (matWidth sqrt_ws : ℝ) + 2400000) * (wu * K.J) := by
     unfold liouWidth
     dsimp only [wu]
     push_cast
@@ -1359,7 +1434,7 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
     (w721173 : ∀ β, s β = if G.w036615.v153197 β = l then 1 else 0) :
     w683092.w996999 A u (g * K.w338779) (V.evalAtom ⟨z, s, 0, b⟩)
       (V.evalAtom ⟨0, s, 0, b - g⟩) ≤
-    8050 * u_0 * (K.w338779 * K.J) := by
+    96100 * u_0 * (K.w338779 * K.J) := by
   obtain ⟨β₀, w509319, w116099, w885853⟩ := w819358 hl
   have w168988 : ∀ β, s β = if β = β₀ then 1 else 0 := fun β => by
     by_cases hβ : β = β₀
@@ -1454,7 +1529,7 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
   have w302935 : ((c - ⌈g * K.w338779⌉₊ * K.k : ℤ) : ℝ) = c - ⌈g * K.w338779⌉₊ * K.k := by
     push_cast; ring
   have hd₂ : |((c - ⌈g * K.w338779⌉₊ * K.k : ℤ) : ℝ) / K.k - V.level s 0 (b - g)| ≤
-      5875 * wu := by
+      77000 * wu := by
     rw [w302935, sub_div, mul_div_cancel_right₀ _ w942730.ne', abs_le]
     constructor <;> linarith
   have hf₀ := w423081 0 (by rw [Nat.cast_zero]; positivity)
@@ -1484,7 +1559,7 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
   have ts₁ := a.step_coarse_sigma hN hs K.k 2 z s 0 (f 0) c (V.level s 0 b)
     (41 * wu) w306636 hw htight w253253 hd₁
   have ts₂ := a.step_coarse_sigma hN hs K.k 2 0 s 0 (f s₀) (c - ⌈g * K.w338779⌉₊ * K.k)
-    (V.level s 0 (b - g)) (5875 * wu) w306636 hw htight w267843 hd₂
+    (V.level s 0 (b - g)) (77000 * wu) w306636 hw htight w267843 hd₂
   rw [w302935] at ts₂
   have w824459 : a.v732368 0 := fun _ => by
     simp only [Pi.zero_apply, Int.cast_zero, abs_zero]; positivity
@@ -1533,7 +1608,7 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
   have w985744 : g * K.w338779 ≤ K.w338779 := mul_le_of_le_one_left hN.w604020.le w298011
   have hr₁ : 2 / 5 * (41 * wu) / K.w338779 = 82 / 5 * u_0 := by
     dsimp only [wu]; have := hN.w604020.ne'; field_simp; ring
-  have hr₂ : 2 / 5 * (5875 * wu) / K.w338779 = 11750 / 5 * u_0 := by
+  have hr₂ : 2 / 5 * (77000 * wu) / K.w338779 = 154000 / 5 * u_0 := by
     dsimp only [wu]; have := hN.w604020.ne'; field_simp; ring
   rw [hr₁] at dA
   rw [hr₂] at w187344
@@ -1545,17 +1620,17 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
   rw [w919496.w189959] at dA w187344
   have hrel : w919496.rel (V.evalAtom ⟨z, s, 0, b⟩) ((f 0).step c) +
       w919496.rel ((f s₀).step ((c : ℝ) - ⌈g * K.w338779⌉₊ * K.k))
-        (V.evalAtom ⟨0, s, 0, b - g⟩) ≤ 2660 * u_0 := by
+        (V.evalAtom ⟨0, s, 0, b - g⟩) ≤ 32000 * u_0 := by
     linarith [qp.hq22_u0, qp.hu0_pos]
   have w234761 : Real.log u * (g * K.w338779) *
       (w919496.rel (V.evalAtom ⟨z, s, 0, b⟩) ((f 0).step c) +
         w919496.rel ((f s₀).step ((c : ℝ) - ⌈g * K.w338779⌉₊ * K.k))
-          (V.evalAtom ⟨0, s, 0, b - g⟩)) ≤ 7980 * (wu * K.J) := by
+          (V.evalAtom ⟨0, s, 0, b - g⟩)) ≤ 96000 * (wu * K.J) := by
     have h₁ : Real.log u * (g * K.w338779) ≤ 3 * K.J * K.w338779 :=
       mul_le_mul w225177 w985744 hφ (by have := hN.w705503; positivity)
     have h₂ := mul_le_mul h₁ hrel (add_nonneg (w919496.w858848 _ _) (w919496.w858848 _ _))
       (by have := hN.w705503; have := hN.w604020; positivity)
-    have e : 3 * K.J * K.w338779 * (2660 * u_0) = 7980 * (wu * K.J) := by dsimp only [wu]; ring
+    have e : 3 * K.J * K.w338779 * (32000 * u_0) = 96000 * (wu * K.J) := by dsimp only [wu]; ring
     linarith
   have t₁ := w683092.w210938 A u _ (V.evalAtom ⟨z, s, 0, b⟩) ((f 0).step c)
     (V.evalAtom ⟨0, s, 0, b - g⟩) hφ
@@ -1565,7 +1640,7 @@ theorem factor_dec (V : RepChoiceDec a u_0 e_small H_supply) (hN : ValidBase K)
   have l₂ := (w683092.w574378 A u _ ((f s₀).step ((c : ℝ) - ⌈g * K.w338779⌉₊ * K.k))
     (V.evalAtom ⟨0, s, 0, b - g⟩) hφ).2
   have hwuJ_nn : 0 ≤ wu * K.J := mul_nonneg hwu_pos.le hN.w705503.le
-  have heq8050 : 8050 * u_0 * (K.w338779 * K.J) = 8050 * (wu * K.J) := by dsimp only [wu]; ring
+  have heq8050 : 96100 * u_0 * (K.w338779 * K.J) = 96100 * (wu * K.J) := by dsimp only [wu]; ring
   linarith
 
 theorem reduce_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
@@ -1580,30 +1655,38 @@ theorem reduce_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
       ∃ E : w536022 dep → w131897 → ZMod ((P : ℕ) ^ 2), w369767 (fun ω α => E α ω) ∧ ∀ x ∈ 𝒲,
         |w919496.val (x.eval V.evalAtom) -
           w919496.val (x.eval fun i => a.w696550 i.y i.s i.t (i.β * K.w338779) P E)| ≤
-            w756867 x * (97 * u_0) := by
+            w756867 x * (4821 * u_0) ∧
+          -((w756867 x : ℝ) * (u_0 / 500)) ≤ w919496.val (x.eval V.evalAtom) -
+          w919496.val (x.eval fun i => a.w696550 i.y i.s i.t (i.β * K.w338779) P E) := by
   obtain ⟨-, -, -, -, -, -, -, hmono, hand, -, hex, -, -, hdvd, -⟩ := w464206
   have hμ : 0 ≤ K.μ := h.w837146
-  have w601594 : ∀ x ∈ 𝒲, K.level.w992336 (w756867 x * (4 * K.μ)) fun P => P ≠ a.q ∧
+  have w601594 : ∀ x ∈ 𝒲, K.level.w992336 (w756867 x * (8 * K.μ)) fun P => P ≠ a.q ∧
       ∀ E, w239044 ((P : ℕ) ^ 2) a.frame E (90 * K.π) →
         w919496.v560712 (A.red P (x.eval V.evalAtom))
           (x.eval fun i => a.w696550 i.y i.s i.t (i.β * K.w338779) P E) ≤
-            w756867 x * (969 / 10 * u_0 + 1 / (K.Q : ℝ) ^ 60) := by
+            w756867 x * (48205 / 10 * u_0 + 1 / (K.Q : ℝ) ^ 60) ∧
+        w919496.v560712 (A.red P (x.eval V.evalAtom)) (x.eval fun i => V.modAtom i P E) ≤
+            w756867 x * (1 / (K.Q : ℝ) ^ 22 + 1 / (K.Q : ℝ) ^ 60) := by
     intro x hx
     have hle : w756867 x ≤ K.Q ^ 2 := (List.le_sum_of_mem (List.mem_map_of_mem hx)).trans hw
     have w004267 := h.w811410 (i := 2) (j := 9) (by norm_num)
     have w240261 : w756867 x * (3 + 1) ≤ K.Q ^ 9 := by omega
     have w592256 := PrimeLiftDec.w122264.eval_dec h V.evalAtom
-      (fun i => a.w696550 i.y i.s i.t (i.β * K.w338779)) (969 / 10 * u_0) 3 x
+      (fun i => a.w696550 i.y i.s i.t (i.β * K.w338779)) (48205 / 10 * u_0) 3 x
       ((w264725 x hx).mono fun i hi => atom_reduce V h hs qp i hi) w240261
-    exact hmono K.level _ _ _ _ w592256.2.2 (le_of_eq (by push_cast; ring)) fun P _ hP => hP
+    have chosen := PrimeLiftDec.w122264.eval_dec h V.evalAtom V.modAtom
+      (1 / (K.Q : ℝ) ^ 22) 3 x ((w264725 x hx).mono fun i hi => atom_coarse V h hs i hi) w240261
+    refine hmono K.level _ _ _ _ (hand K.level _ _ _ _ w592256.2.2 chosen.2.2)
+      (le_of_eq (by push_cast; ring)) ?_
+    exact fun P _ hp => ⟨hp.1.1, fun E he => ⟨hp.1.2 E he, hp.2.2 E he⟩⟩
   have w887369 := (h.frame_good (Z' := a.frame) 1 a.w024166 (fun α => (a.size α).2)
     (h.card_bounds hs).2.2).1
   have w713276 : K.level.w992336 1 fun P => P ≠ a.q :=
     ⟨{a.q}, by simp, fun P _ hP => by simpa using hP⟩
-  have hcard : ((𝒲.map w756867).sum : ℝ) * (4 * K.μ) + 2 * ((M_bound : ℝ) * K.J) + 1 + 0 <
+  have hcard : ((𝒲.map w756867).sum : ℝ) * (8 * K.μ) + 2 * ((M_bound : ℝ) * K.J) + 1 + 0 <
       K.level.w473136.card := by
     refine h.w580372 ?_
-    have h₁ : ((𝒲.map w756867).sum : ℝ) * (4 * K.μ) ≤ (K.Q : ℝ) ^ 2 * (4 * K.μ) :=
+    have h₁ : ((𝒲.map w756867).sum : ℝ) * (8 * K.μ) ≤ (K.Q : ℝ) ^ 2 * (8 * K.μ) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast hw) (by linarith)
     have h₂ : (M_bound : ℝ) * K.J ≤ K.μ :=
       (mul_le_mul_of_nonneg_right
@@ -1611,12 +1694,12 @@ theorem reduce_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
     have h₃ := h.w473987 (i := 2) (j := 60) (by norm_num)
     have hq2 : (100 : ℝ) ≤ (K.Q : ℝ) ^ 2 :=
       h.w768790.trans ((pow_one (K.Q : ℝ)).symm.trans_le (h.w360916 (by norm_num)))
-    have h₄ : (4 * (K.Q : ℝ) ^ 2 + 3) * K.μ ≤ (K.Q : ℝ) ^ 60 * K.μ :=
+    have h₄ : (8 * (K.Q : ℝ) ^ 2 + 3) * K.μ ≤ (K.Q : ℝ) ^ 60 * K.μ :=
       mul_le_mul_of_nonneg_right (by linarith) hμ
     linarith [h.w284973]
   obtain ⟨P, w755951, ⟨⟨w310906, w551916⟩, w158248⟩, E, hE⟩ := hex K.level _ _
     (hand K.level _ _ _ _ (hand K.level _ _ _ _
-      (hand K.level _ _ _ _ (w253472 K.level w756867 (4 * K.μ) _ 𝒲 w601594)
+      (hand K.level _ _ _ _ (w253472 K.level w756867 (8 * K.μ) _ 𝒲 w601594)
         (hdvd K.level M ((M_bound : ℝ) * K.J) hM w625586)) w713276) w887369) hcard
   refine ⟨P, w755951, w158248, w551916.1, E, hE.1, fun x hx => ?_⟩
   have hd := (w310906 x hx).2 E ⟨hE.1, hE.2.trans (by linarith [h.w987722.1])⟩
@@ -1626,8 +1709,22 @@ theorem reduce_dec (V : RepChoiceDec a u_0 e_small H_supply) (h : ValidBase K)
   have w107972 : w919496.val (A.red P (x.eval V.evalAtom)) = w919496.val (x.eval V.evalAtom) :=
     A.w884336 P _
   rw [← w107972]
-  refine (w919496.w318761 _ _).trans (hd.trans ?_)
-  exact mul_le_mul_of_nonneg_left (by linarith only [hq60_u0, qp.hu0_pos]) (Nat.cast_nonneg _)
+  constructor
+  · refine (w919496.w318761 _ _).trans (hd.1.trans ?_)
+    exact mul_le_mul_of_nonneg_left (by linarith only [hq60_u0, qp.hu0_pos]) (Nat.cast_nonneg _)
+  · have mono : x.eval (fun i => a.w696550 i.y i.s i.t (i.β * K.w338779) P E) ≤
+        x.eval (fun i => V.modAtom i P E) := by
+      clear hx hd w107972
+      induction x with
+      | atom i => exact w560912.anti _ (V.level_below i.s i.t i.β)
+      | sup _ _ i j => exact sup_le_sup i j
+      | inf _ _ i j => exact inf_le_inf i j
+    have e1 := (abs_le.mp ((w919496.w318761 _ _).trans hd.2)).1
+    have e2 := w919496.strict.monotone mono
+    have e3 := mul_le_mul_of_nonneg_left
+      (show 1/(K.Q:ℝ)^22+1/(K.Q:ℝ)^60 ≤ u_0/500 by linarith only [qp.hu0_pos, hq60_u0, qp.hq22_u0])
+      (Nat.cast_nonneg (α := ℝ) (w756867 x))
+    linarith only [e1,e2,e3]
 
 end QueryEstimates
 
@@ -1691,7 +1788,7 @@ theorem splitLattice_of_queries {T : w673368}
     (hQ' : K.Q ^ 12 ≤ D) (adm : w077423 T D K.J a.q y e)
     (ok : ∀ r ∈ T.rules, a.HasPoint r.ω) :
     ∃ L : Charts.SplitLatticeData T s k (Arithmetic.costs T y K.J) w_single
-        (39 / 1000 * u_0) (87 / 1000 * u_0) (1 / 1000 * u_0) (8050 * u_0)
+        (85 / 100000 * u_0) (354 / 100000 * u_0) (1 / 100000 * u_0) (96100 * u_0)
         ((liouWidth sqrt_ws : ℝ) * u_0),
       ∀ x : Arithmetic.Query T,
         w919496.val (x.eval L.val) = w919496.val ((x.map (sendDec a y e)).eval V.evalAtom) := by
@@ -1722,12 +1819,12 @@ theorem splitLattice_of_queries {T : w673368}
     mul_nonneg ((control r hr).2 f hf).2.1 hU.w604020.le
   have away : ∀ r ∈ T.rules, ∀ f ∈ r.pl, ¬ (a.q : ℕ) ∣ (y r.z f.ϖ).natAbs :=
     fun r hr f hf hd => ((adm.w031609 r hr).1 f hf).2.1 (Int.natCast_dvd.2 hd)
-  have hadd4 : 4 ≤ 1 / 1000 * u_0 * (K.w338779 * K.J) := by
-    have : 4 ≤ 1 / 1000 * (u_0 * K.w338779) := by linarith [qp.hu0_sigma]
+  have hadd4 : 4 ≤ 1 / 100000 * u_0 * (K.w338779 * K.J) := by
+    have : 4 ≤ 1 / 100000 * (u_0 * K.w338779) := by linarith [qp.hu0_sigma]
     calc (4 : ℝ) = 4 * 1 := by ring
-      _ ≤ (1 / 1000 * (u_0 * K.w338779)) * K.J :=
+      _ ≤ (1 / 100000 * (u_0 * K.w338779)) * K.J :=
           mul_le_mul this hU.w388164 zero_le_one (by linarith)
-      _ = 1 / 1000 * u_0 * (K.w338779 * K.J) := by ring
+      _ = 1 / 100000 * u_0 * (K.w338779 * K.J) := by ring
   refine ⟨{
     𝔏 := A.M.Sub Unit
     val := fun b => V.evalAtom (toSite b)
@@ -1759,14 +1856,27 @@ theorem splitLattice_of_queries {T : w673368}
           (nonneg r hr f hf) (away r hr f hf)).2 hc.le
     top := fun o x hx hw => by
       have h1 := upper_dec V hU hs h16 hcoup qp (pt o) (x.map toSite) (point o)
-        (supported hx) (by rw [w935253]; exact hw)
+        (supported hx) (by rw [w935253]; exact hw) false (by simp)
+      rw [w689164.v803917, w935253] at h1
+      exact (div_le_iff₀ hc).2 h1
+    top_thin := fun o x hx hw hthin => by
+      have hmap : Charts.leafMass (fun i => Charts.rowCost i.s i.t) (x.map toSite) =
+          Charts.leafMass (fun i => Charts.rowCost i.s i.t) x := by
+        clear hx hw hthin
+        induction x with
+        | atom b => rfl
+        | sup x y ix iy | inf x y ix iy =>
+          simp only [w689164.map,w689164.v011456,Charts.leafMass,Charts.supLeaves,List.map_append,List.sum_append] at ix iy ⊢
+          rw [ix,iy]
+      have h1 := upper_dec V hU hs h16 hcoup qp (pt o) (x.map toSite) (point o)
+        (supported hx) (by rw [w935253]; exact hw) true (fun _ => by rw [hmap,w935253]; exact hthin)
       rw [w689164.v803917, w935253] at h1
       exact (div_le_iff₀ hc).2 h1
     w853319 := fun o x x' => by
       have h1 := div_le_div_of_nonneg_right
         (w620020.w805959.w855317 A d a.q (a.move (pt o) • a.Λ) _ _
           (integral x) (integral x')).2 hc.le
-      have h4 : 4 / (K.w338779 * K.J) ≤ 1 / 1000 * u_0 := (div_le_iff₀ hc).2 hadd4
+      have h4 : 4 / (K.w338779 * K.J) ≤ 1 / 100000 * u_0 := (div_le_iff₀ hc).2 hadd4
       simp only [add_div] at h1
       simp only [PrimeLiftDec.w653858]
       linarith

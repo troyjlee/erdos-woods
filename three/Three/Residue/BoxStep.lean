@@ -27,14 +27,14 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     (hlo : 1 ≤ U) (hU : U * stageWidth s ≤ shortWidth s)
     (lim : 10^6 * U ≤ v594492 s^21) (B : Box (s.v115716 2 10 k) (s.v115716 2 10 1)) {θ : ℝ≥0}
   {v v' : A.M.F} {R D ς e : ℝ} {y y₄ : ∀ p, w583508 (𝒮 p).W (j + 1)} {y' : ∀ p, w583508 (𝒮 p).W j} : 2 ≤ k → k ≤ 2 * 2 + 50 → j < 2 → θ ≤ 2 * s.lam → IsRat d v R D → IsRat d v' R D →
-  16 * R ≤ U * stageWidth s → 3 * D ≤ s.J^2/10 → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
+  16 * R ≤ U * stageWidth s → 3 * D ≤ s.J^2/10 → 30 ≤ e → (∀ p, Eqv (y p) ∧ Eqv (y' p)) → (∀ p, Quiet s.J (y p) ∧ Quiet s.J (y' p)) → (∀ p, w122050 θ (y p) (y' p) (y₄ p)) →
   w181769.w076961 𝒮 ς e v (fun p => (y p).up 2) (w136914 B.X) → w181769.w076961 𝒮 ς e v' (fun p => (y' p).up 2) (w136914 B.Y) →
   ∃ (u : A.M.F) (b : ∀ p, (𝒮 p).W.M.F), IsRat d u (6 * R + 4 * s.lam * v594492 s ^ 2) (6 * D + 2 * (U * fund s)) ∧
     (∀ p, v050344 B.w864864 (b p)) ∧ w953472 (2 * ς + s.w109547 1) fun p => dist (A.w420401 p.1 u) ((𝒮 p).v133105 (b p)) ≤ 7 * e ∧
       (∀ E E₂, w369767 (v908891 E E₂) → w225675 (w962033 (w480704 θ (y p) (y' p) E E₂)) ≤ 19 * e) ∧
       ∀ E : w131897 → ZMod ((p.1 : ℕ) ^ 2), w369767 E → v780494 (fun ω => E ω ≠ w398963 _ (w136914 B.w864864) ω) ≤ s.J⁻¹ ^ 4 / 2 →
-        dist (b p) ((y₄ p).up 2 E) ≤ 12 * e := by
-  intro hk hk' hj hθ w573381 hv' hR hD he heqv w469651 hX hY
+        dist (b p) ((y₄ p).up 2 E) ≤ 6 := by
+  intro hk hk' hj hθ w573381 hv' hR hD he heqv quiet w469651 hX hY
   have w400991 : w544833 := w200545
   have w240814 : w682060 := w368183
   have hl := adm.scale
@@ -63,15 +63,17 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     have : (1 : ℝ) ≤ 2 := by norm_num
     nlinarith
   have w481399 : ∀ p : w353565 10 s.J, ∃ a : (𝒮 p).W.M.F, v050344 B.X a ∧ ((∀ E, w648824 s E (w136914 B.X) →
-      dist (A.w420401 p.1 v) ((𝒮 p).v133105 ((y p).up 2 E)) ≤ e) → dist (A.w420401 p.1 v) ((𝒮 p).v133105 a) ≤ e) := fun p => by
+      dist (A.w420401 p.1 v) ((𝒮 p).v133105 ((y p).up 2 E)) ≤ e) → dist (A.w420401 p.1 v) ((𝒮 p).v133105 a) ≤ e) ∧
+      (∀ E, w648824 s E (w136914 B.X) → dist a ((y p).up 2 E) ≤ 2 * (1/2:ℝ)) := fun p => by
     obtain ⟨E₀, w636585, hpr⟩ := (sz p).w104601 B.X uXY.v206528
-    exact w443307 w240814 (𝒮 p) uXY.v206528 hjn (heqv p).1 ⟨w636585, hpr.trans (by linarith [(sz p).share, (sz p).w147666])⟩ _ e
+    exact quiet_project w240814 hJ1 (𝒮 p) uXY.v206528 hjn (heqv p).1 (quiet p).1 ⟨w636585, hpr.trans (by linarith [(sz p).share, (sz p).w147666])⟩ _ e
   have w433060 : ∀ p : w353565 10 s.J, ∃ a : (𝒮 p).W.M.F, v050344 B.Y a ∧ ((∀ E, w648824 s E (w136914 B.Y) →
-      dist (A.w420401 p.1 v') ((𝒮 p).v133105 ((y' p).up 2 E)) ≤ e) → dist (A.w420401 p.1 v') ((𝒮 p).v133105 a) ≤ e) := fun p => by
+      dist (A.w420401 p.1 v') ((𝒮 p).v133105 ((y' p).up 2 E)) ≤ e) → dist (A.w420401 p.1 v') ((𝒮 p).v133105 a) ≤ e) ∧
+      (∀ E, w648824 s E (w136914 B.Y) → dist a ((y' p).up 2 E) ≤ 2 * (1/2:ℝ)) := fun p => by
     obtain ⟨E₀, w636585, hpr⟩ := (sz p).w011594 B.Y uXY.snd
-    exact w443307 w240814 (𝒮 p) uXY.snd hj.le (heqv p).2 ⟨w636585, hpr.trans (by linarith [(sz p).share, (sz p).w147666])⟩ _ e
-  choose a fa w173738 using w481399
-  choose a' fa' na' using w433060
+    exact quiet_project w240814 hJ1 (𝒮 p) uXY.snd hj.le (heqv p).2 (quiet p).2 ⟨w636585, hpr.trans (by linarith [(sz p).share, (sz p).w147666])⟩ _ e
+  choose a fa w173738 near1 using w481399
+  choose a' fa' na' near2 using w433060
   have w001209 : ∀ p, v050344 (v908891 B.X B.Y) (a p ⊞₂ a' p) := fun p =>
     w005887 ((fa p).mono (w181844.w918754 _ _)) ((fa' p).mono (w181844.w240671 _ _))
   have j2 := adm.height_bound
@@ -100,15 +102,7 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     linarith [dist_triangle (A.w420401 p.1 z) (A.w420401 p.1 v ⊞₂ A.w420401 p.1 v') ((𝒮 p).v133105 (a p) ⊞₂ (𝒮 p).v133105 (a' p)),
       w933315 (A.w420401 p.1 v) (A.w420401 p.1 v') ((𝒮 p).v133105 (a p)) ((𝒮 p).v133105 (a' p)), w173738 p hx, na' p hy]
   have w159705 := (w469651 p)
-  have w925231 : ∀ E, w648824 s E (w136914 B.X) → dist (a p) ((y p).up 2 E) ≤ 2 * e := fun E hE => by
-    rw [← w379801.w739804 (𝒮 p)]
-    linarith [dist_triangle_left ((𝒮 p).v133105 (a p)) ((𝒮 p).v133105 ((y p).up 2 E)) (A.w420401 p.1 v), hx E hE, w173738 p hx,
-      dist_comm (A.w420401 p.1 v) ((𝒮 p).v133105 (a p))]
-  have w057469 : ∀ E, w648824 s E (w136914 B.Y) → dist (a' p) ((y' p).up 2 E) ≤ 2 * e := fun E hE => by
-    rw [← w379801.w739804 (𝒮 p)]
-    linarith [dist_triangle_left ((𝒮 p).v133105 (a' p)) ((𝒮 p).v133105 ((y' p).up 2 E)) (A.w420401 p.1 v'), hy E hE, na' p hy,
-      dist_comm (A.w420401 p.1 v') ((𝒮 p).v133105 (a' p))]
-  have w305471 := fun E : w131897 → ZMod ((p.1 : ℕ) ^ 2) => w409602 (E := E) w400991 B (sz p) (w023496 p) hj (θ := θ) (heqv p).1 (heqv p).2 w925231 w057469 (fa p) (fa' p)
+  have w305471 := fun E : w131897 → ZMod ((p.1 : ℕ) ^ 2) => w409602 (E := E) w400991 B (sz p) (w023496 p) hj (θ := θ) (heqv p).1 (heqv p).2 (near1 p) (near2 p) (fa p) (fa' p)
   refine ⟨?_, fun E' E₂' w745764 => ?_, fun E hE hpr => ?_⟩
   · rw [w484024]
     exact hw.1.trans (by linarith)
@@ -132,9 +126,9 @@ theorem Window.paired [v080436] {s : Sc} (adm : Window s)
     have w181725 := w507686 (E := v040221 (p.1 : ℕ) (j + 1) ∘ w205776 g E) (V := v040221 (p.1 : ℕ) (j + 1) ∘ E₂) (w181844.w838602 w487534 fun ω ω' h => congrArg (v040221 (p.1 : ℕ) (j + 1)) h)
       (fun ω ω' h => congrArg (v040221 (p.1 : ℕ) (j + 1)) (congrArg Prod.fst h)) hc
     have w033666 : Eqv fun F : w131897 → ZMod ((p.1 : ℕ) ^ 2) => y₄ p (v040221 (p.1 : ℕ) (j + 1) ∘ F) := (w469651 p).1.comp (w884073 hjn)
-    have key : dist (w831599 B.w864864 (w430135 θ B (a p ⊞₂ a' p))) (y₄ p (v040221 (p.1 : ℕ) (j + 1) ∘ w205776 g E)) ≤ 12 * e := by
+    have key : dist (w831599 B.w864864 (w430135 θ B (a p ⊞₂ a' p))) (y₄ p (v040221 (p.1 : ℕ) (j + 1) ∘ w205776 g E)) ≤ 6 := by
       rw [(w469651 p).2 _ _ w656764, ← w401054, w480704, ← w181725]
-      exact (w207485 _ _ _).trans hn
+      exact (w207485 _ _ _).trans (hn.trans (by norm_num))
     rw [← _root_.dist_smul g, w348128 _ _ g hg]
     exact (w033666 g E hE).symm ▸ key
 

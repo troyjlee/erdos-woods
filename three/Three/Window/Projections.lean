@@ -27,9 +27,9 @@ variable {p : ℕ}
 
 theorem price_split (m : v174850 depth) :
     v957260 p rowPrice m =
-      (394736/30100000)*v957260 p 1 m +
-      (42*394736/30100000)*v957260 p (w502878 withoutS) m +
-      (1-43*394736/30100000)*v957260 p (w502878 withoutSY) m := by
+      (394716/30100000)*v957260 p 1 m +
+      (42*394716/30100000)*v957260 p (w502878 withoutS) m +
+      (1-43*394716/30100000)*v957260 p (w502878 withoutSY) m := by
   simp only [v957260, Finsupp.weight_apply, Finsupp.sum, nsmul_eq_mul, Finset.mul_sum,
     ← Finset.sum_add_distrib, Pi.one_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -39,7 +39,7 @@ theorem projected_cost [Fact p.Prime] {K : Type} [Field K] {G : RingAt K} {e L :
     (he : 0 < e) (hl : 0 < L)
     (h : G ∈ w240864 p depth K 1 (10626/10000*e*L))
     (hc : ∀ d ∈ cuts, G ∈ w240864 p depth K (w502878 d.1) ((d.2+1/10000)*e*L)) :
-    G ∈ w240864 p depth K rowPrice (973664/1000000*e*L) := by
+    G ∈ w240864 p depth K rowPrice (973663/1000000*e*L) := by
   refine w516864.2 fun m hm => ?_
   have ha := w516864.1 h m hm
   have hb := w516864.1 (hc (withoutS,1) (by simp [cuts])) m hm

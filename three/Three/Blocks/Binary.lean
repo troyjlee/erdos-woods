@@ -4,7 +4,7 @@ import Three.Blocks.BinaryParts
 /-!
 # Subset denominations for the cubic
 
-The weighted table recovers a proportion 886848/1000000 of the repeated
+The weighted table recovers a proportion 886894/1000000 of the repeated
 prime powers. Thus log U ≥ 1.77333 log N in the range used here.
 -/
 
@@ -28,11 +28,11 @@ def bucket : Blocks.Catalogue where
   count := count
   represent := represent
   copies := copies
-  loss := 113152
-  gain := 886848
+  loss := 113106
+  gain := 886894
   sum_copies := sum_copies
   total := total
-  floor := 177333
+  floor := 177342
 
 abbrev Data (N : ℕ) := Blocks.Data N bucket
 abbrev primary := bucket.primary

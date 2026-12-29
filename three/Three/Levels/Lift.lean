@@ -84,7 +84,7 @@ theorem lift : CanLift := by
       have le : u ≤ (l:ℝ) := mul_le_of_le_one_right hl.1.le (by linarith)
       change u ≤ 7071/10000 * W.t^(W.b+1) at le
       linarith only [le,pow_pos t0 (W.b+1)]
-    linarith only [mul_le_mul_of_nonneg_right eu (show 0 ≤ W.t^W.C * (10^30 * (2 * Real.log W.J + 4)^5) by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right eu (show 0 ≤ W.t^W.C * (10^23 * (2 * Real.log W.J + 4)^5) by positivity)]
   · refine hB1.trans (h.2.2.2.2.2.1.trans ?_)
     have e : 10 * W.t⁻¹ ^ 4 ≤ W.t⁻¹ ^ 3 := by
       rw [pow_succ,←mul_assoc]

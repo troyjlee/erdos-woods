@@ -67,12 +67,12 @@ theorem quantile (hm : GaussianMid w x) (hw : v645707 w)
   rw [w189959 (x.step c)]
   linarith only [lo,h₃,w557622 (x.step c) (w.step b),heq,hε]
 
-theorem direct (hm : GaussianMid w x) (hw : v645707 w)
+theorem direct_budget {r c : ℝ} (hr : 0 < r) (hm : GaussianMid w x) (hw : v645707 w)
     (ha : 0 < w225675 w) {ε : ℝ} (hε : 0 < ε) (h₀ : ε ≤ 1/100)
     (hd : dist w x ≤ 2657/100000 * ε * w225675 w)
     {d e : ℝ} (hd₀ : 0 < d) (hden : 1534/1000*d ≤ w225675 w * √(2 * Real.pi))
-    (hy : dist y x ≤ e) (herr : (e / (6780/10000*d*ε)) ^ 2 ≤ ε/3)
-    (b : ℝ) : v560712 (y.step b) (w.step b) ≤ ε := by
+    (hy : dist y x ≤ e) (herr : (e / (r*d*ε)) ^ 2 ≤ c * ε)
+    (b : ℝ) : v560712 (y.step b) (w.step b) ≤ (739 / 10000 + 874 / 1000 * r + c) * ε := by
   have hb : 999/1000 * w225675 w ≤ w225675 x := by
     have hh : |w225675 w - w225675 x| ≤ dist w x := abs_dist_sub_le w x 0
     linarith only [(le_abs_self _).trans (hh.trans hd),mul_le_mul_of_nonneg_right h₀ ha.le,ha]
@@ -82,7 +82,7 @@ theorem direct (hm : GaussianMid w x) (hw : v645707 w)
   have h : ∀ a : ℝ, ∀ t : ℝ, 0 < t →
       rel (x.step a) (x.step (a+t)) ≤ t/(1531/1000*d) := fun a t ht =>
     (drop x hm.1 hp a ht).trans (div_le_div_of_nonneg_left ht.le (by positivity) den)
-  have hδ : 0 < 6780/10000*d*ε := by positivity
+  have hδ : 0 < r*d*ε := by positivity
   have cost := crossingWindow x y (b:=b) (D:=v560712 (y.step b) (x.step b))
     (B:=0) (U:=2/(1531/1000*d)) hδ hy
   refine (w654087 _ (x.step b) _).trans (le_trans (add_le_add (cost ?_) (quantile hm hw ha hb hε hd b)) ?_)
@@ -93,8 +93,8 @@ theorem direct (hm : GaussianMid w x) (hw : v645707 w)
     have j := (w668624 _ (x.step (b+t)) (y.step b)).trans (add_le_add (h b t ht) le_rfl)
     rw [w189959]
     exact (add_le_add f j).trans_eq (by ring)
-  · rw [show 2/(1531/1000*d) * (668664/1000000 * (6780/10000*d*ε)) =
-      2/(1531/1000) * (668664/1000000 * (6780/10000*ε)) by field_simp]
-    linarith only [herr,hε]
+  · rw [show 2/(1531/1000*d) * (668664/1000000 * (r*d*ε)) =
+      2/(1531/1000) * (668664/1000000 * (r*ε)) by field_simp]
+    linarith only [herr,mul_pos hr hε]
 
 end ErdosWoods.Three.Decoupled.Hinge

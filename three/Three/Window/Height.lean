@@ -40,7 +40,7 @@ theorem single_scale : Threshold.Estimate ((2:ℝ)^251732) := by
   exact height (r:=1099511627776) (l:=188) (C:=100) (H:=251732) (j:=134796) geometry below
     (by decide) (by decide) (by decide +kernel) (by decide +kernel) rfl (by decide)
 
-theorem estimate : Threshold.Estimate ((5:ℝ)/13 * 2^215455) :=
+theorem estimate : Threshold.Estimate ((7:ℝ)/12 * 2^214723) :=
   ErdosWoods.Three.Decoupled.estimate_dec
 
 #print axioms estimate

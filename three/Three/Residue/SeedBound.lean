@@ -20,7 +20,7 @@ open w439130.E.w999802
 theorem iteration_bounds {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) (w316566 : ε ≤ 1)
     (hP : 10^6 * t ^ 2 ≤ ε ^ 2 * l)
     (hn1 : 1 ≤ n) (hn : n ≤ t) (w532320 : 0 ≤ k) (hk : 5 * ε ^ 2 * k ≤ 2 * t ^ 2) :
-    4 * k ≤ l ∧ 46 * l * t ^ 2 ≤ (ε * l / 52) ^ 2 ∧
+    4 * k ≤ l ∧ 46 * l * t ^ 2 ≤ (ε * l / 6) ^ 2 ∧
       n * (2 * k * l⁻¹ ^ 3 + 2 * l⁻¹ ^ 3) ≤ ε ∧ 2 * k * l⁻¹ ^ 3 ≤ ε ∧ l⁻¹ ≤ t / 2000 := by
   have tp : 0 < t := by linarith only [ht]
   have hl : 0 < l := pos_of_mul_pos_right ((by positivity : 0 < 10^6 * t ^ 2).trans_le hP) (sq_nonneg _)

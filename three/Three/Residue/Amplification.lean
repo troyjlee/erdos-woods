@@ -30,14 +30,14 @@ theorem ample_room : 10^9 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
   have z : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   rw [←div_le_iff₀' (pow_pos h.slender_pos 2)]
   calc
-    _ = (441 * 8^2 * 10 ^ 9) * cycles s ^ 2 * v594492 s ^ 40 := by
+    _ = (441 * (4/3)^2 * 10 ^ 9) * cycles s ^ 2 * v594492 s ^ 40 := by
       rw [slender, pulse]
       field_simp
       ring
     _ ≤ v594492 s ^ 41 / 2 := by
-      have hz : 2 * (441 * 8^2 * 10 ^ 9) * cycles s ^ 2 ≤ v594492 s := by
+      have hz : 2 * (441 * (4/3)^2 * 10 ^ 9) * cycles s ^ 2 ≤ v594492 s := by
         refine le_trans ?_ h.size.window
-        change 2 * (441 * 8^2 * 10 ^ 9) * cycles s ^ 2 ≤ 2 * 10 ^ 144 * cycles s ^ 72
+        change 2 * (441 * (4/3)^2 * 10 ^ 9) * cycles s ^ 2 ≤ 2 * 10 ^ 144 * cycles s ^ 72
         have hz := h.cycle_one
         gcongr <;> norm_num
       rw [le_div_iff₀ (by norm_num : (0:ℝ)<2), pow_succ' _ 40]
@@ -50,7 +50,7 @@ theorem slender_room : 10^6 * pulse s ^ 2 ≤ slender s ^ 2 * s.lam := by
 
 variable [row : TowerRow]
 
-theorem boost_lower : 32 * (rho s : ℝ) ≤ boost s := by
+theorem boost_lower : 13 * (rho s : ℝ) ≤ boost s := by
   rw [boost,h.rho_eq]
   linarith only [sq_nonneg (target s)⁻¹]
 
@@ -74,34 +74,48 @@ theorem price_one : 1 ≤ price s := by
 theorem price_pow (k : ℕ) : price s ^ k ≤ boost s ^ k :=
   pow_le_pow_left₀ (zero_le_one.trans h.price_one) h.price_le _
 
-/-- The first row has the tighter output tolerance. One amplification
-already suffices there, so it can start from the same seed as row two. -/
+/-- Before the second shear even the larger signal tolerance
+fits because at most one amplification has been applied. -/
 theorem boost_error {j : ℕ} (hj : j ≤ 2) (hr : j = row.index) :
-    boost s ^ j * slender s ≤ target s / 27 := by
+    signal j * (boost s ^ j * slender s) ≤ target s / 27 := by
   have ht := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
-  by_cases e : row.index = 1
-  · have h₀ := h.poly (a:=10000000) (j:=3) (by norm_num) (by decide)
-    have h₁ := le_self_pow₀ h.one (by decide : 8 ≠ 0)
-    rw [hr, e, pow_one, boost, slender, target, initialAcc, ite_eq_left e, accuracy]
-    field_simp
-    linarith only [h₀,h₁,ht]
-  · refine le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ h.boost_one hj)
-      h.slender_pos.le) ?_
-    rw [boost,slender,target,initialAcc,ite_eq_right e,diagonalAcc]
+  by_cases e : j = 2
+  · rw [e, signal, boost,slender,target,initialAcc,
+      ite_eq_right (show row.index ≠ 1 by omega),diagonalAcc]
+    norm_num
     field_simp
     norm_num
+  have h₀ := h.poly (a:=40000000) (j:=3) (by norm_num) (by decide)
+  have h₁ := le_self_pow₀ h.one (by decide : 8 ≠ 0)
+  have h₂ := h.slender_pos
+  have h₃ := h.boost_one
+  have h₄ := h.initial_lo row.index
+  have h₅ : boost s ≤ 65 * (accuracy s)⁻¹ ^ 2 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.mpr h.target_pos.le)
+      (inv_anti₀ h.epsilon h₄) _) (by norm_num)
+  calc
+    _ ≤ 3 * ((65 * (accuracy s)⁻¹ ^ 2) * slender s) :=
+      mul_le_mul (signal_bounds j).2 (mul_le_mul_of_nonneg_right
+        ((pow_le_pow_right₀ h₃ (show j ≤ 1 by omega)).trans (by rw [pow_one]; exact h₅)) h₂.le)
+          (by positivity) (by norm_num)
+    _ ≤ accuracy s / 27 := by
+      rw [slender, accuracy]
+      field_simp
+      linarith only [h₀,h₁,ht]
+    _ ≤ _ := div_le_div_of_nonneg_right h₄ (by norm_num)
 
 /-- A diagonal estimate suffices for height even though the first row
 has a larger amplification factor than the second. -/
 theorem diagonal_budget {j : ℕ} (hj : j = 2) (hr : j = row.index) :
-    18 * price s ^ j ≤ 6 * v594492 s ^ 16 := by
+    18 * price s ^ j ≤ 49/10 * v594492 s ^ 16 := by
   rw [hj,price,target,initialAcc,ite_eq_right (show row.index ≠ 1 by omega),diagonalAcc,inv_inv]
   linarith only [pow_pos h.pos 16]
 
 theorem boost_le : boost s ≤ 160 * (accuracy s)⁻¹ ^ 2 :=
-  mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.mpr h.target_pos.le)
-    (inv_anti₀ h.epsilon (h.initial_lo _)) _) (by norm_num)
+  (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.mpr h.target_pos.le)
+    (inv_anti₀ h.epsilon (h.initial_lo _)) _) (by norm_num : (0:ℝ) ≤ 65)).trans
+    (mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _))
 
 theorem boost_full : 10^6 * boost s ^ 2 ≤ v594492 s ^ 21 := by
   have p := h.pos
@@ -141,9 +155,9 @@ theorem short_width {k : ℕ} (hk : k ≤ 1) :
     _ ≤ (v594492 s ^ 8 * spread s) * s.lam * v594492 s ^ 2 := by gcongr
     _ = shortWidth s := by unfold shortWidth; ring
 
-theorem boost_eight : v594492 s^8 ≤ boost s := by
+theorem boost_eight : v594492 s^8/2 ≤ boost s := by
   have ep := h.epsilon.trans_le h.diagonal_le
-  have q : 160 * (diagonalAcc s)⁻¹ ^ 2 ≤ boost s :=
+  have q : 65 * (diagonalAcc s)⁻¹ ^ 2 ≤ boost s :=
     mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.mpr ep.le)
       (inv_anti₀ h.target_pos (h.initial_hi _)) _) (by norm_num)
   rw [diagonalAcc, inv_inv] at q

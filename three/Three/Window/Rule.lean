@@ -21,7 +21,7 @@ open Threshold (Below Above allowance)
 
 def source : Expr := .atom (.t .goal Finset.univ (10626/10000*e))
 
-def each : Expr := w213154 (.node first) others Finset.univ (200000/100000*e)
+def each : Expr := w213154 (.node first) others Finset.univ (195979/100000*e)
 
 def atGoal : Expr := .atom (.t .goal flagSet (20002/10000*e))
 
@@ -75,7 +75,7 @@ theorem main_small : w756867 main ≤ scale := by
   decide +kernel
 
 theorem condition (P : Atom → Prop)
-    (grid : ∀ j, P (.t (.node j) Finset.univ (200000/100000*e)))
+    (grid : ∀ j, P (.t (.node j) Finset.univ (195979/100000*e)))
     (flag : P (.t .orig flagSet (price+20002/10000*e)))
     (deg : P (.c coeff gamma)) : main.v783589 P := by
   change (each.v783589 P ∧ _) ∧ _
@@ -135,18 +135,12 @@ theorem table_ok : table.v855993 := by
   obtain rfl := one_factor hf
   exact ⟨rfl,price_pos.le⟩
 
--- The bound on the rules uses only an auxiliary starting width.
--- The actual initial values are checked separately in Graph.origin.
-theorem start_ok : w522312 table (fun _ => 2*e) e := by
-  intro r hr
-  obtain rfl := one_rule hr
-  change 2*e ≤ 2*e ∧ 2*e ≤ scale ∧ 2*e ≤ 20002/10000*e ∧ main.v783589 (w714560 (2*e))
-  refine ⟨by unfold e;norm_num,by unfold e;linarith only [scale_big],by unfold e;norm_num,?_⟩
+theorem main_width : main.v783589 (w714560 (3/2*e)) := by
   apply condition
-  · intro j;change 2*e ≤ 200000/100000*e;linarith only [e_pos]
-  · change 2*e ≤ price+20002/10000*e;linarith only [price_pos,e_pos]
+  · intro j; change 3/2*e ≤ 195979/100000*e; linarith only [e_pos]
+  · change 3/2*e ≤ price+20002/10000*e; linarith only [price_pos,e_pos]
   trivial
 
 #print axioms table_ok
-#print axioms start_ok
+#print axioms main_width
 end ErdosWoods.Three.Window

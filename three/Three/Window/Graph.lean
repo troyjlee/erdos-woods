@@ -33,9 +33,55 @@ theorem origin : OriginBound adjusted initial := by
   unfold e
   constructor <;> linarith only [Rule.scale_big]
 
+/-- The grid only needs nonnegative widths after adjustment. Checking this
+on the atoms permits a grid order slightly below twice the tolerance. -/
+private theorem valid_map {x : Rule.Expr}
+    (ok : x.v783589 (fun a => Rule.Valid a ∧ Small a))
+    (wide : x.v783589 (w714560 (3/2*e))) :
+    (x.map (w300223 e)).v783589 (fun a => Rule.Valid a ∧ Small a) := by
+  have he := e_pos
+  induction x with
+  | atom a =>
+    cases a with
+    | t z U q =>
+      have h : 3/2*e ≤ q := wide
+      have u : q ≤ scale := ok.1.2.2
+      refine ⟨⟨ok.1.1,?_,?_⟩,ok.2⟩
+      · unfold e at *
+        linarith
+      · unfold e at *
+        linarith
+    | c ω g =>
+      have big : (1:ℝ) ≤ scale := by linarith only [Rule.scale_big]
+      obtain ⟨⟨a,b,(c : 0 ≤ g),(d : g ≤ scale)⟩,_⟩ := ok
+      refine ⟨⟨a,b,?_,?_⟩,True.intro⟩
+      · unfold e
+        linarith
+      · unfold e
+        linarith
+  | sup x y ih ih' => exact ⟨ih ok.1 wide.1,ih' ok.2 wide.2⟩
+  | inf x y ih ih' => exact ⟨ih ok.1 wide.1,ih' ok.2 wide.2⟩
+
+theorem adjusted_ok : adjusted.v855993 := by
+  have wf := table_ok
+  refine ⟨wf.card,wf.ne,wf.dep,wf.tau,wf.zero,?_,fun r' hr' => ?_⟩
+  · refine le_trans (le_of_eq (congrArg List.sum ((List.map_map ..).trans (List.map_congr_left fun r _ => ?_)))) wf.size
+    exact (congrArg w756867 (w559550 table.o r)).trans (w935253 _ _)
+  · obtain ⟨r,hr,rfl⟩ := List.mem_map.1 hr'
+    obtain ⟨h₁,_,h₃⟩ := wf.rule r hr
+    obtain rfl := one_rule hr
+    refine ⟨⟨h₁.1,w010178 e_pos.le quarter ?_ h₁.2.2⟩,?_,fun f' hf' => ?_⟩
+    · change 2*e ≤ 20002/10000*e
+      linarith only [e_pos]
+    · change ((w932840 e single).K .orig).v783589 (fun a => Rule.Valid a ∧ Small a)
+      rw [w559550]
+      exact valid_map main_ok main_width
+    · obtain ⟨f,hf,rfl⟩ := List.mem_map.1 hf'
+      exact ⟨(h₃ f hf).1,mul_nonneg (by linarith only [quarter]) (h₃ f hf).2⟩
+
 theorem size (hs : scale ≤ k) (ha : s.A ≤ k) (he : s.ε ≤ 1)
     (hn : s.N ≤ 1) (inv : 1 ≤ k * s.N) : Bounded adjusted s k :=
-  ⟨w995255 table_ok e_pos.le quarter start_ok,coeff_le,hs,ha,he,hn,inv⟩
+  ⟨adjusted_ok,coeff_le,hs,ha,he,hn,inv⟩
 
 
 def graph : Charts.Test adjusted Rule.capacity where

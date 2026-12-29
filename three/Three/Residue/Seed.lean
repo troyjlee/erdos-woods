@@ -49,7 +49,7 @@ private theorem w985891 (h : Tally d T c I u uo R ς δ B) (hc : ∀ i < 2, c'.i
 private def w038715 (d : v622112 A) (T : Towers 𝒮) (k : ℕ) : Prop :=
   ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
     Tally d T c I u uo (s.lam * (20 * pulse s) + 4 * k) (2 * k * s.w109547 3) (2 * k / rim s) (cap s k) ∧
-    c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * amplitude s / 120) ^ 2
+    c.name 2 ∉ I ∧ w225675 u ^ 2 + k * (depth s ^ 2 / 2) ≤ (s.lam * amplitude s / 14) ^ 2
 end w075883
 
 set_option maxHeartbeats 2000000 in
@@ -58,7 +58,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) :
     ∃ (c : v887503 2 (w439130.E.w999802.size 2 s)) (I : Finset v642603) (u : A.M.F) (uo : ∀ p, (𝒮 p).W.M.F),
     At d T c I u uo (2 * s.lam * v594492 s ^ 2) (credit s) (slender s) (depth s) (depth s) ∧ c.name 2 ∉ I ∧
-    w953472 (slender s) fun p => ∀ i, dist ((c.box i).g p.1 • uo p) (uo p) ≤ 6 * depth s := by
+    w953472 (slender s) fun p => ∀ i, dist ((c.box i).g p.1 • uo p) (uo p) ≤ 7/2 * depth s := by
   have w694053 : w204106 := w206512
   have w911673 : 10^6 * amplitude s^2 ≤ slender s^2 * s.lam :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hadm.amplitude_pos.le hadm.amplitude_le 2)
@@ -77,7 +77,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have hn1 : (1 : ℝ) ≤ 2 := by norm_num
   have hnt : 2 ≤ amplitude s := by linarith only [hadm.amplitude_big]
   have hti : s.w109547 3 = s.lam⁻¹ ^ 3 := rfl
-  have w240723 : depth s = slender s * s.lam / 52 := rfl
+  have w240723 : depth s = slender s * s.lam / 6 := rfl
   have hnum := fun k hk => iteration_bounds (by linarith only [hadm.amplitude_big]) hε0 w316566 w911673 hn1 hnt (Nat.cast_nonneg k) hk
   have w423175 : ∀ i, 2 ≤ w439130.E.w999802.size 2 s i := fun i => by show 2 ≤ s.v929462 2 10 ^ _ + 2; omega
   have : ∀ i, NeZero (w439130.E.w999802.size 2 s i) := fun i => ⟨by have := w423175 i; omega⟩
@@ -121,7 +121,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
           Real.log_le_log (Nat.cast_pos.2 Fintype.card_pos) hQ
       _ = 2 * Real.log (w439130.E.w999802.size 2 s 0) := Real.log_pow _ _
       _ ≤ 225 * pulse s := w463900
-  have hH' : H Z ≤ amplitude s ^ 2 / 16900 := by
+  have hH' : H Z ≤ amplitude s ^ 2 / 225 := by
     rw [hadm.amplitude_sq]
     linarith only [hH,hadm.pulse_big]
   obtain ⟨w, hw, near⟩ := hadm.seed_frequency hd hT hadm.pulse_le hadm.pulse_scale Z w512847 hH
@@ -133,7 +133,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     show ((lo (v066965 s) s.w900349).toNNReal : ℝ) ≤ s.lam
     rw [Real.coe_toNNReal', lo, w160814]
     exact max_le (by nlinarith) (by linarith)
-  have hF : w225675 (w851296 A.tow058570 Z) ≤ amplitude s / 130 :=
+  have hF : w225675 (w851296 A.tow058570 Z) ≤ amplitude s / 15 :=
     (abs_le_of_sq_le_sq' (by rw [w761826 w512847]; nlinarith) (by positivity)).2
   have start : w038715 d T 0 := by
     obtain ⟨-, -, -, -, hinv⟩ := hnum 0 (by simp; positivity)
@@ -154,12 +154,12 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
         have h2 : s.lam * s.w109547 1 = 1 := by
           rw [Sc.w109547, pow_one, mul_inv_cancel₀ (by linarith)]
         nlinarith [ℓ.2, dist_nonneg (x := A.w420401 p.1 w) (y := A.w420401 p.1 (w851296 A.tow058570 Z))]
-    · have hw' : w225675 w ≤ amplitude s / 130 + s.w109547 1 := by
+    · have hw' : w225675 w ≤ amplitude s / 15 + s.w109547 1 := by
         have : w225675 w ≤ w225675 (w851296 A.tow058570 Z) + dist w (w851296 A.tow058570 Z) :=
           (dist_triangle w (w851296 A.tow058570 Z) 0).trans_eq (add_comm _ _)
         linarith
       have h1 : s.w109547 1 ≤ amplitude s / 2000 := by simpa [Sc.w109547] using hinv
-      have h3 : w225675 (ℓ • w) ≤ s.lam * amplitude s / 120 := by
+      have h3 : w225675 (ℓ • w) ≤ s.lam * amplitude s / 14 := by
         rw [w889675]
         nlinarith [ℓ.2, w603083 w]
       have h4 := pow_le_pow_left₀ (w603083 _) h3 2
@@ -167,11 +167,11 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
       linarith
   have bound : ∀ k, w038715 d T k → 5 * slender s ^ 2 * k ≤ 2 * amplitude s ^ 2 := by
     rintro k ⟨c, I, u, uo, -, -, hN⟩
-    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * 27040 ≤ (s.lam * amplitude s / 120) ^ 2 * 27040 :=
+    have h1 : (k : ℝ) * (depth s ^ 2 / 2) * 360 ≤ (s.lam * amplitude s / 14) ^ 2 * 360 :=
       mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg (w225675 u)]) (by positivity)
-    have h2 : (k : ℝ) * (depth s ^ 2 / 2) * 27040 = 5 * slender s ^ 2 * k * s.lam ^ 2 := by
+    have h2 : (k : ℝ) * (depth s ^ 2 / 2) * 360 = 5 * slender s ^ 2 * k * s.lam ^ 2 := by
       rw [w240723]; ring
-    have h3 : (s.lam * amplitude s / 120) ^ 2 * 27040 ≤ 2 * amplitude s ^ 2 * s.lam ^ 2 := by
+    have h3 : (s.lam * amplitude s / 14) ^ 2 * 360 ≤ 2 * amplitude s ^ 2 * s.lam ^ 2 := by
       linarith only [mul_nonneg (sq_nonneg (amplitude s)) (sq_nonneg s.lam)]
     rw [h2] at h1
     exact le_of_mul_le_mul_right (h1.trans h3) (pow_pos (by linarith) 2)
@@ -187,8 +187,8 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   rw [← w240723] at hΨ
   rw [← hti] at w772462 w423365
   have w532320 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  have w254702 : w225675 u ≤ 1 / 100 * s.lam * amplitude s := by
-    have h2 : w225675 u ^ 2 ≤ (s.lam * amplitude s / 120) ^ 2 := by nlinarith [mul_nonneg w532320 (sq_nonneg (depth s))]
+  have w254702 : w225675 u ≤ 1 / 14 * s.lam * amplitude s := by
+    have h2 : w225675 u ^ 2 ≤ (s.lam * amplitude s / 14) ^ 2 := by nlinarith [mul_nonneg w532320 (sq_nonneg (depth s))]
     have h3 := mul_pos (by linarith : 0 < s.lam) w846707
     have := (abs_le_of_sq_le_sq' h2 (by linarith)).2
     linarith
@@ -227,7 +227,7 @@ theorem Window.seed [v080436] [TowerRow] {s : Sc} (hadm : Window s)
       (w953472.w104199 hper).mono w772462 fun p hp i => ?_⟩
     rw [smul_comm ((c.box i).g _) M, w903466.v039638]
     have sq := (Real.sqrt_le_sqrt (w740289 i)).trans_eq (Real.sqrt_sq w551961)
-    have move := (hp i).trans (show 3 * √(Ψ i) + 2 * depth s + 5 ≤ 5 * depth s + 5 by linarith)
+    have move := (hp i).trans (show 3 * √(Ψ i) + depth s / 100 + 5 ≤ 301/100 * depth s + 5 by linarith)
     exact (mul_le_mul hM move dist_nonneg (by norm_num)).trans (by linarith only [hτ])
 
 end ErdosWoods.Three.Residue

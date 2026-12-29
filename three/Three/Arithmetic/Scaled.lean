@@ -6,7 +6,7 @@ import Three.Residue.Sizes
 For t^100 = a J, the quantity 2 log J + 4 grows by
 200 log(t/T) as t moves away from T. A single exponential majorant
 pays for both the 72nd power in the setup and the smaller terminal cost.
-The endpoint estimate uses 2(100 · 2181 − 1700) log 2 + 4 < 300000.
+The endpoint estimate uses 2(100 · 2168 − 1860) log 2 + 4 < 298000.
 -/
 
 set_option autoImplicit false
@@ -20,18 +20,18 @@ variable {T J t : ℝ}
 /-- Transport a numerical inequality at T to all larger scales. -/
 private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
     (hT : 0 < T) (ht : T ≤ t) (hz : 0 ≤ Z)
-    (hZ : Z ≤ 300000 + 200 * (log t - log T))
-    (budget : c * 300000^k ≤ T) : c * Z^k ≤ t := by
+    (hZ : Z ≤ 298000 + 200 * (log t - log T))
+    (budget : c * 298000^k ≤ T) : c * Z^k ≤ t := by
   let u := (log t - log T) / 72
   have hu : 0 ≤ u := div_nonneg (sub_nonneg.mpr (log_le_log hT ht)) (by norm_num)
   have h1 : 1 ≤ exp u := one_le_exp hu
-  have h2 : Z ≤ 300000 * exp u := by
+  have h2 : Z ≤ 298000 * exp u := by
     have a := add_one_le_exp u
     have b : 72*u = log t - log T := by unfold u; ring
     linarith only [a,b,hZ,hu]
   calc
-    _ ≤ c * (300000 * exp u)^k := by gcongr
-    _ = c * 300000^k * (exp u)^k := by rw [mul_pow,mul_assoc]
+    _ ≤ c * (298000 * exp u)^k := by gcongr
+    _ = c * 298000^k * (exp u)^k := by rw [mul_pow,mul_assoc]
     _ ≤ T * (exp u)^72 := mul_le_mul budget (pow_le_pow_right₀ h1 hk)
       (by positivity) hT.le
     _ = t := by
@@ -39,9 +39,9 @@ private theorem moveCost {k : ℕ} (hk : k ≤ 72) {c Z : ℝ} (hc : 0 ≤ c)
             push_cast; unfold u; ring,exp_sub,exp_log (hT.trans_le ht),exp_log hT]
       field_simp
 
-private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
-    (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2181)
-    (pay : a * (4 * 10^30 * 300000^5) ≤ T)
+private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1860 ≤ a)
+    (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2168)
+    (pay : a * (4 * 10^23 * 298000^5) ≤ T)
     (large : T^100 ≤ a * J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
   have hT : 0 < T := lt_of_lt_of_le (by positivity) lo
@@ -68,7 +68,7 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
     exact mul_le_mul_of_nonneg_right scaleLe (by positivity)
   have j1 : 1 ≤ J := (one_le_pow₀ h1).trans htJ
   have hz : 1 ≤ 2 * log J + 4 := by linarith only [log_nonneg j1]
-  have hZ : 2 * log J + 4 ≤ 300000 + 200 * (log t - log T) := by
+  have hZ : 2 * log J + 4 ≤ 298000 + 200 * (log t - log T) := by
     have top := log_le_log hT hi
     have q := congrArg log eq
     rw [log_pow,log_mul a0.ne' jpos.ne'] at q
@@ -78,12 +78,12 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
     linarith only [q,top,off,log_two_lt_d9]
   have setup : 2 * 10^144 * (2 * log J + 4)^72 ≤ t := by
     apply moveCost (by decide) (by norm_num) hT h (zero_le_one.trans hz) hZ
-    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 300000^72 ≤ (2:ℕ)^2050 by decide +kernel)) lo
-  have c : a * (4 * 10^30 * (2 * log J + 4)^5) ≤ t := by
+    exact le_trans (by exact_mod_cast (show 2 * 10^144 * 298000^72 ≤ (2:ℕ)^2050 by decide +kernel)) lo
+  have c : a * (4 * 10^23 * (2 * log J + 4)^5) ≤ t := by
     rw [← mul_assoc]
     apply moveCost (by decide) (by positivity) hT h (zero_le_one.trans hz) hZ
     rwa [mul_assoc]
-  have fee : t^99 * (4 * 10^30 * (2 * log J + 4)^5) ≤ J := by
+  have fee : t^99 * (4 * 10^23 * (2 * log J + 4)^5) ≤ J := by
     apply le_of_mul_le_mul_left _ (by positivity : (0:ℝ)<a)
     rw [mul_left_comm,←eq,pow_succ]
     exact mul_le_mul_of_nonneg_left c (by positivity)
@@ -93,16 +93,16 @@ private theorem scaledWith {a : ℝ} (ha : (2:ℝ)^1700 ≤ a)
   exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
 
 /-- Pay the terminal cost at T using its exact ratio to the available height. -/
-theorem scaledHeight (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2181)
-    (large : T^99 * (4 * 10^30 * 300000^5) ≤ J) :
+theorem scaledHeight (lo : (2:ℝ)^2050 ≤ T) (hi : T ≤ (2:ℝ)^2168)
+    (large : T^99 * (4 * 10^23 * 298000^5) ≤ J) :
     ∃ t, Residue.Scaled J t ∧ T ≤ t := by
-  let B : ℝ := 4 * 10^30 * 300000^5
+  let B : ℝ := 4 * 10^23 * 298000^5
   have b : 0 < B := by unfold B; positivity
   refine scaledWith (a:=T/B) ?_ lo hi (div_mul_cancel₀ T b.ne').le ?_
   · apply (le_div_iff₀ b).mpr
     unfold B
     exact le_trans (by exact_mod_cast
-      (show (2:ℕ)^1700 * (4 * 10^30 * 300000^5) ≤ 2^2050 by decide +kernel)) lo
+      (show (2:ℕ)^1860 * (4 * 10^23 * 298000^5) ≤ 2^2050 by decide +kernel)) lo
   rw [div_mul_eq_mul_div, le_div_iff₀ b, pow_succ' T 99, mul_assoc]
   exact mul_le_mul_of_nonneg_left large (le_trans (by positivity) lo)
 

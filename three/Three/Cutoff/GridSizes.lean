@@ -193,8 +193,8 @@ theorem parametersAt (d : v622112 A) (hc : d.w339979 2000) {C : ℕ}
   have hz : 1 ≤ 2 * Real.log J + 4 := by
     have htJ : t ≤ J := (le_self_pow₀ r.one (by omega : C ≠ 0)).trans r.height
     linarith only [Real.log_nonneg (r.one.trans htJ)]
-  have fee : 4 * 10^30 * (2 * Real.log J + 4)^5 ≤ t :=
-    (mul_le_mul (by norm_num : (4:ℝ)*10^30 ≤ 2*10^144)
+  have fee : 4 * 10^23 * (2 * Real.log J + 4)^5 ≤ t :=
+    (mul_le_mul (by norm_num : (4:ℝ)*10^23 ≤ 2*10^144)
       (pow_le_pow_right₀ hz (by decide : 5 ≤ 72)) (by positivity) (by positivity)).trans r.window
   exact (mul_le_mul_of_nonneg_left fee (pow_nonneg r.pos.le 99)).trans
     (by rw [←pow_succ];exact (pow_le_pow_right₀ r.one hC).trans r.height)

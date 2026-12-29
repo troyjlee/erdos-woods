@@ -21,8 +21,8 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure}
 
 private theorem refund_grid (ws : List Label) :
-    (w213154 (.node first) ws Finset.univ (200000/100000*e) : Expr).map (Volume.refund depth e) =
-      w213154 (.node first) ws Finset.univ (200000/100000*e) := by
+    (w213154 (.node first) ws Finset.univ (195979/100000*e) : Expr).map (Volume.refund depth e) =
+      w213154 (.node first) ws Finset.univ (195979/100000*e) := by
   have card : (w779380.v834982 depth Finset.univ).card = 16 := by
     have t : w779380.v834982 depth Finset.univ = Finset.univ := by
       ext; simp [w779380.v834982]
@@ -36,8 +36,8 @@ private theorem refund_grid (ws : List Label) :
   | cons v ws ih =>
     simp only [w213154,w689164.v350108,List.map_cons,List.foldr_cons] at ih ⊢
     have head :
-        (w689164.atom (.t v Finset.univ (200000/100000*e)) : Expr).map (Volume.refund depth e) =
-        w689164.atom (.t v Finset.univ (200000/100000*e)) := by
+        (w689164.atom (.t v Finset.univ (195979/100000*e)) : Expr).map (Volume.refund depth e) =
+        w689164.atom (.t v Finset.univ (195979/100000*e)) := by
       simp [w689164.map,Volume.refund,none]
     exact congrArg₂ w689164.sup head ih
 
@@ -52,7 +52,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   let C' : Cut p L := ⟨C,(Bridge.ordinary hl).mp hc⟩
   refine ⟨(Bridge.ordinary hl).mp hu,?_⟩
   have ha' : A' ∈ piece p L a q t each := by
-    have g := (grid_vanish (P:=A) (sampled p a) (L:=200000/100000*e*L) (by positivity)).mp oa
+    have g := (grid_vanish (P:=A) (sampled p a) (L:=195979/100000*e*L) (by positivity)).mp oa
     apply join_list
     intro v hv
     obtain ⟨j,rfl⟩ := (mem_nodes v).mp hv
@@ -70,7 +70,7 @@ private theorem admit (q : ℕ) (t : ℤ) (hl : 0 < L) {U : RingAt (Closed p)}
   have hab : A'+B' ∈ piece p L a q t each := by rw [hb',add_zero];exact ha'
   rw [main_eq]
   change A'+B'+C' ∈ piece p L a q t
-    (((w213154 (.node first) others Finset.univ (200000/100000*e)).map (Volume.refund depth e)
+    (((w213154 (.node first) others Finset.univ (195979/100000*e)).map (Volume.refund depth e)
       ⊓ atOrigin.map (Volume.refund depth e)) ⊔ .atom (.c coeff credit))
   rw [refund_grid]
   refine ⟨Submodule.add_mem_sup hab hc',?_⟩

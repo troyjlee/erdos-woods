@@ -48,8 +48,8 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w565256 : w340348 := w261461
   have w644980 : w542658 := w515211
   have w104071 : ExactSource := flat_source
-  obtain ⟨y, w716559, w167360, hyL⟩ := h1
-  obtain ⟨y', w229982, w510323, w842990⟩ := h0
+  obtain ⟨y, w716559, quiet1, w167360, hyL⟩ := h1
+  obtain ⟨y', w229982, quiet0, w510323, w842990⟩ := h0
   have w006770 := hadm.numeric
   have w653026 := hadm.rho_one
   have w989468 := hadm.boost_lower
@@ -84,7 +84,7 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     linarith only [hadm.boost_width (show k+1 ≤ 2 from hk)]
   obtain ⟨w570428, w074350, w809400, w888237, w539055, w892391⟩ := hadm.step_room hk
   obtain ⟨n1, w533896, w211120, w002111, w282909, w829801, w861260⟩ :=
-    step_error (e := boost s ^ k * slender s * s.lam) ht w168213
+    step_error k (e := boost s ^ k * slender s * s.lam) ht w168213
       w989468 hε w911673 hadm.slender_le (one_le_pow₀ w650868) (hadm.boost_room hk) rfl
   rw [← show s.w109547 1 = s.lam⁻¹ ^ 1 from rfl] at w533896 w211120
   set θ := w938979 (shadow s) s.w900349 with w606571
@@ -113,7 +113,8 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     fun ω => (w439130.E.w999802.w144679 B.Y ω).trans (by exact_mod_cast w448083 (by omega))
   obtain ⟨u, b, hu, w549478, w774095⟩ := hadm.paired hA (𝒮 := 𝒮) (k := 2 * 2 + 50 - k) (j := j)
     (one_le_pow₀ hadm.price_one) box_width (scale_bound (by omega)) B (θ := θ) (y := y) (y₄ := y₄)
-    (y' := y') (by omega) (by omega) hjn hθ w251492 w639214 w570428 w074350 n1 (fun p => ⟨w716559 p, w229982 p⟩) w962612 w702955 w140355
+    (y' := y') (by omega) (by omega) hjn hθ w251492 w639214 w570428 w074350 n1 (fun p => ⟨w716559 p, w229982 p⟩)
+    (fun p => ⟨quiet1 p,quiet0 p⟩) w962612 w702955 w140355
   have hJ1 : (1 : ℝ) ≤ s.J := w239942.trans ((le_self_pow₀ w239942 (by norm_num)).trans w308795)
   have hj1 : j + 1 ≤ 2 := hjn
   have hK' : 2 * 2 + 49 - k + 1 = 2 * 2 + 50 - k := by omega
@@ -150,14 +151,14 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     ⟨w713293.1, w713293, w849039.w979112 (w549478 p) _, hsize p⟩
   have w688135 := fun p (hp : ∀ E : w131897 → ZMod ((p.1 : ℕ) ^ 2), w369767 E →
       v780494 (fun ω => E ω ≠ w398963 _ (w136914 B.w864864) ω) ≤ s.J⁻¹ ^ 4 / 2 →
-      dist (b p) ((y₄ p).up 2 E) ≤ 12 * (boost s ^ k * slender s * s.lam)) =>
+      dist (b p) ((y₄ p).up 2 E) ≤ 6) =>
     w499320 (rho s) (w006770 p).1 hj1 (w712332 p) (w962612 p).1 (hpn p) hp
   choose Y w556062 using fun p => w565256 (W := (𝒮 p).W) s.w900349 (w109255 p)
   have w892596 : w953472 (2 * (9 * boost s ^ k * slender s) + s.w109547 1) fun p =>
       dist (A.w420401 p.1 (rho s • u)) ((𝒮 p).v133105 (rho s • b p)) ≤
-        rho s * (7 * (boost s ^ k * slender s * s.lam)) ∧
+        rho s * (7 * (signal k * (boost s ^ k * slender s * s.lam))) ∧
       w949109 B.w864864 id (rho s • b p) (j + 1) (2 * (s.v115716 2 10 (2 * 2 + 49 - k) : ℝ)) s.J
-        (2 * rho s * (12 * (boost s ^ k * slender s * s.lam))) :=
+        (2 * rho s * (6)) :=
     w774095.mono le_rfl fun p hp => ⟨by
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
       exact mul_le_mul_of_nonneg_left hp.1 (rho s).2, (w688135 p hp.2.2).1⟩
@@ -166,7 +167,8 @@ theorem Window.successor [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     (price s ^ k * price s) (one_le_mul_of_one_le_of_one_le (one_le_pow₀ hadm.price_one) hadm.price_one)
     (by rw [←pow_succ]; exact scale_bound hk) exit_width (by omega) (by omega)
     hj1 (w448083 (by omega)) (hu.smul hA _) w809400 w888237 w109255 w556062 w892596
-  refine ⟨Y, fun p => (w556062 p).1, ?_, fun V hV w245832 => ?_⟩
+  refine ⟨Y, fun p => (w556062 p).1,
+    fun p => quiet_source w200545 (w006770 p).1 (w109255 p) (w556062 p), ?_, fun V hV w245832 => ?_⟩
   swap
   · rw [show 2 * 2 + 50 - (k + 1) = 2 * 2 + 49 - k by omega] at w245832
     obtain ⟨w, hw, w188908⟩ := w695579 V hV w245832

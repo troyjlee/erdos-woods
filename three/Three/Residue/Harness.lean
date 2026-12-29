@@ -168,14 +168,16 @@ theorem Window.close_half (hs : Window s) (fin : A.w152852 u)
     (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) :
     ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s/2 := by
   intro p hp
-  exact hs.score_bound <| balance_hit (fun p : w353565 10 s.J => p.1)
+  have q := balance_hit (fun p : w353565 10 s.J => p.1)
     (fun p => (𝒮 p).v133105 (uo p)) Z hs.rate_pos.le hs.sites_pos fin bill ha p hp
+  linarith only [hs.score_bound q,hs.depth_large]
 
 theorem Window.close_site (hs : Window s) (fin : A.w152852 u)
     (bill : ledger d 𝒮 u uo Z ≤ a * countSites s) (ha : a ≤ 8) :
-    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s := by
+    ∀ p ∈ Z, dist (A.w420401 p.1 u) ((𝒮 p).v133105 (uo p)) ≤ depth s/200 := by
   intro p hp
-  linarith only [hs.close_half fin bill ha p hp,hs.depth_large]
+  exact hs.score_bound <| balance_hit (fun p : w353565 10 s.J => p.1)
+    (fun p => (𝒮 p).v133105 (uo p)) Z hs.rate_pos.le hs.sites_pos fin bill ha p hp
 
 theorem Tally.result (st : Tally d T c I u uo R ς δ a) (hs : Window s) (ha : a ≤ 7)
     (hd : d.w339979 2000) (hδ : δ ≤ depth s/2) :

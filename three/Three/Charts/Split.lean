@@ -9,11 +9,13 @@ into balanced binary trees with a single shared outer boundary `O_bal`:
 - Leaf count of `a.f.P` drops from `82 * m` to `33 * m + 49`.
 - Using per-node square-root upper slope `Ψ v (x.eval val) ≤ √(w756867 x) * ε_up` and
   telescoping cancellation of `±Ψ none ((P ⊓ O_shift).eval val)` between `io P O_shift` and
-  `-Ψ none target`, the `ε_up` tree-cost multiplier drops from `164 * m` to `84 * m + 1000`
+  `-Ψ none target`, the `ε_up` tree-cost multiplier drops from `164 * m` to `66 * m + 1000`
   and the `ε_add` multiplier drops to `33 * m + 600`. The repeated base leaves cost less
-  at zero translation, so the `ε_low` multiplier drops further to `10 * m + 600`.
+  at zero translation. The 32 box leaves together cost at most `8 * ε_low`,
+  giving a total lower multiplier of `9 * m + 600`.
 - Bounding `|c - γ| ≤ diff_max` separately from `g_max` weights the target reduction error
-  `(33 * m + 377) * δ_red` by `diff_max` and the body/flag error `(33 * m + 459) * δ_red` by `g_max`.
+  `(33 * m + 377) * 4821 * δ_red` by `diff_max`. The body contribution needs only a one-sided estimate
+  on its meet with the source, so its repeated leaves cost `δ_red / 500` each.
 -/
 
 set_option autoImplicit false
@@ -1109,6 +1111,130 @@ theorem supDedup_count_cost {T : w673368} (hc : Fintype.card (G.w036615 T.dep) =
   rw [hrad_eq]
   nlinarith [mul_le_mul_of_nonneg_right hc1 hm_nn, mul_le_mul_of_nonneg_right hc2 hsm_nn]
 
+/-- On the two kinds of box leaves all the mass falls on a single coordinate. -/
+def BoxRow {ι : Type} [DecidableEq ι] {dep : ι → ℕ} (s t : G.w036615 dep → ℝ≥0) : Prop :=
+  ∃ β, t = Pi.single β 1 ∧ (s = Pi.single β 1 ∨ s = 0)
+
+open Classical in
+def rowCost {ι : Type} [DecidableEq ι] {dep : ι → ℕ} (s t : G.w036615 dep → ℝ≥0) : ℝ :=
+  if BoxRow s t then 565/1000 else 1
+
+theorem rowCost_le {ι : Type} [DecidableEq ι] {dep : ι → ℕ} (s t : G.w036615 dep → ℝ≥0) :
+    rowCost s t ≤ 1 := by unfold rowCost; split <;> norm_num
+
+def Thin {T : w673368} (x : w689164 (Atom T)) : Prop :=
+  leafMass (fun b => rowCost b.s b.t) x ≤ 58/100 * (w756867 x : ℝ)
+
+/-- Every internal subtree has at most the allowed mean cost. -/
+def LeanNodes {T : w673368} : w689164 (Atom T) → Prop
+  | .atom _ => True
+  | .sup x y | .inf x y => Thin (x ⊓ y) ∧ LeanNodes x ∧ LeanNodes y
+
+lemma Thin.sup {T : w673368} {x y : w689164 (Atom T)} (hx : Thin x) (hy : Thin y) :
+    Thin (x ⊔ y) := by
+  unfold Thin at *
+  rw [leafMass_sup, show w756867 (x ⊔ y) = w756867 x + w756867 y from rfl, Nat.cast_add]
+  linarith only [hx,hy]
+
+lemma Thin.inf {T : w673368} {x y : w689164 (Atom T)} (hx : Thin x) (hy : Thin y) :
+    Thin (x ⊓ y) := hx.sup hy
+
+lemma LeanNodes.of_box {T : w673368} (x : w689164 (Atom T))
+    (h : x.v783589 (fun b => BoxRow b.s b.t)) : Thin x ∧ LeanNodes x := by
+  induction x with
+  | atom b =>
+    refine ⟨?_, trivial⟩
+    unfold Thin
+    change BoxRow b.s b.t at h
+    rw [leafMass_atom, rowCost, ite_eq_left h]
+    norm_num [w756867]
+  | sup x y a b | inf x y a b =>
+    have hx := a h.1
+    have hy := b h.2
+    exact ⟨hx.1.sup hy.1, hx.1.inf hy.1, hx.2, hy.2⟩
+
+lemma LeanNodes.merge {T : w673368} {x y : w689164 (Atom T)}
+    (hx : Thin x ∧ LeanNodes x) (hy : Thin y ∧ LeanNodes y) :
+    Thin (x ⊔ y) ∧ LeanNodes (x ⊔ y) :=
+  ⟨hx.1.sup hy.1, hx.1.inf hy.1, hx.2, hy.2⟩
+
+lemma LeanNodes.fold {T : w673368} (d : w689164 (Atom T)) :
+    ∀ {l : List (w689164 (Atom T))}, l ≠ [] → (∀ x ∈ l, Thin x ∧ LeanNodes x) →
+      Thin (foldSup d l) ∧ LeanNodes (foldSup d l)
+  | [], h, _ => absurd rfl h
+  | [x], _, ok => ok x List.mem_cons_self
+  | x :: y :: rest, _, ok =>
+    merge (ok x List.mem_cons_self) (fold d (l := y :: rest) (by simp)
+      (fun z h => ok z (List.mem_cons_of_mem _ h)))
+
+lemma LeanNodes.balance {T : w673368} (fuel : ℕ) (d : w689164 (Atom T))
+    {l : List (w689164 (Atom T))} (hl : l ≠ []) (ok : ∀ x ∈ l, Thin x ∧ LeanNodes x) :
+    Thin (balSupAux fuel d l) ∧ LeanNodes (balSupAux fuel d l) := by
+  induction fuel generalizing l with
+  | zero =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · exact ok x List.mem_cons_self
+    · exact fold d hl ok
+  | succ fuel ih =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · exact ok x List.mem_cons_self
+    · set l' := x :: y :: rest
+      set m := l'.length / 2
+      have hlen : 2 ≤ l'.length := by simp [l']
+      have hm1 : 1 ≤ m := by omega
+      have hmlt : m < l'.length := by omega
+      have ht_ne : l'.take m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_take] at this; omega
+      have hd_ne : l'.drop m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_drop] at this; omega
+      exact merge (ih ht_ne (fun _ h => ok _ (List.mem_of_mem_take h)))
+        (ih hd_ne (fun _ h => ok _ (List.mem_of_mem_drop h)))
+
+def innerTree (T : w673368) (s : Scale) (x : Expr T) : w689164 (Atom T) :=
+  balSup (.atom ⟨0, 0, 0, s.base.A⟩)
+    ((supLeaves x).map fun a => M_bal T.dep s.base ⊓ .atom (atomInner T s false a))
+
+theorem innerTree_lean {T : w673368} (hc : Fintype.card (G.w036615 T.dep) = 16)
+    (s : Scale) (x : Expr T) : LeanNodes (innerTree T s x) := by
+  have hM : (M_bal T.dep s.base : w689164 (Atom T)).v783589 (fun b => BoxRow b.s b.t) := by
+    have hl := Finset.length_toList (Finset.univ : Finset (G.w036615 T.dep))
+    rw [Finset.card_univ, hc] at hl
+    unfold M_bal
+    split
+    · next e => simp [e] at hl
+    refine balInfAux_v783589 _ _ (by simp) fun e he => ?_
+    have pair : ∀ γ : G.w036615 T.dep,
+        (G.w816080.w142726 T.dep s.base γ : w689164 (Atom T)).v783589
+          (fun b => BoxRow b.s b.t) := fun γ =>
+      ⟨⟨γ, rfl, Or.inl rfl⟩, ⟨γ, rfl, Or.inr rfl⟩⟩
+    rw [List.mem_append, List.mem_singleton] at he
+    rcases he with hm | rfl
+    · obtain ⟨γ, -, rfl⟩ := List.mem_map.mp hm; exact pair γ
+    · exact pair _
+  unfold innerTree balSup
+  suffices hh : Thin (innerTree T s x) ∧ LeanNodes (innerTree T s x) from hh.2
+  unfold innerTree balSup
+  refine LeanNodes.balance _ _ (by simp [supLeaves_ne_nil]) fun e he => ?_
+  obtain ⟨a, -, rfl⟩ := List.mem_map.mp he
+  let i := atomInner T s false a
+  have hthin : Thin ((M_bal T.dep s.base : w689164 (Atom T)) ⊓ .atom i) := by
+    unfold Thin
+    rw [leafMass_inf, leafMass_atom, leafMass_M_bal s.base _ hc]
+    have hpair : ∀ β : G.w036615 T.dep, rowCost (Pi.single β 1) (Pi.single β 1) +
+        rowCost 0 (Pi.single β 1) = 1130/1000 := by
+      intro β
+      rw [rowCost, rowCost, ite_eq_left (show BoxRow _ _ from ⟨β,rfl,Or.inl rfl⟩),
+        ite_eq_left (show BoxRow _ _ from ⟨β,rfl,Or.inr rfl⟩)]
+      norm_num
+    have hw : w756867 ((M_bal T.dep s.base : w689164 (Atom T)) ⊓ .atom i) = 32 + 1 :=
+      congrArg (· + 1) (M_bal_count_cost hc s).1
+    simp only [G.w816080.w907786, hpair, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul, hw]
+    push_cast
+    linarith only [rowCost_le i.s i.t]
+  exact ⟨hthin,hthin,(LeanNodes.of_box _ hM).2,trivial⟩
+
 end DeduplicatedCharts
 
 structure SplitLatticeData (T : w673368) (s : w816080) (k : ℕ)
@@ -1135,12 +1261,14 @@ structure SplitLatticeData (T : w673368) (s : w816080) (k : ℕ)
         io (x.eval val) (x'.eval val)
   top : ∀ v (x : w689164 (Atom T)), x.v783589 (TightAllowed T k) → w756867 x ≤ w_single →
     Ψ v (x.eval val) ≤ Real.sqrt (w756867 x) * ε_up
+  top_thin : ∀ v (x : w689164 (Atom T)), x.v783589 (TightAllowed T k) → w756867 x ≤ w_single →
+    Thin x → Ψ v (x.eval val) ≤ Real.sqrt (w756867 x) * (78 / 100 * ε_up)
   w853319 : ∀ v (x x' : w689164 (Atom T)),
     Ψ v (x.eval val) + Ψ v (x'.eval val) + io (x.eval val) (x'.eval val) ≤
       Ψ v (x.eval val ⊔ x'.eval val) + Ψ v (x.eval val ⊓ x'.eval val) + ε_add
   w983705 : ∀ v a, TightAllowed T k a → w541061.w588642.v561655 T v a →
     -ε_low ≤ Ψ v (val a)
-  base_lower : -(9 * ε_low) ≤ ∑ β : G.w036615 T.dep,
+  base_lower : -(8 * ε_low) ≤ ∑ β : G.w036615 T.dep,
     (Ψ none (val (G.w816080.w907786 T.dep β s.A)) + Ψ none (val ⟨0, 0, Pi.single β 1, 0⟩))
   con : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
     w899098 r f
@@ -1171,7 +1299,10 @@ def FitsMod (𝒲 : List (w689164 (Atom T))) {p : ℕ} [Fact p.Prime] [NeZero p]
     (st : T.V → T.ι → ZMod (p ^ T.n)) (δ_red : ℝ) : Prop :=
   ∀ x ∈ 𝒲, |w919496.val (x.eval L.val) -
     w919496.val ((x.map (G.v995607.map fun v : w541061.w300491 T => st v.1)).eval
-      (G.w616971 ζ E σ))| ≤ (w756867 x : ℝ) * δ_red
+      (G.w616971 ζ E σ))| ≤ (w756867 x : ℝ) * (4821 * δ_red) ∧
+    -((w756867 x : ℝ) * (δ_red / 500)) ≤ w919496.val (x.eval L.val) -
+    w919496.val ((x.map (G.v995607.map fun v : w541061.w300491 T => st v.1)).eval
+      (G.w616971 ζ E σ))
 
 /-- A leaf's excess above its uniform lower bound can be retained through every meet and join. -/
 def credit (v : Option T.V) (b : Atom T) := max 0 (L.Ψ v (L.val b) + ε_low)
@@ -1183,7 +1314,7 @@ lemma refund_nonneg (v : Option T.V) (x : w689164 (Atom T)) : 0 ≤ leafMass (L.
     exact le_max_left _ _
 
 lemma base_refund (hc : Fintype.card (G.w036615 T.dep) = 16) :
-    23 * ε_low ≤ leafMass (L.credit none) (M_bal T.dep s) := by
+    24 * ε_low ≤ leafMass (L.credit none) (M_bal T.dep s) := by
   rw [leafMass_M_bal s _ hc]
   have hbase := L.base_lower
   have h := Finset.sum_le_sum (s := Finset.univ) (fun (β : G.w036615 T.dep) _ =>
@@ -1197,7 +1328,7 @@ lemma base_refund (hc : Fintype.card (G.w036615 T.dep) = 16) :
 theorem discount {w : Scale}
     (D : SplitLatticeData T w.base k dp w_single ε_up ε_low ε_add ε_fac ε_liou)
     (hc : Fintype.card (G.w036615 T.dep) = 16) (x : Expr T) :
-    23 * (w756867 x : ℝ) * ε_low ≤ leafMass (D.credit none) (expandSupDedup T w false x) := by
+    24 * (w756867 x : ℝ) * ε_low ≤ leafMass (D.credit none) (expandSupDedup T w false x) := by
   unfold expandSupDedup
   rw [leafMass_sup]
   refine le_add_of_le_of_nonneg ?_ (D.refund_nonneg _ _)
@@ -1253,6 +1384,69 @@ theorem slope_refund (v : Option T.V) (x : w689164 (Atom T))
     push_cast
     linarith
 
+theorem slope_light (v : Option T.V) (x : w689164 (Atom T))
+    (hx : x.v783589 (TightRegular T k v)) (hw : w756867 x ≤ w_single) (lit : LeanNodes x) :
+    -((w756867 x : ℝ) * ε_low + treeCost x * (78/100 * ε_up) + ((w756867 x : ℝ) - 1) * ε_add) +
+      leafMass (L.credit v) x ≤ L.Ψ v (x.eval L.val) := by
+  induction x with
+  | atom a =>
+    have h0 := L.w983705 v a hx.toTightAllowed hx.1.2
+    rw [leafMass_atom, credit, max_eq_right (by linarith)]
+    simp only [w756867, treeCost, w689164.eval, Nat.cast_one]
+    linarith
+  | sup x y ihx ihy =>
+    obtain ⟨hx, hy⟩ := hx
+    have hw' : w756867 (x ⊓ y) ≤ w_single := hw
+    have htop := L.top_thin v (x ⊓ y)
+      ⟨hx.mono fun _ h => h.toTightAllowed, hy.mono fun _ h => h.toTightAllowed⟩ hw' lit.1
+    have hsub := L.w853319 v x y
+    have hnn := L.w599941 x y
+    have hx' := ihx hx (by change w756867 x + w756867 y ≤ _ at hw; omega) lit.2.1
+    have hy' := ihy hy (by change w756867 x + w756867 y ≤ _ at hw; omega) lit.2.2
+    change w756867 x + w756867 y ≤ _ at hw'
+    have hrad : ((w756867 (x ⊓ y) : ℕ) : ℝ) = (w756867 x : ℝ) + w756867 y := Nat.cast_add _ _
+    rw [hrad] at htop
+    simp only [w756867, treeCost, w689164.eval, w689164.w148012] at *
+    simp only [leafMass, supLeaves, List.map_append, List.sum_append] at hx' hy' ⊢
+    push_cast
+    linarith
+  | inf x y ihx ihy =>
+    obtain ⟨hx, hy⟩ := hx
+    have hw' : w756867 (x ⊔ y) ≤ w_single := hw
+    have htop := L.top_thin v (x ⊔ y)
+      ⟨hx.mono fun _ h => h.toTightAllowed, hy.mono fun _ h => h.toTightAllowed⟩ hw' lit.1
+    have hsub := L.w853319 v x y
+    have hnn := L.w599941 x y
+    have hx' := ihx hx (by change w756867 x + w756867 y ≤ _ at hw; omega) lit.2.1
+    have hy' := ihy hy (by change w756867 x + w756867 y ≤ _ at hw; omega) lit.2.2
+    have hrad : ((w756867 (x ⊔ y) : ℕ) : ℝ) = (w756867 x : ℝ) + w756867 y := Nat.cast_add _ _
+    rw [hrad] at htop
+    simp only [w756867, treeCost, w689164.eval, w689164.w325544] at *
+    simp only [leafMass, supLeaves, List.map_append, List.sum_append] at hx' hy' ⊢
+    push_cast
+    linarith
+
+theorem mixed_slope (x y : w689164 (Atom T))
+    (ok : (x ⊔ y).v783589 (TightRegular T k none))
+    (hw : w756867 (x ⊔ y) ≤ w_single) (lit : LeanNodes x) :
+    -((w756867 (x ⊔ y) : ℝ) * ε_low + (treeCost (x ⊔ y) - 22/100 * treeCost x) * ε_up +
+      ((w756867 (x ⊔ y) : ℝ) - 1) * ε_add) +
+      leafMass (L.credit none) (x ⊔ y) ≤ L.Ψ none ((x ⊔ y).eval L.val) := by
+  obtain ⟨hx, hy⟩ := ok
+  have htop := L.top none (x ⊓ y)
+    ⟨hx.mono fun _ h => h.toTightAllowed, hy.mono fun _ h => h.toTightAllowed⟩ hw
+  have hsub := L.w853319 none x y
+  have hnn := L.w599941 x y
+  change w756867 x + w756867 y ≤ _ at hw
+  have hx' := L.slope_light none x hx (by omega) lit
+  have hy' := L.slope_refund none y hy (by omega)
+  rw [leafMass_sup,show w756867 (x ⊔ y) = w756867 x + w756867 y from rfl, Nat.cast_add]
+  rw [show w756867 (x ⊓ y) = w756867 x + w756867 y from rfl, Nat.cast_add] at htop
+  change L.Ψ none (x.eval L.val ⊓ y.eval L.val) ≤ _ at htop
+  rw [show (x ⊔ y).eval L.val = x.eval L.val ⊔ y.eval L.val from rfl,
+    show treeCost (x ⊔ y) = treeCost x + treeCost y + Real.sqrt ((w756867 x : ℝ) + w756867 y) from rfl]
+  linarith only [htop,hsub,hnn,hx',hy']
+
 theorem slope_lower (v : Option T.V) (x : w689164 (Atom T))
     (hx : x.v783589 (TightRegular T k v)) (hw : w756867 x ≤ w_single) :
     -((w756867 x : ℝ) * ε_low + treeCost x * ε_up + ((w756867 x : ℝ) - 1) * ε_add) ≤
@@ -1287,6 +1481,7 @@ theorem io_upper (hadd : 0 ≤ ε_add) (v : Option T.V) (x x' : w689164 (Atom T)
   linarith
 
 theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
+    (U V : w689164 (Atom T)) (e : P = U ⊔ V) (lit : LeanNodes U)
     (hP : P.v783589 (TightRegular T k none))
     (hO : O.v783589 (TightRegular T k none))
     (hC : C.v783589 (TightRegular T k none))
@@ -1295,7 +1490,7 @@ theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
       leafMass (L.credit none) P ≤
       (Real.sqrt ((w756867 P : ℝ) + w756867 O) +
        Real.sqrt ((w756867 P : ℝ) + w756867 O + w756867 C) +
-       treeCost P + treeCost O + treeCost C) * ε_up +
+       (treeCost P - 22 / 100 * treeCost U) + treeCost O + treeCost C) * ε_up +
       ((w756867 P : ℝ) + w756867 O + w756867 C) * (ε_low + ε_add) := by
   have hsub1 := L.w853319 none P O
   have hsub2 := L.w853319 none (P ⊓ O) C
@@ -1306,7 +1501,10 @@ theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
   have htop2 := L.top none ((P ⊓ O) ⊓ C)
     ⟨⟨hP.mono fun _ h => h.toTightAllowed, hO.mono fun _ h => h.toTightAllowed⟩,
       hC.mono fun _ h => h.toTightAllowed⟩ hw
-  have hsP := L.slope_refund none P hP (by omega)
+  have hsP : -((w756867 P : ℝ) * ε_low + (treeCost P - 22/100 * treeCost U) * ε_up +
+      ((w756867 P : ℝ) - 1) * ε_add) + leafMass (L.credit none) P ≤ L.Ψ none (P.eval L.val) := by
+    rw [e] at hP hw ⊢
+    exact L.mixed_slope U V hP (by omega) lit
   have hsO := L.slope_lower none O hO (by omega)
   have hsC := L.slope_lower none C hC (by omega)
   have hrad1 : ((w756867 (P ⊔ O) : ℕ) : ℝ) = (w756867 P : ℝ) + w756867 O := Nat.cast_add _ _
@@ -1319,11 +1517,11 @@ theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
   simp only [w689164.w325544, w689164.w148012] at htop1 htop2 hsub1 hsub2 hnn2 ⊢
   have hlin : (Real.sqrt ((w756867 P : ℝ) + w756867 O) +
       Real.sqrt ((w756867 P : ℝ) + w756867 O + w756867 C) +
-      treeCost P + treeCost O + treeCost C) * ε_up +
+      (treeCost P - 22 / 100 * treeCost U) + treeCost O + treeCost C) * ε_up +
       ((w756867 P : ℝ) + w756867 O + w756867 C) * (ε_low + ε_add) =
       Real.sqrt ((w756867 P : ℝ) + w756867 O) * ε_up +
       Real.sqrt ((w756867 P : ℝ) + w756867 O + w756867 C) * ε_up +
-      treeCost P * ε_up + treeCost O * ε_up + treeCost C * ε_up +
+      (treeCost P - 22/100 * treeCost U) * ε_up + treeCost O * ε_up + treeCost C * ε_up +
       (w756867 P : ℝ) * ε_low + (w756867 O : ℝ) * ε_low + (w756867 C : ℝ) * ε_low +
       ((w756867 P : ℝ) - 1) * ε_add + ((w756867 O : ℝ) - 1) * ε_add +
       ((w756867 C : ℝ) - 1) * ε_add + 3 * ε_add := by ring
@@ -1492,8 +1690,8 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
     dp a.r.z a.f.ϖ * a.f.g *
       (w919496.rel (value s L.val true (a.src a₀)) (value s L.val false a.f.P) +
        w919496.rel (value s L.val true (a.src a₀)) (value s L.val true a.flag)) +
-      (((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
-        ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+      (((66 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
+        ((9 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
         ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add +
         ε_fac + ε_liou) / s.base.N := by
   let S_expr := expandBal T s true (a.src a₀)
@@ -1549,11 +1747,12 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
   have sx := L.slope_lower (some a.r.z) S_expr hS_ok (by omega)
   rw [eS, wS'] at sx
   -- Telescoping bound on io P O - Ψ none T
-  have htel := L.io_target_upper hadd P_expr O_expr C_expr hP_ok hO_ok hC_ok (by
+  have htel := L.io_target_upper hadd P_expr O_expr C_expr (innerTree T s a.f.P)
+    (O_bal T.dep s) rfl (innerTree_lean a.card s a.f.P) hP_ok hO_ok hC_ok (by
     rw [wP, wO', wC']; omega)
   change L.io (P_expr.eval L.val) (O_expr.eval L.val) - L.Ψ none (T_expr.eval L.val) +
     leafMass (L.credit none) P_expr ≤ _ at htel
-  have credits : 23 * (w756867 a.f.P : ℝ) * ε_low ≤ leafMass (L.credit none) P_expr :=
+  have credits : 24 * (w756867 a.f.P : ℝ) * ε_low ≤ leafMass (L.credit none) P_expr :=
     SplitLatticeData.discount L a.card a.f.P
   rw [eP, eO, eT, wP, wO', wC'] at htel
   -- Charged bound keeping io P O explicit
@@ -1601,46 +1800,46 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
       rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 15)]; exact Real.sqrt_le_sqrt (by norm_num)
     rw [Real.sqrt_mul (by norm_num)]
     nlinarith [Real.sqrt_nonneg m]
-  have hquad : 8394 / 100 * m + 266 / 100 * Real.sqrt m ≤ 84 * m + 31 := by
-    have hsm2 : Real.sqrt m ^ 2 = m := Real.sq_sqrt hm0
-    have hsq_nn : 0 ≤ (6 * Real.sqrt m - 266 / 2) ^ 2 := sq_nonneg _
-    nlinarith
+  let U := innerTree T s a.f.P
+  have bundle : treeCost P_expr - 22/100 * treeCost U ≤
+      78/100 * (8394 / 100 * m - 1459/100 * Real.sqrt m) + 104 + (575/100 * Real.sqrt m + 7) := by
+    let V := (O_bal T.dep s : w689164 (Atom T))
+    have hsep : treeCost P_expr = treeCost U + treeCost V + Real.sqrt (w756867 P_expr) := by
+      change _ = _ + Real.sqrt ((w756867 U + w756867 V : ℕ) : ℝ)
+      rw [Nat.cast_add]; rfl
+    have cV : treeCost V ≤ 104 := (O_bal_count_cost a.card s).2
+    rw [wP] at hsep
+    change treeCost P_expr ≤ 8394 / 100 * m - 1459/100 * Real.sqrt m + 104 +
+      Real.sqrt (33 * m + 49) at cP
+    dsimp only [m] at *
+    push_cast at hsep
+    linarith only [hsep,cP,cV,hrad_49]
   have hup_coeff :
       268 + treeCost S_expr +
         (Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ)) +
          Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) +
-         treeCost P_expr + treeCost O_expr + treeCost C_expr) ≤
-      ((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) :=
-    calc 268 + treeCost S_expr +
-          (Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ)) +
-           Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) +
-           treeCost P_expr + treeCost O_expr + treeCost C_expr)
-        ≤ 268 + 183 +
-          ((575 / 100 * Real.sqrt m + 12) +
-           (575 / 100 * Real.sqrt m + 15) +
-           (8394 / 100 * m - 1459 / 100 * Real.sqrt m + 104 + (575 / 100 * Real.sqrt m + 7)) +
-           183 + 183) :=
-          add_le_add (add_le_add le_rfl cS')
-            (add_le_add (add_le_add (add_le_add (add_le_add hrad_131 hrad_213)
-              (cP.trans (by linarith only [hrad_49]))) cO) cC)
-      _ = 955 + (8394 / 100 * m + 266 / 100 * Real.sqrt m) := by ring
-      _ ≤ 955 + (84 * m + 31) := add_le_add le_rfl hquad
-      _ ≤ ((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) := by
-          dsimp only [m]; push_cast; linarith
+         (treeCost P_expr - 22/100 * treeCost U) + treeCost O_expr + treeCost C_expr) ≤
+      ((66 * w756867 a.f.P + 1000 : ℕ) : ℝ) := by
+    have hsm2 : Real.sqrt m ^ 2 = m := Real.sq_sqrt hm0
+    have hsq_nn := sq_nonneg (Real.sqrt m - 6)
+    push_cast
+    change _ ≤ 66 * m + 1000
+    push_cast at hrad_131 hrad_213
+    nlinarith only [bundle,hrad_131,hrad_213,cS',cO,cC,hsm2,hsq_nn,hm0,Real.sqrt_nonneg m]
   have hup_mul := mul_le_mul_of_nonneg_right hup_coeff hup
   have hup_exp : (268 + treeCost S_expr +
         (Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ)) +
          Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) +
-         treeCost P_expr + treeCost O_expr + treeCost C_expr)) * ε_up =
+         (treeCost P_expr - 22/100 * treeCost U) + treeCost O_expr + treeCost C_expr)) * ε_up =
       268 * ε_up + treeCost S_expr * ε_up +
         (Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ)) +
          Real.sqrt (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) +
-         treeCost P_expr + treeCost O_expr + treeCost C_expr) * ε_up := by ring
+         (treeCost P_expr - 22/100 * treeCost U) + treeCost O_expr + treeCost C_expr) * ε_up := by ring
   rw [hup_exp] at hup_mul
   have hlow_eq : (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) * (ε_low + ε_add) +
       ((82 : ℕ) : ℝ) * ε_low + (((82 : ℕ) : ℝ) - 1) * ε_add + 115 * (ε_low + ε_add) -
-      23 * (w756867 a.f.P : ℝ) * ε_low ≤
-      ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+      24 * (w756867 a.f.P : ℝ) * ε_low ≤
+      ((9 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
         ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add := by
     have hm1 : (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) = 33 * m + 213 := by
       dsimp only [m]; push_cast; ring
@@ -1660,7 +1859,9 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
       dp a.r.z a.f.ϖ * (a.f.g * s.base.N) * w919496.rel X Y := by ring
   rw [hlhs_ring]
   dsimp only [X, P, O, K_val, Y] at liouville sx htel sub free meet0 tri below above trans ⊢
-  linarith [liouville, sx, htel, sub, free, meet0, tri, below, above, trans, hup_mul, hlow_eq]
+  dsimp only [m] at credits
+  dsimp only [U] at hup_mul
+  linear_combination credits + liouville + sx + htel + sub + free + meet0 + tri + below + above + trans + hup_mul + hlow_eq
 
 section Realize
 variable {p q : ℕ} [Fact p.Prime] [NeZero p] {W : w080701.w630197 p}
@@ -1683,7 +1884,11 @@ theorem distance_split_bal (low : ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0
     |w919496.rel (value s L.val true (a.src a₀)) (value s L.val b x) -
       w919496.rel (Volume.realize s (@ζ) X σ y' (a.src a₀))
         (Volume.realize s (@ζ) X σ y' x)| ≤
-      ((164 + w756867 (expandBal T s b x) : ℕ) : ℝ) * δ_red := by
+      ((164 + w756867 (expandBal T s b x) : ℕ) : ℝ) * (4821 * δ_red) ∧
+    w919496.rel (value s L.val true (a.src a₀)) (value s L.val b x) -
+      w919496.rel (Volume.realize s (@ζ) X σ y' (a.src a₀))
+        (Volume.realize s (@ζ) X σ y' x) ≤
+      82 * (4821 * δ_red) + ((82 + w756867 (expandBal T s b x) : ℕ) : ℝ) * (δ_red / 500) := by
   let S := expandBal T s true (a.src a₀)
   let B := expandBal T s b x
   have hs : S ∈ a.listBal s a₀ := List.mem_cons_self
@@ -1702,18 +1907,25 @@ theorem distance_split_bal (low : ∀ l, ((y' T.o l : ℤ) : ZMod (p ^ T.n)) = 0
   have rB := realized_bal (ζ := @ζ) (X := X) (σ := σ) (s := s) low b x
   dsimp only [S] at e₁
   rw [evS, ← rS] at e₁
-  change |w919496.val ((S ⊓ B).eval L.val) -
-    w919496.val (((expandBal T s true (a.src a₀)).map _).eval _ ⊓
-      ((expandBal T s b x).map _).eval _)| ≤ _ at e₂
-  rw [evSB, ← rS, ← rB] at e₂
-  refine (w403962.w402382 (value s L.val true (a.src a₀)) (value s L.val b x) _ _
-    ((82 : ℕ) * δ_red) (((82 + w756867 B : ℕ) : ℝ) * δ_red) e₁ e₂).trans_eq ?_
-  push_cast
-  ring
+  have ev₂ : ((S ⊓ B).map (G.v995607.map fun v : w541061.w300491 T => sites T p y' v.1)).eval
+      (G.w616971 (@ζ) X σ) = Volume.realize s (@ζ) X σ y' (a.src a₀) ⊓
+        Volume.realize s (@ζ) X σ y' x := congrArg₂ (· ⊓ ·) rS.symm rB.symm
+  rw [evSB, ev₂] at e₂
+  constructor
+  · refine (w403962.w402382 (value s L.val true (a.src a₀)) (value s L.val b x) _ _
+      ((82 : ℕ) * (4821 * δ_red)) (((82 + w756867 B : ℕ) : ℝ) * (4821 * δ_red)) e₁.1 e₂.1).trans_eq ?_
+    push_cast
+    ring
+  · change _ ≤ 82 * (4821 * δ_red) + ((82 + w756867 B : ℕ) : ℝ) * (δ_red / 500)
+    have hs₁ := (abs_le.mp e₁.1).2
+    have hs₂ := e₂.2
+    unfold w919496.rel
+    push_cast at hs₁ hs₂ ⊢
+    linarith only [hs₁, hs₂]
 
 private theorem perturb_split_diff {c γ g_max diff_max u₁ u₂ u₃ v x y z x' y' z' : ℝ}
     (hc0 : 0 ≤ c) (hc1 : c ≤ g_max) (hdiff : |c - γ| ≤ diff_max)
-    (hx : |x - x'| ≤ u₁) (hy : |y - y'| ≤ u₂) (hz : |z - z'| ≤ u₃)
+    (hx : |x - x'| ≤ u₁) (hy : y - y' ≤ u₂) (hu₂ : 0 ≤ u₂) (hz : |z - z'| ≤ u₃)
     (h : (c - γ) * x ≤ c * (y + z) + v) :
     (c - γ) * x' ≤ c * (y' + z') + (v + diff_max * u₁ + g_max * (u₂ + u₃)) := by
   have hg0 : 0 ≤ g_max := hc0.trans hc1
@@ -1722,7 +1934,7 @@ private theorem perturb_split_diff {c γ g_max diff_max u₁ u₂ u₃ v x y z x
       p * q ≤ a0 * b0 :=
     (le_abs_self _).trans ((abs_mul p q).le.trans (mul_le_mul hp hq (abs_nonneg _) ha))
   have h1 := shift (γ - c) (x - x') diff_max u₁ hd0 (by rwa [abs_sub_comm]) hx
-  have h2 := shift c (y - y') g_max u₂ hg0 (by rwa [abs_of_nonneg hc0]) hy
+  have h2 := (mul_le_mul_of_nonneg_left hy hc0).trans (mul_le_mul_of_nonneg_right hc1 hu₂)
   have h3 := shift c (z - z') g_max u₃ hg0 (by rwa [abs_of_nonneg hc0]) hz
   linarith only [h, h1, h2, h3]
 
@@ -1738,12 +1950,13 @@ theorem transferSplit {η g_max diff_max : ℝ} (h : Bounded T s.base k) (hd : s
     (lift : ∀ v, w093809 q ((p : ℤ) ^ T.n) (y v) (e v) (y' v))
     (L : SplitLatticeData T s.base k (costs T y J) w_single ε_up ε_low ε_add ε_fac ε_liou)
     (fit : L.FitsMod (a.listBal s a₀) (@ζ) σ X (sites T p y') δ_red)
-    (pay : (((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
-        ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+    (hδ : 0 ≤ δ_red)
+    (pay : (((66 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
+        ((9 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
         ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add +
         ε_fac + ε_liou) / s.base.N +
-      diff_max * (((33 * w756867 a.f.P + 377 : ℕ) : ℝ) * δ_red) +
-      g_max * (((33 * w756867 a.f.P + 459 : ℕ) : ℝ) * δ_red) ≤ η) :
+      diff_max * (((33 * w756867 a.f.P + 377 : ℕ) : ℝ) * (4821 * δ_red)) +
+      g_max * (((33 * w756867 a.f.P + 131 + 328 * 4821 * 500 : ℕ) : ℝ) * (δ_red / 500)) ≤ η) :
     w903476 T a₀ (fun x x' => w919496.rel (Volume.realize s (@ζ) X σ y' x)
       (Volume.realize s (@ζ) X σ y' x')) (costs T y J) 0 η := by
   have low := w403962.w300987.w732879 T D J q y e p y' h.wf adm lift
@@ -1762,12 +1975,12 @@ theorem transferSplit {η g_max diff_max : ℝ} (h : Bounded T s.base k) (hd : s
   have hF : w756867 (expandBal T s true a.flag) = 82 := (singleBal_count_cost a.card s true _).1
   rw [hF] at d_flag
   have main := perturb_split_diff (mul_nonneg pos fp) ((mul_le_of_le_one_left fp le).trans hfg)
-    hdiff d_tgt d_body d_flag (a.relative_split L h hd ho hP_sup htP hω1 hup hlow hadd hws)
+    hdiff d_tgt.1 d_body.2 (by positivity) d_flag.1 (a.relative_split L h hd ho hP_sup htP hω1 hup hlow hadd hws)
   have eq1 : ((164 + (33 * w756867 a.f.P + 213) : ℕ) : ℝ) =
       ((33 * w756867 a.f.P + 377 : ℕ) : ℝ) := by push_cast; ring
-  have eq2 : ((164 + (33 * w756867 a.f.P + 49) : ℕ) : ℝ) * δ_red +
-      ((164 + 82 : ℕ) : ℝ) * δ_red =
-      ((33 * w756867 a.f.P + 459 : ℕ) : ℝ) * δ_red := by push_cast; ring
+  have eq2 : 82 * (4821 * δ_red) + ((82 + (33 * w756867 a.f.P + 49) : ℕ) : ℝ) * (δ_red / 500) +
+      ((164 + 82 : ℕ) : ℝ) * (4821 * δ_red) =
+      ((33 * w756867 a.f.P + 131 + 328 * 4821 * 500 : ℕ) : ℝ) * (δ_red / 500) := by push_cast; ring
   rw [eq1, eq2] at main
   intro r hr
   rw [a.single, List.mem_singleton] at hr

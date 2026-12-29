@@ -1,4 +1,5 @@
 import Three.Residue.Correction
+import P.M01995
 import Three.Residue.TripleAdd
 import Three.Residue.Seed
 
@@ -29,12 +30,12 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w911904 : w069902 := w866538
   have w644980 : w542658 := w515211
   have w223613 : w322018 := w010753
-  simp only [Lifted, pow_zero, one_mul, mul_one, Nat.sub_zero]
+  simp only [Lifted, show signal 0 = 3 by norm_num [signal], pow_zero, one_mul, mul_one, Nat.sub_zero]
   have w240261 := hadm.step_size
   have w463900 := hadm.size_log
   have ht : 10^6 * ((2:ℝ) + 1) ≤ v594492 s := by linarith only [hadm.size.huge]
   have he0 := hadm.slender_pos
-  have hτ : depth s * 52 = slender s * s.lam :=
+  have hτ : depth s * 6 = slender s * s.lam :=
     div_mul_cancel₀ _ (by norm_num)
   have w239942 : 1 ≤ s.lam := by linarith only [hadm.scale]
   have w493113 := hadm.power (show 2 ≤ 2 by decide)
@@ -48,7 +49,8 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have w308160 : 0 ≤ s.lam := by linarith
   rcases Nat.eq_zero_or_pos j with rfl | hj0
   · have h0 : 0 ≤ slender s * s.lam := mul_nonneg he0.le w308160
-    refine ⟨fun _ _ => 0, fun _ g _ _ => w834850 g, w953472.v586705 (by linarith) fun p =>
+    refine ⟨fun _ _ => 0, fun _ g _ _ => w834850 g,
+      fun _ _ _ _ _ _ => (dist_self _).trans_le zero_le_one, w953472.v586705 (by linarith) fun p =>
       ⟨fun E E' _ => ?_, fun E E' _ => by rw [dist_self]; exact mul_nonneg (by norm_num) h0, fun E _ => ?_⟩,
       fun V _ _ => ⟨0, (IsRat.v665726 hA).mono (by positivity) (by positivity), w953472.v586705 (by linarith) fun p E _ => ?_⟩⟩
     · simp only [(T.low p).zero, dist_self]
@@ -68,10 +70,22 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have hx : x ∘ w886509 (insert (c.name 2) I) = c.X i := rfl
   let ρ : ℝ≥0 := s.w900349 / w170394 (v066965 s) s.w900349
   have hρ : (ρ : ℝ) ≤ 2 := w439130.E.w999802.w611502 w239942 w038255
-  have hρτ := mul_le_mul_of_nonneg_right hρ ((by norm_num : (0:ℝ) ≤ 100).trans hadm.depth_large)
-  have w880662 : ρ * depth s + 4 * 2 * (6 * depth s) + 5 ≤ slender s * s.lam := by
+  have hr : (ρ:ℝ) ≤ 101/100 := by
+    have hm : v066965 s ≤ 1/100 := by
+      unfold v066965
+      rw [inv_pow, ← one_div]
+      exact one_div_le_one_div_of_le (by norm_num) (by nlinarith only [w038255,ht])
+    have hη : 0 ≤ v066965 s := by unfold v066965; positivity
+    have wl : (s.w900349 : ℝ) = s.lam := Real.coe_toNNReal _ (by linarith)
+    have hlo : ((w170394 (v066965 s) s.w900349 : ℝ≥0) : ℝ) = s.lam * (1 - v066965 s / 4) := by
+      rw [w170394, wl, lo, Real.coe_toNNReal _ (by nlinarith)]
+    unfold ρ
+    rw [NNReal.coe_div,hlo,wl,div_le_iff₀ (by nlinarith)]
+    nlinarith
+  have hρτ := mul_le_mul_of_nonneg_right hr ((by norm_num : (0:ℝ) ≤ 100).trans hadm.depth_large)
+  have w880662 : ρ * depth s + (29/2 * depth s) + 5 ≤ 3 * (slender s * s.lam) := by
     linarith only [hρτ,hτ,hadm.depth_large]
-  have w579747 : ρ * depth s + 4 * 2 * (6 * depth s) + 4 ≤ slender s * s.lam := by
+  have w579747 : ρ * depth s + (29/2 * depth s) + 4 ≤ 3 * (slender s * s.lam) := by
     linarith only [hρτ,hτ,hadm.depth_large]
   have w743545 : ρ * (2 * s.lam * v594492 s ^ 2) + s.lam * v594492 s ^ 2 + 2 ≤
       6 * s.lam * v594492 s ^ 2 := by
@@ -79,9 +93,8 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
   have hti : s.lam⁻¹ ≤ slender s := by
     rw [inv_le_iff_one_le_mul₀ hadm.positive]
     linarith only [hτ,hadm.depth_large]
-  have rτ := mul_nonneg (show 0 ≤ (ρ:ℝ) from ρ.2) (le_trans (by norm_num) hadm.depth_large)
-  have hN2 : 2 * depth s + 1 ≤ 5/4 * (slender s * s.lam) := by linarith only [w579747,rτ,hadm.depth_large]
-  have w360284 : 4 * 2 * (6 * depth s) + 1 ≤ 5/2 * (slender s * s.lam) := by linarith only [w579747,rτ,hadm.depth_large]
+  have hN2 : 2 * depth s + 1 ≤ 5/4 * (slender s * s.lam) := by linarith only [hτ,hadm.depth_large]
+  have w360284 : (29/2 * depth s) + 1 ≤ 5/2 * (slender s * s.lam) := by linarith only [hτ,hadm.depth_large]
   have w393059 : (ρ : ℝ) * credit s + fund s ≤ 3 * fund s := by
     linarith only [mul_le_mul_of_nonneg_right hρ (hadm.credit_pos.le),
       show 3 * credit s ≤ fund s from le_rfl,hadm.credit_pos.le]
@@ -127,14 +140,27 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     simp only [m]
     nlinarith
   have w926297 : w953472 (2 * slender s) fun p => dist (A.w420401 p.1 (ρ • u)) ((𝒮 p).v133105 (ρ • uo p)) ≤ ρ * depth s ∧
-      w949109 (w886509 (insert (c.name 2) I)) x (ρ • uo p) j m s.J (4 * 2 * (6 * depth s)) ∧
+      w949109 (w886509 (insert (c.name 2) I)) x (ρ • uo p) j m s.J ((29/2 * depth s)) ∧
       w856118 (w886509 (insert (c.name 2) I)) x (ρ • uo p) (fun E => s.w900349 • (T.low p).G j E) (2 * depth s) :=
     (hst.good.v873474 hper).mono (by linarith) fun p ⟨⟨hd, hab⟩, hpp⟩ => by
       obtain ⟨hnum, w484628, -, -⟩ := hadm.numeric p
       have w273250 : (2 : ℝ) ≤ s.J := by
         obtain ⟨-, h4, h2⟩ := hnum.w536605
         nlinarith
-      obtain ⟨hP, hL⟩ := w493192 (T.low p) c hnum w484628 w425939 w423175 hst.mem hnI (hst.fix p) hab hpp w125084 w273250 i x hx
+      obtain ⟨-, hL⟩ := w493192 (T.low p) c hnum w484628 w425939 w423175 hst.mem hnI (hst.fix p) hab hpp w125084 w273250 i x hx
+      have hP : w949109 (w886509 (insert (c.name 2) I)) x (ρ • uo p) (2 - i.val) m s.J (29/2 * depth s) := by
+        intro Γ D f hD hf
+        obtain ⟨g,hg,hmove⟩ := w644144.w781528 c (show 1 < s.J by linarith only [w273250])
+          w425939 w423175 hst.mem hnI (hst.fix p) hpp w125084 (by simpa using w273250) i x hx
+          (a := 2) (by norm_num) D f hD hf
+        refine ⟨g,hg,?_⟩
+        rw [smul_comm g (2:ℝ≥0), w903466.v039638] at hmove
+        push_cast at hmove
+        rw [smul_comm g ρ,w903466.v039638]
+        have md : dist (g • uo p) (uo p) ≤ 14 * depth s := by linarith only [hmove]
+        calc
+          _ ≤ ρ * (14 * depth s) := mul_le_mul_of_nonneg_left md (show 0 ≤ (ρ:ℝ) from ρ.2)
+          _ ≤ _ := by linarith only [hρτ,hadm.depth_large]
       rw [hij] at hP hL
       refine ⟨?_, hP, hL⟩
       rw [v746865.w817772, w379801.w460046, w903466.v039638]
@@ -148,7 +174,9 @@ theorem Window.start [v080436] [TowerRow] {s : Sc} (hadm : Window s)
     hsrc hY (w926297.mono le_rfl fun p h => ⟨h.1, h.2.1⟩)
   have hN1 : 2 * slender s + (2 * slender s + 3 * s.w109547 1) ≤ 9 * slender s := by linarith
   have w443466 : 2 * slender s + 2 * s.w109547 1 ≤ 9 * slender s := by linarith
-  refine ⟨Y, fun p => (hY p).1, (w926297.v873474 w211003).mono hN1 fun p ⟨⟨_, hP, hlo⟩, h0⟩ => ?_, fun V hV w245832 => ?_⟩
+  refine ⟨Y, fun p => (hY p).1,
+    fun p => quiet_source w200545 (hadm.numeric p).1 (hsrc p) (hY p),
+    (w926297.v873474 w211003).mono hN1 fun p ⟨⟨_, hP, hlo⟩, h0⟩ => ?_, fun V hV w245832 => ?_⟩
   · obtain ⟨hnum, w484628, -, -⟩ := hadm.numeric p
     have low := w644980 hnum hj (hsrc p) (hY p) (w352282.w238697 ((T.low p).good j).w228972 _)
       ((((T.low p).good j).w963061 w484628).smul _) hlo

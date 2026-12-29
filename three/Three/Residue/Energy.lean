@@ -79,11 +79,11 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
-    R ≤ s.lam * (20 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 100 * s.lam * amplitude s → c.name 2 ∉ I → ∀ i : Fin 2,
+    R ≤ s.lam * (20 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 14 * s.lam * amplitude s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
     Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 340/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + depth s ^ 2 / 2 ∧
-    w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * depth s + 5 := by
+    w953472 (ς + 2 * s.w109547 3) fun p => dist ((c.box i).g p.1 • uo p) (uo p) ≤ 3 * √Ψ + depth s / 100 + 5 := by
   intro st hR ha hu hn i
   let e := depth s
   classical
@@ -272,7 +272,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       ((∀ a b, a ≠ b → ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b) ∧ ∀ a, ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ)) →
       Q p ∧ dist (A.w420401 p.1 y.w219048) ((𝒮 p).v133105 (w115439 p).w219048) ≤
           dist (A.w420401 p.1 w) ((𝒮 p).v133105 (uo p)) + 1/mesh s ∧
-        dist (g p.1 • uo p) (uo p) ≤ 3 * √Ψ + 2 * e + 5 := by
+        dist (g p.1 • uo p) (uo p) ≤ 3 * √Ψ + e / 100 + 5 := by
     rintro p ⟨⟨hp, hf⟩, hnd⟩
     have hd := hs.close_site st.rat.fin bill (by linarith only [ha]) p hp
     have hab := stable p hp
@@ -285,9 +285,9 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     set E' := w439130.E.w999802.w282232.v259673 (M := (A.res P).M) v hc (fun a => A.w420401 P (E.z a)) E.R
       (fun a => v746865.w267651 _ (E.int a)) with w745764
     have w418967 : Z.w540751 P E' := ⟨fun _ => rfl, fun _ => rfl, rfl⟩
-    have w413722 : dist (A.w420401 P w) ((𝒮 p).v133105 (uo p)) ≤ 2 + e :=
+    have w413722 : dist (A.w420401 P w) ((𝒮 p).v133105 (uo p)) ≤ 2 + e / 200 :=
       (dist_triangle _ (A.w420401 P u) _).trans (add_le_add ((w586893 P w u).trans (by linarith only [w598256])) hd)
-    have e0 : 0 ≤ e := dist_nonneg.trans hd
+    have e0 : 0 ≤ e := by linarith only [hd,dist_nonneg (x := A.w420401 P u) (y := (𝒮 p).v133105 (uo p))]
     refine ⟨hq, ?_, ?_⟩
     · let err := dist (A.w420401 P w) ((𝒮 p).v133105 (uo p))
       have w338928 : E'.w932892 (((0 : ℤ) : AlgebraicClosure (ZMod P)), ((1 : ℤ) : AlgebraicClosure (ZMod P))) :=
@@ -350,7 +350,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
         rw [hΨ, ← w381964]
         exact mv
       rw [← w379801.w739804 (𝒮 p), w379801.w787094]
-      have t1 : dist (g P • (𝒮 p).v133105 (uo p)) (g P • A.w420401 P w) ≤ 2 + e := by
+      have t1 : dist (g P • (𝒮 p).v133105 (uo p)) (g P • A.w420401 P w) ≤ 2 + e / 200 := by
         rw [_root_.dist_smul, dist_comm]
         exact w413722
       linarith only [dist_triangle4 (g P • (𝒮 p).v133105 (uo p)) (g P • A.w420401 P w) (A.w420401 P w) ((𝒮 p).v133105 (uo p)),
@@ -397,10 +397,10 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       unfold w225675
       linarith only [dist_triangle w u 0, w598256]
     rw [← w716559] at w100907
-    have hp : 200 ≤ s.lam * amplitude s :=
+    have hp : 1000 ≤ s.lam * amplitude s :=
       le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le
         (by linarith only [hs.amplitude_big]))
-    have hR2 : w225675 w ≤ 1/50 * s.lam * amplitude s := by linarith only [hr,hu,hp]
+    have hR2 : w225675 w ≤ 1/13 * s.lam * amplitude s := by linarith only [hr,hu,hp]
     have grow : w225675 w ^ 2 ≤ w225675 u ^ 2 + 4 * w225675 u + 4 := by
       linarith only [pow_le_pow_left₀ (w603083 w) hr 2]
     have small : 7 * s.lam * pulse s ^ 2 ≤ depth s ^ 2 / 4 := by
@@ -409,11 +409,10 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
         mul_nonneg w702372.le (sq_nonneg (pulse s))]
     have growCost : 4 * w225675 u + 4 ≤ 7 * s.lam * pulse s ^ 2 := by
       linarith only [hu,hp,mul_le_mul_of_nonneg_left hs.amplitude_le w702372.le, mul_le_mul_of_nonneg_left (le_self_pow₀ t1 (by decide : 2 ≠ 0)) w702372.le]
-    have prod : depth s ^ 2 * mesh s ^ 2 = 9/676 * s.lam ^ 2 * amplitude s ^ 2 := by
+    have prod : depth s ^ 2 * mesh s ^ 2 = 1 * s.lam ^ 2 * amplitude s ^ 2 := by
       unfold mesh depth
       have hsp := hs.slender_pos
       field_simp
-      ring
     have sampling : 4 * w225675 w ^ 2 / k ≤ depth s ^ 2 / 4 := by
       rw [div_le_iff₀ (by positivity : (0:ℝ) < k)]
       linarith only [pow_le_pow_left₀ (w603083 w) hR2 2,prod,

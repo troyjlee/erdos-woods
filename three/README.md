@@ -2,11 +2,11 @@
 
 Let $x<y$ be positive integers. Suppose that for each $i=0,1,2$ every prime dividing $y+i$ also divides $x+i$. Put $N=y+1$, the larger middle term. The Lean proof gives
 
-$$\ln N < \frac{5}{13}\,2^{215{,}455}.$$
+$$\ln N < \frac{7}{12}\,2^{214{,}723}.$$
 
 In particular, a pair of distinct triples with identical prime supports must satisfy
 
-$$N < \exp\!\left(\frac{5}{13}\,2^{215{,}455}\right) < 2^{2^{215{,}455}}.$$
+$$N < \exp\!\left(\frac{7}{12}\,2^{214{,}723}\right) < 2^{2^{214{,}723}}.$$
 
 The remaining range is finite and far too large for enumeration. Whether any counterexample exists remains open in this work.
 
@@ -29,7 +29,7 @@ The Lean statements about starts also allow zero, using Mathlib's convention tha
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
 The [original cutoff](Three/Cutoff/Main.lean) and [its independent statements](Three/Cutoff/Reference.lean) are included here.
-The exponent $215{,}455$ is a refinement developed in this Lean project.
+The exponent $214{,}723$ is a refinement developed in this Lean project.
 Both arguments use the work of Levent Alpöge, an anonymous collaborator and Claude.
 Both prove the required instance of the length comparison.
 
@@ -42,7 +42,7 @@ The common argument factors $N^3-N$ into [three factors](Three/Blocks/Binary.lea
 
 The two-scale proof on [the December 26 revision](https://github.com/troyjlee/erdos-woods/tree/073284a02eaf554c34bcde589c6c72d1895c120d/three/Three/Decoupled) and the [single-interval proof](https://github.com/troyjlee/erdos-woods/tree/45917368e1a895a370a2264501ca7beace646bc8/three) control different parts of the comparison. Here they work together. The single interval reduces the height needed to construct the levels. Separate scales for the ramp and the Gaussian coupling reduce the precision needed in the lattice comparison.
 
-The earlier proofs use $\ln N<(9/16)\,2^E$ for the larger middle term $N=y+1$. The coefficient falls to $7/15$ at exponent $215{,}737$ and to $5/13$ at $215{,}455$. The last column records the decrease from the preceding row.
+The earlier proofs use $\ln N<(9/16)\,2^E$ for the larger middle term $N=y+1$. The coefficient is $7/15$ at exponent $215{,}737$, $5/13$ at $215{,}455$ and $7/12$ at $214{,}723$. The last column records the decrease from the preceding row. Accounting for the coefficient as well, the new upper limit on $\ln N$ is $(5/4)2^{-1014}$ times the limit at $215{,}737$.
 
 | Change | $E$ | Decrease |
 |---|---:|---:|
@@ -55,13 +55,14 @@ The earlier proofs use $\ln N<(9/16)\,2^E$ for the larger middle term $N=y+1$. T
 | [Holding V fixed on the first base line](https://github.com/troyjlee/erdos-woods/blob/433a7d3031f753998f0e8a22c082a549a68670f1/Interval.lean#L16-L18) | 215,967 | 86 |
 | [Eight rows of subset sums and a narrower comparison window](https://github.com/troyjlee/erdos-woods/blob/6e0a3676b23714f25abd6c58e4a12aeede97ce26/Interval.lean#L16-L18) | 215,858 | 109 |
 | [Matched Gaussian quantiles, revised window and smaller height allowance](https://github.com/troyjlee/erdos-woods/blob/119c772e499f94656664fef9e2fb837b1c01d54f/Interval.lean#L16-L18) | 215,737 | 121 |
-| [Projected polynomial degrees and separate errors for repeated queries](Three/MeanScale/Main.lean) | 215,455 | 282 |
+| [Projected polynomial degrees and separate errors for repeated queries](https://github.com/troyjlee/erdos-woods/blob/e37d07ecf0054827f215dfb9cb960dc2ec427333/Interval.lean#L16-L18) | 215,455 | 282 |
+| [Four periods, smaller seed height and one-sided comparison](Three/MeanScale/Main.lean) | 214,723 | 732 |
 
 #### The arithmetic construction
 
-The [eight rows](Three/Blocks/BinaryParts.lean) use the seven nonempty subset sums of $(1,a,b)$ to write each prime exponent $e$. For $e\ge 1$, the weighted mean number of summands is at most $1+(113152/10^6)(e-1)$. Lean checks the decompositions below $2500$ and uses a periodic bound above that point. The two new rows $(1,4,22)$ and $(1,4,24)$ increase the third grid degree from $37$ to $49$. The extra repeated factors pay for this increase and improve the final bound.
+The [eight rows](Three/Blocks/BinaryParts.lean) use the seven nonempty subset sums of $(1,a,b)$ to write each prime exponent $e$. For $e\ge 1$, the weighted mean number of summands is at most $1+(113106/10^6)(e-1)$. For a row of period $m$, the [table](Three/Blocks/BinaryParts.lean) covers the first $5m$ exponents. Once $e\ge4m$, it reduces $e$ to $4m+(e\bmod m)$ and uses copies of the largest denomination for the difference. Keeping four full periods improves the count for large denominations. Lean checks the weighted sum directly below $2500$ and applies a linear bound from that point on. The two new rows $(1,4,22)$ and $(1,4,24)$ increase the third grid degree from $37$ to $49$. The extra repeated factors pay for this increase and improve the final bound.
 
-The [height budget](Three/Window/Budget.lean) uses $J=(1000000/999994)\ln U$, where $U$ is the repeated divisor from the chosen row. In particular $J\ge(1773330/999994)\ln N$.
+The [height budget](Three/Window/Budget.lean) uses $J=(1000000/999994)\ln U$, where $U$ is the repeated divisor from the chosen row. In particular $J\ge(1773420/999994)\ln N$.
 
 [Orthogonality](Three/Residue/NormalShift.lean) and the [projection formula](Three/Residue/FlatProject.lean) allow independent thinning of the summands. The [moment recurrence](Three/Residue/Moments.lean) and the [192nd moment estimate](Three/Residue/Accuracy.lean) let both projections use [the same number of samples](Three/Residue/Sampling.lean), $\lceil\lambda^3/t^4\rceil$. The [residue construction](Three/Residue/MaxLog.lean) needs one angular label.
 
@@ -82,35 +83,37 @@ The [auxiliary polynomial](Three/Orders/Scaled.lean) has order $10^6$ and degree
 
 The [balanced expressions](Three/Charts/Split.lean) share the outer boundary and account separately for the upper, lower and reduction errors. The [prime lift](Three/Decoupled/Lift.lean), [Gaussian coupling](Three/Decoupled/Coupling.lean) and [arithmetic queries](Three/Decoupled/Queries.lean) allow different parameters for the ramp and fine steps. The [numerical certificate](Three/Decoupled/Numbers.lean) uses
 
-$$Q=(2664679\cdot 2^{77})^2,\qquad
-\varepsilon_{\rm step}=\frac{243680635133333379457647964395377541757526136077262938112}{2^{4532}},\qquad
-t_{\min}=21558052\cdot 2^{2150}.$$
+$$Q=(1788654\cdot 2^{77})^2,\qquad
+\varepsilon_{\rm step}=\frac{4932068397464333222115811781477581983858267863278688155991040}{2^{4532}},\qquad
+t_{\min}=151533\cdot 2^{2150}.$$
 
 The [paired construction](Three/Decoupled/Orbit.lean) follows two rows through the doublings. One respects the prescribed coordinates. The other doubles independently, multiplying its centered norm by $\sqrt 2$ at each step. A permutation matches their residue approximations. This lets the [prime lift](Three/Decoupled/Lift.lean) compare the norms once at the end, paying twice the final discrepancy.
 
-Write $u_0=2813/(10000\,Q^{11/2})$. The [second ramp](Three/Decoupled/Half.lean) starts at $(0,0)$ and has weights $(1,i-1)$ for $i\ge1$. Its pairing at the last step is $2i-1$. The [terminal estimate](Three/Decoupled/Terminal.lean) accounts for the missing unit on at most five coordinates of order one. This permits an [averaging radius](Three/Decoupled/Queries.lean) with coefficient $242$ and a reduction tolerance of $97u_0$. In the [lower comparison](Three/Decoupled/Queries.lean), the untranslated rows retain their own error estimates. The charge per grid node drops from $33\cdot88$ to $10\cdot87+33$ in units of $u_0/1000$. The upper and lower query errors are $(39/1000)u_0$ and $(87/1000)u_0$ respectively.
+Write $u_0=2813/(10000\,Q^{11/2})$. The [second ramp](Three/Decoupled/Half.lean) starts at $(0,0)$ and has weights $(1,i-1)$ for $i\ge1$. Its pairing at the last step is $2i-1$. The [terminal estimate](Three/Decoupled/Terminal.lean) accounts for the missing unit on at most five coordinates of order one. The [choice of a level](Three/Decoupled/Queries.lean) now starts below the target by $12051$ times the product of the spread, $u_0$ and the row scale. The averaging range uses $12050$ times that product. Every selected level stays below its target. In the [comparison of the main expression](Three/Charts/Split.lean), only the error in that direction is needed. For repeated terms the directed error is bounded by $Q^{-22}+Q^{-60}\le u_0/500$. The two-sided bound $4821u_0$ still applies to the smaller correction terms.
+
+The [paired Gaussian estimate](Three/Decoupled/Coupling.lean) uses a smaller radius for the two singleton rows. The upper, lower and additive query allowances in units of $u_0$ are $85/100000$, $354/100000$ and $1/100000$. For $n$ grid points, the part of the error linear in $n$ before division by $18/125$ is $n(66\cdot85+9\cdot354+33)u_0/100000$.
 
 The [threshold comparison](Three/Decoupled/Trim.lean) sums the two directions of crossing over 250 radii with weights $2i+1$. The [fine query](Three/Decoupled/Direct.lean) compares the Gaussians at a matched quantile, then changes the scale. This makes the loss at a common quantile quadratic in the distance. The [scale estimate](Three/Decoupled/ScaleShift.lean) uses $|z|\varphi(z)\le 1/4$ for the standard normal density $\varphi$. The [weighted Cauchy–Schwarz bound](Three/Decoupled/Coupling.lean) counts eleven coordinates with weight one and five with weight one half, giving $27/2$.
 
 #### The polynomial tests and the Gaussian volume
 
-The axis $W$ contributes one of the sixteen coordinates. In the [upper test](Three/Volume/Upper.lean) the restriction to this axis loses at most $15e/16$ before rescaling. The [lower test](Three/Volume/Coefficients.lean) only has to cover the one coordinate on $W$. It recovers $15e/16$ of the previous allowance. In the [bound at the origin](Three/Window/Lower.lean) the amount added to the [price](Three/Window/Numbers.lean) is therefore $(2.0002-15/16)e=1.0627e$. The full grid is unchanged by this correction.
+The axis $W$ contributes one of the sixteen coordinates. In the [upper test](Three/Volume/Upper.lean) the restriction to this axis loses at most $15e/16$ before rescaling. The [lower test](Three/Volume/Coefficients.lean) only has to cover the one coordinate on $W$. It recovers $15e/16$ of the previous allowance. In the [bound at the origin](Three/Window/Lower.lean) the amount added to the [price](Three/Window/Numbers.lean) is therefore $(2.0002-15/16)e=1.0627e$. The [adjusted graph](Three/Window/Graph.lean) checks the width of each atom directly. This allows a grid order of $1.95979e$ and leaves $0.89719e$ for interpolation. The cost of reversing the adjustment is $e/(1-e)\le1.000013e$.
 
 Reserving the second coordinate of $X_0$ for the last depth-one shift gives [twelve free coordinates](Three/Window/Envelope.lean). The sum of all sixteen lattice displacements is at most $17\Delta-96$. The [lower polynomial test](Three/Simplex/Lower.lean) subtracts $\Delta-6$ in each coordinate, leaving at most $\Delta$. This lets the [multiplier](Three/Volume/Window.lean) use $(17/16)e$ plus a margin of $e/10000$. The [initial value](Three/Window/Graph.lean) stays positive after rounding. For proper subsets the proof keeps the previous threshold.
 
 In particular, the second coordinates of $S$ and $Y$ must each cover one width. The [projected bounds](Three/Window/Inputs.lean) leave at most sixteen widths outside $S$ and fifteen outside both $S$ and $Y$. We [truncate the local inverse](Three/Volume/Jets.lean) in translated coordinates. Each truncation preserves the earlier degree bounds, and the discarded terms vanish to the order needed by the [coefficient comparison](Three/Volume/Coefficients.lean).
 
-Let $a=394736/30100000$. The [weighted degree](Three/Window/Projections.lean) is $a$ times the total degree, plus $42a$ times the degree outside $S$, plus $(1-43a)$ times the degree outside both $S$ and $Y$. With the rounding margin, the multiplier now costs at most
+Let $a=394716/30100000$. The [weighted degree](Three/Window/Projections.lean) is $a$ times the total degree, plus $42a$ times the degree outside $S$, plus $(1-43a)$ times the degree outside both $S$ and $Y$. With the rounding margin, the multiplier now costs at most
 
-$$\left(a\frac{17}{16}+42a+(1-43a)\frac{15}{16}+\frac{1}{10000}\right)e < 0.973664e.$$
+$$\left(a\frac{17}{16}+42a+(1-43a)\frac{15}{16}+\frac{1}{10000}\right)e < 0.973663e.$$
 
 Four displacements must each cover a full width. This leaves thirteen widths for the remaining sum. After a [change of variables](Three/Simplex/Pool.lean), four coordinates vary independently in intervals. The other 28 form a simplex with twelve coordinate cuts. Its [normalized volume](Three/Simplex/Clipped.lean) is
 
 $$\frac{1}{28!}\sum_{i=0}^{12}(-1)^i{12\choose i}(13-i)^{28}.$$
 
-The previous simplex had side length $28$ in units of one width. Lean [proves](Three/Simplex/Cover.lean) that after rescaling the widths by $32/17$ to compare at a fixed multiplier budget, the new volume factor is more than $36$ times the old one. The [volume estimate](Three/Window/Scale.lean) uses $D=7903312$ and the [comparison](Three/Window/Comparison.lean) uses $e=1/79627$. The [degree estimate](Three/Volume/Movement.lean) bounds the rounding cost by $e/1000000$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
+The previous simplex had side length $28$ in units of one width. Lean [proves](Three/Simplex/Cover.lean) that after rescaling the widths by $32/17$ to compare at a fixed multiplier budget, the new volume factor is more than $36$ times the old one. The [volume estimate](Three/Window/Scale.lean) uses $D=7698451$ and the [comparison](Three/Window/Comparison.lean) uses $e=1/77563$. The [degree estimate](Three/Volume/Movement.lean) bounds the rounding cost by $e/1000000$. The [single-scale calculation](Three/Window/Height.lean) also remains available at exponent $251732$.
 
-The [window](Three/Window/Scale.lean) has normalized widths $18/125$ and $1/8847445$. After the [five Gaussian tail bounds](Three/Simplex/Tilt.lean), at least $18062/10^6$ of the unshifted mass remains before the additive rounding cost. The [graph comparison](Three/Window/Comparison.lean) allows an error of $(126244/1000000)e$.
+The [window](Three/Window/Scale.lean) has normalized widths $18/125$ and $1/8618112$. After the [five Gaussian tail bounds](Three/Simplex/Tilt.lean), at least $18062/10^6$ of the unshifted mass remains before the additive rounding cost. The [graph comparison](Three/Window/Comparison.lean) allows an error of $(76472/1000000)e$.
 
 The [covariance calculation](Three/Decoupled/Relative.lean) bounds the error standard deviation by $0.434\,\sigma_{\rm row}/t^2$ for a row of standard deviation $\sigma_{\rm row}$. The [numerical check](Three/Decoupled/Numbers.lean) requires $28.5\cdot0.434/t^2\le 0.757\,\varepsilon_{\rm step}$. For a row of mass $W\le16$ at scale $L$, the [representative error](Three/Levels/Initial.lean) is at most $(7.08 L/t^3)\max(1,W)$.
 
@@ -118,7 +121,7 @@ The [covariance calculation](Three/Decoupled/Relative.lean) bounds the error sta
 
 The [scaled construction](Three/Arithmetic/Scaled.lean) needs $t^{99} B(J)\le J$, with
 
-$$Z=2\ln J+4,\qquad B(J)=4\cdot 10^{30} Z^5.$$
+$$Z=2\ln J+4,\qquad B(J)=4\cdot 10^{23} Z^5.$$
 
 [Row zero is exact](Three/Residue/Intervals.lean). The two other rows have different roles. The construction repeatedly uses row one, while it needs the initial approximation to row two only once. The [row tolerances](Three/Residue/IntervalScale.lean) are
 
@@ -126,36 +129,52 @@ $$\delta_1=\frac{1}{20 Z t^4},\qquad
 \delta_2=\frac{49}{5t^4},\qquad
 \delta_{\rm step}=\frac{1}{200 Z^2t^4}.$$
 
-The [two upper towers](Three/Residue/First.lean) share the [starting precision](Three/Residue/Short.lean) $\varepsilon=1/(8t^{20})$ and the same lower tower. The [transfer](Three/Residue/Intervals.lean) adds $\delta_1$ to the starting errors. The [singleton lift](Three/Levels/Lift.lean) absorbs a total error of $10/t^4$.
+The [two upper towers](Three/Residue/First.lean) share the [starting precision](Three/Residue/Short.lean) $\varepsilon=3/(4t^{20})$ and the same lower tower. The [transfer](Three/Residue/Intervals.lean) adds $\delta_1$ to the starting errors. The [singleton lift](Three/Levels/Lift.lean) absorbs a total error of $10/t^4$.
 
-Write $P=21Z$. The [clipping estimate](Three/Residue/Clip.lean) uses moment index $\lceil 3P/10\rceil$ to bound the tail at $1.3\sqrt P$ standard deviations. The [entropy bound](Three/Residue/Seed.lean) permits amplitude $A=2000\sqrt P$. The [interpolation step](Three/Residue/Reserve.lean) uses a mesh of $6A/\varepsilon$ and order $\lceil 194\cdot10^9\lambda Z/t\rceil$. The iteration count and the interpolation order each save one power of $Z$.
+Write $P=21Z$. The [clipping estimate](Three/Residue/Clip.lean) uses moment index $\lceil 3P/10\rceil$ to bound the tail at $1.3\sqrt P$ standard deviations. The [entropy bound](Three/Residue/Seed.lean) permits amplitude $A=225\sqrt P$. The [interpolation step](Three/Residue/Reserve.lean) uses a mesh of $6A/\varepsilon$ and order $\lceil 69\cdot10^6\lambda Z/t\rceil$. The iteration count and the interpolation order each save one power of $Z$.
 
-Two [shears followed by projection](Three/Residue/Shear.lean) eliminate the independent input $D+F$ from the comparison with $F$. At row tolerance $\delta$ the [construction](Three/Residue/Short.lean) uses $\rho=5\delta^{-2}$. The angular error is amplified by $160\delta^{-2}$, while the degree and height estimates only need $50\delta^{-2}$.
+Two [shears followed by projection](Three/Residue/Shear.lean) eliminate the independent input $D+F$ from the comparison with $F$. At row tolerance $\delta$ the [construction](Three/Residue/Short.lean) uses $\rho=5\delta^{-2}$. A [common projection](Three/Residue/Quiet.lean) bounds the distance between nearby representatives without carrying forward the previous rounding errors. This brings the angular amplification down to $65\delta^{-2}$. The degree and height use $50\delta^{-2}$.
 
-The [terminal lift](Three/Residue/Terminal.lean) uses $R=15\cdot10^{30}\lambda^3 t^{14}Z^2$. Each extension reserves $4R$, and row two receives an extra $Z^3R$ once. The [height recurrence](Three/Residue/IntervalScale.lean) bounds the total by $1.01 Z^3R$. Since $0.70t^{41}\le\lambda\le0.71t^{41}$, this is at most $(22/4)\cdot10^{30}t^{137}Z^5$. The [level construction](Three/Levels/Assemble.lean) and [height estimate](Three/Arithmetic/Scaled.lean) give the coefficient $4\cdot10^{30}$ in $B(J)$. The initial setup still has a separate requirement involving $Z^{72}$.
+The [starting step](Three/Residue/Start.lean) also keeps separate margins for the signal at the three stages. In units of the current error these are $3$, $7/4$ and $1$. Each transition satisfies $7s_i+3/5\le13s_{i+1}$. This lets the construction use the smaller amplitude above.
 
-Set $T=t_{\min}$ and $B_0=4\cdot10^{30}\cdot300000^5$. The bound $T\le 2^{2181}$ and the inequality $T/B_0\ge 2^{1700}$ give $2\ln(T^{99}B_0)+4\le 432800\ln 2+4<300000$. The [numerical certificate](Three/Decoupled/Criterion.lean) checks the single integer inequality
+The [terminal lift](Three/Residue/Terminal.lean) uses $R=15\cdot10^{23}\lambda^3 t^{14}Z^2$. Each extension reserves $4R$, and row two receives an extra $Z^3R$ once. The [height recurrence](Three/Residue/IntervalScale.lean) bounds the total by $1.01 Z^3R$. Since $0.70t^{41}\le\lambda\le0.71t^{41}$, this is at most $(22/4)\cdot10^{23}t^{137}Z^5$. The [level construction](Three/Levels/Assemble.lean) and [height estimate](Three/Arithmetic/Scaled.lean) give the coefficient $4\cdot10^{23}$ in $B(J)$. The initial setup still has a separate requirement involving $Z^{72}$.
 
-$$1000\cdot 21558052^{99}\cdot B_0 \le 680\cdot 2^{2605}.$$
+Set $T=t_{\min}$ and $B_0=4\cdot10^{23}\cdot298000^5$. The bound $T\le 2^{2168}$ and the inequality $T/B_0\ge 2^{1860}$ give $2\ln(T^{99}B_0)+4\le 429880\ln 2+4<298000$. The [numerical certificate](Three/Decoupled/Criterion.lean) checks the single integer inequality
 
-The integer $2605$ is minimal for this particular inequality with these fixed parameters. The following Python check uses only integer arithmetic.
+$$1000\cdot 151533^{99}\cdot B_0 \le 1034\cdot 2^{1873}.$$
+
+The integer $1873$ is minimal for this particular inequality with these fixed parameters. The following Python check uses only integer arithmetic.
 
 ~~~python
-B0 = 4 * 10**30 * 300000**5
-a = 1000 * 21558052**99 * B0
-j = ((a - 1) // 680).bit_length()
-assert j == 2605 and 2150 * 99 + j == 215455
+B0 = 4 * 10**23 * 298000**5
+a = 1000 * 151533**99 * B0
+j = ((a - 1) // 1034).bit_length()
+assert j == 1873 and 2150 * 99 + j == 214723
 ~~~
 
-If $\ln N\ge (5/13)\,2^{215455}$, then $J\ge(680/1000)\,2^{215455}$ by the height budget. Since $2605+2150\cdot 99=215455$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
+If $\ln N\ge (7/12)\,2^{214723}$, then $J\ge(1034/1000)\,2^{214723}$ by the height budget. Since $1873+2150\cdot 99=214723$, the certificate gives $T^{99}B_0\le J$. Take $t^{100}=(T/B_0)J$, so $t\ge T$. For all such $t$ the [growth estimate](Three/Arithmetic/Scaled.lean) gives
 
-$$Z\le 300000+200\ln(t/T)\le 300000(t/T)^{1/72}.$$
+$$Z\le 298000+200\ln(t/T)\le 298000(t/T)^{1/72}.$$
 
-It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $5/13<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $215455$.
+It follows that $B(J)\le B_0(t/T)$ and hence $t^{99}B(J)\le J$. The radical inequality at this height rules out a match. Finally, $7/12<\ln 2$, so the [integer bound](Three/MeanScale/Main.lean) uses the same exponent $214723$.
 
 #### What limits this certificate
 
-The [numerical lower bound](Three/Decoupled/Certificate.lean) fixes the current $\varepsilon_{\rm step}$ and the fine-query inequality in [Numbers](Three/Decoupled/Numbers.lean). Every real scale $t$ meeting this inequality is strictly greater than $21558051\cdot2^{2150}$. Consequently $t^{99}B_0>(4/3)\,2^{215454}$, even before rounding $t$ to the grid. Lowering the exponent again requires improving an input to these inequalities or changing the argument. This calculation gives no lower bound on the size of an Erdős–Woods counterexample.
+The [numerical lower bound](Three/Decoupled/Certificate.lean) fixes the current $\varepsilon_{\rm step}$ and the fine-query inequality in [Numbers](Three/Decoupled/Numbers.lean). Every real scale $t$ meeting this inequality is strictly greater than $151532\cdot2^{2150}$. Consequently $t^{99}B_0>(3/2)\,2^{214722}$, even before rounding $t$ to the grid. Lowering the exponent again requires improving an input to these inequalities or changing the argument. This calculation gives no lower bound on the size of an Erdős–Woods counterexample.
+
+To check the two adjacent values directly, cancel the common scale in the fine-query inequality and write it as
+
+$$3\cdot260190^2\le 6780^2 t^6\varepsilon_{\rm step}^3.$$
+
+The following checks use the same $B_0$ as above. The first locates the threshold between consecutive grid points. The second checks the height at the smaller one.
+
+~~~python
+eps_num = 4932068397464333222115811781477581983858267863278688155991040
+lhs = 3 * 260190**2 * 2**(3 * 4532 - 6 * 2150)
+rhs = 6780**2 * eps_num**3
+assert rhs * 151532**6 < lhs <= rhs * 151533**6
+assert 2 * 151532**99 * B0 > 3 * 2**(214722 - 2150 * 99)
+~~~
 
 ## Specialization of Project 11
 

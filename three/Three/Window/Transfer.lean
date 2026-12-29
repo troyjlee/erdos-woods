@@ -29,10 +29,10 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 /-- The only cost for undoing the contraction is e/(1-e) per rounding. -/
 private theorem rate {T : w673368} {w441847 : T.V → ℝ} {e : ℝ}
     {len : w689164 (w667447 T.ι T.V) → w689164 (w667447 T.ι T.V) → ℝ} {dp : T.V → T.ι → ℝ} {F η η' : ℝ}
-    (he : 0 ≤ e) (w681963 : e ≤ 1 / 1001) (hF : 0 ≤ F) (hη : F * η ≤ (1 - e) * η')
+    (he : 0 ≤ e) (w681963 : e ≤ 13 / 1000013) (hF : 0 ≤ F) (hη : F * η ≤ (1 - e) * η')
     (pos : ∀ x x', 0 ≤ F * len (w689164.map (w300223 e) x) (w689164.map (w300223 e) x'))
     (h : w903476 (w405816 e T) (fun v => (1 - e) * w441847 v - e) len dp 0 η) :
-    w903476 T w441847 (fun x x' => F * len (x.map (w300223 e)) (x'.map (w300223 e))) dp (1001/1000 * e) η' := by
+    w903476 T w441847 (fun x x' => F * len (x.map (w300223 e)) (x'.map (w300223 e))) dp (1000013/1000000 * e) η' := by
   intro r hr
   have h₀ := h _ (List.mem_map.2 ⟨r, hr, rfl⟩)
   rw [w559550] at h₀
@@ -61,7 +61,7 @@ private theorem rate {T : w673368} {w441847 : T.V → ℝ} {e : ℝ}
 
 theorem transfer (I : Inputs s F m) (b : Bounded adjusted s.base scale)
     (hd : s.δ ≤ 1) (hn : s.base.N ≤ 1) (he : 0 ≤ ε) (hj : 0 < J)
-    (pay : F * error s ε ≤ (1-e)*(e/10))
+    (pay : F * error s ε ≤ (1-e)*(e/14))
     (frames : Arithmetic.Frames adjusted s.base scale capacity m D J ε (graph.list s initial)) :
     Required D J := by
   have km := I.km

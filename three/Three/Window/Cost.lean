@@ -24,9 +24,9 @@ variable {s : Volume.Scale} {F J ε : ℝ} {m Q D : ℕ}
 
 theorem pays {V z : ℕ} (hz : 0 < z)
     (scale_eq : s.base.N = 18/125)
-    (cost : (13*125+6*18)*230*capacity*V*10*79627^2 ≤ 18*79626*(z^9*79228162514264337593543950336)) :
-    (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(e/10) := by
-  have h : (13*(125:ℝ)+6*18)*230*capacity*V*10*79627^2 ≤ 18*79626*((z:ℝ)^9*79228162514264337593543950336) := by
+    (cost : (13*125+6*18)*230*capacity*V*14*77563^2 ≤ 18*77562*(z^9*79228162514264337593543950336)) :
+    (V:ℝ)*Balance.error s (tolerance (z^2)) ≤ (1-e)*(e/14) := by
+  have h : (13*(125:ℝ)+6*18)*230*capacity*V*14*77563^2 ≤ 18*77562*((z:ℝ)^9*79228162514264337593543950336) := by
     exact_mod_cast cost
   have q : 0 < (z:ℝ) := Nat.cast_pos.mpr hz
   rw [Balance.error,square_rate,scale_eq,e]
@@ -40,7 +40,7 @@ structure Geometry (s : Volume.Scale) (F : ℝ) (m Q : ℕ) : Prop where
   width : s.base.N ≤ 1
   enough : scale ≤ Q
   slack : 2*m ≤ Q^60
-  pay : F * Balance.error s (tolerance Q) ≤ (1-e)*(e/10)
+  pay : F * Balance.error s (tolerance Q) ≤ (1-e)*(e/14)
 
 variable {A : v746865} {d : v622112 A} {K : w444176 d 2}
 
