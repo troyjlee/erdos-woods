@@ -58,10 +58,13 @@ def filtered_score_interval : Prop :=
       let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
       let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
       let P := fun x y : ℕ =>
-        ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
-          (∃ u v : ℕ, u.Prime ∧ v.Prime ∧ u ≠ v ∧ u ∣ s+1 ∧ v ∣ s+1 ∧
-            ¬u ∣ x+1 ∧ ¬v ∣ x+1) ∧
-          ((∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) → (x+1)^2 < s)
+        let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
+        ∃ s : ℕ, 218 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+          (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
+            q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
+          (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
+            K s (s+1) c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1) ∧
+          ¬(∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2)
       4 ≤ D → (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*D^4 →
       b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
       (a ∣ b → ¬ b+1 ∣ (a+1)^4) → (a+1 ∣ b+1 → ¬ b ∣ a^4) →
@@ -1433,16 +1436,19 @@ def Shared.dividing_gap : Prop :=
   ∀ {x y : ℕ}, 1 < x → x < y →
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
-    ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+    ∃ s : ℕ, 218 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
 
 def Shared.gap_candidate : Prop :=
   ∀ {x y : ℕ}, 1 < x → x < y →
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
-    ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
-      (∃ u v : ℕ, u.Prime ∧ v.Prime ∧ u ≠ v ∧ u ∣ s+1 ∧ v ∣ s+1 ∧
-        ¬u ∣ x+1 ∧ ¬v ∣ x+1) ∧
-      ((∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) → (x+1)^2 < s)
+    let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
+    ∃ s : ℕ, 218 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+      (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
+        q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
+      (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
+        K s (s+1) c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1) ∧
+      ¬(∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2)
 
 def Shared.score_failure : Prop :=
   ∀ {a b : ℕ}, 1 < a → a < b → 6 ∣ b-a →
@@ -1453,6 +1459,34 @@ def Shared.score_failure : Prop :=
     4 ≤ D ∧ (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*D^4 ∧
     b+1 ≠ (a+1)^2 ∧ ¬(b ∣ a^3 ∧ b+1 ∣ (a+1)^3) ∧
     (a ∣ b → ¬ b+1 ∣ (a+1)^4) ∧ (a+1 ∣ b+1 → ¬ b ∣ a^4)
+
+def Shared.endpoint_no_squares : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    ¬(∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2)
+
+def Shared.endpoint_residue_prime : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    2*(y-x) = x*(x+1)*(x+2)*s →
+    ∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
+      q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)
+
+def Shared.multiplier_classes : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2 < s → 2*(y-x) = x*(x+1)*(x+2)*s →
+    let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
+    ∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧ K s (s+1) c ∧
+      a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1
+
+def Shared.dividing_gap_101 : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 101 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

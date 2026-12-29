@@ -476,3 +476,11 @@ example : MeanScaleReference.Shared.dividing_gap := ErdosWoods.Three.Benelux.Sha
 example : MeanScaleReference.Shared.gap_candidate := ErdosWoods.Three.Benelux.Shared.gap_candidate
 
 example : MeanScaleReference.Shared.score_failure := ErdosWoods.Three.Benelux.Shared.score_failure
+
+example : MeanScaleReference.Shared.endpoint_no_squares := ErdosWoods.Three.Benelux.Shared.endpoint_no_squares
+
+example : MeanScaleReference.Shared.endpoint_residue_prime := ErdosWoods.Three.Benelux.Shared.endpoint_residue_prime
+
+example : MeanScaleReference.Shared.multiplier_classes := ErdosWoods.Three.Benelux.Shared.multiplier_classes
+
+example : MeanScaleReference.Shared.dividing_gap_101 := ErdosWoods.Three.Benelux.Shared.dividing_gap_101

@@ -177,7 +177,9 @@ def main (args : List String) : IO Unit := do
        `Descent.upper_comparison, `Descent.lower_comparison, `Shared.score_up_iff,
        `Shared.score_up_match_iff, `Shared.score_down_iff, `Shared.score_down_even_iff,
        `Shared.endpoint_support, `Shared.square_score_gap, `Shared.dividing_gap,
-       `Shared.gap_candidate, `Shared.score_failure]
+       `Shared.gap_candidate, `Shared.score_failure,
+       `Shared.endpoint_no_squares, `Shared.endpoint_residue_prime, `Shared.multiplier_classes,
+       `Shared.dividing_gap_101]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

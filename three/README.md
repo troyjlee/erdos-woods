@@ -747,15 +747,16 @@ There are [exact tests at a dividing column](Three/BeneluxScoreDivides.lean).
 * If $a\mid b$, the first comparison fails exactly when $a+2\mid b+2$ and $4\nmid b$.
 * If $a+1\mid b+1$, the second fails exactly when $a-1\mid b-1$, $4\mid a-1$, $4\mid b-1$ and $a\ge13$.
 
-Consequently, if both interior entries divide their partners and this pair witnesses failure in a matching triple, all three entries divide. Only in this case does the interval theorem impose the following extra filter. At least one of the two choices $(x,y)=(a,b)$ and $(x,y)=(a-1,b-1)$ must satisfy the three conditions of [GapCandidate](Three/BeneluxScoreGap.lean).
+Consequently, if both interior entries divide their partners and this pair witnesses failure in a matching triple, all three entries divide. Only in this case does the interval theorem impose the following extra filter. At least one of the two choices $(x,y)=(a,b)$ and $(x,y)=(a-1,b-1)$ must satisfy [GapCandidate](Three/BeneluxScoreGap.lean). Write $X=x+1$. The filter requires all of the following.
 
-1. There is an integer $s\ge101$ with $2(y-x)=s x(x+1)(x+2)$.
-2. Two distinct primes dividing $s+1$ do not divide $x+1$.
-3. If $y=xu^2$ and $y+2=(x+2)v^2$ for integers $u,v$, then $s>(x+1)^2$.
+1. There is an integer $s\ge218$ with $2(y-x)=s x(x+1)(x+2)$.
+2. There are a squarefree divisor $1<d<s+1$ of $s+1$ and a prime $q\mid s+1$ with $\gcd(d,X)=1$, $q\nmid Xd$ and $2dz^2\equiv2\pmod{sXq}$ for some $z$.
+3. Three distinct squarefree integers $a_0,a_1,a_2$ pass the congruence $2a_i z_i^2\equiv2\pmod s$ for suitable $z_i$. Both $a_0,a_2$ divide $s+1$ and are coprime to each other. The middle one $a_1$ divides both $s-2$ and $X$.
+4. The equalities $y=xu^2$ and $y+2=(x+2)v^2$ cannot both hold for integers $u,v$.
 
 For a fixed pair the two possible multipliers are $2D/(a+2)$ and $2D/(a-1)$. This filter is a necessary condition on a pair witnessing a triple. It does not require that every individual pair failing a comparison extend to a triple.
 
-### Why the multiplier is at least 101
+### Why the multiplier is at least 218
 
 Suppose $1<x<y$ form a matching triple and $x+i\mid y+i$ at every position. Set $X=x+1$, $Y=y+1$, $H=\gcd(x,2)$ and let $C$ be the common reduced gap. The [center identity](Three/BeneluxScoreFrame.lean) gives $s=2C/H$. The two [endpoint quotients](Three/BeneluxScorePrimes.lean) $U=y/x$ and $W=(y+2)/(x+2)$ are coprime integers greater than one. Every prime of $UW$ divides $s+1$ and is absent from $X$.
 
@@ -772,7 +773,27 @@ $$
 (2d-s)sX^2=d(d-4).
 $$
 
-For $s\ge9$ the [square estimate](Three/BeneluxScoreSquares.lean) gives $4<d<s$. Then $2d-s$ is a positive integer, so $sX^2< s^2$. In each surviving case the congruences give $s\le X^2$, a contradiction. The earlier [Pell theorem](Three/BeneluxOverlapPair.lean) also rules out two square quotients in a matching triple, without a size condition. The square estimate above does not require matching prime supports. The existence of a triple with a larger multiplier remains open.
+For $s\ge9$ the [square estimate](Three/BeneluxScoreSquares.lean) gives $4<d<s$. Then $2d-s$ is a positive integer, so $sX^2< s^2$. In each surviving case the congruences give $s\le X^2$, a contradiction. The earlier [Pell theorem](Three/BeneluxOverlapPair.lean) also rules out two square quotients in a matching triple, without a size condition. The square estimate above does not require matching prime supports. This proves the first cutoff of 101.
+
+**The residue tests.** The [Pell obstruction](Three/BeneluxScoreResidue.lean) ensures that at least one of $U,W$ is nonsquare. Take its squarefree part $d$ and a prime $q$ of the other quotient. For example, when $U=dz^2$ we have
+
+$$
+2dz^2=2+s(x+1)(x+2),\qquad q\mid x+2.
+$$
+
+This gives the second filter above. [Keeping the prime from the opposite endpoint](Three/BeneluxScoreOpposite.lean) strengthens the modulus from $sX$ to $sXq$.
+
+The [three squarefree parts](Three/BeneluxScoreClasses.lean) of $U,Y/X,W$ give the third filter. They are distinct by the Pell theorem. The center identity $2(Y/X)+s-2=sX^2$ puts the center primes in $s-2$. In particular these conditions apply to arbitrarily large multipliers.
+
+| Range | Verified exclusion |
+| --- | --- |
+| 101 through 121 | [Prime and valuation conditions](Three/BeneluxEdgeResidue.lean) leave 101 and 119. In both cases $3\mid X$, and the required square does not exist modulo 3, 7 or 101. |
+| 122 | [The two endpoint primes](Three/BeneluxScoreOpposite.lean) must be 3 and 41. Neither is a square modulo the other. |
+| 123 | [Reduction modulo 3](Three/BeneluxScoreClasses.lean) leaves only the classes 1 and 31 for three distinct squarefree parts. |
+| 124 through 217 | A [kernel-checked finite sieve](Three/BeneluxEdgeRangeNext.lean) tests divisors of $s+1$ against the center prime $p$ and the opposite prime $q$. Since $p^2\mid s-2$, only $p\le13$ need be considered. Only 170 and 171 survive. |
+| 170 and 171 | [Three distinct classes are impossible](Three/BeneluxScoreConsecutive.lean). For 170 only 1 and 19 survive, and for 171 only 1 and 43 survive. |
+
+Thus [dividing_gap](Three/BeneluxScoreGap.lean) gives $y-x\ge109x(x+1)(x+2)$ whenever all three smaller entries divide. The proof makes no assertion that equality is attainable. The comparison problem at larger multipliers and in the absence of these divisibilities remains open.
 
 ### Cases and searches for the size tests
 
@@ -1181,7 +1202,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 119 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 123 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
