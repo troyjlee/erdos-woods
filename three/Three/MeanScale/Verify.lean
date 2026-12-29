@@ -7,6 +7,7 @@ Use `certificate` to check the numerical lower limit separately.
 Use `catalogue` to check the least slope for the three multiplicities.
 Use `benelux` to check the two-term reduction, finite search and divisibility restrictions.
 Use `benelux-43` for the larger reverse exponent 43 calculation.
+Use `benelux-44` for the height, valuation and reciprocity restrictions.
 Use `benelux-large` with the separate original Project 11 build.
 After compiling Interval.lean, `interval` checks the joint statements on top of
 the two imported bounds and `interval-full` replays everything from scratch.
@@ -120,6 +121,11 @@ def main (args : List String) : IO Unit := do
   | ["benelux-43"] =>
     verify `Three.BeneluxScanExclusion `ErdosWoods.Three.Benelux
       [`Search43.reverse_43, `Search43.large_drop]
+  | ["benelux-44"] =>
+    verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
+      [`Aligned.endpoint, `Aligned.ceiling_44, `Aligned.neutral_bound,
+       `Aligned.odd_change, `Cross.odd_parts, `Cross.cube_row,
+       `Cross.cube_quotient, `Cross.middle_row_512, `Cross.middle_row]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,
@@ -159,4 +165,4 @@ def main (args : List String) : IO Unit := do
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three intervalTargets true
   | ["interval-full"] => verify `Interval `ErdosWoods.Three intervalTargets
-  | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, benelux-43, catalogue, certificate, interval or interval-full"
+  | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, benelux-43, benelux-44, catalogue, certificate, interval or interval-full"

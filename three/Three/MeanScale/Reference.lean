@@ -745,6 +745,85 @@ def Search43.large_drop : Prop :=
       0 < (y+s).factorization p ∧ 43*(y+s).factorization p < (x+s).factorization p ∧
       p^44 ∣ x+s
 
+def Aligned.endpoint : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    ((2 ∣ x+i ∧ ¬4 ∣ x+i ∧ 2 ∣ y+i ∧ ¬4 ∣ y+i) → y < 2^1222) ∧
+    ((2 ∣ x+j ∧ ¬4 ∣ x+j ∧ 2 ∣ y+j ∧ ¬4 ∣ y+j) → y < 2^860) ∧
+    ((2 ∣ x+k ∧ ¬4 ∣ x+k ∧ 2 ∣ y+k ∧ ¬4 ∣ y+k) → y < 2^450)
+
+def Aligned.ceiling_44 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    x%8 = y%8 → y < 2^1222
+
+def Aligned.neutral_bound : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    (∏ p ∈ (x+i).primeFactors.filter (fun p => (x+i).factorization p = (y+i).factorization p),
+      p^((x+i).factorization p)) *
+    (∏ p ∈ (x+j).primeFactors.filter (fun p => (x+j).factorization p = (y+j).factorization p),
+      p^((x+j).factorization p)) *
+    (∏ p ∈ (x+k).primeFactors.filter (fun p => (x+k).factorization p = (y+k).factorization p),
+      p^((x+k).factorization p)) ≤ 5
+
+def Aligned.odd_change : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    x%8 = y%8 → ∀ s < 3, ∀ p ∈ (x+s).primeFactors, p ≠ 2 →
+      (x+s).factorization p ≠ (y+s).factorization p
+
+def Cross.odd_parts : Prop :=
+  ∀ {x y r s u v : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x%8 = 0 → y%8 = 6 → x = 2^r*u → y+2 = 2^s*v →
+    u%2 = 1 → v%2 = 1 →
+    u%4 = 3 ∧ v%4 = 1 ∧ (Even r → Odd s → v%8 = 1) ∧ (Odd r → Even s → u%8 = 7)
+
+def Cross.cube_row : Prop :=
+  ∀ {x y i j L : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    i < 3 → j < 3 → (i+2=j ∨ j+2=i) →
+    y+i ∣ (x+i)^2 → (x+j)^3 = (y+j)*L → x%8 ≠ y%8 →
+    (y%32 = if i=0 then 6 else 24) ∧ L%4 = 1
+
+def Cross.cube_quotient : Prop :=
+  ∀ {x y i j r u L : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    i < 3 → j < 3 → (i+2=j ∨ j+2=i) →
+    y+i ∣ (x+i)^2 → (x+j)^3 = (y+j)*L → x%8 ≠ y%8 →
+    x+i = 2^r*u → u%2 = 1 → Even r →
+    (y%64 = if i=0 then 6 else 56) ∧ L%8 = 1
+
+def Cross.middle_row_512 : Prop :=
+  ∀ {x y i j r u v L n M : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    (i=0 ∧ j=2 ∨ i=2 ∧ j=0) →
+    x+i = 2^r*u → y+j = 2^7*v → u%2 = 1 → v%2 = 1 →
+    9 ≤ r → (x+j)^7 = (y+j)*L →
+    (n=2 ∨ n=3) → (x+1)^n = (y+1)*M →
+    L%4 = 1 ∧ M%512 = if i=2 ∧ n=2 then 129 else 383
+
+def Cross.middle_row : Prop :=
+  ∀ {x y i j r u v L n M : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    (i=0 ∧ j=2 ∨ i=2 ∧ j=0) →
+    x+i = 2^r*u → y+j = 2^7*v → u%2 = 1 → v%2 = 1 →
+    10 ≤ r → Even r → (x+j)^7 = (y+j)*L →
+    (n=2 ∨ n=3) → (x+1)^n = (y+1)*M →
+    L%8 = 1 ∧ M%1024 = if i=2 ∧ n=2 then 129 else 895
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →

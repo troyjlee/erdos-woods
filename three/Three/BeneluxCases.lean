@@ -1,3 +1,5 @@
+import Three.BeneluxNeutral44
+import Three.BeneluxCrossRow
 import Three.BeneluxInitial
 import Three.BeneluxNextExclusion
 import Three.BeneluxTightDyadic

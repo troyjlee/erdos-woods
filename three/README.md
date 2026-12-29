@@ -120,6 +120,17 @@ This holds without any bound on the exponents. For odd starts, compare the Jacob
 
 If the residues differ and the endpoints $i,j$ satisfy $Y_i\mid X_i^2$ and $Y_j\mid X_j^3$, then $8\mid X_i$ and $Y_j\equiv8\pmod{16}$. For $B=g_i^2/Y_i$ we have $Y_i=B(Y_i/g_i)^2$. Since $Y_i$ is twice an odd integer and $Y_i/g_i$ is odd, [the residue of $B$](Three/BeneluxTripleSixteen.lean) is $6\bmod16$ for $i=0$ and $10\bmod16$ for $i=2$. In particular $B\ge6$.
 
+For starts in different residue classes, write the start congruent to $0$ as $2^r u$ and the start congruent to $6$ as $2^s v-2$, with $u,v$ odd. [A further reciprocity calculation](Three/BeneluxCrossOdd.lean) gives $u\equiv3$ and $v\equiv1\pmod4$. If $r$ is even and $s$ odd, then $v\equiv1\pmod8$. If $r$ is odd and $s$ even, then $u\equiv7\pmod8$.
+
+For the square and cube at opposite endpoints and $x\not\equiv y\pmod8$, set $L=X_j^3/Y_j$ at the cube position. The [resulting restrictions](Three/BeneluxCrossRow.lean) are
+
+| Square position $i$ | $y\bmod32$ | $L\bmod4$ | $y\bmod64$ if $v_2(X_i)$ is even | $L\bmod8$ if $v_2(X_i)$ is even |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 6 | 1 | 6 | 1 |
+| 2 | 24 | 1 | 56 | 1 |
+
+The same argument applies when the forward seventh power occurs at an endpoint $b$ with $v_2(Y_b)=7$. Suppose the other endpoint $a$ has $v_2(X_a)\ge9$ and the middle quotient is $M=X_1^n/Y_1$ for $n=2$ or $3$. Then $M\equiv383\pmod{512}$ except when $a=2$ and $n=2$, when the residue is 129. If $v_2(X_a)$ is even, the residues modulo 1024 are respectively 895 and 129.
+
 ## Mixed forward powers
 
 Suppose the three supports match. Number the positions $i,j,k$ in any order. The first line below concerns $Y_i\mid X_i^2$, $Y_j\mid X_j^3$, $Y_k\mid X_k^7$. Here the 7 is a **forward** exponent. The lower bounds in the second column apply to every choice of reverse exponents with $X_s\mid Y_s^{f_s}$.
@@ -281,6 +292,37 @@ $$
 Since $L\le C^{128}J$, we get $K^9A^{75}\le2^{151}C^{540}$. For $C\ge29$ we also have [a comparison](Three/BeneluxScanSizes.lean) $L^7\le2^{11}K^{16}$. Taking seventh powers in the joint bound now gives $A^{525}C^{700}\le2^{1112}K^{17}$. Thus a whole interval of cube bases gives an upper bound on $K$ from its right endpoint and, above 28, a lower bound from its left endpoint.
 
 Lean proves that the [row generator](Three/BeneluxScanRows.lean) covers all possible quotients and that the [interval tests](Three/BeneluxScanSound.lean) retain any matching pair. The [kernel checks](Three/BeneluxScanChecked.lean) cover 37 consecutive intervals, from $[2,5]$ through $[3090,3530]$. No pair passes the size, congruence and remainder tests for either distance. The [two Python implementations](reverse-search/README.md) give independent numerical checks. The Lean proof uses no Python output.
+
+### Restrictions at reverse exponent 44
+
+Keep the forward powers $(2,3,7)$ in any order and suppose $X_s\mid Y_s^{44}$ at every position. The maximum of the least reverse exponents is then exactly 44. This case remains open. We know $y<2^{2324}$ and the [exact even gap condition](#when-a-reverse-exponent-must-reach-45) holds.
+
+At each position take the product of all prime powers whose positive multiplicity is unchanged. [Lean proves](Three/BeneluxNeutral44.lean) the joint bound
+
+$$
+N_s=\prod_{\substack{p\mid X_s\\v_p(X_s)=v_p(Y_s)}} p^{v_p(X_s)},\qquad
+N_i N_j N_k\le5.
+$$
+
+For a forward power $e$ the gcd identity gives the integer residual
+$g_s^{44e-1}/(X_s^{e-1}Y_s^{43})$. An unchanged prime power $p^a$ contributes exactly $p^{43(e-1)a}$ to this integer. Raising the three gcds to the common power $87\cdot131\cdot307$ gives the [comparison](Three/BeneluxAligned.lean)
+
+$$
+x^{162017} N_i^{1729331} N_j^{2296974} N_k^{2940426}
+<2^{3498879} y^{130990}.
+$$
+
+A product of at least 6 would contribute at least $2^{4100000}$ since $6^2\ge2^5$. This contradicts $y^9\le2^{10}x^{11}$ in the large range. Below $2^{250}$, the estimate $y^4\le2^7x^5$ suffices.
+
+When $x\equiv y\pmod8$, one endpoint has $v_2(X_s)=v_2(Y_s)=1$. Its factor of 2 leaves no room for an unchanged odd prime anywhere. Keeping its exact exponent in the comparison gives three [height bounds](Three/BeneluxAligned.lean).
+
+| Forward power at the endpoint with both valuations equal to 1 | Bound on the larger start |
+| ---: | ---: |
+| 2 | $y<2^{1222}$ |
+| 3 | $y<2^{860}$ |
+| 7 | $y<2^{450}$ |
+
+When the starts differ modulo 8, the [reciprocity restrictions](#residues-of-matching-triples) apply. They also hold without assuming a reverse bound.
 
 ## Three reverse squares
 
@@ -707,9 +749,16 @@ lake exe cache get
 LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.BeneluxScanExclusion Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-This uses only Mathlib and its dependencies. The `benelux-43` command checks the exclusion and its prime valuation consequence separately. The `benelux` command checks ninety-five statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
+This uses only Mathlib and its dependencies. Each command replays its own proof dependencies from an empty kernel.
+
+| Command argument | Statements | Scope |
+| --- | ---: | --- |
+| `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
+| `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
+| `benelux-44` | 9 | Height, prime multiplicity and reciprocity restrictions |
 
 ### Rebuild the three-term upper bound
 
@@ -734,9 +783,10 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean certificate
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-43` command checks two further statements about reverse exponent 43. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-43` and `benelux-44` commands check two and nine further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

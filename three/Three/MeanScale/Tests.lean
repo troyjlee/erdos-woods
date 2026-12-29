@@ -215,3 +215,21 @@ example : MeanScaleReference.Next.large_drop := ErdosWoods.Three.Benelux.Next.la
 example : MeanScaleReference.Search43.reverse_43 := ErdosWoods.Three.Benelux.Search43.reverse_43
 
 example : MeanScaleReference.Search43.large_drop := ErdosWoods.Three.Benelux.Search43.large_drop
+
+example : MeanScaleReference.Aligned.endpoint := ErdosWoods.Three.Benelux.Aligned.endpoint
+
+example : MeanScaleReference.Aligned.ceiling_44 := ErdosWoods.Three.Benelux.Aligned.ceiling_44
+
+example : MeanScaleReference.Aligned.neutral_bound := ErdosWoods.Three.Benelux.Aligned.neutral_bound
+
+example : MeanScaleReference.Aligned.odd_change := ErdosWoods.Three.Benelux.Aligned.odd_change
+
+example : MeanScaleReference.Cross.odd_parts := ErdosWoods.Three.Benelux.Cross.odd_parts
+
+example : MeanScaleReference.Cross.cube_row := ErdosWoods.Three.Benelux.Cross.cube_row
+
+example : MeanScaleReference.Cross.cube_quotient := ErdosWoods.Three.Benelux.Cross.cube_quotient
+
+example : MeanScaleReference.Cross.middle_row_512 := ErdosWoods.Three.Benelux.Cross.middle_row_512
+
+example : MeanScaleReference.Cross.middle_row := ErdosWoods.Three.Benelux.Cross.middle_row
