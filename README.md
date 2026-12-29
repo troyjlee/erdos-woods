@@ -165,7 +165,9 @@ A [second criterion](three/README.md#a-size-criterion-using-odd-parts-of-gcds)
 uses the whole odd part of each endpoint gcd. For any counterexample,
 one of two explicit expressions must exceed its threshold in absolute
 value for every choice of powers. Finding powers that always meet
-both thresholds on two-term matches remains open.
+both thresholds on two-term matches remains open. The two searches
+are [finite for any one pair](three/README.md#finite-searches-for-a-fixed-pair),
+with an impractically large general upper bound.
 
 There is also a [single sufficient inequality](three/README.md#a-single-inequality-at-the-first-orders).
 Write $g=\gcd(a,b)$ and $h=\gcd(a+1,b+1)$. It would suffice to show

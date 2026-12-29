@@ -117,7 +117,8 @@ def main (args : List String) : IO Unit := do
   | [] => verify `Three.MeanScale.Main `ErdosWoods.Three.MeanScale upperTargets
   | ["benelux-large"] =>
     verify `Benelux.Range `ErdosWoods.Three.Benelux
-      [`abc_bound_strong, `witness, `reduced_gap_lt, `exception_bound, `above_cutoff, `finite_exceptions, `remaining]
+      [`abc_bound_strong, `witness, `reduced_gap_lt, `exception_bound, `above_cutoff, `finite_exceptions, `remaining,
+       `abc_power, `upper_cutoff, `upper_size_iff]
       (refModule := `Benelux.Reference)
   | ["benelux-43"] =>
     verify `Three.BeneluxScanExclusion `ErdosWoods.Three.Benelux
@@ -159,7 +160,8 @@ def main (args : List String) : IO Unit := do
        `Shared.middle_height, `Shared.middle_square, `Reduced.Orders.lower_strict,
        `Reduced.Orders.upper_strict, `Reduced.Orders.lower_search, `Reduced.Orders.upper_search,
        `Reduced.Orders.upper_n, `Reduced.Orders.upper_spacing, `Descent.upper_lattice,
-       `Descent.lower_lattice, `Descent.odd_failure, `Descent.prime_power_test]
+       `Descent.lower_lattice, `Descent.odd_failure, `Descent.prime_power_test,
+       `Reduced.Orders.upper_exception, `Reduced.Orders.lower_size_iff]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

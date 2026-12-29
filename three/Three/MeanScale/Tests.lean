@@ -404,3 +404,7 @@ example : MeanScaleReference.Descent.lower_lattice := ErdosWoods.Three.Benelux.D
 example : MeanScaleReference.Descent.odd_failure := ErdosWoods.Three.Benelux.Descent.odd_failure
 
 example : MeanScaleReference.Descent.prime_power_test := ErdosWoods.Three.Benelux.Descent.prime_power_test
+
+example : MeanScaleReference.Reduced.Orders.upper_exception := ErdosWoods.Three.Benelux.Reduced.Orders.upper_exception
+
+example : MeanScaleReference.Reduced.Orders.lower_size_iff := ErdosWoods.Three.Benelux.Reduced.Orders.lower_size_iff

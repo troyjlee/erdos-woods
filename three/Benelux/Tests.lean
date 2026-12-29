@@ -13,3 +13,7 @@ example : MeanScaleReference.exception_bound := exception_bound
 example : MeanScaleReference.above_cutoff := above_cutoff
 example : MeanScaleReference.finite_exceptions := finite_exceptions
 example : MeanScaleReference.remaining := remaining
+
+example : MeanScaleReference.abc_power := abc_power
+example : MeanScaleReference.upper_cutoff := upper_cutoff
+example : MeanScaleReference.upper_size_iff := upper_size_iff

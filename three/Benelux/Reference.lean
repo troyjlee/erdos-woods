@@ -60,4 +60,46 @@ def remaining : Prop :=
       ∀ m k : ℕ, m ≠ 0 ∨ k ≠ 0 → (a+i)^m ≠ (b+i)^k) ∧
     (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^3 ∧ ¬ b+1 ∣ (a+1)^4)
 
+def abc_power : Prop :=
+  ∀ {q a b c : ℕ}, 2 ≤ q → 0 < a → 0 < b → a + b = c → a.Coprime b →
+    2^(2^(2^(78+12*q:ℕ):ℕ):ℕ) ≤ c → c^(q-1) ≤ ((a*b*c).primeFactors.prod id)^q
+
+def upper_cutoff : Prop :=
+  ∀ {a b n k T : ℕ}, 0 < a → a < b → (a+1).primeFactors = (b+1).primeFactors →
+    (a+1)^(n+(k+1)) ≠ (b+1)^n →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (form a b n k).1.natAbs ≤ T →
+    let L := (a+1).log2+1
+    let A := L * ((a+2)*(1+2*L)+2)
+    k ≤ max (4*(T+1)).log2 (2^(2^(78+12*(2*A) : ℕ) : ℕ))
+
+def upper_size_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let G := fun x y : ℕ => x.gcd y / 2^(x.gcd y).factorization 2
+    let T := G a b ^ 2
+    let L := (a+1).log2+1
+    let A := L * ((a+2)*(1+2*L)+2)
+    (∃ n k, 0 < n+k ∧ (form a b n k).1.natAbs ≤ T) ↔
+      ∃ n k, 0 < n+k ∧ k ≤ max (4*(T+1)).log2 (2^(2^(78+12*(2*A) : ℕ) : ℕ)) ∧
+        n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1)) ∧
+        (form a b n k).1.natAbs ≤ T
+
 end MeanScaleReference

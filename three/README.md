@@ -633,6 +633,24 @@ In particular $X^2\mid Y$ forces $X<C^2$. One can always take the least possible
 * [Search for a small upper form](Three/BeneluxOrdersFinite.lean). A value $|P_{n,j}|\le T$ bounds $n$ explicitly once $j$ is given. If $a$ is even and $v_2(b)\le v_2(a)$, then $2^j\le T$. In general, assume the second column has no equal positive powers. For [two successful choices](Three/BeneluxOrdersSpacing.lean) with $j<j'$ and $4(T+1)\le 2^j$, one has $n<n'$ and $2^j(b-a)<2(j'+1)(b+1)$.
 * [A direct gcd test](Three/BeneluxDescentLattice.lean). Two simultaneous congruences and a small nonzero determinant suffice for each comparison of odd gcds. For odd $a$ with $a\mid b$ and $a+1\mid b+1$, a failure $G(a+2,b+2)>G(a,b)$ [forces](Three/BeneluxDescentOdd.lean) $D=(a+2)E$, $E\ge10$ and $p^2\mid E-1$ for some prime $p\mid a+1$. If $E-1$ is a prime power $p^j$, [its exponent must be](Three/BeneluxDescentParity.lean) $2v_p(a+1)$.
 
+### Finite searches for a fixed pair
+
+Both existence questions in the odd-part criterion admit explicit finite search bounds for **each** Benelux pair $1<a<b$. This does not bound the number of pairs. The upper bound is much too large to enumerate in general.
+
+Write $\ell(s)=\lfloor\log_2 s\rfloor$ for positive integers $s$.
+
+* For [the lower form](Three/BeneluxOrdersLower.lean) take $T=G(a+1,b+1)^2$. If there is a solution, there is one with $j\le\ell(T+1)$ and $n\le\max(1,j)$.
+* For [the upper form](Benelux/Orders.lean) take $T=G(a,b)^2$, $L=\ell(a+1)+1$ and $A=L((a+2)(1+2L)+2)$. If there is a solution, there is one satisfying both bounds below.
+
+$$
+j\le\max\left(\ell(4(T+1)),2^{2^{78+24A}}\right),\qquad
+n(b-a)<(b+1)(\ell(T+1)+1+(j+1)L).
+$$
+
+In both searches retain $n,j\ge0$ and $n+j>0$. Equal powers in either column are covered by $(1,0)$.
+
+Here is why the very large upper orders can be excluded. For a large successful order with unequal powers in the second column, [the reduced fraction](Three/BeneluxOrdersBound.lean) satisfies $0<2^j(W-Z)<2Z$ and $W\le 2^{Aj}$. Put $d=W-Z$. Since $W,Z$ are coprime and all their primes divide $a+1$, the primitive sum $d+Z=W$ has radical $R=\operatorname{rad}(dZW)\le d(a+1)$. For $j\ge 2(L+1)$ this forces $R^{2A}<W^{2A-1}$. The [original Project 11 abc estimate](Benelux/ABC.lean) gives the reverse inequality once $W\ge 2^{2^{2^{78+24A}}}$. Now $2^j<2W$ gives the stated cutoff.
+
 ### What is proved for the proposed bound
 
 Write $r=\min(R(b),R(b+1))$, $q=\max(R(b),R(b+1))$ and $T=2^{2^{2^{152}}}$.
@@ -1013,7 +1031,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 83 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 85 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1044,7 +1062,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 83 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 85 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 
@@ -1059,4 +1077,4 @@ lake -f lakefile.benelux.toml env lean -j2 -s65536 --run Three/MeanScale/Verify.
 
 This [separate build](lakefile.benelux.toml) uses the unmodified Project 11 theorem [w439130.w319647](vendor/project-11/src/P/M51623.lean). It writes to `.lake/benelux-build`. The default build uses the specialized sources for the three-term estimate. Keep the two sets of compiled Project 11 modules separate.
 
-The verifier checks seven [independent statements](Benelux/Reference.lean), including the strict bound on the reduced gap, finiteness and the combined restrictions. The cutoff is written with a symbolic integer parameter $n\ge152$ to avoid evaluating the power tower. Taking $n=152$ gives the bound above.
+The verifier checks ten [independent statements](Benelux/Reference.lean), including the strict bound on the reduced gap, finiteness, the combined restrictions and the upper order cutoff. The pair height cutoff is written with a symbolic integer parameter $n\ge152$ to avoid evaluating the power tower. Taking $n=152$ gives the bound above.

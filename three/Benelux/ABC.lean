@@ -71,4 +71,31 @@ theorem abc_bound_strong {n : ℕ} (hn : 152 ≤ n) {a b c : ℕ} (ha : 0 < a) (
   strong_aux hn ha hb eq cop large
 
 #print axioms abc_bound_strong
+
+/-- The exponent loss can be made arbitrarily small by increasing the
+triple logarithm threshold. This will bound the order of an upper form. -/
+theorem abc_power {q a b c : ℕ} (hq : 2 ≤ q) (ha : 0 < a) (hb : 0 < b)
+    (eq : a + b = c) (cop : a.Coprime b) (large : thresholdAt (78+12*q) ≤ c) :
+    c ^ (q-1) ≤ ((a*b*c).primeFactors.prod id) ^ q := by
+  have hc := (threshold_at_four _).trans large
+  have hlog := third_log (n:=78+12*q) large
+  push_cast at hlog
+  have q2 : (2:ℝ) ≤ q := by exact_mod_cast hq
+  have hp : 0 < log (c:ℝ) := log_pos (by exact_mod_cast (show 1 < c by omega))
+  have h := w439130.w319647 a b c ha hb cop eq hc (by linarith only [hlog,q2])
+  let r := (a*b*c).primeFactors.prod id
+  change log (c:ℝ) - log (r:ℝ) ≤ _ at h
+  have d : (0:ℝ) < 12*q := by linarith only [q2]
+  have e := (le_div_iff₀ d).mp (h.trans
+    (div_le_div_of_nonneg_left (by positivity) d (by linarith only [hlog])))
+  have hc' : 0 < c := by omega
+  have hr : 0 < r := Nat.pos_of_dvd_of_pos (Nat.prod_primeFactors_dvd _) (by positivity)
+  change c ^ (q-1) ≤ r ^ q
+  apply (Nat.cast_le (α:=ℝ)).mp
+  rw [Nat.cast_pow, Nat.cast_pow]
+  apply (log_le_log_iff (by positivity) (by positivity)).mp
+  rw [log_pow,log_pow,Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one]
+  linarith only [e]
+
+#print axioms abc_power
 end ErdosWoods.Three.Benelux

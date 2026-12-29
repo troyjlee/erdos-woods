@@ -1038,6 +1038,42 @@ def Descent.prime_power_test : Prop :=
     let D := (b-a)/(g a b * g (a+1) (b+1))
     D = (a+2)*(1+p^j) → G (a+2) (b+2) ≤ G a b
 
+def Reduced.Orders.upper_exception : Prop :=
+  ∀ {a b n k T : ℕ}, 0 < a → a < b → (a+1).primeFactors = (b+1).primeFactors →
+    (a+1)^(n+(k+1)) ≠ (b+1)^n →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (form a b n k).1.natAbs ≤ T →
+    4*(T+1) ≤ 2^k → 2*((a+1).log2+2) ≤ k →
+    let L := (a+1).log2+1
+    let A := L * ((a+2)*(1+2*L)+2)
+    ∃ d Z W : ℕ, 0 < d ∧ 0 < Z ∧ d+Z=W ∧ d.Coprime Z ∧ 2^k < 2*W ∧
+      ((d*Z*W).primeFactors.prod id)^(2*A) < W^(2*A-1)
+
+def Reduced.Orders.lower_size_iff : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let G := fun x y : ℕ => x.gcd y / 2^(x.gcd y).factorization 2
+    let T := G (a+1) (b+1)^2
+    (∃ n k, 0 < n+k ∧ (form a b n k).2.natAbs ≤ T) ↔
+      ∃ n k, 0 < n+k ∧ k ≤ (T+1).log2 ∧ n ≤ max 1 k ∧ (form a b n k).2.natAbs ≤ T
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

@@ -60,10 +60,10 @@ private theorem log_bits (a : ℕ) : Real.log ((a:ℝ)+1) < ((a+1).log2:ℝ)+1 :
   exact f.trans_le (mul_le_of_le_one_right (by positivity)
     (by linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]))
 
-/-- The first order is bounded for each choice of second order, for all pairs. -/
-theorem upper_n (lt : a < b) (small : (upper_form a b n k).natAbs ≤ T) :
+theorem ratio_n (lt : a < b)
+    (bound : 1 ≤ ((T:ℝ)+1) * raw (a+1) (b+1) n k) :
     n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1)) := by
-  have f := Real.log_nonneg (upper_ratio lt small)
+  have f := Real.log_nonneg bound
   unfold raw at f
   push_cast at f
   rw [Real.log_mul (by positivity) (by positivity),
@@ -81,6 +81,11 @@ theorem upper_n (lt : a < b) (small : (upper_form a b n k).natAbs ≤ T) :
     linarith only [h]
   rw [←Nat.cast_sub lt.le] at e
   exact_mod_cast e
+
+/-- The first order is bounded for each choice of second order, for all pairs. -/
+theorem upper_n (lt : a < b) (small : (upper_form a b n k).natAbs ≤ T) :
+    n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1)) :=
+  ratio_n lt (upper_ratio lt small)
 
 private theorem val_lt (ha : 0 < a) (even : 2 ∣ a)
     (dec : b.factorization 2 ≤ a.factorization 2) (n k : ℕ) :
