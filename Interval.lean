@@ -4,6 +4,7 @@ import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
 import Three.BeneluxScoreFilter
+import Three.BeneluxDividing
 /-!
 # The interval left by the three-term estimates
 
@@ -114,6 +115,30 @@ theorem no_outer_fourths {x y : ℕ} (lt : x < y)
 #print axioms ordered_interval
 #print axioms ordered_interval_iff
 
+open Benelux.Shared in
+/-- Restrictions on an ordered matching triple with all three divisibilities. -/
+theorem dividing_interval {x y : ℕ} (lt : x < y)
+    (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
+    (div : ∀ i < 3, x+i ∣ y+i) :
+    1 < x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
+    (∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
+    ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
+      (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p := by
+  obtain ⟨pos,lo,_,hi⟩ := ordered_interval lt (fun i h => (same i h).symm.subset)
+  obtain ⟨p,hp,py⟩ := Nat.exists_prime_and_dvd ((show 1 ≤ x from pos).trans_lt lt).ne'
+  have px : p ∣ x := Nat.dvd_of_mem_primeFactors
+    ((same 0 (by decide)).symm.subset (hp.mem_primeFactors py (pos.trans lt).ne'))
+  have hx := hp.one_lt.trans_le (Nat.le_of_dvd pos px)
+  have l : x ∣ y := div 0 (by decide)
+  have m := div 1 (by decide)
+  have r := div 2 (by decide)
+  obtain ⟨s,bound,eq⟩ := dividing_gap_1129 hx lt same l m r
+  exact ⟨hx,lo,hi,⟨s,bound,eq,multiplier_three hx lt same l r eq,
+    fun _ => centre_not_power hx lt same l m r eq⟩,dividing_jumps hx lt same l m r⟩
+
+#print axioms dividing_interval
+
 open Benelux Benelux.Shared Benelux.Reduced in
 /-- The score test after the small-gap, mixed fourth-power and dividing-triple exclusions. -/
 theorem filtered_score_interval
@@ -122,14 +147,14 @@ theorem filtered_score_interval
       4 ≤ gap a b → (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*gap a b ^4 →
       b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
       (a ∣ b → ¬ b+1 ∣ (a+1)^4) → (a+1 ∣ b+1 → ¬ b ∣ a^4) →
-      (a ∣ b → a+1 ∣ b+1 → GapCandidate a b ∨ GapCandidate (a-1) (b-1)) →
+      (a ∣ b → a+1 ∣ b+1 → DividingCandidate a b ∨ DividingCandidate (a-1) (b-1)) →
       score (a+2) (b+2) ≤ score a b ∧ score (a-1) (b-1) ≤ score (a+1) (b+1)) :
     ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y := by
   have check {a b : ℕ} (ha : 1 < a) (lt : a < b) (low : 2^56 < b)
       (high : b < 2^(2^214723)) (six : 6 ∣ b-a)
       (left : a.primeFactors = b.primeFactors)
       (right : (a+1).primeFactors = (b+1).primeFactors)
-      (full : a ∣ b → a+1 ∣ b+1 → GapCandidate a b ∨ GapCandidate (a-1) (b-1)) :
+      (full : a ∣ b → a+1 ∣ b+1 → DividingCandidate a b ∨ DividingCandidate (a-1) (b-1)) :
       score (a+2) (b+2) ≤ score a b ∧ score (a-1) (b-1) ≤ score (a+1) (b+1) := by
     by_contra bad
     obtain ⟨gd,cut,ne,cubes,f,g⟩ := score_failure ha lt six left right bad
@@ -149,14 +174,14 @@ theorem filtered_score_interval
     refine (check h lt low ((Nat.lt_succ_self y).trans high) six a b ?_).1
     intro dx dm
     have dr := ((score_up_match_iff h lt a b dx).mp l).1
-    exact .inl (gap_candidate h lt same dx dm dr)
+    exact .inl (dividing_candidate h lt same dx dm dr)
   apply r.not_ge
   have ds : 6 ∣ y+1-(x+1) := by rw [Nat.succ_sub_succ_eq_sub];exact six
   refine (check (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt)
     (low.trans (Nat.lt_succ_self y)) high ds b c ?_).2
   intro dm dr
   have dx := ((score_down_iff (Nat.succ_lt_succ hx) (Nat.succ_lt_succ lt) dr).mp r).1
-  exact .inr (gap_candidate h lt same dx dm dr)
+  exact .inr (dividing_candidate h lt same dx dm dr)
 
 #print axioms filtered_score_interval
 

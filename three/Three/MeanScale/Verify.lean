@@ -22,7 +22,7 @@ private def upperTargets : List Name :=
 
 private def intervalTargets : List Name :=
   [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube,
-   `no_reverse_ten, `no_outer_fourths, `size_interval, `refined_size_interval, `score_interval,
+   `no_reverse_ten, `no_outer_fourths, `dividing_interval, `size_interval, `refined_size_interval, `score_interval,
    `filtered_score_interval]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
@@ -184,7 +184,9 @@ def main (args : List String) : IO Unit := do
        `Shared.common_power_small, `Shared.quotient_independent, `Shared.centre_residue,
        `Shared.centre_square,
        `Dividing.endpoint_six, `Shared.quotient_four_independent, `Shared.centre_rigid,
-       `Shared.centre_not_power, `Shared.dividing_gap_531]
+       `Shared.centre_not_power, `Shared.dividing_gap_531,
+       `Shared.even_dependence, `Shared.even_independent, `Shared.dividing_gap_1129,
+       `Shared.dividing_jumps, `Shared.dividing_candidate]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

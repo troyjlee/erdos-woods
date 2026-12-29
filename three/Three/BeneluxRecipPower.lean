@@ -46,7 +46,7 @@ theorem centre_rigid {X V m : ℕ} (hm : 0 < m) (hX : 0 < X)
   obtain ⟨rfl,rfl⟩ := NegativePell.supported hm pa pell sub
   ring
 
-private theorem square_index {p j k : ℕ} (big : 1 < p^j)
+theorem quotient_square_index {p j k : ℕ} (big : 1 < p^j)
     (res : p^k ≡ 1 [MOD p^j+1]) : ∃ u : ℕ, p^k = u^2 := by
   rcases Nat.even_or_odd k with ⟨w,hw⟩|⟨w,hw⟩
   · exact ⟨p^w,by rw [hw,pow_add,pow_two]⟩
@@ -101,7 +101,7 @@ theorem centre_power {X V p j : ℕ} (hx : 1 < X) (hp : p.Prime) (hj : 0 < j)
     apply Nat.ModEq.add_right_cancel' (p^j)
     rw [←vk,eq,add_comm 1]
     simp [Nat.ModEq]
-  have square : ∃ u : ℕ, V=u^2 := by rw [vk];exact square_index big res
+  have square : ∃ u : ℕ, V=u^2 := by rw [vk];exact quotient_square_index big res
   have ord := order hp hj jk (by rw [←vk];exact eq) (by omega : 0 < X)
   rw [ord,mul_comm 2,pow_mul] at eq
   exact centre_rigid (Nat.pow_pos hp.pos) (by omega) eq supp (Nat.ordProj_dvd _ _) square

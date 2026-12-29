@@ -208,10 +208,13 @@ concerns matching triples with $1<x<y$ and $x+i\mid y+i$ for $0\le i<3$.
 In that case Lean proves
 
 $$
-2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge531.
+2(y-x)=s x(x+1)(x+2)\quad\text{for an integer }s\ge1129.
 $$
 
-In addition, $s+1$ has at least three distinct prime factors, and
+The theorem `dividing_interval` in [Interval.lean](Interval.lean) also proves
+that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
+for every prime $p$. Each position requires a large jump in a prime
+exponent. In particular,
 $y\nmid x^6$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^6$.
 These [restrictions](three/README.md#when-all-three-entries-divide)
 leave the general case of three divisibilities open.
@@ -230,10 +233,10 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the ten theorems and prints their axioms.
+The first Lean command checks the eleven theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`,
-`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths`, `size_interval`,
+`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths`, `dividing_interval`, `size_interval`,
 `refined_size_interval`, `score_interval` and `filtered_score_interval` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.

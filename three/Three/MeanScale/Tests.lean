@@ -508,3 +508,13 @@ example : MeanScaleReference.Shared.centre_rigid := ErdosWoods.Three.Benelux.Sha
 example : MeanScaleReference.Shared.centre_not_power := ErdosWoods.Three.Benelux.Shared.centre_not_power
 
 example : MeanScaleReference.Shared.dividing_gap_531 := ErdosWoods.Three.Benelux.Shared.dividing_gap_531
+
+example : MeanScaleReference.Shared.even_dependence := ErdosWoods.Three.Benelux.Shared.even_dependence
+
+example : MeanScaleReference.Shared.even_independent := ErdosWoods.Three.Benelux.Shared.even_independent
+
+example : MeanScaleReference.Shared.dividing_gap_1129 := ErdosWoods.Three.Benelux.Shared.dividing_gap_1129
+
+example : MeanScaleReference.Shared.dividing_jumps := ErdosWoods.Three.Benelux.Shared.dividing_jumps
+
+example : MeanScaleReference.Shared.dividing_candidate := ErdosWoods.Three.Benelux.Shared.dividing_candidate

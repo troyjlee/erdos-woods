@@ -747,12 +747,15 @@ There are [exact tests at a dividing column](Three/BeneluxScoreDivides.lean).
 * If $a\mid b$, the first comparison fails exactly when $a+2\mid b+2$ and $4\nmid b$.
 * If $a+1\mid b+1$, the second fails exactly when $a-1\mid b-1$, $4\mid a-1$, $4\mid b-1$ and $a\ge13$.
 
-Consequently, if both interior entries divide their partners and this pair witnesses failure in a matching triple, all three entries divide. Only in this case does the interval theorem impose the following extra filter. At least one of the two choices $(x,y)=(a,b)$ and $(x,y)=(a-1,b-1)$ must satisfy [GapCandidate](Three/BeneluxScoreGap.lean). Write $X=x+1$. The filter requires all of the following.
+Consequently, if both interior entries divide their partners and this pair witnesses failure in a matching triple, all three entries divide. Only in this case does the interval theorem impose the following extra filter. At least one of the two choices $(x,y)=(a,b)$ and $(x,y)=(a-1,b-1)$ must satisfy [DividingCandidate](Three/BeneluxDividing.lean). Write $X=x+1$. The filter requires all of the following.
 
-1. There is an integer $s\ge218$ with $2(y-x)=s x(x+1)(x+2)$.
+1. There is an integer $s\ge1129$ with $2(y-x)=s x(x+1)(x+2)$.
 2. There are a squarefree divisor $1<d<s+1$ of $s+1$ and a prime $q\mid s+1$ with $\gcd(d,X)=1$, $q\nmid Xd$ and $2dz^2\equiv2\pmod{sXq}$ for some $z$.
 3. Three distinct squarefree integers $a_0,a_1,a_2$ pass the congruence $2a_i z_i^2\equiv2\pmod s$ for suitable $z_i$. Both $a_0,a_2$ divide $s+1$ and are coprime to each other. The middle one $a_1$ divides both $s-2$ and $X$.
 4. The equalities $y=xu^2$ and $y+2=(x+2)v^2$ cannot both hold for integers $u,v$.
+5. The [cross congruences](Three/BeneluxScoreClasses.lean) require $2a_i z^2\equiv2\pmod X$ for each endpoint class $a_i$, with separate witnesses $z$. The middle class passes the same test modulo each endpoint class. For odd $s$ the middle class is 1 modulo 4.
+6. The number $s+1$ has at least three distinct prime factors. No $s=2(1+p^j)$ with $p$ prime is possible.
+7. The larger entries must fail all three power divisibilities in the [next set of restrictions](#when-all-three-entries-divide).
 
 For a fixed pair the two possible multipliers are $2D/(a+2)$ and $2D/(a-1)$. This filter is a necessary condition on a pair witnessing a triple. It does not require that every individual pair failing a comparison extend to a triple.
 
@@ -793,11 +796,17 @@ The [three squarefree parts](Three/BeneluxScoreClasses.lean) of $U,Y/X,W$ give t
 | 124 through 217 | A [kernel-checked finite sieve](Three/BeneluxEdgeRangeNext.lean) tests divisors of $s+1$ against the center prime $p$ and the opposite prime $q$. Since $p^2\mid s-2$, only $p\le13$ need be considered. Only 170 and 171 survive. |
 | 170 and 171 | [Three distinct classes are impossible](Three/BeneluxScoreConsecutive.lean). For 170 only 1 and 19 survive, and for 171 only 1 and 43 survive. |
 
-Thus [dividing_gap](Three/BeneluxScoreGap.lean) gives $y-x\ge109x(x+1)(x+2)$ whenever all three smaller entries divide. The proof makes no assertion that equality is attainable. The comparison problem at larger multipliers and in the absence of these divisibilities remains open.
+Thus [dividing_gap](Three/BeneluxScoreGap.lean) gives $y-x\ge109x(x+1)(x+2)$ whenever all three smaller entries divide. The next argument uses this initial bound to rule out equality and extend the range.
 
 ### When all three entries divide
 
-The following restrictions hold for every matching triple with $1<x<y$ and all three divisibilities. A complete exclusion of this case remains open.
+Suppose $x<y$ have equal prime supports at each position and $x+i\mid y+i$ for $i=0,1,2$. The theorem [dividing_interval](../Interval.lean) proves $x>1$, the previously proved size bounds on $y$ and a stronger gap bound
+
+$$
+2(y-x)=s x(x+1)(x+2),\qquad s\ge1129.
+$$
+
+Further results for this case are proved below. A complete exclusion of this case remains open.
 
 The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](Three/BeneluxCenterSeven.lean) give
 
@@ -807,15 +816,37 @@ $$
 
 Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At the center some exponent increases by a factor greater than seven. Indeed, if $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
 
-For the endpoints put $h=1$ on the left and $h=-1$ on the right. If the larger endpoint divides $(X-h)^6$ with cofactor $B$, then $4(X-h)^5=2B(2+sX(X+h))$. The [first reduction](Three/BeneluxQuotCarry.lean) gives $2B=62X-2h+tX(X+h)$. For $t<0$ this bounds $X$ by 63. For $t>0$ a second reduction gives $1\le t(4X-28h-st)\le300$ and a quadratic in $X$. Two finite checks leave only $t=0$. Then $B=31X-h$ divides $30^5$. The [remaining divisors](Three/BeneluxQuotThirty.lean) give no match.
+For the endpoints put $h=1$ on the left and $h=-1$ on the right. If the larger endpoint divides $(X-h)^6$ with cofactor $B$, then $4(X-h)^5=2B(2+sX(X+h))$. The [first reduction](Three/BeneluxQuotCarry.lean) gives $2B=62X-2h+tX(X+h)$. For $t<0$ this bounds $X$ by 63. For $t>0$ a second reduction gives $1\le t(4X-28h-st)\le300$ and a quadratic in $X$. After excluding $B=1$ and $B=X-h$ by the [earlier power tests](Three/BeneluxEndpointFive.lean), two finite checks leave only $t=0$. Then $B=31X-h$ divides $30^5$. The [remaining divisors](Three/BeneluxQuotThirty.lean) give no match.
 
 The [center prime](Three/BeneluxRecipCentre.lean) with this increase has $X=p^e T$ with $p\nmid T$ and $s-2=p^{2e}A$ with $A\equiv2T^2\pmod{p^{2e}}$. If $p=2$, then $e\ge3$ and $A\equiv2\pmod{16}$. In particular, if $s-2$ is a square then [some prime dividing both its square root and $X$](Three/BeneluxRecipSplit.lean) is $1$ or $7$ modulo 8.
 
 A [negative Pell equation](Three/BeneluxRecipPell.lean) excludes [every $s=2(1+p^j)$](Three/BeneluxRecipPower.lean) for a prime $p$. In that case $V+p^j=(p^j+1)X^2$, and $V$ must be a power of $p$. Congruences force $V$ and $p^j$ to be squares, with $p^j\mid X^2$. The Pell argument then forces $Y=X^5$, contradicting multiplicative independence of the centers.
 
+In fact, for every even $s=2(N+1)$, $V$ and $N$ are multiplicatively independent. For $N,X>1$ the [center equation](Three/BeneluxCenterDependence.lean) $V+N=(N+1)X^2$ has a dependent solution exactly when $N=X^2$ and $V=X^4$. This classification uses no hypotheses on neighboring entries. Matching triples exclude that solution.
+
 The three quotients $U,V,W$ and $s+1$ are [multiplicatively independent](Three/BeneluxQuotRank.lean). In particular, $s+1$ must have [at least three distinct prime factors](Three/BeneluxQuotThree.lean). With only two primes, $U$ and $W$ would be powers of these primes separately. Their congruences modulo $s$ would force a common exponent at least four. [Spacing of powers](Three/BeneluxQuotSplit.lean) bounds that common exponent by three in this case.
 
 Combining these tests gives [a stronger bound](Three/BeneluxQuotBound.lean) of $s\ge531$. The [finite check](Three/BeneluxQuotRange.lean) from 218 through 530 leaves 398 and 443. For [398](Three/BeneluxRecipPeriod.lean) the endpoints must use 7 and 19 separately. For [443](Three/BeneluxRecipThree.lean) the corresponding bases are 2 and 37. The orders modulo the multiplier force both endpoint exponents to be multiples of 9 or both to be multiples of 13, respectively. Either conclusion contradicts the spacing bound.
+
+### From 531 to 1129
+
+The same [residue check](Three/BeneluxQuotRange.lean) through 1128 leaves nine multipliers at least 531. [Four more cases](Three/BeneluxQuotFinal.lean) fall to the following arguments.
+
+* At [531](Three/BeneluxQuotPure.lean), $V$ is a power of 23 and at least one endpoint is a power of 2, 7 or 19. The orders modulo 59 force adjacent quotients to be 29th powers, violating [the bound on common exponents](Three/BeneluxQuotAdjacent.lean).
+* At [587 and 803](Three/BeneluxQuotTwin.lean), $3\mid X$ excludes 3 at the endpoints. The two remaining orders have common factor 293 at 587 and common factor 9 at 803.
+* At [827](Three/BeneluxRecipNine.lean), the exponent of 3 in either endpoint quotient is zero or two. The other possible primes, 2 and 23, are nonsquares modulo 5, which divides $X$. Both endpoint quotients would be squares.
+
+For the [last five cases](Three/BeneluxQuotClasses.lean), a center prime $p$ divides $X$. Testing the two endpoint squarefree parts modulo $s$ and $p$ leaves at most two values, 1 and $e$.
+
+| $s$ | $p$ | $e$ |
+| ---: | ---: | ---: |
+| 849 | 11 | 34 |
+| 857 | 3 | 13 |
+| 911 | 3 | 19 |
+| 965 | 3 | 46 |
+| 1019 | 3 | 85 |
+
+Since the endpoints have different squarefree parts, one of them must have part $e$. The center part must be 1 modulo 4 and pass the square tests modulo $s$ and $e$. The kernel checks that these conditions leave no third part. The entire argument bounds the multiplier without enumerating either starting point.
 
 ### Cases and searches for the size tests
 
@@ -1224,7 +1255,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 135 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 140 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1255,9 +1286,9 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 135 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 140 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
-After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks ten statements, including four finite reductions for the size tests.
+After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 
 ### Rebuild the large-height Benelux proof
 

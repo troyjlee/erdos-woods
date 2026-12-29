@@ -11,12 +11,8 @@ import Three.BeneluxOrdersLower
 import Three.BeneluxOrdersSpacing
 import Three.BeneluxOverlapCommon
 import Three.BeneluxOverlapFive
-import Three.BeneluxEndpointSix
-import Three.BeneluxQuotThree
-import Three.BeneluxQuotRank
+import Three.BeneluxDividing
 import Three.BeneluxQuotBound
-import Three.BeneluxRecipPower
-import Three.BeneluxRecipSplit
 import Three.BeneluxScoreFilter
 
 /-! # Restrictions using both orientations of a matching triple -/

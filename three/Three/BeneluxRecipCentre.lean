@@ -35,9 +35,9 @@ private theorem cofactor {X V s p e T : ℕ} (hp : 0 < p)
   have n : s ≡ 2 [MOD p^(2*e)] := by rw [sa]; simp [Nat.ModEq]
   exact ⟨A,sa,m,(m.of_dvd (pow_dvd_pow p (by omega))).trans (n.mul_right _)⟩
 
-private theorem large_prime {X Y : ℕ} (hx : 0 < X) (hy : 0 < Y)
-    (same : X.primeFactors = Y.primeFactors) (gap : ¬Y ∣ X^7) :
-    ∃ p : ℕ, p.Prime ∧ p ∣ X ∧ 7*X.factorization p < Y.factorization p := by
+theorem high_factor {X Y n : ℕ} (hx : 0 < X) (hy : 0 < Y)
+    (same : X.primeFactors = Y.primeFactors) (gap : ¬Y ∣ X^n) :
+    ∃ p : ℕ, p.Prime ∧ p ∣ X ∧ n*X.factorization p < Y.factorization p := by
   by_contra! all
   apply gap
   rw [←Nat.factorization_le_iff_dvd hy.ne' (Nat.pow_pos hx).ne', Nat.factorization_pow]
@@ -59,7 +59,7 @@ theorem centre_residue {x y s : ℕ} (hx : 1 < x) (lt : x < y)
     ∃ p e T A : ℕ, p.Prime ∧ 0 < e ∧ x+1 = p^e*T ∧ ¬p ∣ T ∧
       s = 2 + p^(2*e)*A ∧ A ≡ s*T^2 [MOD p^(4*e+1)] ∧ A ≡ 2*T^2 [MOD p^(2*e)] ∧
       (p ≠ 2 → ¬p ∣ A) ∧ (p = 2 → 3 ≤ e ∧ A%16 = 2) := by
-  obtain ⟨p,hp,px,up⟩ := large_prime (by omega) (by omega) (same 1 (by decide))
+  obtain ⟨p,hp,px,up⟩ := high_factor (by omega) (by omega) (same 1 (by decide))
     (Dividing.center_seven hx lt same l m r)
   have low : 2 ≤ s := by
     obtain ⟨t,ht,et⟩ := dividing_gap hx lt same l m r

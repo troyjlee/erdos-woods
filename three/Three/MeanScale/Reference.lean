@@ -52,6 +52,14 @@ def ordered_interval : Prop :=
       log (y+1:ℕ) < ((7:ℕ):ℝ)/((12:ℕ):ℝ) * ((2:ℕ):ℝ)^214723 ∧
       y+1 < 2^(2^214723)
 
+def dividing_interval : Prop :=
+  ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    (∀ i < 3, x+i ∣ y+i) → 1 < x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
+    (∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
+    ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
+      (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p
+
 def filtered_score_interval : Prop :=
   (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
       a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -59,12 +67,17 @@ def filtered_score_interval : Prop :=
       let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
       let P := fun x y : ℕ =>
         let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
-        ∃ s : ℕ, 218 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+        ∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
           (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
             q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
           (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
-            K s (s+1) c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1) ∧
-          ¬(∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2)
+            K s (s+1) c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1 ∧
+            (s%2 = 1 → b%4 = 1) ∧ (∃ z : ℕ, (2*a*z^2)%(x+1) = 2%(x+1)) ∧
+            (∃ z : ℕ, (2*c*z^2)%(x+1) = 2%(x+1)) ∧ (∃ z : ℕ, (2*b*z^2)%a = 2%a) ∧
+            (∃ z : ℕ, (2*b*z^2)%c = 2%c)) ∧
+          (¬∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) ∧
+          3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
+          ¬ y ∣ x^6 ∧ ¬ y+1 ∣ (x+1)^7 ∧ ¬ y+2 ∣ (x+2)^6
       4 ≤ D → (min (a.gcd b) ((a+1).gcd (b+1)))^4 < 32*D^4 →
       b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
       (a ∣ b → ¬ b+1 ∣ (a+1)^4) → (a+1 ∣ b+1 → ¬ b ∣ a^4) →
@@ -1568,6 +1581,46 @@ def Shared.dividing_gap_531 : Prop :=
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
     ∃ s : ℕ, 531 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
+def Shared.even_dependence : Prop :=
+  ∀ {X V N : ℕ}, 1 < X → 1 < N → V+N=(N+1)*X^2 →
+    ((∃ i j : ℕ, (i ≠ 0 ∨ j ≠ 0) ∧ V^i=N^j) ↔ N=X^2 ∧ V=X^4)
+
+def Shared.even_independent : Prop :=
+  ∀ {x y V N : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    y+1=(x+1)*V → 1 < N → y-x=x*(x+1)*(x+2)*(N+1) →
+    ∀ {i j : ℕ}, i ≠ 0 ∨ j ≠ 0 → V^i ≠ N^j
+
+def Shared.dividing_gap_1129 : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
+def Shared.dividing_jumps : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
+      (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p
+
+def Shared.dividing_candidate : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
+    ∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+      (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
+        q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
+      (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
+        K s (s+1) c ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ a.Coprime c ∧ b ∣ x+1 ∧
+        (s%2 = 1 → b%4 = 1) ∧ (∃ z : ℕ, (2*a*z^2)%(x+1) = 2%(x+1)) ∧
+        (∃ z : ℕ, (2*c*z^2)%(x+1) = 2%(x+1)) ∧ (∃ z : ℕ, (2*b*z^2)%a = 2%a) ∧
+        (∃ z : ℕ, (2*b*z^2)%c = 2%c)) ∧
+      (¬∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) ∧
+      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
+      ¬ y ∣ x^6 ∧ ¬ y+1 ∣ (x+1)^7 ∧ ¬ y+2 ∣ (x+2)^6
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
