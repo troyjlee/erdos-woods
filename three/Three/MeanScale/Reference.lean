@@ -67,4 +67,31 @@ def optimal : Prop :=
     (∀ e : ℕ, 0 < e →
       ((1000000 : ℕ) : ℝ) * (∑ i, w i * n i e) ≤ ((1000000 : ℕ) : ℝ) + (p : ℝ) * ((e : ℝ) - 1))} 113106
 
+/-! Two-term reduction. The bound in the premise of sufficient is conjectural. -/
+
+def gap_dvd : Prop :=
+  ∀ a b : ℕ, Nat.gcd a b * Nat.gcd (a+1) (b+1) *
+    (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ∣ b-a
+
+def determinant : Prop :=
+  ∀ {a b : ℕ}, a < b →
+    (b / Nat.gcd a b) * ((a+1) / Nat.gcd (a+1) (b+1)) =
+    (a / Nat.gcd a b) * ((b+1) / Nat.gcd (a+1) (b+1)) +
+      (b-a) / (Nat.gcd a b * Nat.gcd (a+1) (b+1))
+
+def obstruction : Prop :=
+  ∀ {x y : ℕ}, x < y → 2 < y →
+    y.primeFactors ⊆ x.primeFactors → (y+2).primeFactors ⊆ (x+2).primeFactors →
+    (∏ p ∈ y.primeFactors.erase 2, p) <
+      (∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p) ∨
+    (∏ p ∈ (y+2).primeFactors.erase 2, p) <
+      (∏ p ∈ ((y+1)-(x+1)).primeFactors.filter (fun p => ¬p ∣ y+1 ∧ ¬p ∣ y+2), p)
+
+def sufficient : Prop :=
+  (∀ a b : ℕ, 0 < a → a < b → a.primeFactors = b.primeFactors →
+    (a+1).primeFactors = (b+1).primeFactors →
+    (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ≤
+      min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)) →
+  ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
 end MeanScaleReference

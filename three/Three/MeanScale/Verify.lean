@@ -5,6 +5,7 @@ From the source root run `lean -j2 -s65536 --run Three/MeanScale/Verify.lean`
 with Main and Reference built on LEAN_PATH.
 Use `certificate` to check the numerical lower limit separately.
 Use `catalogue` to check the least slope for the three multiplicities.
+Use `benelux` to check the conditional two-term reduction.
 After compiling Interval.lean, `interval` checks the joint statements on top of
 the two imported bounds and `interval-full` replays everything from scratch.
 The two imports are separate. Neither environment is the kernel replay base.
@@ -104,8 +105,11 @@ private def verify (proofModule ns : Name) (targets : List Name) (useBounds := f
 def main (args : List String) : IO Unit := do
   match args with
   | [] => verify `Three.MeanScale.Main `ErdosWoods.Three.MeanScale upperTargets
+  | ["benelux"] =>
+    verify `Three.Benelux `ErdosWoods.Three.Benelux
+      [`gap_dvd, `determinant, `obstruction, `sufficient]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true
   | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
-  | _ => throw <| IO.userError "Expected no arguments, catalogue, certificate, interval or interval-full"
+  | _ => throw <| IO.userError "Expected no arguments, benelux, catalogue, certificate, interval or interval-full"

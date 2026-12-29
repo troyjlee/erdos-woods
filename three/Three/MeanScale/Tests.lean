@@ -1,8 +1,9 @@
+import Three.Benelux
 import Three.Blocks.Catalogue
 import Three.MeanScale.Reference
 import Three.MeanScale.Main
 
-/-! # Checking the six statements against a separate Mathlib-only import -/
+/-! # Checking the statements against a separate Mathlib-only import -/
 
 example : MeanScaleReference.radical := ErdosWoods.Three.MeanScale.radical
 
@@ -19,3 +20,11 @@ example : MeanScaleReference.finite := ErdosWoods.Three.MeanScale.finite
 example : MeanScaleReference.certificate_floor := ErdosWoods.Three.Decoupled.certificate_floor
 
 example : MeanScaleReference.optimal := ErdosWoods.Three.Grouped.Catalogue.optimal
+
+example : MeanScaleReference.gap_dvd := ErdosWoods.Three.Benelux.gap_dvd
+
+example : MeanScaleReference.determinant := ErdosWoods.Three.Benelux.determinant
+
+example : MeanScaleReference.obstruction := ErdosWoods.Three.Benelux.obstruction
+
+example : MeanScaleReference.sufficient := ErdosWoods.Three.Benelux.sufficient

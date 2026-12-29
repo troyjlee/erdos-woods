@@ -25,6 +25,30 @@ The remaining range is finite and far too large for enumeration. Whether any cou
 
 The Lean statements about starts also allow zero, using Mathlib's convention that `Nat.primeFactors 0` is empty. The implication from the radical inequality follows because each prime dividing $N^3-N$ divides $y-x$. Their product is therefore less than $N$.
 
+## A possible route through two consecutive positions
+
+[Benelux.lean](Three/Benelux.lean) gives a **conditional reduction**. Call $0<a<b$ a Benelux pair if $a,b$ have the same prime divisors and $a+1,b+1$ do too. Write
+
+$$R(n)=\prod_{\substack{p\mid n\\p\ne 2}}p,\qquad
+F(a,b)=\prod_{\substack{p\mid b-a\\p\nmid b(b+1)}}p,$$
+
+with products over primes. Consider the following proposed bound for every Benelux pair.
+
+$$F(a,b)\le\min(R(b),R(b+1)).$$
+
+**This bound is unproved.** The theorem `sufficient` proves that it would settle the three-term problem. Indeed, a match $x<y$ yields Benelux pairs $(x,y)$ and $(x+1,y+1)$. Every odd prime of $y+2$ divides the gap and neither $y$ nor $y+1$. The same reasoning applies to $y$ in the second pair. Thus
+
+$$R(y+2)\le F(x,y),\qquad R(y)\le F(x+1,y+1).$$
+
+The proposed bound would force $R(y)=R(y+2)$. The two odd radicals are coprime, so both would be one. For $y>2$ the numbers $y,y+2$ cannot both be powers of two. Lean handles the small cases separately.
+
+For a concrete way to study the bound, put $u=\gcd(a,b)$ and $v=\gcd(a+1,b+1)$. The theorems `gap_dvd` and `determinant` give
+
+$$F(a,b)\ \bigg|\ D,\qquad D=\frac{b-a}{uv}
+=\frac b u\frac{a+1}v-\frac a u\frac{b+1}v.$$
+
+The classical family $a=2^k-2$, $b=(a+1)^2-1$ with $k\ge2$ has $u=a$, $v=a+1$, so $D=1$. For $(75,1215)$ we have $u=15$, $v=76$ and again $D=1$. These cover the first-kind pairs in [Hercher's Table 1](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher3/hercher15.pdf). The calculation for these examples supplies no universal bound on $D$.
+
 ## The published bound and the refinement
 
 Theorem 1 and Corollary 2 of [justin’s preprint](https://hexagonmath.org/2612.05329v1) (December 21, 2026) give the exponent $31{,}403{,}743$.
@@ -229,8 +253,9 @@ lake env lean -j2 -s65536 --run Three/Cutoff/Verify.lean
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean certificate
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks four statements, including the implication with the proposed prime bound as a hypothesis. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
