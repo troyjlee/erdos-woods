@@ -115,10 +115,10 @@ theorem stable {x y p : ℕ} (hx : 0 < x) (lt : x < y)
 /-- Least multiplier of a square at a single position. -/
 def need (a b : ℕ) := high a b / used a b
 
-private theorem times_used (a b : ℕ) : used a b * need a b = high a b :=
+theorem times_used (a b : ℕ) : used a b * need a b = high a b :=
   Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)
 
-private theorem need_dvd (a b : ℕ) : need a b ∣ b := by
+theorem need_dvd (a b : ℕ) : need a b ∣ b := by
   calc
     _ ∣ used a b * need a b := dvd_mul_left _ _
     _ = high a b := times_used a b
@@ -137,7 +137,7 @@ private theorem exact_charge (a b : ℕ) : b * unused a b = need a b * (a.gcd b)
     _ = need a b * (a.gcd b * (used a b * unused a b)) := by ac_rfl
     _ = _ := by rw [Reduced.split,pow_two]
 
-private theorem four {a b : ℕ} (hb : 0 < b)
+theorem need_four {a b : ℕ} (hb : 0 < b)
     (s : b.primeFactors ⊆ a.primeFactors) (dv : 2 ∣ need a b) : 4 ∣ b := by
   have db := dv.trans (need_dvd a b)
   have da := Nat.dvd_of_mem_primeFactors
@@ -147,7 +147,7 @@ private theorem four {a b : ℕ} (hb : 0 < b)
   rw [high_mul] at d
   exact d
 
-private theorem pay_all {x y m : ℕ} (hx : 0 < x) (lt : x < y)
+theorem pay_all {x y m : ℕ} (hx : 0 < x) (hy : 0 < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors)
     (mult : ∀ i < 3, y+i ∣ m*(x+i)^2) :
     need x y * need (x+1) (y+1) * need (x+2) (y+2) ∣ m := by
@@ -158,8 +158,8 @@ private theorem pay_all {x y m : ℕ} (hx : 0 < x) (lt : x < y)
       simpa using Nat.dvd_sub (b.trans (need_dvd _ _)) (a.trans (need_dvd _ _))
     have eq := (Nat.dvd_prime Nat.prime_two).mp d |>.resolve_left pr.ne_one
     subst p
-    have dv := four (hx.trans lt) (inc 0 (by decide)) a
-    have ev := four (a:=x+2) (by omega) (inc 2 (by decide)) b
+    have dv := need_four hy (inc 0 (by decide)) a
+    have ev := need_four (a:=x+2) (by omega) (inc 2 (by decide)) b
     omega
   have v := Nat.Coprime.of_dvd (need_dvd x y) (need_dvd (x+1) (y+1))
     (show y.Coprime (y+1) by simp)
@@ -182,7 +182,7 @@ theorem multiplier {x y m : ℕ} (hx : 0 < x) (lt : x < y) (hm : 0 < m)
   let C := commonGap x y
   let W := unused x y * unused (x+1) (y+1) * unused (x+2) (y+2)
   let M := need x y * need (x+1) (y+1) * need (x+2) (y+2)
-  have pay : M ≤ m := Nat.le_of_dvd hm (pay_all hx lt inc mult)
+  have pay : M ≤ m := Nat.le_of_dvd hm (pay_all hx (hx.trans lt) inc mult)
   have id : y*(y+1)*(y+2)*W = M*G^2 := by
     calc
       _ = y*unused x y * ((y+1)*unused (x+1) (y+1)) * ((y+2)*unused (x+2) (y+2)) := by

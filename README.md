@@ -76,6 +76,11 @@ a square for any $0\le i<j<3$, and the product of all six entries
 cannot be a square either. These results require no bounds on the
 forward or reverse powers.
 
+[If only one odd prime changes parity](three/README.md#if-only-one-odd-prime-changes-parity),
+the squarefree parts of the three column products are $1,2,p$ in
+some order. Lean shows $p\ge31$, rising to $73$ when the starts agree
+modulo 8 and to $241$ when they also agree modulo 5.
+
 For every matching pair of positive triples, [quadratic reciprocity](three/README.md#residues-of-matching-triples)
 forces the starts to agree modulo 8 or to have residues 0 and 6 in some order.
 

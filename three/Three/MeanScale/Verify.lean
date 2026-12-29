@@ -129,7 +129,7 @@ def main (args : List String) : IO Unit := do
        `Cross.odd_parts, `Cross.cube_row,
        `Cross.cube_quotient, `Cross.middle_row_512, `Cross.middle_row]
   | ["benelux-pairs"] =>
-    verify `Three.BeneluxPairs `ErdosWoods.Three.Benelux
+    verify `Three.BeneluxBilateral `ErdosWoods.Three.Benelux
       [`Shared.split, `Shared.common, `Shared.project,
        `Shared.obstruction, `Shared.sufficient, `Shared.determinant_identity,
        `Shared.outside_dvd, `Shared.stable, `Shared.multiplier,
@@ -138,7 +138,16 @@ def main (args : List String) : IO Unit := do
        `Shared.witness, `Reduced.shifts, `Reduced.square_or_separated,
        `Reduced.support_iff, `Reduced.powers, `Reduced.cost,
        `Reduced.costs, `Reduced.tall, `Reduced.fresh_bound,
-       `Reduced.pressure, `Reduced.left_fresh, `Reduced.right_fresh]
+       `Reduced.pressure, `Reduced.left_fresh, `Reduced.right_fresh,
+       `Shared.both_identity, `Shared.total_coprime, `Shared.both_bound,
+       `Shared.shared_bound, `Overlap.split_two, `Overlap.two_constraint,
+       `Reduced.upper_test, `Reduced.lower_test,
+       `Overlap.two_changes, `Overlap.single, `Overlap.five_gap,
+       `Overlap.five_alternative, `Overlap.common_split, `Overlap.common_changes,
+       `Overlap.single_common, `Reduced.upper_minors, `Reduced.lower_minors,
+       `Reduced.volume_eq, `Shared.centre_ne, `Shared.centre_minor,
+       `Shared.even_centre, `Reduced.upper_double, `Reduced.lower_double,
+       `Reduced.upper_square, `Reduced.lower_square]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

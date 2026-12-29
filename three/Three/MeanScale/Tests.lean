@@ -1,4 +1,4 @@
-import Three.BeneluxPairs
+import Three.BeneluxBilateral
 import Three.BeneluxScanExclusion
 import Three.BeneluxCases
 import Three.Blocks.Catalogue
@@ -292,3 +292,53 @@ example : MeanScaleReference.Reduced.pressure := ErdosWoods.Three.Benelux.Reduce
 example : MeanScaleReference.Reduced.left_fresh := ErdosWoods.Three.Benelux.Reduced.left_fresh
 
 example : MeanScaleReference.Reduced.right_fresh := ErdosWoods.Three.Benelux.Reduced.right_fresh
+
+example : MeanScaleReference.Shared.both_identity := ErdosWoods.Three.Benelux.Shared.both_identity
+
+example : MeanScaleReference.Shared.total_coprime := ErdosWoods.Three.Benelux.Shared.total_coprime
+
+example : MeanScaleReference.Shared.both_bound := ErdosWoods.Three.Benelux.Shared.both_bound
+
+example : MeanScaleReference.Shared.shared_bound := ErdosWoods.Three.Benelux.Shared.shared_bound
+
+example : MeanScaleReference.Overlap.split_two := ErdosWoods.Three.Benelux.Overlap.split_two
+
+example : MeanScaleReference.Overlap.two_constraint := ErdosWoods.Three.Benelux.Overlap.two_constraint
+
+example : MeanScaleReference.Reduced.upper_test := ErdosWoods.Three.Benelux.Reduced.upper_test
+
+example : MeanScaleReference.Reduced.lower_test := ErdosWoods.Three.Benelux.Reduced.lower_test
+
+example : MeanScaleReference.Overlap.two_changes := ErdosWoods.Three.Benelux.Overlap.two_changes
+
+example : MeanScaleReference.Overlap.single := ErdosWoods.Three.Benelux.Overlap.single
+
+example : MeanScaleReference.Overlap.five_gap := ErdosWoods.Three.Benelux.Overlap.five_gap
+
+example : MeanScaleReference.Overlap.five_alternative := ErdosWoods.Three.Benelux.Overlap.five_alternative
+
+example : MeanScaleReference.Overlap.common_split := ErdosWoods.Three.Benelux.Overlap.common_split
+
+example : MeanScaleReference.Overlap.common_changes := ErdosWoods.Three.Benelux.Overlap.common_changes
+
+example : MeanScaleReference.Overlap.single_common := ErdosWoods.Three.Benelux.Overlap.single_common
+
+example : MeanScaleReference.Reduced.upper_minors := ErdosWoods.Three.Benelux.Reduced.upper_minors
+
+example : MeanScaleReference.Reduced.lower_minors := ErdosWoods.Three.Benelux.Reduced.lower_minors
+
+example : MeanScaleReference.Reduced.volume_eq := ErdosWoods.Three.Benelux.Reduced.volume_eq
+
+example : MeanScaleReference.Shared.centre_ne := ErdosWoods.Three.Benelux.Shared.centre_ne
+
+example : MeanScaleReference.Shared.centre_minor := ErdosWoods.Three.Benelux.Shared.centre_minor
+
+example : MeanScaleReference.Shared.even_centre := ErdosWoods.Three.Benelux.Shared.even_centre
+
+example : MeanScaleReference.Reduced.upper_double := ErdosWoods.Three.Benelux.Reduced.upper_double
+
+example : MeanScaleReference.Reduced.lower_double := ErdosWoods.Three.Benelux.Reduced.lower_double
+
+example : MeanScaleReference.Reduced.upper_square := ErdosWoods.Three.Benelux.Reduced.upper_square
+
+example : MeanScaleReference.Reduced.lower_square := ErdosWoods.Three.Benelux.Reduced.lower_square
