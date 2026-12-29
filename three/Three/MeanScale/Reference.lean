@@ -162,6 +162,25 @@ def SquareCube.second : Prop :=
 def CubicCaps.size : Prop :=
   ∀ {a b : ℕ}, 1000 ≤ a → a < b → b ∣ a^3 → b+1 ∣ (a+1)^3 → b^3 < 4*a^5
 
+def Divisible.crossed_fourth_interval : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    ((a ∣ b ∧ b+1 ∣ (a+1)^4) ∨ (a+1 ∣ b+1 ∧ b ∣ a^4)) →
+    a^3 < b^2 ∧ b+1 < (a+1)^3
+
+def CubicCaps.thirty_two : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (¬ a ∣ b) → (¬ a+1 ∣ b+1) → b ∣ a^3 → b+1 ∣ (a+1)^3 →
+    ∃ n : ℕ, 32 ≤ n ∧ n*(b*(b+1))^2 + 15*a^2*b^2 + a^6 =
+      (18*a+9)*b^3 + (12*a+8)*b^2 + (6*a^5+15*a^4+20*a^3)*b
+
+def CubicCaps.sharp : Prop :=
+  ∀ {a b : ℕ}, 1000 ≤ a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    (¬ a ∣ b) → (¬ a+1 ∣ b+1) → b ∣ a^3 → b+1 ∣ (a+1)^3 →
+    5*b^3 < a^5
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -172,8 +191,10 @@ def restrictions : Prop :=
       (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p)^2 < h) ∧
     (a ∣ b → ¬ b+1 ∣ (a+1)^3) ∧
     (a+1 ∣ b+1 → ¬ b ∣ a^3) ∧
+    (((a ∣ b ∧ b+1 ∣ (a+1)^4) ∨ (a+1 ∣ b+1 ∧ b ∣ a^4)) →
+      a^3 < b^2 ∧ b+1 < (a+1)^3) ∧
     (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) ∧
-    (b ∣ a^3 → b+1 ∣ (a+1)^3 → 1000 < a ∧ b^3 < 4*a^5 ∧
+    (b ∣ a^3 → b+1 ∣ (a+1)^3 → 346572 < a ∧ 5*b^3 < a^5 ∧
       (b ∣ a^2 → b^3 < 9*a^4) ∧ (b+1 ∣ (a+1)^2 → (b+1)^3 < 9*(a+1)^4))
 
 end MeanScaleReference

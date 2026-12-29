@@ -117,7 +117,8 @@ def main (args : List String) : IO Unit := do
        `dependent_iff, `dependent_bound, `search_bound, `initial_bound,
        `multiplier_gap, `power_gap, `Mixed.classification, `Cubic.power_seven,
        `Divisible.fourth_cap, `SquareCube.first, `SquareCube.second,
-       `CubicCaps.size, `restrictions]
+       `CubicCaps.size, `Divisible.crossed_fourth_interval, `CubicCaps.thirty_two,
+       `CubicCaps.sharp, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true

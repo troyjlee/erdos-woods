@@ -79,8 +79,40 @@ The [combined arithmetic theorem](Three/BeneluxCases.lean) uses only Mathlib and
 * If $a\mid b$ and $b+1\mid(a+1)^3$, or $a+1\mid b+1$ and $b\mid a^3$, then $F=1$. The [mixed case](Three/BeneluxMixed.lean) forces the classical family.
 * If $a\mid b$ and $a+1\mid b+1$, a violation requires **both** $b\nmid a^4$ and $b+1\nmid(a+1)^4$. The [fourth-power argument](Three/BeneluxFourth.lean) reduces the last [quotient case](Three/BeneluxQuartic.lean) to $(D+1)^3-(D+1)+1=7^k$. In the [cubic ring](Three/BeneluxCubic.lean) with $T^3=T+1$, the norm of $x+T$ is $x^3-x+1$. The [unit calculation](Three/BeneluxUnits.lean), [residue tests](Three/BeneluxDigits.lean) and [5-adic argument](Three/BeneluxLift.lean) prove that every integer solution has $k\le1$.
 * For any $h>0$ satisfying $b\mid ha^2$ and $b+1\mid h(a+1)^2$, the [multiplier bound](Three/BeneluxMultiplier.lean) gives $b(b+1)D^2\le h(b-a)^2$. Indeed $b\mid hu^2$ and $b+1\mid hv^2$ imply $b(b+1)\mid h(uv)^2$. In particular $F^2\le D^2<h$, so $h\le r^2$ excludes a violation.
+* In the [mixed fourth-power case](Three/BeneluxMixedInterval.lean), suppose $a\mid b$ and $b+1\mid(a+1)^4$, or $a+1\mid b+1$ and $b\mid a^4$. The [lower estimate](Three/BeneluxMixedRange.lean) and the upper estimate together force $a^3<b^2$ and $b+1<(a+1)^3$.
 
-If $b\mid a^3$ and $b+1\mid(a+1)^3$, any exception must therefore have **neither** $a\mid b$ nor $a+1\mid b+1$. It also has $a>1000$ and $b^3<4a^5$. For the [height estimate](Three/BeneluxCubicCaps.lean), put $x=a^3/b$, $y=(a+1)^3/(b+1)$, $t=y-x$ and $z=3x-(a-1)t$. The proof gives an exact expression for $9z-t^2$, a positive integer that cannot equal 1 modulo 3. If either position $(X,Y)$ also satisfies $Y\mid X^2$, the [sharper estimate](Three/BeneluxSquareCube.lean) gives $Y^3<9X^4$. It bounds a positive multiple of $\gcd(X,Y)$ by $3X^2/Y$ and uses $Y\mid\gcd(X,Y)^2$.
+### When both larger entries divide cubes
+
+Suppose $b\mid a^3$ and $b+1\mid(a+1)^3$. The mixed case implies that any violation has **neither** $a\mid b$ nor $a+1\mid b+1$. In this case Lean gives
+
+$$
+5 b^3 < a^5,\qquad a\ge 346{,}573.
+$$
+
+If either position $(X,Y)$ also satisfies $Y\mid X^2$, the [square and cube estimate](Three/BeneluxSquareCube.lean) gives $Y^3<9X^4$. It bounds a positive multiple of $\gcd(X,Y)$ by $3X^2/Y$ and uses $Y\mid\gcd(X,Y)^2$.
+
+Here is how the cubic estimate works. Write $x=a^3/b$, $y=(a+1)^3/(b+1)$, $t=y-x$, $z=3x-(a-1)t$ and $n=9z-t^2$. The [exact identity](Three/BeneluxCubicCaps.lean) is
+
+$$
+n b^2(b+1)^2+15a^2b^2+a^6 =
+(18a+9)b^3+(12a+8)b^2+(6a^5+15a^4+20a^3)b.
+$$
+
+For $a\ge1000$ the elementary estimate $n\ge2$ already implies $b^3<4a^5$, even without matching supports. Matching supports and a decrease in some prime valuation at each position give $n\ge32$. The same identity now gives $5b^3<a^5$. The search bound $b>10^9$ first gives $a>1000$ by $b\le a^3$, then the sharper lower bound on $a$.
+
+To see what forces the remainder up, put $P=\gcd(a,b,x)$ and $Q=\gcd(a+1,b+1,y)$. Both exceed 1, they are coprime, and $n\equiv8\pmod{PQ}$. A [separate argument](Three/BeneluxDescent.lean) rules out equality $n=8$. The values 2 and 14 force $P,Q$ to be 2 and 3 in some order, with $b=P c^3$ and $b+1=Q d^3$. [Reduction modulo 13 and 7](Three/BeneluxThirteen.lean) excludes them.
+
+For $15\le n\le31$ one also has $n\equiv-t^2\pmod 9$. The following possibilities remain after imposing these congruences. The [Lean certificate](Three/BeneluxRemainder.lean) proves the same cube decomposition for the possible values of $P,Q$, then checks the identity in both orders modulo 7 or 19.
+
+| $n$ | Unordered $(P,Q)$ |
+|---|---|
+| 18 | $(2,5)$ |
+| 20 | $(2,3)$ or $(3,4)$ |
+| 23 | $(3,5)$ |
+| 26 | $(2,3)$ or $(2,9)$ |
+| 29 | $(3,7)$ |
+
+For example, cubes modulo 7 are $0,1,-1$. If $n=18$, both consecutive entries would belong to $\{0,2,-2\}$ modulo 7, an impossibility.
 
 ### Why large values are excluded
 
@@ -301,6 +333,19 @@ Lean rebuilds the downstream proofs. The target statements use only Mathlib defi
 
 ## Rebuild and verify
 
+To check only the elementary Benelux results, use Lean v4.34.1 through Elan. From the repository root run
+
+~~~sh
+cd three
+lake exe cache get
+LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
+~~~
+
+This uses only Mathlib and its dependencies. The verifier checks twenty statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean).
+
+### Rebuild the three-term upper bound
+
 The project includes 2,509 original Project 11 modules. The three-term estimate uses 2,359 of them. The full set serves the separate Benelux build below.
 [The original release](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/original)
 and its [notice](vendor/project-11/NOTICE) credit Levent Alpöge, an anonymous collaborator and Claude.
@@ -323,7 +368,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks seventeen statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks twenty statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

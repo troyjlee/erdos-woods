@@ -54,3 +54,9 @@ example : MeanScaleReference.SquareCube.second := ErdosWoods.Three.Benelux.Squar
 example : MeanScaleReference.CubicCaps.size := ErdosWoods.Three.Benelux.CubicCaps.size
 
 example : MeanScaleReference.restrictions := ErdosWoods.Three.Benelux.restrictions
+
+example : MeanScaleReference.Divisible.crossed_fourth_interval := ErdosWoods.Three.Benelux.Divisible.crossed_fourth_interval
+
+example : MeanScaleReference.CubicCaps.thirty_two := ErdosWoods.Three.Benelux.CubicCaps.thirty_two
+
+example : MeanScaleReference.CubicCaps.sharp := ErdosWoods.Three.Benelux.CubicCaps.sharp

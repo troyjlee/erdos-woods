@@ -61,7 +61,10 @@ A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-tw
 would settle the three-term equality problem. Lean proves that bound through
 one billion, above an explicit threshold and for every multiplicatively
 dependent pair. Further [divisibility tests](three/README.md#divisibility-restrictions-on-an-exception)
-exclude infinite families of independent pairs. The [remaining interval](three/Benelux/Range.lean) is finite.
+further restrict the independent pairs. A violation satisfying both
+$b\mid a^3$ and $b+1\mid(a+1)^3$ must obey
+[the cubic bound](three/README.md#when-both-larger-entries-divide-cubes) $5b^3<a^5$.
+The [remaining interval](three/Benelux/Range.lean) is finite.
 A separate [computational search](three/benelux-search) found no violation
 through $2^{64}-2$. The general inequality remains open.
 
