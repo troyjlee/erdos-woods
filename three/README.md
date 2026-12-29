@@ -112,7 +112,7 @@ Suppose the three supports match. Number the positions $i,j,k$ in any order. The
 
 | Forward exponents at $i,j,k$ | Lower bounds on $f_i,f_j,f_k$ | Lower bound on $\max f_s$ | Lower bound on $\max f_s$ if $y$ is odd |
 | --- | --- | --- | --- |
-| $(2,3,7)$ | $(7,14,24)$ | 29 | 43, or 45 for adjacent $i,j$ |
+| $(2,3,7)$ | $(7,14,24)$ | 42 | 43, or 45 for adjacent $i,j$ |
 | $(2,4,5)$ | $(3,7,8)$ | 11 | 14 |
 
 In fact, the last column applies unless **both** $y$ is even and $g_0g_1g_2=2(y-x)$. The proof uses the [exact gap condition](Three/BeneluxTightPowers.lean). The product divides $2(y-x)$, so if it reaches $y$ it must equal $2(y-x)$. For odd $y$ it divides $y-x$.
@@ -141,11 +141,11 @@ Indeed $X_s^{e_s-1}Y_s^{f_s-1}\mid g_s^{e_sf_s-1}$. The [single-position proof](
 
 For $(2,3,7)$ take $(u,v)=(341,435)$, using $y>2^{87}$ and $y^4\le128x^5$. With $(L,M)=(88,87)$ the sum excludes $f_i=f_j=f_k=28$. When the gcd product is below $y$, take $L=M=1$ and the sum excludes 41. The [individual bounds](Three/BeneluxTightIndividual.lean) retain the [extra factors](Three/BeneluxTightCharge.lean) from decreasing primes at the two other positions.
 
-### The remaining case with reverse exponents at most 41
+### Excluding reverse exponents at most 41
 
 Consider forward $(2,3,7)$. If $g_0g_1g_2<y$, the three decreasing primes already give $y>2^{129}$ by the same calculation as above. The [stronger bound](Three/BeneluxTightAdjacent.lean) takes $(u,v)=(509,645)$ and excludes the common reverse power 42. If $i$ and $j$ are adjacent, the [square and cube comparison with exponent $11/9$](Three/BeneluxSquareEleven.lean) gives $y^9\le 2^{10}x^{11}$. Now $(u,v)=(1151,1419)$ excludes 44.
 
-Suppose instead that all three reverse exponents can be taken to be 41. Then $y$ is even and $g_0g_1g_2=2(y-x)$. The following **conditional bounds** hold in every placement.
+To prove the bound of 42, suppose for a contradiction that all three reverse exponents can be taken to be 41. Then $y$ is even and $g_0g_1g_2=2(y-x)$. The following **conditional bounds** hold in every placement.
 
 $$
 x<2^{382},\qquad 2^{87}<y<2^{468}.
@@ -180,7 +180,28 @@ L &= C^2(C^{40}/E)^3J, & 2\le C\le146,\quad & E^2J^{40}<2^{122},\quad 1\le J\le8
 \end{aligned}
 $$
 
-The [divisor generator](Three/BeneluxTightDivisors.lean) uses factorizations checked in Lean. For $d=|i-j|$, the [cross checks](Three/BeneluxTightCross.lean) include $\gcd(A,C)=1$, $A\mid d(L-d^2)$ and $C\mid d(K\pm d)$ for one sign. Also $\lfloor L/K\rfloor$ lies within 7 of $X_i$, a multiple of $Ar$. This reduces the case to a finite candidate test. The reduction alone does not exclude every candidate.
+One more use of the gcd product makes the test small. Put $R=DI^{40}$ and $S=E^2J^{40}$. [Keeping their contributions](Three/BeneluxTightTrade.lean) gives
+
+$$
+x^{70258}R^{17446}<2^{1413126}y^{54326},
+\qquad x^{70258}S^{11583}<2^{1413126}y^{54326}.
+$$
+
+For $y$ below $2^{250}$ use the fourth-power comparison, and above it use the ninth-power comparison. The resulting [bounds](Three/BeneluxTightFilter.lean) imply
+
+$$
+\begin{aligned}
+KR^4 &<2^{340} &&\text{or} & KR^6 &<2^{520},\quad K<2^{180},\\
+LS^6 &<2^{766} &&\text{or} & LS^9 &<2^{1174},\quad L<2^{400}.
+\end{aligned}
+$$
+
+Since $(AI)^{81}=KR^2$ and $(C^2J)^{122}=L^2S^3$, this [restricts the bases](Three/BeneluxTightSmall.lean) to $AI\le16$ and $C^2J\le58^2$.
+
+The [divisor generator](Three/BeneluxTightDivisors.lean) uses factorizations checked in Lean. For $d=|i-j|$, the [cross checks](Three/BeneluxTightCross.lean) give $\gcd(A,C)=1$, $A\mid d(L-d^2)$ and $C\mid d(K\pm d)$ for one sign. Also $K^2\le4L$ and $\lfloor L/K\rfloor$ lies within 7 of $X_i$, a multiple of $Ar$. Thus
+$(\lfloor L/K\rfloor+7)\bmod Ar\le14$.
+
+Lean proves that [every possible pair](Three/BeneluxTightSound.lean) occurs in this [enumeration](Three/BeneluxTightTraversal.lean). The [three kernel checks](Three/BeneluxTightChecked.lean) cover $2\le C\le20$, $21\le C\le39$ and $40\le C\le58$. No pair passes. This [excludes the common reverse power 41](Three/BeneluxTightExclusion.lean) in every permutation, with no size hypothesis.
 
 ## Three reverse squares
 
@@ -608,7 +629,7 @@ LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-This uses only Mathlib and its dependencies. The verifier checks seventy-nine statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
+This uses only Mathlib and its dependencies. The verifier checks eighty-one statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
 
 ### Rebuild the three-term upper bound
 
@@ -634,7 +655,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks seventy-nine statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks eighty-one statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

@@ -178,3 +178,7 @@ example : MeanScaleReference.Tight.short_quotients := ErdosWoods.Three.Benelux.T
 example : MeanScaleReference.Tight.smooth_512 := ErdosWoods.Three.Benelux.Tight.smooth_512
 
 example : MeanScaleReference.Tight.boxes := ErdosWoods.Three.Benelux.Tight.boxes
+
+example : MeanScaleReference.Tight.reverse_41 := ErdosWoods.Three.Benelux.Tight.reverse_41
+
+example : MeanScaleReference.Tight.large_drop := ErdosWoods.Three.Benelux.Tight.large_drop

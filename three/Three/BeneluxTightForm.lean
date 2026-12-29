@@ -36,9 +36,10 @@ private theorem reduced {X Y m : ℕ} (hx : 0 < X) (_hy : 0 < Y)
     exact Nat.dvd_gcd cap (dvd_pow_self _ (by omega))
   exact Nat.dvd_of_mul_dvd_mul_left pl hi
 
-theorem form {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y) (he : 1 ≤ e)
+theorem form_exact {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y) (he : 1 ≤ e)
     (cap : Y ∣ X^e) (back : X ∣ Y^41) (miss : ¬ X ∣ Y)
-    (hR : Residual X Y e) : ∃ A r D I, Form X Y e A r D I := by
+    (hR : Residual X Y e) : ∃ A r D I, Form X Y e A r D I ∧
+      (X.gcd Y)^(e*41-1) = X^(e-1)*Y^40*(D^(e-1)*I^40) := by
   let g := X.gcd Y
   let r := X/g
   let s := Y/g
@@ -76,22 +77,28 @@ theorem form {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y) (he : 1 ≤ e)
   obtain ⟨I,hI⟩ := both
   have pi : 0 < I := Nat.pos_of_dvd_of_pos
     (show I ∣ g^(e-1) by rw [hI];exact dvd_mul_left _ _) (Nat.pow_pos pg)
-  refine ⟨A,r,D,I,large,pr,pd,pi,ar,d39,hD,?_,ag.trans (Nat.gcd_dvd_right X Y),?_,?_⟩
+  have ident : X^(e-1)*Y^40*(D^(e-1)*I^40) = g^(e*41-1) := by
+    calc
+      _ = g^(e-1)*g^40*(r*D)^(e-1)*s^40*I^40 := by
+        rw [←gr,←gs,mul_pow,mul_pow,mul_pow]; ring
+      _ = g^(e-1)*g^40*(A^(e-1)*s*I)^40 := by
+        rw [←hD,Nat.pow_right_comm A, mul_pow, mul_pow]; ring
+      _ = _ := by rw [←hI,←pow_mul,←pow_add,←pow_add]; congr 1; omega
+  refine ⟨A,r,D,I,⟨large,pr,pd,pi,ar,d39,hD,?_,ag.trans (Nat.gcd_dvd_right X Y),?_,?_⟩,ident.symm⟩
   · rw [←gr]; exact Nat.mul_dvd_mul ag dvd_rfl
   · calc
       X^e = g*g^(e-1)*r^e := by rw [←gr,mul_pow,←pow_succ',Nat.sub_add_cancel he]
       _ = _ := by rw [hI,←gs];ac_rfl
   · obtain ⟨R,bound,eq⟩ := hR
-    have ident : X^(e-1)*Y^40*(D^(e-1)*I^40) = g^(e*41-1) := by
-      calc
-        _ = g^(e-1)*g^40*(r*D)^(e-1)*s^40*I^40 := by
-          rw [←gr,←gs,mul_pow,mul_pow,mul_pow]; ring
-        _ = g^(e-1)*g^40*(A^(e-1)*s*I)^40 := by
-          rw [←hD,Nat.pow_right_comm A, mul_pow, mul_pow]; ring
-        _ = _ := by rw [←hI,←pow_mul,←pow_add,←pow_add]; congr 1; omega
     have final : D^(e-1)*I^40 = R := Nat.mul_left_cancel
       (by positivity : 0 < X^(e-1)*Y^40) (ident.trans eq)
     exact final.trans_lt bound
+
+theorem form {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y) (he : 1 ≤ e)
+    (cap : Y ∣ X^e) (back : X ∣ Y^41) (miss : ¬ X ∣ Y)
+    (hR : Residual X Y e) : ∃ A r D I, Form X Y e A r D I := by
+  obtain ⟨A,r,D,I,f,_⟩ := form_exact hx hy he cap back miss hR
+  exact ⟨A,r,D,I,f⟩
 
 #print axioms form
 end ErdosWoods.Three.Benelux.Tight

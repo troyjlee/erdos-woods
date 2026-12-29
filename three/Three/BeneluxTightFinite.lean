@@ -30,8 +30,9 @@ theorem boxes {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
       8 ≤ L/K ∧ L/K ≤ (x+i)+7 ∧ x+i ≤ L/K+7 ∧ A*(A^40/D) ∣ x+i := by
   have high := (height hx lt same hi hj hk ij jk ik sq cube seven).1
   obtain ⟨sc,cc⟩ := short_quotients hx lt high.le hi hj hk ij jk ik sq cube seven back
-  obtain ⟨A,r,D,I,C,t,E,J,d,K,L,u,v,test,ks,ls⟩ :=
+  obtain ⟨A,r,D,I,C,t,E,J,d,K,L,u,v,test,ks,ls,_⟩ :=
     joint_of_caps hx lt same hi hj hk ij jk ik sq cube seven back sc cc
+      (uniform_height hx lt hi hj ij sq cube)
   obtain ⟨_,_,small,_⟩ := u.square (by omega) sc
   obtain ⟨_,_,other,_⟩ := v.cube (by omega) cc
   have dr : A^40/D = r := by rw [u.split,Nat.mul_div_cancel _ u.pd]

@@ -602,6 +602,22 @@ def Tight.boxes : Prop :=
       K^2 ≤ 4*L ∧ 2^47 ≤ K ∧ K < 2^300 ∧ 2^114 ≤ L ∧ L < 2^695 ∧
       8 ≤ L/K ∧ L/K ≤ (x+i)+7 ∧ x+i ≤ L/K+7 ∧ A*(A^40/D) ∣ x+i
 
+def Tight.reverse_41 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41)
+
+def Tight.large_drop : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ∃ s < 3, ∃ p ∈ (x+s).primeFactors,
+      0 < (y+s).factorization p ∧ 41*(y+s).factorization p < (x+s).factorization p ∧
+      p^42 ∣ x+s
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →

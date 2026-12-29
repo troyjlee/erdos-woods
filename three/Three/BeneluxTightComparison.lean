@@ -76,6 +76,20 @@ theorem adjacent_smaller {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
   smaller (adjacent_ceiling hx lt hi hj hk ij jk ik sq cube seven near back) (by decide)
     (comparison hx lt hi hj hk ij jk ik sq cube seven back)
 
+/-- Either the larger start is below the threshold needed for the
+two-step comparison, or the 11/9 estimate holds in every orientation. -/
+theorem uniform_height {x y i j : ℕ} (hx : 0 < x) (lt : x < y)
+    (hi : i < 3) (hj : j < 3) (ij : i ≠ j)
+    (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) :
+    y < 2^250 ∨ y^9 ≤ 2^10*x^11 := by
+  by_cases big : 2^250 ≤ y
+  · right
+    rcases (show i+1=j ∨ j+1=i ∨ i+2=j ∨ j+2=i by omega) with a|a|a
+    · exact adjacent hx (by omega) hi (.inl a) sq cube
+    · exact adjacent hx (by omega) hi (.inr a) sq cube
+    · exact (far hx lt big hi hj a sq cube).trans (Nat.mul_le_mul_right _ (by decide))
+  exact .inl (lt_of_not_ge big)
+
 /-- The previous adjacent bounds now apply at either separation. -/
 theorem uniform_ceiling {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
     (hi : i < 3) (hj : j < 3) (hk : k < 3)

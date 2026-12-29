@@ -84,12 +84,17 @@ The [mixed forward powers](three/README.md#mixed-forward-powers)
 give further restrictions. If the forward exponents are $(2,3,7)$
 in any order, a matching triple must have $y>2^{87}$. Its corresponding
 reverse exponents must be at least $(7,14,24)$, with at least one
-reaching 29. If $y$ is odd, one must reach 43, or 45 when the square
-and cube are adjacent. With all three reverse exponents at most 41,
-the [remaining case](three/README.md#the-remaining-case-with-reverse-exponents-at-most-41)
-has $x<2^{382}$ and $y<2^{468}$ in every placement. A
-[finite test](three/README.md#a-finite-test-for-reverse-exponent-41)
-for this case is formalized. For forward $(2,4,5)$ the
+reaching **42**. In fact, [Lean proves](three/Three/BeneluxTightExclusion.lean)
+that some prime $p$ and position $s$ satisfy
+
+$$
+v_p(x+s)>41v_p(y+s)>0,\qquad p^{42}\mid x+s.
+$$
+
+The [finite proof](three/README.md#a-finite-test-for-reverse-exponent-41)
+uses a kernel check of pairs of possible square and cube quotients.
+If $y$ is odd the maximum is at least 43, or 45 when the square and
+cube are adjacent. For forward $(2,4,5)$ the
 individual bounds are $(3,7,8)$ and the maximum is at least 11,
 rising to 14 for odd $y$.
 
