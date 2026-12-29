@@ -735,6 +735,309 @@ def Reduced.first_forms : Prop :=
     let Q := (w:ℤ)*v - 2^k*u*z - 2^k*z*v
     Q = -P ∧ ((a^2).gcd b : ℤ) * ((a+1)^2).gcd (b+1) * P = ((b:ℤ)-a)^2
 
+def Reduced.first_exact : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    let g := a.gcd b
+    let h := (a+1).gcd (b+1)
+    let D := (b-a)/(g*h)
+    S a b = D^2 * (g / Nat.gcd (b/g) g * (h / Nat.gcd ((b+1)/h) h))
+
+def Shared.exact_middle : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let g := fun a b : ℕ => a.gcd b
+    let W := fun a b : ℕ => g a b / Nat.gcd (b / g a b) (g a b)
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    C = 1 → 1 < W (x+1) (y+1)
+
+def Shared.first_product : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    let g := fun a b : ℕ => a.gcd b
+    let W := fun a b : ℕ => g a b / Nat.gcd (b / g a b) (g a b)
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    S x y * S (x+1) (y+1) * (u.gcd w)^4 =
+      (u*w)^2 * (C^4 * W (x+1) (y+1)^2 * (W x y * W (x+2) (y+2)))
+
+def Shared.first_bound : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    9 * (x.gcd y * (x+2).gcd (y+2))^2 ≤ 8 * S x y * S (x+1) (y+1)
+
+def Shared.first_obstruction : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    18 * (x.gcd y)^2 < 17 * S x y ∨ 18 * ((x+2).gcd (y+2))^2 < 17 * S (x+1) (y+1)
+
+def Shared.first_sufficient : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      17*(b-a)^2 ≤ 18 * (min (a.gcd b) ((a+1).gcd (b+1)))^2 *
+        (a^2).gcd b * ((a+1)^2).gcd (b+1)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
+def Reduced.classical_value : Prop :=
+  ∀ {a b t : ℕ}, 0 < a → a < b → b+1 = (a+1)^2 → a+2 = 2^t →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    let G := fun a b : ℕ => a.gcd b / 2^(a.gcd b).factorization 2
+    S a b = a/2 ∧ G a b = a/2 ∧ G (a+1) (b+1) = a+1
+
+def Reduced.dependent_size : Prop :=
+  ∀ {a b i m n : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    i < 2 → (m ≠ 0 ∨ n ≠ 0) → (a+i)^m = (b+i)^n →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let G := fun a b : ℕ => a.gcd b / 2^(a.gcd b).factorization 2
+    (form a b 1 0).1.natAbs ≤ G a b ^ 2 ∧ (form a b 1 0).2.natAbs ≤ G (a+1) (b+1)^2
+
+def Reduced.size_power : Prop :=
+  ∀ {a b i j n : ℕ}, 0 < a → a < b → 0 < n → 2*i ≤ n → 2*j ≤ n →
+    b^i ∣ a^n → (b+1)^j ∣ (a+1)^n →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    S a b ^ n < b^(2*(n-i-j))
+
+def Reduced.size_weighted : Prop :=
+  ∀ {a b i j n : ℕ}, 0 < a → a < b → 0 < n → 2*i ≤ n → 2*j ≤ n →
+    b^i ∣ a^n → (b+1)^j ∣ (a+1)^n →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let S := fun a b : ℕ => (form a b 1 0).1.natAbs
+    (n ≤ 2*i+j → S a b < (a.gcd b)^2) ∧
+    (n ≤ i+2*j → S a b < ((a+1).gcd (b+1))^2)
+
+def Shared.middle_height : Prop :=
+  ∀ {x y M : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    0 < M → (x+1)^2 ∣ (y+1)*M →
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    x+1 < C^2 * M^3
+
+def Shared.middle_square : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    (x+1)^2 ∣ y+1 →
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    x+1 < C^2
+
+def Reduced.Orders.lower_strict : Prop :=
+  ∀ {a b : ℕ}, a < b → 0 < a →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    StrictMono (fun n => (form a b n 0).2.natAbs)
+
+def Reduced.Orders.upper_strict : Prop :=
+  ∀ {a b : ℕ}, a < b → 0 < a →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    StrictMono (fun n => (form a b n 0).1.natAbs)
+
+def Reduced.Orders.lower_search : Prop :=
+  ∀ {a b : ℕ}, 4 ≤ a → a < b → ∀ T : ℕ,
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    let den := fun a b n k : ℕ => b^n / Nat.gcd (a^(n+(k+1))) (b^n)
+    (∃ n k, 0 < n+k ∧ (form a b n k).2.natAbs ≤ T) ↔
+      (form a b 1 0).2.natAbs ≤ T ∨
+      ∃ n k, 0 < k ∧ 2^k ≤ T+1 ∧ n ≤ k ∧
+        den a b n k * den (a+1) (b+1) n k < den a b 1 0 * den (a+1) (b+1) 1 0 ∧
+        (form a b n k).2.natAbs ≤ T
+
+def Reduced.Orders.upper_search : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b → 2 ∣ a → b.factorization 2 ≤ a.factorization 2 → ∀ T : ℕ,
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (∃ n k, 0 < n+k ∧ (form a b n k).1.natAbs ≤ T) ↔
+      ∃ n k, 0 < n+k ∧ 2^k ≤ T ∧
+        n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1)) ∧
+        (form a b n k).1.natAbs ≤ T
+
+def Reduced.Orders.upper_n : Prop :=
+  ∀ {a b n k T : ℕ}, a < b →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (form a b n k).1.natAbs ≤ T → n * (b-a) < (b+1) * (((T+1).log2+1) + (k+1)*((a+1).log2+1))
+
+def Reduced.Orders.upper_spacing : Prop :=
+  ∀ {a b n k m j T : ℕ}, 0 < a → a < b →
+    (a+1)^(n+(k+1)) ≠ (b+1)^n → (a+1)^(m+(j+1)) ≠ (b+1)^m →
+    let form := fun a b n k : ℕ =>
+      let m := n + (k+1)
+      let g := Nat.gcd (a^m) (b^n)
+      let h := Nat.gcd ((a+1)^m) ((b+1)^n)
+      let u := a^m/g
+      let v := b^n/g
+      let w := (a+1)^m/h
+      let z := (b+1)^n/h
+      ((u:ℤ)*z - 2^k*w*v + (-2)^k*v*z, (w:ℤ)*v - 2^k*u*z - 2^k*z*v)
+    (form a b n k).1.natAbs ≤ T → (form a b m j).1.natAbs ≤ T →
+    4*(T+1) ≤ 2^k → k < j →
+    n < m ∧ 2^k * (b-a) < 2*(j+1)*(b+1)
+
+def Descent.upper_lattice : Prop :=
+  ∀ {a b U V : ℕ}, 0 < a → a < b →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let A := Nat.gcd ((b+1) / g (a+1) (b+1)) ((g (a+1) (b+1))^2)
+    let B := Nat.gcd (b / g a b) (g a b)
+    let P := a / g a b * ((a+1) / g (a+1) (b+1))
+    let L := U*D
+    let R := P*(a+2)*V
+    (U % A = V % A ∧ B ∣ U+2*V) → L ≠ R →
+    L-R+(R-L) < (G a b + 2)*(A*B) → G (a+2) (b+2) ≤ G a b
+
+def Descent.lower_lattice : Prop :=
+  ∀ {a b U V : ℕ}, 1 < a → a < b →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let A := Nat.gcd (b / g a b) ((g a b)^2)
+    let B := Nat.gcd ((b+1) / g (a+1) (b+1)) (g (a+1) (b+1))
+    let P := a / g a b * ((a+1) / g (a+1) (b+1))
+    let L := U*D
+    let R := P*(a-1)*V
+    (U % A = V % A ∧ B ∣ U+2*V) → L ≠ R →
+    L-R+(R-L) < (G (a+1) (b+1) + 2)*(A*B) → G (a-1) (b-1) ≤ G (a+1) (b+1)
+
+def Descent.odd_failure : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 → Odd a →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    G a b < G (a+2) (b+2) →
+    ∃ E : ℕ, D = (a+2)*E ∧ 10 ≤ E ∧ ∃ p : ℕ, p.Prime ∧ p ∣ a+1 ∧ p^2 ∣ E-1
+
+def Descent.prime_power_test : Prop :=
+  ∀ {a b p j : ℕ}, 1 < a → a < b → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 → Odd a → p.Prime → j ≠ 2*(a+1).factorization p →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    D = (a+2)*(1+p^j) → G (a+2) (b+2) ≤ G a b
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

@@ -151,7 +151,15 @@ def main (args : List String) : IO Unit := do
        `Reduced.lower_negative, `Reduced.lower_size, `Reduced.upper_zero_eq,
        `Reduced.upper_size, `Shared.oddGcd_ne, `Shared.exterior_squares,
        `Shared.all_sizes, `Shared.sizes_sufficient,
-       `Reduced.first_forms]
+       `Reduced.first_forms,
+       `Reduced.first_exact, `Shared.exact_middle, `Shared.first_product,
+       `Shared.first_bound, `Shared.first_obstruction, `Shared.first_sufficient,
+       `Reduced.classical_value, `Reduced.dependent_size, `Reduced.size_power,
+       `Reduced.size_weighted,
+       `Shared.middle_height, `Shared.middle_square, `Reduced.Orders.lower_strict,
+       `Reduced.Orders.upper_strict, `Reduced.Orders.lower_search, `Reduced.Orders.upper_search,
+       `Reduced.Orders.upper_n, `Reduced.Orders.upper_spacing, `Descent.upper_lattice,
+       `Descent.lower_lattice, `Descent.odd_failure, `Descent.prime_power_test]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

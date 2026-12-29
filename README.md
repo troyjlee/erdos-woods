@@ -167,6 +167,17 @@ one of two explicit expressions must exceed its threshold in absolute
 value for every choice of powers. Finding powers that always meet
 both thresholds on two-term matches remains open.
 
+There is also a [single sufficient inequality](three/README.md#a-single-inequality-at-the-first-orders).
+Write $g=\gcd(a,b)$ and $h=\gcd(a+1,b+1)$. It would suffice to show
+
+$$
+17(b-a)^2\le18\min(g,h)^2\gcd(a^2,b)\gcd((a+1)^2,b+1)
+$$
+
+for all two-term matches with $1<a<b$ and $6\mid b-a$.
+Lean proves the reduction and verifies the inequality for several
+families. The general inequality remains open.
+
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and
 [upper](three/README.md#rebuild-and-verify) instructions. To check the

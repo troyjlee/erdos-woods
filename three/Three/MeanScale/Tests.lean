@@ -360,3 +360,47 @@ example : MeanScaleReference.Shared.all_sizes := ErdosWoods.Three.Benelux.Shared
 example : MeanScaleReference.Shared.sizes_sufficient := ErdosWoods.Three.Benelux.Shared.sizes_sufficient
 
 example : MeanScaleReference.Reduced.first_forms := ErdosWoods.Three.Benelux.Reduced.first_forms
+
+example : MeanScaleReference.Reduced.first_exact := ErdosWoods.Three.Benelux.Reduced.first_exact
+
+example : MeanScaleReference.Shared.exact_middle := ErdosWoods.Three.Benelux.Shared.exact_middle
+
+example : MeanScaleReference.Shared.first_product := ErdosWoods.Three.Benelux.Shared.first_product
+
+example : MeanScaleReference.Shared.first_bound := ErdosWoods.Three.Benelux.Shared.first_bound
+
+example : MeanScaleReference.Shared.first_obstruction := ErdosWoods.Three.Benelux.Shared.first_obstruction
+
+example : MeanScaleReference.Shared.first_sufficient := ErdosWoods.Three.Benelux.Shared.first_sufficient
+
+example : MeanScaleReference.Reduced.classical_value := ErdosWoods.Three.Benelux.Reduced.classical_value
+
+example : MeanScaleReference.Reduced.dependent_size := ErdosWoods.Three.Benelux.Reduced.dependent_size
+
+example : MeanScaleReference.Reduced.size_power := ErdosWoods.Three.Benelux.Reduced.size_power
+
+example : MeanScaleReference.Reduced.size_weighted := ErdosWoods.Three.Benelux.Reduced.size_weighted
+
+example : MeanScaleReference.Shared.middle_height := ErdosWoods.Three.Benelux.Shared.middle_height
+
+example : MeanScaleReference.Shared.middle_square := ErdosWoods.Three.Benelux.Shared.middle_square
+
+example : MeanScaleReference.Reduced.Orders.lower_strict := ErdosWoods.Three.Benelux.Reduced.Orders.lower_strict
+
+example : MeanScaleReference.Reduced.Orders.upper_strict := ErdosWoods.Three.Benelux.Reduced.Orders.upper_strict
+
+example : MeanScaleReference.Reduced.Orders.lower_search := ErdosWoods.Three.Benelux.Reduced.Orders.lower_search
+
+example : MeanScaleReference.Reduced.Orders.upper_search := ErdosWoods.Three.Benelux.Reduced.Orders.upper_search
+
+example : MeanScaleReference.Reduced.Orders.upper_n := ErdosWoods.Three.Benelux.Reduced.Orders.upper_n
+
+example : MeanScaleReference.Reduced.Orders.upper_spacing := ErdosWoods.Three.Benelux.Reduced.Orders.upper_spacing
+
+example : MeanScaleReference.Descent.upper_lattice := ErdosWoods.Three.Benelux.Descent.upper_lattice
+
+example : MeanScaleReference.Descent.lower_lattice := ErdosWoods.Three.Benelux.Descent.lower_lattice
+
+example : MeanScaleReference.Descent.odd_failure := ErdosWoods.Three.Benelux.Descent.odd_failure
+
+example : MeanScaleReference.Descent.prime_power_test := ErdosWoods.Three.Benelux.Descent.prime_power_test

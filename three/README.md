@@ -591,6 +591,48 @@ $$
 
 For $(a,b)=(75,1215)$, Lean checks $P_{1,0}=95$, $Q_{1,0}=-95$ and the two odd parts are 15 and 19. Thus both tests pass, since $95\le15^2$ and $95\le19^2$.
 
+### A single inequality at the first orders
+
+Set $S(a,b)=P_{1,0}$, $g=\gcd(a,b)$ and $h=\gcd(a+1,b+1)$. The following **open inequality** for all Benelux pairs with $1<a<b$ and $6\mid b-a$ would [prove the three-term conjecture](Three/BeneluxFirstReduction.lean).
+
+$$
+17(b-a)^2\le 18\min(g,h)^2\gcd(a^2,b)\gcd((a+1)^2,b+1).
+$$
+
+Equivalently, $17 S(a,b)\le 18\min(g,h)^2$. This test fixes both orders and allows the full gcds. The earlier test allows arbitrary orders and uses only the odd parts.
+
+To see why the factor $18/17$ works, take a hypothetical matching triple starting at $0<x<y$ and put $g_i=\gcd(x+i,y+i)$. Lean proves the [product bound](Three/BeneluxFirstProduct.lean)
+
+$$
+S(x,y)S(x+1,y+1)\ge \frac98(g_0g_2)^2.
+$$
+
+Since $(18/17)^2<9/8$, at least one of the two overlapping pairs must violate the proposed inequality.
+
+The proof uses $D(a,b)=(b-a)/(gh)$ and $J(a,b)=g/\gcd(g,b/g)$. The [exact formula](Three/BeneluxFirstExact.lean) is $S(a,b)=D(a,b)^2J(a,b)J(a+1,b+1)$. Write $J_i=J(x+i,y+i)$, $C=\gcd(D(x,y),D(x+1,y+1))$ and $H=\gcd(g_0,g_2)$. Then
+
+$$
+H^4 S(x,y)S(x+1,y+1)=(g_0g_2)^2 C^4 J_1^2 J_0 J_2.
+$$
+
+Here $H\mid 2$. If $C=1$ then [the middle factor exceeds one](Three/BeneluxMiddleExact.lean). When $H=2$, that factor is odd and $J_0 J_2\ge 2$. These facts yield the factor $9/8$ even when both endpoints are even.
+
+There is a further [restriction on the centers](Three/BeneluxMiddleHeight.lean). With $X=x+1$, $Y=y+1$, every positive integer $M$ with $X^2\mid YM$ satisfies
+
+$$
+X<C^2M^3.
+$$
+
+In particular $X^2\mid Y$ forces $X<C^2$. One can always take the least possible multiplier $M=X^2/\gcd(X^2,Y)$.
+
+### Cases and searches for the size tests
+
+* [Equal powers](Three/BeneluxSizeWitness.lean). If either column has equal positive powers, both original tests pass at $(1,0)$. In the classical family $a+2=2^t$, $b+1=(a+1)^2$ one has $S=a/2$, $G(a,b)=a/2$ and $G(a+1,b+1)=a+1$.
+* [Power divisibilities](Three/BeneluxSizeWitness.lean). Suppose $b^i\mid a^n$ and $(b+1)^j\mid(a+1)^n$ with $n>0$ and $2i,2j\le n$. Then $S^n<b^{2(n-i-j)}$. Also $S<g^2$ if $2i+j\ge n$ and $S<h^2$ if $i+2j\ge n$. In particular $b\mid a^3$ and $b+1\mid(a+1)^3$ suffice together for the single inequality.
+* [Search for a small lower form](Three/BeneluxOrdersCompare.lean). For $a\ge4$, if the first test misses a threshold $T$, it suffices to try $1\le j$, $2^j\le T+1$ and $n\le j$ with $VZ$ smaller than at $(1,0)$. Along $j=0$ [both absolute values increase strictly](Three/BeneluxOrders.lean) with $n$.
+* [Search for a small upper form](Three/BeneluxOrdersFinite.lean). A value $|P_{n,j}|\le T$ bounds $n$ explicitly once $j$ is given. If $a$ is even and $v_2(b)\le v_2(a)$, then $2^j\le T$. In general, assume the second column has no equal positive powers. For [two successful choices](Three/BeneluxOrdersSpacing.lean) with $j<j'$ and $4(T+1)\le 2^j$, one has $n<n'$ and $2^j(b-a)<2(j'+1)(b+1)$.
+* [A direct gcd test](Three/BeneluxDescentLattice.lean). Two simultaneous congruences and a small nonzero determinant suffice for each comparison of odd gcds. For odd $a$ with $a\mid b$ and $a+1\mid b+1$, a failure $G(a+2,b+2)>G(a,b)$ [forces](Three/BeneluxDescentOdd.lean) $D=(a+2)E$, $E\ge10$ and $p^2\mid E-1$ for some prime $p\mid a+1$. If $E-1$ is a prime power $p^j$, [its exponent must be](Three/BeneluxDescentParity.lean) $2v_p(a+1)$.
+
 ### What is proved for the proposed bound
 
 Write $r=\min(R(b),R(b+1))$, $q=\max(R(b),R(b+1))$ and $T=2^{2^{2^{152}}}$.
@@ -971,7 +1013,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 61 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 83 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1002,7 +1044,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 61 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 83 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 
