@@ -21,7 +21,7 @@ variable {A : v746865} (d : v622112 A) {n : ℕ} {J t : ℝ} {Λ : Finset ℝ} (
 open Classical in
 def OneLift (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ) (L : w131897 → ℤ) (y : A.M.F) (w757149 : Finset ℕ) : Prop :=
   A.w152852 y ∧ y.v463997 = 0 ∧ y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
-    d.D y ≤ (1 + 4 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C * (8 * 10^40 * (2 * Real.log J + 4)^7) / 4 ∧
+    d.D y ≤ (1 + 4 / t) * (j + 1) * w080701.lo (v066965 t) l * w080701.v489123 (v066965 t) * z + t ^ C * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 ∧
     (w757149.card : ℝ) ≤ 10 * t⁻¹ ^ 4 * w473136 J ∧
     ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →
       v973332.w662836 (Setoid.ker E) I → v973332.w662836 (Setoid.ker L) I → w080701.w631387 I (fun ω => E ω ≠ L ω) ≤ J⁻¹ ^ 4 →
@@ -58,6 +58,9 @@ structure Pair {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p} {n : ℕ}
   exact : v307400 ζ' (w262536 (v066965 t) (band b t))
   gap : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → GaussianGap (ζ' E a) (ζ E a)
+  gram : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
+    w369767 (fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ^ 2 ≤
+      ∑ x, ∑ y, (a x : ℝ) * v376252 σ n ((2652 / 10000 * ((w682037 b t : ℕ) : ℝ) / t^2)^2) x y * a y
   w305471 : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
     w369767 (fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤
       2652/10000 * √(n:ℝ) * v066965 t * (∑ q, (a q : ℝ)) * (w682037 b t : ℕ)
@@ -88,8 +91,16 @@ theorem choosePair {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p}
     refine le_trans ?_ (mul_le_mul_of_nonneg_left cap₀ (by norm_num : (0:ℝ) ≤ 7072/10000))
     nlinarith only [mul_le_mul_of_nonneg_right tiny (pow_nonneg tpos.le (b+1)),pow_pos tpos (b+1)]
   obtain ⟨ζ', _, hex, gap⟩ := h (by simp [band]) sub freq fits
-  refine ⟨ζ',hex,fun E a hE => (gap E a hE).1,fun E a hE => ?_⟩
-  have dist2 := (gap E a hE).2
+  refine ⟨ζ',hex,fun E a hE => (gap E a hE).1,fun E a hE => ?_,fun E a hE => ?_⟩
+  · refine (gap E a hE).2.2.trans_eq ?_
+    have id : (band b t).card * (9 / 64 * v066965 t ^ 3 * (freq:ℝ)^2) =
+        (2652 / 10000 * ((w682037 b t : ℕ) : ℝ) / t^2)^2 := by
+      simp only [band, Finset.card_singleton, Nat.cast_one, one_mul, value]
+      unfold v066965
+      field_simp
+      ring
+    rw [id]
+  have dist2 := (gap E a hE).2.1
   refine le_of_sq_le_sq (dist2.trans ?_) (by have := η.1; positivity)
   simp only [band,Finset.card_singleton,Nat.cast_one,one_mul,value,
     mul_pow, Real.sq_sqrt (Nat.cast_nonneg n)]

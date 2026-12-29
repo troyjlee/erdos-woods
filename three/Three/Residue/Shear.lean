@@ -7,10 +7,10 @@ import P.M50245
 /-!
 # A linear bound for two approximately ordered rules
 
-Conjugating the two shears by a third one exchanges the two variables,
-up to one sign. Projection to the variable we kept recovers the distance
-between the rules directly. The possible nonzero invariant part of the
-second rule is charged just once.
+The two shears take (D+F,F) to (F,−D). Projecting onto F erases
+the independent D+F input in the upper rule. This leaves one comparison
+with the lower rule and one charge for the invariant part of the
+intermediate rule.
 -/
 
 set_option autoImplicit false
@@ -35,13 +35,15 @@ private theorem projected {F D : w131897 → Γ} (uniform : w369767 (v908891 F D
   · exact fun _ _ h => congrArg Prod.fst h
   · exact fun _ _ h => Prod.ext h rfl
 
-/-- The three elementary shears send `(D,F)` to `(F,-D)`. -/
-theorem three_shears (hx : w762319 x) (hy : Eqv y)
+/-- Project first onto the retained variable. The uniform independent
+term disappears there, saving one shear and one full comparison of
+the lower and upper intervals. -/
+theorem projected_shears (hx : w762319 x) (hy : Eqv y) (hz₀ : w762319 z)
     (h₁ : w838105 d x y) (h₂ : w838105 e y z)
     (hz : ∀ E, w369767 E → dist (x E) (z E) ≤ f)
     (hν : ∀ E, w369767 E → w225675 (w962033 (y E)) ≤ ν)
     (F : w131897 → Γ) (hF : w369767 F) :
-    dist (y F) (x F) ≤ 2*d + e + 2*f + ν := by
+    dist (y F) (x F) ≤ d + e + f + ν := by
   obtain ⟨D, hD, hi⟩ := w264918 Γ hF.1
   have pair := w250976.2 ⟨hD,hF,hi⟩
   let N := fun ω => -D ω
@@ -52,23 +54,22 @@ theorem three_shears (hx : w762319 x) (hy : Eqv y)
     have up : (fun ω => F ω + -N ω) = U := by ext ω; simp [N,U,add_comm]
     rw [up] at uu
     exact uu.swap
-  have first : dist (x D ⊞₂ y F) (x U ⊞₂ y F) ≤ d :=
-    (dist_comm _ _).trans_le (h₁ D F pair)
-  have second : dist (x U ⊞₂ y F) (x U ⊞₂ y N) ≤ e + 2*f := by
+  have uf : w369767 (v908891 U F) := pair.w153800 (fun a => a)
+  have second : dist (z U ⊞₂ y F) (x U ⊞₂ y N) ≤ e + f := by
     have h := h₂ N U middle
     rw [show (fun ω => N ω + U ω) = F by ext ω; simp [N,U],
       w661912 (y F), w661912 (y N)] at h
-    have p := (w181844.w834225 (x U) (z U) (y F)).trans (hz _ middle.snd)
-    have q := (w181844.w834225 (x U) (z U) (y N)).trans (hz _ middle.snd)
-    exact (dist_triangle4 _ (z U ⊞₂ y F) (z U ⊞₂ y N) _).trans (by linarith only [h,p,q,dist_comm (x U ⊞₂ y N) (z U ⊞₂ y N)])
+    have q := (w181844.w834225 (z U) (x U) (y N)).trans
+      ((dist_comm _ _).trans_le (hz _ middle.snd))
+    exact (dist_triangle _ (z U ⊞₂ y N) _).trans (add_le_add h q)
   have third : dist (x U ⊞₂ y N) (x F ⊞₂ y N) ≤ d := by
     have h := h₁ U N middle.swap
     rw [show (fun ω => U ω + N ω) = F by ext ω; simp [N,U]] at h
     rwa [dist_comm]
-  have all : dist (x D ⊞₂ y F) (x F ⊞₂ y N) ≤ 2*d+e+2*f :=
-    (dist_triangle4 _ (x U ⊞₂ y F) (x U ⊞₂ y N) _).trans (by linarith only [first,second,third])
+  have all : dist (z U ⊞₂ y F) (x F ⊞₂ y N) ≤ d+e+f :=
+    (dist_triangle _ (x U ⊞₂ y N) _).trans (by linarith only [second,third])
   have base := (w181844.w207485 F _ _).trans all
-  rw [w106827 hi (w181844.w656511 F) (hx.w252960 D hD) (hx.eqv.v062926 hD)
+  rw [w106827 uf.v255836 (w181844.w656511 F) (hz₀.w252960 U uf.v206528) (hz₀.eqv.v062926 uf.v206528)
     (hy.v062926 hF),w181844.w845051 (hy.v062926 hF),projected n.swap hx hy] at base
   exact (dist_triangle _ (x F ⊞₂ w962033 (y N)) _).trans (add_le_add base
     ((dist_comm _ _).trans_le ((w809199 _ _).trans_le (hν N n.v206528))))

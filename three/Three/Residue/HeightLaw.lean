@@ -46,7 +46,7 @@ def SingleResidues {A : v746865} (d : v622112 A)
         ∃ (y : A.M.F) (w757149 : Finset ℕ), A.w152852 y ∧ y.v463997 = 0 ∧
           y.step (t + 2) = ⊥ ∧ y.step (-(t + 2)) = ⊤ ∧
           d.D y ≤ (1 + 4 / t) * (j + 1) * lo (t⁻¹ ^ 2) l * v489123 (t⁻¹ ^ 2) * z +
-            t ^ C * (8 * 10^40 * (2 * Real.log J + 4)^7) / 4 ∧
+            t ^ C * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 ∧
           (w757149.card : ℝ) ≤ 10 * t⁻¹ ^ 4 *
             ((Finset.Icc ⌈J ^ C₀⌉₊ ⌊2 * J ^ C₀⌋₊).filter Nat.Prime).card ∧
           ∀ (p : Nat.Primes) h h', p.1 ∉ w757149 → ∀ (E : w131897 → ZMod ((p : ℕ) ^ n)) (I : Finset v642603), w369767 E →

@@ -32,7 +32,7 @@ include h
 
 /-- A single lift supplies both the coarse row and the tighter row used
 in the two-scale comparison. Its height loss depends on the actual mass. -/
-theorem supplyRows (hlarge : 65536 ≤ Q) :
+theorem supplyRowsMass (hlarge : 65536 ≤ Q) :
     let K := frame S J t Q
     ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → w226370) (z : σ → ℝ)
     (a : σ × Fin 2 → ℝ≥0),
@@ -43,7 +43,7 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
         K.w876224 Z a y (K.rowRadius 33) 100 1 ∧
         d.D y ≤ K.w557612 z a + K.w717789 10 * K.w014017 * K.J) ∧
       (∑ x, (a x : ℝ) ≤ 16 →
-        K.w876224 Z a y (K.w014017 * (130 / t^3)) 100 1 ∧
+        K.w876224 Z a y (K.w014017 * (81/10/t^3) * max 1 (∑ x, (a x : ℝ))) 100 1 ∧
         d.D y ≤ K.w557612 z a + (114/t) * K.w014017 ^ 2 * K.J) := by
   dsimp only
   intro σ _ _ Z z a hz hcard hsum
@@ -128,12 +128,15 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
     have ht0 := h.ht.pos
     constructor
     · apply rowAt
+      rw [mul_assoc]
       apply mul_le_mul_of_nonneg_left _ hL
-      have tail : (1+s)/t ≤ 2 := by
+      have tail : (1+s)/t ≤ 1/10 := by
         rw [div_le_iff₀ ht0]
         linarith only [hsmall,h.huge]
-      rw [pow_succ' t 3, ← div_div, ← add_div]
-      exact div_le_div_of_nonneg_right (by linarith only [hsmall,tail]) (by positivity)
+      rw [pow_succ' t 3, ← div_div, ← add_div, div_mul_eq_mul_div]
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      change 8*s + (1+s)/t ≤ (81:ℝ)/10 * max 1 s
+      linarith only [tail, le_max_left (1 : ℝ) s, le_max_right (1 : ℝ) s]
     · have hM' := tight.trans (mul_le_mul_of_nonneg_left hsmall (by positivity))
       refine hD.trans ?_
       change (1 + 4 / t) * K.w557612 z a + (1+s)*X/t ≤
@@ -142,6 +145,39 @@ theorem supplyRows (hlarge : 65536 ≤ Q) :
       have hs' := mul_le_mul_of_nonneg_right hsmall hX
       field_simp
       linarith only [hM',hs',hX]
+
+theorem supplyRows (hlarge : 65536 ≤ Q) :
+    let K := frame S J t Q
+    ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → w226370) (z : σ → ℝ)
+    (a : σ × Fin 2 → ℝ≥0),
+    (∀ α, z α ∈ K.level.sizes ∧ w301791 (Z α) (z α) 0) →
+    4 * Fintype.card σ ≤ 100 * K.Q ^ 11 → ∑ x, (a x : ℝ) ≤ 106 * (K.Q : ℝ) ^ 22 →
+    ∃ y, K.w077889 y ∧ K.w876224 Z a y (K.rowRadius 11) 100 1 ∧
+      (∑ x, (a x : ℝ) ≤ 106 →
+        K.w876224 Z a y (K.rowRadius 33) 100 1 ∧
+        d.D y ≤ K.w557612 z a + K.w717789 10 * K.w014017 * K.J) ∧
+      (∑ x, (a x : ℝ) ≤ 16 →
+        K.w876224 Z a y (K.w014017 * (130 / t^3)) 100 1 ∧
+        d.D y ≤ K.w557612 z a + (114/t) * K.w014017 ^ 2 * K.J) := by
+  dsimp only
+  intro σ _ _ Z z a hz hc ha
+  obtain ⟨y,good,row,small,fine⟩ := h.supplyRowsMass hlarge Z z a hz hc ha
+  refine ⟨y,good,row,small,fun hs => ?_⟩
+  obtain ⟨⟨hr,B,hB,hf⟩,fee⟩ := fine hs
+  refine ⟨⟨hr,B,hB,fun P hp hP E hE => (hf P hp hP E hE).trans ?_⟩,fee⟩
+  rw [mul_assoc, div_mul_eq_mul_div]
+  have ht := h.ht.pos
+  exact mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_right (by linarith only [max_le (by norm_num : (1:ℝ) ≤ 16) hs]) (by positivity))
+    S.lam.2
+
+theorem supplyMass (hlarge : 65536 ≤ Q) {H : ℝ} (hH : 114/t ≤ H) :
+    Decoupled.SupplyMass (frame S J t Q) ((S.lam : ℝ) * (81/10/t^3)) H := by
+  intro σ _ _ Z z a hz hc ha
+  obtain ⟨y, good, row, small, fine⟩ := h.supplyRowsMass hlarge Z z a hz hc ha
+  refine ⟨y, good, row, fun hs => ⟨(fine hs).1, (small (by linarith only [hs])).1, ?_⟩⟩
+  refine (fine hs).2.trans (add_le_add le_rfl ?_)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hH (sq_nonneg _)) h.ht.Jpos.le
 
 theorem supply (hlarge : 65536 ≤ Q) : Supply (frame S J t Q) := by
   intro σ _ _ Z z a hz hc ha

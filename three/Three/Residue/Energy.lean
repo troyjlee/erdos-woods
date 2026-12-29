@@ -36,13 +36,13 @@ open private w439130.E.w999802.w282232.w134043 from P.M46881
 The logarithm of the coefficient height contributes one further pulse. -/
 private theorem energy_fee {t l k R₀ X B : ℝ} (hB : 0 < B)
     (t0 : 0 < t) (hl : 0 < l)
-    (w450000 : 0 ≤ k) (hk : k ≤ 2 * l * B) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 161 * l * t)
+    (w450000 : 0 ≤ k) (hk : k ≤ 101/100 * l * B) (w669257 : 0 ≤ R₀) (hR : R₀ ≤ 21 * l * t)
     (hX : Real.log X ≤ 11 * (t/42)) :
-    2000 * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * (3*10^7 * t^3) * B) := by
+    2000 * (k * R₀) ^ 2 * Real.log X ≤ k * (l ^ 3 * (250000 * t^3) * B) := by
   calc
     _ ≤ 2000 * (k * R₀) ^ 2 * (11 * (t/42)) := mul_le_mul_of_nonneg_left hX (by positivity)
     _ = k * (22000 * (k * R₀ ^ 2 * (t/42))) := by ring
-    _ ≤ k * (22000 * ((2 * l * B) * (161 * l * t) ^ 2 * (t/42))) := by gcongr
+    _ ≤ k * (22000 * ((101/100 * l * B) * (21 * l * t) ^ 2 * (t/42))) := by gcongr
     _ ≤ _ := by
       linarith only [mul_nonneg w450000 (show 0 ≤ l^3 * t^3 * B by positivity)]
 
@@ -79,7 +79,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     {A : v746865} {d : v622112 A} (hA : d.w339979 2000)
     {𝒮 : w181769.w889322 A 2 10 s} (T : Towers 𝒮) {c : v887503 2 (w439130.E.w999802.size 2 s)} {I : Finset v642603} {u : A.M.F}
     {uo : ∀ p, (𝒮 p).W.M.F} {R ς δ a : ℝ} : Tally d T c I u uo R ς δ a →
-    R ≤ s.lam * (160 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 100 * s.lam * pulse s → c.name 2 ∉ I → ∀ i : Fin 2,
+    R ≤ s.lam * (20 * pulse s) + s.lam → a ≤ 7 → w225675 u ≤ 1 / 100 * s.lam * amplitude s → c.name 2 ∉ I → ∀ i : Fin 2,
   ∃ (Ψ : ℝ) (u' : A.M.F) (w115439 : ∀ p, (𝒮 p).W.M.F),
     Tally d T c (insert (c.name 2) I) u' w115439 (R + 4) (ς + 2 * s.w109547 3) (δ + 2/rim s) (a + 129/(mesh s)^2) ∧
     w225675 u' ^ 2 ≤ w225675 u ^ 2 - Ψ + depth s ^ 2 / 2 ∧
@@ -127,6 +127,8 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
   have hmul : 1 ≤ s.lam * order s := le_trans (by norm_num) hs.probe_big
   have hko : (k : ℝ) ≤ 2 * s.lam * order s :=
     (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * order s)).le.trans (by linarith only [hmul])
+  have hko1 : (k : ℝ) ≤ 101 / 100 * s.lam * order s :=
+    (Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam * order s)).le.trans (by linarith only [hs.probe_big])
   have hku : (k : ℝ) ≤ 2 * s.lam * mesh s :=
     hko.trans (mul_le_mul_of_nonneg_left hs.order_le (by positivity))
   have hkMesh : (k : ℝ) ≤ 2 * s.lam * v594492 s ^ 14 :=
@@ -166,7 +168,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
     omega⟩
   have w682158 : 2 ≤ s.lam * pulse s ^ 2 :=
     le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le (one_le_pow₀ t1))
-  have wR_seed : (R₀ : ℝ) ≤ 161 * s.lam * pulse s := by
+  have wR_seed : (R₀ : ℝ) ≤ 21 * s.lam * pulse s := by
     linarith only [w314851, hR, w568345, mul_le_mul_of_nonneg_left w673434 w702372.le]
   have w870891 : (R₀ : ℝ) ≤ 3 * s.lam * pulse s ^ 2 := by
     nlinarith only [wR_seed, mul_le_mul_of_nonneg_left w673434
@@ -185,7 +187,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
   have tight : Real.log s.J ≤ pulse s / 42 := by unfold pulse cycles; linarith
   have w764872 := w439130.E.w999802.w282232.w871998 (by positivity) hX w585370 tight
   have hL : (2000:ℝ) * ((k : ℝ) * R₀) ^ 2 * Real.log (2 * Z.H * (k * R₀)) ≤ k * energyFee s :=
-    energy_fee ho hs.pulse_pos hs.positive (Nat.cast_nonneg _) hko (Nat.cast_nonneg _) wR_seed w764872
+    energy_fee ho hs.pulse_pos hs.positive (Nat.cast_nonneg _) hko1 (Nat.cast_nonneg _) wR_seed w764872
   have w480155 : (Z.w492462 : ℝ) = k * R₀ := by simp [w904492.v999155.w492462, Z, w439130.E.w999802.w282232.w444893, w120792]
   obtain ⟨w617307, mean'⟩ := w439130.E.w999802.w282232.w559988 hA w450000 Z w479898 (fun a => w120792 a) (B := B) (L := energyFee s) (μ := w.v463997)
     (fun a => by show d.D (E.z a) ≤ B; rw [w081051]; exact (d.w316874 _ w745500).trans_le w125640)
@@ -395,9 +397,10 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       unfold w225675
       linarith only [dist_triangle w u 0, w598256]
     rw [← w716559] at w100907
-    have hp : 200 ≤ s.lam * pulse s :=
-      le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le t1)
-    have hR2 : w225675 w ≤ 1/50 * s.lam * pulse s := by linarith only [hr,hu,hp]
+    have hp : 200 ≤ s.lam * amplitude s :=
+      le_trans (by linarith only [w568345]) (le_mul_of_one_le_right w702372.le
+        (by linarith only [hs.amplitude_big]))
+    have hR2 : w225675 w ≤ 1/50 * s.lam * amplitude s := by linarith only [hr,hu,hp]
     have grow : w225675 w ^ 2 ≤ w225675 u ^ 2 + 4 * w225675 u + 4 := by
       linarith only [pow_le_pow_left₀ (w603083 w) hr 2]
     have small : 7 * s.lam * pulse s ^ 2 ≤ depth s ^ 2 / 4 := by
@@ -405,8 +408,8 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       linarith only [mul_le_mul_of_nonneg_right hs.slender_room w702372.le,
         mul_nonneg w702372.le (sq_nonneg (pulse s))]
     have growCost : 4 * w225675 u + 4 ≤ 7 * s.lam * pulse s ^ 2 := by
-      linarith only [hu,hp,mul_le_mul_of_nonneg_left (le_self_pow₀ t1 (by decide : 2 ≠ 0)) w702372.le]
-    have prod : depth s ^ 2 * mesh s ^ 2 = 4/169 * s.lam ^ 2 * pulse s ^ 2 := by
+      linarith only [hu,hp,mul_le_mul_of_nonneg_left hs.amplitude_le w702372.le, mul_le_mul_of_nonneg_left (le_self_pow₀ t1 (by decide : 2 ≠ 0)) w702372.le]
+    have prod : depth s ^ 2 * mesh s ^ 2 = 9/676 * s.lam ^ 2 * amplitude s ^ 2 := by
       unfold mesh depth
       have hsp := hs.slender_pos
       field_simp
@@ -415,7 +418,7 @@ theorem Window.improve [v080436] [TowerRow] {s : Sc} (hs : Window s)
       rw [div_le_iff₀ (by positivity : (0:ℝ) < k)]
       linarith only [pow_le_pow_left₀ (w603083 w) hR2 2,prod,
         mul_le_mul_of_nonneg_left (hs.probe.trans hlk') (sq_nonneg (depth s)),
-        mul_nonneg (sq_nonneg s.lam) (sq_nonneg (pulse s))]
+        mul_nonneg (sq_nonneg s.lam) (sq_nonneg (amplitude s))]
     linarith only [w100907,hy0,sampling,small,grow,growCost]
   let uo' : ∀ p, (𝒮 p).W.M.F := fun p => (w115439 p).w219048
   let T' := T₀.filter fun p => Q p ∧

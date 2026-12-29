@@ -69,9 +69,9 @@ theorem fromWindows (hc : d.w339979 2000) {J t : ℝ} {b C : ℕ}
   obtain ⟨yset,card,main⟩ := hl.mono (w424522 := 10 * w485201 s 4) (e' := 10 * w485201 s 4) accuracy' accuracy'
   refine ⟨y,yset,hy.fin,hy.mean,hy.range.2 _ (by simp [e_t]), ?_, hy.ht.trans ?_, card, ?_⟩
   · exact top_le_iff.1 (hy.range.1 ▸ y.anti (by simp [e_t]))
-  · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s + extra s (j.val+1) ≤ t ^ C * (8 * 10^40 * (2 * Real.log J + 4)^7) / 4 := by
+  · have bound : (2 * cycles s ^ (j.val+1) - 1) * reserve s + extra s (j.val+1) ≤ t ^ C * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 := by
       have nonneg : 0 ≤ reserve s := mul_nonneg (by norm_num) a.narrow_pos.le
-      have raw : 2 * cycles s ^ (j.val+1) * reserve s + extra s (j.val+1) ≤ t ^ (3*b+14) * (8 * 10^40 * (2 * Real.log J + 4)^7) / 4 := a.height_raw hj (hΛ l l.2).2
+      have raw : 2 * cycles s ^ (j.val+1) * reserve s + extra s (j.val+1) ≤ t ^ (3*b+14) * (8 * 10^39 * (2 * Real.log J + 4)^5) / 4 := a.height_raw hj (hΛ l l.2).2
       have hz : 0 ≤ 2 * Real.log J + 4 := zero_le_one.trans a.cycle_one
       exact le_trans (by linarith only [nonneg,raw]) (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ h.one hC) (by positivity)) (by norm_num))
     simp only [slopeCost,v066965,e_t,s,Nat.cast_add,Nat.cast_one] at bound ⊢

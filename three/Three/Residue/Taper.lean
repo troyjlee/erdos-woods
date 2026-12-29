@@ -5,7 +5,7 @@ import Three.Residue.MinorStep
 # A uniform taper budget through the energy iteration
 
 In each step the rescaling grows by a factor k/(k−4), where the order k
-is at least the mesh squared times five. This cost fits in one hundredth
+is at least the mesh squared times seven halves. This cost fits in one hundredth
 of the increase in the normalized joint budget. Thus the total rescaling
 is at most 1.07, small enough to fit the remaining height and mass margins.
 -/
@@ -32,18 +32,18 @@ theorem Window.after_cost (h : Window s) (hM : 1 ≤ M) (ha : a ≤ 7)
     push_cast
     field_simp
     ring
-  have bound : 4*(M:ℝ)/(k-4:ℝ) ≤ 1/(mesh s)^2 := by
+  have bound : 4*(M:ℝ)/(k-4:ℝ) ≤ (129/100)/(mesh s)^2 := by
     have hh := h.mesh_pos
     rw [div_le_div_iff₀ n (by positivity)]
     have b : 4*(M:ℝ) ≤ 9/2 := by linarith only [ha,hMa]
     linarith only [mul_le_mul_of_nonneg_right b (sq_nonneg (mesh s)),
       h.probe, hk,sq_nonneg (mesh s),
-      show 10 ≤ (mesh s)^2 by nlinarith only [h.mesh_large]]
+      show 1000 ≤ (mesh s)^2 by nlinarith only [h.mesh_floor]]
   constructor
   · rw [←NNReal.coe_le_coe,id,NNReal.coe_one]
     exact hM'.trans (le_add_of_nonneg_right (div_nonneg (by positivity) n.le))
-  rw [id,show 129/(mesh s)^2 = 129*(1/(mesh s)^2) by ring]
-  linarith only [bound,hMa,one_div_nonneg.mpr (sq_nonneg (mesh s))]
+  rw [id,show 129/(mesh s)^2 = 100*((129/100)/(mesh s)^2) by ring]
+  linarith only [bound,hMa]
 
 theorem Window.reserve_taper (h : Window s) {D : ℝ}
     (hb : chargeRate s * D ≤ a * countSites s)

@@ -4,8 +4,9 @@ import P.M61457
 /-!
 # Delaying the second component of the two-step ramp
 
-At height i>0 the second type of ramp has weights (1,i−1/2), giving
-terminal Gram pairing 1 + 2(i−1/2) = 2i. Its initial weight is (1/2,0).
+At height i>0 the second type of ramp has weights (1,i−1), giving
+terminal Gram pairing 2i−1. Its initial weight is zero, so the ramp
+and its extension agree. We account for the terminal loss explicitly.
 The declarations for the two families of rows are adapted from Project 11,
 P.M97351, under the Apache License 2.0.
 -/
@@ -23,8 +24,8 @@ variable (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0)
 def lag (o i : ℕ) (j : Fin 2) : ℝ≥0 :=
   if o = 1 then
     match i with
-    | 0 => if j = 0 then 1/2 else 0
-    | k+1 => if j = 0 then 1 else k+1/2
+    | 0 => 0
+    | k+1 => if j = 0 then 1 else k
   else w646265 o i j
 
 theorem lag_le (o i : ℕ) (j : Fin 2) : lag o i j ≤ w646265 o i j := by
@@ -156,7 +157,8 @@ theorem norm_delayed (K : w444176 d 2) (dep : ι → ℕ) (τ : ι → ℝ≥0) 
 
 theorem gram_end (hs : w554842 K dep τ) (β : w036615 dep) (j : Fin 2)
     (hj : (j:ℕ) = G.w036615.v879376 β) :
-    (((j:ℕ):ℝ)+1)*K.level.κ*(w183528 K τ (G.w036615.v153197 β):ℝ) =
+    (((j:ℕ):ℝ)+1)*K.level.κ*(w183528 K τ (G.w036615.v153197 β):ℝ) -
+      (if j = 1 then K.level.κ else 0) =
       ∑ y', v376252 (w028244 K dep) 2 K.level.κ
         (w766202 K dep τ (β,false),j) y' * (delayed K dep τ y' : ℝ) := by
   rw [Fintype.sum_prod_type, Finset.sum_comm]
@@ -167,5 +169,23 @@ theorem gram_end (hs : w554842 K dep τ) (β : w036615 dep) (j : Fin 2)
   cases i with
   | zero => omega
   | succ i => fin_cases j <;> norm_num [lag,w646265]; ring
+
+/-- Uncompensated terminal coordinates in the first column only. -/
+def lost {dep : ι → ℕ} (s : w036615 dep → ℝ≥0) : ℝ :=
+  ∑ β, if G.w036615.v879376 β = 1 then (s β : ℝ) else 0
+
+theorem lost_nonneg {s : w036615 dep → ℝ≥0} : 0 ≤ lost s := by
+  apply Finset.sum_nonneg
+  intro β _
+  split <;> positivity
+
+@[simp] theorem lost_zero : lost (0 : w036615 dep → ℝ≥0) = 0 := by simp [lost]
+
+theorem lost_sum (s t : w036615 dep → ℝ≥0) :
+    (∑ p, (G.wt (n:=2) dep s t p : ℝ) * (if p.1.2 = false ∧ p.2 = 1 then (1:ℝ) else 0)) = lost s := by
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun β _ => ?_
+  simp [G.wt, Fin.sum_univ_two, eq_comm]
+  split <;> simp_all
 
 end ErdosWoods.Three.Decoupled

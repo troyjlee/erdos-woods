@@ -1,3 +1,4 @@
+import Three.Decoupled.Relative
 import Three.Decoupled.Trim
 import Three.Decoupled.Lift
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -12,7 +13,7 @@ Provides:
   instead of hardcoded `(256, (1/12)/Q^22)`.
 - `PrimeLiftDec.step_coarse_sigma` and `PrimeLiftDec.step_coarse`: step inequalities at
   radius `2 * K.rowRadius 33` with shift error `5 / 6 * δ / K.w338779` (via `κ' = σ^2`).
-- `PrimeLiftDec.step_fine`: decoupled fine step inequality at radius `e_small` yielding
+- `PrimeLiftDec.step_fine`: decoupled fine step inequality at a mass-dependent radius yielding
   error `ε_step` (e.g. `~ 2^{-4767}`) even when `K.Q ~ 2^{205}`.
 - `PrimeLiftDec.w122264` combinators (`mono_dec`, `sup_dec`, `inf_dec`, `eval_dec`, `sym_dec`).
 -/
@@ -712,11 +713,12 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     {C_gap e_small ε_step : ℝ}
     (z : ι → ℤ) (s t : w036615 dep → ℝ≥0) (y : A.M.F) (l : ℤ)
     (_hw : w092124 s t) (htight : Charts.TightWeight s t)
-    (hy : K.w876224 (G.v099498 dep z a.frame) (G.wt dep s t) y e_small 90 1)
+    (hy : K.w876224 (G.v099498 dep z a.frame) (G.wt dep s t) y
+      (e_small * max 1 (∑ x, (G.wt (n := 2) dep s t x : ℝ))) 90 1)
     (hC : 0 ≤ C_gap) (hε : 0 < ε_step)
-    (hsmall : C_gap * (4 * K.level.w199728) ≤ 593 / 1000 * K.w014017 * ε_step)
+    (hsmall : RelativeGap K C_gap ε_step)
     (hexp : Real.exp (-(C_gap ^ 2 / 2)) ≤ ε_step / 580)
-    (herr : 2 * (e_small / (1741 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 7) :
+    (herr : (4 * e_small / (3063 / 10000 * K.w014017 * ε_step)) ^ 2 ≤ ε_step / 8) :
     a.w122264 (y.step l) (a.w696550 z s t l) ε_step 3 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hH, -⟩ := w776761
   obtain ⟨w506021, B, hB, hT⟩ := hy
@@ -739,7 +741,8 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     hH _ a.frame E _ (G.v099498 dep z a.frame)
       (G.w182713 fun l => (z l : ZMod ((P : ℕ) ^ 2))) hE (G.w855414 _) fun ω => by
         funext ⟨β, b'⟩; cases b' <;> simp [G.w182713, G.v099498]
-  have hdy : dist (A.w420401 P y) (K.level.w515110 P E' (G.wt dep s t)) ≤ e_small :=
+  have hdy : dist (A.w420401 P y) (K.level.w515110 P E' (G.wt dep s t)) ≤
+      e_small * max 1 (∑ x, (G.wt (n := 2) dep s t x : ℝ)) :=
     hT P hP w982678.2 E' (by exact_mod_cast w745764)
   have hq : IsUnit ((a.q : ℕ) : ZMod ((P : ℕ) ^ 2)) :=
     (ZMod.isUnit_iff_coprime _ _).2 <| Nat.Coprime.pow_right _ <|
@@ -751,9 +754,6 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     rw [unit_shift_eq hq]
     exact K.level.w934632 P hP E' _ _ w745764.1
   set w := K.level.w530544 P (w900112 (a.q : ℕ) a.w734448 z E) (G.wt dep s t)
-  have w752278 : dist w (K.level.w515110 P E' (G.wt dep s t)) ≤
-      K.level.w199728 * ∑ x, (G.wt (n := 2) dep s t x : ℝ) := by
-    rw [← hunit]; exact K.level.w716270 P hP _ _ w062544
   have hex := K.level.isExact P hP
   have hnorm : w.v008408 = ProbabilityTheory.gaussianReal 0 (w225675 w ^ 2).toNNReal :=
     hex.normal _ _ w062544
@@ -791,28 +791,44 @@ theorem step_fine (a : PrimeLiftDec K dep τ k_sym k_sym_fine) (h : ValidBase K)
     have h1 : (2 * (31415 / 10000 : ℝ)) * (3749 / 10000 * (K.w014017 * U) ^ 2) ≤ 2 * Real.pi * v :=
       mul_le_mul (by linarith [Real.pi_gt_d4]) hscaled (by positivity) (by positivity)
     nlinarith [sq_nonneg (K.w014017 * U)]
-  set r : ℝ := 593 / 1000 * (K.w014017 * U) * ε_step
-  set δ : ℝ := 1741 / 10000 * K.w014017 * ε_step
+  have hσ : 0 < w225675 w := by
+    rw [w826706, Real.coe_toNNReal _ (sq_nonneg _)] at w961853
+    nlinarith only [w961853, w603083 w]
+  have hdensw : 2506 / 1000 * w225675 w ≤ Real.sqrt (2 * Real.pi * v) := by
+    refine Real.le_sqrt_of_sq_le ?_
+    rw [mul_pow, w826706, Real.coe_toNNReal _ (sq_nonneg _)]
+    exact mul_le_mul_of_nonneg_right (by linarith only [Real.pi_gt_d4]) (sq_nonneg _)
+  set r : ℝ := 757 / 1000 * ε_step * w225675 w
+  set δ : ℝ := 3063 / 10000 * (K.w014017 * U) * ε_step
   have hr : 0 < r := by dsimp only [r]; positivity
   have hδ : 0 < δ := by dsimp only [δ]; positivity
   have gap : w560388.GaussianGap w (K.level.w515110 P E' (G.wt dep s t)) := by
     rw [← hunit]; exact hcoup P hP _ _ w062544
   have small : C_gap * dist w (K.level.w515110 P E' (G.wt dep s t)) ≤ r := by
-    refine (mul_le_mul_of_nonneg_left w752278 hC).trans ?_
-    change C_gap * (K.level.w199728 * W) ≤ _
-    dsimp only [r]
-    have hwu : W / 4 ≤ U := le_max_right _ _
-    linarith only [mul_le_mul_of_nonneg_right hsmall hUp.le,
-      mul_le_mul_of_nonneg_left hwu (mul_nonneg hC h.w598881.1)]
+    rw [← hunit]
+    exact hsmall P hP _ _ w062544
+  have actual : (e_small * max 1 W / δ) ^ 2 ≤ ε_step / 8 := by
+    have hpos : (0 : ℝ) < max 1 W := lt_of_lt_of_le one_pos (le_max_left _ _)
+    have he : 0 ≤ e_small := nonneg_of_mul_nonneg_left (dist_nonneg.trans hdy) hpos
+    refine le_trans (pow_le_pow_left₀ (by positivity) ?_ 2) herr
+    rw [div_le_div_iff₀ hδ (by positivity)]
+    have hw : max 1 W ≤ 4 * U := max_le (by linarith only [hU])
+      (by linarith only [show W / 4 ≤ U from le_max_right _ _])
+    dsimp only [δ]
+    linarith only [mul_le_mul_of_nonneg_left hw
+      (show 0 ≤ e_small * K.w014017 * ε_step by positivity)]
   have hstep := coupledStep_trim (l : ℝ) w598398 hC hr hδ hnorm gap hdy small hexp
   change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ _ at hstep
-  have hdens_term : 2 * (r + 6694 / 10000 * δ) / Real.sqrt (2 * Real.pi * v) ≤ 70954254 / 76700000 * ε_step := by
+  have hdens_term : 2 * (r + 6694 / 10000 * δ) / Real.sqrt (2 * Real.pi * v) ≤
+      (2 * 757 / 2506 + 2 * (6694 / 10000) * 3063 / 15340) * ε_step := by
     refine (div_le_iff₀ (lt_of_lt_of_le (by positivity) hdens)).2 ?_
-    refine le_trans ?_ (mul_le_mul_of_nonneg_left hdens (by positivity))
     dsimp only [r, δ]
-    linarith only [mul_le_mul_of_nonneg_left hU (mul_pos hL hε).le]
+    linarith only [mul_le_mul_of_nonneg_right hdens hε.le,
+      mul_le_mul_of_nonneg_right hdensw hε.le]
   change w919496.v560712 (A.red P (y.step l)) (w.step l) ≤ ε_step
-  linarith [hstep, herr, hdens_term]
+  change _ ≤ (e_small * max 1 W / δ) ^ 2 + _ + _ at hstep
+  linarith only [hstep, actual, hdens_term, hε]
+
 
 end PrimeLiftDec
 end LiftCoupling

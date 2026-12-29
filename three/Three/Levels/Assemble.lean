@@ -154,6 +154,9 @@ theorem supply : FinalStep := by
       coupled := fun P hP => by
         obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
         exact (W.w453731 P lo hi).gap
+      gram := fun P hP _ _ _ E a hE => by
+        obtain ⟨lo,hi⟩ := w758436 (show (0:ℝ) ≤ W.J from w571582.le) (hsub P hP)
+        simpa only [NNReal.coe_natCast] using (W.w453731 P lo hi).gram E a hE
       w199728 := ?_
       aperture := ?_
       w249695 := ?_
@@ -205,7 +208,7 @@ theorem supply : FinalStep := by
     rw [pow_succ W.t W.b]
     have e := mul_le_mul_of_nonneg_left hB.allowance (pow_nonneg t0 W.b)
     have k := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (pow_nonneg t0 W.b) w605702 2) w571582.le
-    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (8 * 10^40 * (2 * Real.log W.J + 4)^7) by positivity]
+    linarith only [e,k,show 0 ≤ W.t^W.b * W.t * W.t^W.C * W.t * (8 * 10^39 * (2 * Real.log W.J + 4)^5) by positivity]
   · show W.w302694 ≤ ((w682037 W.b W.t : ℝ≥0) : ℝ) * (8 / W.t ^ 3 + 1 / W.t ^ 5)
     rw [hl]
     unfold Lift.w302694

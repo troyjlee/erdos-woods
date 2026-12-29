@@ -18,13 +18,15 @@ open w439130 w357961 w357961.w080701 w903466
 open w439130.w181769 (v080436 v594492 v066965 w485201 v739766)
 open scoped NNReal BigOperators
 
-def mesh [v080436] (s : Sc) := 8 * pulse s / slender s
+/-- A square-root entropy bound suffices for the energy reserve of the seed. -/
+def amplitude (s : Sc) : ℝ := 2000 * √(pulse s)
+def mesh [v080436] (s : Sc) := 6 * amplitude s / slender s
 /-- The angular drift is linear in the number of steps, whereas the
 smooth loss accumulates quadratically in its own mesh scale. -/
-def ratio (s : Sc) := 5 * 10^11 * cycles s^2
+def ratio (s : Sc) := 22 * 10^12 * cycles s^1
 def rim [v080436] (s : Sc) := mesh s * ratio s / v594492 s
 def order [v080436] (s : Sc) : ℝ := ratio s / v594492 s
-def energyFee [v080436] (s : Sc) := s.lam^3 * (3*10^7 * pulse s ^ 3) * order s
+def energyFee [v080436] (s : Sc) := s.lam^3 * (250000 * pulse s ^ 3) * order s
 def countSites (s : Sc) : ℝ := w716020 10 s.J
 def chargeRate [v080436] (s : Sc) := 8 * countSites s / credit s
 def cap [v080436] (s : Sc) (k : ℕ) : ℝ := 5 + (k:ℝ) * (129/(mesh s)^2)
@@ -35,11 +37,40 @@ include h
 
 theorem slender_le : slender s ≤ 1 := by
   exact inv_le_one_of_one_le₀ (one_le_mul_of_one_le_of_one_le
-    (by norm_num : (1:ℝ) ≤ 1250) (one_le_pow₀ h.one))
+    (by norm_num : (1:ℝ) ≤ 32) (one_le_pow₀ h.one))
+
+theorem amplitude_sq : amplitude s ^ 2 = 4*10^6*pulse s := by
+  rw [amplitude, mul_pow, Real.sq_sqrt h.pulse_pos.le]
+  ring
+
+theorem amplitude_pos : 0 < amplitude s := by
+  have := h.pulse_pos
+  unfold amplitude
+  positivity
+
+theorem amplitude_le : amplitude s ≤ pulse s := by
+  apply (pow_le_pow_iff_left₀ h.amplitude_pos.le h.pulse_pos.le two_ne_zero).mp
+  rw [h.amplitude_sq,sq]
+  exact mul_le_mul_of_nonneg_right h.pulse_big h.pulse_pos.le
+
+theorem amplitude_big : 4 * (10:ℝ)^6 ≤ amplitude s := by
+  apply (pow_le_pow_iff_left₀ (by norm_num) h.amplitude_pos.le two_ne_zero).mp
+  rw [h.amplitude_sq,sq]
+  exact mul_le_mul_of_nonneg_left h.pulse_big (by norm_num)
+
+theorem mesh_sq : mesh s ^ 2 = (192^2*4*10^6*21)*cycles s*v594492 s^40 := by
+  rw [mesh, div_pow, mul_pow, h.amplitude_sq,slender,pulse]
+  have := h.pos
+  field_simp
+  ring
+
+theorem mesh_coarse : mesh s ≤ 6 * pulse s / slender s := by
+  rw [mesh]
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h.amplitude_le (by norm_num)) h.slender_pos.le
 
 theorem mesh_floor : 100 ≤ mesh s := by
   rw [mesh,le_div_iff₀ h.slender_pos]
-  linarith only [h.pulse_big,h.slender_le]
+  linarith only [h.amplitude_big,h.slender_le]
 
 theorem mesh_large : 10 ≤ mesh s := le_trans (by norm_num) h.mesh_floor
 
@@ -70,40 +101,44 @@ theorem order_le : order s ≤ mesh s := h.order_small.trans (by linarith only [
 
 /-- The order need only dominate the square of the smoothing scale;
 the full λ has one more power of t available. -/
-theorem probe : 5 * (mesh s)^2 ≤ s.lam * order s := by
+theorem probe : 7 / 2 * (mesh s)^2 ≤ s.lam * order s := by
   have ht := h.pos
   have hz := zero_lt_one.trans_le h.cycle_one
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower h.order_pos.le)
   calc
-    _ = 2205 * 10^8 * cycles s^2 * v594492 s^40 := by
-      unfold mesh slender pulse
-      field_simp
+    _ = (7/2 * (192^2*4*10^6*21)) * cycles s * v594492 s^40 := by
+      rw [h.mesh_sq]
       ring
-    _ ≤ 2500 * 10^8 * cycles s^2 * v594492 s^40 := by gcongr; norm_num
-    _ = _ := by unfold order ratio; field_simp; ring
+    _ ≤ (22/2 * 10^12) * cycles s * v594492 s^40 := by
+      gcongr ?_ * _ * _
+      norm_num
+    _ = _ := by unfold order ratio; field_simp
 
 theorem probe_big : 100 ≤ s.lam * order s := by
   nlinarith only [h.probe, h.mesh_large]
 
 theorem mesh_small : (mesh s)^2 ≤ s.lam := by
-  rw [mesh,div_pow,div_le_iff₀ (pow_pos h.slender_pos 2)]
+  refine (pow_le_pow_left₀ h.mesh_pos.le h.mesh_coarse 2).trans ?_
+  rw [div_pow,div_le_iff₀ (pow_pos h.slender_pos 2)]
   linarith only [h.slender_room, sq_nonneg (pulse s)]
 
 theorem mesh_capacity : 768 * (mesh s)^2 ≤ s.lam := by
-  rw [mesh,div_pow,←mul_div_assoc,div_le_iff₀ (pow_pos h.slender_pos 2)]
+  refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h.mesh_pos.le h.mesh_coarse 2) (by norm_num : (0:ℝ) ≤ 768)).trans ?_
+  rw [div_pow,←mul_div_assoc,div_le_iff₀ (pow_pos h.slender_pos 2)]
   linarith only [h.ample_room, sq_nonneg (pulse s)]
 
 theorem mesh_high : mesh s ≤ v594492 s ^ 29 := by
   have p := h.pos
   have hz : 0 < cycles s := zero_lt_one.trans_le h.cycle_one
   calc
-    _ = (210000 * cycles s) * v594492 s^20 := by
-      rw [mesh,slender,pulse]
+    _ ≤ 6 * pulse s / slender s := h.mesh_coarse
+    _ = (4032 * cycles s) * v594492 s^20 := by
+      rw [slender,pulse]
       field_simp
       ring
     _ ≤ v594492 s * v594492 s^20 := by
       refine mul_le_mul_of_nonneg_right (le_trans ?_ h.size.window) (by positivity)
-      change 210000 * cycles s ≤ 2 * 10 ^ 144 * cycles s ^ 72
+      change 4032 * cycles s ≤ 2 * 10 ^ 144 * cycles s ^ 72
       exact mul_le_mul (by norm_num) (le_self_pow₀ h.cycle_one (by decide))
         hz.le (by norm_num)
     _ ≤ _ := by rw [←pow_succ']; exact pow_le_pow_right₀ h.one (by decide)
@@ -124,14 +159,14 @@ theorem rate_cost : chargeRate s * energyFee s ≤ countSites s / (mesh s)^2 := 
   have hf := h.tariff_pos
   have hz := h.cycle_one
   have hzp : 0 < cycles s := by linarith
-  have b : 4 * (3*10^7 * pulse s^3) * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
+  have b : 4 * (250000 * pulse s^3) * mesh s^2 * ratio s * v594492 s ≤ s.lam * tariff s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right h.lower hf.le)
     calc
-      _ = (4*(3*10^7*21^3)*(210000)^2*(5*10^11)) * cycles s^7 * v594492 s^41 := by
-        unfold mesh slender pulse ratio
-        field_simp
+      _ = (4*(250000*21^3)*(192^2*4*10^6*21)*(22*10^12)) * cycles s^5 * v594492 s^41 := by
+        rw [h.mesh_sq]
+        unfold pulse ratio
         ring
-      _ ≤ (5*10^34) * cycles s^7 * v594492 s^41 := by
+      _ ≤ (7*10^35) * cycles s^5 * v594492 s^41 := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
         exact mul_le_mul (by norm_num) (pow_le_pow_right₀ hz (by decide)) (by positivity) (by positivity)
       _ = _ := by unfold tariff spread friction; ring
@@ -161,7 +196,8 @@ theorem rim_capacity : (mesh s)^2 ≤ depth s * rim s := by
   have hε : 52 * mesh s * v594492 s ≤ slender s * s.lam * ratio s := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left h.lower he.le) (by unfold ratio; positivity : 0 ≤ ratio s))
-    rw [mesh,slender,pulse,ratio]
+    refine (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h.mesh_coarse (by norm_num : (0:ℝ) ≤ 52)) hp.le).trans ?_
+    rw [slender,pulse,ratio,pow_one]
     field_simp
     linarith only [hc]
   have hm := h.mesh_pos
@@ -169,7 +205,8 @@ theorem rim_capacity : (mesh s)^2 ≤ depth s * rim s := by
   linarith only [mul_le_mul_of_nonneg_right hε hm.le]
 
 theorem deep : 16 * pulse s * mesh s ≤ depth s := by
-  rw [depth,mesh]
+  refine (mul_le_mul_of_nonneg_left h.mesh_coarse (mul_nonneg (by norm_num : (0:ℝ) ≤ 16) h.pulse_pos.le)).trans ?_
+  rw [depth]
   have hε := h.slender_pos
   field_simp
   linarith only [h.slender_room,sq_nonneg (pulse s)]
@@ -180,12 +217,12 @@ theorem mesh_depth : mesh s ≤ depth s :=
 
 theorem depth_large : 100 ≤ depth s := h.mesh_floor.trans h.mesh_depth
 
-theorem steps_max {k : ℝ} (e : 5 * slender s ^ 2 * k ≤ 2 * pulse s ^ 2) :
-    160*k ≤ (mesh s)^2 := by
+theorem steps_max {k : ℝ} (e : 5 * slender s ^ 2 * k ≤ 2 * amplitude s ^ 2) :
+    90*k ≤ (mesh s)^2 := by
   rw [mesh,div_pow,le_div_iff₀ (pow_pos h.slender_pos 2)]
   linarith only [e]
 
-theorem cap_good {k : ℕ} (e : 5 * slender s ^ 2 * k ≤ 2 * pulse s ^ 2) :
+theorem cap_good {k : ℕ} (e : 5 * slender s ^ 2 * k ≤ 2 * amplitude s ^ 2) :
     cap s k ≤ 7 := by
   have b : 129 * (k:ℝ) ≤ 2 * (mesh s)^2 := by
     linarith only [h.steps_max e,(Nat.cast_nonneg k : (0:ℝ) ≤ k)]

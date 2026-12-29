@@ -1,10 +1,11 @@
 import Three.Residue.HeightLaw
+import P.M33960
 import Three.Residue.MeasureBand
 
 /-!
 # Exact band discrepancy on the same spaces as the arithmetic residues
 
-Adapted from Project 11, P.M62188 and P.M11504 (Apache License 2.0).
+Adapted from Project 11, P.M33960, P.M62188 and P.M11504 (Apache License 2.0).
 The same simultaneous construction witnesses both the reference
 profile and our sharper estimate.
 -/
@@ -18,13 +19,43 @@ open w903466 w080701
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : w630197 p} {n : ℕ} {η : ℝ} {Λ : Finset ℝ}
 
+open private w538123 from P.M33960
+
+/-- Exact comparison before replacing the covariance matrix by a constant. -/
+theorem discrepancy_gram [W.IsDense] {D : v873289 W} (S : w911996 D)
+    {γ γ' : ℝ → ℝ≥0} {σ : Type} [Fintype σ] [DecidableEq σ]
+    {E : σ → w131897 → ZMod (p ^ n)} (hγ : w727035 p γ) (hγ' : w727035 p γ')
+    (hE : w369767 fun ω α => E α ω) (a : σ × Fin n → ℝ≥0)
+    {c : ℝ} (hc : w629832 p γ γ' ≤ c) :
+    dist (S.v248192 γ n E a) (S.v248192 γ' n E a) ^ 2 ≤
+      ∑ x, ∑ y, (a x : ℝ) * w075803.v376252 σ n c x y * a y := by
+  have gram : ∀ x y, w075803.v376252 σ n (w629832 p γ γ') x y =
+      w075803.v376252 σ n (w025060 p γ γ) x y + w075803.v376252 σ n (w025060 p γ' γ') x y -
+      2 * w075803.v376252 σ n (w025060 p γ γ') x y := fun x y => by
+    simp only [w075803.v376252, w978063 hγ.1 hγ'.1]
+    split_ifs <;> ring
+  calc dist (S.v248192 γ n E a) (S.v248192 γ' n E a) ^ 2
+      = ∑ x, ∑ y, (a x : ℝ) * w075803.v376252 σ n (w629832 p γ γ') x y * a y := by
+        rw [v758105, ← w206583, ← w206583, w538123 S hγ hγ hE, w538123 S hγ' hγ' hE, w538123 S hγ hγ' hE]
+        simp only [gram, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => ?_
+      refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ (a x).coe_nonneg) (a y).coe_nonneg
+      unfold w075803.v376252
+      split_ifs
+      · exact mul_le_mul_of_nonneg_left hc (by positivity)
+      · exact le_rfl
+
 def MeasuredBand (𝒥 : w090445 W n η Λ) : Prop :=
   Λ.Nonempty → (∀ l ∈ Λ, w247121 η l ⊆ v383305 p) → ∀ lam : ℝ≥0, (∀ l ∈ Λ, v579514 η l ≤ lam) → ∃ ζ : w075803.w745122 W n,
     w075803.w216828 ζ (w262536 η Λ) (w207313 η Λ) lam ∧ v307400 ζ (w262536 η Λ) ∧
     ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → w131897 → ZMod (p ^ n)) (a : σ × Fin n → ℝ≥0),
       w369767 (fun ω α => E α ω) →
       GaussianGap (ζ E a) (w075803.w158275 𝒥 E a) ∧
-      dist (ζ E a) (w075803.w158275 𝒥 E a) ^ 2 ≤ n * (∑ q, (a q : ℝ)) ^ 2 * (Λ.card * (9 / 64 * η ^ 3 * lam ^ 2))
+      dist (ζ E a) (w075803.w158275 𝒥 E a) ^ 2 ≤ n * (∑ q, (a q : ℝ)) ^ 2 * (Λ.card * (9 / 64 * η ^ 3 * lam ^ 2)) ∧
+      dist (ζ E a) (w075803.w158275 𝒥 E a) ^ 2 ≤
+        ∑ x, ∑ y, (a x : ℝ) * w075803.v376252 σ n (Λ.card * (9 / 64 * η ^ 3 * lam ^ 2)) x y * a y
 
 
 end w357961.w560388
@@ -55,7 +86,8 @@ private theorem measured [W.IsDense] {D : v873289 W} (S : w911996 D) (h : w69552
   have steps : w727035 p (∑ l ∈ Λ, (lo η l).toNNReal • w609296 η l) := w727035.v078602 fun l hl => (w516697 (hI l hl)).smul _
   rw [S.w280015 hI 𝒥 link hE a]
   exact ⟨S.gaussianGap ok.pf steps (mesh_le_identity h) hE a,
-    (S.w343521 ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left w305471 (by positivity))⟩
+    (S.w343521 ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left w305471 (by positivity)),
+    discrepancy_gram S ok.pf steps hE a w305471⟩
 
 private theorem transfer (c : Core W) {𝒥 : w090445 c.W' n η Λ} (h : MeasuredBand 𝒥) {w864376 : w090445 W n η Λ}
     (e : ∀ {σ : Type} [Fintype σ] (E : σ → w131897 → ZMod (p ^ n)) a, w864376.comb E a = c.v133105 (𝒥.comb E a)) :
@@ -66,7 +98,8 @@ private theorem transfer (c : Core W) {𝒥 : w090445 c.W' n η Λ} (h : Measure
   have w158275 : w075803.w158275 w864376 E a = c.v133105 (w075803.w158275 𝒥 E a) := e _ _
   rw [w158275]
   exact ⟨GaussianGap.image c _ _ (w305471 E a hE).1,
-    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2⟩
+    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.1,
+    (congrArg (· ^ 2) (c.w188693.dist_eq _ _)).trans_le (w305471 E a hE).2.2⟩
 
 open Classical in
 theorem measuredGrid (W : w630197 p) (n : ℕ) (η : ℝ) (Λ : Finset ℝ) (h0 : 0 < η) (h4 : η < 1 / 4)
