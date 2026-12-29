@@ -1,3 +1,4 @@
+import Three.BeneluxSquareFar
 import Three.BeneluxTightGap
 import Three.BeneluxTightAdjacent
 
@@ -75,6 +76,36 @@ theorem adjacent_smaller {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
   smaller (adjacent_ceiling hx lt hi hj hk ij jk ik sq cube seven near back) (by decide)
     (comparison hx lt hi hj hk ij jk ik sq cube seven back)
 
+/-- The previous adjacent bounds now apply at either separation. -/
+theorem uniform_ceiling {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+    (hi : i < 3) (hj : j < 3) (hk : k < 3)
+    (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+    (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) (seven : y+k ∣ (x+k)^7)
+    (back : x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) :
+    y < 2^468 := by
+  rcases (show i+1=j ∨ j+1=i ∨ i+2=j ∨ j+2=i by omega) with a|a|a
+  · exact adjacent_ceiling hx lt hi hj hk ij jk ik sq cube seven (.inl a) back
+  · exact adjacent_ceiling hx lt hi hj hk ij jk ik sq cube seven (.inr a) back
+  by_contra! high
+  obtain ⟨r,s,t⟩ := back
+  have limit := Joint.overhead (by decide) high (product hx lt hi hj hk ij jk ik)
+  have upper := far hx lt (by omega) hi hj a sq cube
+  have low : y^4203 ≤ x^5148 := Joint.slope high upper (by decide)
+  have out := Joint.exponents hx lt (by decide) low (by decide) (by decide) (by decide)
+    sq cube seven r s t (by decide) limit
+  revert out
+  decide +kernel
+
+theorem uniform_smaller {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
+    (hi : i < 3) (hj : j < 3) (hk : k < 3)
+    (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k)
+    (sq : y+i ∣ (x+i)^2) (cube : y+j ∣ (x+j)^3) (seven : y+k ∣ (x+k)^7)
+    (back : x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) :
+    x < 2^382 :=
+  smaller (uniform_ceiling hx lt hi hj hk ij jk ik sq cube seven back) (by decide)
+    (comparison hx lt hi hj hk ij jk ik sq cube seven back)
+
+#print axioms uniform_smaller
 #print axioms comparison
 #print axioms adjacent_smaller
 end ErdosWoods.Three.Benelux.Tight

@@ -164,3 +164,17 @@ example : MeanScaleReference.Tight.smooth := ErdosWoods.Three.Benelux.Tight.smoo
 example : MeanScaleReference.Reverse.no_cubes := ErdosWoods.Three.Benelux.Reverse.no_cubes
 
 example : MeanScaleReference.Reverse.three_gains := ErdosWoods.Three.Benelux.Reverse.three_gains
+
+example : MeanScaleReference.Reverse.outer_fourths := ErdosWoods.Three.Benelux.Reverse.outer_fourths
+
+example : MeanScaleReference.Tight.far := ErdosWoods.Three.Benelux.Tight.far
+
+example : MeanScaleReference.Tight.uniform_ceiling := ErdosWoods.Three.Benelux.Tight.uniform_ceiling
+
+example : MeanScaleReference.Tight.uniform_smaller := ErdosWoods.Three.Benelux.Tight.uniform_smaller
+
+example : MeanScaleReference.Tight.short_quotients := ErdosWoods.Three.Benelux.Tight.short_quotients
+
+example : MeanScaleReference.Tight.smooth_512 := ErdosWoods.Three.Benelux.Tight.smooth_512
+
+example : MeanScaleReference.Tight.boxes := ErdosWoods.Three.Benelux.Tight.boxes

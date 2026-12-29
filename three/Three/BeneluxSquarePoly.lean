@@ -59,12 +59,12 @@ def V (z s : ℚ) := 1+s*z^2
 
 def U (z s : ℚ) := 3-z+s*(3*z-1)
 
-private theorem scale_quad (k M Z E r : ℚ) :
+theorem scale_quad (k M Z E r : ℚ) :
     r^2*quad k M Z E 1 = quad (r*k) (r*M) (r*Z) (r*E) r := by
   unfold quad
   ring
 
-private theorem scale_correct (k M Z E r : ℚ) :
+theorem scale_correct (k M Z E r : ℚ) :
     r^2*correction (delta k M Z E 1) 1 =
       correction (delta (r*k) (r*M) (r*Z) (r*E) r) r := by
   unfold delta correction

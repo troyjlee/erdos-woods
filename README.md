@@ -87,7 +87,9 @@ reverse exponents must be at least $(7,14,24)$, with at least one
 reaching 29. If $y$ is odd, one must reach 43, or 45 when the square
 and cube are adjacent. With all three reverse exponents at most 41,
 the [remaining case](three/README.md#the-remaining-case-with-reverse-exponents-at-most-41)
-has $x<2^{642}$ and $y<2^{804}$. For forward $(2,4,5)$ the
+has $x<2^{382}$ and $y<2^{468}$ in every placement. A
+[finite test](three/README.md#a-finite-test-for-reverse-exponent-41)
+for this case is formalized. For forward $(2,4,5)$ the
 individual bounds are $(3,7,8)$ and the maximum is at least 11,
 rising to 14 for odd $y$.
 
@@ -95,6 +97,8 @@ For a matching triple in which each smaller entry divides the square of
 its partner, [no forward cube can hold](three/README.md#three-reverse-squares).
 There must then be three distinct primes $p_s\mid y+s$
 satisfying $v_{p_s}(y+s)>3v_{p_s}(x+s)$, one at each position.
+
+These reverse squares also exclude [fourth powers at both endpoints](three/README.md#fourth-powers-at-both-endpoints).
 
 A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-two-consecutive-positions)
 would settle the three-term equality problem. Lean proves that bound through
@@ -122,10 +126,10 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the five theorems and prints their axioms.
+The first Lean command checks the six theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`,
-`no_fourth_cube` and `no_reverse_ten` against their
+`no_fourth_cube`, `no_reverse_ten` and `no_outer_fourths` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

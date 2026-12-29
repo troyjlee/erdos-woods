@@ -33,7 +33,7 @@ private theorem clear {x y b d N : ℕ} (pd : 0 < d) (le : d ≤ 2)
   obtain ⟨u,hu⟩ := four
   exact ⟨g*u,dvd_mul_right _ _,by rw [hu];ring⟩
 
-private theorem relation {x y k a b d : ℕ} (large : 100000*x ≤ y)
+theorem relation {x y k a b d : ℕ} (large : 100000*x ≤ y)
     (pd : 0 < d) (le : d ≤ 2) (hk : 1000 ≤ k) (sq : x^2=y*k)
     (cube : b ∣ a^3) (sep : x+d=a ∧ y+d=b ∨ a+d=x ∧ b+d=y) :
     ∃ M, Nat.gcd x y ∣ M ∧

@@ -277,6 +277,11 @@ def no_fourth_cube : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
     (∀ i < 3, y+i ∣ (x+i)^4) → (∀ i < 3, x+i ∣ (y+i)^3) → False
 
+def no_outer_fourths : Prop :=
+  ∀ {x y : ℕ}, x < y → (x+1).primeFactors = (y+1).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    ¬ (y ∣ x^4 ∧ y+2 ∣ (x+2)^4)
+
 def no_reverse_ten : Prop :=
   ∀ {x y i j k : ℕ}, x < y → (∀ n < 3, (y+n).primeFactors ⊆ (x+n).primeFactors) →
     i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
@@ -540,6 +545,62 @@ def Reverse.three_gains : Prop :=
       3*x.factorization p < y.factorization p ∧
       3*(x+1).factorization q < (y+1).factorization q ∧
       3*(x+2).factorization r < (y+2).factorization r
+
+def Reverse.outer_fourths : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y → 2^56 ≤ y → (x+1).primeFactors = (y+1).primeFactors →
+    x ∣ y^2 → x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 →
+    ¬ (y ∣ x^4 ∧ y+2 ∣ (x+2)^4)
+
+def Tight.far : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → x < y → 2^250 ≤ y → i < 3 → j < 3 →
+    (i+2=j ∨ j+2=i) → y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y^9 ≤ 2^9*x^11
+
+def Tight.uniform_ceiling : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → y < 2^468
+
+def Tight.uniform_smaller : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) → x < 2^382
+
+def Tight.short_quotients : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^87 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) →
+    (x+i)^2 < 2^300*(y+i) ∧ (x+j)^3 < 2^695*(y+j)
+
+def Tight.smooth_512 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    2^87 ≤ y →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) →
+    ∀ {p : ℕ}, 2^9 ≤ p →
+    (y+i).factorization p = 2*(x+i).factorization p ∧
+    (y+j).factorization p = 3*(x+j).factorization p ∧
+    (y+k).factorization p = 7*(x+k).factorization p
+
+def Tight.boxes : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^41 ∧ x+j ∣ (y+j)^41 ∧ x+k ∣ (y+k)^41) →
+    ∃ A C D E I J d K L : ℕ,
+      2 ≤ A ∧ A ≤ 52 ∧ 2 ≤ C ∧ C ≤ 146 ∧
+      0 < I ∧ I ≤ 4 ∧ 0 < J ∧ J ≤ 8 ∧
+      D ∣ A^39 ∧ E ∣ C^39 ∧ D*I^40 < 2^81 ∧ E^2*J^40 < 2^122 ∧
+      K = A*(A^40/D)^2*I ∧ L = C^2*(C^40/E)^3*J ∧
+      (d=1 ∨ d=2) ∧ A.Coprime C ∧ d*L % A = d^3 % A ∧
+      (d*K % C = d^2 % C ∨ (d*K+d^2) % C = 0) ∧
+      K^2 ≤ 4*L ∧ 2^47 ≤ K ∧ K < 2^300 ∧ 2^114 ≤ L ∧ L < 2^695 ∧
+      8 ≤ L/K ∧ L/K ≤ (x+i)+7 ∧ x+i ≤ L/K+7 ∧ A*(A^40/D) ∣ x+i
 
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →

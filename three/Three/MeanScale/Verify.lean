@@ -18,7 +18,8 @@ private def upperTargets : List Name :=
   [`radical, `inclusion, `counterexample, `centres, `natural, `finite]
 
 private def intervalTargets : List Name :=
-  [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube, `no_reverse_ten]
+  [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube,
+   `no_reverse_ten, `no_outer_fourths]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
@@ -140,7 +141,10 @@ def main (args : List String) : IO Unit := do
        `Tight.adjacent, `Tight.no_overlap, `Tight.gap_ceiling,
        `Tight.adjacent_ceiling, `Tight.comparison, `Tight.smaller_ceiling,
        `Tight.adjacent_smaller, `Tight.smooth, `Reverse.no_cubes,
-       `Reverse.three_gains, `restrictions]
+       `Reverse.three_gains,
+       `Reverse.outer_fourths, `Tight.far, `Tight.uniform_ceiling,
+       `Tight.uniform_smaller, `Tight.short_quotients, `Tight.smooth_512,
+       `Tight.boxes, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three intervalTargets true

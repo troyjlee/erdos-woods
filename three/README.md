@@ -145,24 +145,42 @@ For $(2,3,7)$ take $(u,v)=(341,435)$, using $y>2^{87}$ and $y^4\le128x^5$. With 
 
 Consider forward $(2,3,7)$. If $g_0g_1g_2<y$, the three decreasing primes already give $y>2^{129}$ by the same calculation as above. The [stronger bound](Three/BeneluxTightAdjacent.lean) takes $(u,v)=(509,645)$ and excludes the common reverse power 42. If $i$ and $j$ are adjacent, the [square and cube comparison with exponent $11/9$](Three/BeneluxSquareEleven.lean) gives $y^9\le 2^{10}x^{11}$. Now $(u,v)=(1151,1419)$ excludes 44.
 
-Suppose instead that all three reverse exponents can be taken to be 41. Then $y$ is even and $g_0g_1g_2=2(y-x)$. These are **conditional bounds** for this part of the problem.
+Suppose instead that all three reverse exponents can be taken to be 41. Then $y$ is even and $g_0g_1g_2=2(y-x)$. The following **conditional bounds** hold in every placement.
 
-| Placement of the square and cube | Smaller start | Larger start | Prime factors of each $X_s^{e_s}/Y_s$ |
-| --- | --- | --- | --- |
-| Any | $x<2^{642}$ | $2^{87}<y<2^{804}$ | $p<16384$ |
-| Adjacent | $x<2^{382}$ | $2^{87}<y<2^{468}$ | $p<512$ |
+$$
+x<2^{382},\qquad 2^{87}<y<2^{468}.
+$$
 
-To see the first [upper bound on $y$](Three/BeneluxTightGap.lean), suppose $y\ge2^{804}$. Then $y^4\le128x^5$ gives $y^{3209}\le x^{4020}$. The sum inequality with $L/M=805/804$ contradicts the common reverse power 41. For adjacent positions, [the corresponding calculation](Three/BeneluxTightAdjacent.lean) uses $y^{4202}\le x^{5148}$ and $L/M=469/468$.
+The proof uses an estimate for the square and cube positions. The [adjacent comparison](Three/BeneluxTightAdjacent.lean) gives $y^9\le 2^{10}x^{11}$ for $y\ge 2^{106}$. For positions two apart, the [endpoint comparison](Three/BeneluxSquareFar.lean) gives $y^9\le 2^9x^{11}$ for $y\ge 2^{250}$. To handle the second case, normalize the shift to one. The coordinates in the polynomial test now have denominators dividing 2, 8, 8 and 32. After multiplying them all by 32, the [first quadratic](Three/BeneluxSquareResidue.lean) is a square modulo 16. If its value lies strictly between $-7$ and 1 it must be zero. The [second test](Three/BeneluxSquareCosts.lean) rules out zero in the range needed.
 
-The gcd exponents $41e_s-1$ are $81,122,286$. Scaling each divisibility to the common exponent $1{,}413{,}126$ and using $g_0g_1g_2<2y$ gives the [comparison](Three/BeneluxTightComparison.lean)
+If $y\ge 2^{468}$, either comparison gives $y^{4202}\le x^{5148}$. The sum inequality with $L/M=469/468$ contradicts the common reverse power 41. The gcd exponents $41e_s-1$ are $81,122,286$. Scaling each divisibility to the common exponent $1{,}413{,}126$ gives the [comparison](Three/BeneluxTightComparison.lean)
 
 $$x^{70258}<2^{1413126}y^{54326}.$$
 
-This gives both bounds on $x$. For each position, the integer
+This proves the bound on $x$. For each position, the [integer](Three/BeneluxTightGap.lean)
 
 $$R_s=\frac{g_s^{41e_s-1}}{X_s^{e_s-1}Y_s^{40}}$$
 
-satisfies $R_s<2^{41e_s-1}$. Indeed if one quotient reached its limit, that factor would use up the entire factor of two in the product bound, and the sum test with right hand side 1 would give a contradiction. For $a=v_p(X_s)$ and $b=v_p(Y_s)$, the [multiplicity in $R_s$](Three/BeneluxTightValuation.lean) is $40(e_sa-b)$ for $a\le b$ and $(e_s-1)(41b-a)$ for $a>b$. The [prime bound](Three/BeneluxTightSmooth.lean) combines these formulas with the comparison of $x$ and $y$. At or above the indicated cutoffs it forces $b=e_sa$, so $p$ cannot divide $X_s^{e_s}/Y_s$.
+satisfies $R_s<2^{41e_s-1}$. If one quotient reached its limit, that factor would use up the entire factor of two in the product bound. The sum test with right hand side 1 would give a contradiction. For $a=v_p(X_s)$ and $b=v_p(Y_s)$, the [multiplicity in $R_s$](Three/BeneluxTightValuation.lean) is $40(e_sa-b)$ for $a\le b$ and $(e_s-1)(41b-a)$ for $a>b$. For every prime at least 512, the [prime bound](Three/BeneluxTightSmooth.lean) forces $b=e_sa$. Thus every prime factor of each quotient $X_s^{e_s}/Y_s$ is less than 512.
+
+### A finite test for reverse exponent 41
+
+At the square and cube positions put $K=X_i^2/Y_i$ and $L=X_j^3/Y_j$. The [reduction](Three/BeneluxTightFinite.lean) requires
+
+$$
+2^{47}\le K<2^{300},\qquad 2^{114}\le L<2^{695}.
+$$
+
+To generate candidates, at any position put $r=X_s/g_s$, $A=\gcd(g_s,r)$ and $D=A^{40}/r$. The [factorization](Three/BeneluxTightForm.lean) gives $D\mid A^{39}$, $Ar\mid X_s$ and $X_s^{e_s}/Y_s=A^{e_s-1}r^{e_s}I$ for a positive integer $I$. Using $C,t,E,J$ at the cube position gives the [finite ranges](Three/BeneluxTightBoxes.lean)
+
+$$
+\begin{aligned}
+K &= A(A^{40}/D)^2I, & 2\le A\le52,\quad & DI^{40}<2^{81},\quad 1\le I\le4,\\
+L &= C^2(C^{40}/E)^3J, & 2\le C\le146,\quad & E^2J^{40}<2^{122},\quad 1\le J\le8.
+\end{aligned}
+$$
+
+The [divisor generator](Three/BeneluxTightDivisors.lean) uses factorizations checked in Lean. For $d=|i-j|$, the [cross checks](Three/BeneluxTightCross.lean) include $\gcd(A,C)=1$, $A\mid d(L-d^2)$ and $C\mid d(K\pm d)$ for one sign. Also $\lfloor L/K\rfloor$ lies within 7 of $X_i$, a multiple of $Ar$. This reduces the case to a finite candidate test. The reduction alone does not exclude every candidate.
 
 ## Three reverse squares
 
@@ -183,6 +201,16 @@ $$u\le80,\qquad ru^2\le5u^2+27u+40.$$
 The equation for $M$ is quadratic in $sX$ with discriminant $M(M+16(A-1)(A-4))$. A [kernel computation](Three/BeneluxReverseTable.lean) and [root bound](Three/BeneluxReverseRoots.lean) exclude $X\ge999$, including the linear case $M=36$. For smaller $X$, the cube condition would put the larger start in the initial range.
 
 An independent [cube and fourth-power argument](Three/BeneluxReverseQuartic.lean) uses just two reverse squares to bound the remaining gcd when those same two positions have forward exponents 3 and 4. It [subtracts an integral multiple](Three/BeneluxReverseStencil.lean) of the cube quotient from the fourth-power quotient and uses its [residues](Three/BeneluxReverseResidues.lean) to [fix this difference](Three/BeneluxReversePin.lean) if the remaining gcd is too large. The [third reverse square](Three/BeneluxReverseWindow.lean) would force exactly that lower bound.
+
+### Fourth powers at both endpoints
+
+With all three reverse squares, the [endpoint theorem](../Interval.lean) excludes simultaneous forward fourth powers on the left and right. It only needs equality of the middle prime supports. Write $X=x+1$, $Y=y+1$ and let $A,B$ be the two endpoint fourth-power quotients. The middle reverse square gives $X\mid B-A-2$. Write $B-A=2+dX$.
+
+The [gcd estimates](Three/BeneluxReverseOuterHeight.lean) force $X^{19}\le256Y^{10}$ and $d^4\le3X$. The [endpoint identity](Three/BeneluxReverseOuter.lean) would make
+
+$$16X^6-2dX^5+28X^4-12dX^3+(d^2-8)X^2+2dX$$
+
+a square. The [discriminant proof](Three/BeneluxReverseOuterGap.lean) matches the four leading terms of its square root, clears denominators and puts the value strictly between consecutive squares.
 
 ## A possible route through two consecutive positions
 
@@ -580,7 +608,7 @@ LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-This uses only Mathlib and its dependencies. The verifier checks seventy-two statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
+This uses only Mathlib and its dependencies. The verifier checks seventy-nine statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
 
 ### Rebuild the three-term upper bound
 
@@ -606,7 +634,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks seventy-two statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks seventy-nine statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

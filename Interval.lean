@@ -2,6 +2,7 @@ import Three.MeanScale.Main
 import Large
 import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
+import Three.BeneluxReverseOuter
 /-!
 # The interval left by the three-term estimates
 
@@ -83,6 +84,28 @@ theorem no_reverse_ten {x y i j k : ℕ} (lt : x < y)
   exact Benelux.Tight.reverse_10 hx lt (le_trans (by decide) high.le)
     hi hj hk ij jk ik sq quart fifth
 
+/-- Under three reverse squares only the middle support equality is
+needed to exclude simultaneous fourth powers at the endpoints. -/
+theorem no_outer_fourths {x y : ℕ} (lt : x < y)
+    (s₁ : (x+1).primeFactors = (y+1).primeFactors)
+    (r₀ : x ∣ y^2) (r₁ : x+1 ∣ (y+1)^2) (r₂ : x+2 ∣ (y+2)^2) :
+    ¬ (y ∣ x^4 ∧ y+2 ∣ (x+2)^4) := by
+  intro caps
+  have pos := Nat.pos_of_dvd_of_pos r₀ (Nat.pow_pos (by omega : 0 < y))
+  have sub {a b : ℕ} (pa : 0 < a) (dvd : b ∣ a^4) : b.primeFactors ⊆ a.primeFactors := by
+    intro p hp
+    obtain ⟨pr,hit,_⟩ := Nat.mem_primeFactors.mp hp
+    exact Nat.mem_primeFactors.mpr ⟨pr,pr.dvd_of_dvd_pow (hit.trans dvd),pa.ne'⟩
+  have inc : ∀ n < 3, (y+n).primeFactors ⊆ (x+n).primeFactors := by
+    intro n hn
+    rcases (show n=0 ∨ n=1 ∨ n=2 by omega) with rfl|rfl|rfl
+    · exact sub pos caps.1
+    · exact s₁.symm.subset
+    · exact sub (by omega) caps.2
+  obtain ⟨_,high,_⟩ := ordered_interval lt inc
+  exact Benelux.Reverse.outer_fourths pos lt high.le s₁ r₀ r₁ r₂ caps
+
+#print axioms no_outer_fourths
 #print axioms no_reverse_ten
 #print axioms fourth_reverse
 #print axioms no_fourth_cube

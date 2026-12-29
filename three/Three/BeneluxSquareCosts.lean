@@ -65,6 +65,37 @@ private theorem factor {z s : ℚ} (hz : 0 < z) (hz' : z ≤ 1/1000000)
   exact le_trans (by norm_num : (98:ℚ)/100 ≤ (999/1000 : ℚ)^4)
     (pow_le_pow_left₀ (by norm_num) h 4)
 
+/-- Finer tolerances when the two specified offsets differ by two.
+Here the quadratic in u has a negative leading coefficient. -/
+theorem shift_prices {z s u : ℚ} (hz : 0 < z) (tiny : z ≤ 1/2^46)
+    (hs : |s| ≤ 1) (hu : z*u^2 ≤ 1/1920) :
+    -(53/8192) ≤ z*leading z s u ∧ z*leading z s u ≤ 1/8192 ∧
+      |z*trailing z s u| ≤ 1/100 ∧ 98/100 ≤ V z s^4 := by
+  have az : |z| ≤ 1/2^46 := (abs_of_pos hz).trans_le tiny
+  have small := az.trans (show (1:ℚ)/2^46 ≤ 1 by norm_num)
+  have micro := az.trans (show (1:ℚ)/2^46 ≤ 1/1000000 by norm_num)
+  obtain ⟨a,b,c⟩ := coefficients small hs
+  have au : |z*u| ≤ 1/2^28 := by
+    have e := mul_le_mul tiny hu (mul_nonneg hz.le (sq_nonneg u)) (by norm_num)
+    nlinarith only [e, sq_abs (z*u)]
+  have au2 : |z*u^2| ≤ 1/1920 := by rwa [abs_of_nonneg (mul_nonneg hz.le (sq_nonneg u))]
+  have part : |248832*z + z*(z*pZero z s) + pOne z*(z*u)| ≤ 1/8192 :=
+    (plus (plus (times (le_refl |(248832:ℚ)|) az) (times az (times az a)))
+      (times (p_one micro) au)).trans (by norm_num)
+  have second := plus (plus (times az b) (times c au))
+    (times (minus small (le_refl |(9 : ℚ)|)) au2)
+  rw [show z*leading z s u = 248832*z + z*(z*pZero z s)+pOne z*(z*u)+(z-12)*(z*u^2) by
+      unfold leading; ring]
+  have nz : 0 ≤ z*u^2 := mul_nonneg hz.le (sq_nonneg u)
+  have low : -(12/1920) ≤ (z-12)*(z*u^2) := by
+    nlinarith only [mul_nonneg hz.le nz,hu]
+  have up := mul_nonpos_of_nonpos_of_nonneg (show z-12 ≤ 0 by linarith only [tiny]) nz
+  refine ⟨by linarith only [low,(abs_le.mp part).1], by linarith only [up,(abs_le.mp part).2],
+    ?_,factor hz (by linarith only [tiny]) hs⟩
+  rw [show z*trailing z s u = z*rZero z s + rOne z s*(z*u)+(z-9)*(z*u^2) by
+    unfold trailing; ring]
+  exact second.trans (by norm_num)
+
 /-- A nonzero integer test costs at least one. If it vanishes, the
 second test is bounded away from zero by the gap between two squares. -/
 theorem forced {k M Z E : ℤ} {z s : ℚ} (hz : 0 < z) (tiny : z ≤ 1/1000000)
