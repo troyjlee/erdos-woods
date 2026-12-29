@@ -186,9 +186,20 @@ one inequality on two-term matches with
 $2^{56}<b<2^{2^{214723}}$, $6\mid b-a$ and $\min(g,h)<3(b-a)/(gh)$,
 with further exclusions for squares, cubes and fourth powers.
 The [sharper version](three/README.md#sharpening-the-test-with-a-cubic-gcd)
-uses $\gcd(Y-X,X^3-X)$ in each column $X,Y$. This determines the
-common gap of the two overlaps up to a factor of two.
-The general case in this range remains open.
+uses $\gcd(Y-X,X^3-X)$ in each column $X,Y$. The same argument
+gives an exact formula for the common gap after dividing $X^3-X$ by
+$\gcd(X-1,2)$ inside the gcd.
+
+The [simpler reduction](three/README.md#comparing-ordinary-gcds) uses
+$Q(s,t)=\gcd(s,t)^4$, doubled when $4\mid t$. On the same filtered interval
+it suffices to prove
+
+$$
+Q(a+2,b+2)\le Q(a,b),\qquad Q(a-1,b-1)\le Q(a+1,b+1).
+$$
+
+Every matching pair passing the cubic test passes these comparisons.
+The comparisons remain open in general.
 
 The three-term proofs build separately from the four-term proof.
 Follow the [lower](lower/README.md#build) and
@@ -204,11 +215,11 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the eight theorems and prints their axioms.
+The first Lean command checks the nine theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`,
-`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths`, `size_interval` and
-`refined_size_interval` against their
+`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths`, `size_interval`,
+`refined_size_interval` and `score_interval` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

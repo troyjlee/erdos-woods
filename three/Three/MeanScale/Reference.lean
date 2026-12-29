@@ -52,6 +52,17 @@ def ordered_interval : Prop :=
       log (y+1:ℕ) < ((7:ℕ):ℝ)/((12:ℕ):ℝ) * ((2:ℕ):ℝ)^214723 ∧
       y+1 < 2^(2^214723)
 
+def score_interval : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
+      a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+      let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+      let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
+      min (a.gcd b) ((a+1).gcd (b+1)) < 3*D →
+      b+1 ≠ (a+1)^2 → ¬ (b ∣ a^3 ∧ b+1 ∣ (a+1)^3) →
+      (a ∣ b → a+1 ∣ b+1 → ¬ b ∣ a^4 ∧ ¬ b+1 ∣ (a+1)^4) →
+      S (a+2) (b+2) ≤ S a b ∧ S (a-1) (b-1) ≤ S (a+1) (b+1)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
 def refined_size_interval : Prop :=
   (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
       a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
@@ -1215,6 +1226,133 @@ def Shared.refine_test : Prop :=
       (c (b+1) * ((a+1).gcd (b+1))^2 * A a b) →
     17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * B (a+1) (b+1))
       (c (b+1) * ((a+1).gcd (b+1))^2 * B a b)
+
+def Shared.commonGap_exact : Prop :=
+  ∀ {x y : ℕ}, x < y →
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    let X := x+1
+    C = (y+1-X) / Nat.gcd (y+1-X) ((X^3-X) / Nat.gcd (X-1) 2)
+
+def Shared.stable_two_iff : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    2 ∣ C ↔ ∀ i < 3, (x+i).factorization 2 = (y+i).factorization 2
+
+def Shared.commonGap_double_stable : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    let g := fun a b : ℕ => a.gcd b
+    let u := g x y
+    let v := g (x+1) (y+1)
+    let w := g (x+2) (y+2)
+    let C := Nat.gcd ((y-x)/(u*v)) (((y+1)-(x+1))/(v*w))
+    let R := fun u v : ℕ => (v-u)/Nat.gcd (v-u) (u^3-u)
+    C = 2*R (x+1) (y+1) ↔
+      2 ∣ x ∧ x.factorization 2 = y.factorization 2 ∧
+        (x+2).factorization 2 = (y+2).factorization 2
+
+def Shared.residual_height_except : Prop :=
+  ∀ {X Y M : ℕ}, 1 < X → X < Y → ¬ (Y=X^2 ∨ Y=X^3 ∨ Y^3=X^5) →
+    0 < M → X^2 ∣ Y*M → X < ((Y-X)/Nat.gcd (Y-X) (X^3-X))^2 * M^3
+
+def Shared.allowance_gt_residual_iff : Prop :=
+  ∀ {X Y : ℕ}, 1 < X → X < Y →
+    let A := 1 + X / (X^2 / Nat.gcd (X^2) Y)^3
+    let R := (Y-X)/Nat.gcd (Y-X) (X^3-X)
+    R^2 < A ↔ Y=X^2 ∨ Y=X^3 ∨ Y^3=X^5
+
+def Shared.refined_gt_residual_iff : Prop :=
+  ∀ {X Y : ℕ}, 1 < X → X < Y →
+    let A := 1 + X / (X^2 / Nat.gcd (X^2) Y)^3
+    let R := (Y-X)/Nat.gcd (Y-X) (X^3-X)
+    R^2 < (if A ≤ R^2 then R^2 else max A (4*R^2)) ↔ Y=X^2 ∨ Y=X^3 ∨ Y^3=X^5
+
+def Shared.score_obstruction : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S x y < S (x+2) (y+2) ∨ S (x+2) (y+2) < S x y
+
+def Shared.score_sufficient : Prop :=
+  (∀ a b : ℕ, 1 < a → a < b → 6 ∣ b-a →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    S (a+2) (b+2) ≤ S a b ∧ S (a-1) (b-1) ≤ S (a+1) (b+1)) →
+    ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
+
+def Shared.score_of_refined : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    let S := fun u v : ℕ => (if 4 ∣ v then 2 else 1) * (u.gcd v)^4
+    let c := fun z : ℕ => if 2 ∣ z then if 4 ∣ z then 6 else 3 else 17
+    let A := fun u v : ℕ => 1 + u / (u^2 / Nat.gcd (u^2) v)^3
+    let R := fun u v : ℕ => (v-u)/Nat.gcd (v-u) (u^3-u)
+    let B := fun u v : ℕ =>
+      if A u v ≤ (R u v)^2 then (R u v)^2 else max (A u v) (4*(R u v)^2)
+    let D := fun u v : ℕ => (v-u)/(u.gcd v * (u+1).gcd (v+1))
+    17 * D a b ^ 2 ≤ min (c b * (a.gcd b)^2 * B (a+1) (b+1))
+      (c (b+1) * ((a+1).gcd (b+1))^2 * B a b) →
+    S (a+2) (b+2) ≤ S a b ∧ S (a-1) (b-1) ≤ S (a+1) (b+1)
+
+def Descent.odd_gap_ne : Prop :=
+  ∀ {a b p j : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 → Odd a → p.Prime →
+    (b-a)/(a.gcd b * (a+1).gcd (b+1)) ≠ (a+2)*(1+p^j)
+
+def Descent.odd_plural : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b → a+1 ∣ b+1 → Odd a →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    G a b < G (a+2) (b+2) →
+    ∃ E p q : ℕ, D = (a+2)*E ∧ 13 ≤ E ∧
+      p.Prime ∧ p ∣ a+1 ∧ q.Prime ∧ p ≠ q ∧ p^2*q ∣ E-1
+
+def Descent.upper_jump : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a ∣ b →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let P := a / g a b * ((a+1) / g (a+1) (b+1))
+    let f := a+2
+    let H := G f (b+2)
+    let W := P*(f / H)
+    let E := D/H
+    let X := a+1
+    let Y := b+1
+    1 < D →
+    ∃ p : ℕ, p.Prime ∧ p ∣ X ∧ 4*X.factorization p < Y.factorization p ∧
+      (W-E+(E-W)).factorization p = 2*X.factorization p
+
+def Descent.lower_jump : Prop :=
+  ∀ {a b : ℕ}, 1 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    a+1 ∣ b+1 →
+    let g := fun a b : ℕ => a.gcd b
+    let G := fun a b : ℕ => g a b / 2^(g a b).factorization 2
+    let D := (b-a)/(g a b * g (a+1) (b+1))
+    let P := a / g a b * ((a+1) / g (a+1) (b+1))
+    let f := a-1
+    let H := G f (b-1)
+    let W := P*(f / H)
+    let E := D/H
+    let X := a
+    let Y := b
+    1 < D →
+    ∃ p : ℕ, p.Prime ∧ p ∣ X ∧ 4*X.factorization p < Y.factorization p ∧
+      (W-E+(E-W)).factorization p = 2*X.factorization p
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

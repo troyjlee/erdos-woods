@@ -65,9 +65,9 @@ private theorem sides {B M X z d : ℕ} (mb : M ≤ B)
     rw [hr] at t
     linarith only [t,w,sp,bz]
 
-private theorem cost_bound {X Y M C T : ℕ} (hx : 0 < X) (hy : 0 < Y)
+theorem center_cost_bound_except {X Y M C T : ℕ} (hx : 0 < X) (hy : 0 < Y)
     (mp : 0 < M) (cp : 0 < C) (tp : 0 < T)
-    (ind : ∀ m n : ℕ, m ≠ 0 ∨ n ≠ 0 → X^m ≠ Y^n)
+    (ex : ¬(Y=X^2 ∨ Y=X^3 ∨ Y^3=X^5))
     (det : T*Y + X*C = C*X^3 + T*X) (dv : X^2 ∣ Y*M) :
     X < C^2 * M^3 := by
   by_contra! small
@@ -97,18 +97,32 @@ private theorem cost_bound {X Y M C T : ℕ} (hx : 0 < X) (hy : 0 < Y)
     rw [show d=0 by omega,add_zero] at q
     rw [show d=0 by omega,zero_mul,add_zero] at r
     have z' : z=M*X := Nat.eq_of_mul_eq_mul_left tp (by rw [q,←mul_assoc,r])
-    exact ind 3 1 (by decide) (Nat.eq_of_mul_eq_mul_right mp (by rw [pow_one,eq,z'];ring))
+    exact ex (.inr (.inl (Nat.eq_of_mul_eq_mul_right mp (by rw [eq,z'];ring))))
   have link : B*M*X+d*M = d*z*X+B*z := by
     have f := congrArg (· * M) q
     have g := congrArg (· * z) r
     linarith only [f,g]
-  rcases sides mb mp zp dp large link with e|⟨e,_,ex⟩
-  · apply ind 2 1 (by decide)
-    rw [pow_one]
-    exact Nat.eq_of_mul_eq_mul_right mp (by rw [eq,e])
-  apply ind 5 3 (by decide)
+  rcases sides mb mp zp dp large link with e|⟨e,_,ex₀⟩
+  · exact ex (.inl (Nat.eq_of_mul_eq_mul_right mp (by rw [eq,e])))
+  apply ex
+  right; right
   apply Nat.eq_of_mul_eq_mul_right (Nat.pow_pos (n:=3) mp)
-  rw [←mul_pow,eq,e,ex];ring
+  rw [←mul_pow,eq,e,ex₀];ring
+
+theorem no_center_exception {X Y : ℕ}
+    (ind : ∀ m n : ℕ, m ≠ 0 ∨ n ≠ 0 → X^m ≠ Y^n) :
+    ¬ (Y=X^2 ∨ Y=X^3 ∨ Y^3=X^5) := by
+  rintro (h|h|h)
+  · exact ind 2 1 (by decide) (by rw [pow_one,h])
+  · exact ind 3 1 (by decide) (by rw [pow_one,h])
+  · exact ind 5 3 (by decide) h.symm
+
+theorem center_cost_bound {X Y M C T : ℕ} (hx : 0 < X) (hy : 0 < Y)
+    (mp : 0 < M) (cp : 0 < C) (tp : 0 < T)
+    (ind : ∀ m n : ℕ, m ≠ 0 ∨ n ≠ 0 → X^m ≠ Y^n)
+    (det : T*Y + X*C = C*X^3 + T*X) (dv : X^2 ∣ Y*M) :
+    X < C^2 * M^3 := by
+  exact center_cost_bound_except hx hy mp cp tp (no_center_exception ind) det dv
 
 /-- A counterexample cannot have both a small common gap and a
 small multiplier making the larger centre divisible by the square
@@ -129,7 +143,7 @@ theorem middle_height {x y M : ℕ} (hx : 0 < x) (lt : x < y)
     rw [mul_assoc _ ((x.gcd y).gcd _),←determinant_identity,←mul_assoc,
       mul_comm _ (x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2)),mul_mul_mul_comm,
       low_mul,mul_mul_mul_comm,low_mul,low_mul]
-  apply cost_bound (by omega) (by omega) hm cp tp (fun _ _ => centre_ne hx lt same) _ dv
+  apply center_cost_bound (by omega) (by omega) hm cp tp (fun _ _ => centre_ne hx lt same) _ dv
   rw [show y+1=(y-x)+(x+1) by omega,mul_add T,eq]
   ring
 

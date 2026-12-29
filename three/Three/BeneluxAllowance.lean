@@ -54,7 +54,7 @@ private theorem factors {x y : ℕ} (hx : 0 < x) :
   · rw [t] at hy ⊢
     split_ifs <;> norm_num <;> omega
 
-private theorem transfer {U V C D H A B : ℕ}
+theorem transfer_gap_bound {U V C D H A B : ℕ}
     (cp : 0 < C) (eq : D*H=V*C) (allow : A ≤ C^2)
     (test : 17*D^2 ≤ B*U^2*A) :
     17*V^2 ≤ B*U^2*H^2 := by
@@ -76,8 +76,8 @@ theorem size_obstruction {x y A : ℕ} (hx : 1 < x) (lt : x < y)
   have xp : 0 < x := by omega
   have cp : 0 < commonGap x y := Nat.gcd_pos_of_pos_left _ (gap_pos lt)
   obtain ⟨p,q⟩ := overlaps (y:=y) xp
-  have l := transfer cp p allow ok.1
-  have r := transfer cp q allow ok.2
+  have l := transfer_gap_bound cp p allow ok.1
+  have r := transfer_gap_bound cp q allow ok.2
   have u := Nat.gcd_pos_of_pos_left y xp
   have v := Nat.gcd_pos_of_pos_left (y+2) (show 0 < x+2 by omega)
   obtain ⟨le,t⟩ := factors (y:=y) xp
