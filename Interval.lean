@@ -1,6 +1,6 @@
 import Three.MeanScale.Main
 import Large
-
+import Three.BeneluxReverseRatios
 /-!
 # The interval left by the three-term estimates
 
@@ -45,6 +45,33 @@ theorem ordered_interval_iff :
   · exact (bad lt same).elim
   · exact eq
   · exact (bad gt fun i hi => (same i hi).symm).elim
+
+/-- For a matching triple under the three fourth-power conditions,
+the reverse exponents obey a strict inequality with no size hypothesis. -/
+theorem fourth_reverse {x y p q r : ℕ} (lt : x < y)
+    (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors)
+    (fwd : ∀ i < 3, y+i ∣ (x+i)^4)
+    (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
+    (d : x ∣ y^p) (e : x+1 ∣ (y+1)^q) (f : x+2 ∣ (y+2)^r) :
+    (1:ℚ)/(4*p-1) + (1:ℚ)/(4*q-1) + (1:ℚ)/(4*r-1) <
+      if 2 ∣ y then (125:ℚ)/462 else 25/99 := by
+  obtain ⟨hx,high,_⟩ := ordered_interval lt inc
+  exact Benelux.Fourths.reverse_exponents hx lt high
+    (fwd 0 (by decide)) (fwd 1 (by decide)) (fwd 2 (by decide)) hp hq hr d e f
+
+/-- Simultaneous forward fourth powers and reverse cubes are impossible. -/
+theorem no_fourth_cube {x y : ℕ} (lt : x < y)
+    (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors)
+    (fwd : ∀ i < 3, y+i ∣ (x+i)^4)
+    (back : ∀ i < 3, x+i ∣ (y+i)^3) : False := by
+  obtain ⟨hx,high,_⟩ := ordered_interval lt inc
+  have low := Benelux.Fourths.reverse_cubes hx lt
+    (fwd 0 (by decide)) (fwd 1 (by decide)) (fwd 2 (by decide))
+    (back 0 (by decide)) (back 1 (by decide)) (back 2 (by decide))
+  exact (lt_trans high low).not_ge (Nat.pow_le_pow_right (by decide) (by decide))
+
+#print axioms fourth_reverse
+#print axioms no_fourth_cube
 
 #print axioms ordered_interval
 #print axioms ordered_interval_iff

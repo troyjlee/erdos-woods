@@ -69,6 +69,17 @@ In particular, if $y+s\mid(x+s)^{e_s}$ at all three positions, then
 $\sum_s 1/e_s<1$. This rules out all permutations of $(2,3,6)$,
 $(2,4,4)$ and $(3,3,3)$. The full three-term problem remains open.
 
+The [reverse divisibilities](three/README.md#divisibility-in-the-reverse-direction)
+also give an obstruction. Suppose $y+s\mid(x+s)^4$ at all three positions.
+If $x+s\mid(y+s)^{f_s}$ with $f_s>0$, then
+
+$$
+\sum_{s=0}^2\frac{1}{4f_s-1}<
+\begin{cases}125/462 & y\text{ even},\\25/99 & y\text{ odd}.\end{cases}
+$$
+
+For example, this excludes reverse exponents $(2,3,7)$ in every order.
+
 A [bound on primes in two-term gaps](three/README.md#a-possible-route-through-two-consecutive-positions)
 would settle the three-term equality problem. Lean proves that bound through
 one billion, above an explicit threshold and for every multiplicatively
@@ -95,9 +106,10 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks both interval theorems and prints their axioms.
+The first Lean command checks the four theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
-and checks `ordered_interval` and `ordered_interval_iff` against their
+and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`
+and `no_fourth_cube` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

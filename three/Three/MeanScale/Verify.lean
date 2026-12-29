@@ -55,7 +55,9 @@ private def closure (proof reference : Environment) (ns : Name) (targets : List 
 The base imports neither the interval proof nor the reference statements. -/
 private def combine (all : Std.HashMap Name ConstantInfo) : IO Kernel.Environment := do
   let base ← importModules #[{module := `Three.MeanScale.Main}, {module := `Large}] {}
-  for n in [`ErdosWoods.Three.ordered_interval, `ErdosWoods.Three.ordered_interval_iff] do
+  for n in [`ErdosWoods.Three.ordered_interval,
+            `ErdosWoods.Three.ordered_interval_iff,
+            `ErdosWoods.Three.fourth_reverse, `ErdosWoods.Three.no_fourth_cube] do
     if base.contains n then throw <| IO.userError s!"Interval target already in base {n}"
   let mut fresh : Std.HashMap Name ConstantInfo := {}
   for (n, c) in all do
@@ -123,9 +125,12 @@ def main (args : List String) : IO Unit := do
        `CubicCaps.fourth_gap, `CubicCaps.finer_height,
        `SquareStep.first_eleven, `SquareStep.second_eleven,
        `triple_square, `triple_cube, `Mixed.triple,
-       `weighted_sum, `reciprocal_sum, `three_primes, `restrictions]
+       `weighted_sum, `reciprocal_sum, `three_primes,
+       `joint_power, `joint_height, `Fourths.height,
+       `Fourths.reverse_cubes, `Fourths.reverse_ratios, `Fourths.reverse_exponents,
+       `Fourths.decreasing, `Reverse.cubes, `Reverse.squares, `restrictions]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
-  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true
-  | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
+  | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube] true
+  | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube]
   | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, catalogue, certificate, interval or interval-full"

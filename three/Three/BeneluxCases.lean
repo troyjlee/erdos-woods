@@ -1,4 +1,7 @@
 import Three.BeneluxInitial
+import Three.BeneluxJoint
+import Three.BeneluxReverse
+import Three.BeneluxReversePrimes
 import Three.BeneluxMixed
 import Three.BeneluxFourth
 import Three.BeneluxSquareCube

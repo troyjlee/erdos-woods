@@ -14,14 +14,16 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 namespace ErdosWoods.Three.Benelux
 
-private theorem pos_exp {b p : ℕ} (h : p ∈ b.primeFactors) :
+theorem ratio_pos {b p : ℕ} (h : p ∈ b.primeFactors) :
     0 < b.factorization p := by
   rw [←Nat.support_factorization, Finsupp.mem_support_iff] at h
   exact Nat.pos_of_ne_zero h
 
-private theorem pick {a b : ℕ} (ha : 0 < a) (lt : a < b) :
+/-- Pick a prime at which the multiplicity ratio is minimal. Either entry
+may be the larger of the two. -/
+theorem ratio_prime {a b : ℕ} (ha : 0 < a) (gt : 1 < b) :
     ∃ p ∈ b.primeFactors, b^(a.factorization p) ∣ a^(b.factorization p) := by
-  have hb := ha.trans lt
+  have hb : 0 < b := by omega
   have non : b.primeFactors.Nonempty := by
     obtain ⟨p,hp,dp⟩ := Nat.exists_prime_and_dvd (by omega : b ≠ 1)
     exact ⟨p,Nat.mem_primeFactors.mpr ⟨hp,dp,hb.ne'⟩⟩
@@ -33,20 +35,24 @@ private theorem pick {a b : ℕ} (ha : 0 < a) (lt : a < b) :
   intro q
   rw [Finsupp.smul_apply,Finsupp.smul_apply,smul_eq_mul,smul_eq_mul]
   by_cases hq : q ∈ b.primeFactors
-  · have lo := (div_le_div_iff₀ (by exact_mod_cast pos_exp hp)
-      (by exact_mod_cast pos_exp hq)).mp (minimal q hq)
+  · have lo := (div_le_div_iff₀ (by exact_mod_cast ratio_pos hp)
+      (by exact_mod_cast ratio_pos hq)).mp (minimal q hq)
     rw [mul_comm (b.factorization p)]
     exact_mod_cast lo
   · rw [←Nat.support_factorization, Finsupp.mem_support_iff, not_ne_iff] at hq
     rw [hq,mul_zero]
     exact Nat.zero_le _
 
+private theorem pick {a b : ℕ} (ha : 0 < a) (lt : a < b) :
+    ∃ p ∈ b.primeFactors, b^(a.factorization p) ∣ a^(b.factorization p) :=
+  ratio_prime ha (by omega)
+
 private theorem separate {a b p : ℕ} (hp : p ∈ b.primeFactors)
     (lt : a < b) (ha : 0 < a) (cap : b^(a.factorization p) ∣ a^(b.factorization p)) :
     a.factorization p < b.factorization p := by
   by_contra! h
   have := (Nat.pow_le_pow_right (ha.trans lt) h).trans (Nat.le_of_dvd (Nat.pow_pos ha) cap)
-  exact (Nat.pow_lt_pow_left lt (pos_exp hp).ne').not_ge this
+  exact (Nat.pow_lt_pow_left lt (ratio_pos hp).ne').not_ge this
 
 private theorem combine {a b c d e f : ℕ} (B : 0 < b) (D : 0 < d) (F : 0 < f)
     (h : a*(d*f)+c*(b*f)+e*(b*d) < b*d*f) :
@@ -78,8 +84,8 @@ theorem three_primes {x y : ℕ} (hx : 0 < x) (lt : x < y)
     have P := Nat.prime_of_mem_primeFactors hp
     have ap := separate hp lt hx a
     have ar := separate hr (by omega) (by omega) c
-    have l := pos_exp (left.symm.subset hp)
-    have t := pos_exp (right.symm.subset hr)
+    have l := ratio_pos (left.symm.subset hp)
+    have t := ratio_pos (right.symm.subset hr)
     have u : p^2 ∣ y := (P.pow_dvd_iff_le_factorization (by omega)).mpr (by omega)
     have v : p^2 ∣ y+2 := (P.pow_dvd_iff_le_factorization (by omega)).mpr (by omega)
     have hi := Nat.le_of_dvd (by decide : 0 < 2) ((Nat.dvd_add_iff_right u).mpr v)
@@ -91,8 +97,8 @@ theorem three_primes {x y : ℕ} (hx : 0 < x) (lt : x < y)
     rw [←pow_mul,←pow_mul,←mul_assoc ((y+1).factorization q),
       mul_comm ((y+1).factorization q) (y.factorization p)] at v
     rw [←pow_mul,←pow_mul,mul_comm ((y+2).factorization r)] at w
-    have pos := Nat.mul_pos (Nat.mul_pos (pos_exp hp) (pos_exp hq)) (pos_exp hr)
-    exact combine (pos_exp hp) (pos_exp hq) (pos_exp hr)
+    have pos := Nat.mul_pos (Nat.mul_pos (ratio_pos hp) (ratio_pos hq)) (ratio_pos hr)
+    exact combine (ratio_pos hp) (ratio_pos hq) (ratio_pos hr)
       (weighted_sum hx lt left mid right pos u v w)
 
 #print axioms three_primes

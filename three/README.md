@@ -67,6 +67,45 @@ For even $y$ there are two cases.
 
 In either case $(g_0g_1g_2)^n\ge(2y)^n$, a contradiction. This is a necessary condition on counterexamples. The three-term case remains open.
 
+## Divisibility in the reverse direction
+
+Write $X_s=x+s$ and $Y_s=y+s$ for the three corresponding entries. Matching supports give divisibilities in **both** directions. A forward exponent $e_s$ satisfies $Y_s\mid X_s^{e_s}$ and a reverse exponent $f_s$ satisfies $X_s\mid Y_s^{f_s}$. For instance the least reverse exponent is the ceiling of the largest ratio $v_p(X_s)/v_p(Y_s)$ over the common primes.
+
+Suppose all three forward exponents can be taken to be 4. For **any** positive reverse exponents, [fourth_reverse](../Interval.lean) gives
+
+$$
+\sum_{s=0}^2 \frac{1}{4f_s-1} <
+\begin{cases}125/462 & y\text{ even},\\ 25/99 & y\text{ odd}.\end{cases}
+$$
+
+In particular $(2,3,7)$ misses even the larger cutoff by $1/4158$. This rules out that reverse pattern, $(2,4,4)$, $(3,3,3)$ and any two reverse squares, in every order. The theorem needs only the forward and reverse divisibilities. The forward ones already imply the support inclusions used to establish $y>2^{56}$.
+
+There are also two exclusions for matching triples without a fourth-power hypothesis. In any order, [two forward cubes](Three/BeneluxReverse.lean) rule out a reverse square at the remaining position, and [two reverse squares](Three/BeneluxReverseSquare.lean) rule out a forward square there. In the first case [subtracting the cube quotients](Three/BeneluxReverseDifference.lean) and using the bound on the gcd product forces the remaining gcd squared below $2x$. A reverse square would force it to be at least $2x$.
+
+### Why the reverse bound holds
+
+Let $X=x+1$, $Y=y+1$ and write $u,v,w$ for the three integers $X_s^4/Y_s$ in order. Put $m=u+w-2v$ and $T=w-u$. In the [integer expression](Three/BeneluxFourthDifference.lean)
+
+$$R=216T-144mX-5m^2$$
+
+the first two terms of the expansion cancel. Since $T$ and $m$ have the same parity, a positive $R$ is at least 16. For $Y\ge 3000X$ the [polynomial estimates](Three/BeneluxFourthHeight.lean) give
+
+$$
+0<R\bigl(Y(Y^2-1)\bigr)^2\le 672X^5Y^3+1440XY^5.
+$$
+
+Including the smaller ratios gives $Y^3<45X^5$ and $y^3<46x^5$ for $y\ge 10^8$. In our range $46^{10}<2^{56}<y$, hence $y^{29}<x^{50}$.
+
+Now let $n$ be a positive common multiple of the $4f_s-1$, put $i_s=n/(4f_s-1)$ and write $S=\sum_s i_s$. Since $X_s^{4i_s}\mid Y_s^{n+i_s}$, [combining both directions](Three/BeneluxJoint.lean) gives
+$X_s^{12i_s}Y_s^{n-3i_s}\mid g_s^{4n}$ with $g_s=\gcd(X_s,Y_s)$. Multiplication yields
+
+$$
+x^{12S}y^{3n-3S}<(\lambda y)^{4n},\qquad
+\lambda=\begin{cases}2 & y\text{ even},\\1 & y\text{ odd}.\end{cases}
+$$
+
+Substituting the height estimate and $2^{56}<y$ gives the stated [bound on $S/n$](Three/BeneluxReverseSum.lean). The [more general version](Three/BeneluxReverseRatios.lean) replaces each summand by $a_s/(4f_s-a_s)$ if $X_s^{a_s}\mid Y_s^{f_s}$ and $0\le a_s\le f_s$. With matching supports there are [three distinct primes](Three/BeneluxReversePrimes.lean) decreasing in multiplicity for which this holds with $a_s=v_{p_s}(Y_s)$ and $f_s=v_{p_s}(X_s)$.
+
 ## A possible route through two consecutive positions
 
 [Benelux.lean](Three/Benelux.lean) gives a **conditional reduction**. Call $0<a<b$ a Benelux pair if $a,b$ have the same prime divisors and $a+1,b+1$ do too. Write
@@ -463,7 +502,7 @@ LEAN_NUM_THREADS=4 lake build Three.BeneluxCases Three.MeanScale.Reference
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-This uses only Mathlib and its dependencies. The verifier checks thirty-six statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
+This uses only Mathlib and its dependencies. The verifier checks forty-five statements including the initial range, divisibility cases and the combined [restrictions](Three/BeneluxCases.lean) and the [three prime witnesses](Three/BeneluxTriplePrimes.lean).
 
 ### Rebuild the three-term upper bound
 
@@ -489,7 +528,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks thirty-six statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks forty-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

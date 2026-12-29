@@ -92,3 +92,21 @@ example : MeanScaleReference.weighted_sum := ErdosWoods.Three.Benelux.weighted_s
 example : MeanScaleReference.reciprocal_sum := ErdosWoods.Three.Benelux.reciprocal_sum
 
 example : MeanScaleReference.three_primes := ErdosWoods.Three.Benelux.three_primes
+
+example : MeanScaleReference.joint_power := ErdosWoods.Three.Benelux.joint_power
+
+example : MeanScaleReference.joint_height := ErdosWoods.Three.Benelux.joint_height
+
+example : MeanScaleReference.Fourths.height := ErdosWoods.Three.Benelux.Fourths.height
+
+example : MeanScaleReference.Fourths.reverse_cubes := ErdosWoods.Three.Benelux.Fourths.reverse_cubes
+
+example : MeanScaleReference.Fourths.reverse_ratios := ErdosWoods.Three.Benelux.Fourths.reverse_ratios
+
+example : MeanScaleReference.Fourths.reverse_exponents := ErdosWoods.Three.Benelux.Fourths.reverse_exponents
+
+example : MeanScaleReference.Fourths.decreasing := ErdosWoods.Three.Benelux.Fourths.decreasing
+
+example : MeanScaleReference.Reverse.cubes := ErdosWoods.Three.Benelux.Reverse.cubes
+
+example : MeanScaleReference.Reverse.squares := ErdosWoods.Three.Benelux.Reverse.squares

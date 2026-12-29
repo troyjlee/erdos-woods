@@ -266,6 +266,85 @@ def three_primes : Prop :=
       ((x+1).factorization q : ℚ)/(y+1).factorization q +
       ((x+2).factorization r : ℚ)/(y+2).factorization r < 1
 
+def fourth_reverse : Prop :=
+  ∀ {x y p q r : ℕ}, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
+    (∀ i < 3, y+i ∣ (x+i)^4) → 0 < p → 0 < q → 0 < r →
+    x ∣ y^p → x+1 ∣ (y+1)^q → x+2 ∣ (y+2)^r →
+    (1:ℚ)/(4*p-1) + (1:ℚ)/(4*q-1) + (1:ℚ)/(4*r-1) <
+      if 2 ∣ y then (125:ℚ)/462 else 25/99
+
+def no_fourth_cube : Prop :=
+  ∀ {x y : ℕ}, x < y → (∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) →
+    (∀ i < 3, y+i ∣ (x+i)^4) → (∀ i < 3, x+i ∣ (y+i)^3) → False
+
+def joint_power : Prop :=
+  ∀ {X Y e f : ℕ}, 0 < e → 0 < f → Y ∣ X^e → X ∣ Y^f →
+    X^(e-1)*Y^(f-1) ∣ (X.gcd Y)^(e*f-1)
+
+def joint_height : Prop :=
+  ∀ {x y n a b c i j k : ℕ}, 0 < x → x < y → 0 < n →
+    x^a*y^i ∣ (x.gcd y)^n →
+    (x+1)^b*(y+1)^j ∣ ((x+1).gcd (y+1))^n →
+    (x+2)^c*(y+2)^k ∣ ((x+2).gcd (y+2))^n →
+    x^(a+b+c)*y^(i+j+k) < ((if 2 ∣ y then 2 else 1)*y)^n
+
+def Fourths.height : Prop :=
+  ∀ {x y : ℕ}, 100000000 ≤ y →
+    y ∣ x^4 → y+1 ∣ (x+1)^4 → y+2 ∣ (x+2)^4 →
+    (y+1)^3 < 45*(x+1)^5
+
+def Fourths.reverse_cubes : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    y ∣ x^4 → y+1 ∣ (x+1)^4 → y+2 ∣ (x+2)^4 →
+    x ∣ y^3 → x+1 ∣ (y+1)^3 → x+2 ∣ (y+2)^3 → y < 2^53
+
+def Fourths.reverse_ratios : Prop :=
+  ∀ {x y s t u p q r : ℕ}, 0 < x → x < y → 2^56 < y →
+    y ∣ x^4 → y+1 ∣ (x+1)^4 → y+2 ∣ (x+2)^4 →
+    0 < p → 0 < q → 0 < r → s ≤ p → t ≤ q → u ≤ r →
+    x^s ∣ y^p → (x+1)^t ∣ (y+1)^q → (x+2)^u ∣ (y+2)^r →
+    (s:ℚ)/(4*p-s) + (t:ℚ)/(4*q-t) + (u:ℚ)/(4*r-u) <
+      if 2 ∣ y then (125:ℚ)/462 else 25/99
+
+def Fourths.reverse_exponents : Prop :=
+  ∀ {x y p q r : ℕ}, 0 < x → x < y → 2^56 < y →
+    y ∣ x^4 → y+1 ∣ (x+1)^4 → y+2 ∣ (x+2)^4 →
+    0 < p → 0 < q → 0 < r →
+    x ∣ y^p → x+1 ∣ (y+1)^q → x+2 ∣ (y+2)^r →
+    (1:ℚ)/(4*p-1) + (1:ℚ)/(4*q-1) + (1:ℚ)/(4*r-1) <
+      if 2 ∣ y then (125:ℚ)/462 else 25/99
+
+def Fourths.decreasing : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y → 2^56 < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    y ∣ x^4 → y+1 ∣ (x+1)^4 → y+2 ∣ (x+2)^4 →
+    ∃ p ∈ x.primeFactors, ∃ q ∈ (x+1).primeFactors, ∃ r ∈ (x+2).primeFactors,
+      p ≠ q ∧ q ≠ r ∧ p ≠ r ∧
+      y.factorization p < x.factorization p ∧
+      (y+1).factorization q < (x+1).factorization q ∧
+      (y+2).factorization r < (x+2).factorization r ∧
+      (y.factorization p : ℚ)/(4*x.factorization p-y.factorization p) +
+      ((y+1).factorization q : ℚ)/(4*(x+1).factorization q-(y+1).factorization q) +
+      ((y+2).factorization r : ℚ)/(4*(x+2).factorization r-(y+2).factorization r) <
+        if 2 ∣ y then (125:ℚ)/462 else 25/99
+
+def Reverse.cubes : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    (y+1 ∣ (x+1)^3 → y+2 ∣ (x+2)^3 → ¬ x ∣ y^2) ∧
+    (y ∣ x^3 → y+2 ∣ (x+2)^3 → ¬ x+1 ∣ (y+1)^2) ∧
+    (y ∣ x^3 → y+1 ∣ (x+1)^3 → ¬ x+2 ∣ (y+2)^2)
+
+def Reverse.squares : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    (x+2).primeFactors = (y+2).primeFactors →
+    (x+1 ∣ (y+1)^2 → x+2 ∣ (y+2)^2 → ¬ y ∣ x^2) ∧
+    (x ∣ y^2 → x+2 ∣ (y+2)^2 → ¬ y+1 ∣ (x+1)^2) ∧
+    (x ∣ y^2 → x+1 ∣ (y+1)^2 → ¬ y+2 ∣ (x+2)^2)
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
