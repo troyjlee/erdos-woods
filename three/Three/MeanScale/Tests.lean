@@ -1,4 +1,6 @@
-import Three.Benelux
+import Three.BeneluxGap
+import Three.BeneluxInitial
+import Three.BeneluxPowers
 import Three.Blocks.Catalogue
 import Three.MeanScale.Reference
 import Three.MeanScale.Main
@@ -28,3 +30,11 @@ example : MeanScaleReference.determinant := ErdosWoods.Three.Benelux.determinant
 example : MeanScaleReference.obstruction := ErdosWoods.Three.Benelux.obstruction
 
 example : MeanScaleReference.sufficient := ErdosWoods.Three.Benelux.sufficient
+
+example : MeanScaleReference.dependent_iff := ErdosWoods.Three.Benelux.dependent_iff
+
+example : MeanScaleReference.dependent_bound := ErdosWoods.Three.Benelux.dependent_bound
+
+example : MeanScaleReference.search_bound := ErdosWoods.Three.Benelux.search_bound
+
+example : MeanScaleReference.initial_bound := ErdosWoods.Three.Benelux.initial_bound

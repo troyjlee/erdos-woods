@@ -48,7 +48,7 @@ developed the Lean formalization.
 The [Project 11 sources](three/vendor/project-11/src) are a subset of
 the original Lean release, copyright 2026 Levent Alpöge, distributed
 with [Andrew V. Sutherland’s readable edition](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/original).
-The 2,359 files are byte-for-byte copies from parts 10 and 11 of the
+The 2,509 files are byte-for-byte copies from the
 original archives at that revision. The upstream [notice](three/vendor/project-11/NOTICE)
 and [Apache 2.0 license](three/vendor/project-11/LICENSE) accompany them.
 
@@ -57,4 +57,5 @@ three-term parameters. The [preparation script](three/prepare.py)
 also applies [thirty-eight module edits](three/profile_sources.py) to a
 separate build tree after checking the original hashes. The changes
 and the proof of the numerical conditions are described in the
-[three-term guide](three/README.md).
+[three-term guide](three/README.md). The separate [Benelux proof](three/Benelux)
+uses the original Project 11 sources without those edits.

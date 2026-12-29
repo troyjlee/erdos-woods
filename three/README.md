@@ -36,7 +36,7 @@ with products over primes. Consider the following proposed bound for every Benel
 
 $$F(a,b)\le\min(R(b),R(b+1)).$$
 
-**This bound is unproved.** The theorem `sufficient` proves that it would settle the three-term problem. Indeed, a match $x<y$ yields Benelux pairs $(x,y)$ and $(x+1,y+1)$. Every odd prime of $y+2$ divides the gap and neither $y$ nor $y+1$. The same reasoning applies to $y$ in the second pair. Thus
+**The bound is proved outside a finite interval. The general case is open.** The theorem `sufficient` proves that it would settle the three-term problem. Indeed, a match $x<y$ yields Benelux pairs $(x,y)$ and $(x+1,y+1)$. Every odd prime of $y+2$ divides the gap and neither $y$ nor $y+1$. The same reasoning applies to $y$ in the second pair. Thus
 
 $$R(y+2)\le F(x,y),\qquad R(y)\le F(x+1,y+1).$$
 
@@ -48,6 +48,63 @@ $$F(a,b)\ \bigg|\ D,\qquad D=\frac{b-a}{uv}
 =\frac b u\frac{a+1}v-\frac a u\frac{b+1}v.$$
 
 The classical family $a=2^k-2$, $b=(a+1)^2-1$ with $k\ge2$ has $u=a$, $v=a+1$, so $D=1$. For $(75,1215)$ we have $u=15$, $v=76$ and again $D=1$. These cover the first-kind pairs in [Hercher's Table 1](https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher3/hercher15.pdf). The calculation for these examples supplies no universal bound on $D$.
+
+### What is proved for the proposed bound
+
+Write $r=\min(R(b),R(b+1))$, $q=\max(R(b),R(b+1))$ and $T=2^{2^{2^{152}}}$.
+
+* [Initial range](Three/BeneluxInitial.lean). Lean proves $F\le r$ for every $b\le 10^6$.
+* [Large values](Benelux/Main.lean). Lean proves the stronger conclusion $F\le D<r$ whenever $b^{31}\ge (2T)^{37}$. Thus the set of exceptional pairs is finite.
+* [Dependent pairs](Three/BeneluxDependent.lean). If either position has equal positive powers, the pair is in the classical family above. Conversely, each member of that family has matching supports and dependent second entries. In particular $F=1$ whenever either position has at most one prime divisor.
+* [Divisible pairs](Three/BeneluxPowers.lean). Suppose $a\mid b$ and $a+1\mid b+1$. If $b\mid a^3$ or $b+1\mid(a+1)^4$, then $b+1=(a+1)^2$ and $F=1$. For $D>1$, the [two quotient conditions](Three/BeneluxDivisible.lean) force one of two primitive $abc$ triples to have quality greater than $265/222$.
+
+The theorem [remaining](Benelux/Range.lean) collects necessary conditions for a violation. In particular both positions have at least two distinct primes and are multiplicatively independent. The verified interval still to investigate is
+
+$$
+10^6 < b \qquad\text{and}\qquad b^{31} < (2T)^{37}.
+$$
+
+A [separate C++ and Python search](benelux-search/README.md) found no violation through $b=2^{64}-2$. This is computational evidence. The Lean enumeration covers the first million. The two searches use the [same necessary inequalities](Three/BeneluxSearch.lean). Since $2rqF\mid b-a$ and $F>r$ would give $F\ge r+2$ by oddness,
+
+$$
+2r^3<b,\qquad 2r(r+2)q\le b-a.
+$$
+
+For $b\le10^6$ this forces $r<80$. For $r>1$ the [Lean computation](Three/BeneluxRows.lean) generates both entries of that position from $r$ by adding factors of 2 and primes dividing $r$. The other two entries would have to divide each other's twentieth powers because both are below $2^{20}$. The proof covers both placements, including $b+1=1{,}000{,}001$. The dependent case covers $r=1$.
+
+### Why large values are excluded
+
+Here is the [elementary step](Three/BeneluxGap.lean). Assume $D\ge r$ and $b>2^{4107}$. At least one of the two primitive equations
+
+$$
+1+b=b+1,\qquad D+J=C,\qquad
+J=\frac{a(b+1)}{uv},\quad C=\frac{b(a+1)}{uv}
+$$
+
+has sum $z$ satisfying $b^{31}\le (2z)^{37}$ and radical of the product strictly less than $z^{31/37}$. For the second equation, $J$ and $C$ are coprime by cancellation of the two gcds and coprimality of consecutive integers.
+
+Write $H=\operatorname{rad}(b(b+1))$ and $Q=\operatorname{rad}(DJC)$. If $H^{37}<(b+1)^{31}$ the first equation works. Otherwise $b^{31}\le H^{37}$. Order the two gcds as $U,V$ so that $U$ corresponds to $r$. Matching supports give $H\le UV$ and $H\le 2rV\le 2DV$. Thus
+
+$$
+UH\le2b,\qquad H^2\le2bV,\qquad CH\le b^2,\qquad H\le2C.
+$$
+
+The last two use $CUV=b(a+1)$ and $V\le a+1$. In $JC$ all primes of the two entries divided by $U$ already divide $U$. Bounding the remaining entries by their sizes gives
+
+$$
+QV^2\le DU(a+1)(b+1)\le bCU,
+$$
+
+where the last inequality uses $(b-a)(b+1)\le b^2$. Multiplying these estimates yields $QH^5\le8b^4C$. Now $H^6>2^{111}b^5$ by raising to the 37th power and using $b>2^{4107}$. Hence
+
+$$
+Q^{37}H^{191}
+\le 2^{111} b^{148} C^{31}(CH)^6
+\le 2^{111} b^{160} C^{31}
+< H^{191} C^{31}.
+$$
+
+This gives the required second equation. The [Project 11 estimate](Benelux/ABC.lean) of Levent Alpöge, an anonymous collaborator and Claude precludes either such equation for $z\ge T$. Indeed for $x+y=z$ positive and primitive, the logarithmic defect $\log z-\log\operatorname{rad}(xyz)$ is at most $12\log z/(152-78)=(6/37)\log z$ there. This proves the upper limit on $b$. The threshold is much larger than the separate upper bound for three consecutive positions.
 
 ## The published bound and the refinement
 
@@ -234,7 +291,7 @@ Lean rebuilds the downstream proofs. The target statements use only Mathlib defi
 
 ## Rebuild and verify
 
-The project includes the 2,359 modules it uses from Project 11.
+The project includes 2,509 original Project 11 modules. The three-term estimate uses 2,359 of them. The full set serves the separate Benelux build below.
 [The original release](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/original)
 and its [notice](vendor/project-11/NOTICE) credit Levent Alpöge, an anonymous collaborator and Claude.
 The [preparation script](prepare.py) checks the imported sources against their pinned digest,
@@ -256,6 +313,19 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks four statements, including the implication with the proposed prime bound as a hypothesis. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks eight statements, including the conditional reduction, the classification, the search inequalities and the initial range. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
+
+### Rebuild the large-height Benelux proof
+
+From `three/` with the Mathlib cache available, run
+
+~~~sh
+LEAN_NUM_THREADS=3 lake -f lakefile.benelux.toml build
+lake -f lakefile.benelux.toml env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-large
+~~~
+
+This [separate build](lakefile.benelux.toml) uses the unmodified Project 11 theorem [w439130.w319647](vendor/project-11/src/P/M51623.lean). It writes to `.lake/benelux-build`. The default build uses the specialized sources for the three-term estimate. Keep the two sets of compiled Project 11 modules separate.
+
+The verifier checks seven [independent statements](Benelux/Reference.lean), including the strict bound on the reduced gap, finiteness and the combined restrictions. The cutoff is written with a symbolic integer parameter $n\ge152$ to avoid evaluating the power tower. Taking $n=152$ gives the bound above.

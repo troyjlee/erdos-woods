@@ -5,7 +5,8 @@ From the source root run `lean -j2 -s65536 --run Three/MeanScale/Verify.lean`
 with Main and Reference built on LEAN_PATH.
 Use `certificate` to check the numerical lower limit separately.
 Use `catalogue` to check the least slope for the three multiplicities.
-Use `benelux` to check the conditional two-term reduction.
+Use `benelux` to check the two-term reduction, dependent pairs and finite search.
+Use `benelux-large` with the separate original Project 11 build.
 After compiling Interval.lean, `interval` checks the joint statements on top of
 the two imported bounds and `interval-full` replays everything from scratch.
 The two imports are separate. Neither environment is the kernel replay base.
@@ -66,9 +67,10 @@ private def combine (all : Std.HashMap Name ConstantInfo) : IO Kernel.Environmen
   IO.println s!"Replaying {fresh.size} declarations over the two imported bounds."
   base.toKernelEnv.replay fresh
 
-private def verify (proofModule ns : Name) (targets : List Name) (useBounds := false) : IO Unit := do
+private def verify (proofModule ns : Name) (targets : List Name) (useBounds := false)
+    (refModule := `Three.MeanScale.Reference) : IO Unit := do
   initSearchPath (← findSysroot)
-  let reference ← importModules #[{module := `Three.MeanScale.Reference}] {}
+  let reference ← importModules #[{module := refModule}] {}
   let proof ← importModules #[{module := proofModule}] {}
   let all ← closure proof reference ns targets
   for t in targets do
@@ -105,11 +107,16 @@ private def verify (proofModule ns : Name) (targets : List Name) (useBounds := f
 def main (args : List String) : IO Unit := do
   match args with
   | [] => verify `Three.MeanScale.Main `ErdosWoods.Three.MeanScale upperTargets
+  | ["benelux-large"] =>
+    verify `Benelux.Range `ErdosWoods.Three.Benelux
+      [`abc_bound_strong, `witness, `reduced_gap_lt, `exception_bound, `above_cutoff, `finite_exceptions, `remaining]
+      (refModule := `Benelux.Reference)
   | ["benelux"] =>
-    verify `Three.Benelux `ErdosWoods.Three.Benelux
-      [`gap_dvd, `determinant, `obstruction, `sufficient]
+    verify `Three.BeneluxInitial `ErdosWoods.Three.Benelux
+      [`gap_dvd, `determinant, `obstruction, `sufficient,
+       `dependent_iff, `dependent_bound, `search_bound, `initial_bound]
   | ["catalogue"] => verify `Three.Blocks.Catalogue `ErdosWoods.Three.Grouped.Catalogue [`optimal]
   | ["certificate"] => verify `Three.Decoupled.Certificate `ErdosWoods.Three.Decoupled [`certificate_floor]
   | ["interval"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff] true
   | ["interval-full"] => verify `Interval `ErdosWoods.Three [`ordered_interval, `ordered_interval_iff]
-  | _ => throw <| IO.userError "Expected no arguments, benelux, catalogue, certificate, interval or interval-full"
+  | _ => throw <| IO.userError "Expected no arguments, benelux-large, benelux, catalogue, certificate, interval or interval-full"

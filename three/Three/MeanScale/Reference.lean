@@ -94,4 +94,34 @@ def sufficient : Prop :=
       min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)) →
   ∀ x y : ℕ, (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) → x = y
 
+def dependent_iff : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    ((x.primeFactors = y.primeFactors ∧
+      (x+1).primeFactors = (y+1).primeFactors ∧
+      ∃ i m n : ℕ, i < 2 ∧ (m ≠ 0 ∨ n ≠ 0) ∧ (x+i)^m = (y+i)^n) ↔
+      (y+1 = (x+1)^2 ∧ ∃ k : ℕ, x+2 = 2^k))
+
+def dependent_bound : Prop :=
+  ∀ {x y i m n : ℕ}, 0 < x → x < y →
+    x.primeFactors = y.primeFactors → (x+1).primeFactors = (y+1).primeFactors →
+    i < 2 → (m ≠ 0 ∨ n ≠ 0) → (x+i)^m = (y+i)^n →
+    (∏ p ∈ (y-x).primeFactors.filter (fun p => ¬p ∣ y ∧ ¬p ∣ y+1), p) ≤
+      min (∏ p ∈ y.primeFactors.erase 2, p) (∏ p ∈ (y+1).primeFactors.erase 2, p)
+
+def search_bound : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p) <
+      (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) →
+    let r := min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
+    let q := max (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
+    2*r^3 < b ∧ 2*r*(r+2)*q ≤ b-a
+
+def initial_bound : Prop :=
+  ∀ {a b : ℕ}, 0 < a → a < b →
+    a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
+    b ≤ 1000000 →
+    (∏ p ∈ (b-a).primeFactors.filter (fun p => ¬p ∣ b ∧ ¬p ∣ b+1), p) ≤
+      min (∏ p ∈ b.primeFactors.erase 2, p) (∏ p ∈ (b+1).primeFactors.erase 2, p)
+
 end MeanScaleReference
