@@ -33,8 +33,8 @@ theorem density_range {N : ℕ} (a : Grouped.Data N) (hn : 2 ≤ N) :
   unfold density
   constructor
   · rw [le_div_iff₀ den]
-    have t : 177299 * log N ≤ 100000 * log a.U := a.lower
-    linarith only [t]
+    have t : 177333 * log N ≤ 100000 * log a.U := a.lower
+    linarith only [t,pos]
   rw [div_le_iff₀ den]
   linarith only [a.upper hn]
 

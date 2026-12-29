@@ -26,12 +26,12 @@ variable {N q : ℕ}
 
 def activeHeight (a : Data N) := 1000000/999994 * log a.U
 
-theorem floor_U (a : Data N) : 177299 * log N ≤ 100000 * log a.U := by
-  have low : ((177299:ℕ):ℝ) * log N ≤ 100000 * log a.U := a.lower
+theorem floor_U (a : Data N) : 177333 * log N ≤ 100000 * log a.U := by
+  have low : ((177333:ℕ):ℝ) * log N ≤ 100000 * log a.U := a.lower
   simpa only [Nat.cast_ofNat] using low
 
 theorem room (a : Data N) (hn : 2 ≤ N) :
-    1772990/999994 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
+    1773330/999994 * log N ≤ activeHeight a ∧ activeHeight a ≤ 7*log N := by
   have hp := log_nonneg (by exact_mod_cast (show 1 ≤ N by omega) : (1:ℝ) ≤ N)
   unfold activeHeight
   constructor <;> linarith only [floor_U a,a.upper hn,hp]
@@ -51,14 +51,14 @@ private theorem reserve (a : Data N) (hq : 1 < q) (hn : 2 ≤ N)
   omega
 
 private theorem mass_range (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) :
-    log a.U ≤ a.mass q * log q ∧ a.mass q * log q ≤ log a.U + 92 * log q := by
+    log a.U ≤ a.mass q * log q ∧ a.mass q * log q ≤ log a.U + 116 * log q := by
   have nz := Nat.pos_of_dvd_of_pos a.dvd (Blocks.cubic_pos hn)
   have z : 0 < (q:ℝ) := by exact_mod_cast (show 0 < q by omega)
   obtain ⟨h,k⟩ := a.repeated_bounds hq
   have low := log_le_log (by positivity : (0:ℝ) < a.U)
     (by exact_mod_cast h : (a.U:ℝ) ≤ (q:ℝ)^a.mass q)
   have high := log_le_log (by positivity : (0:ℝ) < (q:ℝ)^a.mass q)
-    (by exact_mod_cast k : (q:ℝ)^a.mass q ≤ a.U * (q:ℝ)^92)
+    (by exact_mod_cast k : (q:ℝ)^a.mass q ≤ a.U * (q:ℝ)^116)
   rw [log_pow] at low
   rw [log_pow, log_mul (by positivity) (by positivity), log_pow, Nat.cast_ofNat] at high
   exact ⟨low,high⟩

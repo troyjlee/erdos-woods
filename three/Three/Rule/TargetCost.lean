@@ -21,8 +21,8 @@ variable {H J : ℝ}
 open ErdosWoods.Three.Grouped (level)
 
 theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
-    ∃ n : ℕ, num a q i = n ∧ n ≤ q^(92 + den a q i) := by
-  have more (m : ℕ) : q^m ≤ q^(92+m) :=
+    ∃ n : ℕ, num a q i = n ∧ n ≤ q^(116 + den a q i) := by
+  have more (m : ℕ) : q^m ≤ q^(116+m) :=
     Nat.pow_le_pow_right (by omega) (by omega)
   cases i with
   | x i => exact ⟨_,rfl,(Grouped.raw_fits a hq (Grouped.face i)).trans (more _)⟩
@@ -36,10 +36,10 @@ theorem fits_num (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
   | W => exact ⟨_,rfl,(a.repeated_bounds hq).1.trans (more _)⟩
 
 theorem num_cost (a : Data N) (hn : 2 ≤ N) (hq : 1 < q) (i : Axis) :
-    v023688 (num a q i) - den a q i * log q ≤ 92*log q := by
+    v023688 (num a q i) - den a q i * log q ≤ 116*log q := by
   obtain ⟨n,h,hn⟩ := fits_num a hn hq i
   have hq' : (1:ℝ) < q := by exact_mod_cast hq
-  have le : (n:ℝ) ≤ (q:ℝ)^(92+den a q i) := by exact_mod_cast hn
+  have le : (n:ℝ) ≤ (q:ℝ)^(116+den a q i) := by exact_mod_cast hn
   have lg := log_le_log (by positivity) (max_le (one_le_pow₀ hq'.le) le)
   rw [log_pow] at lg
   rw [h,v023688,Int.cast_natCast,abs_of_nonneg (by positivity)]

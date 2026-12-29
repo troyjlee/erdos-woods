@@ -20,8 +20,8 @@ open Simultaneous Ambient Bridge
 open w357961.w560388.w846893
 
 def unit : Axis → ℕ
-  | .s => 394811
-  | .y => 43*394811
+  | .s => 394736
+  | .y => 43*394736
   | _ => 30100000
 
 def rowPrice (i : Axis) : ℝ := (unit i:ℝ) / 30100000
@@ -49,15 +49,15 @@ theorem standard_cost (p : ℕ) (K : Type) [Field K] :
     (show unit i.val.1 ≤ 30100000 by cases i.val.1 <;> simp [unit])
 
 private theorem le_unit (i : Axis) :
-    unit i*100001 ≤ scaled i*394811 := by
+    unit i*100001 ≤ scaled i*394736 := by
   cases i <;> simp only [unit,scaled] <;> norm_num
 
 theorem revalue {p : ℕ} {K : Type} [Field K] {P : RingAt K}
     (h : (cost K (tau p)).le (75339933*p*100001) P) :
-    (cost K (prices p)).le (75339933*p*394811) P := by
+    (cost K (prices p)).le (75339933*p*394736) P := by
   intro d hd
   apply Nat.le_of_mul_le_mul_right _ (by decide : 0 < 100001)
-  refine le_trans ?_ ((Nat.mul_le_mul_right 394811 (h d hd)).trans_eq (Nat.mul_right_comm _ _ _))
+  refine le_trans ?_ ((Nat.mul_le_mul_right 394736 (h d hd)).trans_eq (Nat.mul_right_comm _ _ _))
   rw [Finsupp.weight_apply,Finsupp.weight_apply,Finsupp.sum,Finsupp.sum,
     Finset.sum_mul,Finset.sum_mul]
   refine Finset.sum_le_sum fun i _ => ?_
