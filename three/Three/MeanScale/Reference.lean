@@ -55,7 +55,7 @@ def ordered_interval : Prop :=
 def dividing_interval : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     (∀ i < 3, x+i ∣ y+i) → 1 < x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
-    (∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+    (∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
       (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p
@@ -67,7 +67,7 @@ def filtered_score_interval : Prop :=
       let D := (b-a)/(a.gcd b * (a+1).gcd (b+1))
       let P := fun x y : ℕ =>
         let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
-        ∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+        ∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
           (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
             q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
           (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
@@ -1610,7 +1610,7 @@ def Shared.dividing_candidate : Prop :=
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
     let K := fun s N d : ℕ => Squarefree d ∧ d ∣ N ∧ ∃ z : ℕ, (2*d*z^2)%s = 2%s
-    ∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
+    ∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s ∧
       (∃ d z q : ℕ, 1 < d ∧ d < s+1 ∧ Squarefree d ∧ d ∣ s+1 ∧ d.Coprime (x+1) ∧
         q.Prime ∧ q ∣ s+1 ∧ ¬q ∣ x+1 ∧ ¬q ∣ d ∧ (2*d*z^2)%(s*(x+1)*q) = 2%(s*(x+1)*q)) ∧
       (∃ a b c : ℕ, K s (s+1) a ∧ K s (s-2) b ∧
@@ -1621,6 +1621,28 @@ def Shared.dividing_candidate : Prop :=
       (¬∃ u v : ℕ, y=x*u^2 ∧ y+2=(x+2)*v^2) ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
       ¬ y ∣ x^6 ∧ ¬ y+1 ∣ (x+1)^7 ∧ ¬ y+2 ∣ (x+2)^6
+
+def Shared.dividing_gap_1154 : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x) = x*(x+1)*(x+2)*s
+
+def Shared.cubic_gap : Prop :=
+  ∀ {x y : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    577*x*(x+1)*(x+2) ≤ y-x
+
+def Shared.even_orders : Prop :=
+  ∀ {x y s a b c : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → 2<s → s%2=1 → c.Prime →
+    (∀ p : ℕ, p.Prime → p ∣ s+1 → p=a ∨ p=b ∨ p=c) →
+    (∀ p : ℕ, p=a ∨ p=b ∨ p=c → ∀ k : ℕ, (p^k)%s = 1%s → 2 ∣ k) →
+    ∃ d z : ℕ, 1<d ∧ Squarefree d ∧ d ∣ s-2 ∧
+      (2*d*z^2)%c = 2%c ∧ (2*d*z^2)%8 = 2%8
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

@@ -186,7 +186,8 @@ def main (args : List String) : IO Unit := do
        `Dividing.endpoint_six, `Shared.quotient_four_independent, `Shared.centre_rigid,
        `Shared.centre_not_power, `Shared.dividing_gap_531,
        `Shared.even_dependence, `Shared.even_independent, `Shared.dividing_gap_1129,
-       `Shared.dividing_jumps, `Shared.dividing_candidate]
+       `Shared.dividing_jumps, `Shared.dividing_candidate,
+       `Shared.dividing_gap_1154, `Shared.cubic_gap, `Shared.even_orders]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

@@ -2,11 +2,11 @@ import Three.BeneluxQuotThree
 import Three.BeneluxRecipCentre
 
 /-!
-# Checking the multiplier up to 1128
+# Checking the multiplier up to 1153
 
 The center residue and prime count reduce the interval to a short list.
 A failed endpoint square test at a divisor of s·p·q suffices except
-for 398, 443, 531, 587, 803, 827, 849, 857, 911, 965 and 1019.
+for 398, 443, 531, 587, 803, 827, 849, 857, 911, 965, 1019 and 1129.
 -/
 
 set_option autoImplicit false
@@ -42,10 +42,10 @@ private def checkS (s : ℕ) : Bool :=
   [2,3,5,7,11,13,17,19,23,29,31].all fun p => (List.range 6).all (checkE s p)
 
 private def skipped (s : ℕ) : Prop :=
-  s=398 ∨ s=443 ∨ s=531 ∨ s=587 ∨ s=803 ∨ s=827 ∨ s=849 ∨ s=857 ∨ s=911 ∨ s=965 ∨ s=1019
+  s=398 ∨ s=443 ∨ s=531 ∨ s=587 ∨ s=803 ∨ s=827 ∨ s=849 ∨ s=857 ∨ s=911 ∨ s=965 ∨ s=1019 ∨ s=1129
 private instance (s : ℕ) : Decidable (skipped s) := by unfold skipped; infer_instance
 
-private theorem checked : (List.range 911).all
+private theorem checked : (List.range 936).all
     (fun i => if skipped (218+i) then true else checkS (218+i)) = true := by
   decide +kernel
 
@@ -84,7 +84,7 @@ private theorem use_endpoint {s X p : ℕ} (hp : p.Prime) (px : p ∣ X)
 private theorem use_centre {s p e T A : ℕ} (hp : p.Prime) (he : 0<e)
     (sa : s=2+p^(2*e)*A) (res : A ≡ 2*T^2 [MOD p^(2*e)])
     (odd : p ≠ 2 → ¬p ∣ A) (two : p=2 → 3 ≤ e ∧ A%16=2)
-    (lo : 218 ≤ s) (hi : s < 1129) (other : ¬skipped s)
+    (lo : 218 ≤ s) (hi : s < 1154) (other : ¬skipped s)
     (three : 3 ≤ (s+1).primeFactors.card) :
     (List.range (s+1)).all (checkD s p) = true := by
   have split : s-2=p^(2*e)*A := by omega
@@ -125,13 +125,13 @@ private theorem use_centre {s p e T A : ℕ} (hp : p.Prime) (he : 0<e)
   rw [checkE,ite_eq_left ⟨he,dv⟩,quotient,ite_eq_left ok,ite_eq_left three] at te
   exact te
 
-/-- The center cofactor, prime count and endpoint residue leave eleven
-possible multipliers below 1129. -/
-theorem dividing_gap_1129_cases {x y : ℕ} (hx : 1 < x) (lt : x < y)
+/-- The center cofactor, prime count and endpoint residue leave twelve
+possible multipliers below 1154. -/
+theorem dividing_gap_1154_cases {x y : ℕ} (hx : 1 < x) (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
     (l : x ∣ y) (m : x+1 ∣ y+1) (r : x+2 ∣ y+2) :
     ∃ s : ℕ, (s=398 ∨ s=443 ∨ s=531 ∨ s=587 ∨ s=803 ∨ s=827 ∨
-      s=849 ∨ s=857 ∨ s=911 ∨ s=965 ∨ s=1019 ∨ 1129 ≤ s) ∧
+      s=849 ∨ s=857 ∨ s=911 ∨ s=965 ∨ s=1019 ∨ s=1129 ∨ 1154 ≤ s) ∧
       2*(y-x) = x*(x+1)*(x+2)*s := by
   obtain ⟨s,low,eq⟩ := dividing_gap hx lt same l m r
   refine ⟨s,?_,eq⟩
@@ -140,6 +140,17 @@ theorem dividing_gap_1129_cases {x y : ℕ} (hx : 1 < x) (lt : x < y)
   have px : p ∣ x+1 := by rw [hx']; exact dvd_mul_of_dvd_left (dvd_pow_self p he.ne') _
   exact use_endpoint hp px (endpoint_residue_prime hx lt same l r eq)
     (use_centre hp he sa res odd two low (by omega) (by unfold skipped;omega) (multiplier_three hx lt same l r eq))
+
+/-- The center cofactor, prime count and endpoint residue leave eleven
+possible multipliers below 1129. -/
+theorem dividing_gap_1129_cases {x y : ℕ} (hx : 1 < x) (lt : x < y)
+    (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
+    (l : x ∣ y) (m : x+1 ∣ y+1) (r : x+2 ∣ y+2) :
+    ∃ s : ℕ, (s=398 ∨ s=443 ∨ s=531 ∨ s=587 ∨ s=803 ∨ s=827 ∨
+      s=849 ∨ s=857 ∨ s=911 ∨ s=965 ∨ s=1019 ∨ 1129 ≤ s) ∧
+      2*(y-x) = x*(x+1)*(x+2)*s := by
+  obtain ⟨s,low,eq⟩ := dividing_gap_1154_cases hx lt same l m r
+  exact ⟨s,by omega,eq⟩
 
 /-- The six initial exceptions lie below 849. -/
 theorem dividing_gap_849_cases {x y : ℕ} (hx : 1 < x) (lt : x < y)

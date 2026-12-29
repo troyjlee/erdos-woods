@@ -121,7 +121,7 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
     (div : ∀ i < 3, x+i ∣ y+i) :
     1 < x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
-    (∃ s : ℕ, 1129 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+    (∃ s : ℕ, 1154 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
       (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p := by
@@ -133,7 +133,7 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   have l : x ∣ y := div 0 (by decide)
   have m := div 1 (by decide)
   have r := div 2 (by decide)
-  obtain ⟨s,bound,eq⟩ := dividing_gap_1129 hx lt same l m r
+  obtain ⟨s,bound,eq⟩ := dividing_gap_1154 hx lt same l m r
   exact ⟨hx,lo,hi,⟨s,bound,eq,multiplier_three hx lt same l r eq,
     fun _ => centre_not_power hx lt same l m r eq⟩,dividing_jumps hx lt same l m r⟩
 
