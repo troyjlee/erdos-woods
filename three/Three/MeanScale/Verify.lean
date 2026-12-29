@@ -22,7 +22,7 @@ private def upperTargets : List Name :=
 
 private def intervalTargets : List Name :=
   [`ordered_interval, `ordered_interval_iff, `fourth_reverse, `no_fourth_cube,
-   `no_reverse_ten, `no_outer_fourths, `size_interval]
+   `no_reverse_ten, `no_outer_fourths, `size_interval, `refined_size_interval]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
@@ -165,7 +165,9 @@ def main (args : List String) : IO Unit := do
        `Reduced.Orders.upper_exception, `Reduced.Orders.lower_size_iff,
        `Shared.allowance_bound, `Shared.allowance_obstruction, `Shared.allowance_sufficient,
        `Shared.first_implies_allowance,
-       `Shared.allowance_failure]
+       `Shared.allowance_failure,
+       `Shared.residual_dvd, `Shared.residual_cases, `Shared.refined_bound,
+       `Shared.refined_obstruction, `Shared.refine_test]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

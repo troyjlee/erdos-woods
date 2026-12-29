@@ -1,4 +1,3 @@
-import Three.BeneluxAllowanceCases
 import Three.BeneluxBalance
 import Three.BeneluxDescentLattice
 import Three.BeneluxDescentParity
@@ -11,5 +10,6 @@ import Three.BeneluxOrdersLower
 import Three.BeneluxOrdersSpacing
 import Three.BeneluxOverlapCommon
 import Three.BeneluxOverlapFive
+import Three.BeneluxResidual
 
 /-! # Restrictions using both orientations of a matching triple -/

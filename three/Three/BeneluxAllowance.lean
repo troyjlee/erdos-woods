@@ -66,16 +66,16 @@ private theorem transfer {U V C D H A B : ℕ}
       Nat.mul_le_mul_right _ (test.trans (Nat.mul_le_mul_left _ allow))
     _ = _ := by ring
 
-theorem allowance_obstruction {x y : ℕ} (hx : 1 < x) (lt : x < y)
-    (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) :
-    coefficient y * (x.gcd y)^2 * allowance (x+1) (y+1) < 17 * gap x y ^ 2 ∨
-    coefficient (y+2) * ((x+2).gcd (y+2))^2 * allowance (x+1) (y+1) <
+theorem size_obstruction {x y A : ℕ} (hx : 1 < x) (lt : x < y)
+    (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
+    (allow : A ≤ commonGap x y ^ 2) :
+    coefficient y * (x.gcd y)^2 * A < 17 * gap x y ^ 2 ∨
+    coefficient (y+2) * ((x+2).gcd (y+2))^2 * A <
       17 * gap (x+1) (y+1) ^ 2 := by
   by_contra! ok
   have xp : 0 < x := by omega
   have cp : 0 < commonGap x y := Nat.gcd_pos_of_pos_left _ (gap_pos lt)
   obtain ⟨p,q⟩ := overlaps (y:=y) xp
-  have allow := allowance_bound xp lt same
   have l := transfer cp p allow ok.1
   have r := transfer cp q allow ok.2
   have u := Nat.gcd_pos_of_pos_left y xp
@@ -93,6 +93,13 @@ theorem allowance_obstruction {x y : ℕ} (hx : 1 < x) (lt : x < y)
   apply oddGcd_ne xp (by omega : 2 < y) (same 0 (by decide)) (same 2 (by decide))
   unfold oddGcd
   rw [g]
+
+theorem allowance_obstruction {x y : ℕ} (hx : 1 < x) (lt : x < y)
+    (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) :
+    coefficient y * (x.gcd y)^2 * allowance (x+1) (y+1) < 17 * gap x y ^ 2 ∨
+    coefficient (y+2) * ((x+2).gcd (y+2))^2 * allowance (x+1) (y+1) <
+      17 * gap (x+1) (y+1) ^ 2 := by
+  exact size_obstruction hx lt same (allowance_bound (by omega) lt same)
 
 /-- One inequality per pair, with no search over auxiliary powers. -/
 theorem allowance_sufficient

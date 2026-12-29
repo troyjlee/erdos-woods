@@ -418,3 +418,13 @@ example : MeanScaleReference.Shared.allowance_sufficient := ErdosWoods.Three.Ben
 example : MeanScaleReference.Shared.first_implies_allowance := ErdosWoods.Three.Benelux.Shared.first_implies_allowance
 
 example : MeanScaleReference.Shared.allowance_failure := ErdosWoods.Three.Benelux.Shared.allowance_failure
+
+example : MeanScaleReference.Shared.residual_dvd := ErdosWoods.Three.Benelux.Shared.residual_dvd
+
+example : MeanScaleReference.Shared.residual_cases := ErdosWoods.Three.Benelux.Shared.residual_cases
+
+example : MeanScaleReference.Shared.refined_bound := ErdosWoods.Three.Benelux.Shared.refined_bound
+
+example : MeanScaleReference.Shared.refined_obstruction := ErdosWoods.Three.Benelux.Shared.refined_obstruction
+
+example : MeanScaleReference.Shared.refine_test := ErdosWoods.Three.Benelux.Shared.refine_test

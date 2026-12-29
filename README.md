@@ -185,6 +185,9 @@ The [combined theorem](Interval.lean) reduces the three-term problem to
 one inequality on two-term matches with
 $2^{56}<b<2^{2^{214723}}$, $6\mid b-a$ and $\min(g,h)<3(b-a)/(gh)$,
 with further exclusions for squares, cubes and fourth powers.
+The [sharper version](three/README.md#sharpening-the-test-with-a-cubic-gcd)
+uses $\gcd(Y-X,X^3-X)$ in each column $X,Y$. This determines the
+common gap of the two overlaps up to a factor of two.
 The general case in this range remains open.
 
 The three-term proofs build separately from the four-term proof.
@@ -201,10 +204,11 @@ lake env sh -ec '
 '
 ~~~
 
-The first Lean command checks the seven theorems and prints their axioms.
+The first Lean command checks the eight theorems and prints their axioms.
 The second replays the new declarations over the two imported bounds
 and checks `ordered_interval`, `ordered_interval_iff`, `fourth_reverse`,
-`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths` and `size_interval` against their
+`no_fourth_cube`, `no_reverse_ten`, `no_outer_fourths`, `size_interval` and
+`refined_size_interval` against their
 [independent statements](three/Three/MeanScale/Reference.lean). This
 assumes the lower and upper bounds have already been verified separately.
 To replay all dependencies from an empty kernel in one run, replace

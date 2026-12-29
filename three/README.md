@@ -672,6 +672,37 @@ $$
 
 These radicals include $2$. Taking $K=3$ proves the relaxed inequality for every Benelux pair with $(3T)^{37}\le b^{31}$. Indeed each radical divides its column gcd, each coefficient is at least $3$ and $3\cdot3^2>17$. This uses the original Project 11 estimate. The combined theorem above uses the much smaller upper bound for triples and the separate lower-bound proof.
 
+### Sharpening the test with a cubic gcd
+
+The [sharper interval theorem](../Interval.lean) is `refined_size_interval`. It has exactly the same filters and allows a larger right-hand side. Compute
+
+$$
+B(X,Y)=\frac{Y-X}{\gcd(Y-X,X^3-X)},\qquad
+A_*(X,Y)=
+\begin{cases}
+B^2 & A\le B^2,\\
+\max(A,4B^2) & A>B^2.
+\end{cases}
+$$
+
+Here $A$ and $B$ are evaluated at the same column. The **open test** becomes
+
+$$
+17D^2\le\min\bigl(c(b)g^2 A_*(a+1,b+1),\ c(b+1)h^2 A_*(a,b)\bigr).
+$$
+
+For example, take the single column $X=6$, $Y=96$. Here $M=3$ and $A=1$. But $\gcd(90,210)=30$ gives $B=3$ and $A_*=9$. The example illustrates the change to the multiplier. The neighboring entries do not form a matching triple.
+
+**Why the cubic gcd works.** With $X=x+1$, $Y=y+1$ the identity $X^3-X=x(x+1)(x+2)$ captures all three entries. Even without matching prime supports, [Lean proves](Three/BeneluxResidual.lean) that $B\mid C$ and $C\mid HB$ whenever $x<y$. Indeed, the gcd in the denominator is divisible by each of $g_0g_1$ and $g_1g_2$, and itself divides $g_0g_1g_2$. Since $H\mid2$, the only possibilities are $C=B$ and $C=2B$.
+
+In a matching triple $A\le C^2$, so $A>B^2$ forces $C=2B$. In all cases
+
+$$
+A\le A_*\le C^2\le4A_*.
+$$
+
+The argument with the two overlapping pairs therefore still applies. The new test keeps every pair that passed the earlier one.
+
 ### Cases and searches for the size tests
 
 * [Equal powers](Three/BeneluxSizeWitness.lean). If either column has equal positive powers, both original tests pass at $(1,0)$. In the classical family $a+2=2^t$, $b+1=(a+1)^2$ one has $S=a/2$, $G(a,b)=a/2$ and $G(a+1,b+1)=a+1$.
@@ -1078,7 +1109,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 90 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
+| `benelux-pairs` | 95 | Overlapping pairs, Pell equations, prime parity and the reduced gaps |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1109,9 +1140,9 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 90 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 95 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
-After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks seven statements, including the finite reduction for the relaxed size test.
+After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eight statements, including both finite reductions for the size test.
 
 ### Rebuild the large-height Benelux proof
 
