@@ -124,7 +124,8 @@ def main (args : List String) : IO Unit := do
   | ["benelux-44"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`Aligned.endpoint, `Aligned.ceiling_44, `Aligned.neutral_bound,
-       `Aligned.odd_change, `Cross.odd_parts, `Cross.cube_row,
+       `Aligned.odd_change, `Aligned.neutral_three, `Aligned.neutral_location,
+       `Cross.odd_parts, `Cross.cube_row,
        `Cross.cube_quotient, `Cross.middle_row_512, `Cross.middle_row]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux

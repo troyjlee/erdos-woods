@@ -784,6 +784,30 @@ def Aligned.odd_change : Prop :=
     x%8 = y%8 → ∀ s < 3, ∀ p ∈ (x+s).primeFactors, p ≠ 2 →
       (x+s).factorization p ≠ (y+s).factorization p
 
+def Aligned.neutral_three : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    (∏ p ∈ (x+i).primeFactors.filter (fun p => (x+i).factorization p = (y+i).factorization p),
+      p^((x+i).factorization p)) *
+    (∏ p ∈ (x+j).primeFactors.filter (fun p => (x+j).factorization p = (y+j).factorization p),
+      p^((x+j).factorization p)) *
+    (∏ p ∈ (x+k).primeFactors.filter (fun p => (x+k).factorization p = (y+k).factorization p),
+      p^((x+k).factorization p)) ≤ 3
+
+def Aligned.neutral_location : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    ∀ s < 3, ∀ p ∈ (x+s).primeFactors,
+      (x+s).factorization p = (y+s).factorization p →
+      (x+s).factorization p = 1 ∧
+      ((p=2 ∧ x%8 = y%8) ∨ (p=3 ∧ x%8 ≠ y%8 ∧ s ≠ k))
+
 def Cross.odd_parts : Prop :=
   ∀ {x y r s u v : ℕ}, 0 < x → 0 < y →
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →

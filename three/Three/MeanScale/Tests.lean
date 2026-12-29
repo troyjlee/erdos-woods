@@ -224,6 +224,10 @@ example : MeanScaleReference.Aligned.neutral_bound := ErdosWoods.Three.Benelux.A
 
 example : MeanScaleReference.Aligned.odd_change := ErdosWoods.Three.Benelux.Aligned.odd_change
 
+example : MeanScaleReference.Aligned.neutral_three := ErdosWoods.Three.Benelux.Aligned.neutral_three
+
+example : MeanScaleReference.Aligned.neutral_location := ErdosWoods.Three.Benelux.Aligned.neutral_location
+
 example : MeanScaleReference.Cross.odd_parts := ErdosWoods.Three.Benelux.Cross.odd_parts
 
 example : MeanScaleReference.Cross.cube_row := ErdosWoods.Three.Benelux.Cross.cube_row

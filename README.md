@@ -104,11 +104,14 @@ $\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. If the maximum is 44, then
 $y<2^{2324}$ and [both starts](three/README.md#when-a-reverse-exponent-must-reach-45)
 must be $0$ or $6$ modulo 8.
 
-[Lean also bounds](three/README.md#restrictions-at-reverse-exponent-44)
-the product of the prime powers whose multiplicities agree across
-corresponding entries. If the maximum is 44, this product is at most **5**.
-If the starts agree modulo 8, one endpoint already contributes a factor
-of 2. In that case every odd prime changes multiplicity and $y<2^{1222}$.
+If the maximum is 44, [Lean proves](three/README.md#restrictions-at-reverse-exponent-44)
+that at most one prime at one position can keep the same positive
+multiplicity. It must occur just once on each side.
+
+* If $x\equiv y\pmod8$, the unchanged prime is 2 at one endpoint
+  and $y<2^{1222}$.
+* If $x\not\equiv y\pmod8$, the only possible unchanged prime is 3
+  at the square or cube position.
 
 For forward $(2,4,5)$ the individual bounds are $(3,7,8)$ and the maximum
 is at least 11, rising to 14 for odd $y$.

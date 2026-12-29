@@ -297,11 +297,11 @@ Lean proves that the [row generator](Three/BeneluxScanRows.lean) covers all poss
 
 Keep the forward powers $(2,3,7)$ in any order and suppose $X_s\mid Y_s^{44}$ at every position. The maximum of the least reverse exponents is then exactly 44. This case remains open. We know $y<2^{2324}$ and the [exact even gap condition](#when-a-reverse-exponent-must-reach-45) holds.
 
-At each position take the product of all prime powers whose positive multiplicity is unchanged. [Lean proves](Three/BeneluxNeutral44.lean) the joint bound
+At each position take the product of all prime powers whose positive multiplicity is unchanged. [Lean proves](Three/BeneluxNeutralFive.lean) the joint bound
 
 $$
 N_s=\prod_{\substack{p\mid X_s\\v_p(X_s)=v_p(Y_s)}} p^{v_p(X_s)},\qquad
-N_i N_j N_k\le5.
+N_i N_j N_k\le3.
 $$
 
 For a forward power $e$ the gcd identity gives the integer residual
@@ -312,7 +312,17 @@ x^{162017} N_i^{1729331} N_j^{2296974} N_k^{2940426}
 <2^{3498879} y^{130990}.
 $$
 
-A product of at least 6 would contribute at least $2^{4100000}$ since $6^2\ge2^5$. This contradicts $y^9\le2^{10}x^{11}$ in the large range. Below $2^{250}$, the estimate $y^4\le2^7x^5$ suffices.
+The [first bound](Three/BeneluxNeutral44.lean) rules out a product of at least 6. It would contribute at least $2^{4100000}$ since $6^2\ge2^5$. This contradicts $y^9\le2^{10}x^{11}$ in the large range. Below $2^{250}$, the estimate $y^4\le2^7x^5$ suffices.
+
+[To exclude 5](Three/BeneluxNeutralFive.lean), the same comparison first rules it out at the cube and seventh power. At the square, write $X=X_i$, $Y=Y_i$, $g=\gcd(X,Y)$ and
+
+$$
+R=\frac{g^{87}}{XY^{43}},\qquad B=\frac{g^2}{Y},\qquad K=\frac{X^2}{Y}.
+$$
+
+If 5 had unchanged multiplicity, we would have $2^{99}\le5^{43}\le R<2^{102}$. The comparison gives $2^{180}\le y<2^{250}$ and $2^{100}\le K<2^{160}$. The ninth-power estimate would give a contradiction, so the square and cube must be at opposite endpoints. The starts must differ modulo 8, since otherwise the factor of 2 from one endpoint would already make the product at least 10. But $B^{87}=KR^2$ gives $10<B<22$, incompatible with [the required residues](Three/BeneluxTripleSixteen.lean) $B\equiv6$ or $10\pmod{16}$.
+
+A product of 4 would require either an unchanged power $2^2$ or two positions at which the multiplicity of 2 stays equal to one. Neither is possible for starts that are $0$ or $6$ modulo 8. Thus across all three positions at most one prime can keep its positive multiplicity, which must be one. In the case $x\not\equiv y\pmod8$ only 3 can do so, and its exponent in the comparison rules out the seventh-power position.
 
 When $x\equiv y\pmod8$, one endpoint has $v_2(X_s)=v_2(Y_s)=1$. Its factor of 2 leaves no room for an unchanged odd prime anywhere. Keeping its exact exponent in the comparison gives three [height bounds](Three/BeneluxAligned.lean).
 
@@ -758,7 +768,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
-| `benelux-44` | 9 | Height, prime multiplicity and reciprocity restrictions |
+| `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
 ### Rebuild the three-term upper bound
 
@@ -786,7 +796,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-43` and `benelux-44` commands check two and nine further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.
 

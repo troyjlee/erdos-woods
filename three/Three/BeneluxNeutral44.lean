@@ -17,7 +17,7 @@ def equalPart (X Y : ℕ) :=
   ∏ p ∈ X.primeFactors.filter (fun p => X.factorization p = Y.factorization p),
     p^(X.factorization p)
 
-private theorem part {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y)
+theorem part {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y)
     (he : e=2 ∨ e=3 ∨ e=7) (f : Y ∣ X^e) (b : X ∣ Y^44) :
     (equalPart X Y)^((e-1)*43) * X^(e-1) * Y^43 ≤ (X.gcd Y)^(e*44-1) := by
   obtain ⟨R,eq⟩ := joint_power (show 0 < e by omega) (by decide) f b
@@ -50,31 +50,32 @@ private theorem part {X Y e : ℕ} (hx : 0 < X) (hy : 0 < Y)
   rw [eq, mul_assoc, mul_comm ((equalPart X Y)^_)]
   exact Nat.mul_le_mul_left _ (Nat.le_of_dvd pos paid)
 
-private theorem part_pos {X Y : ℕ} : 0 < equalPart X Y := by
+theorem part_pos {X Y : ℕ} : 0 < equalPart X Y := by
   unfold equalPart
   refine Finset.prod_pos fun p hp => Nat.pow_pos ?_
   exact (Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1).pos
 
-private theorem short {x y B : ℕ} (pos : 0 < B)
-    (trade : x^162017*B^4100000 < B^3498879*y^130990)
-    (slope : y^4 ≤ B^7*x^5) (top : y < B^250) : False := by
+theorem short {x y B d h : ℕ} (pos : 0 < B)
+    (trade : x^162017*B^d < B^3498879*y^130990)
+    (slope : y^4 ≤ B^7*x^5) (top : y < B^h)
+    (budget : 7*162017+3498879*5+h*6882 ≤ d*5) : False := by
   have b := Nat.pow_le_pow_left slope 162017
   have t := Nat.pow_lt_pow_left trade (by decide : 5 ≠ 0)
-  have h : (y^4)^162017*(B^4100000)^5 < (y^4)^162017*(B^4100000)^5 := by
+  have h : (y^4)^162017*(B^d)^5 < (y^4)^162017*(B^d)^5 := by
     calc
-      _ ≤ (B^7*x^5)^162017*(B^4100000)^5 := Nat.mul_le_mul_right _ b
-      _ = B^(7*162017)*(x^162017*B^4100000)^5 := by
+      _ ≤ (B^7*x^5)^162017*(B^d)^5 := Nat.mul_le_mul_right _ b
+      _ = B^(7*162017)*(x^162017*B^d)^5 := by
         rw [mul_pow,mul_pow (x^162017),←pow_mul,Nat.pow_right_comm x,mul_assoc]
       _ < B^(7*162017)*(B^3498879*y^130990)^5 := Nat.mul_lt_mul_of_pos_left t (by positivity)
       _ = B^(7*162017+3498879*5)*(y^648068*y^6882) := by
         rw [mul_pow,←pow_mul,←pow_mul,←mul_assoc,←pow_add,←pow_add]
-      _ ≤ B^(7*162017+3498879*5)*(y^648068*(B^250)^6882) :=
+      _ ≤ B^(7*162017+3498879*5)*(y^648068*(B^h)^6882) :=
         Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left top.le _))
-      _ = (y^4)^162017*B^(7*162017+3498879*5+250*6882) := by
+      _ = (y^4)^162017*B^(7*162017+3498879*5+h*6882) := by
         rw [←pow_mul,←pow_mul,pow_add _ (7*162017+3498879*5),mul_left_comm]
       _ ≤ _ := by
         rw [←pow_mul B]
-        exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right pos (by decide))
+        exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right pos budget)
   exact lt_irrefl _ h
 
 private theorem power_cost {B a b c : ℕ} (pa : 0 < a) (pb : 0 < b) (pc : 0 < c)
@@ -103,13 +104,13 @@ theorem neutral_bound {x y i j k : ℕ} (hx : 0 < x) (lt : x < y)
   have trade := lt_of_le_of_lt (Nat.mul_le_mul_left _ loss) total
   rcases Tight.uniform_height hx lt hi hj ij sq cube with small|slope
   · have tall := (Tight.height hx lt same hi hj hk ij jk ik sq cube seven).1
-    exact short (by decide) trade (Tight.square_cube_sharp hx lt tall.le hi hj ij sq cube) small
+    exact short (by decide) trade (Tight.square_cube_sharp hx lt tall.le hi hj ij sq cube) small (by decide)
   have bad := cutoff (h:=0) (hx.trans lt) (by decide) trade slope (by decide)
   omega
 
 #print axioms neutral_bound
 
-private theorem hit_part {X Y p : ℕ} (hp : p ∈ X.primeFactors)
+theorem hit_part {X Y p : ℕ} (hp : p ∈ X.primeFactors)
     (h : X.factorization p = Y.factorization p) : p ∣ equalPart X Y := by
   have ne : X.factorization p ≠ 0 := by
     rwa [← Finsupp.mem_support_iff,Nat.support_factorization]
