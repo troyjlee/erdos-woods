@@ -62,6 +62,20 @@ The earlier proofs use $\ln N<(9/16)\,2^E$ for the larger middle term $N=y+1$. T
 
 The [eight rows](Three/Blocks/BinaryParts.lean) use the seven nonempty subset sums of $(1,a,b)$ to write each prime exponent $e$. For $e\ge 1$, the weighted mean number of summands is at most $1+(113106/10^6)(e-1)$. For a row of period $m$, the [table](Three/Blocks/BinaryParts.lean) covers the first $5m$ exponents. Once $e\ge4m$, it reduces $e$ to $4m+(e\bmod m)$ and uses copies of the largest denomination for the difference. Keeping four full periods improves the count for large denominations. Lean checks the weighted sum directly below $2500$ and applies a linear bound from that point on. The two new rows $(1,4,22)$ and $(1,4,24)$ increase the third grid degree from $37$ to $49$. The extra repeated factors pay for this increase and improve the final bound.
 
+**How far can reweighting go?** The [catalogue theorem](Three/Blocks/Catalogue.lean) proves that $113106$ is the least whole number of parts per million for this bound. It allows any finite set of rows $(1,a,b)$ with $1\le a<b\le24$, arbitrary nonnegative real weights summing to one, and a fresh decomposition for each exponent. In particular adding rows in this range cannot get the slope down to $113105/10^6$.
+
+If a row uses $n(e)$ subset sums, the multiplicities satisfy $e=x+ay+bz$ with $x,y,z\le n(e)$. At each of the first seven exponents below, Lean tries all $z\le e/b$. For $r=e-bz$, it bounds $n(e)$ below by the maximum of $z$, $\lceil r/(a+1)\rceil$ and $r\bmod a$. At the last exponent it uses $e\le(1+a+b)n(e)$.
+
+| $e$ | 2 | 4 | 7 | 8 | 15 | 22 | 29 | 81995761 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $c_e$ | 8932538 | 6358302 | 106981 | 1940064 | 628474 | 97020 | 89320 | 1 |
+
+For every row, $\sum_e c_e n(e)\ge33711731$. Averaging preserves this inequality. Since $\sum_e c_e=18152700$ and $\sum_e c_e(e-1)=137562554$, a mean bounded by $1+p(e-1)/10^6$ forces
+
+$$p\ge\frac{15559031\cdot10^6}{137562554}>113105.$$
+
+The eight rows attain $p=113106$. This proves optimality at the chosen precision for the multiplicity estimate. It leaves open improvements to the exponent from other steps.
+
 The [height budget](Three/Window/Budget.lean) uses $J=(1000000/999994)\ln U$, where $U$ is the repeated divisor from the chosen row. In particular $J\ge(1773420/999994)\ln N$.
 
 [Orthogonality](Three/Residue/NormalShift.lean) and the [projection formula](Three/Residue/FlatProject.lean) allow independent thinning of the summands. The [moment recurrence](Three/Residue/Moments.lean) and the [192nd moment estimate](Three/Residue/Accuracy.lean) let both projections use [the same number of samples](Three/Residue/Sampling.lean), $\lceil\lambda^3/t^4\rceil$. The [residue construction](Three/Residue/MaxLog.lean) needs one angular label.
@@ -214,8 +228,9 @@ LEAN_NUM_THREADS=3 lake build
 lake env lean -j2 -s65536 --run Three/Cutoff/Verify.lean
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean certificate
+lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean catalogue
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The final command checks the separate numerical lower bound with the exact rational tolerance written out in [Reference](Three/MeanScale/Reference.lean). Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks the two interval theorems with the same verifier.

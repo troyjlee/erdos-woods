@@ -1,3 +1,4 @@
+import Three.Blocks.Catalogue
 import Three.MeanScale.Reference
 import Three.MeanScale.Main
 
@@ -16,3 +17,5 @@ example : MeanScaleReference.natural := ErdosWoods.Three.MeanScale.natural
 example : MeanScaleReference.finite := ErdosWoods.Three.MeanScale.finite
 
 example : MeanScaleReference.certificate_floor := ErdosWoods.Three.Decoupled.certificate_floor
+
+example : MeanScaleReference.optimal := ErdosWoods.Three.Grouped.Catalogue.optimal

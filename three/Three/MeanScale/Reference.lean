@@ -56,4 +56,15 @@ def ordered_interval_iff : Prop :=
     ∀ x y : ℕ, 0 < x → x < y → 2^56 < y → y+1 < 2^(2^214723) →
       ¬ (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
 
+/-- Independent optimum for the three multiplicities, with an
+integer slope in millionths and real mixture weights. -/
+def optimal : Prop :=
+  IsLeast {p : ℕ | ∃ (m : ℕ) (a b : Fin m → ℕ) (w : Fin m → ℝ) (n : Fin m → ℕ → ℕ),
+    (∀ i, 0 < a i ∧ a i < b i ∧ b i ≤ 24) ∧
+    (∀ i, 0 ≤ w i) ∧ (∑ i, w i = 1) ∧
+    (∀ i e, 0 < e → ∃ x y z : ℕ, x ≤ n i e ∧ y ≤ n i e ∧ z ≤ n i e ∧
+      e = x + a i * y + b i * z) ∧
+    (∀ e : ℕ, 0 < e →
+      ((1000000 : ℕ) : ℝ) * (∑ i, w i * n i e) ≤ ((1000000 : ℕ) : ℝ) + (p : ℝ) * ((e : ℝ) - 1))} 113106
+
 end MeanScaleReference
