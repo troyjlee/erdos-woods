@@ -69,6 +69,9 @@ In particular, if $y+s\mid(x+s)^{e_s}$ at all three positions, then
 $\sum_s 1/e_s<1$. This rules out all permutations of $(2,3,6)$,
 $(2,4,4)$ and $(3,3,3)$. The full three-term problem remains open.
 
+For every matching pair of positive triples, [quadratic reciprocity](three/README.md#residues-of-matching-triples)
+forces the starts to agree modulo 8 or to have residues 0 and 6 in some order.
+
 The [reverse divisibilities](three/README.md#divisibility-in-the-reverse-direction)
 also give an obstruction. Suppose $y+s\mid(x+s)^4$ at all three positions.
 If $x+s\mid(y+s)^{f_s}$ with $f_s>0$, then
@@ -93,10 +96,11 @@ $$
 
 The [finite proof](three/README.md#a-finite-test-for-reverse-exponent-41)
 uses a kernel check of pairs of possible square and cube quotients.
-If $y$ is odd the maximum is at least 43, or 45 when the square and
-cube are adjacent. For forward $(2,4,5)$ the
-individual bounds are $(3,7,8)$ and the maximum is at least 11,
-rising to 14 for odd $y$.
+The maximum reverse exponent must reach **45** unless $y$ is even and
+$\prod_{s=0}^2\gcd(x+s,y+s)=2(y-x)$. In this [exceptional case](three/README.md#when-a-reverse-exponent-must-reach-45)
+both starts must be $0$ or $6$ modulo 8 if the maximum is below 45.
+For forward $(2,4,5)$ the individual bounds are $(3,7,8)$ and the maximum
+is at least 11, rising to 14 for odd $y$.
 
 For a matching triple in which each smaller entry divides the square of
 its partner, [no forward cube can hold](three/README.md#three-reverse-squares).

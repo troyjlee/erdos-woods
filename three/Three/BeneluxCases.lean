@@ -1,4 +1,6 @@
 import Three.BeneluxInitial
+import Three.BeneluxTightDyadic
+import Three.BeneluxTripleSixteen
 import Three.BeneluxTightExclusion
 import Three.BeneluxReverseOuter
 import Three.BeneluxTightFinite

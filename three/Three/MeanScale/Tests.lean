@@ -182,3 +182,19 @@ example : MeanScaleReference.Tight.boxes := ErdosWoods.Three.Benelux.Tight.boxes
 example : MeanScaleReference.Tight.reverse_41 := ErdosWoods.Three.Benelux.Tight.reverse_41
 
 example : MeanScaleReference.Tight.large_drop := ErdosWoods.Three.Benelux.Tight.large_drop
+
+example : MeanScaleReference.triple_mod_eight := ErdosWoods.Three.Benelux.triple_mod_eight
+
+example : MeanScaleReference.crossed_square_cube := ErdosWoods.Three.Benelux.crossed_square_cube
+
+example : MeanScaleReference.crossed_multiplier := ErdosWoods.Three.Benelux.crossed_multiplier
+
+example : MeanScaleReference.Tight.far_odd := ErdosWoods.Three.Benelux.Tight.far_odd
+
+example : MeanScaleReference.Tight.gap_44 := ErdosWoods.Three.Benelux.Tight.gap_44
+
+example : MeanScaleReference.Tight.dyadic := ErdosWoods.Three.Benelux.Tight.dyadic
+
+example : MeanScaleReference.Tight.residues_44 := ErdosWoods.Three.Benelux.Tight.residues_44
+
+example : MeanScaleReference.Tight.ordinary_drop := ErdosWoods.Three.Benelux.Tight.ordinary_drop

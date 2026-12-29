@@ -128,4 +128,76 @@ theorem forced {k M Z E : ℤ} {z s : ℚ} (hz : 0 < z) (tiny : z ≤ 1/1000000)
   nlinarith only [trail,mul_le_mul qf f (by norm_num) (abs_nonneg _)]
 
 #print axioms forced
+private theorem odd_price {z s u : ℚ} (hz : 0 < z) (tiny : z ≤ 1/2^24)
+    (hs : |s| ≤ 1) (hu : z*u^2 ≤ 1/16384) : |z*leading z s u| ≤ 1/5 := by
+  have az : |z| ≤ 1/2^24 := (abs_of_pos hz).trans_le tiny
+  have small := az.trans (show (1:ℚ)/2^24 ≤ 1 by norm_num)
+  have micro := az.trans (show (1:ℚ)/2^24 ≤ 1/1000000 by norm_num)
+  obtain ⟨a,_,_⟩ := coefficients small hs
+  have au : |z*u| ≤ 1/2^19 := by
+    have e := mul_le_mul tiny hu (mul_nonneg hz.le (sq_nonneg u)) (by norm_num)
+    nlinarith only [e, sq_abs (z*u)]
+  have au2 : |z*u^2| ≤ 1/16384 := by rwa [abs_of_nonneg (mul_nonneg hz.le (sq_nonneg u))]
+  have first := plus (plus (plus (times (le_refl |(248832 : ℚ)|) az)
+    (times az (times az a))) (times (p_one micro) au))
+    (times (minus small (le_refl |(12 : ℚ)|)) au2)
+  rw [show z*leading z s u = 248832*z + z*(z*pZero z s)+pOne z*(z*u)+(z-12)*(z*u^2) by
+      unfold leading; ring]
+  exact first.trans (by norm_num)
+
+private theorem separated2 (d : ℤ) : 3600 ≤ |correction d 2| := by
+  unfold correction
+  have split : (d+9504)^2 ≤ 9659^2 ∨ 9660^2 ≤ (d+9504)^2 := by
+    by_cases upper : 9660 ≤ d+9504
+    · right; nlinarith only [upper]
+    by_cases lower : d+9504 ≤ -9660
+    · right; nlinarith only [lower]
+    have h := mul_nonneg (show 0 ≤ 9659-(d+9504) by omega)
+      (show 0 ≤ 9659+(d+9504) by omega)
+    left; nlinarith only [h]
+  rcases split with lo|hi
+  · exact le_trans (by nlinarith only [lo]) (neg_le_abs _)
+  · exact le_trans (by nlinarith only [hi]) (le_abs_self _)
+
+/-- With odd entries in the two endpoint positions every coordinate
+has denominator dividing two. The first nonzero test costs at least
+a quarter and the second has a gap of at least 900. -/
+theorem forced2 {k M Z E : ℤ} {z s : ℚ} (hz : 0 < z) (tiny : z ≤ 1/2^24)
+    (hs : |s| ≤ 1) (hk : s*(k/2:ℚ) = 1) (hm : s*V z s*(M/2:ℚ) = U z s)
+    (hZ : (Z/2:ℚ) = z*(M/2:ℚ)) (hE : (E/2:ℚ) = s*z^2*(M/2:ℚ)^2) :
+    1/16384 < z*(z^3/s)^2 := by
+  by_contra! small
+  obtain ⟨p,r⟩ := expansions hk hm hZ hE
+  let P := quad k M Z E 2
+  let Q := correction (delta k M Z E 2) 2
+  have pc : quad (k/2:ℚ) (M/2) (Z/2) (E/2) 1 = (P:ℚ)/4 := by
+    unfold P quad
+    push_cast
+    ring
+  have qc : correction (delta (k/2:ℚ) (M/2) (Z/2) (E/2) 1) 1 = (Q:ℚ)/4 := by
+    unfold Q delta correction
+    push_cast
+    ring
+  rw [pc] at p r
+  rw [qc] at r
+  have micro := tiny.trans (show (1:ℚ)/2^24 ≤ 1/1000000 by norm_num)
+  have f := factor hz micro hs
+  have vf : 0 ≤ V z s^4 := by positivity
+  have zero : P = 0 := by
+    by_contra h
+    have ph : 1 ≤ |P| := by have := abs_pos.mpr h; omega
+    have pf : 1 ≤ |(P:ℚ)| := by exact_mod_cast ph
+    have lead := odd_price hz tiny hs small
+    rw [←p,abs_mul,abs_div,abs_of_nonneg vf,abs_of_pos (by norm_num : (0:ℚ)<4)] at lead
+    nlinarith only [lead, mul_le_mul pf f (by norm_num) (abs_nonneg _)]
+  have qh : 3600 ≤ |Q| := separated2 _
+  have qf : 3600 ≤ |(Q:ℚ)| := by exact_mod_cast qh
+  rw [zero,Int.cast_zero,zero_div,mul_zero,zero_add,sq,mul_assoc z z,mul_assoc] at r
+  have key := mul_left_cancel₀ hz.ne' r
+  have trail := (prices hz micro hs (small.trans (by norm_num : (1:ℚ)/16384 ≤ 1/800))).2
+  rw [←key,abs_mul,abs_div,abs_of_nonneg vf,abs_of_pos (by norm_num : (0:ℚ)<4)] at trail
+  nlinarith only [trail,mul_le_mul qf f (by norm_num) (abs_nonneg _)]
+
+#print axioms forced2
+
 end ErdosWoods.Three.Benelux.SquareStep

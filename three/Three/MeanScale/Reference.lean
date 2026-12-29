@@ -618,6 +618,61 @@ def Tight.large_drop : Prop :=
       0 < (y+s).factorization p ∧ 41*(y+s).factorization p < (x+s).factorization p ∧
       p^42 ∣ x+s
 
+def triple_mod_eight : Prop :=
+  ∀ {x y : ℕ}, 0 < x → 0 < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x%8 = y%8 ∨ x%8 = 0 ∧ y%8 = 6 ∨ x%8 = 6 ∧ y%8 = 0
+
+def crossed_square_cube : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → 0 < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → (i+2=j ∨ j+2=i) →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → x%8 ≠ y%8 →
+    8 ∣ x+i ∧ 2 ∣ y+i ∧ ¬4 ∣ y+i ∧ 2 ∣ x+j ∧ ¬4 ∣ x+j ∧ (y+j)%16 = 8
+
+def crossed_multiplier : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → 0 < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → (i+2=j ∨ j+2=i) →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → x%8 ≠ y%8 →
+    let B := ((x+i).gcd (y+i))^2/(y+i)
+    B%16 = (if i=0 then 6 else 10) ∧ 6 ≤ B
+
+def Tight.far_odd : Prop :=
+  ∀ {x y i j : ℕ}, 0 < x → x < y → 2^129 ≤ y → ¬ 2 ∣ y →
+    i < 3 → j < 3 → (i+2=j ∨ j+2=i) →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y^9 ≤ 2^13*x^11
+
+def Tight.gap_44 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)
+
+def Tight.dyadic : Prop :=
+  ∀ {x y n : ℕ}, x < y → (2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)) →
+    2^n ∣ y-x → (2^n ∣ x ∧ 2^n ∣ y) ∨ (2^n ∣ x+2 ∧ 2^n ∣ y+2)
+
+def Tight.residues_44 : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    (x+i ∣ (y+i)^44 ∧ x+j ∣ (y+j)^44 ∧ x+k ∣ (y+k)^44) →
+    (x%8 = 0 ∨ x%8 = 6) ∧ (y%8 = 0 ∨ y%8 = 6)
+
+def Tight.ordinary_drop : Prop :=
+  ∀ {x y i j k : ℕ}, 0 < x → x < y →
+    (∀ n < 3, (x+n).primeFactors = (y+n).primeFactors) →
+    i < 3 → j < 3 → k < 3 → i ≠ j → j ≠ k → i ≠ k →
+    y+i ∣ (x+i)^2 → y+j ∣ (x+j)^3 → y+k ∣ (x+k)^7 →
+    ¬ (2 ∣ y ∧ x.gcd y * (x+1).gcd (y+1) * (x+2).gcd (y+2) = 2*(y-x)) →
+    ∃ s < 3, ∃ p ∈ (x+s).primeFactors,
+      0 < (y+s).factorization p ∧ 44*(y+s).factorization p < (x+s).factorization p ∧
+      p^45 ∣ x+s
+
 def restrictions : Prop :=
   ∀ {a b : ℕ}, 0 < a → a < b →
     a.primeFactors = b.primeFactors → (a+1).primeFactors = (b+1).primeFactors →
