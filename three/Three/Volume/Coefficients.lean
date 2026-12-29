@@ -102,11 +102,31 @@ private theorem rounded (hd : v411299 p dep (w646443 p) π E) (ρ : w065886.w507
     rw [show (⟨F₁ + F₂, hF⟩ : w722469 p dep (w646443 p) ((1 - e) * P.N)) = ⟨F₁, h₁⟩ + ⟨F₂, h₂⟩ from rfl,
       map_add, ihx hK.1 v (Submodule.mem_inf.1 hv').1 F₁ h₁ hF₁,
       ihy hK.2 v (Submodule.mem_inf.1 hv').2 F₂ h₂ hF₂, add_zero]
+private theorem annihilate_jets (hd : v411299 p dep (w646443 p) π E)
+    {N M r e : ℝ} (hp : M ≤ p) (z : ι → ℤ) {g : v129527 (w646443 p) dep}
+    (full : g ∈ w582451 p dep (w646443 p) (w502878 Finset.univ) (r*e*N))
+    (cuts : List (Finset ι × ℝ))
+    (sub : ∀ d ∈ cuts, g ∈ w582451 p dep (w646443 p) (w502878 d.1) (d.2*e*N))
+    {F : v129527 (w646443 p) dep} (hf : F ∈ w722469 p dep (w646443 p) M)
+    (h : F ∈ w451021 p dep N M (jets z r e cuts)) :
+    π M (E z * g) ⟨F,hf⟩ = 0 := by
+  induction cuts generalizing F with
+  | nil => exact w709932 hd hp z Finset.univ _ full hf h.1
+  | cons d ds ih =>
+    change F ∈ w451021 p dep N M (.atom (.t z d.1 (d.2*e))) ⊔
+      w451021 p dep N M (jets z r e ds) at h
+    obtain ⟨A,hA,B,hB,rfl⟩ := Submodule.mem_sup.1 h
+    have a : A ∈ w722469 p dep (w646443 p) M := hA.2
+    have b := w344028 _ _ _ hB
+    rw [show (⟨A+B,hf⟩ : w722469 p dep (w646443 p) M) = ⟨A,a⟩ + ⟨B,b⟩ from rfl,
+      map_add, w709932 hd hp z d.1 _ (sub d (List.mem_cons_self ..)) a hA.1, zero_add]
+    exact ih (fun c hc => sub c (List.mem_cons_of_mem _ hc)) b hB
+
 end w731238
 
 
 theorem coefficients : CoefficientStep := by
-  intro scale w278090 p _ ι _ _ dep n a e σ width₀ S r ρ z K U hK w629422 hU hUK c hc
+  intro scale w278090 p _ ι _ _ dep n a e σ width₀ S r cuts ρ z K U hK w629422 hU hcuts hUK c hc
   obtain ⟨h80, w376869, h2, w777271, -, -, w850987, -⟩ := scale _ n a e σ _ S.sizes rfl
   obtain ⟨-, -, -, hO, w469651⟩ := w278090 p ι dep n a e σ S
   obtain ⟨π, hd⟩ := S.dist
@@ -144,11 +164,10 @@ theorem coefficients : CoefficientStep := by
     rw [← hd.ker _ w291740, LinearMap.mem_ker]
     ext ⟨F, hF⟩
     have hF' : F ∈ w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e)) ⊔
-      (w084218 dep (w646443 p) (w664217 p (w646443 p) z) (w502878 Finset.univ) (r * e * P.N) ⊓
-        w240864 p dep (w646443 p) 1 ((1 - e) * P.N)) := w629422 hF
+      w451021 p dep P.N ((1 - e) * P.N) (jets z r e cuts) := w629422 hF
     obtain ⟨F₁, hF₁, F₂, hF₂, rfl⟩ := Submodule.mem_sup.1 hF'
     have h₁ := w344028 _ _ _ hF₁
-    rw [show (⟨F₁ + F₂, hF⟩ : w722469 p dep (w646443 p) ((1 - e) * P.N)) = ⟨F₁, h₁⟩ + ⟨F₂, hF₂.2⟩ from rfl,
+    rw [show (⟨F₁ + F₂, hF⟩ : w722469 p dep (w646443 p) ((1 - e) * P.N)) = ⟨F₁, h₁⟩ + ⟨F₂, w344028 _ _ _ hF₂⟩ from rfl,
       map_add, LinearMap.zero_apply]
     have hg : w173951 ρ f (x ()) ∈ w582451 p dep (w646443 p) (w502878 Finset.univ) (r * e * P.N) :=
       w602300 ρ f (hU hx) fun a t ht hat => by
@@ -156,7 +175,13 @@ theorem coefficients : CoefficientStep := by
         have h1 : w502878 (Finset.univ : Finset ι) = 1 := funext fun l => by simp [w502878]
         rw [hat, h1]
         exact ht
-    rw [w709932 hd w291740 z Finset.univ _ hg hF₂.2 hF₂.1, add_zero,
+    have sub : ∀ d ∈ cuts, w173951 ρ f (x ()) ∈
+        w582451 p dep (w646443 p) (w502878 d.1) (d.2*e*P.N) :=
+      fun d hd => w602300 ρ f (hcuts d hd hx) fun a t ht hat => by
+        change w935783 p (w502878 d.1) a ≤ d.2*e*P.N
+        rw [hat]
+        exact ht
+    rw [annihilate_jets hd w291740 z hg cuts sub (w344028 _ _ _ hF₂) hF₂, add_zero,
       ← w724769 hd ρ f w807147 w291740]
     exact rounded hd ρ f w807147 w291740 hO w469651 hT K hK _
       (hUK (Submodule.mem_map_of_mem hx)) F₁ h₁ hF₁

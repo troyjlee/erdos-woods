@@ -5,7 +5,7 @@ import Three.Window.Numbers
 /-!
 # Parameters for the exact Gaussian comparison
 
-The physical widths are N/σ = 18/125 and Δ/σ = 1/9004334.
+The physical widths are N/σ = 18/125 and Δ/σ = 1/8847445.
 The denominator D used in the final cost is slightly smaller.
 The Gaussian density estimate below will pay for that difference.
 -/
@@ -17,12 +17,12 @@ open w439130 w439130.w873140 w357961
 open Ambient Volume Volume.Two
 
 def a : ℝ := 12410991/10000000
-def W : ℕ := 9004334
+def W : ℕ := 8847445
 def apertures : ℝ × ℝ := (18/125,125/18/W)
 
 def s : Scale :=
   ⟨⟨2*a,2*a*18/125,by norm_num [a],by norm_num [a]⟩,125/18/W,by norm_num [W]⟩
-def D : ℕ := 8043459
+def D : ℕ := 7903312
 /-- A larger comparison scale pays for all but 1/65536 of one unit of
 the additive allowance, saving a factor of two in the normalization. -/
 def F : ℝ := factor 59 D

@@ -22,13 +22,15 @@ open w439130 w439130.w873140
 open w357961 w357961.w322504 w357961.v747052
 open w357961.w560388 (w689164)
 open w357961.w560388.w846893 (w240864)
-open w357961.w560388.w846893 (v174850 v973332 w935783)
+open w357961.w560388.w846893 (v174850 v973332 w935783 w502878)
 open w357961.w560388.w779380 (w756867 v834982)
 open private w418289 from P.M68730
 
-def SumLower : Prop := EveryChart fun p _ ι _ _ dep _ _ e σ _ S b P => b ≤ 16 → ∀ v, retains S v → ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
+def SumLower : Prop := EveryChart fun p _ ι _ _ dep _ _ e σ _ S b P => b ≤ 16 → ∀ (D : Finset (v973332 dep)) (cuts : List (Finset ι × ℝ)),
+  (∀ t ∈ lattice p P D 0, ∀ d ∈ cuts, w404436 p (w502878 d.1) t ≤ d.2*e*P.N) →
+  ∀ v, retains S D v → ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
   T.Nonempty → (17/16-1)*e ≤ x → (T = Finset.univ ∨ 199/100*e ≤ x) → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1 - e) * P.N) ≤
-    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (17/16 * e))) →
+    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ jets z (17/16) e cuts) →
   v - (w756867 K + 1) * (5 * b / σ) ≤
     w919496.rel (w185648 S.X.tow207321 P (.t z T x)) (K.eval (w185648 S.X.tow207321 P))
 
@@ -37,7 +39,7 @@ def SumLowerStep : Prop := Bounds → w556306 → w093435 → Movement → w2392
 
 
 theorem lower : SumLowerStep := by
-  intro scale _ len w278090 res w305471 word w061424 p _ ι _ _ dep n a e σ width₀ S hb16 v kernel z T x K hT hx hpart hK w629422
+  intro scale _ len w278090 res w305471 word w061424 p _ ι _ _ dep n a e σ width₀ S hb16 D cuts on_lattice v kernel z T x K hT hx hpart hK w629422
   set P := parameters (Fintype.card (v973332 dep)) n a e σ width₀
   obtain ⟨hΔ, hN, heN, w124770, -⟩ := scale _ n a e σ P S.sizes rfl
   have hb : (1 : ℝ) ≤ Fintype.card (v973332 dep) := by exact_mod_cast S.sizes.blocks
@@ -47,7 +49,7 @@ theorem lower : SumLowerStep := by
   have w233372 : 3 * (Fintype.card (v973332 dep) : ℝ) ≤ 2 * Fintype.card (v973332 dep) * P.Δ := by nlinarith
   have w317431 : e * P.N ≤ P.N / 4 := by nlinarith
   set Z := S.Z
-  set H : Set (v973332 dep → ℕ) := lattice p P 0
+  set H : Set (v973332 dep → ℕ) := lattice p P D 0
   set f := Z.ϱ (S.E z)
   set C := K.eval Z.v452872
   set U := Z.G.v121055 H ⊓ Sub.w884235 f C
@@ -63,10 +65,12 @@ theorem lower : SumLowerStep := by
       have := hsum t ht
       simp only [Set.mem_ofPred_eq, w404436, Pi.one_apply, one_mul]
       linarith)
-  have w225853 := w061424 p ι dep n a e σ S (17/16) ρ z K U hK w629422 w800715 ((Sub.w702029 f _ _).2 inf_le_right)
+  have w225853 := w061424 p ι dep n a e σ S (17/16) cuts ρ z K U hK w629422 w800715
+    (fun d hd => inf_le_left.trans (Z.G.w020777 fun t ht _ => on_lattice t ht d hd))
+    ((Sub.w702029 f _ _).2 inf_le_right)
   have w968821 := ρ.short H U (fun t ht β => by
       have := Nat.le_ceil P.N
-      have a := (local_bounds (z := w614340 p t) (D := free dep) (c := 3) (h := 0) (P := P) ht (by linarith) (by norm_num) β).2
+      have a := (local_bounds (z := w614340 p t) (D := D) (c := 3) (h := 0) (P := P) ht (by linarith) (by norm_num) β).2
       simp only [Pi.zero_apply,sub_zero] at a
       linarith [a]) inf_le_left fun t ht => w225853 _ (by
       rw [w560388.w779380.w403251.w748904]

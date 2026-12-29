@@ -10,7 +10,8 @@ into balanced binary trees with a single shared outer boundary `O_bal`:
 - Using per-node square-root upper slope `Ψ v (x.eval val) ≤ √(w756867 x) * ε_up` and
   telescoping cancellation of `±Ψ none ((P ⊓ O_shift).eval val)` between `io P O_shift` and
   `-Ψ none target`, the `ε_up` tree-cost multiplier drops from `164 * m` to `84 * m + 1000`
-  and the `ε_low + ε_add` leaf multiplier drops from `164 * m` to `33 * m + 600`.
+  and the `ε_add` multiplier drops to `33 * m + 600`. The repeated base leaves cost less
+  at zero translation, so the `ε_low` multiplier drops further to `10 * m + 600`.
 - Bounding `|c - γ| ≤ diff_max` separately from `g_max` weights the target reduction error
   `(33 * m + 377) * δ_red` by `diff_max` and the body/flag error `(33 * m + 459) * δ_red` by `g_max`.
 -/
@@ -518,6 +519,93 @@ theorem balInf_len16_pair {α : Type} (d : w689164 α) {l : List (w689164 α)}
   rw [h32]
   linarith
 
+/-- Total contribution of the leaves, preserving multiplicities. -/
+def leafMass {α : Type} (φ : α → ℝ) (x : w689164 α) : ℝ :=
+  ((supLeaves x).map φ).sum
+
+theorem leafMass_atom {α : Type} (φ : α → ℝ) (a : α) :
+    leafMass φ (.atom a) = φ a := by simp [leafMass, supLeaves]
+
+theorem leafMass_sup {α : Type} (φ : α → ℝ) (x y : w689164 α) :
+    leafMass φ (x ⊔ y) = leafMass φ x + leafMass φ y := by
+  change leafMass φ (.sup x y) = _
+  simp [leafMass, supLeaves]
+
+theorem leafMass_foldSup {α : Type} (φ : α → ℝ) (d : w689164 α) :
+    ∀ {l : List (w689164 α)}, l ≠ [] → leafMass φ (foldSup d l) = (l.map (leafMass φ)).sum
+  | [], h => absurd rfl h
+  | [_], _ => by simp [foldSup]
+  | x :: y :: rest, _ => by
+    rw [foldSup, leafMass_sup, leafMass_foldSup φ d (by simp)]
+    simp
+
+theorem leafMass_balSupAux {α : Type} (φ : α → ℝ) (fuel : ℕ) (d : w689164 α)
+    {l : List (w689164 α)} (hl : l ≠ []) :
+    leafMass φ (balSupAux fuel d l) = (l.map (leafMass φ)).sum := by
+  induction fuel generalizing l with
+  | zero =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · simp [balSupAux]
+    · exact leafMass_foldSup φ d hl
+  | succ fuel ih =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · simp [balSupAux]
+    · set l' := x :: y :: rest
+      set m := l'.length / 2
+      have hlen : 2 ≤ l'.length := by simp [l']
+      have hm1 : 1 ≤ m := by omega
+      have hmlt : m < l'.length := by omega
+      have ht_ne : l'.take m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_take] at this; omega
+      have hd_ne : l'.drop m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_drop] at this; omega
+      change leafMass φ (balSupAux fuel d (l'.take m) ⊔ balSupAux fuel d (l'.drop m)) =
+        (l'.map (leafMass φ)).sum
+      rw [leafMass_sup, ih ht_ne, ih hd_ne, ← List.sum_append, ← List.map_append,
+        List.take_append_drop]
+
+theorem leafMass_inf {α : Type} (φ : α → ℝ) (x y : w689164 α) :
+    leafMass φ (x ⊓ y) = leafMass φ x + leafMass φ y := by
+  change leafMass φ (.inf x y) = _
+  simp [leafMass, supLeaves]
+
+theorem leafMass_foldInf {α : Type} (φ : α → ℝ) (d : w689164 α) :
+    ∀ {l : List (w689164 α)}, l ≠ [] → leafMass φ (foldInf d l) = (l.map (leafMass φ)).sum
+  | [], h => absurd rfl h
+  | [_], _ => by simp [foldInf]
+  | x :: y :: rest, _ => by
+    rw [foldInf, leafMass_inf, leafMass_foldInf φ d (by simp)]
+    simp
+
+theorem leafMass_balInfAux {α : Type} (φ : α → ℝ) (fuel : ℕ) (d : w689164 α)
+    {l : List (w689164 α)} (hl : l ≠ []) :
+    leafMass φ (balInfAux fuel d l) = (l.map (leafMass φ)).sum := by
+  induction fuel generalizing l with
+  | zero =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · simp [balInfAux]
+    · exact leafMass_foldInf φ d hl
+  | succ fuel ih =>
+    rcases l with _ | ⟨x, _ | ⟨y, rest⟩⟩
+    · exact absurd rfl hl
+    · simp [balInfAux]
+    · set l' := x :: y :: rest
+      set m := l'.length / 2
+      have hlen : 2 ≤ l'.length := by simp [l']
+      have hm1 : 1 ≤ m := by omega
+      have hmlt : m < l'.length := by omega
+      have ht_ne : l'.take m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_take] at this; omega
+      have hd_ne : l'.drop m ≠ [] := by
+        intro h; have := congrArg List.length h; simp [List.length_drop] at this; omega
+      change leafMass φ (balInfAux fuel d (l'.take m) ⊓ balInfAux fuel d (l'.drop m)) =
+        (l'.map (leafMass φ)).sum
+      rw [leafMass_inf, ih ht_ne, ih hd_ne, ← List.sum_append, ← List.map_append,
+        List.take_append_drop]
+
 end BalancedTrees
 
 section DeduplicatedCharts
@@ -529,6 +617,24 @@ def M_bal {ι V : Type} [Fintype ι] [DecidableEq ι] [Zero V] (dep : ι → ℕ
   | b :: rest =>
     balInf (.atom ⟨0, 0, 0, s.A⟩)
       ((rest.map (G.w816080.w142726 dep s)) ++ [G.w816080.w142726 dep s b])
+
+theorem leafMass_M_bal {T : w673368} (s : w816080) (φ : Atom T → ℝ)
+    (hc : Fintype.card (G.w036615 T.dep) = 16) :
+    leafMass φ (M_bal T.dep s) =
+      ∑ β : G.w036615 T.dep, (φ (G.w816080.w907786 T.dep β s.A) + φ ⟨0, 0, Pi.single β 1, 0⟩) := by
+  have hl := Finset.length_toList (Finset.univ : Finset (G.w036615 T.dep))
+  rw [Finset.card_univ, hc] at hl
+  have hlist := List.sum_toFinset
+    (fun β : G.w036615 T.dep => φ (G.w816080.w907786 T.dep β s.A) + φ ⟨0, 0, Pi.single β 1, 0⟩)
+    (Finset.nodup_toList Finset.univ)
+  rw [Finset.toList_toFinset] at hlist
+  rw [hlist]
+  unfold M_bal
+  split
+  · next e => simp [e] at hl
+  · next β rest e =>
+    rw [e, balInf, leafMass_balInfAux _ _ _ (by simp)]
+    simp [G.w816080.w142726, leafMass_inf, leafMass_atom, Function.comp_def, add_comm]
 
 def O_bal {ι V : Type} [Fintype ι] [DecidableEq ι] [Zero V] (dep : ι → ℕ) (s : Scale) :
     w689164 (G.v995607 dep V) :=
@@ -1034,6 +1140,8 @@ structure SplitLatticeData (T : w673368) (s : w816080) (k : ℕ)
       Ψ v (x.eval val ⊔ x'.eval val) + Ψ v (x.eval val ⊓ x'.eval val) + ε_add
   w983705 : ∀ v a, TightAllowed T k a → w541061.w588642.v561655 T v a →
     -ε_low ≤ Ψ v (val a)
+  base_lower : -(9 * ε_low) ≤ ∑ β : G.w036615 T.dep,
+    (Ψ none (val (G.w816080.w907786 T.dep β s.A)) + Ψ none (val ⟨0, 0, Pi.single β 1, 0⟩))
   con : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
     w899098 r f
       (val (G.w816080.w305471 T.dep s ((r.z, true) : w541061.w300491 T) {f.ϖ} r.θ))
@@ -1065,13 +1173,52 @@ def FitsMod (𝒲 : List (w689164 (Atom T))) {p : ℕ} [Fact p.Prime] [NeZero p]
     w919496.val ((x.map (G.v995607.map fun v : w541061.w300491 T => st v.1)).eval
       (G.w616971 ζ E σ))| ≤ (w756867 x : ℝ) * δ_red
 
-theorem slope_lower (v : Option T.V) (x : w689164 (Atom T))
+/-- A leaf's excess above its uniform lower bound can be retained through every meet and join. -/
+def credit (v : Option T.V) (b : Atom T) := max 0 (L.Ψ v (L.val b) + ε_low)
+
+lemma refund_nonneg (v : Option T.V) (x : w689164 (Atom T)) : 0 ≤ leafMass (L.credit v) x := by
+  unfold leafMass
+  exact List.sum_nonneg fun _ h => by
+    obtain ⟨a, _, rfl⟩ := List.mem_map.mp h
+    exact le_max_left _ _
+
+lemma base_refund (hc : Fintype.card (G.w036615 T.dep) = 16) :
+    23 * ε_low ≤ leafMass (L.credit none) (M_bal T.dep s) := by
+  rw [leafMass_M_bal s _ hc]
+  have hbase := L.base_lower
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun (β : G.w036615 T.dep) _ =>
+    add_le_add (le_max_right 0 (L.Ψ none (L.val (G.w816080.w907786 T.dep β s.A)) + ε_low))
+      (le_max_right 0 (L.Ψ none (L.val ⟨0, 0, Pi.single β 1, 0⟩) + ε_low)))
+  refine le_trans ?_ h
+  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul] at hbase ⊢
+  push_cast
+  linarith
+
+theorem discount {w : Scale}
+    (D : SplitLatticeData T w.base k dp w_single ε_up ε_low ε_add ε_fac ε_liou)
+    (hc : Fintype.card (G.w036615 T.dep) = 16) (x : Expr T) :
+    23 * (w756867 x : ℝ) * ε_low ≤ leafMass (D.credit none) (expandSupDedup T w false x) := by
+  unfold expandSupDedup
+  rw [leafMass_sup]
+  refine le_add_of_le_of_nonneg ?_ (D.refund_nonneg _ _)
+  rw [balSup, leafMass_balSupAux _ _ _ (by simp [supLeaves_ne_nil]), List.map_map,
+    ← supLeaves_length]
+  generalize supLeaves x = xs
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    simp only [List.length_cons, List.map_cons, List.sum_cons, Function.comp_apply,
+      leafMass_inf, Nat.cast_add, Nat.cast_one]
+    linarith only [ih, D.base_refund hc, D.refund_nonneg none (.atom (atomInner T w false a))]
+
+theorem slope_refund (v : Option T.V) (x : w689164 (Atom T))
     (hx : x.v783589 (TightRegular T k v)) (hw : w756867 x ≤ w_single) :
-    -((w756867 x : ℝ) * ε_low + treeCost x * ε_up + ((w756867 x : ℝ) - 1) * ε_add) ≤
-      L.Ψ v (x.eval L.val) := by
+    -((w756867 x : ℝ) * ε_low + treeCost x * ε_up + ((w756867 x : ℝ) - 1) * ε_add) +
+      leafMass (L.credit v) x ≤ L.Ψ v (x.eval L.val) := by
   induction x with
   | atom a =>
     have h0 := L.w983705 v a hx.toTightAllowed hx.1.2
+    rw [leafMass_atom, credit, max_eq_right (by linarith)]
     simp only [w756867, treeCost, w689164.eval, Nat.cast_one]
     linarith
   | sup x y ihx ihy =>
@@ -1087,6 +1234,7 @@ theorem slope_lower (v : Option T.V) (x : w689164 (Atom T))
     have hrad : ((w756867 (x ⊓ y) : ℕ) : ℝ) = (w756867 x : ℝ) + w756867 y := Nat.cast_add _ _
     rw [hrad] at htop
     simp only [w756867, treeCost, w689164.eval, w689164.w148012] at *
+    simp only [leafMass, supLeaves, List.map_append, List.sum_append] at hx' hy' ⊢
     push_cast
     linarith
   | inf x y ihx ihy =>
@@ -1101,8 +1249,15 @@ theorem slope_lower (v : Option T.V) (x : w689164 (Atom T))
     have hrad : ((w756867 (x ⊔ y) : ℕ) : ℝ) = (w756867 x : ℝ) + w756867 y := Nat.cast_add _ _
     rw [hrad] at htop
     simp only [w756867, treeCost, w689164.eval, w689164.w325544] at *
+    simp only [leafMass, supLeaves, List.map_append, List.sum_append] at hx' hy' ⊢
     push_cast
     linarith
+
+theorem slope_lower (v : Option T.V) (x : w689164 (Atom T))
+    (hx : x.v783589 (TightRegular T k v)) (hw : w756867 x ≤ w_single) :
+    -((w756867 x : ℝ) * ε_low + treeCost x * ε_up + ((w756867 x : ℝ) - 1) * ε_add) ≤
+      L.Ψ v (x.eval L.val) := by
+  exact (le_add_of_nonneg_right (L.refund_nonneg v x)).trans (L.slope_refund v x hx hw)
 
 theorem io_upper (hadd : 0 ≤ ε_add) (v : Option T.V) (x x' : w689164 (Atom T))
     (hx : x.v783589 (TightRegular T k v)) (hx' : x'.v783589 (TightRegular T k v))
@@ -1136,7 +1291,8 @@ theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
     (hO : O.v783589 (TightRegular T k none))
     (hC : C.v783589 (TightRegular T k none))
     (hw : w756867 P + w756867 O + w756867 C ≤ w_single) :
-    L.io (P.eval L.val) (O.eval L.val) - L.Ψ none (((P ⊓ O) ⊔ C).eval L.val) ≤
+    L.io (P.eval L.val) (O.eval L.val) - L.Ψ none (((P ⊓ O) ⊔ C).eval L.val) +
+      leafMass (L.credit none) P ≤
       (Real.sqrt ((w756867 P : ℝ) + w756867 O) +
        Real.sqrt ((w756867 P : ℝ) + w756867 O + w756867 C) +
        treeCost P + treeCost O + treeCost C) * ε_up +
@@ -1150,7 +1306,7 @@ theorem io_target_upper (hadd : 0 ≤ ε_add) (P O C : w689164 (Atom T))
   have htop2 := L.top none ((P ⊓ O) ⊓ C)
     ⟨⟨hP.mono fun _ h => h.toTightAllowed, hO.mono fun _ h => h.toTightAllowed⟩,
       hC.mono fun _ h => h.toTightAllowed⟩ hw
-  have hsP := L.slope_lower none P hP (by omega)
+  have hsP := L.slope_refund none P hP (by omega)
   have hsO := L.slope_lower none O hO (by omega)
   have hsC := L.slope_lower none C hC (by omega)
   have hrad1 : ((w756867 (P ⊔ O) : ℕ) : ℝ) = (w756867 P : ℝ) + w756867 O := Nat.cast_add _ _
@@ -1337,7 +1493,8 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
       (w919496.rel (value s L.val true (a.src a₀)) (value s L.val false a.f.P) +
        w919496.rel (value s L.val true (a.src a₀)) (value s L.val true a.flag)) +
       (((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
-        ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * (ε_low + ε_add) +
+        ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+        ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add +
         ε_fac + ε_liou) / s.base.N := by
   let S_expr := expandBal T s true (a.src a₀)
   let P_expr := expandSupDedup T s false a.f.P
@@ -1394,7 +1551,10 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
   -- Telescoping bound on io P O - Ψ none T
   have htel := L.io_target_upper hadd P_expr O_expr C_expr hP_ok hO_ok hC_ok (by
     rw [wP, wO', wC']; omega)
-  change L.io (P_expr.eval L.val) (O_expr.eval L.val) - L.Ψ none (T_expr.eval L.val) ≤ _ at htel
+  change L.io (P_expr.eval L.val) (O_expr.eval L.val) - L.Ψ none (T_expr.eval L.val) +
+    leafMass (L.credit none) P_expr ≤ _ at htel
+  have credits : 23 * (w756867 a.f.P : ℝ) * ε_low ≤ leafMass (L.credit none) P_expr :=
+    SplitLatticeData.discount L a.card a.f.P
   rw [eP, eO, eT, wP, wO', wC'] at htel
   -- Charged bound keeping io P O explicit
   let X := value s L.val true (a.src a₀)
@@ -1478,13 +1638,16 @@ theorem relative_split (h : Bounded T s.base k) (hd : s.δ ≤ 1) (ho : OriginBo
          treeCost P_expr + treeCost O_expr + treeCost C_expr) * ε_up := by ring
   rw [hup_exp] at hup_mul
   have hlow_eq : (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) * (ε_low + ε_add) +
-      ((82 : ℕ) : ℝ) * ε_low + (((82 : ℕ) : ℝ) - 1) * ε_add + 115 * (ε_low + ε_add) ≤
-      ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * (ε_low + ε_add) := by
+      ((82 : ℕ) : ℝ) * ε_low + (((82 : ℕ) : ℝ) - 1) * ε_add + 115 * (ε_low + ε_add) -
+      23 * (w756867 a.f.P : ℝ) * ε_low ≤
+      ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+        ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add := by
     have hm1 : (((33 * w756867 a.f.P + 49 : ℕ) : ℝ) + (82 : ℕ) + (82 : ℕ)) = 33 * m + 213 := by
       dsimp only [m]; push_cast; ring
     have hm2 : ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) = 33 * m + 600 := by
       dsimp only [m]; push_cast; ring
     rw [hm1, hm2]
+    dsimp only [m]
     push_cast
     nlinarith [hm0, hlow, hadd]
   change (dp a.r.z a.f.ϖ * (a.f.g * s.base.N) - a.r.γ * s.base.N) * w919496.rel X K_val ≤
@@ -1576,7 +1739,8 @@ theorem transferSplit {η g_max diff_max : ℝ} (h : Bounded T s.base k) (hd : s
     (L : SplitLatticeData T s.base k (costs T y J) w_single ε_up ε_low ε_add ε_fac ε_liou)
     (fit : L.FitsMod (a.listBal s a₀) (@ζ) σ X (sites T p y') δ_red)
     (pay : (((84 * w756867 a.f.P + 1000 : ℕ) : ℝ) * ε_up +
-        ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * (ε_low + ε_add) +
+        ((10 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_low +
+        ((33 * w756867 a.f.P + 600 : ℕ) : ℝ) * ε_add +
         ε_fac + ε_liou) / s.base.N +
       diff_max * (((33 * w756867 a.f.P + 377 : ℕ) : ℝ) * δ_red) +
       g_max * (((33 * w756867 a.f.P + 459 : ℕ) : ℝ) * δ_red) ≤ η) :

@@ -1,3 +1,4 @@
+import Three.Window.Projections
 import Three.Window.Rule
 import Three.Rule.Length
 import Three.Volume.Coordinates
@@ -30,7 +31,7 @@ variable {N p q : ℕ} [Fact p.Prime] {L : ℝ} {t : ℤ}
 variable {a : Data N} {len : Measure} {F : Cut p L}
 
 abbrev Family (p : ℕ) [Fact p.Prime] (L : ℝ) (a : Data N) (q : ℕ) (t : ℤ) (len : Measure) :=
-  Volume.Tuned p depth L e scale (sites a q t) len (17/16)
+  Volume.Tuned p depth L e scale (sites a q t) len (17/16) cuts
 
 theorem upper_each (data : Family p L a q t len) (hl : 0 < L)
     (h : Threshold.UpperTest p (100004/100000*L) (11*Threshold.e)

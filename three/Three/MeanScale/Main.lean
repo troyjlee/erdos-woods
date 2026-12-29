@@ -16,7 +16,7 @@ open Real
 
 open ErdosWoods.Three.Window.Application (estimate)
 
-theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (7:ℝ)/15 * 2^215737 ≤ log N) :
+theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (5:ℝ)/13 * 2^215455 ≤ log N) :
     N^2501 < ((N^3-N).primeFactors.prod id)^2500 := by
   have h : N^3-N = Blocks.cubic N := Nat.sub_eq_of_eq_add (Blocks.cubic_eq hn).symm
   rw [h]
@@ -24,13 +24,13 @@ theorem radical (N : ℕ) (hn : 2 ≤ N) (high : (7:ℝ)/15 * 2^215737 ≤ log N
 
 theorem inclusion (x y : ℕ) (lt : x < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) :
-    log (y+1:ℕ) < (7:ℝ)/15 * 2^215737 :=
+    log (y+1:ℕ) < (5:ℝ)/13 * 2^215455 :=
   Threshold.one_sided estimate lt inc
 
 theorem counterexample (x y : ℕ) (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) :
-    log (y+1:ℕ) < (7:ℝ)/15 * 2^215737 ∧
-      ((y+1:ℕ):ℝ) < exp ((7:ℝ)/15 * 2^215737) := by
+    log (y+1:ℕ) < (5:ℝ)/13 * 2^215455 ∧
+      ((y+1:ℕ):ℝ) < exp ((5:ℝ)/13 * 2^215455) := by
   have h := inclusion x y lt (fun i hi => (same i hi).symm.subset)
   refine ⟨h,?_⟩
   have u := exp_lt_exp.mpr h
@@ -38,24 +38,24 @@ theorem counterexample (x y : ℕ) (lt : x < y)
 
 theorem centres (M N : ℕ) (hm : 2 ≤ M) (lt : M < N)
     (inc : ∀ i < 3, (N-1+i).primeFactors ⊆ (M-1+i).primeFactors) :
-    log N < (7:ℝ)/15 * 2^215737 := by
+    log N < (5:ℝ)/13 * 2^215455 := by
   have h := inclusion (M-1) (N-1) (by omega) inc
   rwa [Nat.sub_add_cancel (by omega : 1 ≤ N)] at h
 
 /-- The coefficient is less than ln 2, so passing to integer powers of
 two preserves the exponent. -/
-private theorem natural_aux {n r : ℕ} (h : log n < (7:ℝ)/15 * 2^r) :
+private theorem natural_aux {n r : ℕ} (h : log n < (5:ℝ)/13 * 2^r) :
     n < 2^(2^r) := by
   by_contra! le
   have g := log_le_log (show (0:ℝ) < ((2^(2^r):ℕ):ℝ) by positivity)
     (Nat.cast_le (α:=ℝ) |>.mpr le)
   rw [Nat.cast_pow,Nat.cast_ofNat,log_pow,Nat.cast_pow,Nat.cast_ofNat,mul_comm _ (log 2)] at g
-  have c : (7:ℝ)/15 ≤ log 2 := by linarith only [log_two_gt_d9]
+  have c : (5:ℝ)/13 ≤ log 2 := by linarith only [log_two_gt_d9]
   exact h.not_ge ((mul_le_mul_of_nonneg_right c (by positivity : (0:ℝ) ≤ 2^r)).trans g)
 
 theorem natural (x y : ℕ) (lt : x < y)
     (inc : ∀ i < 3, (y+i).primeFactors ⊆ (x+i).primeFactors) :
-    y+1 < 2^(2^215737) :=
+    y+1 < 2^(2^215455) :=
   natural_aux (inclusion x y lt inc)
 
 private theorem finite_aux (s : Set (ℕ × ℕ)) (b : ℕ)

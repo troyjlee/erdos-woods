@@ -1,3 +1,4 @@
+import Three.Volume.Jets
 import Three.Volume.Identity
 import Three.Volume.Residual
 import P.M02305
@@ -25,7 +26,8 @@ open private w816255 w376082 w592518 w417832 w344028 w315453 w139220 from P.M772
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
 
 structure Tests (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (e σ v : ℝ) (P : w478944)
-    {Ω : w322504.{0} (w646443 p)} (X : v868193 p Ω (w957165 dep) (σ^2)) (r : ℝ := 2) : Prop where
+    {Ω : w322504.{0} (w646443 p)} (X : v868193 p Ω (w957165 dep) (σ^2)) (r : ℝ := 2)
+    (cuts : List (Finset ι × ℝ) := []) : Prop where
   upper : ∀ z w ws T T' (x x' : ℝ), T.Nonempty → T ⊆ T' →
     (∀ F ∈ w240864 p dep (w646443 p) 1 ((1+e)*P.N),
       (∀ u ∈ w :: ws, F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) u) (w502878 T) (x*P.N)) →
@@ -34,11 +36,12 @@ structure Tests (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (e σ v : ℝ) (P : 
       ((w213154 w ws T (x+x'+gap dep e T T')).eval (w185648 X.tow207321 P)) ≤ 5 * Fintype.card (v973332 dep) / σ
   lower : ∀ z T (x : ℝ) (K : w689164 (w667447 ι (ι → ℤ))),
     T.Nonempty → (r-1)*e ≤ x → (T = Finset.univ ∨ 199/100*e ≤ x) → K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1-e)*P.N) ≤
-      w451021 p dep P.N ((1-e)*P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (r*e))) →
+      w451021 p dep P.N ((1-e)*P.N) (K.map (loosen dep e) ⊓ jets z r e cuts) →
     v - (w756867 K + 1) * (5 * Fintype.card (v973332 dep) / σ) ≤
       w919496.rel (w185648 X.tow207321 P (.t z T x)) (K.eval (w185648 X.tow207321 P))
 
-structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) (r : ℝ := 2) : Prop where
+structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) (r : ℝ := 2)
+    (cuts : List (Finset ι × ℝ) := []) : Prop where
   area : P.A = s.base.A*σ
   width : P.N = s.base.N*σ
   edge : P.Δ = s.δ*P.N
@@ -47,20 +50,20 @@ structure Good (dep : ι → ℕ) (s : Scale) (e σ v : ℝ) (P : w478944) (r : 
   run : ∀ p : ℕ, [Fact p.Prime] → σ^3 ≤ p → ∀ {Ω : w322504.{0} (w646443 p)}
     (Y : v868193 p Ω (w957165 dep) (σ^2)), Exact Y → ∀ (π : _) (E : (ι → ℤ) → v129527 (w646443 p) dep),
     v411299 p dep (w646443 p) π E → w128386 Y.tow207321 P (1/(4*σ)) E →
-      Tests p dep e σ v P Y r
+      Tests p dep e σ v P Y r cuts
 
 /-- At a larger comparison scale a smaller part of the Gaussian budget
 is sufficient to absorb the additive error from the lower test. -/
-theorem calibrateWith {r δ : ℝ} (hr : r ≤ 2) (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} {s : Scale} {F v e : ℝ}
+theorem calibrateWith {r δ : ℝ} (hr : r ≤ 2) {cuts : List (Finset ι × ℝ)}
+    (hc : ∀ d ∈ cuts, d.2 ≤ 2) (hd : 0 ≤ δ) (hd' : δ ≤ 1) {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
     (hk : 0<k) (he0 : 0 < e) (small : e ≤ 1/30000) (hF0 : 0≤F)
     (volume : 1 + δ ≤ F*v) (hm : (5:ℝ) ≤ m)
     (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ δ * (m:ℝ))
-    (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P r) :
-    StrictLaw dep n s e k F m r := by
+    (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P r cuts) :
+    StrictLaw dep n s e k F m r cuts := by
   have cells : w714895 := w662427
   have towers : w221881 := w825460 w298438 w150068
-  have unit : w895858 := w965133
   have shift : Shifted := shifted
   intro p _ _ W ζ σ X V y ex uniform hσ hp
   obtain ⟨P,hP⟩ := good σ hσ
@@ -162,18 +165,17 @@ theorem calibrateWith {r δ : ℝ} (hr : r ≤ 2) (hd : 0 ≤ δ) (hd' : δ ≤ 
           ev (w646443 p) dep (w664217 p (w646443 p) fun l => (((y z l : ZMod (p ^ n))).val : ℤ)) Q ≠ 0 := by
         rw [w417832 degrees]
         exact hQ
-      obtain ⟨H, hH, hGH⟩ := unit p ι dep _ Q G' (r * e * P.N) hQ'
-      obtain ⟨h, hmem⟩ := hA H (w816255 (by
-        rw [← hPN]
-        linarith only [mul_pos (mul_pos he0 posN) (show 0 < 1 - 20001 * e by linarith),
-          mul_le_mul_of_nonneg_right hr (mul_nonneg (sq_nonneg e) posN.le)]) hH)
-      have hFH := shift p ι V dep (s.base.N * σ) e (by rw [←hPN];exact posN.le) y
+      rw [←hPN] at hA
+      obtain ⟨H, hH, sub, hGH⟩ := inverse_jets _ Q G' he0 small posN hr hQ' hG'
+        (fun H hH => (hA H hH).choose) cuts hc
+      obtain ⟨h, hm⟩ := hA H hH
+      have hmem := hm sub
+      have hFH := shift p ι V dep P.N e posN.le y
         (fun v l => (((y v l : ZMod (p ^ n))).val : ℤ)) K
         (fun v l => (G.w764462.w350706 (depth l).2 _).symm) ⟨Q * H, h⟩ hmem
-      change Q * H ∈ w451021 p dep (s.base.N*σ) ((1-e)*(s.base.N*σ)) _ at hFH
-      rw [← hPN] at hFH
+      change Q * H ∈ w451021 p dep P.N ((1-e)*P.N) _ at hFH
       rw [show G' = Q * H + (G' - Q * H) by ring]
-      exact Submodule.add_mem_sup hFH ⟨hGH, Submodule.sub_mem _ hG' (w344028 _ _ _ hFH)⟩
+      exact Submodule.add_mem_sup hFH hGH
 
 theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (ne : Nonempty ι) (depth : ∀ l, 0 < dep l ∧ dep l ≤ n)
@@ -182,7 +184,7 @@ theorem calibrate {n k m : ℕ} {s : Scale} {F v e : ℝ}
     (price : F*(k+1)*5*Fintype.card (v973332 dep) ≤ (m:ℝ))
     (good : ∀ σ : ℝ, m ≤ σ → ∃ P, Good dep s e σ v P) :
     StrictLaw dep n s e k F m := by
-  exact calibrateWith (r:=2) (δ := 1) le_rfl zero_le_one le_rfl ne depth hk he0 small hF0
+  exact calibrateWith (r:=2) (δ := 1) (cuts := []) le_rfl (by simp) zero_le_one le_rfl ne depth hk he0 small hF0
     (by norm_num; exact volume) hm (by simpa using price) good
 
 end ErdosWoods.Three.Volume

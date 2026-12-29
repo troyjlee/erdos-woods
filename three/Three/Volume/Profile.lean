@@ -125,10 +125,12 @@ def Chart.retains {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq
     w553964 (S.Z.box (P.Δ + 3) (2 * P.Δ + 3) ⊓ S.Z.kernel ⌈P.N⌉₊)
 def Retained : Prop := OriginalChart fun _ _ _ _ _ dep n a e _ S _ _ =>
   TailBudget (Fintype.card (v973332 dep)) a → S.retains (quarter dep n a e)
-def Coefficients : Prop := EveryChart fun p _ ι _ _ dep _ _ e _ _ S _ P => ∀ (r : ℝ) (ρ : S.Z.w507421 ⌈P.N⌉₊) z
+def Coefficients : Prop := EveryChart fun p _ ι _ _ dep _ _ e _ _ S _ P => ∀ (r : ℝ) (cuts : List (Finset ι × ℝ)) (ρ : S.Z.w507421 ⌈P.N⌉₊) z
   (K : w689164 (w667447 ι (ι → ℤ))) (U : S.Z.N.Sub Unit), K.v783589 v732368 → w240864 p dep (w646443 p) 1 ((1 - e) * P.N) ≤
-    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ .atom (.t z Finset.univ (r * e))) →
-  U ≤ S.Z.G.v121055 {t | w404436 p 1 t ≤ r * e * P.N} → U.v945542 (S.Z.ϱ (S.E z)) ≤ K.eval S.Z.v452872 →
+    w451021 p dep P.N ((1 - e) * P.N) (K.map (loosen dep e) ⊓ jets z r e cuts) →
+  U ≤ S.Z.G.v121055 {t | w404436 p 1 t ≤ r * e * P.N} →
+  (∀ d ∈ cuts, U ≤ S.Z.G.v121055 {t | w404436 p (w502878 d.1) t ≤ d.2 * e * P.N}) →
+  U.v945542 (S.Z.ϱ (S.E z)) ≤ K.eval S.Z.v452872 →
   ∀ a : v174850 dep, w935783 p 1 a < (1 - e) * P.N → U.v945542 (ρ.π a) = ⊥
 def Upper : Prop := EveryChart fun p _ _ _ _ dep _ _ e σ _ S b P => ∀ z w ws T T' (x x' : ℝ), T.Nonempty → T ⊆ T' →
   (∀ F ∈ w240864 p dep (w646443 p) 1 ((1 + e) * P.N), (∀ v ∈ w :: ws, F ∈ w084218 dep (w646443 p) (w664217 p (w646443 p) v) (w502878 T) (x * P.N)) →

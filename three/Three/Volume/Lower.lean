@@ -45,7 +45,7 @@ theorem lower : LowerStep := by
       have := hsum t ht
       simp only [Set.mem_ofPred_eq, w404436, Pi.one_apply, one_mul]
       linarith)
-  have w225853 := w061424 p ι dep n a e σ S 2 ρ z K U hK w629422 w800715 ((Sub.w702029 f _ _).2 inf_le_right)
+  have w225853 := w061424 p ι dep n a e σ S 2 [] ρ z K U hK w629422 w800715 (by simp) ((Sub.w702029 f _ _).2 inf_le_right)
   have w968821 := ρ.short H U (fun t ht β => by
       have := Nat.le_ceil P.N
       linarith [(ht β).2]) inf_le_left fun t ht => w225853 _ (by

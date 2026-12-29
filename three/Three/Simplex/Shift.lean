@@ -19,10 +19,10 @@ open private w962067 from P.M43350
 
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
 
-theorem carry (Z : w404550 p dep) (P : w478944)
+theorem carry (Z : w404550 p dep) (P : w478944) (D : Finset (v973332 dep))
     (I : Finset (v973332 dep)) (β : v973332 dep) (hβ : β ∉ I) :
-    (Z.G.v121055 (lattice p P (offset P I))).v945542 (Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ≤
-      Z.G.v121055 (lattice p P (offset P (insert β I))) := by
+    (Z.G.v121055 (lattice p P D (offset P I))).v945542 (Z.ν β ^ (p ^ β.1.2 * ⌈P.N⌉₊)) ≤
+      Z.G.v121055 (lattice p P D (offset P (insert β I))) := by
   let h := ⌈P.N⌉₊
   refine (Z.G.w651474 (φ := fun t => t + (p ^ β.1.2 * h) • Pi.single β 1)
     (fun t => ?_) _).trans (Z.G.w020777 ?_)
@@ -41,8 +41,8 @@ theorem carry (Z : w404550 p dep) (P : w478944)
         simp only [hx, offset,h,Finset.mem_insert_self, hβ, ite_true, ite_false,
           sub_zero,add_sub_cancel_right]
       · simp [offset,t',w614340,hn]
-    change w614340 p t' ∈ zone P 3 (offset P (insert β I)) (free dep)
-    change w614340 p t ∈ zone P 3 (offset P I) (free dep) at ht
+    change w614340 p t' ∈ zone P 3 (offset P (insert β I)) D
+    change w614340 p t ∈ zone P 3 (offset P I) D at ht
     simp only [zone,Set.mem_ofPred_eq,e]
     exact ht
 

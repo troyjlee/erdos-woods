@@ -30,29 +30,18 @@ def zone [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) 
 def chamber [DecidableEq B] (P : w478944) (c : ℝ) (h : B → ℝ) (D : Finset B) :
     Set (v080436 B) := P.w682062 ∩ {ω | P.y ω ∈ zone P c h D}
 
-/-- Reserve one level-one index to process last among the level-one shifts.
-Its displacement is still zero whenever the tail charge is nonzero. -/
-def extra {ι : Type} [Fintype ι] (dep : ι → ℕ) : Finset (v973332 dep) := by
-  classical
-  exact if h : ∃ i : v973332 dep, i.1.2 = 1 then {h.choose} else ∅
-
-def free {ι : Type} [Fintype ι] (dep : ι → ℕ) : Finset (v973332 dep) :=
-  by
-    classical
-    exact Finset.univ.filter fun i => i.1.2 = 0 ∨ i ∈ extra dep
-
 def offset [DecidableEq B] (P : w478944) (U : Finset B) : B → ℝ :=
   fun i => if i ∈ U then (⌈P.N⌉₊:ℝ) else 0
 
 def lattice (p : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} (P : w478944)
-    (h : v973332 dep → ℝ) : Set (v973332 dep → ℕ) :=
-  {t | w614340 p t ∈ zone P 3 h (free dep)}
+    (D : Finset (v973332 dep)) (h : v973332 dep → ℝ) : Set (v973332 dep → ℕ) :=
+  {t | w614340 p t ∈ zone P 3 h D}
 
 def retains {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
-    {dep : ι → ℕ} {n : ℕ} {a e σ : ℝ} {w : ℝ × ℝ} (S : Chart p dep n a e σ w) (v : ℝ) : Prop :=
+    {dep : ι → ℕ} {n : ℕ} {a e σ : ℝ} {w : ℝ × ℝ} (S : Chart p dep n a e σ w) (D : Finset (v973332 dep)) (v : ℝ) : Prop :=
   let b := Fintype.card (v973332 dep)
   let P := parameters b n a e σ w
-  let V := S.Z.G.v121055 (lattice p P 0)
+  let V := S.Z.G.v121055 (lattice p P D 0)
   v - 3 / 2 * b / σ ≤ w553964 V - w553964 (V ⊓ S.Z.kernel ⌈P.N⌉₊)
 
 variable [DecidableEq B]

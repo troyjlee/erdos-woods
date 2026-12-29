@@ -87,7 +87,10 @@ theorem lower_rule (data : Family p L a q t len) (hl : 0 < L)
   intro G hG
   rw [show (17/16 + 1/10000:ℝ) = 10626/10000 by norm_num] at hG
   have he := e_pos
-  exact admit q t hl (works G ((Bridge.ordinary (by positivity)).mpr hG))
+  obtain ⟨ord,accept⟩ := works G ((Bridge.ordinary (by positivity)).mpr hG)
+  refine ⟨(Bridge.ordinary hl).mp ord,fun sub => ?_⟩
+  have light := projected_cost he hl hG sub
+  exact (admit q t hl (accept ((weighted_cost (by positivity)).mpr light))).choose_spec
 
 
 open MvPolynomial ErdosWoods.Three.Witt
@@ -112,7 +115,7 @@ theorem lower_at (a : Data N) (hn : 2 ≤ N) (big : 1152921504606846976 ≤ L)
   have localOrders : z.Local (weight a.row) (filters p a) := local_tests (on_nodes a.row)
   obtain ⟨A,w⟩ := Chart.witness hp pos b (plain p (Closed p)) localOrders
     (weights p (Closed p)) (cost_const _) (cost_const _) nz val (Threshold.outside (Closed p) hn avoid)
-  exact lower w (revalue w.weighted) big (by omega) (standard_cost p (Closed p))
+  exact lower w (revalue w.weighted) big (by omega)
 
 theorem tested (hn : 2 ≤ N) (hq : 1 < q) (hp : scale < p) (hl : scale ≤ L)
     (avoid : ¬p ∣ Blocks.cubic N) (ht : Inverse q p t) (data : Family p L a q t len) :

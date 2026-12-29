@@ -33,29 +33,25 @@ theorem var_ne {σ : ℝ} (hσ : 0 < σ) (β : Labels) : var σ β ≠ 0 := by
   have h : 0 < (var σ β:ℝ) := by rw [var_eq]; positivity
   exact (NNReal.coe_pos.mp h).ne'
 
-def home (σ : ℝ) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 6 0 (Simplex.free depth))
+/-- Leave the second coordinate of X₀ until last among the level-one shifts.
+This reserves a full width each for S and Y in the lower test. -/
+def last : Labels := Ambient.snd (.x 0) rfl
+
+theorem last_eq : last.1.2 = 1 := rfl
+
+def free := insert last (Finset.univ.filter fun β : Labels => β.1.2 = 0)
+
+def home (σ : ℝ) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 6 0 free)
 def outlier (σ : ℝ) : ℝ :=
   (w733344 (w957165 depth) (σ^2)).real {ω | ∃ β : Labels, (params σ).R ≤ (ω β).2}
 def shift (σ : ℝ) (I : Finset Labels) (β : Labels) : ℝ :=
   if β ∈ I then (⌈(params σ).N⌉₊:ℝ) else 0
-def moved (σ : ℝ) (I : Finset Labels) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 0 (shift σ I) (Simplex.free depth))
-
-private theorem live : ∃ β : Labels, β.1.2 = 1 := ⟨Ambient.snd .s rfl,rfl⟩
-
-def last : Labels := live.choose
-
-theorem last_eq : last.1.2 = 1 := live.choose_spec
+def moved (σ : ℝ) (I : Finset Labels) : ℝ := (Simplex.kernel (var σ)).real (Simplex.chamber (params σ) 0 (shift σ I) free)
 
 def priority (β : Labels) : ℕ := if β = last then 1 else 2 * β.1.2
 
-theorem free_eq :
-    Simplex.free depth = insert last (Finset.univ.filter fun β : Labels => β.1.2 = 0) := by
-  classical
-  ext i
-  simp [Simplex.free, Simplex.extra, live,last, or_comm]
-
-theorem free_card : (Simplex.free depth).card = 12 := by
-  rw [free_eq, Finset.card_insert_of_notMem (by simp [last_eq])]
+theorem free_card : free.card = 12 := by
+  rw [free, Finset.card_insert_of_notMem (by simp [last_eq])]
   suffices (Finset.univ.filter fun β : Labels => β.1.2 = 0).card = 11 by omega
   let f : ↥(Finset.univ.filter fun β : Labels => β.1.2 = 0) ≃ Axis :=
     { toFun := fun i => i.val.val.1
@@ -68,7 +64,7 @@ theorem free_card : (Simplex.free depth).card = 12 := by
 open Refine.Tilt (surcharge fee fee_prefix)
 
 theorem gap {σ : ℝ} (h : m ≤ σ) :
-    (6*(Fintype.card Labels:ℝ)+3)*(params σ).Δ + (params σ).N +
+    (81/16*(Fintype.card Labels:ℝ)+3)*(params σ).Δ + (params σ).N +
       6*Fintype.card Labels + 24 ≤ 144011/1000000*σ := by
   norm_num [count,params,parameters,apertures,radius,W]
   linarith only [huge σ h]
@@ -107,7 +103,7 @@ theorem moved_bound {σ : ℝ} (h : m ≤ σ) {I : Finset Labels} (hI : upperOnl
     unfold shift
     split
     · rename_i h
-      rw [free_eq] at hi
+      rw [free] at hi
       rcases Finset.mem_insert.mp hi with rfl | hi
       · exact (hlast h).elim
       have : i.1.2 = 0 := (Finset.mem_filter.mp hi).2

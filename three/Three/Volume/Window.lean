@@ -49,7 +49,8 @@ def gap [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (e : ℝ) (T T' : Finse
 /-- The lower test spends a fraction r of the tolerance on the auxiliary
 multiplier. A full box uses r = 2. The smaller simplex uses r = 17/16. -/
 structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι → ℕ) (N e : ℝ) (k : ℕ)
-    (y : V → ι → ℤ) (len : w689164 (w667447 ι V) → w689164 (w667447 ι V) → ℝ) (r : ℝ := 2) : Prop where
+    (y : V → ι → ℤ) (len : w689164 (w667447 ι V) → w689164 (w667447 ι V) → ℝ) (r : ℝ := 2)
+    (cuts : List (Finset ι × ℝ) := []) : Prop where
   nonneg : ∀ x x', 0 ≤ len x x'
   triangle : ∀ x x' x'', len x x'' ≤ len x x' + len x' x''
   inf_le : ∀ x x' x'', len x (x' ⊓ x'') ≤ len x x' + len x x''
@@ -61,6 +62,7 @@ structure Tuned [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact p.Prime] (dep : ι
   lower : ∀ (z : V) (T : Finset ι) (a : ℝ) (K : w689164 (w667447 ι V)) (F : v129527 (w702044 p) dep), T.Nonempty → (r + 1/10000) * e ≤ a → (T = Finset.univ ∨ 3*e ≤ a) →
     K.v783589 (w667447.v364617 k) → w756867 K ≤ k → ev (w702044 p) dep (w664217 p (w702044 p) (y z)) F ≠ 0 →
     (∀ G ∈ w240864 p dep (w702044 p) 1 ((r + 1/10000) * e * N), ∃ h : F * G ∈ w722469 p dep (w702044 p) N,
+      (∀ d ∈ cuts, G ∈ w240864 p dep (w702044 p) (w502878 d.1) ((d.2 + 1/10000) * e * N)) →
       (⟨F * G, h⟩ : w722469 p dep (w702044 p) N) ∈ w949381.w465421 p dep N y (K.map (refund dep e))) →
     1 ≤ len (.atom (.t z T a)) K
 
@@ -99,7 +101,7 @@ theorem Tuned.original (h : Tuned p dep N e k y len) (hn : 0 ≤ N) (he : 0 ≤ 
     refine h.lower z T a K F ht (by linarith) (Or.inr ha) hk sz nz ?_
     intro G hG
     obtain ⟨hg,mem⟩ := hyp G (w376082 (mul_le_mul_of_nonneg_right (by linarith) hn) hG)
-    exact ⟨hg,relax hn he K mem⟩
+    exact ⟨hg,fun _ => relax hn he K mem⟩
 
 def Shifted : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι V : Type) [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (N e : ℝ) (_ : 0 ≤ N)
   (y y' : V → ι → ℤ) (K : w689164 (w667447 ι V)), (∀ v l, y v l ≡ y' v l [ZMOD (p : ℤ) ^ dep l]) →
