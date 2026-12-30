@@ -227,20 +227,26 @@ In other words, some prime exponent increases by a factor greater than 9
 at the center or greater than 22 at an endpoint. This applies for either
 parity of $s$. The general all-dividing case remains open.
 
-Each position also satisfies $y\nmid x^6$, $Y\nmid X^8$ and $y+2\nmid(x+2)^6$.
-The [center argument](three/README.md#the-eighth-power-at-the-center)
-excludes $Y\mid X^9$ whenever $X^2\mid Y$.
-
-The [center exponent bound](three/README.md#the-center-exponent-ratio) gives
-$Y^3\nmid X^{26}$ in every all-dividing triple. Thus some prime $p\mid X$
-satisfies $v_p(Y)/v_p(X)>26/3$. If $Y\mid X^9$, a different prime has
-ratio below $4/3$. For fourth-power-free $X$ these two ratios must then be exactly
-nine and one.
-
-If $Y\mid X^9$, the [size bounds](three/README.md#the-mixed-exponent-bound) give
+There are also separate restrictions at the [two endpoints](three/README.md#tenth-powers-at-the-two-endpoints)
+and the [center](three/README.md#the-center-exponent-ratio), with no assumption on the size of $Y$ relative to $X$.
 
 $$
-1024X^{22}<s^{13},\qquad X^{61}<8Y^{13},\qquad Y^{13}<8X^{69}.
+\bigl(y\nmid x^{10}\ \text{or}\ y+2\nmid(x+2)^{10}\bigr)
+\qquad\text{and}\qquad Y^7\nmid X^{61}.
+$$
+
+At least one endpoint has a prime whose exponent increases by a factor greater
+than ten. Each endpoint separately has a ratio greater than six. At the
+center some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>61/7$.
+
+If $Y\mid X^9$, a different prime $q\mid X$ has ratio below $9/7$. In particular
+$X^9\nmid Y^7$, and the two ratios differ by more than $52/7$.
+This [also excludes](three/README.md#the-eighth-power-at-the-center) $X^2\mid Y$.
+For fourth-power-free $X$ the two ratios must then be exactly nine and one.
+The [size bounds](three/README.md#a-two-sided-bound-in-the-ninth-power-case) give
+
+$$
+2^{15}X^{26}<s^{15},\qquad X^{71}<Y^{15}<X^{79}.
 $$
 
 Here are the [endpoint bounds](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
@@ -257,7 +263,8 @@ is a strict lower bound on the largest prime exponent ratio there.
 For [even $s$](three/README.md#the-mixed-exponent-bound), we also have
 $X^{331}<Y^{67}<X^{339}$, and the two center ratios are exactly nine
 and one. An [even center](three/README.md#even-centers-dividing-a-ninth-power)
-forces even $s$ and either $60\mid X$ or $8\mid X$.
+forces even $s$ and either $60\mid X$ or $8\mid X$. When $60\nmid X$,
+[at least six distinct primes](three/Three/BeneluxTraceTen.lean) divide $X$ and at least ten divide $x(x+1)(x+2)$.
 
 If $Y\mid X^9$, $X$ is odd and $s\equiv2\pmod4$, the [odd center theorem](three/README.md#odd-centers-with-twice-an-odd-multiplier)
 also gives $X\equiv\pm1,\pm11\pmod{40}$.

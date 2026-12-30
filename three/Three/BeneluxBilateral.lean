@@ -25,6 +25,13 @@ import Three.BeneluxTurnMixed
 import Three.BeneluxTurnWindow
 import Three.BeneluxSixthCenter
 import Three.BeneluxThirdCenter
+import Three.BeneluxSeventhSpread
+import Three.BeneluxSeventhPlusCenter
+import Three.BeneluxSeventhBothCenter
+import Three.BeneluxTraceTen
+import Three.BeneluxEndsEight
+import Three.BeneluxEndsNine
+import Three.BeneluxEndsTen
 import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport

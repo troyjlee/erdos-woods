@@ -731,6 +731,38 @@ example : MeanScaleReference.Shared.center_jump_26 := ErdosWoods.Three.Benelux.S
 
 example : MeanScaleReference.Shared.fourth_free_extremes := ErdosWoods.Three.Benelux.Shared.fourth_free_extremes
 
+example : MeanScaleReference.Shared.no_endpoint_eighths := ErdosWoods.Three.Benelux.Shared.no_endpoint_eighths
+
+example : MeanScaleReference.Shared.no_endpoint_ninths := ErdosWoods.Three.Benelux.Shared.no_endpoint_ninths
+
+example : MeanScaleReference.Shared.no_endpoint_tenths := ErdosWoods.Three.Benelux.Shared.no_endpoint_tenths
+
+example : MeanScaleReference.Shared.endpoint_jump_ten := ErdosWoods.Three.Benelux.Shared.endpoint_jump_ten
+
+example : MeanScaleReference.Dividing.window15_tight := ErdosWoods.Three.Benelux.Dividing.window15_tight
+
+example : MeanScaleReference.Dividing.Nine.Seventh.both_twenty_five := ErdosWoods.Three.Benelux.Dividing.Nine.Seventh.both_twenty_five
+
+example : MeanScaleReference.Shared.even_center_ten := ErdosWoods.Three.Benelux.Shared.even_center_ten
+
+example : MeanScaleReference.Shared.no_center_113 := ErdosWoods.Three.Benelux.Shared.no_center_113
+
+example : MeanScaleReference.Shared.center_separated_113 := ErdosWoods.Three.Benelux.Shared.center_separated_113
+
+example : MeanScaleReference.Shared.center_straddle_61 := ErdosWoods.Three.Benelux.Shared.center_straddle_61
+
+example : MeanScaleReference.Shared.center_separated_61 := ErdosWoods.Three.Benelux.Shared.center_separated_61
+
+example : MeanScaleReference.Shared.no_center_61 := ErdosWoods.Three.Benelux.Shared.no_center_61
+
+example : MeanScaleReference.Shared.center_low_9 := ErdosWoods.Three.Benelux.Shared.center_low_9
+
+example : MeanScaleReference.Shared.center_jump_61 := ErdosWoods.Three.Benelux.Shared.center_jump_61
+
+example : MeanScaleReference.Shared.center_spread_52 := ErdosWoods.Three.Benelux.Shared.center_spread_52
+
+example : MeanScaleReference.Shared.center_fourth_obstruction := ErdosWoods.Three.Benelux.Shared.center_fourth_obstruction
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

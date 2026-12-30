@@ -1,6 +1,6 @@
 import Three.BeneluxOrbitHeight
 import Three.BeneluxTraceMixed
-import Three.BeneluxTraceLength
+import Three.BeneluxTraceCenter
 
 /-! # Consequences of the new restrictions on the orbit through zero -/
 
@@ -26,13 +26,17 @@ theorem Trace.parameters {X V W : ℕ} (tr : Trace X V W) (eight : 8∣X) :
     ∃ Z n : ℕ, 0<Z ∧ 16∣Z ∧ V+W=2*X^4+Z*(X^2-1)^2 ∧
       66≤n ∧ ¬8∣n+1 ∧ ¬9∣n+1 ∧ ¬21∣n+1 ∧ ¬33∣n+1 ∧ ¬49∣n+1 ∧
       ((∀ p : ℕ, p.Prime → p∣n+1 → p∣Z) ∧
+       (if 4∣n+1 then 8 else if 2∣n+1 then 7 else 6) ≤ X.primeFactors.card ∧
+       (let k := if 2∣n+1 then (n+1)/2 else if 4∣n then n+1 else 2*n+1
+        Z < 5*(k/4+1)*4^(k/4)) ∧
        (n+1).primeFactorsList.length≤3 ∧
        (n+1∣Z ∨ ∃ p : ℕ, p.Prime ∧ n+1=p^3) ∧
        (2∣n+1 → ∃ p : ℕ, 41<p ∧ p.Prime ∧ p∣Z ∧ (n+1=2*p ∨ n+1=4*p)) ∧
        (Odd (n+1) → (n+1).Prime ∨
          (∃ p q : ℕ, n+1=p*q ∧ p.Prime ∧ q.Prime ∧ p≤q ∧ p%4=3) ∨
          (∃ p q r : ℕ, n+1=p*q*r ∧ p.Prime ∧ q.Prime ∧ r.Prime ∧ p≤q ∧ q≤r ∧
-           p%4=3 ∧ q%4=3 ∧ r < 2*(p*q/4)+3)) ∧
+           p%4=3 ∧ q%4=3 ∧ r < 2*(p*q/4)+3 ∧ Z^2 < 2^(p+1) ∧ 23≤p ∧
+           (n+1∣Z → 47≤p) ∧ (47≤p ∨ n+1=p^3))) ∧
        (∀ p : ℕ, p.Prime → ¬p^4∣2*n+1) ∧
        (∀ p : ℕ, p.Prime → p^2∣2*n+1 → 2*n+1<p^4) ∧
        (4≤(2*n+1).primeFactorsList.length →
@@ -64,10 +68,16 @@ theorem Trace.parameters {X V W : ℕ} (tr : Trace X V W) (eight : 8∣X) :
     orbit_other_composite test.high test.ev idx sq,cl,a,b,bound.1,bound.2,l,r⟩
   · have st := orbit_stride z (by omega) (by exact_mod_cast eight) pr sq
     have big : 5≤n+1 := by omega
-    exact ⟨fun _ hp dp => st.support hp dp,st.length_le big e,st.dvd_or_cube big e,
-      st.even_shape big e,st.odd_shape (by omega),fun _ hp => st.no_fourth big e sq hp,
+    refine ⟨fun _ hp dp => st.support hp dp,trace_center_count z (by omega) (by omega) eight pr,
+      st.exp_parameter (by omega) e sq,st.length_le big e,st.dvd_or_cube big e,
+      st.even_shape big e,?_,fun _ hp => st.no_fourth big e sq hp,
       fun _ hp dv => lt_of_not_ge (st.no_small_square big e sq hp dv),
       st.other_middle big e sq,st.other_long big e sq⟩
+    intro odd
+    rcases st.odd_shape (by omega) odd with h|h|⟨p,q,t,eq,hp,hq,ht,pq,qt,cp,cq,low⟩
+    · exact .inl h
+    · exact .inr (.inl h)
+    exact .inr (.inr ⟨p,q,t,eq,hp,hq,ht,pq,qt,cp,cq,low,st.triple eq odd hp pq qt cp cq⟩)
   intro p hp dp ne low
   exact_mod_cast test.small_prime hp dp ne low
 

@@ -91,13 +91,17 @@ theorem even_center_orbit {x y : ℕ} (hx : 0<x) (lt : x<y)
       0<Z ∧ 16∣Z ∧ V+B=2*(x+1)^4+Z*((x+1)^2-1)^2 ∧
       66≤n ∧ ¬8∣n+1 ∧ ¬9∣n+1 ∧ ¬21∣n+1 ∧ ¬33∣n+1 ∧ ¬49∣n+1 ∧
       ((∀ p : ℕ, p.Prime → p∣n+1 → p∣Z) ∧
+       (if 4∣n+1 then 8 else if 2∣n+1 then 7 else 6) ≤ (x+1).primeFactors.card ∧
+       (let k := if 2∣n+1 then (n+1)/2 else if 4∣n then n+1 else 2*n+1
+        Z < 5*(k/4+1)*4^(k/4)) ∧
        (n+1).primeFactorsList.length≤3 ∧
        (n+1∣Z ∨ ∃ p : ℕ, p.Prime ∧ n+1=p^3) ∧
        (2∣n+1 → ∃ p : ℕ, 41<p ∧ p.Prime ∧ p∣Z ∧ (n+1=2*p ∨ n+1=4*p)) ∧
        (Odd (n+1) → (n+1).Prime ∨
          (∃ p q : ℕ, n+1=p*q ∧ p.Prime ∧ q.Prime ∧ p≤q ∧ p%4=3) ∨
          (∃ p q r : ℕ, n+1=p*q*r ∧ p.Prime ∧ q.Prime ∧ r.Prime ∧ p≤q ∧ q≤r ∧
-           p%4=3 ∧ q%4=3 ∧ r < 2*(p*q/4)+3)) ∧
+           p%4=3 ∧ q%4=3 ∧ r < 2*(p*q/4)+3 ∧ Z^2 < 2^(p+1) ∧ 23≤p ∧
+           (n+1∣Z → 47≤p) ∧ (47≤p ∨ n+1=p^3))) ∧
        (∀ p : ℕ, p.Prime → ¬p^4∣2*n+1) ∧
        (∀ p : ℕ, p.Prime → p^2∣2*n+1 → 2*n+1<p^4) ∧
        (4≤(2*n+1).primeFactorsList.length →
