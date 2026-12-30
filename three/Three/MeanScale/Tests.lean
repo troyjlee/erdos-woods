@@ -583,6 +583,16 @@ example : MeanScaleReference.Dividing.center_window := ErdosWoods.Three.Benelux.
 
 example : MeanScaleReference.Shared.center_extremes := ErdosWoods.Three.Benelux.Shared.center_extremes
 
+example : MeanScaleReference.Regular.of_small_divisor := ErdosWoods.Three.Benelux.Regular.of_small_divisor
+
+example : MeanScaleReference.Regular.jumps := ErdosWoods.Three.Benelux.Regular.jumps
+
+example : MeanScaleReference.Regular.support := ErdosWoods.Three.Benelux.Regular.support
+
+example : MeanScaleReference.Shared.even_split := ErdosWoods.Three.Benelux.Shared.even_split
+
+example : MeanScaleReference.Shared.ninth_endpoints := ErdosWoods.Three.Benelux.Shared.ninth_endpoints
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

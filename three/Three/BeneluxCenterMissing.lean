@@ -13,7 +13,7 @@ set_option autoImplicit false
 namespace ErdosWoods.Three.Benelux.Dividing
 open Vieta
 
-private theorem parameter {D V W h : ℤ} (v : V=1+h*(D-1)) (prod : V*W=D^4) :
+theorem conic_parameter {D V W h : ℤ} (v : V=1+h*(D-1)) (prod : V*W=D^4) :
     ∃ z : ℤ, (D+(1-h))^2 = z*V := by
   refine ⟨(D+1)^2*V-2*h*(D+1)*D^2+h^2*W,?_⟩
   have e : D+(1-h)=(D+1)*V-h*D^2 := by rw [v];ring
@@ -40,7 +40,7 @@ private theorem missing {X V W : ℕ} (xp : 0<X) (prod : V*W=X^8)
     rw [←n,a]
     exact ⟨(X^2 : ℤ),by unfold N;ring⟩
   have pr : (V:ℤ)*W=((X:ℤ)^2)^4 := by rw [←pow_mul];exact_mod_cast prod
-  obtain ⟨z,eq⟩ := parameter v pr
+  obtain ⟨z,eq⟩ := conic_parameter v pr
   have pos : 0<z := pos_of_mul_pos_left (eq ▸ sq_pos_of_ne_zero f) (by omega : 0≤(V:ℤ))
   have law : Law z (X^2 : ℤ) (1-h) := by unfold Law;rw [n];exact eq
   by_contra! all

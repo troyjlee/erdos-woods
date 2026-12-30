@@ -14,7 +14,7 @@ middle integer and lies strictly between consecutive squares.
 set_option autoImplicit false
 namespace ErdosWoods.Three.Benelux.Vieta
 
-private theorem not_three {z X : ℕ} (hz : 0 < z)
+theorem nonsquare_three {z X : ℕ} (hz : 0 < z)
     (e : X^2=z*(z+2)*(z+1)) : False := by
   have co : (z*(z+2)).Coprime (z+1) :=
     Nat.Coprime.mul_left (by simp) (show (z+1).Coprime (z+1+1) by simp).symm
@@ -59,7 +59,7 @@ theorem covered_square {z v : ℤ} {X : ℕ} (xp : 0<X) (hz : 0<z)
       · exact hv (by rw [ev];rfl)
       rw [(orbit_odd z 1).2] at eu
       simp only [U] at eu
-      apply not_three (X:=X) (z:=z.toNat) (by omega)
+      apply nonsquare_three (X:=X) (z:=z.toNat) (by omega)
       zify
       rw [Int.toNat_of_nonneg hz.le]
       linarith only [eu]

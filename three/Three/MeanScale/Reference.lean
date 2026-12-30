@@ -61,6 +61,7 @@ def dividing_interval : Prop :=
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
       (y+1 ∣ (x+1)^9 →
         ((x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17) ∧
+        (Even s → (¬ y∣x^8) ∧ (¬ y+2∣(x+2)^8) ∧ ¬(y∣x^16 ∧ y+2∣(x+2)^16)) ∧
         (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
           (y+1).factorization p=9*(x+1).factorization p ∧
           (y+1).factorization q=(x+1).factorization q))) ∧
@@ -1837,6 +1838,36 @@ def Shared.center_extremes : Prop :=
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
       (y+1).factorization p=9*(x+1).factorization p ∧
       (y+1).factorization q=(x+1).factorization q
+
+def Regular.of_small_divisor : Prop :=
+  ∀ {x y V U W D : ℕ}, 0<x → 1<V → y=x*U → y+2=(x+2)*W → y+1=(x+1)*V →
+    (U*W).gcd (x*(x+2)) ∣ D → 4≤D → D^15<V^2 →
+    (¬y ∣ x^8) ∧ (¬y+2 ∣ (x+2)^8) ∧ ¬(y ∣ x^16 ∧ y+2 ∣ (x+2)^16)
+
+def Regular.jumps : Prop :=
+  ∀ {x y R S s : ℕ}, 1000≤x+1 → x<y → x ∣ y → x+2 ∣ y+2 → 1<R → 1<S →
+    R.Coprime S → x+1=R*S → y+1=(x+1)*R^8 → y-x=x*(x+1)*(x+2)*s →
+    (¬y ∣ x^8) ∧ (¬y+2 ∣ (x+2)^8) ∧ ¬(y ∣ x^16 ∧ y+2 ∣ (x+2)^16)
+
+def Regular.support : Prop :=
+  ∀ {x y R S V U W s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → y+2=(x+2)*W → x+1=R*S → y+1=(x+1)*V → V=R^8 → y-x=x*(x+1)*(x+2)*s →
+    ∃ t : ℤ, (R:ℤ)^4-S^4=t*((x:ℤ)*((x:ℤ)+2)) ∧
+      (U*W).primeFactors.prod id ∣ (U*W).gcd (x*(x+2)) ∧
+      (U*W).gcd (x*(x+2)) ∣ (4*t^2-25).natAbs
+
+def Shared.even_split : Prop :=
+  ∀ {x y s V B : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → y+1=(x+1)*V → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → Even s →
+    (x+1)^9=(y+1)*B →
+    (∃ R S : ℕ, 1<R ∧ 1<S ∧ x+1=R*S ∧ R.Coprime S ∧ V=R^8 ∧ B=S^8) ∨
+    (8∣x+1 ∧ s%32=2 ∧ ∃ Z : ℕ, 0<Z ∧ 16∣Z ∧ Z∣V ∧ Z∣B ∧ Z∣(x+1)^2 ∧
+      V+B=2*(x+1)^4+Z*((x+1)^2-1)^2 ∧ (4*Z-25)^15<V^2 ∧ (4*Z-25)^15<B^2)
+
+def Shared.ninth_endpoints : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → Even s → y+1∣(x+1)^9 →
+    (¬y ∣ x^8) ∧ (¬y+2 ∣ (x+2)^8) ∧ ¬(y ∣ x^16 ∧ y+2 ∣ (x+2)^16)
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
