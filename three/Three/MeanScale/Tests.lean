@@ -560,3 +560,11 @@ example : MeanScaleReference.Shared.dividing_start := ErdosWoods.Three.Benelux.S
 example : MeanScaleReference.Shared.dividing_powers := ErdosWoods.Three.Benelux.Shared.dividing_powers
 
 example : MeanScaleReference.Shared.dividing_exponents := ErdosWoods.Three.Benelux.Shared.dividing_exponents
+
+example : MeanScaleReference.Shared.odd_power_neighbor := ErdosWoods.Three.Benelux.Shared.odd_power_neighbor
+
+example : MeanScaleReference.Shared.square_center_primes := ErdosWoods.Three.Benelux.Shared.square_center_primes
+
+example : MeanScaleReference.Shared.two_prime_center := ErdosWoods.Three.Benelux.Shared.two_prime_center
+
+example : MeanScaleReference.Shared.sparse_start := ErdosWoods.Three.Benelux.Shared.sparse_start

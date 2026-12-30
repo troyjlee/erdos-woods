@@ -193,7 +193,9 @@ def main (args : List String) : IO Unit := do
        `Powers.spacing, `Powers.no_two_cubes, `Powers.common_gap,
        `Powers.coprime_exponents, `Shared.pell_small, `Shared.dyadic_exclusion,
        `Shared.balanced_exclusion, `Shared.five_restrictions, `Shared.power_residue,
-       `Shared.dividing_start, `Shared.dividing_powers, `Shared.dividing_exponents]
+       `Shared.dividing_start, `Shared.dividing_powers, `Shared.dividing_exponents,
+       `Shared.odd_power_neighbor, `Shared.square_center_primes, `Shared.two_prime_center,
+       `Shared.sparse_start]
   | ["benelux"] =>
     verify `Three.BeneluxCases `ErdosWoods.Three.Benelux
       [`gap_dvd, `determinant, `obstruction, `sufficient,

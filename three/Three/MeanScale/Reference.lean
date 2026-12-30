@@ -1765,6 +1765,33 @@ def Shared.dividing_exponents : Prop :=
     ∀ {i j a b m n : ℕ}, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)
 
+def Shared.odd_power_neighbor : Prop :=
+  ∀ {p j B : ℕ}, p.Prime → p≠2 → 9<p^j →
+    (∀ q : ℕ, q.Prime → q ∣ B → q=2) → (p^j+1=B ∨ B+1=p^j) → p^j=p
+
+def Shared.square_center_primes : Prop :=
+  ∀ {x y : ℕ}, 9<x → x.primeFactors=y.primeFactors →
+    4*(x+1)^2 ≤ y → IsSquare (y+1) →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠2 ∧ q≠2 ∧ p≠q ∧ p∣x ∧ q∣x
+
+def Shared.two_prime_center : Prop :=
+  ∀ {x y p q r u : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    8 ∣ x → (∀ d : ℕ, d.Prime → d ∣ x → d=2 ∨ d=p) →
+    (∀ d : ℕ, d.Prime → d ∣ x+1 → d=q ∨ d=r) →
+    (∀ d : ℕ, d.Prime → d ∣ x+2 → d=2 ∨ d=u) →
+    q.Prime → r.Prime → u.Prime → u≠2 → q ∣ x+1 → (q%8=3 ∨ q%8=5) → IsSquare (x+1)
+
+def Shared.sparse_start : Prop :=
+  ∀ {x y p q r u : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    8 ∣ x → (∀ d : ℕ, d.Prime → d ∣ x → d=2 ∨ d=p) →
+    (∀ d : ℕ, d.Prime → d ∣ x+1 → d=q ∨ d=r) →
+    (∀ d : ℕ, d.Prime → d ∣ x+2 → d=2 ∨ d=u) →
+    q.Prime → r.Prime → u.Prime → u≠2 → q ∣ x+1 → (q%8=3 ∨ q%8=5) → False
+
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →
     ((x.primeFactors = y.primeFactors ∧

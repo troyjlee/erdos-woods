@@ -11,7 +11,7 @@ import json
 import re
 from functools import lru_cache
 from itertools import product
-from math import gcd
+from math import gcd, isqrt
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parents[1] / "Three" / "BeneluxLiftTable.lean"
@@ -116,11 +116,62 @@ def verify():
     print(f"All {x-2} rows agree. Largest modulus {m} at x={start}.")
 
 
+def extended():
+    """Exploratory run outside the interval certified in Lean.
+
+    First try larger moduli built from the three supports. For a
+    surviving class b in the center, y+1 is square if (x+1)*b is
+    square. Shared.square_center_primes then requires two distinct
+    odd primes in x, using the size bound Shared.cubic_gap.
+    """
+    extra = []
+    for x in range(1000, 10000):
+        _, pending = search(x)
+        if pending:
+            extra.append((x, pending))
+    print(f"{len(extra)} starts remain with moduli up to 1023.")
+    residual = []
+    for x, todo in extra:
+        moduli = {m for n in (x, x + 1, x + 2) for p in primes(n)
+                  for m in (p, n, 2*p, 3*p, 4*p, 5*p, 7*p) if m > 1023}
+        for m in sorted(moduli):
+            todo = survivors(todo, [closure(x + i, m) for i in range(3)], m)
+            if not todo:
+                break
+        if todo:
+            residual.append((x, todo))
+    print(f"{len(residual)} starts remain after the larger support-based moduli.")
+    unresolved = []
+    for x, todo in residual:
+        if len([p for p in primes(x) if p != 2]) < 2:
+            todo = [(a, b, c) for a, b, c in todo
+                    if isqrt((x + 1) * b) ** 2 != (x + 1) * b]
+        if not todo:
+            print(f"Square center rules out the remaining classes at x={x}.")
+            continue
+        for m in range(1024, 10000):
+            todo = survivors(todo, [closure(x + i, m) for i in range(3)], m)
+            if not todo:
+                print(f"Modulus {m} rules out the remaining classes at x={x}.")
+                break
+        if todo:
+            unresolved.append((x, todo))
+    if unresolved:
+        raise ValueError(f"Surviving starts and classes: {unresolved}")
+    print("No survivors for 1000 <= x < 10000 in this Python search.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rows", type=int, nargs=2, metavar=("START", "STOP"),
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--extended", action="store_true",
+                       help="run the separate exploratory search for 1000 <= x < 10000")
+    group.add_argument("--rows", type=int, nargs=2, metavar=("START", "STOP"),
                         help="search START <= x < STOP and print JSON lines")
     args = parser.parse_args()
+    if args.extended:
+        extended()
+        return
     if args.rows is None:
         verify()
         return

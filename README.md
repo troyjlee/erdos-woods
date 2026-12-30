@@ -224,6 +224,13 @@ argument above that threshold, including 1,000. If two quotients are $a^m,b^n$,
 then $\gcd(m,n)$ is coprime to 6. [The exponents are coprime](three/README.md#which-exponents-can-be-shared)
 when $64(y-x)\le x^{11}$. The proof uses no upper bound on $y$ to exclude two cubes.
 
+Lean also [excludes a family with few prime divisors](three/README.md#when-each-endpoint-has-at-most-one-odd-prime).
+If $8\mid x$ and each endpoint has at most one odd prime divisor, the center
+cannot have at most two distinct primes with one congruent to 3 or 5 modulo 8.
+A [separate Python search](three/README.md#a-separate-numerical-extension-to-10000)
+found no surviving starts from 1,000 through 9,999. The Lean proof for all
+smaller starts covers $x<1000$.
+
 These [restrictions](three/README.md#when-all-three-entries-divide)
 leave the general case of three divisibilities open.
 

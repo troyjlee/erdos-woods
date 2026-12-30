@@ -18,5 +18,6 @@ import Three.BeneluxLiftBalance
 import Three.BeneluxPowerStrong
 import Three.BeneluxQuotBound
 import Three.BeneluxScoreFilter
+import Three.BeneluxSquareCorner
 
 /-! # Restrictions using both orientations of a matching triple -/

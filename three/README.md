@@ -916,6 +916,33 @@ With $s=2(N+1)$, [Pell descent](Three/BeneluxLiftPell.lean) proves $d\mid w,T$ w
 
 The [five-number test](Three/BeneluxRankResult.lean) restricts any nontrivial multiplicative relation among $U,V,W,2N+3,N$. It requires $3\mid N$ and two distinct primes other than 3 dividing $x+1$. One divides both $N$ and $V$, the other neither. Moreover $M=N/3^{v_3(N)}$ must be a square or an odd power $P^j$ with $j\ge5$, $P$ even and $P\equiv1\pmod3$. In the nonsquare case $9216\mid N$, $24\mid x+1$ and $V$ is square. These restrictions concern possible relations. A matching triple can still have five independent numbers.
 
+### When each endpoint has at most one odd prime
+
+The [new exclusion](Three/BeneluxSquareCorner.lean) rules out a dividing match under the following conditions, counting distinct primes throughout.
+
+* $8\mid x$.
+* Each of $x$ and $x+2$ has at most one odd prime divisor.
+* $x+1$ has at most two prime divisors. At least one, say $q$, is 3 or 5 modulo 8.
+
+There is no upper cutoff on either start. For example, the test applies to $1136=2^4\cdot71$, $1137=3\cdot379$, $1138=2\cdot569$.
+
+First, if $y+1$ is square, [the left endpoint needs two odd prime factors](Three/BeneluxOddNeighbor.lean). For example, when $y+1=(2v+1)^2$, we have $y=4v(v+1)$. With at most one odd prime $p$ in $y$, the even member of this consecutive pair is a power of two and the odd member is a power of $p$. An odd prime power greater than 9 adjacent to a power of two is prime. This follows by factoring the sum or difference with 1, separating odd and even exponents. The size bound $4(x+1)^2\le y$ would then give $p>x$, contradicting $p\mid x$.
+
+Now $x+2$ and $y+2$ are both 2 modulo 4 and 1 modulo $q$. Since 2 is a nonsquare modulo $q$, neither is twice a square. Their squarefree parts must therefore coincide. The [two-position obstruction](Three/BeneluxSquareSieve.lean) forces different squarefree parts at the center. But $x+1$ and $y+1$ are both 1 modulo 8. Among the nontrivial squarefree products of the center primes, at most one is 1 modulo 8, since $q$ is 3 or 5 modulo 8. Thus a center is square and it must be the smaller one.
+
+Finally write $x+1=t^2$. Since $x\ge1000$, the two consecutive integers $(t-1)/2,(t+1)/2$ are both greater than 9. Again one is a power of two and the other a prime. Hence $16\mid x$, and neither 3 nor 5 divides $x$. It follows that $3\mid t$ and $5\mid t$ or $5\mid x+2$.
+
+* If $5\mid x+2$, then $x+2=2\cdot5^j$. Reduction modulo 3 forces $j$ odd, contradicting $16\mid x$.
+* If $5\mid t$, then $t$ has only primes 3 and 5. One of $t\pm1$ is a power of two. Modulo 15 this forces $t+1=z^2$ with $z$ a power of two. Now $z-1,z+1$ are coprime odd factors of $t$, each greater than 9. Each must be a prime power, again impossible next to a power of two with only the primes 3 and 5 available.
+
+### A separate numerical extension to 10,000
+
+The [Python search](benelux-search/dividing.py) with `--extended` found no surviving classes for $1000\le x<10000$. The Lean certificate for consecutive starts currently stops at 999. Of the 37 starts surviving moduli through 1023 in the extended search, 33 fell to larger moduli using divisors of the entries. The square-center test eliminated the remaining classes at $2648,4568,8408$. Modulus 8541 eliminated the last class at $6768$. The calculation puts no upper bound on $y$.
+
+~~~sh
+python3 -I benelux-search/dividing.py --extended
+~~~
+
 ### Cases and searches for the size tests
 
 * [Equal powers](Three/BeneluxSizeWitness.lean). If either column has equal positive powers, both original tests pass at $(1,0)$. In the classical family $a+2=2^t$, $b+1=(a+1)^2$ one has $S=a/2$, $G(a,b)=a/2$ and $G(a+1,b+1)=a+1$.
@@ -1323,7 +1350,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 161 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
+| `benelux-pairs` | 165 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1354,7 +1381,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 161 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 165 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 
