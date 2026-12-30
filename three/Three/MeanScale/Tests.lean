@@ -575,6 +575,14 @@ example : MeanScaleReference.Dividing.center_eight := ErdosWoods.Three.Benelux.D
 
 example : MeanScaleReference.Dividing.center_nine_of_square := ErdosWoods.Three.Benelux.Dividing.center_nine_of_square
 
+example : MeanScaleReference.Dividing.missing_both := ErdosWoods.Three.Benelux.Dividing.missing_both
+
+example : MeanScaleReference.Dividing.Nine.height := ErdosWoods.Three.Benelux.Dividing.Nine.height
+
+example : MeanScaleReference.Dividing.center_window := ErdosWoods.Three.Benelux.Dividing.center_window
+
+example : MeanScaleReference.Shared.center_extremes := ErdosWoods.Three.Benelux.Shared.center_extremes
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

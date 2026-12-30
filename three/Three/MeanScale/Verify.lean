@@ -197,7 +197,8 @@ def main (args : List String) : IO Unit := do
        `Shared.odd_power_neighbor, `Shared.square_center_primes, `Shared.two_prime_center,
        `Shared.sparse_start,
        `Dividing.center_eight_of_gap, `Dividing.center_eight, `Dividing.center_nine_of_square,
-       `Shared.center_profile, `Shared.dividing_jumps_eight, `Shared.aligned_four,
+       `Dividing.missing_both, `Dividing.Nine.height, `Dividing.center_window,
+       `Shared.center_extremes, `Shared.center_profile, `Shared.dividing_jumps_eight, `Shared.aligned_four,
        `Shared.dividing_four, `Shared.dividing_six_primes, `Shared.unused_either,
        `Shared.centre_of_square, `Shared.odd_base, `Shared.four_sign,
        `Shared.Val.valuation_bound, `Shared.multiplier_bounds]

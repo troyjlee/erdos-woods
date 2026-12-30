@@ -45,7 +45,7 @@ private theorem lower_multiplier {X W t : ℕ} (high : 1000≤X)
   have f2 := Nat.mul_le_mul_left t (Nat.pow_le_pow_left (show t≤73 by omega) 3)
   linarith only [w,f1,f2,b,tp]
 
-private theorem complementary {X V W s : ℕ} (high : 1000≤X) (wp : 1<W)
+theorem ninth_complement {X V W s : ℕ} (high : 1000≤X) (wp : 1<W)
     (ne : W≠X^2) (v : 2*V=2+s*(X^2-1)) (prod : V*W=X^8) :
     ∃ t : ℕ, 74≤t ∧ 2*W=2+t*(X^2-1) := by
   let T := X^2-1
@@ -94,7 +94,7 @@ theorem center_nine_of_square {x y : ℕ} (hx : 0 < x) (lt : x < y)
     rw [show X^2-1=x*(x+2) by unfold X;exact Nat.sub_eq_of_eq_add (by ring)]
     unfold X Y at *
     linarith only [hV,gap,Nat.sub_add_cancel lt.le]
-  obtain ⟨t,lo,w⟩ := complementary high wp (trans 7 2 (by decide)) v prod
+  obtain ⟨t,lo,w⟩ := ninth_complement high wp (trans 7 2 (by decide)) v prod
   have n (i j : ℕ) (z : i+j=9) : X^(j+1)≠X*W := by
     intro e
     exact trans i j z (Nat.eq_of_mul_eq_mul_left xp (by rw [←e,pow_succ',mul_comm]))

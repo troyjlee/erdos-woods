@@ -19,7 +19,8 @@ import Three.BeneluxPowerStrong
 import Three.BeneluxQuotBound
 import Three.BeneluxScoreFilter
 import Three.BeneluxSquareCorner
-import Three.BeneluxCenterProfile
+import Three.BeneluxCenterExtremes
+import Three.BeneluxCenterWindow
 import Three.BeneluxSignCentre
 import Three.BeneluxValBounds
 

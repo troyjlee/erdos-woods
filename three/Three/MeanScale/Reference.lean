@@ -58,7 +58,12 @@ def dividing_interval : Prop :=
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
-      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
+      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
+      (y+1 ∣ (x+1)^9 →
+        ((x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17) ∧
+        (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+          (y+1).factorization p=9*(x+1).factorization p ∧
+          (y+1).factorization q=(x+1).factorization q))) ∧
     (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
@@ -1809,6 +1814,29 @@ def Dividing.center_nine_of_square : Prop :=
     (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
     (x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9
+
+def Dividing.missing_both : Prop :=
+  ∀ {X V W h : ℕ}, 0<X → V*W=X^8 → ¬X ∣ V → ¬X ∣ W → V=1+h*(X^2-1) →
+    (∃ p : ℕ, p.Prime ∧ p ∣ X ∧ ¬p ∣ V) ∧ (∃ q : ℕ, q.Prime ∧ q ∣ X ∧ ¬q ∣ W)
+
+def Dividing.Nine.height : Prop :=
+  ∀ {X V s : ℕ}, 1000≤X → 74≤s → 2*V=2+s*(X^2-1) → V ∣ X^8 → X^4<4*s^3
+
+def Dividing.center_window : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y →
+    (∀ i < 3, (x+i).primeFactors=(y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → y+1 ∣ (x+1)^9 →
+    (x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17
+
+def Shared.center_extremes : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y →
+    (∀ i < 3, (x+i).primeFactors=(y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → Even s → y+1 ∣ (x+1)^9 →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+      (y+1).factorization p=9*(x+1).factorization p ∧
+      (y+1).factorization q=(x+1).factorization q
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

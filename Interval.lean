@@ -4,7 +4,8 @@ import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
 import Three.BeneluxScoreFilter
-import Three.BeneluxCenterProfile
+import Three.BeneluxCenterExtremes
+import Three.BeneluxCenterWindow
 import Three.BeneluxPowerStrong
 /-!
 # The interval left by the three-term estimates
@@ -125,7 +126,12 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
-      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
+      3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
+      (y+1 ∣ (x+1)^9 →
+        ((x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17) ∧
+        (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+          (y+1).factorization p=9*(x+1).factorization p ∧
+          (y+1).factorization q=(x+1).factorization q))) ∧
     (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
@@ -139,7 +145,9 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   obtain ⟨s,bound,eq⟩ := dividing_gap_1155 hx lt same l m r
   exact ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
     Benelux.Dividing.center_nine_of_square pos lt same l m r,⟨s,bound,eq,multiplier_three hx lt same l r eq,
-    fun _ => centre_not_power hx lt same l m r eq⟩,
+    (fun _ => centre_not_power hx lt same l m r eq),
+    fun cap => ⟨Benelux.Dividing.center_window pos lt same l m r eq cap,
+      fun ev => center_extremes pos lt same l m r eq ev cap⟩⟩,
     fun _ _ _ _ _ _ => dividing_exponents pos lt same l m r,
     dividing_jumps_eight pos lt same l m r⟩
 

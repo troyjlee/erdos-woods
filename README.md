@@ -219,6 +219,11 @@ exponent. In particular,
 $y\nmid x^6$, $y+1\nmid (x+1)^8$, $y+2\nmid(x+2)^6$.
 The [center argument](three/README.md#the-eighth-power-at-the-center)
 also excludes $y+1\mid(x+1)^9$ whenever $(x+1)^2\mid y+1$.
+Writing $X=x+1$ and $Y=y+1$, any remaining case with $Y\mid X^9$
+must satisfy [two-sided bounds](three/README.md#a-two-sided-bound-in-the-ninth-power-case)
+$X^{13}<33Y^3$ and $Y^3<33X^{17}$, as well as $X^4<4s^3$. For even $s$,
+one prime exponent in $X$ must stay unchanged in $Y$ and another must
+increase by a factor of exactly nine.
 
 [No two of the three quotients are cubes](three/README.md#excluding-two-cubes-at-any-two-positions).
 The proof combines a residue certificate below 1,000 with a cubic approximation
