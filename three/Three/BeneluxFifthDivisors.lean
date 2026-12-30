@@ -18,7 +18,7 @@ namespace ErdosWoods.Three.Benelux.Dividing.Nine.Fifth
 
 def mainPart (A : ℤ) : ℤ := A^5+8*A^4-32*A^3+256*A^2-2560*A
 
-private def test (u A : ℤ) : Bool :=
+def test (u A : ℤ) : Bool :=
   8*A^10 % (A^10+16*A^9-(mainPart A+2*u)^2) != 0
 
 private def checkA (u a : ℕ) : Bool :=
@@ -28,7 +28,7 @@ private def pairs (p : ℕ → Bool) (u : ℕ) : ℕ → Bool
   | 0 => true
   | i+1 => (u%(i+1) != 0 || (p (i+1) && p (u/(i+1)))) && pairs p u i
 
-private def dividesAll (p : ℕ → Bool) (u : ℕ) : Bool := pairs p u (Nat.sqrt u)
+def dividesAll (p : ℕ → Bool) (u : ℕ) : Bool := pairs p u (Nat.sqrt u)
 
 private def checkG (u g : ℕ) : Bool :=
   g%2 == 0 || decide (g<12) || dividesAll (fun c => checkA u (g*c)) g
@@ -50,7 +50,7 @@ private theorem pair_at {p : ℕ → Bool} {u i N : ℕ} (ip : 0<i) (il : i≤N)
       simpa using h.1
     exact ih (by omega) h.2
 
-private theorem divides_at {p : ℕ → Bool} {u i : ℕ} (up : 0<u) (dv : i∣u)
+theorem divides_at {p : ℕ → Bool} {u i : ℕ} (up : 0<u) (dv : i∣u)
     (h : dividesAll p u = true) : p i = true := by
   have ip := Nat.pos_of_dvd_of_pos dv up
   by_cases e : i≤u/i

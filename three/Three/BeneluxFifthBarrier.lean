@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 namespace ErdosWoods.Three.Benelux.Dividing.Nine.Fifth
 
-private theorem bounds {A : ℤ} (ap : 129≤A) :
+theorem bounds {A : ℤ} (ap : 129≤A) :
     0<mainPart A+25900 ∧ (mainPart A+25900)^2 < A^10+16*A^9-648*A^5 ∧
     A^10+16*A^9+648*A^5 < (mainPart A+29000)^2 := by
   let q := A-129

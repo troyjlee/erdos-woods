@@ -667,6 +667,28 @@ example : MeanScaleReference.Shared.even_center_ninth := ErdosWoods.Three.Benelu
 
 example : MeanScaleReference.Shared.even_center_index := ErdosWoods.Three.Benelux.Shared.even_center_index
 
+example : MeanScaleReference.Dividing.Nine.Fifth.no_nineteenth := ErdosWoods.Three.Benelux.Dividing.Nine.Fifth.no_nineteenth
+
+example : MeanScaleReference.Dividing.Nine.odd_nineteen := ErdosWoods.Three.Benelux.Dividing.Nine.odd_nineteen
+
+example : MeanScaleReference.Shared.center_straddle_43 := ErdosWoods.Three.Benelux.Shared.center_straddle_43
+
+example : MeanScaleReference.Shared.no_center_43 := ErdosWoods.Three.Benelux.Shared.no_center_43
+
+example : MeanScaleReference.Shared.center_low_7 := ErdosWoods.Three.Benelux.Shared.center_low_7
+
+example : MeanScaleReference.Shared.center_jump_43 := ErdosWoods.Three.Benelux.Shared.center_jump_43
+
+example : MeanScaleReference.Regular.odd_jumps := ErdosWoods.Three.Benelux.Regular.odd_jumps
+
+example : MeanScaleReference.Regular.odd_forty := ErdosWoods.Three.Benelux.Regular.odd_forty
+
+example : MeanScaleReference.Shared.even_center_799 := ErdosWoods.Three.Benelux.Shared.even_center_799
+
+example : MeanScaleReference.Shared.even_center_orbit := ErdosWoods.Three.Benelux.Shared.even_center_orbit
+
+example : MeanScaleReference.Shared.odd_center_938 := ErdosWoods.Three.Benelux.Shared.odd_center_938
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

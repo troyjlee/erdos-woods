@@ -57,8 +57,8 @@ def dividing_interval : Prop :=
     (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ (if i=1 then 9 else 18)*(x+i).factorization p < (y+i).factorization p) ∧
-    (¬(y+1)^9 ∣ (x+1)^77) ∧
-    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 77*(x+1).factorization p < 9*(y+1).factorization p) ∧
+    (¬(y+1)^5 ∣ (x+1)^43) ∧
+    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 43*(x+1).factorization p < 5*(y+1).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -72,12 +72,17 @@ def dividing_interval : Prop :=
         ((x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17) ∧
         (128*(x+1)^8 < s^5 ∧ 4*(x+1)^23 < (y+1)^5 ∧ 4*(y+1)^5 < (x+1)^27) ∧
         ((¬ y∣x^9) ∧ (¬ y+2∣(x+2)^9) ∧ ¬(y∣x^18 ∧ y+2∣(x+2)^18)) ∧
-        (¬ (x+1)^13 ∣ (y+1)^9) ∧
+        (¬ (x+1)^7 ∣ (y+1)^5) ∧
         (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
-          77*(x+1).factorization p < 9*(y+1).factorization p ∧
-          9*(y+1).factorization q < 13*(x+1).factorization q) ∧
+          43*(x+1).factorization p < 5*(y+1).factorization p ∧
+          5*(y+1).factorization q < 7*(x+1).factorization q) ∧
         (2∣x+1 → 2^105≤x+1 ∧ (60∣x+1 ∨ 8∣x+1) ∧
           (¬y∣x^33) ∧ (¬y+2∣(x+2)^33) ∧ ¬(y∣x^66 ∧ y+2∣(x+2)^66)) ∧
+        (2∣x+1 → ¬60∣x+1 → 8∣x+1 ∧ 2^799<x+1 ∧
+          (¬y∣x^227) ∧ (¬y+2∣(x+2)^227) ∧ ¬(y∣x^454 ∧ y+2∣(x+2)^454)) ∧
+        ((x+1)%2=1 → s%4=2 → 2^938<x+1 ∧
+          ((x+1)%40=1 ∨ (x+1)%40=11 ∨ (x+1)%40=29 ∨ (x+1)%40=39) ∧
+          (¬y∣x^215) ∧ (¬y+2∣(x+2)^215) ∧ ¬(y∣x^430 ∧ y+2∣(x+2)^430)) ∧
         (Even s → (¬ y∣x^10) ∧ (¬ y+2∣(x+2)^10) ∧ ¬(y∣x^20 ∧ y+2∣(x+2)^20)) ∧
         (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
           (y+1).factorization p=9*(x+1).factorization p ∧
@@ -2076,6 +2081,73 @@ def Shared.even_center_index : Prop :=
       0<Z ∧ 16∣Z ∧ V+B=2*(x+1)^4+Z*((x+1)^2-1)^2 ∧ 26≤n ∧ ¬8∣n+1 ∧
       IsSquare (Z*(n+1)) ∧ IsSquare (V*(n+1)) ∧ IsSquare (B*(n+1)) ∧
       Z^(1+4*n)≤V ∧ Z^(1+4*n)≤B
+
+def Dividing.Nine.Fifth.no_nineteenth : Prop :=
+  ∀ {A X V s : ℤ}, 129≤A → A%8=1 → 210*A^5<32768*X^2 → 4*X^4≤(A+8)*V →
+    0<V → 2*V=2+s*(X^2-1) → (2*X^2+2-s)^2=A*V → ¬V∣A^19
+
+def Dividing.Nine.odd_nineteen : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 → y+1∣(x+1)^9 →
+    ∃ V B : ℕ, y+1=(x+1)*V ∧ (x+1)^9=(y+1)*B ∧ ¬V∣B^19 ∧ ¬B∣V^19
+
+def Shared.center_straddle_43 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
+      43*(x+1).factorization p < 5*(y+1).factorization p ∧
+      5*(y+1).factorization q < 7*(x+1).factorization q
+
+def Shared.no_center_43 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → ¬(y+1)^5∣(x+1)^43
+
+def Shared.center_low_7 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    ¬(x+1)^7∣(y+1)^5
+
+def Shared.center_jump_43 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 43*(x+1).factorization p < 5*(y+1).factorization p
+
+def Regular.odd_jumps : Prop :=
+  ∀ {x y R S s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+2∣y+2 → x+1=R*S → R.Coprime S → 1<R → 1<S →
+    y+1=(x+1)*R^8 → y-x=x*(x+1)*(x+2)*s → (x+1)%2=1 → s%2=1 →
+    2^938<x+1 ∧ (x+1)^2 ≡ 1 [MOD 5] ∧ (¬y∣x^215) ∧ (¬y+2∣(x+2)^215) ∧ ¬(y∣x^430 ∧ y+2∣(x+2)^430)
+
+def Regular.odd_forty : Prop :=
+  ∀ {x y R S s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+2∣y+2 → x+1=R*S → R.Coprime S → 1<R → 1<S →
+    y+1=(x+1)*R^8 → y-x=x*(x+1)*(x+2)*s → (x+1)%2=1 → s%2=1 →
+    (x+1)%40=1 ∨ (x+1)%40=11 ∨ (x+1)%40=29 ∨ (x+1)%40=39
+
+def Shared.even_center_799 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2∣x+1 → y+1∣(x+1)^9 →
+    (¬60∣x+1) → 8∣x+1 ∧ 2^799<x+1 ∧ (¬y∣x^227) ∧ (¬y+2∣(x+2)^227) ∧ ¬(y∣x^454 ∧ y+2∣(x+2)^454)
+
+def Shared.even_center_orbit : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2∣x+1 → y+1∣(x+1)^9 →
+    (¬60∣x+1) → 8∣x+1 ∧ ∃ V B Z n : ℕ, y+1=(x+1)*V ∧ (x+1)^9=(y+1)*B ∧
+      0<Z ∧ 16∣Z ∧ V+B=2*(x+1)^4+Z*((x+1)^2-1)^2 ∧
+      66≤n ∧ ¬8∣n+1 ∧ ¬9∣n+1 ∧ ¬21∣n+1 ∧ ¬33∣n+1 ∧ ¬49∣n+1 ∧
+      (∀ p : ℕ, p.Prime → p∣n+1 → p∣Z ∨ p∣Z+4 ∧ p%8=1) ∧
+      (∀ p : ℕ, p.Prime → p∣n+1 → p≠2 → p≤41 → ¬2∣n+1 ∧ p∣Z ∧ p%4=3) ∧
+      (¬5∣2*n+1 ∧ ¬13∣2*n+1 ∧ ¬29∣2*n+1 ∧ ¬37∣2*n+1) ∧
+      (¬9∣2*n+1 ∧ ¬21∣2*n+1 ∧ ¬33∣2*n+1 ∧ ¬49∣2*n+1) ∧
+      IsSquare (Z*(n+1)) ∧ IsSquare (V*(n+1)) ∧ IsSquare (B*(n+1)) ∧
+      2^3196<Z^(1+4*n) ∧ (4*Z-25)^453<(Z^(1+4*n))^2 ∧
+      Z^(1+4*n)≤V ∧ Z^(1+4*n)≤B
+
+def Shared.odd_center_938 : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 → 2*(y-x)=x*(x+1)*(x+2)*s →
+    (x+1)%2=1 → s%4=2 → 2^938<x+1 ∧ ((x+1)%40=1 ∨ (x+1)%40=11 ∨ (x+1)%40=29 ∨ (x+1)%40=39) ∧
+    (¬y∣x^215) ∧ (¬y+2∣(x+2)^215) ∧ ¬(y∣x^430 ∧ y+2∣(x+2)^430)
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

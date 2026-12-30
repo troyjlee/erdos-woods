@@ -822,7 +822,7 @@ $$
 y\nmid x^6,\qquad y+1\nmid(x+1)^8,\qquad y+2\nmid(x+2)^6.
 $$
 
-Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At the center [some exponent increases by a factor greater than $77/9$](#the-center-exponent-ratio). The [earlier seventh-power argument](Three/BeneluxCenterSeven.lean) is shorter. If $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
+Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At the center [some exponent increases by a factor greater than $43/5$](#the-center-exponent-ratio). The [earlier seventh-power argument](Three/BeneluxCenterSeven.lean) is shorter. If $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
 
 For the endpoints put $h=1$ on the left and $h=-1$ on the right. If the larger endpoint divides $(X-h)^6$ with cofactor $B$, then $4(X-h)^5=2B(2+sX(X+h))$. The [first reduction](Three/BeneluxQuotCarry.lean) gives $2B=62X-2h+tX(X+h)$. For $t<0$ this bounds $X$ by 63. For $t>0$ a second reduction gives $1\le t(4X-28h-st)\le300$ and a quadratic in $X$. After excluding $B=1$ and $B=X-h$ by the [earlier power tests](Three/BeneluxEndpointFive.lean), two finite checks leave only $t=0$. Then $B=31X-h$ divides $30^5$. The [remaining divisors](Three/BeneluxQuotThirty.lean) give no match.
 
@@ -1037,18 +1037,18 @@ Together with $4X^4\le(A+8)V$, the [polynomial comparison](Three/BeneluxLastClas
 For every all-dividing triple the [center exponent theorem](Three/BeneluxHalfCenter.lean) gives
 
 $$
-Y^9\nmid X^{77}.
+Y^5\nmid X^{43}.
 $$
 
-Thus some prime $p\mid X$ has $9v_p(Y)>77v_p(X)$. If $Y\mid X^9$, there is also a distinct prime $q\mid X$ with $9v_q(Y)<13v_q(X)$. When $X$ is cube-free, the only possibilities for these ratios are exactly $9$ and $1$, since each denominator is at most two. For even $s$ the [earlier exact result](Three/BeneluxCenterExtremes.lean) already gives these values for arbitrary $X$ under the ninth-power hypothesis.
+Thus some prime $p\mid X$ has $5v_p(Y)>43v_p(X)$. If $Y\mid X^9$, there is also a distinct prime $q\mid X$ with $5v_q(Y)<7v_q(X)$. Under this hypothesis, when $X$ is cube-free, the two ratios are exactly $9$ and $1$ since each denominator is at most two. For even $s$ the [earlier exact result](Three/BeneluxCenterExtremes.lean) already gives these values for arbitrary $X$ under the ninth-power hypothesis.
 
 It suffices to consider $Y\mid X^9$ and odd $s$. Take $V=Y/X$, $B=X^9/Y$ and $T=X^2-1$. The key is to prove [both nondivisibilities](Three/BeneluxQuarticCenter.lean)
 
 $$
-V\nmid B^{17},\qquad B\nmid V^{17}.
+V\nmid B^{19},\qquad B\nmid V^{19}.
 $$
 
-For example, the first gives $v_p(Y)-v_p(X)>17(9v_p(X)-v_p(Y))$ for some $p$, yielding the desired lower bound. The second gives the upper bound at $q$.
+The first gives $v_p(Y)-v_p(X)>19(9v_p(X)-v_p(Y))$ for some $p$, yielding the desired lower bound. The second gives the upper bound at $q$.
 
 Write $L=2X^2+2-s$. The odd case of the mixed exponent argument gave
 
@@ -1056,34 +1056,61 @@ $$
 VB=X^8,\qquad L^2=AV,\qquad 4(V+B)=8X^4+AT^2,
 $$
 
-with $A\ge129$, $A\equiv1\pmod8$ and $210A^5<32768X^2$. Since $g=\gcd(V,B)$ divides $X^4$ and is coprime to $T$, the sum identity gives $g\mid A$. If $V\mid B^{17}$, then $V\mid g^{17}\mid A^{17}$. It follows that $L\mid A^9$. The integer $k=A^9/L$ satisfies $k^2V=A^{17}$. The height bound and $4X^4\le(A+8)V$ give $A^9<6561V$, so $|k|\le81A^4$.
+with $A\ge129$, $A\equiv1\pmod8$ and $210A^5<32768X^2$. Since $g=\gcd(V,B)$ divides $X^4$ and is coprime to $T$, the sum identity gives $g\mid A$. If $V\mid B^{19}$, then $V\mid g^{19}\mid A^{19}$. It follows that $L\mid A^{10}$. The integer $k=A^{10}/L$ satisfies $k^2V=A^{19}$. The height bound and $4X^4\le(A+8)V$ give $A^9<6561V$, so $|k|\le81A^5$.
 
 Now $2V=2X^4-LT$. Completing the square gives
 
 $$
-(4kX^2-A^9)^2=A^8(A^{10}+16A^9-8kA).
+(4kX^2-A^{10})^2=A^{10}(A^{10}+16A^9-8k).
 $$
 
-Thus the expression in parentheses on the right is an integer square $z^2$. Put $P(A)=A^5+8A^4-32A^3+256A^2-2560A$. A [polynomial comparison](Three/BeneluxFifthBarrier.lean) puts $|z|=P(A)+2u$ with $12950\le u\le14500$. Both $z$ and $P(A)$ are odd. Since $A\mid z^2$ and $A\mid P(A)$, we have $A\mid u^2$. With $d=\gcd(A,u)$ this gives $A=dc$ where $c\mid d\mid u$. Lean [enumerates these divisors](Three/BeneluxFifthDivisors.lean) and rules out
+Thus the expression in parentheses on the right is an integer square $z^2$. Put $P(A)=A^5+8A^4-32A^3+256A^2-2560A$. A [polynomial comparison](Three/BeneluxFifthBarrier.lean) gives $|z|=P(A)+2u$ with $12950\le u\le14500$. Since $k$ is odd, reducing the square modulo $16$ gives $u\equiv1$ or $2\pmod4$.
 
-$$
-A^{10}+16A^9-(P(A)+2u)^2\mid 8A^{10},
-$$
+For the earlier [seventeenth-power bound](Three/BeneluxFifthDivisors.lean) we had $A\mid u^2$. The [new argument](Three/BeneluxWideBarrier.lean) uses $h=\gcd(A^2,z)$ instead. As $k\mid A^{10}$, squaring $z^2=A^9(A+16)-8k$ gives $k\mid z^4$. Hence $k\mid h^5$. Reducing $P(A)+2u$ modulo $h$ gives $h\mid1280A-u$ and therefore $h\mid u^2$.
 
-which would follow from $k\mid A^9$. Interchanging $V$ and $B$ gives the other nondivisibility.
+* If $A<8h$, write $1280A=u+jh$. Then $0\le j<10240$. The congruence $A\equiv1\pmod8$ fixes $j$ modulo $2048$ because $h$ is odd. Lean [checks five candidates](Three/BeneluxWideDivisors.lean) for each eligible divisor of $u^2$.
+* If $A\ge8h$, then $32768|k|\le A^5$. Put $d=14336-u$. Expanding $2k$ gives leading terms $dA^5+(8d-172032)A^4$. The [remainder estimate](Three/BeneluxNarrowBound.lean) gives $d>0$, $Ad\le172044$ and $(A+15)d\ge172020$, leaving [at most 41 integers](Three/BeneluxNarrowDivisors.lean) for each $d$.
+
+In both cases the check rules out $A^{10}+16A^9-(P(A)+2u)^2\mid8A^{10}$, which would follow from $k\mid A^{10}$. Interchanging $V$ and $B$ gives the other nondivisibility.
 
 ### Even centers dividing a ninth power
 
-Suppose $2\mid X$ and $Y\mid X^9$. Then [the two cases](Three/BeneluxEvenNinth.lean) both force $X\ge2^{105}$. At least one row of the following table must hold. The last two columns give strict lower bounds on the largest prime exponent ratio at the indicated endpoints.
+Suppose $2\mid X$ and $Y\mid X^9$. Then [the two cases](Three/BeneluxEvenNinth.lean) force either $60\mid X$ or $8\mid X$. The last two columns below give strict lower bounds on the largest prime exponent ratio at the indicated endpoints.
 
-| Condition on $X$ | Each endpoint | At least one endpoint |
-| --- | ---: | ---: |
-| $60\mid X$ | $>33$ | $>66$ |
-| $8\mid X$ | $>79$ | $>158$ |
+| Condition | Size | Each endpoint | At least one endpoint |
+| --- | ---: | ---: | ---: |
+| Every even $X$ | $X\ge2^{105}$ | $>33$ | $>66$ |
+| Even $X$ with $60\nmid X$ | $8\mid X$ and $X>2^{799}$ | $>227$ | $>454$ |
 
 **Coprime case.** Up to interchanging $V,B$, write $V=R^8$, $B=S^8$, $X=RS$ with $R>S$ coprime and $R^4-S^4=tT$. The [divisibility argument](Three/BeneluxRegularCenter.lean) forces $60\mid X$ by proving the factors [four](Three/BeneluxRegularParity.lean), [three](Three/BeneluxRegularThree.lean) and [five](Three/BeneluxRegularFive.lean) separately. Iterating $(a,b)\mapsto(a+t(b+ta),b+ta)$ from $(1,1)$ reaches $(R^2,S^2)$ at an [index](Three/BeneluxRegularLength.lean) $k\ge11$ congruent to $1,11,19$ or $29$ modulo $30$. The case $t=1$ would force both coprime endpoint quotients to be powers of seven. Otherwise $t\ge15$, and when $k=11$ a finite square test raises this to $32$. The [growth estimates](Three/BeneluxRegularGrowth.lean) give $X>2^{105}$ and $|4t^2-25|^{65}<V^2$, yielding the [first row](Three/BeneluxRegularSixtySix.lean).
 
-**Orbit through zero.** Here $8\mid X$ and $V+B=2X^4+ZT^2$ for a positive multiple $Z$ of $16$. Take $U_0=0$, $U_1=1$ and $U_{j+2}=(Z+2)U_{j+1}-U_j$. The factors $ZU_{n+1}$ and $U_{n+1}-U_n$ of $X^2$ are squares. [Jacobi symbols](Three/BeneluxTraceJacobi.lean) give [three more squares](Three/BeneluxTraceClass.lean) $Z(n+1),V(n+1),B(n+1)$, and [doubling](Three/BeneluxTraceDyadic.lean) excludes $8\mid n+1$. [Polynomial comparisons](Three/BeneluxTraceIndex.lean) force $n\ge26$. Thus [both $V$ and $B$](Three/BeneluxTraceBounds.lean) are at least $Z^{1+4n}\ge16^{105}$. Their product is $X^8$, giving $X\ge2^{105}$. The comparison $(4Z-25)^{157}<V^2$ gives the second row.
+**Orbit through zero.** Here $8\mid X$ and $V+B=2X^4+ZT^2$ for a positive multiple $Z$ of $16$. Take $U_0=0$, $U_1=1$ and $U_{j+2}=(Z+2)U_{j+1}-U_j$. The factors $ZU_{n+1}$ and $U_{n+1}-U_n$ of $X^2$ are squares. [Jacobi symbols](Three/BeneluxTraceJacobi.lean) give [three more squares](Three/BeneluxTraceClass.lean) $Z(n+1),V(n+1),B(n+1)$, and [doubling](Three/BeneluxTraceDyadic.lean) excludes $8\mid n+1$. [Polynomial comparisons](Three/BeneluxTraceIndex.lean) force $n\ge26$.
+
+Write $m=n+1$ and $N=2n+1$. The new argument uses both indices.
+
+* For each odd divisor $d\mid m$, [descent to the smaller index](Three/BeneluxTraceStride.lean) gives that $dU_d$ is square. In particular every prime $p\mid m$ [divides $Z$ or $Z+4$](Three/BeneluxTraceRamified.lean), with $p\equiv1\pmod8$ required in the second case for odd $p$. The [small-prime tests](Three/BeneluxTraceFactors.lean) show that if an odd prime $p\le41$ divides $m$, then $m$ is odd, $p\mid Z$ and $p\equiv3\pmod4$.
+* None of $9,21,33,49$ divides either $m$ or $N$. The [prime tests](Three/BeneluxTraceOther.lean) exclude $5,13,29,37$ as factors of $N$. The [composite tests](Three/BeneluxTraceMixed.lean) use the square condition on $U_{n+1}-U_n$ at smaller indices.
+
+For $27\le m\le200$ the [finite classification](Three/BeneluxOrbitHeight.lean) leaves only square-free values apart from $121,172,188$. In particular the only candidates below $67$ are $31,47,57,61$. For each of these, $64\mid Z$ and $Zm$ square imply $Z=64mw^2$. At $31,47$ we test $U_m-U_{m-1}$. At $57,61$ the [coprime factorization](Three/BeneluxTraceSplit.lean) gives a square $U_{(m+1)/2}-U_{(m-1)/2}$. The [polynomial comparisons](Three/BeneluxOrbitExtra.lean) exclude $w\ge2$ in three cases and $w\ge288$ at $m=47$. The kernel checks the remaining positive values directly.
+
+We are left with $n\ge66$ and $Z\ge4288$, or $n\ge85$ and $Z\ge688$, or $n\ge200$ and $Z\ge16$. In all three cases the [growth bounds](Three/BeneluxOrbitJump.lean) are
+
+$$
+2^{3196}<Z^{1+4n}\le\min(V,B),\qquad
+(4Z-25)^{453}<\min(V,B)^2.
+$$
+
+Since $VB=X^8$, this forces $X>2^{799}$. The second inequality gives the endpoint thresholds $227$ and $454$.
+
+### Odd centers with twice an odd multiplier
+
+Suppose $Y\mid X^9$, $X$ is odd and $s\equiv2\pmod4$ in $2(y-x)=s x(x+1)(x+2)$. Then [the center and endpoint bounds](Three/BeneluxEvenNinth.lean) give
+
+$$
+X>2^{938},\qquad X\equiv\pm1,\pm11\pmod{40}.
+$$
+
+Each endpoint has a prime exponent ratio above $215$, and at least one has a ratio above $430$. The orbit through zero is impossible because $X$ is odd. In the coprime case take $R>S$ and $t=(R^4-S^4)/T$ as above. The [second initial pair](Three/BeneluxRegularSecond.lean) is $(t-1,1)$, and $t\mid X^2+1$. A [calculation modulo five](Three/BeneluxRegularCycle.lean) gives $k\equiv1$ or $13\pmod{60}$. A [square comparison](Three/BeneluxRegularThirteen.lean) rules out $k=13$. With the [test modulo 29](Three/BeneluxRegularTwentyNine.lean), the two remaining ranges are $t\ge241,\ k\ge61$ and $t\ge89,\ k\ge73$. The [growth argument](Three/BeneluxRegularOddHeight.lean) gives the size bound and $|4t^2-25|^{429}<V^2$. The [signs at the individual endpoints](Three/BeneluxRegularForty.lean) give the four residues modulo $40$.
 
 ### When the center divides a tenth power
 
@@ -1652,7 +1679,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 225 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
+| `benelux-pairs` | 236 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1683,7 +1710,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 225 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 236 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 
