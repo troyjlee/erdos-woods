@@ -568,3 +568,31 @@ example : MeanScaleReference.Shared.square_center_primes := ErdosWoods.Three.Ben
 example : MeanScaleReference.Shared.two_prime_center := ErdosWoods.Three.Benelux.Shared.two_prime_center
 
 example : MeanScaleReference.Shared.sparse_start := ErdosWoods.Three.Benelux.Shared.sparse_start
+
+example : MeanScaleReference.Dividing.center_eight_of_gap := ErdosWoods.Three.Benelux.Dividing.center_eight_of_gap
+
+example : MeanScaleReference.Dividing.center_eight := ErdosWoods.Three.Benelux.Dividing.center_eight
+
+example : MeanScaleReference.Dividing.center_nine_of_square := ErdosWoods.Three.Benelux.Dividing.center_nine_of_square
+
+example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
+
+example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight
+
+example : MeanScaleReference.Shared.aligned_four := ErdosWoods.Three.Benelux.Shared.aligned_four
+
+example : MeanScaleReference.Shared.dividing_four := ErdosWoods.Three.Benelux.Shared.dividing_four
+
+example : MeanScaleReference.Shared.dividing_six_primes := ErdosWoods.Three.Benelux.Shared.dividing_six_primes
+
+example : MeanScaleReference.Shared.unused_either := ErdosWoods.Three.Benelux.Shared.unused_either
+
+example : MeanScaleReference.Shared.centre_of_square := ErdosWoods.Three.Benelux.Shared.centre_of_square
+
+example : MeanScaleReference.Shared.odd_base := ErdosWoods.Three.Benelux.Shared.odd_base
+
+example : MeanScaleReference.Shared.four_sign := ErdosWoods.Three.Benelux.Shared.four_sign
+
+example : MeanScaleReference.Shared.Val.valuation_bound := ErdosWoods.Three.Benelux.Shared.Val.valuation_bound
+
+example : MeanScaleReference.Shared.multiplier_bounds := ErdosWoods.Three.Benelux.Shared.multiplier_bounds

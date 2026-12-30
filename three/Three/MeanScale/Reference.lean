@@ -55,12 +55,14 @@ def ordered_interval : Prop :=
 def dividing_interval : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
+    4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
+    ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
     (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
-      (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p
+      (if i=1 then 8 else 6)*(x+i).factorization p < (y+i).factorization p
 
 def filtered_score_interval : Prop :=
   (∀ a b : ℕ, 1 < a → a < b → 2^56 < b → b < 2^(2^214723) → 6 ∣ b-a →
@@ -1791,6 +1793,112 @@ def Shared.sparse_start : Prop :=
     (∀ d : ℕ, d.Prime → d ∣ x+1 → d=q ∨ d=r) →
     (∀ d : ℕ, d.Prime → d ∣ x+2 → d=2 ∨ d=u) →
     q.Prime → r.Prime → u.Prime → u≠2 → q ∣ x+1 → (q%8=3 ∨ q%8=5) → False
+
+def Dividing.center_eight_of_gap : Prop :=
+  ∀ {X Y s : ℕ}, 1000≤X → 74≤s → X^5≠Y → X^7≠Y →
+    2*Y=2*X+s*(X^2-1)*X → ¬Y ∣ X^8
+
+def Dividing.center_eight : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ¬ y+1 ∣ (x+1)^8
+
+def Dividing.center_nine_of_square : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    (x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9
+
+def Shared.center_profile : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∃ p : ℕ, p.Prime ∧ p ∣ x+1 ∧ 8*(x+1).factorization p < (y+1).factorization p ∧
+      (y+1 ∣ (x+1)^9 → ∃ q : ℕ, q.Prime ∧ q ∣ x+1 ∧ q≠p ∧
+        (y+1).factorization q < 2*(x+1).factorization q)
+
+def Shared.dividing_jumps_eight : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
+      (if i=1 then 8 else 6)*(x+i).factorization p < (y+i).factorization p
+
+def Shared.aligned_four : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x%4=y%4 → 4 ≤ (x*(x+2)).primeFactors.card
+
+def Shared.dividing_four : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    4 ≤ (x*(x+2)).primeFactors.card
+
+def Shared.dividing_six_primes : Prop :=
+  ∀ {x y : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    6 ≤ (x*(x+1)*(x+2)).primeFactors.card
+
+def Shared.unused_either : Prop :=
+  ∀ {x y s : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → s%24=16 →
+    ∃ q : ℕ, q.Prime ∧ q ≠ 2 ∧
+      ((q ∣ s+1 ∧ Odd ((s+1).factorization q) ∧ ¬q ∣ x*(x+2)) ∨
+       (q ∣ s-2 ∧ Odd ((s-2).factorization q) ∧ ¬q ∣ x+1))
+
+def Shared.centre_of_square : Prop :=
+  ∀ {x y m : ℕ}, 0 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*(2*(1+m^2)) → x%2=1 → ¬3 ∣ m → 3 ∣ x+1
+
+def Shared.odd_base : Prop :=
+  ∀ {x y s q : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → (2 ∣ x ∨ 8 ∣ s) → 3 ∣ x+1 →
+    q.Prime → q ∣ s+1 → ¬q ∣ x*(x+2) → (s+1).primeFactors.card ≤ 3 →
+    ∃ p k : ℕ, p.Prime ∧ p ∣ s+1 ∧ p ∣ x*(x+2) ∧
+      p%3=1 ∧ (s%4≠2 → p%12=1) ∧ (8 ∣ s → p%24=1) ∧
+      (p^(2*k+1))%s = 1%s ∧ (2*p^(2*k+1))%(s*(x+1)) = 2%(s*(x+1))
+
+def Shared.four_sign : Prop :=
+  ∀ {x y s : ℕ}, 1 < x → x < y →
+    (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
+    x ∣ y → x+1 ∣ y+1 → x+2 ∣ y+2 →
+    2*(y-x)=x*(x+1)*(x+2)*s → (2 ∣ x ∨ 8 ∣ s) → 3 ∣ x+1 → ¬3 ∣ s →
+    (∀ p : ℕ, p.Prime → p ∣ s+1 → p%3=1 → (s%4≠2 → p%12=1) →
+      (8 ∣ s → p%24=1) → ∀ k : ℕ, ¬ (p^(2*k+1))%s = 1%s) →
+    4 ≤ (s+1).primeFactors.card
+
+def Shared.Val.valuation_bound : Prop :=
+  ∀ {x y s U V W : ℕ}, 1<x → x<y →
+    (∀ i < 3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let E := (((s+1).gcd (V-1))^5).gcd (U*W)
+    let F := ((s-2)^3).gcd V
+    let Q := (208*s-17)*(s-2)^3 + ((415*s-1752)*s^2+(2892*s-1016))*V
+    E*F ∣ Q ∧ s^4 < 232*(x+1)^2 * (((s+1)^5/E)*((s-2)^3/F))
+
+def Shared.multiplier_bounds : Prop :=
+  ∀ {x y s U V W : ℕ}, 1<x → x<y →
+    (∀ i < 3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let E := (((s+1).gcd (V-1))^3).gcd (U*W)
+    let L := ((s+1)^3/E)*((s-2)^5/((s-2)^5).gcd V)
+    let D := ((s+1)^3/E)*((s-2)^3/((s-2)^3).gcd V)
+    (s < 1154*L ∨ s^6 < 19000*(x+1)^2*L) ∧
+    (∃ t : ℕ, (s+1)^3*(s-2)^3*t = ((s-2)^3+(5*s^2+s+23)*V) * D ∧
+      s ∣ 16*t+30*D ∧ 10*s^3*t < 27*(x+1)^2*D) ∧
+    ((s+1)^3 ∣ U*W →
+      ((s-2)^3 ∣ V → s^4 < 45*(x+1)^2) ∧
+      ((s-2)^4 ∣ V → s^5 < 2333*(x+1)^2) ∧
+      ((s-2)^5 ∣ V → s^6 < 19000*(x+1)^2))
 
 def dependent_iff : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

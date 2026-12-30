@@ -808,13 +808,13 @@ $$
 
 The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gives the earlier lower bound $y-x\ge577x(x+1)(x+2)$ for a dividing triple. A complete exclusion of this case remains open.
 
-The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](Three/BeneluxCenterSeven.lean) give
+The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](#the-eighth-power-at-the-center) give
 
 $$
-y\nmid x^6,\qquad y+1\nmid(x+1)^7,\qquad y+2\nmid(x+2)^6.
+y\nmid x^6,\qquad y+1\nmid(x+1)^8,\qquad y+2\nmid(x+2)^6.
 $$
 
-Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At the center some exponent increases by a factor greater than seven. Indeed, if $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
+Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At the center some exponent increases by a factor greater than eight. The [earlier seventh-power argument](Three/BeneluxCenterSeven.lean) is shorter. If $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
 
 For the endpoints put $h=1$ on the left and $h=-1$ on the right. If the larger endpoint divides $(X-h)^6$ with cofactor $B$, then $4(X-h)^5=2B(2+sX(X+h))$. The [first reduction](Three/BeneluxQuotCarry.lean) gives $2B=62X-2h+tX(X+h)$. For $t<0$ this bounds $X$ by 63. For $t>0$ a second reduction gives $1\le t(4X-28h-st)\le300$ and a quadratic in $X$. After excluding $B=1$ and $B=X-h$ by the [earlier power tests](Three/BeneluxEndpointFive.lean), two finite checks leave only $t=0$. Then $B=31X-h$ divides $30^5$. The [remaining divisors](Three/BeneluxQuotThirty.lean) give no match.
 
@@ -827,6 +827,67 @@ In fact, for every even $s=2(N+1)$, $V$ and $N$ are multiplicatively independent
 The three quotients $U,V,W$ and $s+1$ are [multiplicatively independent](Three/BeneluxQuotRank.lean). In particular, $s+1$ must have [at least three distinct prime factors](Three/BeneluxQuotThree.lean). With only two primes, $U$ and $W$ would be powers of these primes separately. Their congruences modulo $s$ would force a common exponent at least four. [Spacing of powers](Three/BeneluxQuotSplit.lean) bounds that common exponent by three in this case.
 
 Combining these tests gives [a stronger bound](Three/BeneluxQuotBound.lean) of $s\ge531$. The [finite check](Three/BeneluxQuotRange.lean) from 218 through 530 leaves 398 and 443. For [398](Three/BeneluxRecipPeriod.lean) the endpoints must use 7 and 19 separately. For [443](Three/BeneluxRecipThree.lean) the corresponding bases are 2 and 37. The orders modulo the multiplier force both endpoint exponents to be multiples of 9 or both to be multiples of 13, respectively. Either conclusion contradicts the spacing bound.
+
+### The eighth power at the center
+
+Put $X=x+1$, $Y=y+1$, $V=Y/X$ and $T=X^2-1$. The [eighth-power obstruction](Three/BeneluxCenterEight.lean) needs only $X\ge1000$, $2(Y-X)=sXT$, $s\ge74$ and $Y\ne X^5,X^7$. In a dividing triple the size and gap bounds give the inequalities, and multiplicative independence excludes both equalities.
+
+Suppose $Y\mid X^8$. Then $C=X(X^8/Y)$ satisfies $VC=X^8$. Since $2V=2+sT$ and $X^8=(1+T)^4$, we have $2C=2+tT$ for an integer $t$. Now $X\mid C$ gives $t=2+Xv$. Here $v>0$ since $v=0$ gives $Y=X^7$. Setting $u=s-2$ gives
+
+$$
+(uT+2X^2)(XvT+2X^2)=4X^8.
+$$
+
+The [integer identities](Three/BeneluxEightIdentity.lean) give $X\mid uv$. For $A=4X^2-uv/X$ they yield
+
+$$
+AT=2(u+Xv)-8X^2,\qquad A(Tu+2X^2)=2(u-2X^2)^2,\qquad 0<8A<X^2.
+$$
+
+Write $r=(A+8)X-2v$ and $b=(A+8)u+2A-8X^2-8$. Then $rX=2u+A$, $ru=X(b+8)$ and $bT=2(u-2)^2-2A$. Thus $b\ge0$. [Equality](Three/BeneluxEightZero.lean) would give $8X^2=u(u^2-2u+4)$, so $u=2z$ and $X^2=z(z^2-z+1)$. The factors are coprime and the second lies strictly between consecutive squares.
+
+The [last reduction](Three/BeneluxEightDescent.lean) sets $j=r^2-16-2b$ and $k=A(A+8)-j$. Both are positive since $jX=Ar$ and $kX=2Av$. They satisfy
+
+$$
+(jk-16A^2)X^2=A^2(k-4A).
+$$
+
+If either index is below 16, then $A\le120$. With both at least 16, $j=16$ forces $(A-2)(2A+12-r^2)=8$, impossible for $X\ge1000$. Otherwise $0<b(j-16)<128$, $A\ge1000$ and
+
+$$
+(128-b(j-16))A^2+(8+b)j^2=(2j^2+64j+8bj)A.
+$$
+
+The [finite checks](Three/BeneluxEightTables.lean) exclude the small indices and the remaining quadratic equations. These bounds on auxiliary integers apply to arbitrarily large $X$.
+
+**What remains at the ninth power.** If $Y\mid X^9$ and $X^2\mid Y$, the [complementary argument](Three/BeneluxCenterNine.lean) applies the eighth-power result to $Y'=X^{10}/Y$. Indeed $Y'\mid X^8$, and $D=Y'/X$ satisfies $2D=2+tT$. Since $D\mid X^8$, we have $D\mid\gcd(D,X^2)^4$. The gcd divides $t-2$ for $t\ge2$, and $D=1,X^2$ are excluded. This forces $t\ge74$ by $X\ge1000$. Thus $Y\mid X^9$ can survive only with [two distinct primes](Three/BeneluxCenterProfile.lean) $p,q\mid X$ satisfying $v_p(Y)>8v_p(X)$ and $v_q(Y)<2v_q(X)$.
+
+### Prime counts and simultaneous divisibility
+
+At least [four distinct primes](Three/BeneluxSignFour.lean) divide $x(x+2)$. For even $x$, endpoint divisibility forces $x\equiv y\pmod4$. Halving the endpoints gives a matching pair of consecutive numbers starting at $x/2$ and $y/2$. A prime of the old center divides the new gap and neither entry. This forces at least two primes at each of the two coprime halves. Together with the odd case and the two primes required at the center, this gives [six distinct primes](Three/BeneluxCenterProfile.lean) in $x(x+1)(x+2)$. In particular, for even $x$ at least one endpoint has two distinct odd prime factors.
+
+Write $U=y/x$, $V=(y+1)/(x+1)$ and $W=(y+2)/(x+2)$. To measure how much of the powers of $s+1$ and $s-2$ occurs in the quotients, put
+
+$$
+E=\gcd(\gcd(s+1,V-1)^3,UW),\quad F_i=\gcd((s-2)^i,V),\quad
+L_i=\frac{(s+1)^3}{E}\frac{(s-2)^i}{F_i}.
+$$
+
+The [cubic calculation](Three/BeneluxValCubic.lean) shows that $t=((s-2)^3+(5s^2+s+23)V)/(EF_3)$ is integral, $s\mid16t+30L_3$ and $10s^3t<27X^2L_3$. The [combined estimates](Three/BeneluxValBounds.lean) give
+
+$$
+s<1154L_5\qquad\text{or}\qquad s^6<19000X^2L_5.
+$$
+
+When $(s+1)^3\mid UW$ we also have the following implications.
+
+| Extra divisibility | Necessary bound |
+| --- | --- |
+| $(s-2)^3\mid V$ | $s^4<45X^2$ |
+| $(s-2)^4\mid V$ | $s^5<2333X^2$ |
+| $(s-2)^5\mid V$ | $s^6<19000X^2$ |
+
+The [Jacobi symbol tests](Three/BeneluxSignCentre.lean) show that if $s\equiv16\pmod{24}$, some odd prime occurs to odd multiplicity in $s+1$ and is absent from $x(x+2)$, or occurs to odd multiplicity in $s-2$ and is absent from $X$. For odd $x$ and $s=2(1+m^2)$ with $3\nmid m$, the center must be divisible by 3.
 
 ### From 531 to 1154
 
@@ -918,7 +979,7 @@ The [five-number test](Three/BeneluxRankResult.lean) restricts any nontrivial mu
 
 ### When each endpoint has at most one odd prime
 
-The [new exclusion](Three/BeneluxSquareCorner.lean) rules out a dividing match under the following conditions, counting distinct primes throughout.
+The [four-prime bound](#prime-counts-and-simultaneous-divisibility) now excludes all even starts with at most one odd prime at each endpoint. The [earlier proof](Three/BeneluxSquareCorner.lean) used the following additional restrictions, counting distinct primes throughout.
 
 * $8\mid x$.
 * Each of $x$ and $x+2$ has at most one odd prime divisor.
@@ -1350,7 +1411,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 165 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
+| `benelux-pairs` | 179 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1381,7 +1442,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 165 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 179 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 

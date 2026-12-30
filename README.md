@@ -216,7 +216,9 @@ is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theo
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$. Each position requires a large jump in a prime
 exponent. In particular,
-$y\nmid x^6$, $y+1\nmid (x+1)^7$, $y+2\nmid(x+2)^6$.
+$y\nmid x^6$, $y+1\nmid (x+1)^8$, $y+2\nmid(x+2)^6$.
+The [center argument](three/README.md#the-eighth-power-at-the-center)
+also excludes $y+1\mid(x+1)^9$ whenever $(x+1)^2\mid y+1$.
 
 [No two of the three quotients are cubes](three/README.md#excluding-two-cubes-at-any-two-positions).
 The proof combines a residue certificate below 1,000 with a cubic approximation
@@ -224,9 +226,9 @@ argument above that threshold, including 1,000. If two quotients are $a^m,b^n$,
 then $\gcd(m,n)$ is coprime to 6. [The exponents are coprime](three/README.md#which-exponents-can-be-shared)
 when $64(y-x)\le x^{11}$. The proof uses no upper bound on $y$ to exclude two cubes.
 
-Lean also [excludes a family with few prime divisors](three/README.md#when-each-endpoint-has-at-most-one-odd-prime).
-If $8\mid x$ and each endpoint has at most one odd prime divisor, the center
-cannot have at most two distinct primes with one congruent to 3 or 5 modulo 8.
+At least [four distinct primes](three/README.md#prime-counts-and-simultaneous-divisibility)
+divide $x(x+2)$ and at least six divide $x(x+1)(x+2)$. In particular, when
+$x$ is even at least one endpoint has two distinct odd prime divisors.
 A [separate Python search](three/README.md#a-separate-numerical-extension-to-10000)
 found no surviving starts from 1,000 through 9,999. The Lean proof for all
 smaller starts covers $x<1000$.

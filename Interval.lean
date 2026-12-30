@@ -4,7 +4,7 @@ import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
 import Three.BeneluxScoreFilter
-import Three.BeneluxEvenRank
+import Three.BeneluxCenterProfile
 import Three.BeneluxPowerStrong
 /-!
 # The interval left by the three-term estimates
@@ -122,12 +122,14 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     (same : ∀ i < 3, (x+i).primeFactors = (y+i).primeFactors)
     (div : ∀ i < 3, x+i ∣ y+i) :
     1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
+    4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
+    ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j))) ∧
     (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
-      (if i=1 then 7 else 6)*(x+i).factorization p < (y+i).factorization p := by
+      (if i=1 then 8 else 6)*(x+i).factorization p < (y+i).factorization p := by
   obtain ⟨pos,lo,_,hi⟩ := ordered_interval lt (fun i h => (same i h).symm.subset)
   have l : x ∣ y := div 0 (by decide)
   have m := div 1 (by decide)
@@ -135,10 +137,11 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   have large := dividing_start pos lt same l m r
   have hx : 1 < x := lt_of_lt_of_le (by decide : 1 < 1000) large
   obtain ⟨s,bound,eq⟩ := dividing_gap_1155 hx lt same l m r
-  exact ⟨large,lo,hi,⟨s,bound,eq,multiplier_three hx lt same l r eq,
+  exact ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
+    Benelux.Dividing.center_nine_of_square pos lt same l m r,⟨s,bound,eq,multiplier_three hx lt same l r eq,
     fun _ => centre_not_power hx lt same l m r eq⟩,
     fun _ _ _ _ _ _ => dividing_exponents pos lt same l m r,
-    dividing_jumps hx lt same l m r⟩
+    dividing_jumps_eight pos lt same l m r⟩
 
 #print axioms dividing_interval
 
