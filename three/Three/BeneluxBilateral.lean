@@ -32,6 +32,9 @@ import Three.BeneluxTraceTen
 import Three.BeneluxEndsEight
 import Three.BeneluxEndsNine
 import Three.BeneluxEndsTen
+import Three.BeneluxEndpointSeven
+import Three.BeneluxEndpointEleven
+import Three.BeneluxMassJumps
 import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport

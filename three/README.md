@@ -816,13 +816,13 @@ $$
 
 holding together. Thus either some prime exponent at the center increases by a factor greater than 9, or one at an endpoint increases by a factor greater than 22. This strengthens the [earlier result for three ninth powers](#excluding-three-simultaneous-ninth-powers). Both statements apply to every size and both parities of $s$.
 
-The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](#the-eighth-power-at-the-center) give
+The [two endpoint tests](Three/BeneluxEndpointSeven.lean) and the [center test](#the-eighth-power-at-the-center) give
 
 $$
-y\nmid x^6,\qquad y+1\nmid(x+1)^8,\qquad y+2\nmid(x+2)^6.
+y\nmid x^7,\qquad y+1\nmid(x+1)^8,\qquad y+2\nmid(x+2)^7.
 $$
 
-Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than six. At least one endpoint has a [ratio above ten](#tenth-powers-at-the-two-endpoints). At the center [some exponent increases by a factor greater than $61/7$](#the-center-exponent-ratio). The [earlier seventh-power argument](Three/BeneluxCenterSeven.lean) is shorter. If $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
+Since the prime supports agree, at each endpoint there must be a prime whose exponent increases by a factor greater than seven. At least one endpoint has a [ratio above eleven](#eleventh-powers-at-the-two-endpoints). At the center [some exponent increases by a factor greater than $61/7$](#the-center-exponent-ratio). The [earlier seventh-power argument](Three/BeneluxCenterSeven.lean) is shorter. If $Y\mid X^7$, then $V=Y/X$ and $B=X^7/Y$ satisfy $VB=(1+T)^3$ with $T=X^2-1$. The identity $2V=2+sT$ gives $2B=2+tT$. Comparing coefficients modulo $T$ bounds $t$ by 8. The gcd of $B$ and $X^2$ then rules out the remaining cases, using the known exclusion of equal powers.
 
 For the endpoints put $h=1$ on the left and $h=-1$ on the right. If the larger endpoint divides $(X-h)^6$ with cofactor $B$, then $4(X-h)^5=2B(2+sX(X+h))$. The [first reduction](Three/BeneluxQuotCarry.lean) gives $2B=62X-2h+tX(X+h)$. For $t<0$ this bounds $X$ by 63. For $t>0$ a second reduction gives $1\le t(4X-28h-st)\le300$ and a quadratic in $X$. After excluding $B=1$ and $B=X-h$ by the [earlier power tests](Three/BeneluxEndpointFive.lean), two finite checks leave only $t=0$. Then $B=31X-h$ divides $30^5$. The [remaining divisors](Three/BeneluxQuotThirty.lean) give no match.
 
@@ -836,6 +836,39 @@ The three quotients $U,V,W$ and $s+1$ are [multiplicatively independent](Three/B
 
 Combining these tests gives [a stronger bound](Three/BeneluxQuotBound.lean) of $s\ge531$. The [finite check](Three/BeneluxQuotRange.lean) from 218 through 530 leaves 398 and 443. For [398](Three/BeneluxRecipPeriod.lean) the endpoints must use 7 and 19 separately. For [443](Three/BeneluxRecipThree.lean) the corresponding bases are 2 and 37. The orders modulo the multiplier force both endpoint exponents to be multiples of 9 or both to be multiples of 13, respectively. Either conclusion contradicts the spacing bound.
 
+### Seventh powers at each endpoint
+
+In either orientation the [cofactor argument](Three/BeneluxEdgeSeventh.lean) starts with $u=X$ or $u=-X$ and
+
+$$
+2(u-1)^6=(2+s u(u+1))B,\qquad 2B=2-126u+t u(u+1).
+$$
+
+Here $B$ is the quotient of the smaller endpoint's seventh power by the larger endpoint. For positive $t$ put $D=st-4u^2+32u-120$, $F=126s-288-D(u+1)$ and $G=63F-D$. Then
+$Fu=2s+2t-228$ and $G(u+1)=64F+126t-14076$. When $G=0$, [four discriminants](Three/BeneluxEdgeZero.lean) lie strictly between squares. Otherwise the [product bounds](Three/BeneluxEdgeRanges.lean) reduce the search to $|FD|\le3000$, $|FG|\le3500$ or $t|G|\le3500$.
+
+The [exact quadratic checks](Three/BeneluxEdgePairs.lean) leave $t=62$, which makes the larger endpoint divide the sixth power, or $(u,s)=(-1007,1623)$, which introduces the prime 5 on the left. For $t=0$ the only possible orientation gives $B=63x+64$. Since $B\mid(x+2)^6$ and $\gcd(B,x+2)\mid62$, one can [test all 49 divisors](Three/BeneluxEdgeExceptional.lean) of $62^6$. At $x=14087359$ the gap test passes but the larger left endpoint introduces the prime 1493.
+
+### Eleventh powers at the two endpoints
+
+The [unconditional endpoint theorem](Three/BeneluxEndpointEleven.lean) for the all-dividing case gives
+
+$$
+y\nmid x^{11}\quad\text{or}\quad y+2\nmid(x+2)^{11}.
+$$
+
+To see why, write $U=y/x$ and $W=(y+2)/(x+2)$. At $z=X$ take $R=U$, and at $z=-X$ take $R=W$. In either case $2R=2+s z(z+1)$. If both eleventh powers suffice then $R\mid(z-1)^{10}$. Put $Z=X^2$ and $Q=4+4sZ+s^2 Z(Z-1)=4UW$.
+
+Each of twelve polynomials has an [integer identity](Three/BeneluxEndsCube0.lean) of the form
+
+$$
+P(z^2,s)=64\sum_{j=0}^3 R^j (z-1)^{10(3-j)} A_j(z,s).
+$$
+
+Applying the identity at both signs gives [divisibility by $Q^3$](Three/BeneluxEndsCubeBase.lean), since $U$ and $W$ are coprime. The [twelve intervals](Three/BeneluxEndsCube.lean) cover $s\ge1155$ for $X\ge65536$. On each interval the corresponding polynomial satisfies $0<P<Q^3$. For a [sample interval](Three/BeneluxEndsCube4Range.lean), multiply both inequalities by a common denominator to write $s$ as a weighted average of the boundaries. Expanding in the two nonnegative weights and $X-65536$ proves the signs. The coefficient search used lattice reduction. The Lean proofs check the identities and signs directly.
+
+It remains to test $1001\le X<65536$. The center [1023](Three/BeneluxEndsException.lean) has only three distinct primes across its two endpoints. For the other 64,534 centers the [finite test](Three/BeneluxElevenScan.lean) chooses one endpoint $n$ and checks that no divisor $R>1$ of $n^{10}$ is congruent to 1 modulo $X(2X-n)/2$. If $n\equiv2\bmod4$ then this modulus is even, so the test can halve $n$ when factoring the base. The [proof of the test](Three/BeneluxElevenSound.lean) splits off a prime power, compares residues using a bit table, and falls back to exact divisibility on any collision. The [twelve pages](Three/BeneluxElevenCoverage.lean) reduce in the Lean kernel. Run `python3 -I benelux-search/eleven_choices.py` from `three/` to reproduce all choices by direct divisor enumeration.
+
 ### Tenth powers at the two endpoints
 
 Without any power bound on the center, the [endpoint theorem](Three/BeneluxEndsTen.lean) proves
@@ -845,7 +878,7 @@ y\nmid x^{10}\quad\text{or}\quad y+2\nmid(x+2)^{10}.
 $$
 
 Equivalently, at some $i\in\{0,2\}$ there is a prime $p\mid x+i$ with
-$v_p(y+i)>10v_p(x+i)$. Both endpoints separately have a ratio above six. The result about ten concerns at least one endpoint.
+$v_p(y+i)>10v_p(x+i)$. This earlier argument uses polynomials of lower degree.
 
 Put $U=y/x$, $V=Y/X$, $W=(y+2)/(x+2)$, with $X=x+1$ and $Y=y+1$. Suppose both tenth powers suffice. The gap formula gives
 
@@ -1297,6 +1330,16 @@ X>2^{938},\qquad X\equiv\pm1,\pm11\pmod{40}.
 $$
 
 Each endpoint has a prime exponent ratio above $215$, and at least one has a ratio above $430$. The orbit through zero is impossible because $X$ is odd. In the coprime case take $R>S$ and $t=(R^4-S^4)/T$ as above. The [second initial pair](Three/BeneluxRegularSecond.lean) is $(t-1,1)$, and $t\mid X^2+1$. A [calculation modulo five](Three/BeneluxRegularCycle.lean) gives $k\equiv1$ or $13\pmod{60}$. A [square comparison](Three/BeneluxRegularThirteen.lean) rules out $k=13$. With the [test modulo 29](Three/BeneluxRegularTwentyNine.lean), the two remaining ranges are $t\ge241,\ k\ge61$ and $t\ge89,\ k\ge73$. The [growth argument](Three/BeneluxRegularOddHeight.lean) gives the size bound and $|4t^2-25|^{429}<V^2$. The [signs at the individual endpoints](Three/BeneluxRegularForty.lean) give the four residues modulo $40$.
+
+### Additional center bounds at large heights
+
+The [valuation bounds](Three/BeneluxMassJumps.lean) strengthen $Y^7\nmid X^{61}$ at two explicit heights, for every all-dividing triple. If $X\ge2^{268}$ then $Y^4\nmid X^{35}$. If $X\ge2^{5429}$ then $Y^9\nmid X^{79}$. Under $Y\mid X^9$ the [two-sided forms](Three/BeneluxMassSeparation.lean) also force another ratio below $5/4$ and $11/9$, respectively.
+
+For the ninth-power hypothesis there are quantitative restrictions even below these heights. With $V=Y/X$ and $B=X^9/Y$, the [common divisor bound](Three/BeneluxMassCenter.lean) gives $\gcd(V,B)^{15}<2^{30}X^4$. Every positive $H$ with $Y^7\mid H X^{61}$ or $X^9\mid H Y^7$ satisfies $X<2^{175}H^8$. Apply this to the least such multipliers to measure how far the two divisibilities fail. The [eighth-order remainder](Three/BeneluxMassEighth.lean) also gives a [growth estimate](Three/BeneluxMassWindow.lean)
+
+$$
+X^{14}<2^7s^8,\qquad X^{38}<2^{15}Y^8,\qquad Y^8<2^{15}X^{42}.
+$$
 
 ### When the center divides a tenth power
 
@@ -1865,7 +1908,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 273 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
+| `benelux-pairs` | 290 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1896,7 +1939,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 273 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 290 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 

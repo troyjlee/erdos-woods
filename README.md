@@ -227,17 +227,19 @@ In other words, some prime exponent increases by a factor greater than 9
 at the center or greater than 22 at an endpoint. This applies for either
 parity of $s$. The general all-dividing case remains open.
 
-There are also separate restrictions at the [two endpoints](three/README.md#tenth-powers-at-the-two-endpoints)
+There are also separate restrictions at the [two endpoints](three/README.md#eleventh-powers-at-the-two-endpoints)
 and the [center](three/README.md#the-center-exponent-ratio), with no assumption on the size of $Y$ relative to $X$.
 
 $$
-\bigl(y\nmid x^{10}\ \text{or}\ y+2\nmid(x+2)^{10}\bigr)
+\bigl(y\nmid x^{11}\ \text{or}\ y+2\nmid(x+2)^{11}\bigr)
 \qquad\text{and}\qquad Y^7\nmid X^{61}.
 $$
 
 At least one endpoint has a prime whose exponent increases by a factor greater
-than ten. Each endpoint separately has a ratio greater than six. At the
+than eleven. [Each endpoint separately](three/README.md#seventh-powers-at-each-endpoint) has a ratio greater than seven. At the
 center some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>61/7$.
+The [large-height bounds](three/README.md#additional-center-bounds-at-large-heights)
+increase this threshold to $35/4$ for $X\ge2^{268}$ and $79/9$ for $X\ge2^{5429}$.
 
 If $Y\mid X^9$, a different prime $q\mid X$ has ratio below $9/7$. In particular
 $X^9\nmid Y^7$, and the two ratios differ by more than $52/7$.

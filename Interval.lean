@@ -17,6 +17,9 @@ import Three.BeneluxTraceTen
 import Three.BeneluxEndsEight
 import Three.BeneluxEndsNine
 import Three.BeneluxEndsTen
+import Three.BeneluxEndpointSeven
+import Three.BeneluxEndpointEleven
+import Three.BeneluxMassJumps
 import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport
@@ -140,11 +143,14 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ (if i=1 then 9 else 22)*(x+i).factorization p < (y+i).factorization p) ∧
-    (¬(y∣x^10 ∧ y+2∣(x+2)^10)) ∧
+    (¬ y∣x^7 ∧ ¬ y+2∣(x+2)^7) ∧
+    (¬(y∣x^11 ∧ y+2∣(x+2)^11)) ∧
     (∃ i : ℕ, (i=0 ∨ i=2) ∧ ∃ p : ℕ, p.Prime ∧ p∣x+i ∧
-      10*(x+i).factorization p < (y+i).factorization p) ∧
+      11*(x+i).factorization p < (y+i).factorization p) ∧
     (¬(y+1)^7 ∣ (x+1)^61) ∧
     (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 61*(x+1).factorization p < 7*(y+1).factorization p) ∧
+    (2^268≤x+1 → ¬(y+1)^4∣(x+1)^35) ∧
+    (2^5429≤x+1 → ¬(y+1)^9∣(x+1)^79) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -159,11 +165,16 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
         (128*(x+1)^8 < s^5 ∧ 4*(x+1)^23 < (y+1)^5 ∧ 4*(y+1)^5 < (x+1)^27) ∧
         (1024*(x+1)^22<s^13 ∧ (x+1)^61 < 8*(y+1)^13 ∧ (y+1)^13 < 8*(x+1)^69) ∧
         (32768*(x+1)^26<s^15 ∧ (x+1)^71 < (y+1)^15 ∧ (y+1)^15 < (x+1)^79) ∧
+        ((x+1)^14<2^7*s^8 ∧ (x+1)^38<2^15*(y+1)^8 ∧ (y+1)^8<2^15*(x+1)^42) ∧
+        (x+1<2^175*((y+1)^7/((y+1)^7).gcd ((x+1)^61))^8 ∧
+          x+1<2^175*((x+1)^9/((x+1)^9).gcd ((y+1)^7))^8) ∧
         ((¬ y∣x^12) ∧ (¬ y+2∣(x+2)^12) ∧ ¬(y∣x^22 ∧ y+2∣(x+2)^22)) ∧
         (¬ (x+1)^9 ∣ (y+1)^7) ∧
         (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
           61*(x+1).factorization p < 7*(y+1).factorization p ∧
           7*(y+1).factorization q < 9*(x+1).factorization q) ∧
+        (2^268≤x+1 → ¬(x+1)^5∣(y+1)^4) ∧
+        (2^5429≤x+1 → ¬(x+1)^11∣(y+1)^9) ∧
         (2∣x+1 → 2^297<x+1 ∧ (60∣x+1 ∨ 8∣x+1) ∧
           (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)) ∧
         (2∣x+1 → ¬60∣x+1 → 6 ≤ (x+1).primeFactors.card ∧
@@ -185,7 +196,7 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     (∀ i j a b m n : ℕ, i<j → j<3 → y+i=(x+i)*a^m → y+j=(x+j)*b^n →
       Nat.Coprime 6 (m.gcd n) ∧ (64*(y-x) ≤ x^11 → m.Coprime n)) ∧
     ∀ i < 3, ∃ p : ℕ, p.Prime ∧ p ∣ x+i ∧
-      (if i=1 then 8 else 6)*(x+i).factorization p < (y+i).factorization p := by
+      (if i=1 then 8 else 7)*(x+i).factorization p < (y+i).factorization p := by
   obtain ⟨pos,lo,_,hi⟩ := ordered_interval lt (fun i h => (same i h).symm.subset)
   have l : x ∣ y := div 0 (by decide)
   have m := div 1 (by decide)
@@ -193,9 +204,11 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   have large := dividing_start pos lt same l m r
   have hx : 1 < x := lt_of_lt_of_le (by decide : 1 < 1000) large
   obtain ⟨s,bound,eq⟩ := dividing_gap_1155 hx lt same l m r
-  exact ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
-    dividing_jump_22 lt same div, no_endpoint_tenths lt same div, endpoint_jump_ten lt same div,
+  refine ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
+    dividing_jump_22 lt same div, endpoint_seven lt same div, no_endpoint_elevenths lt same div,
+    endpoint_jump_eleven lt same div,
     no_center_61 pos lt same l m r, center_jump_61 pos lt same l m r,
+    no_center_35 pos lt same l m r, no_center_79 pos lt same l m r,
     Benelux.Dividing.center_nine_of_square pos lt same l m r,
     ⟨s,bound,eq,multiplier_three hx lt same l r eq,
     (fun _ => centre_not_power hx lt same l m r eq),
@@ -205,8 +218,10 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
       Benelux.Dividing.sharp_window pos lt same l m r eq cap,
       Benelux.Dividing.window13 pos lt same l m r eq cap,
       Benelux.Dividing.window15_tight pos lt same l m r eq cap,
+      Benelux.Dividing.window16 pos lt same l m r eq cap, center_denominators pos lt same l m r cap,
       ninth_twelve pos lt same l m r cap, center_low_9 pos lt same l m r cap,
-      center_separated_61 pos lt same l m r cap, (fun ev => even_center_297 pos lt same l m r ev cap),
+      center_separated_61 pos lt same l m r cap, center_low_5 pos lt same l m r cap,
+      center_low_11 pos lt same l m r cap, (fun ev => even_center_297 pos lt same l m r ev cap),
       (fun ev => even_center_ten pos lt same l m r ev cap),
       (fun ev => even_center_799 pos lt same l m r ev cap),
       odd_center_938 pos lt same l m r cap eq,
@@ -215,7 +230,12 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
       fourth_free_extremes pos lt same l m r cap,
       fun ev => center_extremes pos lt same l m r eq ev cap⟩⟩,
     fun _ _ _ _ _ _ => dividing_exponents pos lt same l m r,
-    dividing_jumps_eight pos lt same l m r⟩
+    ?_⟩
+  intro i hi
+  by_cases mid : i=1
+  · subst i
+    exact dividing_jumps_eight pos lt same l m r 1 hi
+  simpa only [mid,↓reduceIte] using dividing_jumps_seven lt same div i hi
 
 #print axioms dividing_interval
 
