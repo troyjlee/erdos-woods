@@ -20,6 +20,7 @@ import Three.BeneluxQuotBound
 import Three.BeneluxScoreFilter
 import Three.BeneluxSquareCorner
 import Three.BeneluxFifthWindow
+import Three.BeneluxEvenNinth
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport
 import Three.BeneluxOrbitChain

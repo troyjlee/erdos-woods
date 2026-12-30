@@ -242,6 +242,17 @@ must have an exponent ratio above 9, with a ratio above 18 at one endpoint.
 For even $s$ these thresholds rise to 10 and 20. In that case one prime
 exponent in $X$ stays unchanged in $Y$ and another increases by a factor of exactly nine.
 
+The [center exponent bound](three/README.md#the-center-exponent-ratio) gives
+$Y^9\nmid X^{77}$ in every all-dividing triple. Some prime exponent at the
+center therefore increases by a factor greater than $77/9$. If $Y\mid X^9$,
+a different prime has exponent ratio below $13/9$. For cube-free $X$ these
+two ratios must be exactly nine and one.
+
+If $Y\mid X^9$ and $X$ is even, the [even center theorem](three/README.md#even-centers-dividing-a-ninth-power)
+forces $X\ge2^{105}$ and either $60\mid X$ or $8\mid X$. Each endpoint has
+a ratio above 33 and at least one has a ratio above 66. When $60\nmid X$
+these thresholds rise to 79 and 158.
+
 If $Y\mid X^{10}$ but $Y\nmid X^9$, the [tenth-power argument](three/README.md#when-the-center-divides-a-tenth-power)
 forces a repeated prime factor in $s/2-1$ for even $s$, or in $s-2$ for odd $s$.
 

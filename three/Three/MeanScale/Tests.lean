@@ -637,6 +637,36 @@ example : MeanScaleReference.Dividing.Tenth.dominant_power := ErdosWoods.Three.B
 
 example : MeanScaleReference.Dividing.Tenth.center_size := ErdosWoods.Three.Benelux.Dividing.Tenth.center_size
 
+example : MeanScaleReference.Dividing.Nine.no_parameter_power := ErdosWoods.Three.Benelux.Dividing.Nine.no_parameter_power
+
+example : MeanScaleReference.Dividing.Nine.Fifth.no_parameter_power := ErdosWoods.Three.Benelux.Dividing.Nine.Fifth.no_parameter_power
+
+example : MeanScaleReference.Dividing.Nine.common_parameter := ErdosWoods.Three.Benelux.Dividing.Nine.common_parameter
+
+example : MeanScaleReference.Dividing.Nine.odd_separated := ErdosWoods.Three.Benelux.Dividing.Nine.odd_separated
+
+example : MeanScaleReference.Shared.center_straddle := ErdosWoods.Three.Benelux.Shared.center_straddle
+
+example : MeanScaleReference.Shared.no_center_half := ErdosWoods.Three.Benelux.Shared.no_center_half
+
+example : MeanScaleReference.Shared.no_center_77 := ErdosWoods.Three.Benelux.Shared.no_center_77
+
+example : MeanScaleReference.Shared.center_low := ErdosWoods.Three.Benelux.Shared.center_low
+
+example : MeanScaleReference.Shared.center_jump_77 := ErdosWoods.Three.Benelux.Shared.center_jump_77
+
+example : MeanScaleReference.Shared.cubefree_extremes := ErdosWoods.Three.Benelux.Shared.cubefree_extremes
+
+example : MeanScaleReference.Regular.sixty := ErdosWoods.Three.Benelux.Regular.sixty
+
+example : MeanScaleReference.Regular.sixty_six := ErdosWoods.Three.Benelux.Regular.sixty_six
+
+example : MeanScaleReference.Shared.even_center_cases := ErdosWoods.Three.Benelux.Shared.even_center_cases
+
+example : MeanScaleReference.Shared.even_center_ninth := ErdosWoods.Three.Benelux.Shared.even_center_ninth
+
+example : MeanScaleReference.Shared.even_center_index := ErdosWoods.Three.Benelux.Shared.even_center_index
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight
