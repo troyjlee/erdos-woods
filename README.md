@@ -232,9 +232,9 @@ The [center argument](three/README.md#the-eighth-power-at-the-center)
 excludes $Y\mid X^9$ whenever $X^2\mid Y$.
 
 The [center exponent bound](three/README.md#the-center-exponent-ratio) gives
-$Y^{11}\nmid X^{95}$ in every all-dividing triple. Thus some prime $p\mid X$
-satisfies $v_p(Y)/v_p(X)>95/11$. If $Y\mid X^9$, a different prime has
-ratio below $15/11$. For cube-free $X$ these two ratios must then be exactly
+$Y^3\nmid X^{26}$ in every all-dividing triple. Thus some prime $p\mid X$
+satisfies $v_p(Y)/v_p(X)>26/3$. If $Y\mid X^9$, a different prime has
+ratio below $4/3$. For fourth-power-free $X$ these two ratios must then be exactly
 nine and one.
 
 If $Y\mid X^9$, the [size bounds](three/README.md#the-mixed-exponent-bound) give

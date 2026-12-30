@@ -57,8 +57,8 @@ def dividing_interval : Prop :=
     (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ (if i=1 then 9 else 22)*(x+i).factorization p < (y+i).factorization p) ∧
-    (¬(y+1)^11 ∣ (x+1)^95) ∧
-    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 95*(x+1).factorization p < 11*(y+1).factorization p) ∧
+    (¬(y+1)^3 ∣ (x+1)^26) ∧
+    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 26*(x+1).factorization p < 3*(y+1).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -73,10 +73,10 @@ def dividing_interval : Prop :=
         (128*(x+1)^8 < s^5 ∧ 4*(x+1)^23 < (y+1)^5 ∧ 4*(y+1)^5 < (x+1)^27) ∧
         (1024*(x+1)^22<s^13 ∧ (x+1)^61 < 8*(y+1)^13 ∧ (y+1)^13 < 8*(x+1)^69) ∧
         ((¬ y∣x^12) ∧ (¬ y+2∣(x+2)^12) ∧ ¬(y∣x^22 ∧ y+2∣(x+2)^22)) ∧
-        (¬ (x+1)^15 ∣ (y+1)^11) ∧
+        (¬ (x+1)^4 ∣ (y+1)^3) ∧
         (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
-          95*(x+1).factorization p < 11*(y+1).factorization p ∧
-          11*(y+1).factorization q < 15*(x+1).factorization q) ∧
+          26*(x+1).factorization p < 3*(y+1).factorization p ∧
+          3*(y+1).factorization q < 4*(x+1).factorization q) ∧
         (2∣x+1 → 2^297<x+1 ∧ (60∣x+1 ∨ 8∣x+1) ∧
           (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)) ∧
         (2∣x+1 → ¬60∣x+1 → 8∣x+1 ∧ 2^799<x+1 ∧
@@ -86,6 +86,10 @@ def dividing_interval : Prop :=
           (¬y∣x^215) ∧ (¬y+2∣(x+2)^215) ∧ ¬(y∣x^430 ∧ y+2∣(x+2)^430)) ∧
         (s%2=0 → 2^297<x+1 ∧ (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)) ∧
         (s%2=0 → 2^67*(x+1)^130<s^67 ∧ (x+1)^331<(y+1)^67 ∧ (y+1)^67<(x+1)^339) ∧
+        ((∀ p : ℕ, p.Prime → ¬p^4∣x+1) →
+          ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+            (y+1).factorization p=9*(x+1).factorization p ∧
+            (y+1).factorization q=(x+1).factorization q) ∧
         (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
           (y+1).factorization p=9*(x+1).factorization p ∧
           (y+1).factorization q=(x+1).factorization q))) ∧
@@ -2236,6 +2240,45 @@ def Shared.even_multiplier_jumps : Prop :=
   ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=0 →
     2^297<x+1 ∧ (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)
+
+def Dividing.Nine.Sixth.no_twenty_third : Prop :=
+  ∀ {A X V s : ℤ}, 129≤A → A%8=1 →
+    (∃ f : ℤ, 7500<f ∧ 1024^2*A < (f+4096)^2 ∧ A^6*(f-8)<8388608*X^2) → 4*X^4≤(A+8)*V →
+    0<V → 2*V=2+s*(X^2-1) → (2*X^2+2-s)^2=A*V → ¬V∣A^23
+
+def Dividing.Nine.Sixth.odd_twenty_three : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 → y+1∣(x+1)^9 →
+    ∃ V B : ℕ, y+1=(x+1)*V ∧ (x+1)^9=(y+1)*B ∧ ¬V∣B^23 ∧ ¬B∣V^23
+
+def Shared.center_straddle_26 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
+      26*(x+1).factorization p < 3*(y+1).factorization p ∧
+      3*(y+1).factorization q < 4*(x+1).factorization q
+
+def Shared.no_center_26 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → ¬(y+1)^3∣(x+1)^26
+
+def Shared.center_low_4 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    ¬(x+1)^4∣(y+1)^3
+
+def Shared.center_jump_26 : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 26*(x+1).factorization p < 3*(y+1).factorization p
+
+def Shared.fourth_free_extremes : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    (∀ p : ℕ, p.Prime → ¬p^4∣x+1) →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
+      (y+1).factorization p=9*(x+1).factorization p ∧
+      (y+1).factorization q=(x+1).factorization q
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

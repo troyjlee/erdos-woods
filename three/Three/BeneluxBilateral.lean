@@ -24,6 +24,7 @@ import Three.BeneluxEvenNinth
 import Three.BeneluxTurnMixed
 import Three.BeneluxTurnWindow
 import Three.BeneluxSixthCenter
+import Three.BeneluxThirdCenter
 import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport

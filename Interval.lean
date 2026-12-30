@@ -9,6 +9,7 @@ import Three.BeneluxEvenNinth
 import Three.BeneluxTurnMixed
 import Three.BeneluxTurnWindow
 import Three.BeneluxSixthCenter
+import Three.BeneluxThirdCenter
 import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport
@@ -132,8 +133,8 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
     (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ (if i=1 then 9 else 22)*(x+i).factorization p < (y+i).factorization p) ∧
-    (¬(y+1)^11 ∣ (x+1)^95) ∧
-    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 95*(x+1).factorization p < 11*(y+1).factorization p) ∧
+    (¬(y+1)^3 ∣ (x+1)^26) ∧
+    (∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 26*(x+1).factorization p < 3*(y+1).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -148,10 +149,10 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
         (128*(x+1)^8 < s^5 ∧ 4*(x+1)^23 < (y+1)^5 ∧ 4*(y+1)^5 < (x+1)^27) ∧
         (1024*(x+1)^22<s^13 ∧ (x+1)^61 < 8*(y+1)^13 ∧ (y+1)^13 < 8*(x+1)^69) ∧
         ((¬ y∣x^12) ∧ (¬ y+2∣(x+2)^12) ∧ ¬(y∣x^22 ∧ y+2∣(x+2)^22)) ∧
-        (¬ (x+1)^15 ∣ (y+1)^11) ∧
+        (¬ (x+1)^4 ∣ (y+1)^3) ∧
         (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
-          95*(x+1).factorization p < 11*(y+1).factorization p ∧
-          11*(y+1).factorization q < 15*(x+1).factorization q) ∧
+          26*(x+1).factorization p < 3*(y+1).factorization p ∧
+          3*(y+1).factorization q < 4*(x+1).factorization q) ∧
         (2∣x+1 → 2^297<x+1 ∧ (60∣x+1 ∨ 8∣x+1) ∧
           (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)) ∧
         (2∣x+1 → ¬60∣x+1 → 8∣x+1 ∧ 2^799<x+1 ∧
@@ -161,6 +162,10 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
           (¬y∣x^215) ∧ (¬y+2∣(x+2)^215) ∧ ¬(y∣x^430 ∧ y+2∣(x+2)^430)) ∧
         (s%2=0 → 2^297<x+1 ∧ (¬y∣x^59) ∧ (¬y+2∣(x+2)^59) ∧ ¬(y∣x^118 ∧ y+2∣(x+2)^118)) ∧
         (s%2=0 → 2^67*(x+1)^130<s^67 ∧ (x+1)^331<(y+1)^67 ∧ (y+1)^67<(x+1)^339) ∧
+        ((∀ p : ℕ, p.Prime → ¬p^4∣x+1) →
+          ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
+            (y+1).factorization p=9*(x+1).factorization p ∧
+            (y+1).factorization q=(x+1).factorization q) ∧
         (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
           (y+1).factorization p=9*(x+1).factorization p ∧
           (y+1).factorization q=(x+1).factorization q))) ∧
@@ -176,7 +181,7 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   have hx : 1 < x := lt_of_lt_of_le (by decide : 1 < 1000) large
   obtain ⟨s,bound,eq⟩ := dividing_gap_1155 hx lt same l m r
   exact ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
-    dividing_jump_22 lt same div, no_center_95 pos lt same l m r, center_jump_95 pos lt same l m r,
+    dividing_jump_22 lt same div, no_center_26 pos lt same l m r, center_jump_26 pos lt same l m r,
     Benelux.Dividing.center_nine_of_square pos lt same l m r,
     ⟨s,bound,eq,multiplier_three hx lt same l r eq,
     (fun _ => centre_not_power hx lt same l m r eq),
@@ -185,12 +190,13 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     fun cap => ⟨Benelux.Dividing.center_window pos lt same l m r eq cap,
       Benelux.Dividing.sharp_window pos lt same l m r eq cap,
       Benelux.Dividing.window13 pos lt same l m r eq cap,
-      ninth_twelve pos lt same l m r cap, center_low_15 pos lt same l m r cap,
-      center_straddle_95 pos lt same l m r cap, (fun ev => even_center_297 pos lt same l m r ev cap),
+      ninth_twelve pos lt same l m r cap, center_low_4 pos lt same l m r cap,
+      center_straddle_26 pos lt same l m r cap, (fun ev => even_center_297 pos lt same l m r ev cap),
       (fun ev => even_center_799 pos lt same l m r ev cap),
       odd_center_938 pos lt same l m r cap eq,
       even_multiplier_jumps pos lt same l m r cap eq,
       even_multiplier_window pos lt same l m r cap eq,
+      fourth_free_extremes pos lt same l m r cap,
       fun ev => center_extremes pos lt same l m r eq ev cap⟩⟩,
     fun _ _ _ _ _ _ => dividing_exponents pos lt same l m r,
     dividing_jumps_eight pos lt same l m r⟩
