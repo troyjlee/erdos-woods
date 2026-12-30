@@ -12,7 +12,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1300000
 namespace ErdosWoods.Three.Benelux.Dividing.Nine
 
-private theorem criterion {D V W s A : ℤ} (high : 1<D) (vp : 0<V)
+theorem pair_criterion {D V W s A : ℤ} (high : 1<D) (vp : 0<V)
     (prod : V*W=D^4) (v : 2*V=2+s*(D-1)) :
     (2*D+2-s)^2=A*V ↔ 4*(V+W)=8*D^2+A*(D-1)^2 := by
   have key : (2*D+2-s)*(D-1)=2*(D^2-V) := by linarith only [v]
@@ -66,15 +66,16 @@ private theorem low_side {D V W s : ℤ} (high : 1<D) (vp : 0<V)
   apply le_of_mul_le_mul_right _ (show 0<D-1 by omega)
   linarith only [v,le]
 
-theorem odd_estimates {X V W s t A : ℤ} (high : 1000≤X) (vp : 0<V) (wp : 0<W)
+theorem odd_orientation {X V W s t A : ℤ} (high : 1000≤X) (vp : 0<V) (wp : 0<W)
     (lo : 74≤s) (tl : 74≤t) (par : s%2=1) (prod : V*W=(X^2)^4)
     (v : 2*V=2+s*(X^2-1)) (w : 2*W=2+t*(X^2-1))
     (ap : 0≤A) (e : (2*X^2+2-s)^2=A*V) :
-    4*X^4 ≤ (A+8)*V ∧ (200≤A → A^7<16384*X^4) := by
+    4*X^4 ≤ (A+8)*V ∧ A%2=1 ∧ ∃ u : ℤ, 74≤u ∧ u%2=1 ∧ u≤2*X^2+2 ∧
+      A*(2+u*(X^2-1))=2*(2*X^2+2-u)^2 := by
   have h : 1<X^2 := by nlinarith only [high]
-  have sum := (criterion h vp prod v).mp e
+  have sum := (pair_criterion h vp prod v).mp e
   have pr := (mul_comm W V).trans prod
-  have f := (criterion h wp pr w).mpr (by rw [add_comm W];exact sum)
+  have f := (pair_criterion h wp pr w).mpr (by rw [add_comm W];exact sum)
   obtain ⟨odd,other⟩ := odd_parameters par prod v e f
   constructor
   · have a : 4*W≤(A+8)*(X^2)^2 := by
@@ -82,12 +83,20 @@ theorem odd_estimates {X V W s t A : ℤ} (high : 1000≤X) (vp : 0<V) (wp : 0<W
         (pow_le_pow_left₀ (by omega : 0≤X^2-1) (by omega : X^2-1≤X^2) 2) ap]
     apply le_of_mul_le_mul_right _ (show 0<X^4 by positivity)
     linarith only [prod,mul_le_mul_of_nonneg_left a vp.le]
-  intro up
+  refine ⟨odd,?_⟩
   rcases le_total V W with p|p
-  · apply odd_separation high lo up odd par (low_side h vp prod p v)
+  · refine ⟨s,lo,par,low_side h vp prod p v,?_⟩
     rw [←v,e];ring
-  apply odd_separation high tl up odd other (low_side h wp pr p w)
+  refine ⟨t,tl,other,low_side h wp pr p w,?_⟩
   rw [←w,f];ring
+
+theorem odd_estimates {X V W s t A : ℤ} (high : 1000≤X) (vp : 0<V) (wp : 0<W)
+    (lo : 74≤s) (tl : 74≤t) (par : s%2=1) (prod : V*W=(X^2)^4)
+    (v : 2*V=2+s*(X^2-1)) (w : 2*W=2+t*(X^2-1))
+    (ap : 0≤A) (e : (2*X^2+2-s)^2=A*V) :
+    4*X^4 ≤ (A+8)*V ∧ (200≤A → A^7<16384*X^4) := by
+  obtain ⟨bound,odd,u,ul,parity,sm,eq⟩ := odd_orientation high vp wp lo tl par prod v w ap e
+  exact ⟨bound,fun up => odd_separation high ul up odd parity sm eq⟩
 
 #print axioms odd_estimates
 end ErdosWoods.Three.Benelux.Dividing.Nine

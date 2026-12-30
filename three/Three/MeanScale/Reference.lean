@@ -56,13 +56,21 @@ def dividing_interval : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
-    (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ 9*(x+i).factorization p < (y+i).factorization p) ∧
+    (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ (if i=1 then 9 else 18)*(x+i).factorization p < (y+i).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
+      (y+1 ∣ (x+1)^10 →
+        (x+1)^16 < 2^18*s^19 ∧ (x+1)^73 < 2^37*(y+1)^19 ∧ (y+1)^2 < 1025*(x+1)^15) ∧
+      (y+1 ∣ (x+1)^10 → ¬y+1 ∣ (x+1)^9 →
+        let N := if 2∣s then s/2-1 else s-2
+        ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 9*(x+1).factorization p < (y+1).factorization p ∧
+          N.factorization p=2*(x+1).factorization p ∧ p^(4*N.factorization p)<N^3) ∧
       (y+1 ∣ (x+1)^9 →
         ((x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17) ∧
-        (Even s → (¬ y∣x^8) ∧ (¬ y+2∣(x+2)^8) ∧ ¬(y∣x^16 ∧ y+2∣(x+2)^16)) ∧
+        (128*(x+1)^8 < s^5 ∧ 4*(x+1)^23 < (y+1)^5 ∧ 4*(y+1)^5 < (x+1)^27) ∧
+        ((¬ y∣x^9) ∧ (¬ y+2∣(x+2)^9) ∧ ¬(y∣x^18 ∧ y+2∣(x+2)^18)) ∧
+        (Even s → (¬ y∣x^10) ∧ (¬ y+2∣(x+2)^10) ∧ ¬(y∣x^20 ∧ y+2∣(x+2)^20)) ∧
         (Even s → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x+1 ∧ q ∣ x+1 ∧
           (y+1).factorization p=9*(x+1).factorization p ∧
           (y+1).factorization q=(x+1).factorization q))) ∧
@@ -1898,6 +1906,87 @@ def Shared.dividing_jump_nine : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) → ∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧
       9*(x+i).factorization p < (y+i).factorization p
+
+def Dividing.Nine.separate_divisor : Prop :=
+  ∀ {x y U V W s : ℕ} {A : ℤ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → y+1=(x+1)*V → y+2=(x+2)*W → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 →
+    (2*((x:ℤ)+1)^2+2-s)^2=A*V → 2*(U.gcd x:ℤ)*(W.gcd (x+2):ℤ)∣A-25
+
+def Dividing.Nine.odd_lower : Prop :=
+  ∀ {x y s V : ℕ} {A : ℤ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → y+1=(x+1)*V → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 →
+    (2*((x:ℤ)+1)^2+2-s)^2=A*V → 129≤A
+
+def Dividing.Nine.fourth_height : Prop :=
+  ∀ {X A s : ℤ}, 1000≤X → 74≤s → 129≤A → A%8=1 → s%2=1 → s≤2*X^2+2 →
+    A*(2+s*(X^2-1))=2*(2*X^2+2-s)^2 → 210*A^5<32768*X^2
+
+def Dividing.Nine.odd_gcds : Prop :=
+  ∀ {x y s U W : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → x+1∣y+1 → y+2=(x+2)*W → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 →
+    y+1∣(x+1)^9 → let G := U.gcd x * W.gcd (x+2)
+    ((U*W).gcd (x*(x+2)))^15<U*W ∧ G^17<U*W ∧ G^8<U ∧ G^8<W
+
+def Dividing.Nine.odd_endpoints : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 → y+1∣(x+1)^9 →
+    (¬y∣x^9) ∧ (¬y+2∣(x+2)^9) ∧ ¬(y∣x^18 ∧ y+2∣(x+2)^18)
+
+def Regular.fifteenth : Prop :=
+  ∀ {R S t : ℕ}, 1<S → 4≤t → R.Coprime S →
+    (R^2)^2+t=(S^2)^2+t*(R^2)*(S^2) → t^7<S^2 ∧ t^8<R^2
+
+def Shared.ninth_twenty : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → Even s →
+    y+1∣(x+1)^9 → (¬y∣x^10) ∧ (¬y+2∣(x+2)^10) ∧ ¬(y∣x^20 ∧ y+2∣(x+2)^20)
+
+def Shared.ninth_both : Prop :=
+  ∀ {x y : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → y+1∣(x+1)^9 →
+    (¬y∣x^9) ∧ (¬y+2∣(x+2)^9) ∧ ¬(y∣x^18 ∧ y+2∣(x+2)^18)
+
+def Shared.no_mixed_powers : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬ (y∣x^18 ∧ y+1∣(x+1)^9 ∧ y+2∣(x+2)^18)
+
+def Shared.dividing_jump_mixed : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧
+      (if i=1 then 9 else 18)*(x+i).factorization p < (y+i).factorization p
+
+def Dividing.sharp_window : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → y+1∣(x+1)^9 →
+    128*(x+1)^8<s^5 ∧ 4*(x+1)^23<(y+1)^5 ∧ 4*(y+1)^5<(x+1)^27
+
+def Dividing.Tenth.center_window : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → y+1∣(x+1)^10 →
+    (x+1)^16<2^18*s^19 ∧ (x+1)^73<2^37*(y+1)^19 ∧ (y+1)^2<1025*(x+1)^15
+
+def Dividing.Tenth.defect : Prop :=
+  ∀ {X V B s : ℕ}, 1000≤X → 1024≤s → 2*V=2+s*(X^2-1) → V*B=X^9 → ¬V∣X^8 →
+    let D := X / X.gcd B
+    1<D ∧ D∣X ∧ D^9∣V ∧ V∣D*X^8 ∧ D^2∣s-2 ∧ D^8<2*s^3 ∧ X^2≤4*D*(s-2)^2
+
+def Dividing.Tenth.middle_filter : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → y+1∣(x+1)^10 →
+    ¬y+1∣(x+1)^9 → let N := if 2∣s then s/2-1 else s-2
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 9*(x+1).factorization p < (y+1).factorization p ∧
+      N.factorization p=2*(x+1).factorization p ∧ p^(4*N.factorization p)<N^3
+
+def Dividing.Tenth.dominant_power : Prop :=
+  ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → y+1∣(x+1)^10 →
+    ¬y+1∣(x+1)^9 → ∀ {p a u : ℕ}, p.Prime → (if 2∣s then s/2-1 else s-2)=p^a*u →
+    Squarefree u → p^a<u^3 ∧ (¬p∣u → 0<a ∧ Even a)
+
+def Dividing.Tenth.center_size : Prop :=
+  ∀ {X V s p u : ℕ}, 0<X → 0<V → 2≤s → 2*V=2+s*(X^2-1) → V∣X^9 → p.Prime →
+    (if 2∣s then s/2-1 else s-2)=p^(2*X.factorization p)*u → Squarefree u →
+    X^2≤2*p^(7*X.factorization p)
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

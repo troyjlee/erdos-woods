@@ -605,6 +605,38 @@ example : MeanScaleReference.Shared.no_three_ninths := ErdosWoods.Three.Benelux.
 
 example : MeanScaleReference.Shared.dividing_jump_nine := ErdosWoods.Three.Benelux.Shared.dividing_jump_nine
 
+example : MeanScaleReference.Dividing.Nine.separate_divisor := ErdosWoods.Three.Benelux.Dividing.Nine.separate_divisor
+
+example : MeanScaleReference.Dividing.Nine.odd_lower := ErdosWoods.Three.Benelux.Dividing.Nine.odd_lower
+
+example : MeanScaleReference.Dividing.Nine.fourth_height := ErdosWoods.Three.Benelux.Dividing.Nine.fourth_height
+
+example : MeanScaleReference.Dividing.Nine.odd_gcds := ErdosWoods.Three.Benelux.Dividing.Nine.odd_gcds
+
+example : MeanScaleReference.Dividing.Nine.odd_endpoints := ErdosWoods.Three.Benelux.Dividing.Nine.odd_endpoints
+
+example : MeanScaleReference.Regular.fifteenth := ErdosWoods.Three.Benelux.Regular.fifteenth
+
+example : MeanScaleReference.Shared.ninth_twenty := ErdosWoods.Three.Benelux.Shared.ninth_twenty
+
+example : MeanScaleReference.Shared.ninth_both := ErdosWoods.Three.Benelux.Shared.ninth_both
+
+example : MeanScaleReference.Shared.no_mixed_powers := ErdosWoods.Three.Benelux.Shared.no_mixed_powers
+
+example : MeanScaleReference.Shared.dividing_jump_mixed := ErdosWoods.Three.Benelux.Shared.dividing_jump_mixed
+
+example : MeanScaleReference.Dividing.sharp_window := ErdosWoods.Three.Benelux.Dividing.sharp_window
+
+example : MeanScaleReference.Dividing.Tenth.center_window := ErdosWoods.Three.Benelux.Dividing.Tenth.center_window
+
+example : MeanScaleReference.Dividing.Tenth.defect := ErdosWoods.Three.Benelux.Dividing.Tenth.defect
+
+example : MeanScaleReference.Dividing.Tenth.middle_filter := ErdosWoods.Three.Benelux.Dividing.Tenth.middle_filter
+
+example : MeanScaleReference.Dividing.Tenth.dominant_power := ErdosWoods.Three.Benelux.Dividing.Tenth.dominant_power
+
+example : MeanScaleReference.Dividing.Tenth.center_size := ErdosWoods.Three.Benelux.Dividing.Tenth.center_size
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

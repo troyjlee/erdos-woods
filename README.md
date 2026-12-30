@@ -216,24 +216,34 @@ is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theo
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$.
 
-[At least one position](three/README.md#excluding-three-simultaneous-ninth-powers)
-has a prime $p\mid x+i$ with $v_p(y+i)>9v_p(x+i)$. Equivalently,
-the three divisibilities $y+i\mid(x+i)^9$ cannot hold together. This
-[theorem](three/Three/BeneluxDividingNine.lean) has no condition on the
-parity of the multiplier or the size of the triple.
+Write $X=x+1$ and $Y=y+1$. The [mixed exponent bound](three/Three/BeneluxDividingMixed.lean)
+rules out the simultaneous divisibilities
 
-Each position requires a large jump in a prime
-exponent. In particular,
-$y\nmid x^6$, $y+1\nmid (x+1)^8$, $y+2\nmid(x+2)^6$.
+$$
+y\mid x^{18},\qquad Y\mid X^9,\qquad y+2\mid(x+2)^{18}.
+$$
+
+In other words, some prime exponent increases by a factor greater than 9
+at the center or greater than 18 at an endpoint. This applies for either
+parity of $s$. The general all-dividing case remains open.
+
+Each position also satisfies $y\nmid x^6$, $Y\nmid X^8$ and $y+2\nmid(x+2)^6$.
 The [center argument](three/README.md#the-eighth-power-at-the-center)
-also excludes $y+1\mid(x+1)^9$ whenever $(x+1)^2\mid y+1$.
-Writing $X=x+1$ and $Y=y+1$, any remaining case with $Y\mid X^9$
-must satisfy [two-sided bounds](three/README.md#a-two-sided-bound-in-the-ninth-power-case)
-$X^{13}<33Y^3$ and $Y^3<33X^{17}$, as well as $X^4<4s^3$. For even $s$,
-one prime exponent in $X$ must stay unchanged in $Y$ and another must
-increase by a factor of exactly nine. In that even-multiplier case, each
-[endpoint](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
-must have an exponent ratio above 8, with a ratio above 16 at one endpoint.
+excludes $Y\mid X^9$ whenever $X^2\mid Y$.
+
+If $Y\mid X^9$, the [new size bounds](three/README.md#the-mixed-exponent-bound) give
+
+$$
+128X^8<s^5,\qquad 4X^{23}<Y^5,\qquad 4Y^5<X^{27}.
+$$
+
+[Each endpoint](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
+must have an exponent ratio above 9, with a ratio above 18 at one endpoint.
+For even $s$ these thresholds rise to 10 and 20. In that case one prime
+exponent in $X$ stays unchanged in $Y$ and another increases by a factor of exactly nine.
+
+If $Y\mid X^{10}$ but $Y\nmid X^9$, the [tenth-power argument](three/README.md#when-the-center-divides-a-tenth-power)
+forces a repeated prime factor in $s/2-1$ for even $s$, or in $s-2$ for odd $s$.
 
 [No two of the three quotients are cubes](three/README.md#excluding-two-cubes-at-any-two-positions).
 The proof combines a residue certificate below 1,000 with a cubic approximation
