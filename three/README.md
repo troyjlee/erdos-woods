@@ -808,6 +808,8 @@ $$
 
 The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gives the earlier lower bound $y-x\ge577x(x+1)(x+2)$ for a dividing triple. A complete exclusion of this case remains open.
 
+The [ninth-power obstruction](#excluding-three-simultaneous-ninth-powers) gives a condition on all three positions together. There are an index $i<3$ and a prime $p\mid x+i$ such that $v_p(y+i)>9v_p(x+i)$.
+
 The [two endpoint tests](Three/BeneluxEndpointSix.lean) and the [center test](#the-eighth-power-at-the-center) give
 
 $$
@@ -915,6 +917,64 @@ Apply [the conic descent](Three/BeneluxCenterClassify.lean) to the smaller of $V
 
 * **Coprime factors.** Here $X=RS$, $V=R^8$, $B=S^8$ with $R,S>1$ coprime. Then $R^4-S^4=tT$ and [the endpoint gcd divides](Three/BeneluxRegular.lean) $L=|4t^2-25|$. Two steps of [descent](Three/BeneluxRegularMove.lean) on the squares $R^2,S^2$ followed by [two quartic obstructions](Three/BeneluxRegularQuartic.lean) give $|t|^{11}<X^2$. The [size comparison](Three/BeneluxRegularSize.lean) gives $L^{15}<R^{16}$.
 * **The orbit through zero.** Write $U_0=0$, $U_1=1$, $U_{j+2}=(z+2)U_{j+1}-U_j$ for an integer $z>0$. For some $n\ge2$, $X^2=zU_{n+1}F$ with $F=U_{n+1}-U_n$. The identity $F^2=1+zU_n U_{n+1}$ makes $F$ coprime to $zU_{n+1}$. Thus [both factors are squares](Three/BeneluxCenterTrace.lean). A [Jacobi symbol test](Three/BeneluxOrbitSign.lean) excludes odd $z$. Both complementary factors are even, so the congruence of $x,y$ modulo 8 forces $8\mid X$. A [second parity argument](Three/BeneluxOrbitEven.lean) gives $16\mid z$, which also forces $s\equiv2\pmod{32}$. For $n=2$, $F=z^2+3z+1$ lies strictly between squares. Thus $n\ge3$, and the smaller factor $zF^4$ is at least $z^{13}$. Now $V+B=2X^4+zT^2$, so [the endpoint gcd divides](Three/BeneluxCenterTraceDivisor.lean) $L=4z-25$ and [the size bound](Three/BeneluxCenterTraceBound.lean) follows.
+
+### Excluding three simultaneous ninth powers
+
+The theorem [no_three_ninths](Three/BeneluxDividingNine.lean) rules out the conjunction
+
+$$
+y\mid x^9,\qquad y+1\mid(x+1)^9,\qquad y+2\mid(x+2)^9.
+$$
+
+It assumes only $x<y$, equal prime supports at the three positions and $x+i\mid y+i$ for $i=0,1,2$. Equivalently, at some position a prime exponent increases by a factor strictly greater than nine. The position need not be specified in advance.
+
+Here is the argument for odd $s$. The preceding section handles even $s$. Put $X=x+1$, $Y=y+1$, $T=X^2-1$, $V=Y/X$, $B=X^9/Y$ and $M=(y/x)((y+2)/(x+2))$. Then $VB=X^8$ and $MT+1=V^2(T+1)$. The two endpoint divisibilities give $M\mid T^8$.
+
+**The endpoint bound.** Put $g=\gcd(M,T)$. Since $M\mid g^8$ and $V^2\le M$, we have $V\le g^4$. Use the same integer parameter as in the center estimate,
+
+$$
+A V=(2X^2+2-s)^2.
+$$
+
+The identities $2V=2+sT$ and $4M=4(s+1)+s(s+4)T+s^2T^2$ give $g\mid4(s+1)$. Also
+
+$$
+2(A-25)=2(s+1)(s-9)+T(32-8s-As+8T).
+$$
+
+Since $s-9$ is even, $g\mid2(A-25)$. The [resulting bound](Three/BeneluxFourthDivisor.lean) is $V\le (2(A-25))^4$ provided $A\ne25$.
+
+**Why 25 is impossible.** The endpoint quotients are coprime. Choose an odd quotient. The [sixth-power obstruction](Three/BeneluxEndpointSix.lean) supplies an odd prime $p\mid T$ with $v_p(M)\ge v_p(T)+3$. If $A=25$, eliminating $s+1$ gives $4M(s-9)=TQ$ where
+
+$$
+Q=s^3-5s^2+30s-64+T((s-9)s^2-16).
+$$
+
+Then $p^3$ divides both $Q$ and $4M$. As $s\equiv-1\pmod p$, we get $Q\equiv-100\pmod p$, so $p=5$. The [congruence modulo 125](Three/BeneluxTwentyFiveLocal.lean) now forces $125\mid100$. This [exclusion of 25](Three/BeneluxTwentyFive.lean) uses neither the center ninth power nor the parity of $s$.
+
+**A fourth remainder.** The [symmetry identity](Three/BeneluxFourthPair.lean) gives
+
+$$
+4(V+B)=8X^4+A T^2,\qquad 4X^4\le(A+8)V.
+$$
+
+In particular $A\ge200$, since $0\le A<200$ would imply $V\le350^4$, contradicting $X\ge1000$. The parameter $A$ is the same for $V$ and $B$. For this step take the smaller of the two and write $s$ for its multiplier. Both multipliers are odd, as is $A$. Then $74\le s\le2X^2+2$ and $As\le8X^2$.
+
+With $b,c$ from the [two-sided estimate](#a-two-sided-bound-in-the-ninth-power-case), put $d=(A+8)c-16b-512$. The [next identity](Three/BeneluxFourthDescent.lean) is
+
+$$
+(bc+256)(cd+4096)=(c-32)^4.
+$$
+
+All three remainders are odd. If $d<0$ then $0<c(-d)<4096$. A [kernel computation](Three/BeneluxFourthNegative.lean) checks all 34,707 positive pairs. Each determines $b,A,s,X^2$ in turn, and none passes the integrality and square tests. Thus $d>0$, giving $c>64$ and $c^3>4096b$.
+
+The earlier identities give $12b<s$ and $c<b$. Now $A(bs+16)=(4s-b-16)^2$ and $A(bc+256)=(c-4b-64)^2$ give $Ab<16s$ and $Ac<16b$. Thus $A^3<b^2$ and $A^2b<128X^2$. Combining the estimates gives
+
+$$
+A^7<16384 X^4\le65536(A+8)(A-25)^4.
+$$
+
+This is [impossible](Three/BeneluxFourthClash.lean) since the polynomial $A^7-65536(A+8)(A-25)^4$ has strictly positive coefficients when expanded in $A-200$. The proof uses no separate numerical lower bound on $y$.
 
 ### Prime counts and simultaneous divisibility
 
@@ -1465,7 +1525,7 @@ This uses only Mathlib and its dependencies. Each command replays its own proof 
 | Command argument | Statements | Scope |
 | --- | ---: | --- |
 | `benelux` | 95 | Initial range, divisibility cases, [combined restrictions](Three/BeneluxCases.lean) and [three prime witnesses](Three/BeneluxTriplePrimes.lean) |
-| `benelux-pairs` | 188 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
+| `benelux-pairs` | 194 | Overlapping pairs, Pell equations, reduced gaps, quotient powers and residue certificates |
 | `benelux-43` | 2 | Exclusion of the common reverse power 43 and its prime valuation consequence |
 | `benelux-44` | 11 | Height, prime multiplicity and reciprocity restrictions |
 
@@ -1496,7 +1556,7 @@ lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-43
 lake env lean -j2 -s65536 --run Three/MeanScale/Verify.lean benelux-44
 ~~~
 
-The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 188 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
+The build checks [the six original statements](Three/Cutoff/Tests.lean) and [the six refined statements](Three/MeanScale/Tests.lean). Each verifier, [original](Three/Cutoff/Verify.lean) or [refined](Three/MeanScale/Verify.lean), loads the statements and proof separately, compares shared declarations, rejects unsafe or partial dependencies, and checks the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. It replays the transitive dependencies from an empty kernel, then asks that kernel to accept each theorem at its independent type. Each of the first two commands for the verifiers reports six checks. The `certificate` command checks the numerical lower bound at the stated rational tolerance. The `catalogue` command checks the optimal slope. Their [independent statements](Three/MeanScale/Reference.lean) include the full tolerance and the conditions on the multiplicities. The `benelux` command checks ninety-five statements, including the conditional reduction, the classifications, the initial range and the restrictions on both valuations and sizes. The `benelux-pairs` command checks 194 statements without exponent caps, including the conditional reduction. The `benelux-43` and `benelux-44` commands check two and eleven further statements, respectively. Both the source build and kernel replay can take substantial time.
 
 After building the lower bound as well, the [combined verification](../README.md#three-consecutive-integers) checks eleven statements, including four finite reductions for the size tests.
 

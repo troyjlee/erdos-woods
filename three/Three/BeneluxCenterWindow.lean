@@ -24,11 +24,12 @@ private theorem tenth {X V s : ℕ} (high : 1000≤X) (lo : 74≤s)
   exact ⟨bound,by linarith only [Nat.pow_le_pow_left cmp 3,
     Nat.mul_lt_mul_of_pos_right bound (show 0<X^6 by positivity),Nat.zero_le (V^3)]⟩
 
-theorem center_window {x y s : ℕ} (hx : 0<x) (lt : x<y)
+theorem center_factors {x y s : ℕ} (hx : 0<x) (lt : x<y)
     (same : ∀ i < 3, (x+i).primeFactors=(y+i).primeFactors)
     (l : x ∣ y) (m : x+1 ∣ y+1) (r : x+2 ∣ y+2)
     (gap : 2*(y-x)=x*(x+1)*(x+2)*s) (cap : y+1 ∣ (x+1)^9) :
-    (x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17 := by
+    1000≤x+1 ∧ 74≤s ∧ ∃ V W t : ℕ, y+1=(x+1)*V ∧ (x+1)^9=(y+1)*W ∧
+      V*W=(x+1)^8 ∧ 2*V=2+s*((x+1)^2-1) ∧ 74≤t ∧ 2*W=2+t*((x+1)^2-1) := by
   let X := x+1
   let Y := y+1
   have xp : 0<X := by unfold X;omega
@@ -64,6 +65,23 @@ theorem center_window {x y s : ℕ} (hx : 0<x) (lt : x<y)
     apply Nat.eq_of_mul_eq_mul_right (show 0<X^2 by positivity)
     rw [←pow_add,show 7+2=9 by decide,hw,t]
   obtain ⟨t,tl,w⟩ := ninth_complement high wp ne v prod
+  exact ⟨high,lo,V,W,t,hv,hw,prod,v,tl,w⟩
+
+theorem center_window {x y s : ℕ} (hx : 0<x) (lt : x<y)
+    (same : ∀ i < 3, (x+i).primeFactors=(y+i).primeFactors)
+    (l : x ∣ y) (m : x+1 ∣ y+1) (r : x+2 ∣ y+2)
+    (gap : 2*(y-x)=x*(x+1)*(x+2)*s) (cap : y+1 ∣ (x+1)^9) :
+    (x+1)^4 < 4*s^3 ∧ (x+1)^13 < 33*(y+1)^3 ∧ (y+1)^3 < 33*(x+1)^17 := by
+  let X := x+1
+  let Y := y+1
+  have xp : 0<X := by unfold X;omega
+  have yp : 0<Y := by unfold Y;omega
+  obtain ⟨high,lo,V,W,t,hv,hw,prod,v,tl,w⟩ := center_factors hx lt same l m r gap cap
+  change Y=X*V at hv
+  change X^9=Y*W at hw
+  change 2*V=2+s*(X^2-1) at v
+  change 2*W=2+t*(X^2-1) at w
+  change 1000≤X at high
   obtain ⟨b,d⟩ := tenth high lo v ⟨W,prod.symm⟩
   have f := (tenth high tl w ⟨V,prod.symm.trans (mul_comm _ _)⟩).2
   change X^4 < 4*s^3 ∧ X^13 < 33*Y^3 ∧ Y^3 < 33*X^17

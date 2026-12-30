@@ -4,7 +4,7 @@ import Three.BeneluxReverseRatios
 import Three.BeneluxTightPowers
 import Three.BeneluxReverseOuter
 import Three.BeneluxScoreFilter
-import Three.BeneluxCenterEndpoints
+import Three.BeneluxDividingNine
 import Three.BeneluxCenterWindow
 import Three.BeneluxPowerStrong
 /-!
@@ -124,6 +124,7 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
     (div : ∀ i < 3, x+i ∣ y+i) :
     1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
+    (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ 9*(x+i).factorization p < (y+i).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -145,7 +146,8 @@ theorem dividing_interval {x y : ℕ} (lt : x < y)
   have hx : 1 < x := lt_of_lt_of_le (by decide : 1 < 1000) large
   obtain ⟨s,bound,eq⟩ := dividing_gap_1155 hx lt same l m r
   exact ⟨large,lo,hi,dividing_four pos lt same l r,dividing_six_primes pos lt same l r,
-    Benelux.Dividing.center_nine_of_square pos lt same l m r,⟨s,bound,eq,multiplier_three hx lt same l r eq,
+    dividing_jump_nine lt same div, Benelux.Dividing.center_nine_of_square pos lt same l m r,
+    ⟨s,bound,eq,multiplier_three hx lt same l r eq,
     (fun _ => centre_not_power hx lt same l m r eq),
     fun cap => ⟨Benelux.Dividing.center_window pos lt same l m r eq cap,
       (fun ev => ninth_endpoints pos lt same l m r eq ev cap),

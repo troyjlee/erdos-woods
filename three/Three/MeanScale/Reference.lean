@@ -56,6 +56,7 @@ def dividing_interval : Prop :=
   ∀ {x y : ℕ}, x < y → (∀ i < 3, (x+i).primeFactors = (y+i).primeFactors) →
     (∀ i < 3, x+i ∣ y+i) → 1000 ≤ x ∧ 2^56 < y ∧ y+1 < 2^(2^214723) ∧
     4 ≤ (x*(x+2)).primeFactors.card ∧ 6 ≤ (x*(x+1)*(x+2)).primeFactors.card ∧
+    (∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧ 9*(x+i).factorization p < (y+i).factorization p) ∧
     ((x+1)^2 ∣ y+1 → ¬ y+1 ∣ (x+1)^9) ∧
     (∃ s : ℕ, 1155 ≤ s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
       3 ≤ (s+1).primeFactors.card ∧ (∀ p : ℕ, p.Prime → ∀ j : ℕ, s ≠ 2*(1+p^j)) ∧
@@ -1868,6 +1869,35 @@ def Shared.ninth_endpoints : Prop :=
   ∀ {x y s : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     x∣y → x+1∣y+1 → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s → Even s → y+1∣(x+1)^9 →
     (¬y ∣ x^8) ∧ (¬y+2 ∣ (x+2)^8) ∧ ¬(y ∣ x^16 ∧ y+2 ∣ (x+2)^16)
+
+def Shared.no_twenty_five : Prop :=
+  ∀ {x y s V : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → y+1=(x+1)*V → x+2∣y+2 → 2*(y-x)=x*(x+1)*(x+2)*s →
+    (2*((x:ℤ)+1)^2+2-s)^2≠25*(V:ℤ)
+
+def Dividing.Nine.odd_separation : Prop :=
+  ∀ {X A s : ℤ}, 1000≤X → 74≤s → 200≤A → A%2=1 → s%2=1 → s≤2*X^2+2 →
+    A*(2+s*(X^2-1))=2*(2*X^2+2-s)^2 → A^7<16384*X^4
+
+def Dividing.Nine.odd_impossible : Prop :=
+  ∀ {X V W M s t : ℕ}, 1000≤X → 74≤s → 74≤t → s%2=1 → V*W=X^8 →
+    2*V=2+s*(X^2-1) → 2*W=2+t*(X^2-1) →
+    M*(X^2-1)+1=V^2*((X^2-1)+1) → M∣(X^2-1)^8 →
+    (2*(X:ℤ)^2+2-s)^2≠25*(V:ℤ) → False
+
+def Shared.odd_endpoint_product : Prop :=
+  ∀ {x y s U W : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y=x*U → x+1∣y+1 → y+2=(x+2)*W → 2*(y-x)=x*(x+1)*(x+2)*s → s%2=1 →
+    y+1∣(x+1)^9 → ¬ U*W ∣ (x*(x+2))^8
+
+def Shared.no_three_ninths : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬ (y∣x^9 ∧ y+1∣(x+1)^9 ∧ y+2∣(x+2)^9)
+
+def Shared.dividing_jump_nine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ∃ i<3, ∃ p : ℕ, p.Prime ∧ p∣x+i ∧
+      9*(x+i).factorization p < (y+i).factorization p
 
 def Shared.center_profile : Prop :=
   ∀ {x y : ℕ}, 0 < x → x < y →

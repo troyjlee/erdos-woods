@@ -214,7 +214,15 @@ $$
 In particular, [the cubic gap bound](three/Three/BeneluxDividing.lean)
 is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theorem `dividing_interval` in [Interval.lean](Interval.lean) also proves
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
-for every prime $p$. Each position requires a large jump in a prime
+for every prime $p$.
+
+[At least one position](three/README.md#excluding-three-simultaneous-ninth-powers)
+has a prime $p\mid x+i$ with $v_p(y+i)>9v_p(x+i)$. Equivalently,
+the three divisibilities $y+i\mid(x+i)^9$ cannot hold together. This
+[theorem](three/Three/BeneluxDividingNine.lean) has no condition on the
+parity of the multiplier or the size of the triple.
+
+Each position requires a large jump in a prime
 exponent. In particular,
 $y\nmid x^6$, $y+1\nmid (x+1)^8$, $y+2\nmid(x+2)^6$.
 The [center argument](three/README.md#the-eighth-power-at-the-center)

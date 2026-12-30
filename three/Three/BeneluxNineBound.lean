@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 namespace ErdosWoods.Three.Benelux.Dividing.Nine
 
-private theorem first {D V W s : ℤ} (vp : 0<V)
+theorem first {D V W s : ℤ} (vp : 0<V)
     (v : 2*V=2+s*(D-1)) (prod : V*W=D^4) :
     ∃ A : ℤ, 0≤A ∧ A*(2+s*(D-1))=2*(2*D+2-s)^2 := by
   let A := 4*(D+1)^2*V-4*(D+1)*s*D^2+s^2*W
@@ -19,8 +19,10 @@ private theorem first {D V W s : ℤ} (vp : 0<V)
   have ap : 0≤A := nonneg_of_mul_nonneg_left (id ▸ sq_nonneg _) vp
   exact ⟨A,ap,by rw [←v,←id];ring⟩
 
-private theorem lower {X A s : ℤ} (high : 1000≤X) (lo : 74≤s) (ap : 0≤A)
-    (eq : A*(2+s*(X^2-1))=2*(2*X^2+2-s)^2) : X^4<4*s^3 := by
+theorem remainders {X A s : ℤ} (high : 1000≤X) (lo : 74≤s) (ap : 0≤A)
+    (eq : A*(2+s*(X^2-1))=2*(2*X^2+2-s)^2) :
+    ∃ b c : ℤ, 0<b ∧ 0<c ∧ s<b^2 ∧ (A+8)*s-b-24=X^2*8 ∧
+      b*(X^2-1)=2*(s-4)^2-2*A ∧ c=(A+8)*b-16*s+128 := by
   have pos : 0<X := by omega
   have sp : 0<s := by omega
   have T : 0<X^2-1 := by nlinarith only [high]
@@ -38,7 +40,15 @@ private theorem lower {X A s : ℤ} (high : 1000≤X) (lo : 74≤s) (ap : 0≤A)
       linarith only [bal,sq_nonneg (s-4),
         mul_le_mul_of_nonneg_right (show b≤-1 by omega) T.le]
     linarith only [h,n,lim,lo,ap,mul_le_mul_of_nonneg_left lo ap]
-  have sb := second_bound pos bp lo h bal
+  obtain ⟨small,cp⟩ := third_positive pos bp lo h bal
+  exact ⟨b,_,bp,cp,small,h,bal,rfl⟩
+
+private theorem lower {X A s : ℤ} (high : 1000≤X) (lo : 74≤s) (ap : 0≤A)
+    (eq : A*(2+s*(X^2-1))=2*(2*X^2+2-s)^2) : X^4<4*s^3 := by
+  have pos : 0<X := by omega
+  have sp : 0<s := by omega
+  have T : 0<X^2-1 := by nlinarith only [high]
+  obtain ⟨b,_,bp,_,sb,_,bal,_⟩ := remainders high lo ap eq
   by_cases sm : X^2≤s
   · linarith only [pow_le_pow_left₀ (sq_nonneg X) sm 2,
       mul_le_mul_of_nonneg_right lo (sq_nonneg s),sq_pos_of_pos sp]

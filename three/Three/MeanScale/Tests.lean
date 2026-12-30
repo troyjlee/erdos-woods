@@ -593,6 +593,18 @@ example : MeanScaleReference.Shared.even_split := ErdosWoods.Three.Benelux.Share
 
 example : MeanScaleReference.Shared.ninth_endpoints := ErdosWoods.Three.Benelux.Shared.ninth_endpoints
 
+example : MeanScaleReference.Shared.no_twenty_five := ErdosWoods.Three.Benelux.Shared.no_twenty_five
+
+example : MeanScaleReference.Dividing.Nine.odd_separation := ErdosWoods.Three.Benelux.Dividing.Nine.odd_separation
+
+example : MeanScaleReference.Dividing.Nine.odd_impossible := ErdosWoods.Three.Benelux.Dividing.Nine.odd_impossible
+
+example : MeanScaleReference.Shared.odd_endpoint_product := ErdosWoods.Three.Benelux.Shared.odd_endpoint_product
+
+example : MeanScaleReference.Shared.no_three_ninths := ErdosWoods.Three.Benelux.Shared.no_three_ninths
+
+example : MeanScaleReference.Shared.dividing_jump_nine := ErdosWoods.Three.Benelux.Shared.dividing_jump_nine
+
 example : MeanScaleReference.Shared.center_profile := ErdosWoods.Three.Benelux.Shared.center_profile
 
 example : MeanScaleReference.Shared.dividing_jumps_eight := ErdosWoods.Three.Benelux.Shared.dividing_jumps_eight

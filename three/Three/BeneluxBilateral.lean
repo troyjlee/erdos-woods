@@ -19,7 +19,7 @@ import Three.BeneluxPowerStrong
 import Three.BeneluxQuotBound
 import Three.BeneluxScoreFilter
 import Three.BeneluxSquareCorner
-import Three.BeneluxCenterEndpoints
+import Three.BeneluxDividingNine
 import Three.BeneluxOrbitChain
 import Three.BeneluxCenterWindow
 import Three.BeneluxSignCentre

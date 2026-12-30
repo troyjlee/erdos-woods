@@ -22,9 +22,9 @@ private theorem positive {b c s : ℤ} (bp : 0<b) (cp : 0<c) (lo : 74≤s)
   have diff : 0<224*b^2-384*b-2032 := by nlinarith only [k]
   linarith only [eq,mul_pos bp diff,mul_le_mul low g (by omega) (by positivity)]
 
-theorem second_bound {X A b s : ℤ} (xp : 0<X) (bp : 0<b) (lo : 74≤s)
+theorem third_positive {X A b s : ℤ} (xp : 0<X) (bp : 0<b) (lo : 74≤s)
     (h : (A+8)*s-b-24=X^2*8) (bal : b*(X^2-1)=2*(s-4)^2-2*A) :
-    s<b^2 := by
+    s<b^2 ∧ 0<(A+8)*b-16*s+128 := by
   have id : A*(b*s+16)=(4*s-b-16)^2 := by
     linarith only [bal,congrArg (fun u : ℤ => b*u) h]
   let c := b*A-16*s+8*(b+16)
@@ -44,7 +44,12 @@ theorem second_bound {X A b s : ℤ} (xp : 0<X) (bp : 0<b) (lo : 74≤s)
     apply zero xp bp _ _ h
     · simpa only [z,mul_zero,zero_add] using eq
     · unfold c at z;linarith only [z]
-  exact positive bp pos lo eq
+  exact ⟨positive bp pos lo eq,by unfold c at pos;linarith only [pos]⟩
+
+theorem second_bound {X A b s : ℤ} (xp : 0<X) (bp : 0<b) (lo : 74≤s)
+    (h : (A+8)*s-b-24=X^2*8) (bal : b*(X^2-1)=2*(s-4)^2-2*A) :
+    s<b^2 := by
+  exact (third_positive xp bp lo h bal).1
 
 #print axioms second_bound
 end ErdosWoods.Three.Benelux.Dividing.Nine
