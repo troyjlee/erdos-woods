@@ -216,46 +216,51 @@ is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theo
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$.
 
-Write $X=x+1$ and $Y=y+1$. The [mixed exponent bound](three/Three/BeneluxDividingMixed.lean)
+Write $X=x+1$ and $Y=y+1$. The [mixed exponent bound](three/Three/BeneluxTurnMixed.lean)
 rules out the simultaneous divisibilities
 
 $$
-y\mid x^{18},\qquad Y\mid X^9,\qquad y+2\mid(x+2)^{18}.
+y\mid x^{22},\qquad Y\mid X^9,\qquad y+2\mid(x+2)^{22}.
 $$
 
 In other words, some prime exponent increases by a factor greater than 9
-at the center or greater than 18 at an endpoint. This applies for either
+at the center or greater than 22 at an endpoint. This applies for either
 parity of $s$. The general all-dividing case remains open.
 
 Each position also satisfies $y\nmid x^6$, $Y\nmid X^8$ and $y+2\nmid(x+2)^6$.
 The [center argument](three/README.md#the-eighth-power-at-the-center)
 excludes $Y\mid X^9$ whenever $X^2\mid Y$.
 
-If $Y\mid X^9$, the [new size bounds](three/README.md#the-mixed-exponent-bound) give
-
-$$
-128X^8<s^5,\qquad 4X^{23}<Y^5,\qquad 4Y^5<X^{27}.
-$$
-
-[Each endpoint](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
-must have an exponent ratio above 9, with a ratio above 18 at one endpoint.
-For even $s$ these thresholds rise to 10 and 20. In that case one prime
-exponent in $X$ stays unchanged in $Y$ and another increases by a factor of exactly nine.
-
 The [center exponent bound](three/README.md#the-center-exponent-ratio) gives
-$Y^5\nmid X^{43}$ in every all-dividing triple. Some prime exponent at the
-center therefore increases by a factor greater than $43/5$. If $Y\mid X^9$,
-a different prime has exponent ratio below $7/5$. For cube-free $X$ these
-two ratios must be exactly nine and one.
+$Y^{11}\nmid X^{95}$ in every all-dividing triple. Thus some prime $p\mid X$
+satisfies $v_p(Y)/v_p(X)>95/11$. If $Y\mid X^9$, a different prime has
+ratio below $15/11$. For cube-free $X$ these two ratios must then be exactly
+nine and one.
 
-If $Y\mid X^9$ and $X$ is even, the [even center theorem](three/README.md#even-centers-dividing-a-ninth-power)
-forces $X\ge2^{105}$ and either $60\mid X$ or $8\mid X$. Each endpoint has
-a ratio above 33 and at least one has a ratio above 66. When $60\nmid X$
-the bounds strengthen to $X>2^{799}$ and ratios above 227 and 454.
+If $Y\mid X^9$, the [size bounds](three/README.md#the-mixed-exponent-bound) give
+
+$$
+1024X^{22}<s^{13},\qquad X^{61}<8Y^{13},\qquad Y^{13}<8X^{69}.
+$$
+
+Here are the [endpoint bounds](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
+under the same ninth-power assumption. Each entry in the last two columns
+is a strict lower bound on the largest prime exponent ratio there.
+
+| Condition | Size | Each endpoint | At least one endpoint |
+| --- | ---: | ---: | ---: |
+| Any $s$ | $X\ge1001$ | $12$ | $22$ |
+| Even $s$ | $X>2^{297}$ | $59$ | $118$ |
+| Even $X$ with $60\nmid X$ | $X>2^{799}$ | $227$ | $454$ |
+| Odd $X$ with $s\equiv2\pmod4$ | $X>2^{938}$ | $215$ | $430$ |
+
+For [even $s$](three/README.md#the-mixed-exponent-bound), we also have
+$X^{331}<Y^{67}<X^{339}$, and the two center ratios are exactly nine
+and one. An [even center](three/README.md#even-centers-dividing-a-ninth-power)
+forces even $s$ and either $60\mid X$ or $8\mid X$.
 
 If $Y\mid X^9$, $X$ is odd and $s\equiv2\pmod4$, the [odd center theorem](three/README.md#odd-centers-with-twice-an-odd-multiplier)
-gives $X>2^{938}$ and $X\equiv\pm1,\pm11\pmod{40}$. Each endpoint has a ratio
-above 215 and at least one has a ratio above 430.
+also gives $X\equiv\pm1,\pm11\pmod{40}$.
 
 If $Y\mid X^{10}$ but $Y\nmid X^9$, the [tenth-power argument](three/README.md#when-the-center-divides-a-tenth-power)
 forces a repeated prime factor in $s/2-1$ for even $s$, or in $s-2$ for odd $s$.

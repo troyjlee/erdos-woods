@@ -90,7 +90,24 @@ theorem even_center_orbit {x y : ℕ} (hx : 0<x) (lt : x<y)
     8∣x+1 ∧ ∃ V B Z n : ℕ, y+1=(x+1)*V ∧ (x+1)^9=(y+1)*B ∧
       0<Z ∧ 16∣Z ∧ V+B=2*(x+1)^4+Z*((x+1)^2-1)^2 ∧
       66≤n ∧ ¬8∣n+1 ∧ ¬9∣n+1 ∧ ¬21∣n+1 ∧ ¬33∣n+1 ∧ ¬49∣n+1 ∧
-      (∀ p : ℕ, p.Prime → p∣n+1 → p∣Z ∨ p∣Z+4 ∧ p%8=1) ∧
+      ((∀ p : ℕ, p.Prime → p∣n+1 → p∣Z) ∧
+       (n+1).primeFactorsList.length≤3 ∧
+       (n+1∣Z ∨ ∃ p : ℕ, p.Prime ∧ n+1=p^3) ∧
+       (2∣n+1 → ∃ p : ℕ, 41<p ∧ p.Prime ∧ p∣Z ∧ (n+1=2*p ∨ n+1=4*p)) ∧
+       (Odd (n+1) → (n+1).Prime ∨
+         (∃ p q : ℕ, n+1=p*q ∧ p.Prime ∧ q.Prime ∧ p≤q ∧ p%4=3) ∨
+         (∃ p q r : ℕ, n+1=p*q*r ∧ p.Prime ∧ q.Prime ∧ r.Prime ∧ p≤q ∧ q≤r ∧
+           p%4=3 ∧ q%4=3 ∧ r < 2*(p*q/4)+3)) ∧
+       (∀ p : ℕ, p.Prime → ¬p^4∣2*n+1) ∧
+       (∀ p : ℕ, p.Prime → p^2∣2*n+1 → 2*n+1<p^4) ∧
+       (4≤(2*n+1).primeFactorsList.length →
+         ∃ p m r : ℕ, 2*n+1=p*(r*m) ∧ p=(2*n+1).minFac ∧ p.Prime ∧ r.Prime ∧
+           p%4=3 ∧ 2≤m.primeFactorsList.length ∧
+           ∀ q, q.Prime → q∣m → p<q ∧ q≤r ∧ q%8=1 ∧ (p*q)^2≤2*n+1) ∧
+       (5≤(2*n+1).primeFactorsList.length →
+         ∃ p q v : ℕ, 2*n+1=p*v ∧ p=(2*n+1).minFac ∧ q=v.minFac ∧
+           p%4=3 ∧ p<q ∧ q%8=1 ∧ (p∣q-1 ∨ p∣q+1) ∧ 6*p≤q+1 ∧
+           p*(6*p-1)^4 ≤ 2*n+1)) ∧
       (∀ p : ℕ, p.Prime → p∣n+1 → p≠2 → p≤41 → ¬2∣n+1 ∧ p∣Z ∧ p%4=3) ∧
       (¬5∣2*n+1 ∧ ¬13∣2*n+1 ∧ ¬29∣2*n+1 ∧ ¬37∣2*n+1) ∧
       (¬9∣2*n+1 ∧ ¬21∣2*n+1 ∧ ¬33∣2*n+1 ∧ ¬49∣2*n+1) ∧

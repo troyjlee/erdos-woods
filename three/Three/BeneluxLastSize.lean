@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 namespace ErdosWoods.Three.Benelux.Dividing.Nine
 
-private theorem descent {a b c t : ℤ} (bp : 2*t<b) (tp : 0<t)
+theorem descent {a b c t : ℤ} (bp : 2*t<b) (tp : 0<t)
     (ab : b<a)
     (eq : (a*b+(t^2)/4)*(b*c+4*t^2)=(b-t)^4) : c<b := by
   by_contra! bad
@@ -24,10 +24,10 @@ private theorem descent {a b c t : ℤ} (bp : 2*t<b) (tp : 0<t)
   have u := pow_lt_pow_left₀ (by omega : b-t<b) (by omega : 0≤b-t) (by decide : 4≠0)
   linarith only [eq,u,mul_le_mul l r (sq_nonneg _) ((sq_nonneg _).trans l)]
 
-private theorem fifth_size {A c d e : ℤ} (ap : 129≤A)
-    (dp : 0<d) (dc : d<c) (small : d<210*A) (ep : 0<e)
+theorem fifth_cost {A c d e : ℤ} (ap : 129≤A)
+    (dp : 0<d) (dc : d<c) (ep : 0<e)
     (eq : (c*d+4096)*(d*e+65536)=(d+128)^4)
-    (law : A*(d*e+65536)=(e-4*d-1024)^2) : e<3520 ∧ e<d := by
+    (law : A*(d*e+65536)=(e-4*d-1024)^2) : A*e<16*d+8192 ∧ e<d := by
   have x : e<8*d+2048 := by
     by_contra! bad
     have l : d^2+4096≤c*d+4096 := by linarith only [mul_lt_mul_of_pos_right dc dp]
@@ -40,9 +40,7 @@ private theorem fifth_size {A c d e : ℤ} (ap : 129≤A)
   have y : A*e<16*d+8192 := by
     apply lt_of_mul_lt_mul_right _ dp.le
     linarith only [ap,z]
-  constructor
-  · by_contra! bad
-    linarith only [small,ap,y,mul_le_mul_of_nonneg_left bad (show 0≤A by omega)]
+  refine ⟨y,?_⟩
   by_contra! bad
   have u : 129*(d*d+65536)≤A*(d*e+65536) :=
     mul_le_mul ap (by linarith only [mul_le_mul_of_nonneg_left bad dp.le])
@@ -69,7 +67,7 @@ private theorem sixth_positive {A d e f : ℤ} (ap : 129≤A)
       (show 0≤9984-(f-4*e+4096) by omega)]
   linarith only [z,u]
 
-private theorem fourth_lower {X A s b c d : ℤ} (ap : 129≤A) (res : A%8=1)
+theorem fourth_lower {X A s b c d : ℤ} (ap : 129≤A) (res : A%8=1)
     (dp : 0<d) (dc : d<c) (od : d%2=1)
     (h : (A+8)*s-b-24=X^2*8) (m : c=(A+8)*b-16*s+128)
     (n : d=(A+8)*c-16*b-512) (law : A*(c*d+4096)=(d-4*c+256)^2) :
@@ -92,7 +90,10 @@ private theorem fourth_lower {X A s b c d : ℤ} (ap : 129≤A) (res : A%8=1)
   have ep : 0<e := by
     by_contra! en
     exact fifth_negative ap dp od re (by omega) h m n rfl eq y pe
-  obtain ⟨le,ed⟩ := fifth_size ap dp dc small ep eq y
+  obtain ⟨cost,ed⟩ := fifth_cost ap dp dc ep eq y
+  have le : e<3520 := by
+    by_contra! bad
+    linarith only [small,ap,cost,mul_le_mul_of_nonneg_left bad (show 0≤A by omega)]
   let f := (A+8)*e-16*d-8192
   have prod : (d*e+65536)*(e*f+1048576)=(e-512)^4 := by
     unfold f

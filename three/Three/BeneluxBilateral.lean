@@ -21,6 +21,10 @@ import Three.BeneluxScoreFilter
 import Three.BeneluxSquareCorner
 import Three.BeneluxFifthWindow
 import Three.BeneluxEvenNinth
+import Three.BeneluxTurnMixed
+import Three.BeneluxTurnWindow
+import Three.BeneluxSixthCenter
+import Three.BeneluxRegularUniform
 import Three.BeneluxTenthWindow
 import Three.BeneluxTenthSupport
 import Three.BeneluxOrbitChain

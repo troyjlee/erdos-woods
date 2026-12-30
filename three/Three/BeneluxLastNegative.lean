@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1700000
 namespace ErdosWoods.Three.Benelux.Dividing.Nine
 
-private theorem back_false {X A s b c d : ℤ} (ap : 129≤A)
+theorem back_false {X A s b c d : ℤ} (ap : 129≤A)
     (h : (A+8)*s-b-24=X^2*8) (m : c=(A+8)*b-16*s+128)
     (n : d=(A+8)*c-16*b-512) : Table.back A c d = false := by
   have u : (A+8)*c-512-d=b*16 := by linarith only [n]
