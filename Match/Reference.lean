@@ -63,8 +63,8 @@ def match_power_fourteen_tight : Prop :=
 def SquareRate.full_gcd : Prop :=
   ∀ {x y h k V B : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     y+1=(x+1)*V → V*B=(x+1)^h → 5*(k+1)≤h →
-    (38134087880*h+42625745960)*log ((y:ℝ)+1) + 42625745960*log ((V^k).gcd B) ≤
-      (137167930090*h+42625745960)*log ((x:ℝ)+1) + 1061770668200*h
+    (((38134087880:ℕ):ℝ)*h+((42625745960:ℕ):ℝ))*log ((y:ℝ)+1) + ((42625745960:ℕ):ℝ)*log ((V^k).gcd B) ≤
+      (((137167930090:ℕ):ℝ)*h+((42625745960:ℕ):ℝ))*log ((x:ℝ)+1) + ((1061770668200:ℕ):ℝ)*h
 
 def match_center_ten_small : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
@@ -115,7 +115,7 @@ def endpoint_jumps : Prop :=
 def SquareRate.rational_cap : Prop :=
   ∀ {x y a b : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     x+1∣y+1 → 0<b → 5*b≤a → (y+1)^b∣(x+1)^(a+b) →
-    (38134087880*a+42625745960*b:ℝ)*log ((y:ℝ)+1) ≤
-      (137167930090*a+42625745960*b:ℝ)*log ((x:ℝ)+1)+1061770668200*a
+    (((38134087880:ℕ):ℝ)*a+((42625745960:ℕ):ℝ)*b:ℝ)*log ((y:ℝ)+1) ≤
+      (((137167930090:ℕ):ℝ)*a+((42625745960:ℕ):ℝ)*b:ℝ)*log ((x:ℝ)+1)+((1061770668200:ℕ):ℝ)*a
 
 end MatchReference
