@@ -1,0 +1,121 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Nat.Factorization.Basic
+
+/-! # Independent statements for matches of length three -/
+
+set_option autoImplicit false
+set_option exponentiation.threshold 23000
+namespace MatchReference
+open Real
+
+def match_height : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    log ((y:ℝ)+1) ≤ 3.596992*log ((x:ℝ)+1)+20.345
+
+def match_power : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (y+1)^5 < 2^147*(x+1)^18
+
+def match_power_tight : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (y+1)^67 < 2^1967*(x+1)^241
+
+def match_center_ten : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^10 → x+1<2^128
+
+def match_center_eleven : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^11 → x+1<2^446
+
+def match_endpoint_seventeen : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y∣x^17 → y+2∣(x+2)^17 → x+1<2^1217
+
+def match_no_center_nine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬ y+1∣(x+1)^9
+
+def match_center_jump : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 9*(x+1).factorization p < (y+1).factorization p
+
+def match_center_jumps : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
+      (if 2^446≤x+1 then 11 else if 2^128≤x+1 then 10 else 9)*(x+1).factorization p
+        < (y+1).factorization p
+
+def match_power_ten : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y+1∣(x+1)^10 → (y+1)^3 < 2^93*(x+1)^10
+
+def match_power_eleven : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y+1∣(x+1)^11 → (y+1)^31 < 2^962*(x+1)^104
+
+def match_power_fourteen_tight : Prop :=
+  ∀ {x y : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y+1∣(x+1)^14 → (y+1)^28 < 2^1132*(x+1)^95
+
+def SquareRate.full_gcd : Prop :=
+  ∀ {x y h k V B : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    y+1=(x+1)*V → V*B=(x+1)^h → 5*(k+1)≤h →
+    (38134087880*h+42625745960)*log ((y:ℝ)+1) + 42625745960*log ((V^k).gcd B) ≤
+      (137167930090*h+42625745960)*log ((x:ℝ)+1) + 1061770668200*h
+
+def match_center_ten_small : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^10 → x+1<2^65
+
+def match_center_eleven_small : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^11 → x+1<2^105
+
+def match_center_fourteen : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^14 → x+1<2^627
+
+def match_center_fifteen : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^15 → x+1<2^4421
+
+def match_center_fraction : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬(y+1)^14∣(x+1)^127
+
+def match_center_ratio : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 127*(x+1).factorization p < 14*(y+1).factorization p
+
+def match_center_steps : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
+      127*(x+1).factorization p < 14*(y+1).factorization p ∧
+      (2^65≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^105≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^627≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^4421≤x+1 → 15*(x+1).factorization p < (y+1).factorization p)
+
+def endpoint_jumps : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x ∧ q∣x+2 ∧
+      (if 2^22000≤x+1 then 11 else if 2^905≤x+1 then 10 else
+        if 2^394≤x+1 then 9 else if 2^128≤x+1 then 8 else 7) *
+        x.factorization p < y.factorization p ∧
+      (if 2^22000≤x+1 then 11 else if 2^905≤x+1 then 10 else
+        if 2^394≤x+1 then 9 else if 2^128≤x+1 then 8 else 7) *
+        (x+2).factorization q < (y+2).factorization q
+
+def SquareRate.rational_cap : Prop :=
+  ∀ {x y a b : ℕ}, (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x+1∣y+1 → 0<b → 5*b≤a → (y+1)^b∣(x+1)^(a+b) →
+    (38134087880*a+42625745960*b:ℝ)*log ((y:ℝ)+1) ≤
+      (137167930090*a+42625745960*b:ℝ)*log ((x:ℝ)+1)+1061770668200*a
+
+end MatchReference

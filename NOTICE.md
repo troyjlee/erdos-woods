@@ -59,3 +59,9 @@ separate build tree after checking the original hashes. The changes
 and the proof of the numerical conditions are described in the
 [three-term guide](three/README.md). The separate [Benelux proof](three/Benelux)
 uses the original Project 11 sources without those edits.
+
+The [matching-triple comparison](Match/README.md) adapts the project's
+earlier three-term spectral calculations to the inequalities already
+proved in [FourBound](src/FourBound.lean). The relative bounds, the
+arithmetic exclusions for the all-dividing case and the independent
+statement checks are part of Troy Lee's project with OpenAI Codex.

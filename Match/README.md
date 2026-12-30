@@ -1,0 +1,158 @@
+# Relative size and prime exponents for matching triples
+
+Let $x,y$ be nonnegative integers with the same sets of prime divisors at
+each of the three positions. Write $X=x+1$ and $Y=y+1$ for the centers.
+[Power.lean](Power.lean) gives a relative bound for every such match,
+
+$$
+\log Y\le 3.596992\log X +20.345,\qquad
+Y^5<2^{147}X^{18},\qquad Y^{67}<2^{1967}X^{241}.
+$$
+
+The logarithms are natural. These estimates use the spectral inequalities
+from the [four-term project](../src/FourBound.lean) with information about
+just three positions. They require neither $x<y$ nor divisibility.
+
+## When each smaller term divides the larger one
+
+Now assume $x<y$ and $x+i\mid y+i$ for $i=0,1,2$. For a prime $p$
+dividing $X$, call $v_p(Y)/v_p(X)$ its center ratio. Define the two
+endpoint ratios in the same way, using primes of $x$ and $x+2$.
+The following bounds are strict. Each row applies from the indicated
+value of $X$ onward.
+
+| $X$ at least | Center | Each endpoint | At least one endpoint |
+| ---: | ---: | ---: | ---: |
+| Any admissible $X$ | $127/14$ | $7$ | $11$ |
+| $2^{65}$ | $10$ | $7$ | $11$ |
+| $2^{105}$ | $11$ | $7$ | $11$ |
+| $2^{128}$ | $11$ | $8$ | $11$ |
+| $2^{394}$ | $11$ | $9$ | $11$ |
+| $2^{627}$ | $14$ | $9$ | $11$ |
+| $2^{905}$ | $14$ | $10$ | $11$ |
+| $2^{1217}$ | $14$ | $10$ | $17$ |
+| $2^{4421}$ | $15$ | $10$ | $17$ |
+| $2^{22000}$ | $15$ | $11$ | $17$ |
+
+[All.lean](All.lean) proves that a single center prime witnesses all
+applicable center bounds. [EndpointJumps.lean](EndpointJumps.lean)
+gives distinct witnesses at the two ends. The last column combines the
+[simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
+from the three-term project with [Height.lean](Height.lean).
+
+In particular $Y^{14}\nmid X^{127}$, so $Y\nmid X^9$. The general
+all-dividing case remains open. The ratios constrain individual primes,
+and a large ratio at one prime need not force a comparable ratio of
+$\log Y$ to $\log X$.
+
+## Why the ninth power is impossible
+
+Write $U=y/x$, $V=Y/X$ and $W=(y+2)/(x+2)$. The earlier arithmetic
+argument gives $2(y-x)=sxX(x+2)$ for an integer $s\ge1155$, so
+$2V=2+s(X^2-1)$.
+
+1. Suppose $Y\mid X^9$. The [degree-fifteen argument](../three/README.md#a-two-sided-bound-in-the-ninth-power-case)
+   gives $X^{71}<Y^{15}$. Cubing the relative fifth-power bound gives
+   $X^{17}<2^{441}$, hence $X<2^{26}$ and $Y<2^{123}$. The
+   [even multiplier bounds](../three/Three/BeneluxEvenRank.lean)
+   already contradict this.
+2. For odd $s$, the [auxiliary integer](../three/Three/BeneluxMassBox.lean)
+   $A$ satisfies $AV=(2X^2+2-s)^2$, $A\ge129$ and
+   $(A+8)^{15}<2^{30}X^4$. This leaves $2^{19}<X$ and $A<481$.
+   Every odd prime of $UW$ divides the positive integer $(A-25)/8\le57$.
+3. [The endpoint relation](../three/Three/BeneluxMassEndpoint.lean)
+   $x(U-W)=2(W-1)$ now requires $2^{18}(U-W)<W<U<2^{105}$
+   with $\gcd(U,W)=1$. A [list of sixteen pairs](../three/Three/BeneluxMassTable.lean)
+   covers every possible set of odd primes. In each pair Lean checks
+   the assignments of prime powers to the two coprime quotients and the
+   [possible shifts by powers of two](../three/Three/BeneluxMassScreen.lean).
+   None gives the required proximity.
+
+[BeneluxMassHeight.lean](../three/Three/BeneluxMassHeight.lean) proves the
+contradiction given the relative fifth-power bound.
+[Center.lean](Center.lean) supplies the bound for every match.
+
+## Going beyond nine
+
+Suppose $Y^{14}\mid X^{127}$. This implies $Y\mid X^{10}$ and
+$V^{14}\mid X^{113}$. Write $N=s-2$ for odd $s$ and $N=s/2-1$ for even
+$s$. In lowest terms let $N^4/V=R/D$. The exclusion of the ninth power
+gives $D>1$. The [normalized equation](../three/Three/BeneluxTenthNormalized.lean)
+also gives $R>N$.
+
+The tenth-power estimates give $X<2^{65}$ and $s^3<2^{98}X$.
+Since $V^{28}\mid N^{113}$, [cancellation](../three/Three/BeneluxQuarticDefect.lean)
+gives $D^{28}\mid N$ and $D^{113}\mid V$. Thus $D^{112}<N^3<2^{163}$,
+forcing $D=2$. Then $s=2h$, $N=h-1$, and $R=ha+2$ for a positive
+integer $a$. The relation $R\mid N^4$ implies $R\mid(a+2)^4$.
+Writing $AR=(a+2)^4$ gives $a\mid 2A-16$. Since $R$ is odd, $8R$
+cannot be a fourth power. This [second step](../three/Three/BeneluxQuarticStep.lean)
+gives $h\le32a^2$. Combining it with $h^3<2^{95}X$ and $aX^2\le2h^2$
+forces $h<2^{43}$, contradicting $2^{112}a\le h^3$.
+[Fraction.lean](Fraction.lean) assembles the proof.
+
+## Larger centers
+
+Under the additional assumption $Y\mid X^n$, the multiplicities saved
+in the spectral comparison give a smaller slope. The
+[equal-weight estimates](CappedPair.lean) handle $n=10,11$.
+The [positive square estimate](CappedLoss.lean) handles $n=14,15$.
+[The rational version](CappedRational.lean) also handles
+$Y^b\mid X^{a+b}$ with $b>0$, $a\ge5b$ and $X\mid Y$.
+
+| $n$ | Arithmetic lower bound | Spectral upper slope, rounded up | Conclusion |
+| ---: | --- | ---: | ---: |
+| 10 | $X^{73}<2^{37}Y^{19}$ | $3.332993$ | $X<2^{65}$ |
+| 11 | $2X^{11}<69Y^3$ | $3.354823$ | $X<2^{105}$ |
+| 14 | $X^{183}<2^{79}Y^{53}$ for $X\ge2^{64}$ | $3.391372$ | $X<2^{627}$ |
+| 15 | $X^{99}<2^{52}Y^{29}$ for $X\ge2^{210}$ | $3.404973$ | $X<2^{4421}$ |
+
+[Fourteen.lean](Fourteen.lean) compares the exact inequalities including
+their additive constants. For $n=15$, set $t=s-2$ and $r=t^7/V$.
+The [seventh-power calculation](../three/Three/BeneluxFifteenRatio.lean)
+gives $2r+256=sh$. Now $r\mid\gcd(t,r)^7$ and $\gcd(t,r)$ divides
+$2h-256$. The case $h=128$ gives $64V=t^6$, excluded by the
+[consecutive squares argument](../three/Three/BeneluxFourteenZero.lean).
+This yields $V^6<2^{16}s^{35}$ at the required height, and hence the
+last arithmetic bound in the table.
+
+For a single endpoint put $u=X$ on the left and $u=-X$ on the right.
+The corresponding quotient $Q$ is given by $2Q=2+su(u+1)$.
+An endpoint cap of $n$ forces $Q\mid(u-1)^{n-1}$. Interpolation gives
+polynomials divisible up to a power of two by $Q$, $Q^2$ or $Q^3$.
+The relative height estimates make two of them too small to be nonzero.
+For example, the [eleventh-power certificates](EdgeCubic.lean) verify
+explicit polynomial decompositions and Bézout identities at $u=0$.
+If both polynomials vanish then $u$ divides a fixed nonzero integer
+smaller in absolute value than $|u|$.
+
+## Verification
+
+Use the `three-single-interval` branch. From a clean checkout with Elan,
+Git and Python 3.11 or later, run the following in the repository root.
+
+~~~sh
+lake exe cache get
+python3 -I build.py
+(
+  cd three
+  python3 -I prepare.py
+  lake exe cache get
+  LEAN_NUM_THREADS=3 lake build Three.BeneluxMassHeight Three.BeneluxMatchHeight \
+    Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
+    Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
+    Three.BeneluxTripleParity
+)
+python3 -I match.py
+~~~
+
+The first build checks the four-term project. The last command compiles
+the files here and [replays](../VerifyMatch.lean) the new declarations
+over that checked `FourBound` environment. It compares 22 theorems with
+[independent statements](Reference.lean) and checks the dependency
+closure for unexpected axioms, partial definitions and unsafe code.
+The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Use `--full` for replay from an empty kernel. Use `--build-only` to
+compile without replay or `--verify-only` to replay already compiled
+objects. The earlier simultaneous eleventh-power exclusion is checked
+separately by [the three-term verifier](../three/README.md#rebuild-and-verify).

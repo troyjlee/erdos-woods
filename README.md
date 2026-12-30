@@ -51,6 +51,11 @@ three terms suffice exactly when there is no match with
 $0<x<y$, $2^{56}<y$ and $y+1<2^{2^{214{,}723}}$. This finite range is
 far too large for direct search.
 
+For equal prime sets, the [relative estimate](Match/README.md)
+also relates $y+1$ directly to $x+1$. If the three smaller terms
+divide their larger counterparts, the middle term $y+1$ cannot
+divide $(x+1)^9$.
+
 This bound combines a [single angular interval](three/Three/Levels/Joint.lean)
 and a [Sylvester determinant](three/Three/Bridge/SylvesterEstimate.lean)
 with the [two-scale comparison](three/Three/Decoupled/Criterion.lean).
@@ -216,62 +221,40 @@ is [strict](three/Three/BeneluxEvenRank.lean), so $y-x>577x(x+1)(x+2)$. The theo
 that $s+1$ has at least three distinct prime factors and $s\ne2(1+p^j)$
 for every prime $p$.
 
-Write $X=x+1$ and $Y=y+1$. The [mixed exponent bound](three/Three/BeneluxTurnMixed.lean)
-rules out the simultaneous divisibilities
+Write $X=x+1$ and $Y=y+1$. For matching prime sets alone, the
+[relative height bound](Match/Power.lean) gives
 
-$$
-y\mid x^{22},\qquad Y\mid X^9,\qquad y+2\mid(x+2)^{22}.
-$$
+$
+\log Y\le 3.596992\log X+20.345,\qquad Y^5<2^{147}X^{18}.
+$
 
-In other words, some prime exponent increases by a factor greater than 9
-at the center or greater than 22 at an endpoint. This applies for either
-parity of $s$. The general all-dividing case remains open.
+Combining this estimate with the arithmetic of the three divisibilities
+[rules out $Y\mid X^9$](Match/Center.lean) at every height. In fact
+[the stronger result](Match/Fraction.lean) gives
 
-There are also separate restrictions at the [two endpoints](three/README.md#eleventh-powers-at-the-two-endpoints)
-and the [center](three/README.md#the-center-exponent-ratio), with no assumption on the size of $Y$ relative to $X$.
+$
+Y^{14}\nmid X^{127}.
+$
 
-$$
-\bigl(y\nmid x^{11}\ \text{or}\ y+2\nmid(x+2)^{11}\bigr)
-\qquad\text{and}\qquad Y^7\nmid X^{61}.
-$$
+Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>127/14$.
+This is a statement about a single prime. It does not imply $Y>X^9$.
 
-At least one endpoint has a prime whose exponent increases by a factor greater
-than eleven. [Each endpoint separately](three/README.md#seventh-powers-at-each-endpoint) has a ratio greater than seven. At the
-center some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>61/7$.
-The [large-height bounds](three/README.md#additional-center-bounds-at-large-heights)
-increase this threshold to $35/4$ for $X\ge2^{268}$ and $79/9$ for $X\ge2^{5429}$.
+| Smaller center $X$ | Strict lower bound on the largest center ratio |
+| --- | ---: |
+| Any admissible $X$ | $127/14$ |
+| $X\ge2^{65}$ | $10$ |
+| $X\ge2^{105}$ | $11$ |
+| $X\ge2^{627}$ | $14$ |
+| $X\ge2^{4421}$ | $15$ |
 
-If $Y\mid X^9$, a different prime $q\mid X$ has ratio below $9/7$. In particular
-$X^9\nmid Y^7$, and the two ratios differ by more than $52/7$.
-This [also excludes](three/README.md#the-eighth-power-at-the-center) $X^2\mid Y$.
-For fourth-power-free $X$ the two ratios must then be exactly nine and one.
-The [size bounds](three/README.md#a-two-sided-bound-in-the-ninth-power-case) give
+[Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
+ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)
+has a ratio greater than eleven. For $X\ge2^{1217}$, [at least one
+ratio exceeds seventeen at an endpoint](Match/Height.lean).
+The [proof guide](Match/README.md) gives the full table, including
+the separate endpoint thresholds, and [rebuild instructions](Match/README.md#verification).
 
-$$
-2^{15}X^{26}<s^{15},\qquad X^{71}<Y^{15}<X^{79}.
-$$
-
-Here are the [endpoint bounds](three/README.md#endpoint-exponents-when-the-center-divides-a-ninth-power)
-under the same ninth-power assumption. Each entry in the last two columns
-is a strict lower bound on the largest prime exponent ratio there.
-
-| Condition | Size | Each endpoint | At least one endpoint |
-| --- | ---: | ---: | ---: |
-| Any $s$ | $X\ge1001$ | $12$ | $22$ |
-| Even $s$ | $X>2^{297}$ | $59$ | $118$ |
-| Even $X$ with $60\nmid X$ | $X>2^{799}$ | $227$ | $454$ |
-| Odd $X$ with $s\equiv2\pmod4$ | $X>2^{938}$ | $215$ | $430$ |
-
-For [even $s$](three/README.md#the-mixed-exponent-bound), we also have
-$X^{331}<Y^{67}<X^{339}$, and the two center ratios are exactly nine
-and one. An [even center](three/README.md#even-centers-dividing-a-ninth-power)
-forces even $s$ and either $60\mid X$ or $8\mid X$. When $60\nmid X$,
-[at least six distinct primes](three/Three/BeneluxTraceTen.lean) divide $X$ and at least ten divide $x(x+1)(x+2)$.
-
-If $Y\mid X^9$, $X$ is odd and $s\equiv2\pmod4$, the [odd center theorem](three/README.md#odd-centers-with-twice-an-odd-multiplier)
-also gives $X\equiv\pm1,\pm11\pmod{40}$.
-
-If $Y\mid X^{10}$ but $Y\nmid X^9$, the [tenth-power argument](three/README.md#when-the-center-divides-a-tenth-power)
+If $Y\mid X^{10}$, the [tenth-power argument](three/README.md#when-the-center-divides-a-tenth-power)
 forces a repeated prime factor in $s/2-1$ for even $s$, or in $s-2$ for odd $s$.
 
 [No two of the three quotients are cubes](three/README.md#excluding-two-cubes-at-any-two-positions).
@@ -290,7 +273,9 @@ smaller starts covers $x<1000$.
 These [restrictions](three/README.md#when-all-three-entries-divide)
 leave the general case of three divisibilities open.
 
-The three-term proofs build separately from the four-term proof.
+The absolute upper and lower bounds build separately from the four-term proof.
+The [relative bounds](Match/README.md#verification) use both the four-term
+project and some of the three-term modules.
 Follow the [lower](lower/README.md#build) and
 [upper](three/README.md#rebuild-and-verify) instructions. To check the
 combined result after both builds, run this from the repository root.
@@ -372,7 +357,7 @@ Use Git, Python 3.11 or later and [Elan](https://github.com/leanprover/elan).
 The repository pins the Lean toolchain and Mathlib revision.
 
 ```sh
-git clone https://github.com/troyjlee/erdos-woods.git
+git clone --branch three-single-interval https://github.com/troyjlee/erdos-woods.git
 cd erdos-woods
 lake exe cache get
 python3 -I build.py
