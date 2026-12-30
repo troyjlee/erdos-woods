@@ -49,7 +49,7 @@ theorem quartic_bound {N R X V h : ℕ} (hn : N+1=h)
         (by omega)) z
       _ = 2*N^2*N^2 := by rw [e];ring
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _))
-  apply size (by omega) lim q u
+  apply size (by omega) lim (by omega) u
   apply le_of_mul_le_mul_right _ (by omega : 0<2*h)
   calc
     _ = (h*a)*2^113 := by ring

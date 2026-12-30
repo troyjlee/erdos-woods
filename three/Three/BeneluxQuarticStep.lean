@@ -7,7 +7,7 @@ For defect two, write R = ha+2 with N=h−1 and R dividing N⁴.
 Modulo R, aN is congruent to −(a+2), so R also divides (a+2)⁴.
 The complementary integer A satisfies a ∣ 2A−16. The exceptional
 value 8 would give an odd R with 8R a fourth power. This yields
-the quadratic estimate h ≤ 32a².
+the quadratic estimate h ≤ 8a².
 -/
 
 set_option autoImplicit false
@@ -22,8 +22,8 @@ private theorem four_ne {R a : ℕ} (co : Nat.Coprime 2 R) (e : (a+2)^4=R*8) : F
     exact pow_dvd_pow_of_dvd dv 4
   exact (by decide : 2≠1) (co.eq_one_of_dvd (Nat.dvd_of_mul_dvd_mul_right (by decide) d))
 
-private theorem second {R h a : ℕ} (hi : 2^28≤h) (ap : 0<a) (e : R=2+h*a)
-    (co : Nat.Coprime 2 R) (rd : R∣(a+2)^4) : h≤32*a^2 := by
+private theorem second {R h a : ℕ} (hi : 2^24≤h) (ap : 0<a) (e : R=2+h*a)
+    (co : Nat.Coprime 2 R) (rd : R∣(a+2)^4) : h≤8*a^2 := by
   have bound := Nat.le_of_dvd (show 0<(a+2)^4 by positivity) rd
   have large : 16≤a := by
     by_contra! lo
@@ -47,17 +47,25 @@ private theorem second {R h a : ℕ} (hi : 2^28≤h) (ap : 0<a) (e : R=2+h*a)
     have q := Nat.le_of_dvd (show 0<2*A-16 by omega)
       ((Nat.modEq_iff_dvd' (by omega)).mp z)
     omega
+  have cmp : (a+2)^4≤4*a^4 := by
+    apply le_of_mul_le_mul_left _ (by decide : 0<(4:ℕ)^4)
+    calc
+      _ = (4*(a+2))^4 := by ring
+      _ ≤ (5*a)^4 := Nat.pow_le_pow_left (by omega) _
+      _ = 5^4*a^4 := by ring
+      _ ≤ (4^4*4)*a^4 := Nat.mul_le_mul_right _ (by decide)
+      _ = _ := by ring
   apply le_of_mul_le_mul_right _ (by positivity : 0<a^2)
   calc
     _ = (h*a)*a := by ring
     _ ≤ R*(2*A) := Nat.mul_le_mul (by omega) le
     _ = 2*(a+2)^4 := by rw [w];ring
-    _ ≤ 2*(2*a)^4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 4)
+    _ ≤ 2*(4*a^4) := Nat.mul_le_mul_left _ cmp
     _ = _ := by ring
 
-theorem quartic_step {N R h : ℕ} (hi : 2^28≤h) (hn : N+1=h) (co : Nat.Coprime 2 R)
+theorem quartic_step {N R h : ℕ} (hi : 2^24≤h) (hn : N+1=h) (co : Nat.Coprime 2 R)
     (dv : R∣N^4) (c : R≡2 [MOD h]) (l : h+2≤R) :
-    ∃ a : ℕ, 0<a ∧ R=2+h*a ∧ h≤32*a^2 := by
+    ∃ a : ℕ, 0<a ∧ R=2+h*a ∧ h≤8*a^2 := by
   obtain ⟨a,e⟩ := (Nat.modEq_iff_dvd' (by omega)).mp c.symm
   have ap : 0<a := by by_contra! q;rw [show a=0 by omega,mul_zero] at e;omega
   have d : R=2+h*a := by omega

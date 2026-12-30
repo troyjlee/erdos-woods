@@ -809,7 +809,7 @@ $$
 The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gives the earlier lower bound $y-x\ge577x(x+1)(x+2)$ for a dividing triple. A complete exclusion of this case remains open.
 
 The [combined proof](../Match/README.md) now excludes $Y\mid X^9$
-entirely, with $X=x+1$ and $Y=y+1$. Indeed $Y^{14}\nmid X^{127}$.
+entirely, with $X=x+1$ and $Y=y+1$. Indeed $Y^9\nmid X^{82}$.
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps
 toward the contradiction. For the sharper bounds and their separate

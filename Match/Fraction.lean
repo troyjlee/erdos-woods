@@ -30,16 +30,16 @@ private theorem gap_ten {s : ℕ} (hx : 2≤x) (lt : x<y)
   rw [show 163=98+65 by decide,pow_add]
   exact Nat.mul_le_mul_left _ (match_center_ten_small lt same div cap).le
 
-theorem match_center_fraction (lt : x<y)
+theorem center_data {j k : ℕ} (lt : x<y)
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
-    (div : ∀ i<3, x+i∣y+i) : ¬(y+1)^14 ∣ (x+1)^127 := by
-  intro c
+    (div : ∀ i<3, x+i∣y+i) (pos : 0<j) (le : k≤9*j)
+    (c : (y+1)^j ∣ (x+1)^(j+k)) :
+    ∃ s V B : ℕ, 1155≤s ∧ 2*V+(s-2)=s*(x+1)^2 ∧ V*B=(x+1)^9 ∧
+      (¬V∣(x+1)^8) ∧ V^j∣(x+1)^k ∧ s^3<2^163 ∧ s^3<2^98*(x+1) := by
   have cap : y+1∣(x+1)^10 := by
-    by_contra bad
-    obtain ⟨p,_,_,gt⟩ := high_factor (by omega) (by omega) (same 1 (by decide)) bad
-    have a := (Nat.factorization_le_iff_dvd (by positivity) (by positivity)).mpr c p
-    simp only [Nat.factorization_pow,Finsupp.smul_apply,smul_eq_mul] at a
-    omega
+    apply (Nat.pow_dvd_pow_iff pos.ne').mp
+    rw [←pow_mul]
+    exact c.trans (pow_dvd_pow _ (by omega))
   have l : x∣y := div 0 (by decide)
   have hx : 0<x := by
     by_contra! h
@@ -62,16 +62,15 @@ theorem match_center_fraction (lt : x<y)
     apply match_no_center_nine lt same div
     rw [v,pow_succ' (x+1) 8]
     exact Nat.mul_dvd_mul (dvd_refl _) h
-  rw [v,mul_pow,show 127=14+113 by decide,pow_add] at c
-  exact Dividing.Tenth.quartic_defect (by omega) lo form b.symm fresh
-    (Nat.dvd_of_mul_dvd_mul_left (by positivity) c) ub lim
+  rw [v,mul_pow,pow_add] at c
+  exact ⟨s,V,B,lo,form,b.symm,fresh,Nat.dvd_of_mul_dvd_mul_left (by positivity) c,ub,lim⟩
 
-theorem match_center_ratio (lt : x<y)
+theorem ratio_of_exclusion {j k : ℕ}
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
-    (div : ∀ i<3, x+i∣y+i) :
-    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 127*(x+1).factorization p < 14*(y+1).factorization p := by
+    (no : ¬(y+1)^j ∣ (x+1)^k) :
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ k*(x+1).factorization p < j*(y+1).factorization p := by
   by_contra! all
-  apply match_center_fraction lt same div
+  apply no
   rw [←Nat.factorization_le_iff_dvd (by positivity) (by positivity),
     Nat.factorization_pow,Nat.factorization_pow]
   intro p
@@ -82,6 +81,20 @@ theorem match_center_ratio (lt : x<y)
   rw [←Nat.support_factorization,Finsupp.mem_support_iff,not_ne_iff] at h
   rw [h,mul_zero]
   exact Nat.zero_le _
+
+theorem match_center_fraction (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) : ¬(y+1)^14 ∣ (x+1)^127 := by
+  intro c
+  obtain ⟨s,V,B,lo,form,prod,fresh,cap,ub,lim⟩ := center_data lt same div
+    (by decide : 0<14) (by decide : 113≤9*14) c
+  exact Dividing.Tenth.quartic_defect (by omega) lo form prod fresh cap ub lim
+
+theorem match_center_ratio (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) :
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 127*(x+1).factorization p < 14*(y+1).factorization p := by
+  exact ratio_of_exclusion same (match_center_fraction lt same div)
 
 #print axioms match_center_fraction
 #print axioms match_center_ratio

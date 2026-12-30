@@ -16,7 +16,8 @@ private def targets : List Name :=
    `match_power_ten, `match_power_eleven, `match_power_fourteen_tight,
    `SquareRate.full_gcd, `match_center_ten_small, `match_center_eleven_small,
    `match_center_fourteen, `match_center_fifteen, `match_center_fraction,
-   `match_center_ratio, `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
+   `match_center_ratio, `match_center_82_9, `match_ratio_82_9,
+   `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/

@@ -224,24 +224,24 @@ for every prime $p$.
 Write $X=x+1$ and $Y=y+1$. For matching prime sets alone, the
 [relative height bound](Match/Power.lean) gives
 
-$
+$$
 \log Y\le 3.596992\log X+20.345,\qquad Y^5<2^{147}X^{18}.
-$
+$$
 
 Combining this estimate with the arithmetic of the three divisibilities
 [rules out $Y\mid X^9$](Match/Center.lean) at every height. In fact
-[the stronger result](Match/Fraction.lean) gives
+[the stronger result](Match/Ratio.lean) gives
 
-$
-Y^{14}\nmid X^{127}.
-$
+$$
+Y^9\nmid X^{82}.
+$$
 
-Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>127/14$.
+Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>82/9$.
 This is a statement about a single prime. It does not imply $Y>X^9$.
 
 | Smaller center $X$ | Strict lower bound on the largest center ratio |
 | --- | ---: |
-| Any admissible $X$ | $127/14$ |
+| Any admissible $X$ | $82/9$ |
 | $X\ge2^{65}$ | $10$ |
 | $X\ge2^{105}$ | $11$ |
 | $X\ge2^{627}$ | $14$ |

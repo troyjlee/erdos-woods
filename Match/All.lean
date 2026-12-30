@@ -1,4 +1,4 @@
-import Match.Fraction
+import Match.Ratio
 import Match.EndpointJumps
 import Match.CappedRational
 
@@ -13,7 +13,7 @@ theorem match_center_steps {x y : ℕ} (lt : x<y)
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
     (div : ∀ i<3, x+i∣y+i) :
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      127*(x+1).factorization p < 14*(y+1).factorization p ∧
+      82*(x+1).factorization p < 9*(y+1).factorization p ∧
       (2^65≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^105≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^627≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
@@ -33,7 +33,7 @@ theorem match_center_steps {x y : ℕ} (lt : x<y)
   by_cases a10 : 2^65≤x+1
   · obtain ⟨p,h,d,u⟩ := step a10 (match_center_ten_small lt same div)
     exact ⟨p,h,d,by omega,by omega,by omega,by omega,by omega⟩
-  obtain ⟨p,h,d,u⟩ := match_center_ratio lt same div
+  obtain ⟨p,h,d,u⟩ := match_ratio_82_9 lt same div
   exact ⟨p,h,d,u,by omega,by omega,by omega,by omega⟩
 
 #print axioms match_center_steps

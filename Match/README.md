@@ -23,7 +23,7 @@ value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $127/14$ | $7$ | $11$ |
+| Any admissible $X$ | $82/9$ | $7$ | $11$ |
 | $2^{65}$ | $10$ | $7$ | $11$ |
 | $2^{105}$ | $11$ | $7$ | $11$ |
 | $2^{128}$ | $11$ | $8$ | $11$ |
@@ -40,7 +40,7 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular $Y^{14}\nmid X^{127}$, so $Y\nmid X^9$. The general
+In particular $Y^9\nmid X^{82}$, so $Y\nmid X^9$. The general
 all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
@@ -87,9 +87,38 @@ forcing $D=2$. Then $s=2h$, $N=h-1$, and $R=ha+2$ for a positive
 integer $a$. The relation $R\mid N^4$ implies $R\mid(a+2)^4$.
 Writing $AR=(a+2)^4$ gives $a\mid 2A-16$. Since $R$ is odd, $8R$
 cannot be a fourth power. This [second step](../three/Three/BeneluxQuarticStep.lean)
-gives $h\le32a^2$. Combining it with $h^3<2^{95}X$ and $aX^2\le2h^2$
+gives $h\le8a^2$. Combining the weaker $h\le32a^2$ with $h^3<2^{95}X$ and $aX^2\le2h^2$
 forces $h<2^{43}$, contradicting $2^{112}a\le h^3$.
 [Fraction.lean](Fraction.lean) assembles the proof.
+
+[The stronger argument](Ratio.lean) assumes $Y^9\mid X^{82}$. It needs a
+finite calculation in addition to the preceding method. In this case
+$V^9\mid X^{73}$ gives
+
+$$
+D^{18}\mid N,\qquad D^{73}\mid V,\qquad D^{72}<N^3<2^{163}.
+$$
+
+Only $D=2,3,4$ remain. For [three and four](../three/Three/BeneluxQuarticLarge.lean)
+write $s=2h/\delta$ in lowest terms, so $N=h-\delta$. The congruence for
+$R$ gives $R=ha+\delta^4D$. Using the complementary integer
+$(a+\delta^3D)^4/R$ yields $h\le2a^2$. This makes $V$ too small for
+$D^{73}\mid V$.
+
+For [two](../three/Three/BeneluxQuarticBox.lean), the inequality
+$h\le8a^2$ gives $2^{27}\le N$, $h<2^{43}$ and $X<2^{34}$. Write
+$N=2^{18}n$, $V=2^{73}C$ and $X=2^9 Z$. The
+[remaining conditions](../three/Three/BeneluxQuarticCandidate.lean) are
+
+$$
+512\le n<2^{25},\quad n\equiv Z^2\pmod{64},\quad n^4=RC,\quad
+n^4\bmod(2^{18}n+1)=2C,\quad R\text{ odd},\quad C>0.
+$$
+
+The [kernel calculation](../three/Three/BeneluxQuarticNineScan.lean)
+uses four progressions covering the square residues modulo 64. If
+$m=n^4$ and $b=m\bmod(2^{18}n+1)=2C$, then odd $R$ forces
+$2(m\bmod b)=b$. Lean rules this out in 96 blocks of 65,536 values.
 
 ## Larger centers
 
@@ -141,14 +170,14 @@ python3 -I build.py
   LEAN_NUM_THREADS=3 lake build Three.BeneluxMassHeight Three.BeneluxMatchHeight \
     Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
-    Three.BeneluxTripleParity
+    Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 22 theorems with
+over that checked `FourBound` environment. It compares 24 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

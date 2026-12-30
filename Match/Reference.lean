@@ -91,11 +91,20 @@ def match_center_ratio : Prop :=
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 127*(x+1).factorization p < 14*(y+1).factorization p
 
+def match_center_82_9 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬(y+1)^9∣(x+1)^82
+
+def match_ratio_82_9 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 82*(x+1).factorization p < 9*(y+1).factorization p
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      127*(x+1).factorization p < 14*(y+1).factorization p ∧
+      82*(x+1).factorization p < 9*(y+1).factorization p ∧
       (2^65≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^105≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^627≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
