@@ -34,6 +34,9 @@ private def targets : List Name :=
    `Benelux.Shared.prime_power_predecessor,
    `Benelux.Shared.order_descent,
    `Benelux.excess_spacing_min, `Benelux.excess_gap,
+   `match_concentration_scaled, `match_concentration_cofactor,
+   `match_concentration_powers, `match_concentration_factor,
+   `match_concentration_prime_power, `match_concentration_exponents,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

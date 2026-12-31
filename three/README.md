@@ -820,6 +820,10 @@ count pairs where one prime accounts for most of $E$. They also give
 explicit candidates for the larger partner and force a prime of $E$
 different from $p$ when $X$ has a sufficiently small residue up to
 sign and denominator modulo a large power of $p$.
+In particular, [no all-dividing match](../Match/README.md#sums-and-differences-of-powers)
+can have $X=p^a q^m\ge2^{454}$ with $p,q$ prime, $a\ge1$,
+$q^m=p^k\pm1$ and $p^a\le(q^m)^3$.
+
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps
 toward the contradiction. For the sharper bounds and their separate

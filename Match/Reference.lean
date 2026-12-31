@@ -350,6 +350,44 @@ def Benelux.excess_gap : Prop :=
     let D₂ := p^((Y₂ / Nat.gcd Y₂ (X^10)).factorization p)
     1<D₁ → 1<D₂ → s₁<s₂ → 1024*min D₁ D₂ ≤ s₂-s₁
 
+def match_concentration_scaled : Prop :=
+  ∀ {x y p r a b : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<b →
+    2^7*(max a b)^2≤p^(9*(x+1).factorization p) → (x+1)^2*((max a b)^2)^3≤(p^r)^3 →
+    (b*(x+1))^2 ≡ a^2 [MOD p^r] →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x+1 < 2^454*(E/p^(E.factorization p))^5
+
+def match_concentration_cofactor : Prop :=
+  ∀ {x y p a k L : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<a → x+1=p^a*L → (x+1)^2≤(p^k)^3 →
+    L^2 ≡ 1 [MOD p^k] →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x+1 < 2^454*(E/p^(E.factorization p))^5
+
+def match_concentration_powers : Prop :=
+  ∀ {x y p a k L : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<a → x+1=p^a*L → (L=p^k+1 ∨ L+1=p^k) →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x+1 < 2^454*(E/p^(E.factorization p))^5
+
+def match_concentration_factor : Prop :=
+  ∀ {x y p a k L : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<a → x+1=p^a*L → (L=p^k+1 ∨ L+1=p^k) →
+    2^454≤x+1 →
+    ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣L ∧ 10*(x+1).factorization q < (y+1).factorization q ∧
+      (q^((x+1).factorization q))^5 < 2^59*(x+1) ∧ (q=2 → 8∣x+1)
+
+def match_concentration_prime_power : Prop :=
+  ∀ {x y p a k q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<a → q.Prime → x+1=p^a*q^m →
+    (q^m=p^k+1 ∨ q^m+1=p^k) → p^a≤(q^m)^3 → x+1<2^454
+
+def match_concentration_exponents : Prop :=
+  ∀ {x y p a k q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<a → q.Prime → x+1=p^a*q^m →
+    (q^m=p^k+1 ∨ q^m+1=p^k) → a+3≤3*k → a+k≤454
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

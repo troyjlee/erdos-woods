@@ -569,6 +569,51 @@ therefore gives $2^9D\le sA^2$. Substituting $D=E/F$ and the second
 height estimate yields $E^{0.89834}\le2^{23}X^{0.432993}F$.
 Together with $X^8<2^{1080}E^{13}$ this contradicts $X\ge2^{820}F^9$.
 
+### Sums and differences of powers
+
+Let $X=p^aL$ with $a\ge1$ and $L=p^k+1$ or $L=p^k-1$.
+[ConcentrationPowers.lean](ConcentrationPowers.lean) proves
+
+$$
+X<2^{454}F^5.
+$$
+
+For $X\ge2^{454}$ this forces a prime $q\ne p$ of $L$ with
+$v_q(Y)>10v_q(X)$. The full $q$-power in $X$ must satisfy
+$(q^{v_q(X)})^5<2^{59}X$. If $q=2$ then $8\mid X$.
+
+**If $L$ is a prime power and $p^a\le L^3$, then $X<2^{454}$.**
+Indeed, assuming $X\ge2^{454}$, the forced prime must be the one
+under $L$. So $L^5<2^{59}X$. But $X\le L^4$ would then imply
+$L<2^{59}$ and $X<2^{236}$, a contradiction.
+[ConcentrationFactor.lean](ConcentrationFactor.lean) also gives the
+exponent test
+
+$$
+L=q^m,\qquad a+3\le3k \quad\Longrightarrow\quad a+k\le454.
+$$
+
+This uses $L\ge p^{k-1}$. For example, if $2^k-1$ is prime, the test
+rules out all-dividing matches centered at $X=2^a(2^k-1)$ whenever
+$a\ge1$, $a+3\le3k$ and $a+k\ge455$.
+
+To prove the stronger bound, suppose $X\ge2^{454}F^5$.
+The [height estimates above](ConcentrationScaled.lean) now give
+$D>1$, $s<2^7 D$ and $s^3<X^2$. The full power of $p$ in $V$
+is $p^{9v_p(X)}D$. Thus the same nonsquare argument gives a
+contradiction for any $u,v,r$ with $v>0$, $A=\max(u,v)$ and
+
+$$
+(vX)^2\equiv u^2\pmod{p^r},\qquad
+2^7 A^2\le p^{9v_p(X)},\qquad X^2 A^6\le(p^r)^3.
+$$
+
+Both $p^{9v_p(X)}D$ and $p^r$ then exceed $sA^2$.
+Take $u=p^a$, $v=1$, $r=2a+k$. We have $L^2\equiv1\pmod{p^k}$.
+Since $D>1$, the power $p^a$ divides $P$, so $(p^a)^5<2^{59}X$.
+Combining this with $X\le 2p^ap^k$ and $X\ge2^{454}$ gives
+$X^2\le(p^k)^3$, as required.
+
 ### Counting pairs
 
 For $2^n\le X<2^{n+1}$, the [bounds](ConcentrationCount.lean) apply
@@ -728,7 +773,7 @@ python3 -I match.py
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 60 theorems with
+over that checked `FourBound` environment. It compares 66 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

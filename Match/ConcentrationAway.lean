@@ -9,11 +9,9 @@ set_option exponentiation.threshold 1200
 namespace ErdosWoods.Three
 open Benelux Benelux.Shared
 
-theorem match_concentration_away {x y p r a b : ℕ} (lt : x<y)
-    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
-    (div : ∀ i<3, x+i∣y+i) (pr : p.Prime) (dx : p∣x+1) (bp : 0<b)
-    (small : (max a b)^20≤x+1) (high : (x+1)^3≤(p^r)^4)
-    (cong : (b*(x+1))^2 ≡ a^2 [MOD p^r]) (big : 2^820≤x+1) :
+theorem SinglePrime.other {x y p : ℕ}
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors) (pr : p.Prime)
+    (ne : let E := tenExcess (x+1) (y+1); E/p^(E.factorization p)≠1) :
     ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧
       10*(x+1).factorization q < (y+1).factorization q := by
   let E := tenExcess (x+1) (y+1)
@@ -22,11 +20,7 @@ theorem match_concentration_away {x y p r a b : ℕ} (lt : x<y)
   have yp : 0<y+1 := by omega
   have ep : 0<E := tenExcess_pos yp
   have d : D∣E := (pr.pow_dvd_iff_le_factorization ep.ne').mpr le_rfl
-  have ne : E/D≠1 := by
-    have cost : x+1 < 2^820*(E/D)^9 := match_concentration_far lt same div pr dx bp small high cong
-    intro eq
-    rw [eq,one_pow,mul_one] at cost
-    exact cost.not_ge big
+  change E/D≠1 at ne
   obtain ⟨q,hq,u⟩ := Nat.exists_prime_and_dvd ne
   have qn : q≠p := by
     rintro rfl
@@ -43,6 +37,22 @@ theorem match_concentration_away {x y p r a b : ℕ} (lt : x<y)
   unfold E at g
   rw [tenExcess_factorization xp yp] at g
   exact ⟨q,hq,qn,qx,by omega⟩
+
+theorem match_concentration_away {x y p r a b : ℕ} (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) (pr : p.Prime) (dx : p∣x+1) (bp : 0<b)
+    (small : (max a b)^20≤x+1) (high : (x+1)^3≤(p^r)^4)
+    (cong : (b*(x+1))^2 ≡ a^2 [MOD p^r]) (big : 2^820≤x+1) :
+    ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧
+      10*(x+1).factorization q < (y+1).factorization q := by
+  let E := tenExcess (x+1) (y+1)
+  let D := p^(E.factorization p)
+  apply SinglePrime.other same pr
+  have cost : x+1 < 2^820*(E/D)^9 := match_concentration_far lt same div pr dx bp small high cong
+  change E/D≠1
+  intro eq
+  rw [eq,one_pow,mul_one] at cost
+  exact cost.not_ge big
 
 /-- In particular the leading power and the offset may use the same prime. -/
 theorem match_concentration_neighbors {x y p r : ℕ} (lt : x<y)

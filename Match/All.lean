@@ -1,5 +1,5 @@
 import Match.TenDefect
-import Match.ConcentrationAway
+import Match.ConcentrationFactor
 import Match.FineEleven
 import Match.FineFourteen
 import Match.FineFifteen

@@ -275,11 +275,16 @@ How often can one prime carry all of $E$? Among matches with
 $2^n\le X<2^{n+1}$ there are
 [at most $2^{\lfloor79n/100\rfloor+123}$ pairs](Match/ConcentrationCount.lean)
 with $E$ a prime power, counting all primes and larger partners together.
-There is also a [direct exclusion](Match/README.md#concentration-at-one-prime).
-If $X=p^r\pm p$ with $p$ prime, $r\ge21$ and $X\ge2^{820}$, then
-some prime $q\ne p$ dividing $X$ has $v_q(Y)>10v_q(X)$.
-This excludes concentration at the base prime $p$ for these centers.
-The general case remains open.
+
+For $X=p^a(p^k\pm1)$ with $p$ prime and $a\ge1$, write
+$F=E/p^{v_p(E)}$. The [stronger bound](Match/ConcentrationPowers.lean)
+$X<2^{454}F^5$ forces a prime other than $p$ to have ratio greater
+than ten once $X\ge2^{454}$.
+
+If $p^k\pm1=q^m$ is itself a prime power and $p^a\le(q^m)^3$,
+[there is no such match for $X\ge2^{454}$](Match/README.md#sums-and-differences-of-powers).
+In particular $a+3\le3k$ forces $a+k\le454$ in this family.
+The general all-dividing case remains open.
 
 [Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
 ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)
