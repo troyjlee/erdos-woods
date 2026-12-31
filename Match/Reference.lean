@@ -134,11 +134,20 @@ def match_ratio_67_7 : Prop :=
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 67*(x+1).factorization p < 7*(y+1).factorization p
 
+def match_center_48_5 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬(y+1)^5∣(x+1)^48
+
+def match_ratio_48_5 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 48*(x+1).factorization p < 5*(y+1).factorization p
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      67*(x+1).factorization p < 7*(y+1).factorization p ∧
+      48*(x+1).factorization p < 5*(y+1).factorization p ∧
       (2^47≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^85≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^606≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧

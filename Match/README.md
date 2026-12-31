@@ -23,7 +23,7 @@ value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $67/7$ | $7$ | $11$ |
+| Any admissible $X$ | $48/5$ | $7$ | $11$ |
 | $2^{47}$ | $10$ | $7$ | $11$ |
 | $2^{85}$ | $11$ | $7$ | $11$ |
 | $2^{128}$ | $11$ | $8$ | $11$ |
@@ -40,7 +40,7 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular $Y^7\nmid X^{67}$, so $Y\nmid X^9$. The general
+In particular $Y^5\nmid X^{48}$, so $Y\nmid X^9$. The general
 all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
@@ -222,6 +222,36 @@ Consequently $C<h$ and $h<2^{30}$. The [last search](../three/Three/BeneluxLocat
 covers $1\le n\le65536$. [Seventh.lean](Seventh.lean) combines these
 checks to exclude $Y^7\mid X^{67}$ at every height.
 
+## From 67/7 to 48/5
+
+Now suppose $Y^5\mid X^{48}$ and take the prime given by the previous
+result. The inequalities $60e<7f$ and $5f\le43e$ force $e\ge5$,
+$f\ge43$ and $p^3\mid D$. From $V^{10}\mid N^{43}$ we get
+$D^{10}\mid N^3$. Combining its fourth power with $R^3\mid N^{12}$ by
+[coprimality](../three/Three/BeneluxFifthPower.lean) gives
+
+$$
+D^{40}R^3\le N^{12},\qquad D^{40}<N^9,\qquad D^3\mid N.
+$$
+
+Since $h<2^{35}$ this yields $D<256$ and $p=2,3$ or $5$. For two and
+three, the [quotient search](../three/Three/BeneluxFifthWidth.lean)
+uses $2D^4\le h$ and $D^3\mid N$. It gives $a\ge4\delta^3D$.
+The [first descent](../three/Three/BeneluxFifthHeight.lean)
+and the [height estimates](FineOddDescent.lean) then give $X<2^{31}$
+and $h<2^{29}$. For two, $\delta=1$ and the stronger first estimate
+gives $h<2^{27}$ and $D<72$. Testing the single residue for $A<a$
+gives $a\le A$. Now $R\ge4Dh$ yields $D^5\le2h$, and the bound
+$2h\le5a^2$ yields $X^4\le3D^2h^3$. Hence $X^{20}\le2^{10}h^{17}$,
+which gives $X<2^{20}$ and $h<2^{23}$.
+
+For each surviving prime we have $X^2\le p^{43}$. Write $N=p^{10}n$
+and $V=p^{43}C$. Now $0<C<h$ and
+$\delta^5C+p^7n^5\equiv0\pmod h$. The
+[final test](../three/Three/BeneluxLocatorFiveScan.lean) covers
+49,152 rows over the three primes and their allowed parities.
+[Fifth.lean](Fifth.lean) proves $Y^5\nmid X^{48}$.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -281,14 +311,14 @@ python3 -I build.py
     Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
-    Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh
+    Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 32 theorems with
+over that checked `FourBound` environment. It compares 34 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
