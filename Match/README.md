@@ -18,21 +18,21 @@ just three positions. They require neither $x<y$ nor divisibility.
 Now assume $x<y$ and $x+i\mid y+i$ for $i=0,1,2$. For a prime $p$
 dividing $X$, call $v_p(Y)/v_p(X)$ its center ratio. Define the two
 endpoint ratios in the same way, using primes of $x$ and $x+2$.
-The following bounds are strict. Each row applies from the indicated
-value of $X$ onward.
+Each entry bounds the largest ratio in that column from below. Each row
+applies from the indicated value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $48/5$ | $7$ | $11$ |
-| $2^{47}$ | $10$ | $7$ | $11$ |
-| $2^{85}$ | $11$ | $7$ | $11$ |
-| $2^{128}$ | $11$ | $8$ | $11$ |
-| $2^{394}$ | $11$ | $9$ | $11$ |
-| $2^{606}$ | $14$ | $9$ | $11$ |
-| $2^{905}$ | $14$ | $10$ | $11$ |
-| $2^{1217}$ | $14$ | $10$ | $17$ |
-| $2^{4398}$ | $15$ | $10$ | $17$ |
-| $2^{22000}$ | $15$ | $11$ | $17$ |
+| Any admissible $X$ | $\ge29/3$ | $>7$ | $>11$ |
+| $2^{47}$ | $>10$ | $>7$ | $>11$ |
+| $2^{85}$ | $>11$ | $>7$ | $>11$ |
+| $2^{128}$ | $>11$ | $>8$ | $>11$ |
+| $2^{394}$ | $>11$ | $>9$ | $>11$ |
+| $2^{606}$ | $>14$ | $>9$ | $>11$ |
+| $2^{905}$ | $>14$ | $>10$ | $>11$ |
+| $2^{1217}$ | $>14$ | $>10$ | $>17$ |
+| $2^{4398}$ | $>15$ | $>10$ | $>17$ |
+| $2^{22000}$ | $>15$ | $>11$ | $>17$ |
 
 [All.lean](All.lean) proves that a single center prime witnesses all
 applicable center bounds. [EndpointJumps.lean](EndpointJumps.lean)
@@ -40,7 +40,9 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular $Y^5\nmid X^{48}$, so $Y\nmid X^9$. The general
+If the largest center ratio equals $29/3$, [a prime attains it](Third.lean)
+with exponents $(3,29)$ or $(6,58)$. In particular $Y^5\nmid X^{48}$ and
+$Y\nmid X^9$. The general
 all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
@@ -252,6 +254,36 @@ $\delta^5C+p^7n^5\equiv0\pmod h$. The
 49,152 rows over the three primes and their allowed parities.
 [Fifth.lean](Fifth.lean) proves $Y^5\nmid X^{48}$.
 
+## The boundary at 29/3
+
+[Third.lean](Third.lean) proves that some center ratio is at least
+$29/3$. If $Y^3\mid X^{29}$, there is a prime with
+
+$$
+(v_p(X),v_p(Y))\in\{(3,29),(6,58)\}.
+$$
+
+This leaves equality open. To see why these pairs arise, assume
+$Y^3\mid X^{29}$ and exclude both pairs. All ratios are then strictly
+below $29/3$ at primes with $v_p(X)\le6$. This suffices for the
+[local spectral estimate](FineSeventh.lean) used at $48/5$.
+
+Choose a prime with ratio greater than $48/5$. In terms of the
+valuations $e$ of $X$ and $f$ of $V$, this gives $43e<5f$ and
+$3f\le26e$. For $1\le e\le7$, the only integral solutions are
+$(e,f)=(3,26),(6,52)$. These are exactly the two excluded pairs
+after adding $e$ to $f$. Thus $e\ge8$ and $f\ge69$.
+Again $V<2^{121}$ leaves only the primes two and three.
+
+The [arithmetic reduction](../three/Three/BeneluxThirdPower.lean)
+now gives $D^3\mid N$ and $D^4<N$. For $p=2$ we have $D\ge32$.
+If $a<D$, expansion of $(a+D)^4$ forces $a=1$ and $R=(1+D)^4$.
+Then $N=R-1-D\equiv3D\pmod{D^2}$, contradicting $D^3\mid N$.
+The [resulting descent](../three/Three/BeneluxStrictHeight.lean)
+restores $X^{48}\le2^{56}h^{49}$.
+The [two searches used for 67/7](../three/Three/BeneluxThird.lean)
+now apply, giving the contradiction.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -311,14 +343,15 @@ python3 -I build.py
     Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
-    Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth
+    Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth \
+    Three.BeneluxThird
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 34 theorems with
+over that checked `FourBound` environment. It compares 36 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

@@ -230,22 +230,23 @@ $$
 
 Combining this estimate with the arithmetic of the three divisibilities
 [rules out $Y\mid X^9$](Match/Center.lean) at every height. In fact
-[the stronger result](Match/Fifth.lean) gives
+[the center ratio theorem](Match/Third.lean) gives a prime $p\mid X$ with
 
 $$
-Y^5\nmid X^{48}.
+\frac{v_p(Y)}{v_p(X)}\ge\frac{29}{3}.
 $$
 
-Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>48/5$.
-This is a statement about a single prime. It does not imply $Y>X^9$.
+If $Y^3\mid X^{29}$, some prime has exponent pair $(3,29)$ or $(6,58)$.
+Equality remains open. The bound concerns individual prime exponents
+and does not imply $Y>X^9$.
 
-| Smaller center $X$ | Strict lower bound on the largest center ratio |
+| Smaller center $X$ | Largest center ratio |
 | --- | ---: |
-| Any admissible $X$ | $48/5$ |
-| $X\ge2^{47}$ | $10$ |
-| $X\ge2^{85}$ | $11$ |
-| $X\ge2^{606}$ | $14$ |
-| $X\ge2^{4398}$ | $15$ |
+| Any admissible $X$ | $\ge29/3$ |
+| $X\ge2^{47}$ | $>10$ |
+| $X\ge2^{85}$ | $>11$ |
+| $X\ge2^{606}$ | $>14$ |
+| $X\ge2^{4398}$ | $>15$ |
 
 [Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
 ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)

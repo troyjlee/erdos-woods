@@ -810,7 +810,7 @@ The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gi
 
 The [combined proof](../Match/README.md) now excludes $Y\mid X^9$
 entirely, with $X=x+1$ and $Y=y+1$. In fact $Y^5\nmid X^{48}$,
-so some prime of $X$ has a valuation ratio greater than $48/5$.
+so some prime of $X$ has a valuation ratio at least $29/3$.
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps
 toward the contradiction. For the sharper bounds and their separate
