@@ -420,7 +420,7 @@ def log_singlePart_lower : Prop :=
   ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
     let S := (∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p)
-    0.10986*log ((x:ℝ)+1)+0.8085*log s < log S+47.193*log 2
+    0.10986*log ((x:ℝ)+1)+0.8085*log s < log S+47.193*log ((2:ℕ):ℝ)
 
 def singlePart_lower : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
