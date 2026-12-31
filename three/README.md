@@ -815,6 +815,11 @@ and [some prime of $X$](../Match/Ten.lean) has a valuation ratio of at least ten
 gives a restriction even when no upper bound on the individual ratios is assumed.
 For $P$ the product of their full prime powers in $X$ and $E=Y/\gcd(Y,X^{10})$,
 we have $P^5<2^{59}X$ and $X^8<2^{1080}E^{13}$.
+The [concentration bounds](../Match/README.md#concentration-at-one-prime)
+count pairs where one prime accounts for most of $E$. They also give
+explicit candidates for the larger partner and force a prime of $E$
+different from $p$ when $X$ has a sufficiently small residue up to
+sign and denominator modulo a large power of $p$.
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps
 toward the contradiction. For the sharper bounds and their separate

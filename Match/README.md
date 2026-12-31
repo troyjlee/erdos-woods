@@ -520,6 +520,144 @@ for this average.
 | $2^{484}$ | $P^2<E$ | $>12$ |
 | $2^{5324}$ | $P^3<E$ | $>13$ |
 
+## Concentration at one prime
+
+For a prime $p\mid X$ let $D=p^{v_p(E)}$ and $F=E/D$. Thus $F=1$
+means that no prime other than $p$ has valuation ratio greater than ten.
+The distinction between $E$ and $V=Y/X$ matters here. Even when $F=1$,
+many primes may divide $V$.
+
+### Forcing another prime
+
+Suppose $a,b,r$ are nonnegative integers, $b>0$, and
+
+$$
+A=\max(a,b),\qquad A^{20}\le X,\qquad X^3\le(p^r)^4,\qquad
+(bX)^2\equiv a^2\pmod{p^r}.
+$$
+
+[ConcentrationFar.lean](ConcentrationFar.lean) proves
+
+$$
+X<2^{820}F^9.
+$$
+
+In particular $X\ge2^{820}$ forces [a prime $q\ne p$](ConcentrationAway.lean)
+with $q\mid X$ and $v_q(Y)>10v_q(X)$. This applies to both $X=p^r+p$
+and $X=p^r-p$ for $r\ge21$, using $a=p$ and $b=1$. It does not exclude
+concentration at a different prime.
+
+Here is the obstruction. Suppose $X\ge2^{820}F^9$. The lower bound on
+$E$ forces $D>1$, hence $p^9D\mid V$. The
+[height estimates](ConcentrationRange.lean) give
+
+$$
+s\le 2^{31}X^{0.596992},\qquad s\le 2^{32}X^{0.332993}E^{0.10166}.
+$$
+
+The first gives $sA^2<p^r$. The equation $2V+s-2=sX^2$ implies
+
+$$
+s a^2\equiv(s-2)b^2\pmod{\min(p^9D,p^r)}.
+$$
+
+If the modulus exceeded $sA^2$ this would be equality. Then
+$(sa/b)^2=s(s-2)$ would be an integer square strictly between
+$(s-2)^2$ and $(s-1)^2$. The
+[arithmetic lemma](../three/Three/BeneluxConcentrationFar.lean)
+therefore gives $2^9D\le sA^2$. Substituting $D=E/F$ and the second
+height estimate yields $E^{0.89834}\le2^{23}X^{0.432993}F$.
+Together with $X^8<2^{1080}E^{13}$ this contradicts $X\ge2^{820}F^9$.
+
+### Counting pairs
+
+For $2^n\le X<2^{n+1}$, the [bounds](ConcentrationCount.lean) apply
+to any finite set of distinct pairs $(x,y)$ satisfying the three support
+equalities and the three divisibilities. The prime may vary with the pair.
+
+| Condition for some prime $p$ | Upper bound on the number of pairs |
+| --- | ---: |
+| $F\le2^f$ with $f$ a nonnegative integer | $2^{\lfloor79n/100\rfloor+f+123}$ |
+| $E^2\le D^3$ | $2^{\lfloor99n/100\rfloor+123}$ |
+
+The first row includes $F=1$ by taking $f=0$. For $E>1$ the second
+asks that $p$ account for at least two thirds of $\log E$.
+These bounds grow more slowly than $2^n$ for fixed $f$, but they
+still permit exceptional pairs.
+
+For the count, choose a prime of $P$ satisfying the condition. If a
+witness does not divide $E$, any prime of $P$ works. Then $s=2+p^2z$
+with $z>0$. For $s\le H$, the integers $\lfloor H/p\rfloor+z-1$
+lie in [disjoint intervals](../three/Three/BeneluxConcentrationCount.lean)
+for distinct primes, so there are at most $H$ choices of $(p,s)$.
+For fixed $(p,s)$ and $D_1,D_2>1$, the
+[spacing lemma](../three/Three/BeneluxConcentrationSpacing.lean) gives
+
+$$
+X_1\equiv\pm X_2\pmod{p^7\min(D_1,D_2)}.
+$$
+
+Consequently, if $D\ge M$, at most two centers occur per interval of
+$M$ consecutive integers for fixed $(p,s)$. The gap determines $y$
+once $X$ and $s$ are known.
+
+Let $m$ be the exponent in the appropriate row minus $123$. Take the
+first of $\lfloor 2n/5\rfloor,\lfloor107n/250\rfloor,\lfloor3n/5\rfloor$
+for which $s\le2^{34+r}$, calling that integer $r$.
+The [height argument](ConcentrationRange.lean) guarantees such a choice
+and gives $D\ge2^{\max(0,n+r-m-85)}$. Using this lower bound as $M$
+and $2^{34+r}$ as $H$ gives [at most $2^{m+121}$ pairs per range](../three/Three/BeneluxConcentrationBand.lean).
+
+### Recovering the larger partner
+
+Fix $X$, a prime $p\mid X$ with $v_p(Y)\ge10v_p(X)$, and a bound
+$F\le2^f$. Put $B=p^{9v_p(X)}$. The
+[candidate theorem](ConcentrationCandidates.lean) gives the following
+limits for this choice of $X,p,f$.
+
+| Sufficient condition | Number of possible $Y$ |
+| --- | ---: |
+| $X\ge2^{490+5f}$ or $B\ge2^{56+f}$ | At most two |
+| $X\ge2^{5720+55f}$ or $B\ge2^{110+f}$ | At most one |
+
+For $F=1$, taking $p^{v_p(X)}\ge128$ suffices for the first row,
+and $p^{v_p(X)}\ge8192$ suffices for the second, at any height.
+
+To compute the candidates, let $i$ be the least nonnegative $k$ for
+which $C=2^fp^k$ satisfies
+
+$$
+X^8<2^{1080}C^{13},\qquad X<2^{47}C^2\ \text{or}\ X^5<2^{70}C^{16}.
+$$
+
+Let $j$ be the least nonnegative $k$ with $2^{155}X^3<(Bp^k)^5$.
+For $k=i,j$ set $h=9v_p(X)+k$. Take the least nonnegative residue
+
+$$
+s_k=2\sum_{\ell=0}^{h-1}X^{2\ell}\bmod p^h,\qquad
+Y_k=X+\left\lfloor xX(x+2)s_k/2\right\rfloor.
+$$
+
+Only $Y_i$ needs testing under the stronger size condition.
+Indeed $BD\mid V$, so $s(1-X^2)\equiv2\pmod{p^h}$ for each
+$k\le v_p(E)$. The [geometric sum](../three/Three/BeneluxConcentrationResidue.lean)
+recovers $s$ as soon as $s<p^h$. The
+[size estimates](ConcentrationHeights.lean) ensure this for a usable
+index among $i,j$.
+
+### Restrictions on the whole quotient
+
+Assume now that $V=p^{q^a}$ with $p,q$ prime and $q$ odd.
+[Multiplicative orders at both endpoints](../three/Three/BeneluxConcentratedOrder.lean)
+give $p>5$, and odd $X$ forces $p\equiv1\pmod8$.
+If $p<q$ then [the descent on endpoint factors](../three/Three/BeneluxConcentratedOrderSplit.lean)
+gives $p\ge31$. If $p=2^j+1$ then
+[the predecessor argument](../three/Three/BeneluxConcentratedOrderPower.lean)
+forces $q=3$, $3\mid X$ and $x\equiv2\pmod4$.
+
+For $V=2^{m q^a}$ with $q$ an odd prime, either $m=2$ and $q=3$,
+or [$2^m-1$ has at least two distinct prime factors](../three/Three/BeneluxConcentratedOrderMersenne.lean).
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -581,14 +719,16 @@ python3 -I build.py
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
     Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth \
     Three.BeneluxThird Three.BeneluxBoundary Three.BeneluxTenCap \
-    Three.BeneluxHighSigns Three.BeneluxHighParity
+    Three.BeneluxHighSigns Three.BeneluxHighParity \
+    Three.BeneluxConcentrationBand Three.BeneluxConcentrationFar \
+    Three.BeneluxConcentratedOrderPower
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 48 theorems with
+over that checked `FourBound` environment. It compares 60 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

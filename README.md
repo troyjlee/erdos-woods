@@ -271,6 +271,16 @@ At $X\ge2^{5324}$ the [weighted average](Match/HighAverage.lean)
 over primes of $P$, with weights $v_p(X)\log p$, exceeds thirteen.
 The argument still allows a small $P$ if the ratios are large enough.
 
+How often can one prime carry all of $E$? Among matches with
+$2^n\le X<2^{n+1}$ there are
+[at most $2^{\lfloor79n/100\rfloor+123}$ pairs](Match/ConcentrationCount.lean)
+with $E$ a prime power, counting all primes and larger partners together.
+There is also a [direct exclusion](Match/README.md#concentration-at-one-prime).
+If $X=p^r\pm p$ with $p$ prime, $r\ge21$ and $X\ge2^{820}$, then
+some prime $q\ne p$ dividing $X$ has $v_q(Y)>10v_q(X)$.
+This excludes concentration at the base prime $p$ for these centers.
+The general case remains open.
+
 [Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
 ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)
 has a ratio greater than eleven. For $X\ge2^{1217}$, [at least one

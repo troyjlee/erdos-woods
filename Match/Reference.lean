@@ -258,6 +258,98 @@ def match_high_trade : Prop :=
     ((2^94≤X ∧ P^(4*t)≤X) ∨ (2^720≤X ∧ P^(2*t)≤X)) →
     ∃ p : ℕ, p.Prime ∧ p∣P ∧ (10+t)*X.factorization p < Y.factorization p
 
+def match_concentration_count : Prop :=
+  ∀ {S : Finset (ℕ × ℕ)} {n f : ℕ}, (∀ a∈S,
+    let x := a.1
+    let y := a.2
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧ (∀ i<3, x+i∣y+i) ∧
+    2^n≤x+1 ∧ x+1<2^(n+1) ∧ ∃ p : ℕ, p.Prime ∧ E≤2^f*p^(E.factorization p)) →
+    S.card ≤ 2^(79*n/100+f+123)
+
+def match_concentration_share : Prop :=
+  ∀ {S : Finset (ℕ × ℕ)} {n : ℕ}, (∀ a∈S,
+    let x := a.1
+    let y := a.2
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧ (∀ i<3, x+i∣y+i) ∧
+    2^n≤x+1 ∧ x+1<2^(n+1) ∧ ∃ p : ℕ, p.Prime ∧ E^2≤(p^(E.factorization p))^3) →
+    S.card ≤ 2^(99*n/100+123)
+
+def match_concentration_candidates : Prop :=
+  ∀ {x p f : ℕ}, p.Prime → p∣x+1 →
+    (2^(490+5*f)≤x+1 ∨ 2^(56+f)≤p^(9*(x+1).factorization p)) →
+    let X := x+1
+    let B := p^(9*X.factorization p)
+    ∃ i j : ℕ, IsLeast {k : ℕ |
+      X^8<2^1080*(2^f*p^k)^13 ∧ (X<2^47*(2^f*p^k)^2 ∨ X^5<2^70*(2^f*p^k)^16)} i ∧
+      IsLeast {k : ℕ | 2^155*X^3 < (B*p^k)^5} j ∧
+      ∀ y : ℕ, x<y → (∀ l<3, (x+l).primeFactors=(y+l).primeFactors) →
+        (∀ l<3, x+l∣y+l) → 10*X.factorization p≤(y+1).factorization p →
+        let E := (y+1) / Nat.gcd (y+1) (X^10)
+        E≤2^f*p^(E.factorization p) →
+        let candidate := fun k : ℕ => x + x*X*(x+2)*
+          ((2 * ∑ l ∈ Finset.range (9*X.factorization p+k), (X^2)^l) % p^(9*X.factorization p+k))/2
+        y=candidate i ∨ (X<2^(5720+55*f) ∧ B<2^(110+f) ∧ y=candidate j)
+
+def match_concentration_far : Prop :=
+  ∀ {x y p r a b : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → p∣x+1 → 0<b → (max a b)^20≤x+1 →
+    (x+1)^3≤(p^r)^4 → (b*(x+1))^2 ≡ a^2 [MOD p^r] →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x+1 < 2^820*(E/p^(E.factorization p))^9
+
+def match_concentration_away : Prop :=
+  ∀ {x y p r a b : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → p∣x+1 → 0<b → (max a b)^20≤x+1 →
+    (x+1)^3≤(p^r)^4 → (b*(x+1))^2 ≡ a^2 [MOD p^r] → 2^820≤x+1 →
+    ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧ 10*(x+1).factorization q < (y+1).factorization q
+
+def match_concentration_neighbors : Prop :=
+  ∀ {x y p r : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 21≤r → 2^820≤x+1 → (x+1=p^r+p ∨ x+1+p=p^r) →
+    ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧ 10*(x+1).factorization q < (y+1).factorization q
+
+def match_concentration_order : Prop :=
+  ∀ {x y p q a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → Odd q → y+1=(x+1)*p^(q^a) →
+    5<p ∧ (p<q → 31≤p) ∧ (Odd (x+1) → p%8=1) ∧
+    (∀ j : ℕ, p=2^j+1 → q=3 ∧ 3∣x+1 ∧ x%4=2)
+
+def Benelux.Shared.mersenne_factors : Prop :=
+  ∀ {x y m q a : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+2∣y+2 → y+1=(x+1)*2^(m*q^a) → q.Prime → Odd q →
+    (m=2 ∧ q=3) ∨ ∃ u v : ℕ, u.Prime ∧ v.Prime ∧ u≠v ∧ u∣2^m-1 ∧ v∣2^m-1
+
+def Benelux.Shared.prime_power_predecessor : Prop :=
+  ∀ {x y w q a t j : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+2∣y+2 → y+1=(x+1)*w^(q^a) → w=t^j+1 → t.Prime → q.Prime → Odd q →
+    (q=3 ∧ t=3 ∧ 3∣x+2) ∨ (q∣x+1 ∧ ∃ b : ℕ, 1≤b ∧ b≤j ∧ t^b∣x ∧ q∣t^b+1)
+
+def Benelux.Shared.order_descent : Prop :=
+  ∀ {x y w q a : ℕ}, 0<x → x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    x∣y → x+2∣y+2 → y+1=(x+1)*w^(q^a) → 1<w → q.Prime → w<q →
+    ∃ d : ℕ, 3≤d ∧ d∣w-1 ∧ d+2∣w-1 ∧ d∣x ∧ d+2∣x+2 ∧ x ≡ d [MOD q] ∧
+      (∃ u : ℕ, u.Prime ∧ u∣d ∧ u∣y/x) ∧ (∃ v : ℕ, v.Prime ∧ v∣d+2 ∧ v∣(y+2)/(x+2))
+
+def Benelux.excess_spacing_min : Prop :=
+  ∀ {p s X₁ X₂ Y₁ Y₂ V₁ V₂ : ℕ}, p.Prime → 2≤s → 0<X₁ → 0<X₂ → 0<Y₁ → 0<Y₂ →
+    Y₁=X₁*V₁ → Y₂=X₂*V₂ → p∣X₁ → p∣X₂ →
+    2*V₁+(s-2)=s*X₁^2 → 2*V₂+(s-2)=s*X₂^2 →
+    let D₁ := p^((Y₁ / Nat.gcd Y₁ (X₁^10)).factorization p)
+    let D₂ := p^((Y₂ / Nat.gcd Y₂ (X₂^10)).factorization p)
+    1 < min D₁ D₂ →
+    let T := min D₁ D₂ * p^7
+    X₁ ≡ X₂ [MOD T] ∨ T∣X₁+X₂
+
+def Benelux.excess_gap : Prop :=
+  ∀ {p X Y₁ Y₂ V₁ V₂ s₁ s₂ : ℕ}, p.Prime → 0<X → 0<Y₁ → 0<Y₂ →
+    Y₁=X*V₁ → Y₂=X*V₂ → p∣X → 2≤s₁ → 2≤s₂ →
+    2*V₁+(s₁-2)=s₁*X^2 → 2*V₂+(s₂-2)=s₂*X^2 →
+    let D₁ := p^((Y₁ / Nat.gcd Y₁ (X^10)).factorization p)
+    let D₂ := p^((Y₂ / Nat.gcd Y₂ (X^10)).factorization p)
+    1<D₁ → 1<D₂ → s₁<s₂ → 1024*min D₁ D₂ ≤ s₂-s₁
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

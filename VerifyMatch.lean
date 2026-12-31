@@ -26,7 +26,15 @@ private def targets : List Name :=
    `match_ratio_at_least_ten, `match_center_ten_exact,
    `match_center_ten_defect, `Benelux.tenExcess_iff, `match_high_split,
    `match_high_mass, `match_high_rational, `match_high_upper, `match_high_average,
-   `match_high_trade, `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
+   `match_high_trade,
+   `match_concentration_count, `match_concentration_share,
+   `match_concentration_candidates, `match_concentration_far,
+   `match_concentration_away, `match_concentration_neighbors, `match_concentration_order,
+   `Benelux.Shared.mersenne_factors,
+   `Benelux.Shared.prime_power_predecessor,
+   `Benelux.Shared.order_descent,
+   `Benelux.excess_spacing_min, `Benelux.excess_gap,
+   `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
 Lean's replay skips partial and unsafe declarations, so reject them here. -/
