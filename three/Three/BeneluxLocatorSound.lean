@@ -13,7 +13,7 @@ set_option maxHeartbeats 900000
 set_option exponentiation.threshold 2000
 namespace ErdosWoods.Three.Benelux.Dividing.Tenth.Locator
 
-private theorem locate {N M u δ : ℕ} (c : N≡(N+δ)*u [MOD M])
+theorem locate {N M u δ : ℕ} (c : N≡(N+δ)*u [MOD M])
     (gone : M∣u^5) (sm : N<M) :
     δ*u*(u+1)*(u^2+1)%M=N := by
   have h : N≡N*u+δ*u [MOD M] := by rwa [←add_mul]

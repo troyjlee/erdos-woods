@@ -8,7 +8,7 @@ set_option exponentiation.threshold 1500
 namespace ErdosWoods.Three.Benelux.Dividing.Tenth.Locator.Fifth
 variable {X V N h δ D R a s : ℕ}
 
-private theorem cost (large : 1000<X) (hn : N+δ=h) (form : δ*V+N=h*X^2)
+theorem cost (large : 1000<X) (hn : N+δ=h) (form : δ*V+N=h*X^2)
     (ph : 0<h) (ha : h*a≤R) (e : R*V=D*N^4) :
     100*(a*X^2) ≤ 101*δ*D*h^2 := by
   have u : 100*(h*X^2) ≤ 101*(δ*V) := by
@@ -23,7 +23,7 @@ private theorem cost (large : 1000<X) (hn : N+δ=h) (form : δ*V+N=h*X^2)
     _ ≤ 101*δ*D*h^4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 4)
     _ = _ := by ring
 
-private theorem descent (ph : 0<h) (dh : D^4≤h)
+theorem descent (ph : 0<h) (dh : D^4≤h)
     (ax : 100*(a*X^2)≤101*δ*D*h^2) (cubic : h≤3*a^3) :
     X^48≤2^56*δ^24*h^49 := by
   have six : X^6≤2^7*δ^3*D^3*h^5 := by

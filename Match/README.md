@@ -23,7 +23,7 @@ applies from the indicated value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $\ge29/3$ | $>7$ | $>11$ |
+| Any admissible $X$ | $>29/3$ | $>7$ | $>11$ |
 | $2^{47}$ | $>10$ | $>7$ | $>11$ |
 | $2^{85}$ | $>11$ | $>7$ | $>11$ |
 | $2^{128}$ | $>11$ | $>8$ | $>11$ |
@@ -40,10 +40,8 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-If the largest center ratio equals $29/3$, [a prime attains it](Third.lean)
-with exponents $(3,29)$ or $(6,58)$. In particular $Y^5\nmid X^{48}$ and
-$Y\nmid X^9$. The general
-all-dividing case remains open. The ratios constrain individual primes,
+In particular [the strict center bound](Boundary.lean) gives
+$Y^3\nmid X^{29}$. The general all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
 
@@ -263,7 +261,7 @@ $$
 (v_p(X),v_p(Y))\in\{(3,29),(6,58)\}.
 $$
 
-This leaves equality open. To see why these pairs arise, assume
+To see why these pairs arise, assume
 $Y^3\mid X^{29}$ and exclude both pairs. All ratios are then strictly
 below $29/3$ at primes with $v_p(X)\le6$. This suffices for the
 [local spectral estimate](FineSeventh.lean) used at $48/5$.
@@ -283,6 +281,33 @@ The [resulting descent](../three/Three/BeneluxStrictHeight.lean)
 restores $X^{48}\le2^{56}h^{49}$.
 The [two searches used for 67/7](../three/Three/BeneluxThird.lean)
 now apply, giving the contradiction.
+
+### Excluding the two equality pairs
+
+In either pair, $p^3\mid X$ and $p^{26}\mid V$. Since $V\mid DX^8$,
+we also have $p^2\mid D$. Allowing both equality pairs in the
+[spectral bound](FineThird.lean) gives $X<2^{43}$ and $s^3<2^{63}X$.
+Thus $D^4<N<h<2^{36}$ and $D<512$.
+
+[Lean checks the quotient residues](../three/Three/BeneluxBoundaryRows.lean)
+for denominators with a square factor. The first check rules out
+$a<4\delta^3D$ using $D^3\mid N$ and $D^4<h$. As in the earlier
+descent this gives $X^{48}\le2^{80}s^{49}$, hence $s<2^{29}$ and
+$D<160$. The [second check](../three/Three/BeneluxBoundaryWidth.lean)
+rules out $A<a$. Consequently $2h\le5a^2$. The
+[new height estimate](../three/Three/BeneluxBoundaryHeight.lean) gives
+$X^4\le16D^2h^3$, so $X^8\le2^8s^7$. Applying the spectral bound again
+gives $X<2^{22}$ and $h<2^{24}$.
+
+Now $p^8\le D^4<h<2^{24}$ leaves only $2,3,5,7$.
+For each prime and each shift write $X=p^3z$, $u=X^2$.
+Since $p^{26}\mid u^5$, the congruence
+$N\equiv\delta u(1+u)(1+u^2)\pmod{p^{26}}$ holds.
+There is at most one admissible $N$ because $N<2^{24}<p^{26}$.
+[The center search](../three/Three/BeneluxBoundaryScan.lean)
+tests $V^2\mid N^9$ and $V\nmid N^4$ for that candidate.
+[Boundary.lean](Boundary.lean) combines the exclusions to prove
+$Y^3\nmid X^{29}$ and the strict valuation inequality.
 
 ## Larger centers
 
@@ -344,14 +369,14 @@ python3 -I build.py
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
     Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth \
-    Three.BeneluxThird
+    Three.BeneluxThird Three.BeneluxBoundary
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 36 theorems with
+over that checked `FourBound` environment. It compares 38 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

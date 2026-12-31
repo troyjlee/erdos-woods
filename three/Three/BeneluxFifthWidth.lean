@@ -8,7 +8,7 @@ set_option maxHeartbeats 1200000
 namespace ErdosWoods.Three.Benelux.Dividing.Tenth.Locator.Fifth
 variable {D δ a A h R N : ℕ}
 
-private theorem accepted (ap : 0<a) (np : 0<N) (dn : D^3∣N) (hn : N+δ=h)
+theorem accepted (ap : 0<a) (np : 0<N) (dn : D^3∣N) (hn : N+δ=h)
     (eq : R=h*a+δ^4*D) (rel : (a+δ^3*D)^4=R*A) (ca : a.Coprime (δ^4*D)) :
     rejectA D δ a A=false := by
   have p : 0<A := Nat.pos_of_mul_pos_left (rel ▸ (by positivity : 0<(a+δ^3*D)^4))

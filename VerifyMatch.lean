@@ -22,6 +22,7 @@ private def targets : List Name :=
    `match_center_67_7, `match_ratio_67_7,
    `match_center_48_5, `match_ratio_48_5,
    `match_center_29_3, `match_ratio_29_3,
+   `match_no_center_29_3, `match_strict_29_3,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

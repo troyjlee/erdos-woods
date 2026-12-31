@@ -230,19 +230,20 @@ $$
 
 Combining this estimate with the arithmetic of the three divisibilities
 [rules out $Y\mid X^9$](Match/Center.lean) at every height. In fact
-[the center ratio theorem](Match/Third.lean) gives a prime $p\mid X$ with
+[the center ratio theorem](Match/Boundary.lean) gives a prime $p\mid X$ with
 
 $$
-\frac{v_p(Y)}{v_p(X)}\ge\frac{29}{3}.
+\frac{v_p(Y)}{v_p(X)}>\frac{29}{3}.
 $$
 
-If $Y^3\mid X^{29}$, some prime has exponent pair $(3,29)$ or $(6,58)$.
-Equality remains open. The bound concerns individual prime exponents
-and does not imply $Y>X^9$.
+Equivalently, $Y^3\nmid X^{29}$. The proof reduces a hypothetical
+counterexample to the exponent pairs $(3,29)$ and $(6,58)$ and
+[excludes both](Match/README.md#excluding-the-two-equality-pairs).
+This ratio concerns a single prime and does not imply $Y>X^9$.
 
 | Smaller center $X$ | Largest center ratio |
 | --- | ---: |
-| Any admissible $X$ | $\ge29/3$ |
+| Any admissible $X$ | $>29/3$ |
 | $X\ge2^{47}$ | $>10$ |
 | $X\ge2^{85}$ | $>11$ |
 | $X\ge2^{606}$ | $>14$ |

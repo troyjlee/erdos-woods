@@ -46,6 +46,7 @@ def environment():
         three / "Three/BeneluxLocatorSeventh.olean",
         three / "Three/BeneluxFifth.olean",
         three / "Three/BeneluxThird.olean",
+        three / "Three/BeneluxBoundary.olean",
         four / "FourBound.olean",
     ]
     for path in required:
