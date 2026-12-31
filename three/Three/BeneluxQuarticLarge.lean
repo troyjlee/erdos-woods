@@ -15,7 +15,7 @@ set_option maxHeartbeats 1400000
 set_option exponentiation.threshold 4000
 namespace ErdosWoods.Three.Benelux.Dividing.Tenth
 
-private theorem second_quotient {N R h δ D a : ℕ} (hn : N+δ=h)
+theorem second_quotient {N R h δ D a : ℕ} (hn : N+δ=h)
     (eq : R=h*a+δ^4*D) (dv : R∣N^4) (cp : h.Coprime δ) (co : D.Coprime R) :
     R ∣ (a+δ^3*D)^4 ∧ a.Coprime (δ^4*D) := by
   have cn : N.Coprime δ := by rwa [←hn,Nat.coprime_add_self_left] at cp
@@ -35,9 +35,9 @@ private theorem second_quotient {N R h δ D a : ℕ} (hn : N+δ=h)
   · rw [eq,Nat.coprime_add_self_right] at cc
     exact cc.symm.of_dvd_left (dvd_mul_left a h)
 
-private theorem second_lower {R h δ D a A : ℕ} (eq : R=h*a+δ^4*D)
-    (rel : (a+δ^3*D)^4=R*A) (d : 3≤D) (ca : a.Coprime (δ^4*D))
-    (lt : δ^8*D^3<a) : a≤A := by
+theorem second_residue {R h δ D a A : ℕ} (eq : R=h*a+δ^4*D)
+    (rel : (a+δ^3*D)^4=R*A) (ca : a.Coprime (δ^4*D)) :
+    A ≡ δ^8*D^3 [MOD a] := by
   have c₁ : R ≡ δ^4*D [MOD a] := by rw [eq];simp [Nat.ModEq]
   have c₂ : a+δ^3*D ≡ δ^3*D [MOD a] := by simp [Nat.ModEq]
   have cm : A ≡ δ^8*D^3 [MOD a] := by
@@ -46,6 +46,12 @@ private theorem second_lower {R h δ D a A : ℕ} (eq : R=h*a+δ^4*D)
       δ^4*D*A ≡ R*A [MOD a] := (c₁.mul_right A).symm
       _ ≡ (δ^3*D)^4 [MOD a] := by rw [←rel];exact c₂.pow 4
       _ = δ^4*D*(δ^8*D^3) := by ring
+  exact cm
+
+private theorem second_lower {R h δ D a A : ℕ} (eq : R=h*a+δ^4*D)
+    (rel : (a+δ^3*D)^4=R*A) (d : 3≤D) (ca : a.Coprime (δ^4*D))
+    (lt : δ^8*D^3<a) : a≤A := by
+  have cm := second_residue eq rel ca
   by_contra! small
   rw [Nat.ModEq,Nat.mod_eq_of_lt small,Nat.mod_eq_of_lt lt] at cm
   have q : a+δ^3*D ≡ a [MOD D] := by simp [Nat.ModEq]

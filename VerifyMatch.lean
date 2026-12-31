@@ -17,6 +17,8 @@ private def targets : List Name :=
    `SquareRate.full_gcd, `match_center_ten_small, `match_center_eleven_small,
    `match_center_fourteen, `match_center_fifteen, `match_center_fraction,
    `match_center_ratio, `match_center_82_9, `match_ratio_82_9,
+   `match_center_19_2, `match_ratio_19_2, `match_center_ten_fine, `match_center_eleven_fine,
+   `match_center_fourteen_fine, `match_center_fifteen_fine,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

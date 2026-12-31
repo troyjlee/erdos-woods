@@ -30,12 +30,13 @@ private theorem gap_ten {s : ℕ} (hx : 2≤x) (lt : x<y)
   rw [show 163=98+65 by decide,pow_add]
   exact Nat.mul_le_mul_left _ (match_center_ten_small lt same div cap).le
 
-theorem center_data {j k : ℕ} (lt : x<y)
+theorem center_data_gap {j k : ℕ} (lt : x<y)
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
     (div : ∀ i<3, x+i∣y+i) (pos : 0<j) (le : k≤9*j)
     (c : (y+1)^j ∣ (x+1)^(j+k)) :
     ∃ s V B : ℕ, 1155≤s ∧ 2*V+(s-2)=s*(x+1)^2 ∧ V*B=(x+1)^9 ∧
-      (¬V∣(x+1)^8) ∧ V^j∣(x+1)^k ∧ s^3<2^163 ∧ s^3<2^98*(x+1) := by
+      (¬V∣(x+1)^8) ∧ V^j∣(x+1)^k ∧ s^3<2^163 ∧ s^3<2^98*(x+1) ∧
+      1000≤x ∧ 2*(y-x)=x*(x+1)*(x+2)*s := by
   have cap : y+1∣(x+1)^10 := by
     apply (Nat.pow_dvd_pow_iff pos.ne').mp
     rw [←pow_mul]
@@ -63,7 +64,17 @@ theorem center_data {j k : ℕ} (lt : x<y)
     rw [v,pow_succ' (x+1) 8]
     exact Nat.mul_dvd_mul (dvd_refl _) h
   rw [v,mul_pow,pow_add] at c
-  exact ⟨s,V,B,lo,form,b.symm,fresh,Nat.dvd_of_mul_dvd_mul_left (by positivity) c,ub,lim⟩
+  exact ⟨s,V,B,lo,form,b.symm,fresh,Nat.dvd_of_mul_dvd_mul_left (by positivity) c,ub,lim,start,gap⟩
+
+theorem center_data {j k : ℕ} (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) (pos : 0<j) (le : k≤9*j)
+    (c : (y+1)^j ∣ (x+1)^(j+k)) :
+    ∃ s V B : ℕ, 1155≤s ∧ 2*V+(s-2)=s*(x+1)^2 ∧ V*B=(x+1)^9 ∧
+      (¬V∣(x+1)^8) ∧ V^j∣(x+1)^k ∧ s^3<2^163 ∧ s^3<2^98*(x+1) := by
+  obtain ⟨s,V,B,lo,form,prod,fresh,cap,ub,lim,_,_⟩ :=
+    center_data_gap lt same div pos le c
+  exact ⟨s,V,B,lo,form,prod,fresh,cap,ub,lim⟩
 
 theorem ratio_of_exclusion {j k : ℕ}
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)

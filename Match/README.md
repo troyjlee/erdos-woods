@@ -23,15 +23,15 @@ value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $82/9$ | $7$ | $11$ |
-| $2^{65}$ | $10$ | $7$ | $11$ |
-| $2^{105}$ | $11$ | $7$ | $11$ |
+| Any admissible $X$ | $19/2$ | $7$ | $11$ |
+| $2^{47}$ | $10$ | $7$ | $11$ |
+| $2^{85}$ | $11$ | $7$ | $11$ |
 | $2^{128}$ | $11$ | $8$ | $11$ |
 | $2^{394}$ | $11$ | $9$ | $11$ |
-| $2^{627}$ | $14$ | $9$ | $11$ |
+| $2^{606}$ | $14$ | $9$ | $11$ |
 | $2^{905}$ | $14$ | $10$ | $11$ |
 | $2^{1217}$ | $14$ | $10$ | $17$ |
-| $2^{4421}$ | $15$ | $10$ | $17$ |
+| $2^{4398}$ | $15$ | $10$ | $17$ |
 | $2^{22000}$ | $15$ | $11$ | $17$ |
 
 [All.lean](All.lean) proves that a single center prime witnesses all
@@ -40,7 +40,7 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular $Y^9\nmid X^{82}$, so $Y\nmid X^9$. The general
+In particular $Y^2\nmid X^{19}$, so $Y\nmid X^9$. The general
 all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
@@ -100,7 +100,7 @@ D^{18}\mid N,\qquad D^{73}\mid V,\qquad D^{72}<N^3<2^{163}.
 $$
 
 Only $D=2,3,4$ remain. For [three and four](../three/Three/BeneluxQuarticLarge.lean)
-write $s=2h/\delta$ in lowest terms, so $N=h-\delta$. The congruence for
+write $s/2=h/\delta$ in lowest terms, so $N=h-\delta$. The congruence for
 $R$ gives $R=ha+\delta^4D$. Using the complementary integer
 $(a+\delta^3D)^4/R$ yields $h\le2a^2$. This makes $V$ too small for
 $D^{73}\mid V$.
@@ -120,6 +120,70 @@ uses four progressions covering the square residues modulo 64. If
 $m=n^4$ and $b=m\bmod(2^{18}n+1)=2C$, then odd $R$ forces
 $2(m\bmod b)=b$. Lean rules this out in 96 blocks of 65,536 values.
 
+## Excluding the center cap of 19/2
+
+[Half.lean](Half.lean) assumes $Y^2\mid X^{19}$, so $V^2\mid X^{17}$.
+Taking $h/\delta=s/2$ in lowest terms gives $\delta=1$ or $2$,
+$N=h-\delta$ and $\delta V+N=hX^2$. Again take $R/D=N^4/V$ in
+lowest terms. The [power divisibilities](../three/Three/BeneluxLocatorPowers.lean)
+now give
+
+$$
+D^4\mid N,\qquad D^{17}\mid V,\qquad D^2\mid X,\qquad D^{16}<N^3.
+$$
+
+The [spectral comparison](FineGap.lean) at indices 8 and 16 gives
+$X<2^{43}$ and $s^3<2^{62}X$, so $2\le D<96$. The bound at index 16
+uses weights 11 and 14. [The local inequality](FinePair.lean) uses the
+integrality of each valuation. For example, $v_p(X)=1$ implies
+$v_p(Y)\le9$ under the assumed cap.
+
+### Bounding the two quotients for $D\ge3$
+
+Write $R=ha+\delta^4D$ and $AR=(a+\delta^3D)^4$. For $t=\delta^3D$,
+the [first search](../three/Three/BeneluxLocatorQuotient.lean) uses
+
+$$
+A\equiv\delta^8D^3\pmod a,\qquad R=\delta(a+t)+Na,\qquad
+A\le\frac{(a+t)^4}{D^5a}.
+$$
+
+Here $D^5\le h$ follows from $D^{16}<N^3$. For each $a\le4t$ Lean
+tests the possible values of $A$ in this residue class. None works.
+Thus $(a+t)^4\le3a^4$, giving $h\le3a^3$. Since $aX^2\le4Dh^2$,
+[eliminating $a$ and $D$](../three/Three/BeneluxLocatorBounds.lean)
+gives $X^{96}\le2^{160}s^{89}$.
+
+Using this in the [height comparison](FineHalf.lean) gives
+$X<2^{26}$ and $s^3<2^{53}X$, hence $D\le30$ and $h<10^8$.
+If $A<a$, then $a\le2^{14}$ and the residue class determines $A$.
+[The second search](../three/Three/BeneluxLocatorWidths.lean)
+rules out this possibility. Thus $h\le3a^2$, which implies
+$X^4\le48D^2h^3$ and finally $X^3<48D^2\,2^{53}$.
+
+### Recovering the gap from the center
+
+Put $M=D^{17}$ and $u=X^2$. Since $M\mid V$ and $M\mid u^5$,
+repeated substitution in $N\equiv(N+\delta)u\pmod M$ gives
+
+$$
+N\equiv\delta u(1+u)(1+u^2)\pmod M.
+$$
+
+For $D\ge3$ we have $0<N<10^8<M$. For each $X=D^2z$ in the
+proved range, [Lean computes this unique candidate](../three/Three/BeneluxLocatorPairs.lean)
+and tests $(N+\delta)u-N\mid\delta D N^4$. The
+[soundness proof](../three/Three/BeneluxLocatorSound.lean) discards
+$N=\delta u$ because it would give $V=X^4$, already excluded.
+
+For $D=2$, $\delta=1$. The [further quartic descent](../three/Three/BeneluxQuarticLow.lean)
+first gives $X<2^{19}$. Reapplying the height estimate and descent gives
+$X<2^{17}$ and $h<2^{24}$. If $X/4$ is even, the congruence holds
+modulo $2^{25}$ and again determines $N$. If $X/4$ is odd,
+[Lean tests all 128 lifts](../three/Three/BeneluxLocatorLifts.lean)
+of the residue modulo $2^{17}$ below $2^{24}$.
+[Both cases](../three/Three/BeneluxLocatorTwo.lean) are impossible.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -129,7 +193,7 @@ The [positive square estimate](CappedLoss.lean) handles $n=14,15$.
 [The rational version](CappedRational.lean) also handles
 $Y^b\mid X^{a+b}$ with $b>0$, $a\ge5b$ and $X\mid Y$.
 
-| $n$ | Arithmetic lower bound | Spectral upper slope, rounded up | Conclusion |
+| $n$ | Arithmetic lower bound | Spectral upper slope, rounded up | Initial bound |
 | ---: | --- | ---: | ---: |
 | 10 | $X^{73}<2^{37}Y^{19}$ | $3.332993$ | $X<2^{65}$ |
 | 11 | $2X^{11}<69Y^3$ | $3.354823$ | $X<2^{105}$ |
@@ -144,6 +208,14 @@ $2h-256$. The case $h=128$ gives $64V=t^6$, excluded by the
 [consecutive squares argument](../three/Three/BeneluxFourteenZero.lean).
 This yields $V^6<2^{16}s^{35}$ at the required height, and hence the
 last arithmetic bound in the table.
+
+The refined bounds use [index 16](FineGap.lean) for $n=10$,
+[index 32](FineEleven.lean) for $n=11$ and [index 50](FineFourteen.lean)
+with thirteen repeated powers at the center for $n=14$.
+These give $X<2^{47},2^{85},2^{606}$ respectively.
+For $n=15$, the [endpoint quotient argument](FineOdd.lean) shows that
+$UW$ has a prime divisor at least five. Accounting for that prime in the
+[spectral estimate](FineFifteen.lean) gives $X<2^{4398}$.
 
 For a single endpoint put $u=X$ on the left and $u=-X$ on the right.
 The corresponding quotient $Q$ is given by $2Q=2+su(u+1)$.
@@ -170,14 +242,15 @@ python3 -I build.py
   LEAN_NUM_THREADS=3 lake build Three.BeneluxMassHeight Three.BeneluxMatchHeight \
     Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
-    Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan
+    Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
+    Three.BeneluxLocatorHalf
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 24 theorems with
+over that checked `FourBound` environment. It compares 30 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

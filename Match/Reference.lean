@@ -100,15 +100,40 @@ def match_ratio_82_9 : Prop :=
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 82*(x+1).factorization p < 9*(y+1).factorization p
 
+def match_center_19_2 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬(y+1)^2∣(x+1)^19
+
+def match_ratio_19_2 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 19*(x+1).factorization p < 2*(y+1).factorization p
+
+def match_center_ten_fine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^10 → x+1<2^47
+
+def match_center_eleven_fine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^11 → x+1<2^85
+
+def match_center_fourteen_fine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^14 → x+1<2^606
+
+def match_center_fifteen_fine : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^15 → x+1<2^4398
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      82*(x+1).factorization p < 9*(y+1).factorization p ∧
-      (2^65≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
-      (2^105≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
-      (2^627≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
-      (2^4421≤x+1 → 15*(x+1).factorization p < (y+1).factorization p)
+      19*(x+1).factorization p < 2*(y+1).factorization p ∧
+      (2^47≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^85≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^606≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
+      (2^4398≤x+1 → 15*(x+1).factorization p < (y+1).factorization p)
 
 def endpoint_jumps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
