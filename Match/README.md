@@ -23,7 +23,7 @@ applies from the indicated value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $>29/3$ | $>7$ | $>11$ |
+| Any admissible $X$ | $\ge10$ | $>7$ | $>11$ |
 | $2^{47}$ | $>10$ | $>7$ | $>11$ |
 | $2^{85}$ | $>11$ | $>7$ | $>11$ |
 | $2^{128}$ | $>11$ | $>8$ | $>11$ |
@@ -40,10 +40,11 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular [the strict center bound](Boundary.lean) gives
-$Y^3\nmid X^{29}$. The general all-dividing case remains open. The ratios constrain individual primes,
-and a large ratio at one prime need not force a comparable ratio of
-$\log Y$ to $\log X$.
+The [tenfold bound](Ten.lean) implies $Y^3\nmid X^{29}$.
+If $Y\mid X^{10}$, the maximum ratio is exactly ten and $X<2^{47}$.
+The general all-dividing case remains open. These ratios constrain
+individual primes. A large ratio at one prime need not force a comparable
+ratio of $\log Y$ to $\log X$.
 
 ## Why the ninth power is impossible
 
@@ -309,6 +310,89 @@ tests $V^2\mid N^9$ and $V\nmid N^4$ for that candidate.
 [Boundary.lean](Boundary.lean) combines the exclusions to prove
 $Y^3\nmid X^{29}$ and the strict valuation inequality.
 
+## A tenfold center valuation
+
+[Ten.lean](Ten.lean) proves that some prime $p\mid X$ satisfies
+$v_p(Y)\ge10v_p(X)$. Suppose instead that every ratio is strictly
+below ten. Since the centers have the same prime divisors, $Y\mid X^{10}$
+and every prime of $X$ divides $B=X^{10}/Y$. Thus $VB=X^9$.
+Write $s/2=h/\delta$ in lowest terms and $N=h-\delta$, so
+$\delta V+N=hX^2$. As above, $R/D=N^4/V$ in lowest terms.
+
+### An extra divisor of the gap
+
+Set $g=\gcd(X,B)$, so $D=X/g$. Put $b=\gcd(D,g)$ and $Z=bD$.
+Then $Z\mid X$ and every prime of $D$ divides $b$.
+[The divisibility argument](../three/Three/BeneluxTenDivisor.lean)
+gives
+
+$$
+Z^2\mid N,\qquad Z^8<N^3,\qquad V^2\mid N^9,\qquad V\nmid N^4.
+$$
+
+For example, $Z^8\mid N^4$ and $R\mid N^4$ with $\gcd(Z,R)=1$.
+Thus $Z^8 R\le N^4$ and $R>N$ gives the strict inequality.
+
+Take the prime $p$ supplied by [the strict bound at 29/3](Boundary.lean).
+With $e=v_p(X)$ and $f=v_p(V)$, we have $26e<3f$ and $f<9e$.
+Hence $e\ge4$, $f\ge35$ and $f\ge8e+3$. Since $V\mid DX^8$,
+we obtain $p^3\mid D$ and $p\mid b$.
+
+### Bounding the two quotients
+
+The [spectral estimates](FineTen.lean) give $X<2^{44}$ and
+$s^3<2^{64}X$, so $Z^8<2^{108}$. The first
+[finite check](../three/Three/BeneluxTenRows.lean) uses the looser
+bound $Z\le23171$. It considers $b\ge2$, $b\mid D$, $D\mid b^{14}$
+and $p^3\mid D$ for some prime $p\mid b$. The power 14 suffices
+because $D<2^{15}$ and every prime of $D$ divides $b$.
+
+Write $u=a+\delta^3D$, $R=ha+\delta^4D=\delta u+Na$ and $RA=u^4$.
+Put $m=aZ^2$. Then $R\equiv\delta u\pmod m$. Cancelling $u$, which
+is coprime to $m$, gives
+
+$$
+\delta A\equiv u^3\pmod m,\qquad (\delta A)m\le\delta u^4.
+$$
+
+[Checking these candidates](../three/Three/BeneluxTenWidth.lean)
+rules out $a<4\delta^3D$. Thus $h\le3a^3$ and the previous descent
+gives $X^{48}\le2^{80}s^{49}$. This forces $s<2^{30}$ and $Z\le2500$.
+If $A<a$, then $a\le32768$ and $A$ is the least nonnegative residue
+of $\delta^8D^3$ modulo $a$. The second check excludes that possibility.
+
+Now $A\ge a$ gives $2h\le5a^2$. The
+[height estimate](../three/Three/BeneluxTenHeight.lean) yields
+$X^4\le16D^2h^3$. Since $D^8<h^3$, we have $X^{16}\le2^{16}h^{15}$.
+The spectral estimates now give $X,s<2^{26}$.
+
+### Three primes remain under the strict assumption
+
+As $p^{32}\le Z^8<N^3$, only $2,3,5$ remain. At two, $\delta=1$
+and the even case gives $X<2^{24}$. The
+[final search](../three/Three/BeneluxTenScan.lean) runs through $X/16$
+and recovers $N$ modulo $2^{35}$. At three and five, write
+$N=p^8 n$ and $V=p^{35}C$. Given $n$ and $\delta$, we know $h$.
+Then
+
+$$
+\delta^5C+p^5 n^5\equiv0\pmod h,\qquad 0<C\le h
+$$
+
+determines $C$. None of the candidates pass all the divisibility tests.
+[Combining the exclusions](../three/Three/BeneluxTenCap.lean)
+contradicts the assumption that every ratio is strictly below ten.
+
+### What equality would require
+
+If $Y\mid X^{10}$, [some prime attains ten](Ten.lean) and $X<2^{47}$.
+At each such prime $p$, the integer $B=X^{10}/Y$ is coprime to $p$,
+so $p^{v_p(X)}\mid D$. Without the strict assumption, $D^2\mid N$
+and $R>N$ still give $D^8<N^3$. The [general estimate](FineGap.lean)
+$s^3<2^{69}X$ gives $D^8<2^{116}$, hence
+[$1<D\le23170$](TenDefect.lean). The extra factor $b$ need no longer
+contain these primes. This is where the strict argument stops.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -369,14 +453,14 @@ python3 -I build.py
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
     Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth \
-    Three.BeneluxThird Three.BeneluxBoundary
+    Three.BeneluxThird Three.BeneluxBoundary Three.BeneluxTenCap
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 38 theorems with
+over that checked `FourBound` environment. It compares 41 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

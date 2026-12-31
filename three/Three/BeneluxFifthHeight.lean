@@ -23,7 +23,7 @@ theorem cost (large : 1000<X) (hn : N+δ=h) (form : δ*V+N=h*X^2)
     _ ≤ 101*δ*D*h^4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) 4)
     _ = _ := by ring
 
-theorem descent (ph : 0<h) (dh : D^4≤h)
+theorem descent_eight (ph : 0<h) (dd : D^8≤h^3)
     (ax : 100*(a*X^2)≤101*δ*D*h^2) (cubic : h≤3*a^3) :
     X^48≤2^56*δ^24*h^49 := by
   have six : X^6≤2^7*δ^3*D^3*h^5 := by
@@ -34,11 +34,6 @@ theorem descent (ph : 0<h) (dh : D^4≤h)
       _ ≤ 16*(2*δ*D*h^2)^3 := Nat.mul_le_mul_left _
         (Nat.pow_le_pow_left (by linarith only [ax,Nat.zero_le (a*X^2)]) _)
       _ = _ := by ring
-  have dd : D^8≤h^3 := by
-    by_cases dp : 0<D
-    · exact (Nat.pow_le_pow_right dp (by decide : 8≤4*3)).trans
-        (by rw [pow_mul];exact Nat.pow_le_pow_left dh _)
-    simp [show D=0 by omega]
   calc
     X^48 = (X^6)^8 := by ring
     _ ≤ (2^7*δ^3*D^3*h^5)^8 := Nat.pow_le_pow_left six _
@@ -46,6 +41,16 @@ theorem descent (ph : 0<h) (dh : D^4≤h)
     _ ≤ 2^56*δ^24*(h^3)^3*h^40 :=
       Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left dd _))
     _ = _ := by ring
+
+theorem descent (ph : 0<h) (dh : D^4≤h)
+    (ax : 100*(a*X^2)≤101*δ*D*h^2) (cubic : h≤3*a^3) :
+    X^48≤2^56*δ^24*h^49 := by
+  have dd : D^8≤h^3 := by
+    by_cases dp : 0<D
+    · exact (Nat.pow_le_pow_right dp (by decide : 8≤4*3)).trans
+        (by rw [pow_mul];exact Nat.pow_le_pow_left dh _)
+    simp [show D=0 by omega]
+  exact descent_eight ph dd ax cubic
 
 private theorem refine_even (ph : 0<h) (dh : D^5≤2*h)
     (ax : 100*(a*X^2)≤101*1*D*h^2) (quad : 2*h≤5*a^2) : X^20≤2^10*h^17 := by

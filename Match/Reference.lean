@@ -164,11 +164,32 @@ def match_strict_29_3 : Prop :=
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 29*(x+1).factorization p < 3*(y+1).factorization p
 
+def match_center_ten_exact : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^10 →
+    x+1<2^47 ∧
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ (y+1).factorization p = 10*(x+1).factorization p
+
+def match_ratio_at_least_ten : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 10*(x+1).factorization p ≤ (y+1).factorization p
+
+def match_center_ten_defect : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1∣(x+1)^10 →
+    let X := x+1
+    let Y := y+1
+    let D := X / X.gcd (X^10/Y)
+    1<D ∧ D≤23170 ∧
+    ∀ p : ℕ, p.Prime → p∣X → Y.factorization p=10*X.factorization p →
+      p^(X.factorization p)∣D
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      29*(x+1).factorization p < 3*(y+1).factorization p ∧
+      10*(x+1).factorization p ≤ (y+1).factorization p ∧
       (2^47≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^85≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^606≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
