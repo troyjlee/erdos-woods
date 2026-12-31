@@ -1,4 +1,4 @@
-import Match.Half
+import Match.Seventh
 import Match.FineEleven
 import Match.FineFourteen
 import Match.FineFifteen
@@ -16,7 +16,7 @@ theorem match_center_steps {x y : ℕ} (lt : x<y)
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
     (div : ∀ i<3, x+i∣y+i) :
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      19*(x+1).factorization p < 2*(y+1).factorization p ∧
+      67*(x+1).factorization p < 7*(y+1).factorization p ∧
       (2^47≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^85≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^606≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧
@@ -36,7 +36,7 @@ theorem match_center_steps {x y : ℕ} (lt : x<y)
   by_cases a10 : 2^47≤x+1
   · obtain ⟨p,h,d,u⟩ := step a10 (match_center_ten_fine lt same div)
     exact ⟨p,h,d,by omega,by omega,by omega,by omega,by omega⟩
-  obtain ⟨p,h,d,u⟩ := match_ratio_19_2 lt same div
+  obtain ⟨p,h,d,u⟩ := match_ratio_67_7 lt same div
   exact ⟨p,h,d,u,by omega,by omega,by omega,by omega⟩
 
 #print axioms match_center_steps

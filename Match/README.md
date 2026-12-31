@@ -23,7 +23,7 @@ value of $X$ onward.
 
 | $X$ at least | Center | Each endpoint | At least one endpoint |
 | ---: | ---: | ---: | ---: |
-| Any admissible $X$ | $19/2$ | $7$ | $11$ |
+| Any admissible $X$ | $67/7$ | $7$ | $11$ |
 | $2^{47}$ | $10$ | $7$ | $11$ |
 | $2^{85}$ | $11$ | $7$ | $11$ |
 | $2^{128}$ | $11$ | $8$ | $11$ |
@@ -40,7 +40,7 @@ gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
 
-In particular $Y^2\nmid X^{19}$, so $Y\nmid X^9$. The general
+In particular $Y^7\nmid X^{67}$, so $Y\nmid X^9$. The general
 all-dividing case remains open. The ratios constrain individual primes,
 and a large ratio at one prime need not force a comparable ratio of
 $\log Y$ to $\log X$.
@@ -184,6 +184,44 @@ modulo $2^{25}$ and again determines $N$. If $X/4$ is odd,
 of the residue modulo $2^{17}$ below $2^{24}$.
 [Both cases](../three/Three/BeneluxLocatorTwo.lean) are impossible.
 
+## From 19/2 to 67/7
+
+Suppose $Y^7\mid X^{67}$. The previous result gives a prime $p$
+with $17e<2f$, where $e=v_p(X)$ and $f=v_p(V)$. The new cap gives
+$7f\le60e$. Since both valuations are integers,
+
+$$
+e\ge7,\qquad f\ge60,\qquad f\ge8e+4.
+$$
+
+The [refined spectral bound](FineSeventh.lean) applies because the
+assumed cap implies $Y^5\mid X^{48}$. It yields $X<2^{43}$ and
+$s^3<2^{62}X$, hence $h<2^{35}$ and $V<2^{121}$. Since $5^{60}>2^{121}$,
+[only 2 and 3 remain](../three/Three/BeneluxLocatorSeventh.lean).
+
+In both cases $p^{14}\mid N$. Write $N=p^{14}n$ and $V=p^{60}C$.
+The [fifth-power congruence](../three/Three/BeneluxLocatorRecover.lean)
+gives
+
+$$
+\delta^5 C+p^{10}n^5\equiv0\pmod h.
+$$
+
+For $p=3$, the bound on $X$ already gives $0<C<h$. Since $\delta$
+is invertible modulo $h$, the congruence determines $C$.
+[Lean checks both parities](../three/Three/BeneluxLocatorThree.lean)
+for $1\le n\le8192$ using $V^2\mid N^9$ and $V\nmid N^4$.
+
+For $p=2$, we have $\delta=1$. Since $V\mid DX^8$, the inequality
+$f\ge8e+4$ implies $16\mid D$. Also $V^{14}\mid N^{60}$ implies
+$D^{14}\mid N^4$. Coprimality of $D$ and $R$ gives $D^{14}<N^3$.
+This time [the descent](../three/Three/BeneluxLocatorDescent.lean)
+forces $a\ge D$ directly, so $X^{48}\le2^{56}h^{49}$.
+The refined spectral bound then gives $X<2^{28}$ and $s^3<2^{54}X$.
+Consequently $C<h$ and $h<2^{30}$. The [last search](../three/Three/BeneluxLocatorSeven.lean)
+covers $1\le n\le65536$. [Seventh.lean](Seventh.lean) combines these
+checks to exclude $Y^7\mid X^{67}$ at every height.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -243,14 +281,14 @@ python3 -I build.py
     Three.BeneluxSmallMultiplier Three.BeneluxFourteenHeight Three.BeneluxFifteenHeight \
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
-    Three.BeneluxLocatorHalf
+    Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 30 theorems with
+over that checked `FourBound` environment. It compares 32 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

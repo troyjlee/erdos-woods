@@ -125,11 +125,20 @@ def match_center_fifteen_fine : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) → y+1∣(x+1)^15 → x+1<2^4398
 
+def match_center_67_7 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → ¬(y+1)^7∣(x+1)^67
+
+def match_ratio_67_7 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 67*(x+1).factorization p < 7*(y+1).factorization p
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →
     ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧
-      19*(x+1).factorization p < 2*(y+1).factorization p ∧
+      67*(x+1).factorization p < 7*(y+1).factorization p ∧
       (2^47≤x+1 → 10*(x+1).factorization p < (y+1).factorization p) ∧
       (2^85≤x+1 → 11*(x+1).factorization p < (y+1).factorization p) ∧
       (2^606≤x+1 → 14*(x+1).factorization p < (y+1).factorization p) ∧

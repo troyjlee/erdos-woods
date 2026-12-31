@@ -230,18 +230,18 @@ $$
 
 Combining this estimate with the arithmetic of the three divisibilities
 [rules out $Y\mid X^9$](Match/Center.lean) at every height. In fact
-[the stronger result](Match/Half.lean) gives
+[the stronger result](Match/Seventh.lean) gives
 
 $$
-Y^2\nmid X^{19}.
+Y^7\nmid X^{67}.
 $$
 
-Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>19/2$.
+Thus some prime $p\mid X$ satisfies $v_p(Y)/v_p(X)>67/7$.
 This is a statement about a single prime. It does not imply $Y>X^9$.
 
 | Smaller center $X$ | Strict lower bound on the largest center ratio |
 | --- | ---: |
-| Any admissible $X$ | $19/2$ |
+| Any admissible $X$ | $67/7$ |
 | $X\ge2^{47}$ | $10$ |
 | $X\ge2^{85}$ | $11$ |
 | $X\ge2^{606}$ | $14$ |
