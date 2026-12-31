@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Nat.Dist
+import Mathlib.Data.Nat.Totient
 
 /-! # Independent statements for matches of length three -/
 
@@ -536,6 +538,139 @@ def Benelux.Concentration.cofactor_gcd : Prop :=
 def Benelux.Concentration.signed_exact : Prop :=
   ∀ {M V X s : ℕ} {a b : ℤ}, 2≤s → 2*V+(s-2)=s*X^2 → M∣V →
     b*X^2 ≡ a [ZMOD M] → s*(a-b).natAbs+2*b.natAbs<M → (s:ℤ)*a=(s-2)*b
+
+def match_multiplier : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    (s*P)^5 < 2^176*X^3 ∧ (2^260≤X → 32*s*P^2<X) ∧ (2^324≤X → 2^95*s*P<X)
+
+def match_multiplier_ninth : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^61≤x+1 →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    (s*P)^5 < 2^158*X^3 ∧ (2^324≤X → 2^98*s*P<X)
+
+def match_power_order : Prop :=
+  ∀ {x y i k w j N B : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → x+k=N*B →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    (2^85*B^5≤x+1 ∨ 2^260≤x+1 ∧ B≤P) →
+    ∀ d : ℕ, w^d ≡ 1 [MOD N] ↔ j∣d
+
+def match_neutral : Prop :=
+  ∀ {x y V B : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1=(x+1)*V → 0<B →
+    (∀ p : ℕ, p.Prime → p∣x+1 → p∣V ∨ p∣B) → (x+1)^8<2^464*B^17
+
+def match_incomparable : Prop :=
+  ∀ {x y z V W : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → 2^23≤x+1 →
+    y+1=(x+1)*V → z+1=(x+1)*W → V∣W → y=z
+
+def match_two_unique : Prop :=
+  ∀ {x y z p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → 2^58≤x+1 →
+    p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m → y=z
+
+def match_two_pure : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^58≤x+1 →
+    p.Prime → q.Prime → 0<e → x+1=p^e*q^m → p^e≤q^m →
+    10*(x+1).factorization p≤(y+1).factorization p ∧
+    (x+1)^8<2^464*q^17 ∧ ∃ j : ℕ, y+1=(x+1)*p^j
+
+def match_two_separation : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^61≤x+1 →
+    p.Prime → q.Prime → 0<e → x+1=p^e*q^m → p^e≤q^m → 2*p^e<q
+
+def match_two_orders : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    2^324≤x+1 →
+    p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m → p≤q →
+    m=1 ∧ ∃ s j : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      2^95*s<q ∧ y+1=(x+1)*p^j ∧
+      (∀ d : ℕ, p^d ≡ 1 [MOD x] ↔ j∣d) ∧ (∀ d : ℕ, p^d ≡ 1 [MOD x+2] ↔ j∣d) ∧
+      j∣Nat.gcd x.totient (x+2).totient ∧ (x+1)^2≤p^(Nat.gcd x.totient (x+2).totient)
+
+def match_two_periods : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    2^324≤x+1 →
+    p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m → p≤q →
+    m=1 ∧ ∃ s j : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      2^98*s<q ∧ y+1=(x+1)*p^j ∧
+      (∀ k : ℕ, 0<k → p^(2*k) ≡ 1 [MOD q] →
+        j<k ∧ q≤(s-2)*p^(k-j)+2 ∧ (x+1)^2*q<2*p^k ∧
+        (8*s*(s-2)^2≤q*(p^e)^4 → (x+1)^2*q^2<20*p^k)) ∧
+      (∀ a b k : ℕ, 0<a → 0<b → a<q →
+        2^96<a^2*Nat.dist (b*q) (a*p^k) ∨ q<5*b*Nat.dist (b*q) (a*p^k)) ∧
+      (∀ k t : ℕ, j=2*e+3*k → s≠2+2*(p^e)^2*t^3) ∧
+      (∀ k t : ℕ, j=2*e+4*k → s≠2+8*(p^e)^2*t^4)
+
+def match_two_near_sharp : Prop :=
+  ∀ {x y p e q m k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k → 0<t → 0<c →
+    x+1=p^e*q^m → 2*c≤p^k → (q^m=t*p^k+c ∨ q^m+c=t*p^k) →
+    (x+1)^2<2^158*(t*c^2+(c-1))^5 ∧ (2^324≤x+1 → 2^98<t*c^2+(c-1))
+
+def match_two_neighbors_sharp : Prop :=
+  ∀ {x y p e q m k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k →
+    x+1=p^e*q^m → (q^m=p^k+1 ∨ q^m+1=p^k) → x+1<2^79 ∧ e+k≤79
+
+def match_two_no_neighbors : Prop :=
+  ∀ {x y p e q m k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k →
+    x+1=p^e*q^m → (q^m=p^k+1 ∨ q^m+1=p^k) → False
+
+def square_endpoint_cofactor : Prop :=
+  ∀ {x y P z m q a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x+1=P*(m*q^a) → (x+1)*P^9∣y+1 →
+    (y=x*z^2 ∨ y+2=(x+2)*z^2) → q.Prime → x+1<2^239*m^10
+
+def square_endpoint_pure : Prop :=
+  ∀ {x y q m z p e j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^46≤x+1 → p.Prime → q.Prime →
+    x+1=p^e*q^m → y+1=(x+1)*p^j → (y=x*z^2 ∨ y+2=(x+2)*z^2) → m=1
+
+def square_endpoint_pure_cut : Prop :=
+  ∀ {x y q m z p e j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → q.Prime → x+1=p^e*q^m →
+    y+1=(x+1)*p^j → (y=x*z^2 ∨ y+2=(x+2)*z^2) → x+1<2^208
+
+def square_endpoint_cut : Prop :=
+  ∀ {x y P q m z : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x+1=P*q^m → (x+1)*P^9∣y+1 →
+    (y=x*z^2 ∨ y+2=(x+2)*z^2) → q.Prime → x+1<2^208
+
+def square_endpoint_below_ten : Prop :=
+  ∀ {x y z : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^239≤x+1 → (y=x*z^2 ∨ y+2=(x+2)*z^2) →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
+      (y+1).factorization p<10*(x+1).factorization p ∧
+      (y+1).factorization q<10*(x+1).factorization q
+
+def square_endpoint_below_three : Prop :=
+  ∀ {x y z : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^3085≤x+1 → (y=x*z^2 ∨ y+2=(x+2)*z^2) →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p≠q ∧ p∣x+1 ∧ q∣x+1 ∧
+      (y+1).factorization p<3*(x+1).factorization p ∧
+      (y+1).factorization q<3*(x+1).factorization q
 
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →

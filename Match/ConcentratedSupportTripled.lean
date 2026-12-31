@@ -1,0 +1,124 @@
+import Match.ConcentratedSupportRoots
+
+/-!
+# The first spectral row alone detects threefold jumps
+
+Keeping just the first row combines a larger gain at two repeated
+copies with a sharp angular estimate. This allows the centre payment
+XP² ∣ Y instead of XP⁹ ∣ Y, at a larger absolute threshold.
+-/
+
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option exponentiation.threshold 3300
+noncomputable section
+namespace ErdosWoods.Three.ConcentratedSupport
+open Comparison Comparison.Four Comparison.Four.Spectral Comparison.Orders Finset Real
+
+def tripleRates : Rates :=
+  ⟨1,0,47271092065,42625745960,3030341220,8525149192,
+    386991773668,221446880574,11,2,true⟩
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 5500000 in
+theorem tripleValid : tripleRates.Valid (Thousand.catalog .n50) := by decide +kernel
+
+theorem triple_layers {X Y P : ℕ} (xp : 0<X) (yp : 0<Y)
+    (same : X.primeFactors=Y.primeFactors) (fac : P∣X) (paid : X*P^2∣Y) :
+    2*log P ≤ 2*(log X-log (rad X)) + allRepeated 2 Y := by
+  have pp := Nat.pos_of_dvd_of_pos fac xp
+  have term (p : ℕ) (hp : p∈X.primeFactors) :
+      2*((P.factorization p:ℝ)*log p)+2*log p ≤
+        2*((X.factorization p:ℝ)*log p)+(min (Y.factorization p-1) 2:ℕ)*log p := by
+    obtain ⟨pr,dv,_⟩ := Nat.mem_primeFactors.mp hp
+    have hu := pr.factorization_pos_of_dvd xp.ne' dv
+    have cap := (Nat.factorization_le_iff_dvd pp.ne' xp.ne').mpr fac p
+    have pow := (Nat.factorization_le_iff_dvd
+      (mul_ne_zero xp.ne' (pow_ne_zero _ pp.ne')) yp.ne').mpr paid p
+    rw [Nat.factorization_mul xp.ne' (pow_ne_zero _ pp.ne'),Finsupp.add_apply,
+      Nat.factorization_pow,Finsupp.smul_apply,smul_eq_mul] at pow
+    have loc : 2*P.factorization p+2≤2*X.factorization p+min (Y.factorization p-1) 2 := by omega
+    have d := mul_le_mul_of_nonneg_right (Nat.cast_le (α:=ℝ) |>.mpr loc)
+      (log_nonneg (by exact_mod_cast pr.one_le : (1:ℝ)≤p))
+    norm_num only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at d
+    linarith only [d]
+  have total := sum_le_sum term
+  simp only [sum_add_distrib,←mul_sum,←log_sum xp,←log_rad_sum X] at total
+  have eq : log P = ∑ p∈X.primeFactors, (P.factorization p:ℝ)*log p := by
+    rw [log_sum pp]
+    apply sum_subset (Nat.primeFactors_mono fac xp.ne')
+    intro p _ miss
+    rw [←Nat.support_factorization,Finsupp.mem_support_iff,not_not] at miss
+    simp [miss]
+  unfold allRepeated
+  rw [←same]
+  linarith only [total,eq]
+
+variable {x y s P : ℕ}
+
+theorem triple_gap (lt : x<y) (lo : 2<s)
+    (gap : 2*(y-x)=x*(x+1)*(x+2)*s)
+    (fac : P∣x+1) (paid : (x+1)*P^2∣y+1) :
+    P^2 ∣ s-2 := by
+  obtain ⟨E,e⟩ := paid
+  have h : 2*(P^2*E)+(s-2)=s*(x+1)^2 := by
+    apply Nat.eq_of_mul_eq_mul_left (by positivity : 0<x+1)
+    have t : s-2+2=s := by omega
+    linarith only [e,gap,Nat.sub_add_cancel lt.le,congrArg (fun a => a*(x+1)) t]
+  have d : P^2∣2*(P^2*E) := dvd_mul_of_dvd_right
+    (dvd_mul_of_dvd_left (dvd_refl _) _) _
+  exact (Nat.dvd_add_iff_right d).mpr (h ▸ dvd_mul_of_dvd_right
+    (pow_dvd_pow_of_dvd fac _) _)
+
+theorem triple_cost (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) (gap : 2*(y-x)=x*(x+1)*(x+2)*s)
+    (big : 2^25≤x+1) (fac : P∣x+1) (paid : (x+1)*P^2∣y+1) :
+    38134087880*log s + 17050298384*log P ≤
+      22765666450*log ((x:ℝ)+1) + 1156200000000 := by
+  obtain ⟨lo,wide⟩ := large_of_centre lt same div gap big
+  have hx : 0<x := by omega
+  have ready : Row.Ready y (Thousand.catalog .n50).cut := ⟨le_trans (by decide) lo,lo⟩
+  have upper := Rates.estimate ready tripleValid (rowTransfer.height.rows.six _ y ready)
+  norm_num [Rates.fee,Rates.marked,tripleRates,Thousand.catalog,Thousand.shape50] at upper
+  obtain ⟨central,all⟩ := same_radicals hx (hx.trans lt) same
+  rw [←central,←all,log_split hx] at upper
+  have paid' := triple_layers (by omega) (by omega) (same 1 (by decide)) fac paid
+  have mid := log_rad_le (by omega : 0<x+1)
+  norm_num only [Nat.cast_succ] at paid' mid
+  obtain ⟨sp,mul⟩ := FinePair.excess_multiplier lt same div gap
+  rcases FinePair.ends hx same wide with ⟨left,right⟩|⟨left,right⟩ <;>
+    linarith only [left,right,upper,mid,paid',mul,log_two_gt_d9,log_two_lt_d9,
+      log_three_gt_d9,log_five_gt_d9]
+
+theorem triple_lower {d : ℕ} (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) (gap : 2*(y-x)=x*(x+1)*(x+2)*s)
+    (fac : P∣x+1) (paid : (x+1)*P^2∣y+1)
+    (side : x+1<2*s*(P*d)^2) :
+    x+1<2^3002*d^83 := by
+  have sp := (FinePair.excess_multiplier lt same div gap).1
+  have pp := Nat.pos_of_dvd_of_pos fac (by omega)
+  have dp : 0<d := Nat.pos_of_ne_zero (by intro h; simp [h] at side)
+  rcases lt_or_ge (x+1) (2^25) with low|big
+  · exact low.trans_le ((by decide : 2^25≤(2:ℕ)^3002).trans
+      (Nat.le_mul_of_pos_right _ (by positivity)))
+  have lo := (gap_floor lt same div gap).2
+  have ps := Nat.le_of_dvd (by omega : 0<s-2) (triple_gap lt (by omega) gap fac paid)
+  have ld := log_le_log (by positivity : (0:ℝ)<(P:ℝ)^2)
+    (show (P:ℝ)^2≤s by exact_mod_cast (show P^2≤s by omega))
+  rw [log_pow] at ld
+  have lc := log_lt_log (by positivity : (0:ℝ)<(x:ℝ)+1)
+    (show (x:ℝ)+1<2*s*((P:ℝ)*d)^2 by exact_mod_cast side)
+  rw [log_mul (by positivity) (by positivity),log_mul (by positivity) (by positivity),
+    log_pow,log_mul (by positivity) (by positivity)] at lc
+  have h := triple_cost lt same div gap big fac paid
+  have goal : (x:ℝ)+1<2^3002*(d:ℝ)^83 := by
+    apply (log_lt_log_iff (by positivity) (by positivity)).mp
+    rw [log_mul (by positivity) (by positivity),log_pow,log_pow]
+    norm_num only [Nat.cast_ofNat] at lc ld ⊢
+    linarith only [h,lc,ld,log_nonneg (by exact_mod_cast dp : (1:ℝ)≤d),log_two_gt_d9]
+  exact_mod_cast goal
+
+#print axioms triple_lower
+end ErdosWoods.Three.ConcentratedSupport

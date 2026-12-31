@@ -49,6 +49,16 @@ private def targets : List Name :=
    `match_two_near, `match_two_neighbors,
    `Benelux.Concentration.quadratic_bound, `Benelux.Concentration.endpoint_bound,
    `Benelux.Concentration.cofactor_gcd, `Benelux.Concentration.signed_exact,
+   `match_multiplier, `match_multiplier_ninth,
+   `match_power_order, `match_neutral,
+   `match_incomparable, `match_two_unique,
+   `match_two_pure, `match_two_separation,
+   `match_two_orders, `match_two_periods,
+   `match_two_near_sharp, `match_two_neighbors_sharp,
+   `match_two_no_neighbors, `square_endpoint_cofactor,
+   `square_endpoint_pure, `square_endpoint_pure_cut,
+   `square_endpoint_cut, `square_endpoint_below_ten,
+   `square_endpoint_below_three,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

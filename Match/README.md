@@ -582,9 +582,9 @@ For $X\ge2^{454}$ this forces a prime $q\ne p$ of $L$ with
 $v_q(Y)>10v_q(X)$. The full $q$-power in $X$ must satisfy
 $(q^{v_q(X)})^5<2^{59}X$. If $q=2$ then $8\mid X$.
 
-When $p^k\pm1$ is a prime power, the [two-prime argument below](#centers-with-two-prime-divisors)
-lowers the cutoff to $2^{324}$ for positive exponents. It places no
-further size restriction on $p^a$.
+When $p^k\pm1$ is a prime power and $a,k$ are positive, the
+[two-prime argument below](#excluding-adjacent-prime-powers)
+rules out the match at every size.
 
 To prove the stronger bound, suppose $X\ge2^{454}F^5$.
 The [height estimates above](ConcentrationScaled.lean) now give
@@ -751,48 +751,133 @@ one to two, all those missing from $S$ contribute their squares to
 $s-2$. The [improved bound](ConcentratedSupportPower.lean) is then
 $X<2^{324}S^{10}$. This improvement also holds when $V$ is a prime power.
 
-Suppose $X=p^e q^m\ge2^{324}$ with $p,q$ distinct primes and $e,m>0$.
-Choose $p$ with $v_p(Y)\ge10v_p(X)$, interchanging the primes if needed.
-If $m\ge2$, then $S=1$ and no valuation pair $(1,2)$ can occur.
-Thus [$m=1$](ConcentratedSupportSelected.lean).
-The [remaining structure](TwoPrimes.lean) is
+### Primes missing from the quotient
+
+Let $B$ be any positive integer divisible by every prime of $X$
+that is absent from $V$. We have $S\le B$. Each prime shared by $X$
+and $V$ divides $s-2$ by $2V+s-2=sX^2$, so
+$\operatorname{rad}(X)\le(s-2)B$. Keeping both bounds in the
+[spectral comparison](Neutral.lean) gives
 
 $$
-X=p^e q,\qquad q>2^{22}s,\qquad V=p^j.
+X^8<2^{464}B^{17}.
 $$
 
-In fact $(p^e)^5<2^{59}X$ implies $q^5>X^4/2^{59}$. Compare this
-with $s^5<2^{155}X^3$. Every prime of $V$ divides $s-2$, so $q$
-cannot occur in $V$.
+In particular $X\ge2^{58}$ forces at least one prime of $X$ to be
+absent from $V$. Suppose $X=p^e q^m$ with $p,q$ distinct primes and
+$e,m>0$. Label the prime powers so that $p^e\le q^m$. The tenfold
+jump cannot be at $q$, since $(q^m)^5<2^{59}X$ and $X\le(q^m)^2$
+would give $X^3<2^{118}$. Thus $p$ divides $V$ and $q$ does not.
+[The resulting bounds](TwoPure.lean) are
+
+$$
+V=p^j,\qquad X^8<2^{464}q^{17}.
+$$
+
+**There is at most one larger partner for this $X$.** In fact,
+[at any $X\ge2^{23}$](TwoUnique.lean), let $V,W$ be the center quotients
+of two matches with multipliers $s,t$. The gap equations give
+$s+Vt=t+Ws$. If $V\mid W$ then $s\equiv t\bmod V$. Both multipliers
+are smaller than $V$, since their fifth powers are less than
+$2^{155}X^3$ and $V\ge X^2$. Thus $s=t$. Powers of the same prime are
+always comparable by divisibility.
+
+For $X\ge2^{61}$ we also have [$2p^e<q$](TwoSeparation.lean).
+Otherwise $m=1$ would give $X\le2(p^e)^2$, contradicting the size
+bound on $p^e$. When $m\ge2$ we have $S=1$ and
+$\operatorname{rad}(X)\le2(p^e)^2\le2s$. Applying the same spectral
+estimate with these bounds would give $X^8<2^{481}$.
+
+### Orders and the size of the remaining prime
+
+For any number of center primes, $P^9 E\mid V$. Using this in the
+[gap estimate](JointMultiplier.lean) gives $(sP)^5<2^{176}X^3$.
+Keeping [nine repeated layers](ConcentratedSupportCut.lean) in the
+spectral comparison gives the [sharper estimates](MultiplierNinth.lean)
+
+$$
+X\ge2^{61}\ \Longrightarrow\ (sP)^5<2^{158}X^3,\qquad
+X\ge2^{324}\ \Longrightarrow\ 2^{98}sP<X.
+$$
+
+Suppose the quotient at position $i$ is $w^j$. For an adjacent
+position $k$ write $x+k=NB$. If $X\ge2^{85}B^5$, or if
+$X\ge2^{260}$ and $B\le P$, then
+[the order of $w$ modulo $N$ is exactly $j$](PowerOrder.lean).
+Indeed the quotient is one modulo $N$. If a proper root $z$ is
+also one modulo $N$, write $z=1+Nu$ and $w^j=z^h$ with $h\ge2$.
+Let $b$ be the third entry. Expanding the gap equation
+$2z^h=2+sNBb$ modulo $N^2$ gives $2hu\equiv sBb\bmod N$.
+The [spacing lemma](PowerSpacing.lean) gives $2hu<sB$. Since
+$b=NB\pm1$ or $NB\pm2$, this is impossible for $N\ge3sB$.
+
+For $X=p^e q^m\ge2^{324}$, orient the primes by $p\le q$. We now
+know that $p^e<q$. If $m\ge2$, then $S=1$ and no exponent jumps
+from one to two. Thus [$m=1$](ConcentratedSupportSelected.lean).
+Combining the [endpoint orders](TwoOrders.lean) with the
+[prime and period bounds](TwoPeriods.lean) gives
+
+$$
+X=p^e q,\quad q>2^{98}s,\quad
+Y=Xp^j,\quad j=\operatorname{ord}_{x}(p)=\operatorname{ord}_{x+2}(p).
+$$
+
+In particular $p^{\gcd(\varphi(x),\varphi(x+2))}\ge X^2$.
+For any positive $k$ with $p^{2k}\equiv1\bmod q$, the
+[period argument](../three/Three/BeneluxConcentrationOrbit.lean)
+gives $k>j$, $q\le(s-2)p^{k-j}+2$ and $2p^k>X^2q$.
+If $8s(s-2)^2\le q(p^e)^4$, [a second application](../three/Three/BeneluxConcentrationLong.lean)
+gives $20p^k>X^2 q^2$.
+
+There is also a [rational approximation test](../three/Three/BeneluxConcentrationMultiple.lean).
+For $0<a<q$, $b>0$, $k\ge0$ and $d=|bq-ap^k|$, either
+$a^2d>2^{96}$ or $5bd>q$. Two further exclusions follow from
+[factoring a sum of cubes](../three/Three/BeneluxConcentrationCube.lean)
+and [the Sophie Germain identity](../three/Three/BeneluxConcentrationFourth.lean).
+For nonnegative $k,t$ the equalities $j=2e+3k$ and $s=2+2p^{2e}t^3$
+cannot hold together. The same applies to $j=2e+4k$ and
+$s=2+8p^{2e}t^4$.
 
 ### Prime powers near multiples
 
-For a given order of the two primes, suppose $k\ge1$ and
-$p^k\le(q^m)^2$. This forces the tenfold prime to be $p$. Otherwise
-the previous argument gives $e=1$ and $X\le(q^m)^3$, in contradiction
-with $(q^m)^5<2^{59}X$ and $X\ge2^{324}$. Now $m=1$ and the
-gap identity gives $V\ge X^2$. As $V$ is a power of $p$,
-$(p^e)^2p^k\mid V$.
-
-Take $0<b\le(p^e)^2$, $-A<a\le A$ and $bq^2\equiv a\pmod{p^k}$.
-The signed interval argument gives $p^k<sA$. Hence the
-[residue bounds](TwoResidue.lean) are
+Take either ordering of $p,q$ and suppose $q^m=t p^k\pm c$ with
+$t,c,k\ge1$ and $2c\le p^k$. Set $A=tc^2+c-1$. The
+[uniform bounds](TwoNearSharp.lean) are
 
 $$
-2^{22}p^k<q A,\qquad (p^k)^5<2^{155} X^3 A^5.
+X^2<2^{158}A^5,\qquad X\ge2^{324}\ \Longrightarrow\ A>2^{98}.
 $$
 
-In particular, let $q^m=t p^k\pm c$ with $t,c\ge1$ and $2c\le p^k$.
-This ensures $p^k\le(q^m)^2$. Taking $b=1$, $a=A=c^2$ gives
-[necessary conditions](TwoNear.lean) for $X\ge2^{324}$,
+For $X<2^{61}$ the first bound is automatic. Otherwise $p\le2q^m$
+forces $p^e\le q^m$ by the separation result, so $V=p^j$.
+Since $p^k\le(q^m)^2$ and $V\ge X^2$, we have $(p^e)^2p^k\mid V$.
+The congruence $(q^m)^2\equiv c^2\bmod p^k$ and the
+[signed residue estimate](../three/Three/BeneluxConcentrationCofactor.lean)
+give $p^k<s c^2$. Thus $q^m\le t(sc^2-1)+c\le sA$.
+Apply the joint bounds to $X\le PsA$.
 
-$$
-m=1,\qquad (t+1)c^2>2^{22},\qquad X<2^{214}((t+1)c^2)^5.
-$$
+### Excluding adjacent prime powers
 
-For $q^m=p^k\pm1$ this proves **$X<2^{324}$ and $e+k\le324$**
-since $X\ge p^{e+k-1}$. The same cutoff applies with $c=1$
-for all $1\le t\le4{,}194{,}303$.
+**There is no all-dividing match with $X=p^e q^m$ and
+$q^m=p^k\pm1$ for positive $e,m,k$.**
+Taking $t=c=1$ above gives $X<2^{79}$ and hence $e+k\le79$ because
+$X\ge p^{e+k-1}$. We also have $m\le79$.
+
+1. One prime is two. The [odd prime power](AdjacentOdd.lean) adjacent
+   to a power of two is either a prime or $3^2=2^3+1$. Write
+   $X=2^u r^w$ with $r$ the odd prime.
+2. The [necessary conditions](AdjacentNecessary.lean) give
+   $V=2^a r^b$, $X^2\le V$, $V^5<2^{147}X^{13}$ and
+   $V\equiv1\bmod (X^2-1)$. The tenfold jump gives $a\ge9u$ or
+   $b\ge9w$. Both $a$ and $b$ are less than 235.
+3. The [finite check](AdjacentScan.lean) covers both orientations of
+   the two primes and the two exceptional placements of nine. For
+   fixed $b$ and $A\le a\le A+7$, the residue of $2^{A+7}r^b$ modulo
+   $X^2-1$ must be at most $2^7$. A single remainder thus tests
+   eight exponents. The Lean kernel checks each row.
+4. The [coverage proof](AdjacentCover.lean) justifies the stopping
+   bounds and [the final theorem](Adjacent.lean) proves
+   `match_two_no_neighbors` without any size hypothesis.
 
 ### When the center quotient is a square
 
@@ -807,6 +892,18 @@ $$
 For every decomposition $n=u q^a$ with $q$ prime, the resulting
 bound is $X<2^{90}u^5$. In particular both endpoints must have more
 than one prime factor for $X\ge2^{90}$.
+
+### When an endpoint quotient is a square
+
+If either $U$ or $W$ is a square and $X=P_0 q^m$ with $q$ prime and
+$P_0^9\mid V$, [then $X<2^{208}$](ConcentratedSupportCut.lean).
+The same cutoff holds for $X=p^e q^m$ and $V=p^j$. In that case
+[$X\ge2^{46}$ forces $m=1$](ConcentratedSupportPure.lean).
+
+More generally a square at either endpoint forces
+[two distinct primes of $X$](ConcentratedSupportTwo.lean) with
+$v_p(Y)<10v_p(X)$ when $X\ge2^{239}$. For $X\ge2^{3085}$ the same
+conclusion holds with $v_p(Y)<3v_p(X)$.
 
 ## Counting all-dividing pairs
 
@@ -932,14 +1029,16 @@ python3 -I build.py
     Three.BeneluxHighSigns Three.BeneluxHighParity \
     Three.BeneluxConcentrationBand Three.BeneluxConcentrationFar \
     Three.BeneluxConcentratedOrderPower Three.BeneluxConcentrationCofactor \
-    Three.BeneluxConcentrationEndpoint
+    Three.BeneluxConcentrationEndpoint Three.BeneluxConcentrationOrbit \
+    Three.BeneluxConcentrationLong Three.BeneluxConcentrationCube \
+    Three.BeneluxConcentrationFourth
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 90 theorems with
+over that checked `FourBound` environment. It compares 109 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

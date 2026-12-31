@@ -281,17 +281,23 @@ $F=E/p^{v_p(E)}$. The [bound](Match/ConcentrationPowers.lean)
 $X<2^{454}F^5$ forces a prime other than $p$ to have ratio greater
 than ten once $X\ge2^{454}$.
 
-**If $p^k\pm1=q^m$ is a prime power**, with $a,k,m$ positive, then
-[every such match satisfies](Match/README.md#centers-with-two-prime-divisors)
+**There is no all-dividing match with**
+$X=p^a q^m$ **and** $q^m=p^k\pm1$ for primes $p,q$ and positive
+$a,m,k$. The [proof](Match/Adjacent.lean) first forces $X<2^{79}$
+and $a+k\le79$. A [kernel-checked finite calculation](Match/AdjacentScan.lean)
+then rules out both signs, including $3^2=2^3+1$.
 
-$$
-X<2^{324},\qquad a+k\le324.
-$$
+For a general center $X=p^a q^m\ge2^{58}$, order the factors so that
+$p^a\le q^m$. Then [$Y/X$ is a power of $p$](Match/TwoPure.lean), and
+[$X$ has at most one larger partner](Match/TwoUnique.lean) satisfying
+all three divisibilities and all three support equalities. For
+$X\ge2^{324}$ we also have $m=1$ and [$q>2^{98}s$](Match/TwoPeriods.lean).
 
-More generally, take primes $p,q$ and positive integers $a,m,k,t,c$.
-For $X=p^a q^m$ with $q^m=t p^k\pm c$,
-$2c\le p^k$ and $(t+1)c^2\le2^{22}$, the same cutoff $X<2^{324}$
-holds.
+More generally, if $q^m=t p^k\pm c$ with $t,c\ge1$ and $2c\le p^k$,
+the [size bound](Match/TwoNearSharp.lean) is
+$X^2<2^{158}(tc^2+c-1)^5$. The
+[proof guide](Match/README.md#centers-with-two-prime-divisors)
+explains the order tests and the finite calculation.
 
 The [count for all-dividing pairs](Match/README.md#counting-all-dividing-pairs)
 allows the excess to be distributed arbitrarily. Below $X=2^n$ there

@@ -820,10 +820,15 @@ count pairs where one prime accounts for most of $E$. They also give
 explicit candidates for the larger partner and force a prime of $E$
 different from $p$ when $X$ has a sufficiently small residue up to
 sign and denominator modulo a large power of $p$.
-The [two-prime exclusion](../Match/README.md#centers-with-two-prime-divisors)
-rules out $X=p^a q^m\ge2^{324}$ whenever $p,q$ are prime, $a,k,m$ are
-positive and $q^m=p^k\pm1$. The proof also handles cofactor prime powers
-near multiples of $p^k$.
+The [two-prime exclusion](../Match/Adjacent.lean) rules out
+$X=p^a q^m$ whenever $p,q$ are prime, $a,k,m$ are positive and
+$q^m=p^k\pm1$. The [size bound](../Match/TwoNearSharp.lean) gives
+$X<2^{79}$, and [the finite check](../Match/AdjacentCover.lean) covers
+all remaining exponents. For general $X=p^a q^m\ge2^{58}$ at most
+[one larger partner](../Match/TwoUnique.lean) is possible.
+If $X=p^a q$, $Y=Xp^j$ and $q\ge6s$ with distinct primes $p,q$,
+[every positive $k$ with $p^{2k}\equiv1\bmod q$](Three/BeneluxConcentrationOrbit.lean)
+satisfies $k>j$ and $2p^k>X^2q$.
 A [separate count](../Match/README.md#counting-all-dividing-pairs) limits
 the number of pairs below any given center cutoff without assumptions on
 the distribution of the excess.
