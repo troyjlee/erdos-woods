@@ -37,6 +37,18 @@ private def targets : List Name :=
    `match_concentration_scaled, `match_concentration_cofactor,
    `match_concentration_powers, `match_concentration_factor,
    `match_concentration_prime_power, `match_concentration_exponents,
+   `match_dividing_count, `match_dividing_rates,
+   `match_dividing_sample, `log_singlePart_lower,
+   `singlePart_lower, `singlePart_skipped,
+   `singlePart_prime_quotient, `simple_neutral_prime,
+   `simple_neutral_outside, `prime_quotient_power_cofactor,
+   `selected_cofactor_one, `square_quotient_split,
+   `square_quotient_endpoint_cofactor, `match_concentration_joint,
+   `match_concentration_signed, `match_concentration_ends,
+   `match_two_primes, `match_two_residue,
+   `match_two_near, `match_two_neighbors,
+   `Benelux.Concentration.quadratic_bound, `Benelux.Concentration.endpoint_bound,
+   `Benelux.Concentration.cofactor_gcd, `Benelux.Concentration.signed_exact,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

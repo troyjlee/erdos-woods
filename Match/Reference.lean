@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Int.ModEq
 
 /-! # Independent statements for matches of length three -/
 
@@ -387,6 +388,154 @@ def match_concentration_exponents : Prop :=
   ∀ {x y p a k q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) → p.Prime → 0<a → q.Prime → x+1=p^a*q^m →
     (q^m=p^k+1 ∨ q^m+1=p^k) → a+3≤3*k → a+k≤454
+
+def match_dividing_count : Prop :=
+  ∀ {S : Finset (ℕ × ℕ)} {n r T : ℕ}, (∀ a∈S,
+    let x := a.1
+    let y := a.2
+    x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧
+    (∀ i<3, x+i∣y+i) ∧ x+1<2^n) →
+    9328*n/15625+32+2*n≤(r+2)*T →
+    let B := 9328*n/15625+32
+    S.card≤B*2^(B+T+r)
+
+def match_dividing_rates : Prop :=
+  ∀ {S : Finset (ℕ × ℕ)} {n : ℕ}, (∀ a∈S,
+    let x := a.1
+    let y := a.2
+    x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧
+    (∀ i<3, x+i∣y+i) ∧ x+1<2^n) →
+    (220≤n → S.card≤2^(n-1)) ∧ (1000≤n → S.card≤2^(3*n/4)) ∧
+    (4096≤n → S.card≤2^(2*n/3)) ∧ (1200000≤n → S.card≤2^(3*n/5))
+
+def match_dividing_sample : Prop :=
+  ∀ {S : Finset (ℕ × ℕ)}, (∀ a∈S,
+    let x := a.1
+    let y := a.2
+    x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧
+    (∀ i<3, x+i∣y+i) ∧ x+1<2^1000) →
+    S.card≤2^739
+
+def log_singlePart_lower : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let S := (∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p)
+    0.10986*log ((x:ℝ)+1)+0.8085*log s < log S+47.193*log 2
+
+def singlePart_lower : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    x+1 < 2^355*(∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p)^10
+
+def singlePart_skipped : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    (∀ p : ℕ, p.Prime → (x+1).factorization p=1 → (y+1).factorization p≠2) →
+    x+1 < 2^324*(∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p)^10
+
+def singlePart_prime_quotient : Prop :=
+  ∀ {x y p k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^k →
+    x+1 < 2^324*(∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p)^10
+
+def simple_neutral_prime : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^355≤x+1 →
+    ∃ r : ℕ, r.Prime ∧ (x+1).factorization r=1 ∧ (y+1).factorization r=1
+
+def simple_neutral_outside : Prop :=
+  ∀ {x y p k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^k → 2^324≤x+1 →
+    ∃ r : ℕ, r.Prime ∧ r≠p ∧ (x+1).factorization r=1 ∧ (y+1).factorization r=1
+
+def prime_quotient_power_cofactor : Prop :=
+  ∀ {x y p k a b q : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^k → x+1=p^a*q^b → 2≤b → x+1<2^324
+
+def selected_cofactor_one : Prop :=
+  ∀ {x y p q e m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^324≤x+1 → p.Prime → q.Prime → 0<e → x+1=p^e*q^m →
+    10*(x+1).factorization p≤(y+1).factorization p → m=1
+
+def square_quotient_split : Prop :=
+  ∀ {x y z n : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1=(x+1)*z^2 → (n=x ∨ n=x+2) →
+    x+1<2^85*(Nat.gcd n (z-1))^5 ∧ x+1<2^85*(Nat.gcd n (z+1))^5
+
+def square_quotient_endpoint_cofactor : Prop :=
+  ∀ {x y z n m q a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1=(x+1)*z^2 → (n=x ∨ n=x+2) → q.Prime → n=m*q^a →
+    x+1<2^90*m^5
+
+def match_concentration_joint : Prop :=
+  ∀ {x y R L M b A : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x+1=R*L →
+    R∣(∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p≤(y+1).factorization p), p^((x+1).factorization p)) →
+    0<b → b≤R^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD M] →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    let G := Nat.gcd (R^7*E) M
+    G^32*(x+1)^7 < 2^3413*(A*E)^32 ∧ (2^454≤x+1 → G<2^7*A*E)
+
+def match_concentration_signed : Prop :=
+  ∀ {x y p e L k A b : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → x+1=p^e*L →
+    0<b → b≤(p^e)^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD ↑(p^k)] →
+    2^7*A≤(p^e)^7 → (x+1)^2*A^3≤(p^k)^3 →
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    x+1<2^454*(E/p^(E.factorization p))^5
+
+def match_concentration_ends : Prop :=
+  ∀ {x y T : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^454≤x+1 → (y=x*T ∨ y+2=(x+2)*T) →
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p≤(y+1).factorization p), p^((x+1).factorization p)
+    let E := (y+1) / Nat.gcd (y+1) ((x+1)^10)
+    (T:ℤ) ≡ a [ZMOD ↑(P^9*E)] → P^11<2^9*a.natAbs^2
+
+def match_two_primes : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^324≤x+1 → p.Prime → q.Prime → 0<e → x+1=p^e*q^m →
+    10*(x+1).factorization p≤(y+1).factorization p →
+    m=1 ∧ ∃ s j : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      2^22*s<q ∧ y+1=(x+1)*p^j
+
+def match_two_residue : Prop :=
+  ∀ {x y p e q m k A b : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^324≤x+1 → p.Prime → q.Prime → 0<e → 0<m → 0<k →
+    x+1=p^e*q^m → p^k≤(q^m)^2 →
+    0<b → b≤(p^e)^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*(↑(q^m):ℤ)^2 ≡ a [ZMOD ↑(p^k)] →
+    m=1 ∧ 2^22*p^k<q^m*A ∧ (p^k)^5<2^155*(x+1)^3*A^5
+
+def match_two_near : Prop :=
+  ∀ {x y p e q m k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k → 0<t → 0<c →
+    x+1=p^e*q^m → 2*c≤p^k → (q^m=t*p^k+c ∨ q^m+c=t*p^k) →
+    x+1<2^324 ∨ (m=1 ∧ 2^22<(t+1)*c^2 ∧ x+1<2^214*((t+1)*c^2)^5)
+
+def match_two_neighbors : Prop :=
+  ∀ {x y p e q m k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k →
+    x+1=p^e*q^m → (q^m=p^k+1 ∨ q^m+1=p^k) → x+1<2^324 ∧ e+k≤324
+
+def Benelux.Concentration.quadratic_bound : Prop :=
+  ∀ {M V X s : ℕ} {A B C : ℤ}, 2<s → 2*V+(s-2)=s*X^2 → M∣V →
+    (M:ℤ)∣A*X^2+B*X+C → B≠0 →
+    M≤(((s:ℤ)*(A+C)-2*A)^2-s*(s-2)*B^2).natAbs
+
+def Benelux.Concentration.endpoint_bound : Prop :=
+  ∀ {M V X s T : ℕ} {a b : ℤ}, 2<s → 2*V+(s-2)=s*X^2 → M∣V →
+    (X*V+1=(X+1)*T ∨ X*V+T=X*T+1) → b≠0 → b*T ≡ a [ZMOD M] →
+    M≤((s:ℤ)*b*(b-2*a)+2*a^2).natAbs
+
+def Benelux.Concentration.cofactor_gcd : Prop :=
+  ∀ {X P L M V s b A D : ℕ} {a : ℤ}, 2<s → 2*V+(s-2)=s*X^2 → X=P*L →
+    P^9*D∣V → 0<b → b≤P^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD M] →
+    Nat.gcd (P^7*D) M < s*A
+
+def Benelux.Concentration.signed_exact : Prop :=
+  ∀ {M V X s : ℕ} {a b : ℤ}, 2≤s → 2*V+(s-2)=s*X^2 → M∣V →
+    b*X^2 ≡ a [ZMOD M] → s*(a-b).natAbs+2*b.natAbs<M → (s:ℤ)*a=(s-2)*b
 
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →

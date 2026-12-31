@@ -271,20 +271,33 @@ At $X\ge2^{5324}$ the [weighted average](Match/HighAverage.lean)
 over primes of $P$, with weights $v_p(X)\log p$, exceeds thirteen.
 The argument still allows a small $P$ if the ratios are large enough.
 
-How often can one prime carry all of $E$? Among matches with
-$2^n\le X<2^{n+1}$ there are
-[at most $2^{\lfloor79n/100\rfloor+123}$ pairs](Match/ConcentrationCount.lean)
-with $E$ a prime power, counting all primes and larger partners together.
+A prime with exponent one in $Y$ also occurs exactly once in $X$.
+For the product $S$ of these primes, [Lean proves](Match/ConcentratedSupportBound.lean)
+$X<2^{355}S^{10}$. If no prime goes from exponent one to two, the
+constant [drops to $2^{324}$](Match/ConcentratedSupportPower.lean).
 
 For $X=p^a(p^k\pm1)$ with $p$ prime and $a\ge1$, write
-$F=E/p^{v_p(E)}$. The [stronger bound](Match/ConcentrationPowers.lean)
+$F=E/p^{v_p(E)}$. The [bound](Match/ConcentrationPowers.lean)
 $X<2^{454}F^5$ forces a prime other than $p$ to have ratio greater
 than ten once $X\ge2^{454}$.
 
-If $p^k\pm1=q^m$ is itself a prime power and $p^a\le(q^m)^3$,
-[there is no such match for $X\ge2^{454}$](Match/README.md#sums-and-differences-of-powers).
-In particular $a+3\le3k$ forces $a+k\le454$ in this family.
-The general all-dividing case remains open.
+**If $p^k\pm1=q^m$ is a prime power**, with $a,k,m$ positive, then
+[every such match satisfies](Match/README.md#centers-with-two-prime-divisors)
+
+$$
+X<2^{324},\qquad a+k\le324.
+$$
+
+More generally, take primes $p,q$ and positive integers $a,m,k,t,c$.
+For $X=p^a q^m$ with $q^m=t p^k\pm c$,
+$2c\le p^k$ and $(t+1)c^2\le2^{22}$, the same cutoff $X<2^{324}$
+holds.
+
+The [count for all-dividing pairs](Match/README.md#counting-all-dividing-pairs)
+allows the excess to be distributed arbitrarily. Below $X=2^n$ there
+are at most $2^{\lfloor 3n/4\rfloor}$ pairs for $n\ge1000$ and at most
+$2^{\lfloor 2n/3\rfloor}$ for $n\ge4096$, including all larger partners.
+Whether any such pair exists remains open.
 
 [Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
 ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)

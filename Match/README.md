@@ -582,20 +582,9 @@ For $X\ge2^{454}$ this forces a prime $q\ne p$ of $L$ with
 $v_q(Y)>10v_q(X)$. The full $q$-power in $X$ must satisfy
 $(q^{v_q(X)})^5<2^{59}X$. If $q=2$ then $8\mid X$.
 
-**If $L$ is a prime power and $p^a\le L^3$, then $X<2^{454}$.**
-Indeed, assuming $X\ge2^{454}$, the forced prime must be the one
-under $L$. So $L^5<2^{59}X$. But $X\le L^4$ would then imply
-$L<2^{59}$ and $X<2^{236}$, a contradiction.
-[ConcentrationFactor.lean](ConcentrationFactor.lean) also gives the
-exponent test
-
-$$
-L=q^m,\qquad a+3\le3k \quad\Longrightarrow\quad a+k\le454.
-$$
-
-This uses $L\ge p^{k-1}$. For example, if $2^k-1$ is prime, the test
-rules out all-dividing matches centered at $X=2^a(2^k-1)$ whenever
-$a\ge1$, $a+3\le3k$ and $a+k\ge455$.
+When $p^k\pm1$ is a prime power, the [two-prime argument below](#centers-with-two-prime-divisors)
+lowers the cutoff to $2^{324}$ for positive exponents. It places no
+further size restriction on $p^a$.
 
 To prove the stronger bound, suppose $X\ge2^{454}F^5$.
 The [height estimates above](ConcentrationScaled.lean) now give
@@ -613,6 +602,48 @@ Take $u=p^a$, $v=1$, $r=2a+k$. We have $L^2\equiv1\pmod{p^k}$.
 Since $D>1$, the power $p^a$ divides $P$, so $(p^a)^5<2^{59}X$.
 Combining this with $X\le 2p^ap^k$ and $X\ge2^{454}$ gives
 $X^2\le(p^k)^3$, as required.
+
+### Signed residues at several primes
+
+Take any $R\mid P$ and write $X=R L_R$. Let $M,A,b$ be positive
+integers and $a$ a signed integer such that
+
+$$
+b\le R^2,\qquad -A<a\le A,\qquad bL_R^2\equiv a\pmod M.
+$$
+
+For $G=\gcd(R^7 E,M)$ the [joint estimate](ConcentrationJoint.lean) is
+
+$$
+G^{32}X^7<2^{3413}(AE)^{32},\qquad
+X\ge2^{454}\ \Longrightarrow\ G<128AE.
+$$
+
+Indeed $R^2G\mid V$. After multiplying the gap equation by $b$ we
+obtain $sR^2a\equiv(s-2)b\pmod{R^2G}$. The right side lies strictly
+between zero and $sR^2$. The [signed interval](../three/Three/BeneluxConcentrationCofactor.lean)
+therefore makes equality impossible and gives $G<sA$. The estimates
+on $s$ and $E$ above imply $s^{32}X^7<2^{3413}E^{32}$ and, for
+$X\ge2^{454}$, $s<128E$.
+
+For $X=p^eL$, $b\le(p^e)^2$, $-A<a\le A$ and
+$bL^2\equiv a\pmod{p^k}$, the [single-prime version](ConcentrationSigned.lean)
+gives $X<2^{454}F^5$ whenever $128A\le(p^e)^7$ and
+$X^2A^3\le(p^k)^3$. The numerator $a$ may be negative or a nonsquare.
+
+The [quadratic calculation](../three/Three/BeneluxConcentrationPolynomial.lean)
+also covers a polynomial $uX^2+vX+w$ divisible by $M\mid V$ with
+$v\ne0$. Eliminate $X^2$ and square to obtain
+
+$$
+M\le\left|(s(u+w)-2u)^2-s(s-2)v^2\right|.
+$$
+
+For either endpoint quotient $T=y/x$ or $T=(y+2)/(x+2)$,
+[the endpoint form](../three/Three/BeneluxConcentrationEndpoint.lean)
+gives $M\le |sb(b-2a)+2a^2|$ if $bT\equiv a\pmod M$ and $b\ne0$.
+In particular, if $X\ge2^{454}$ then every signed representative
+$a$ of $T$ modulo $P^9E$ satisfies $P^{11}<512a^2$.
 
 ### Counting pairs
 
@@ -703,6 +734,140 @@ forces $q=3$, $3\mid X$ and $x\equiv2\pmod4$.
 For $V=2^{m q^a}$ with $q$ an odd prime, either $m=2$ and $q=3$,
 or [$2^m-1$ has at least two distinct prime factors](../three/Three/BeneluxConcentratedOrderMersenne.lean).
 
+## Centers with two prime divisors
+
+Let $S$ be the product of primes occurring exactly once in $Y$.
+Each has exponent one in $X$ as well. The [first repeated layer](ConcentratedSupport.lean)
+in the spectral comparison yields [the estimates](ConcentratedSupportBound.lean)
+
+$$
+0.10986\log X+0.8085\log s<\log S+47.193\log2,\qquad X<2^{355}S^{10}.
+$$
+
+For a prime occurring once in $X$, either it contributes to $S$ or
+it divides $V$ and hence $s-2$. This gives
+$\operatorname{rad}(X)^2\le X S s$. If no prime goes from exponent
+one to two, all those missing from $S$ contribute their squares to
+$s-2$. The [improved bound](ConcentratedSupportPower.lean) is then
+$X<2^{324}S^{10}$. This improvement also holds when $V$ is a prime power.
+
+Suppose $X=p^e q^m\ge2^{324}$ with $p,q$ distinct primes and $e,m>0$.
+Choose $p$ with $v_p(Y)\ge10v_p(X)$, interchanging the primes if needed.
+If $m\ge2$, then $S=1$ and no valuation pair $(1,2)$ can occur.
+Thus [$m=1$](ConcentratedSupportSelected.lean).
+The [remaining structure](TwoPrimes.lean) is
+
+$$
+X=p^e q,\qquad q>2^{22}s,\qquad V=p^j.
+$$
+
+In fact $(p^e)^5<2^{59}X$ implies $q^5>X^4/2^{59}$. Compare this
+with $s^5<2^{155}X^3$. Every prime of $V$ divides $s-2$, so $q$
+cannot occur in $V$.
+
+### Prime powers near multiples
+
+For a given order of the two primes, suppose $k\ge1$ and
+$p^k\le(q^m)^2$. This forces the tenfold prime to be $p$. Otherwise
+the previous argument gives $e=1$ and $X\le(q^m)^3$, in contradiction
+with $(q^m)^5<2^{59}X$ and $X\ge2^{324}$. Now $m=1$ and the
+gap identity gives $V\ge X^2$. As $V$ is a power of $p$,
+$(p^e)^2p^k\mid V$.
+
+Take $0<b\le(p^e)^2$, $-A<a\le A$ and $bq^2\equiv a\pmod{p^k}$.
+The signed interval argument gives $p^k<sA$. Hence the
+[residue bounds](TwoResidue.lean) are
+
+$$
+2^{22}p^k<q A,\qquad (p^k)^5<2^{155} X^3 A^5.
+$$
+
+In particular, let $q^m=t p^k\pm c$ with $t,c\ge1$ and $2c\le p^k$.
+This ensures $p^k\le(q^m)^2$. Taking $b=1$, $a=A=c^2$ gives
+[necessary conditions](TwoNear.lean) for $X\ge2^{324}$,
+
+$$
+m=1,\qquad (t+1)c^2>2^{22},\qquad X<2^{214}((t+1)c^2)^5.
+$$
+
+For $q^m=p^k\pm1$ this proves **$X<2^{324}$ and $e+k\le324$**
+since $X\ge p^{e+k-1}$. The same cutoff applies with $c=1$
+for all $1\le t\le4{,}194{,}303$.
+
+### When the center quotient is a square
+
+If $V=z^2$ and $n$ is either $x$ or $x+2$, then
+[$n$ divides $(z-1)(z+1)$](ConcentratedSupportSplit.lean).
+The gap gives a lower bound for the gcd with each factor,
+
+$$
+X<2^{85}\gcd(n,z-1)^5,\qquad X<2^{85}\gcd(n,z+1)^5.
+$$
+
+For every decomposition $n=u q^a$ with $q$ prime, the resulting
+bound is $X<2^{90}u^5$. In particular both endpoints must have more
+than one prime factor for $X\ge2^{90}$.
+
+## Counting all-dividing pairs
+
+The number of pairs below a given center cutoff can be bounded
+without restricting the prime divisors of $E$. Count distinct pairs
+$(x,y)$ with $X<2^n$ satisfying all three support equalities, $x<y$,
+and all three divisibilities. The count includes all larger partners.
+The following [uniform bounds](DividingRates.lean) apply to any
+finite set of such pairs.
+
+| Minimum $n$ | Maximum number of pairs |
+| ---: | ---: |
+| $220$ | $2^{n-1}$ |
+| $1{,}000$ | $2^{\lfloor3n/4\rfloor}$ |
+| $4{,}096$ | $2^{\lfloor2n/3\rfloor}$ |
+| $1{,}200{,}000$ | $2^{\lfloor3n/5\rfloor}$ |
+
+These estimates still allow exceptional pairs. They complement the
+[absolute bound on the larger entry](../three/README.md) by limiting
+the number of pairs in the remaining range.
+
+For the [parameterized bound](DividingCount.lean), set
+
+$$
+B=\left\lfloor\frac{9328n}{15625}\right\rfloor+32,\qquad
+B+2n\le(r+2)T,
+$$
+
+where $r,T$ are any nonnegative integers. Then the number of pairs
+is at most $B\,2^{B+T+r}$. At $n=1000$ take $B=628$, $r=49$ and
+$T=52$ to get the verified bound $2^{739}$. Taking $r+2$ and $T$
+close to $\sqrt{B+2n}$ gives exponent $0.596992n+O(\sqrt n)$.
+
+To see why the bound holds, set $N=s-2$. The height estimate gives
+$s<2^B$, and $2V+N=sX^2$ gives $V<2^{B+2n}$. Every prime of $V$
+divides $X$. Thus $p\mid V$ implies $p\mid N$, while $p^2\mid V$
+implies $p^2\mid N$.
+
+Let $h=r+2$. For $1\le i<h$ put $d_i$ equal to the product of the
+primes of $V$ whose exponents have remainder $i$ modulo $h$. The
+[encoding](QuotientCode.lean) gives positive integers $u<2^T$ and $z$
+with
+
+$$
+V=u^h d_1\prod_{i=2}^{h-1}d_i^i,\qquad
+N=z d_1\prod_{i=2}^{h-1}d_i^2.
+$$
+
+Here $u$ collects the quotients of the exponents on division by $h$.
+Fixing the factors recovers $V$ and $N$, and hence the
+[original pair](QuotientRecords.lean) by the gap identity.
+For $H<2^B$, the [counting lemma](QuotientCount.lean) uses
+
+$$
+\sum_{j=1}^H\left\lfloor H/j\right\rfloor\le BH,\qquad
+\sum_{j=1}^H\left\lfloor H/j^2\right\rfloor\le2H.
+$$
+
+The first sum handles $z d_1\le H$. Each further squared factor
+costs at most a factor of two. Including $u$ yields the stated count.
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -766,14 +931,15 @@ python3 -I build.py
     Three.BeneluxThird Three.BeneluxBoundary Three.BeneluxTenCap \
     Three.BeneluxHighSigns Three.BeneluxHighParity \
     Three.BeneluxConcentrationBand Three.BeneluxConcentrationFar \
-    Three.BeneluxConcentratedOrderPower
+    Three.BeneluxConcentratedOrderPower Three.BeneluxConcentrationCofactor \
+    Three.BeneluxConcentrationEndpoint
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 66 theorems with
+over that checked `FourBound` environment. It compares 90 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

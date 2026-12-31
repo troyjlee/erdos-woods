@@ -820,9 +820,13 @@ count pairs where one prime accounts for most of $E$. They also give
 explicit candidates for the larger partner and force a prime of $E$
 different from $p$ when $X$ has a sufficiently small residue up to
 sign and denominator modulo a large power of $p$.
-In particular, [no all-dividing match](../Match/README.md#sums-and-differences-of-powers)
-can have $X=p^a q^m\ge2^{454}$ with $p,q$ prime, $a\ge1$,
-$q^m=p^k\pm1$ and $p^a\le(q^m)^3$.
+The [two-prime exclusion](../Match/README.md#centers-with-two-prime-divisors)
+rules out $X=p^a q^m\ge2^{324}$ whenever $p,q$ are prime, $a,k,m$ are
+positive and $q^m=p^k\pm1$. The proof also handles cofactor prime powers
+near multiples of $p^k$.
+A [separate count](../Match/README.md#counting-all-dividing-pairs) limits
+the number of pairs below any given center cutoff without assumptions on
+the distribution of the excess.
 
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps

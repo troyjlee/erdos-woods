@@ -53,6 +53,8 @@ def environment():
         three / "Three/BeneluxConcentrationBand.olean",
         three / "Three/BeneluxConcentrationFar.olean",
         three / "Three/BeneluxConcentratedOrderPower.olean",
+        three / "Three/BeneluxConcentrationCofactor.olean",
+        three / "Three/BeneluxConcentrationEndpoint.olean",
         four / "FourBound.olean",
     ]
     for path in required:
