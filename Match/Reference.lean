@@ -185,6 +185,79 @@ def match_center_ten_defect : Prop :=
     ∀ p : ℕ, p.Prime → p∣X → Y.factorization p=10*X.factorization p →
       p^(X.factorization p)∣D
 
+def Benelux.tenExcess_iff : Prop :=
+  ∀ {X Y a b : ℕ}, 0<X → 0<Y →
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    let E := Y / Y.gcd (X^10)
+    E^b ∣ P^a ↔ Y^b ∣ X^(10*b+a)
+
+def match_high_split : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    let E := Y / Y.gcd (X^10)
+    let L := X/P
+    let W := Y/(X*P^9*E)
+    3≤P ∧ (2∣P → 8∣P) ∧ P*L=X ∧ P.Coprime L ∧
+    E.primeFactors ⊆ P.primeFactors ∧ (X*P^9*E)*W=Y ∧ W.Coprime P ∧
+    E.Coprime L ∧ W∣L^9 ∧
+    ∀ p : ℕ, p.Prime → p∣L → W.factorization p < 9*L.factorization p
+
+def match_high_mass : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    let E := Y / Y.gcd (X^10)
+    X^8 < 2^1080*E^13 ∧
+      (X < 2^47*E^2 ∨ (X^5 < 2^70*E^16 ∧ P^8 < 8*X^2))
+
+def match_high_rational : Prop :=
+  ∀ {x y a b : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 0<b → (y+1)^b∣(x+1)^(10*b+a) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    X^(8*b)<2^(1080*b)*P^(13*a) ∧
+    (2^720≤X → X^b<P^(2*a))
+
+def match_high_upper : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    let E := Y / Y.gcd (X^10)
+    P^45*E^5 < 2^147*X^13 ∧ P^5 < 2^59*X
+
+def match_high_average : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    let E := Y / Y.gcd (X^10)
+    (2^227≤X → P<E) ∧ (2^484≤X → P^2<E) ∧ (2^5324≤X → P^3<E)
+
+def match_high_trade : Prop :=
+  ∀ {x y t : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let X := x+1
+    let Y := y+1
+    let P := ∏ p ∈ X.primeFactors.filter
+      (fun p => 10*X.factorization p ≤ Y.factorization p), p^(X.factorization p)
+    ((2^94≤X ∧ P^(4*t)≤X) ∨ (2^720≤X ∧ P^(2*t)≤X)) →
+    ∃ p : ℕ, p.Prime ∧ p∣P ∧ (10+t)*X.factorization p < Y.factorization p
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

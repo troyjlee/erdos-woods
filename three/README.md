@@ -811,6 +811,10 @@ The theorem `cubic_gap` in [BeneluxDividing.lean](Three/BeneluxDividing.lean) gi
 The [combined proof](../Match/README.md) now excludes $Y\mid X^9$
 entirely, with $X=x+1$ and $Y=y+1$. In fact $Y^3\nmid X^{29}$,
 and [some prime of $X$](../Match/Ten.lean) has a valuation ratio of at least ten. If the maximum equals ten, then $X<2^{47}$ and [the prime powers attaining equality](../Match/TenDefect.lean) all divide a common integer at most 23,170.
+[Counting all primes with tenfold growth](../Match/README.md#how-much-of-the-center-grows-tenfold)
+gives a restriction even when no upper bound on the individual ratios is assumed.
+For $P$ the product of their full prime powers in $X$ and $E=Y/\gcd(Y,X^{10})$,
+we have $P^5<2^{59}X$ and $X^8<2^{1080}E^{13}$.
 The sections below develop the arithmetic independently of the spectral
 comparison. The conditional results under $Y\mid X^9$ describe steps
 toward the contradiction. For the sharper bounds and their separate

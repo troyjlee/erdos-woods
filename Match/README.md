@@ -393,6 +393,133 @@ $s^3<2^{69}X$ gives $D^8<2^{116}$, hence
 [$1<D\le23170$](TenDefect.lean). The extra factor $b$ need no longer
 contain these primes. This is where the strict argument stops.
 
+## How much of the center grows tenfold
+
+Take all the primes whose valuations grow by a factor of at least ten.
+Put
+
+$$
+S=\{p\text{ prime}\mid p\mid X,\ v_p(Y)\ge10v_p(X)\},\qquad
+P=\prod_{p\in S}p^{v_p(X)},\qquad E=\frac{Y}{\gcd(Y,X^{10})}.
+$$
+
+The [product](../three/Three/BeneluxHighPart.lean) counts prime powers in
+$X$. The [excess](../three/Three/BeneluxHighExcess.lean) counts the
+additional powers in $Y$ beyond ten times their exponents in $X$.
+Every prime of $E$ belongs to $S$. Writing $L=X/P$, we have the
+[exact decomposition](../three/Three/BeneluxHighQuotient.lean)
+
+$$
+X=PL,\qquad Y=P^{10}E\,LW,\qquad
+\gcd(P,LW)=\gcd(E,L)=1,\qquad W\mid L^9.
+$$
+
+For every prime of $L$, $v_p(W)<9v_p(L)$. In particular $P^{10}E$
+is the entire part of $Y$ supported on $S$. The tenfold theorem gives
+$P>1$. If $P$ is even then $8\mid Y$ and the
+[residue calculation](../three/Three/BeneluxHighParity.lean) forces
+$8\mid X$, so $8\mid P$. Thus $P\ge3$.
+
+### The size of the product and the excess
+
+[HighMass.lean](HighMass.lean) and [HighAverage.lean](HighAverage.lean)
+give three simultaneous estimates.
+
+$$
+P^{45} E^5<2^{147}X^{13},\qquad P^5<2^{59}X,\qquad X^8<2^{1080}E^{13}.
+$$
+
+The first follows from $XP^9 E\mid Y$ and $Y^5<2^{147}X^{18}$.
+The others use the gap $2(y-x)=sxX(x+2)$. In particular $P^2\mid s-2$
+because $P^9\mid V=Y/X$ and $2V+s-2=sX^2$.
+
+For the lower bound on $E$, write $s/2=h/\delta$ in lowest terms
+and $N=h-\delta$ as before. Then $\delta V+N=hX^2$.
+[Split the quotient](../three/Three/BeneluxHighSplit.lean) using
+
+$$
+G=\gcd(V,X^8),\qquad C=\frac{\gcd(V,X^9)}{G},\qquad V=ECG.
+$$
+
+Comparing prime valuations gives $P\mid C$, $C\mid X$ and $C^8\mid G$.
+Thus $C^2\mid N$. Raising $N\equiv hX^2\pmod V$ to the fourth power
+gives $G\mid N^4$. Since $hX^2\le3V$, we obtain
+
+$$
+h^2 X^4\le9E^2 C^2 G^2\le9E^2 h^9,\qquad X^4\le9E^2 s^7.
+$$
+
+The [index 50 estimate](HighLong.lean) accounts for the excess in the
+spectral comparison. For $u=v_p(X)>0$, $v=v_p(Y)>0$ use
+$v+9\le10u+\min(v-1,9)+v_p(E)$. Summing with weights $\log p$ gives
+the following bound after the endpoint contributions are included.
+
+$$
+\log Y\le3.332993\log X+21.283+0.10166\log E.
+$$
+
+Combine this with $\log s+3\log X\le\log Y+\log2+1/200$.
+Using $X^4\le9E^2s^7$ gives the lower bound on $E$.
+Using $P^2\le s$ and $XP^9E\le Y$ gives the upper bound on $P$.
+
+### A sharper estimate for smaller centers
+
+Let $R=N^4/G$. Then $R\equiv\delta^4 EC\pmod h$ since $V\equiv1\pmod h$.
+Equality would imply $V\mid N^4$, hence $V\mid X^8$ by coprimality
+with $h$. This contradicts the ninth-power exclusion. The
+[two possible signs](../three/Three/BeneluxHighSigns.lean) yield
+
+$$
+X<2^{47}E^2\quad\text{or}\quad
+\bigl(X^5<2^{70}E^{16}\ \text{and}\ P^8<8X^2\bigr).
+$$
+
+* If $R>\delta^4 EC$, then $R>h$, so $G<h^3$. From $C^8\mid G$
+  we get $V^8\le E^8h^{27}$. This yields $X^{73}<2^{37}Y^{19}E^8$.
+  The [index 16 comparison](HighCost.lean) gives the first alternative.
+* Otherwise write $\delta^4 EC=R+kh$ and $N=C^2n$, with $k,n>0$.
+  Now $R\le n^4$, $C\mid R+\delta k$ and $kCn\le16E$. Also
+  $X^2R\le3EC h^3$ and $h\le2C^2n$. If $C\le2R$ then
+  $C^5\le2(Cn)^4$ and $X^2\le6E h^3$. Otherwise $C\le4k$
+  and $h\le128E$. [Both cases](HighCost.lean) give the second size
+  bound. Finally $P^8\le G<\delta^3 X^2$ since $\delta^4 EC>h$.
+
+### A small product forces a large ratio
+
+For integers $a\ge0$, $b>0$, a maximum ratio at most $10+a/b$
+is equivalent to $Y^b\mid X^{10b+a}$, hence to $E^b\mid P^a$.
+[Consequently](HighMass.lean)
+
+$$
+X^{8b}<2^{1080b}P^{13a}.
+$$
+
+The two alternatives above give $E^4>X$ for $X\ge2^{94}$.
+The unconditional bound on $E^{13}$ gives $E^2>X$ for $X\ge2^{720}$.
+For any nonnegative integer $t$, [HighTrade.lean](HighTrade.lean)
+therefore forces a ratio greater than $10+t$ at a prime of $P$ if
+either row of the following table applies.
+
+| Center size | Size of the selected part |
+| ---: | ---: |
+| $X\ge2^{94}$ | $P^{4t}\le X$ |
+| $X\ge2^{720}$ | $P^{2t}\le X$ |
+
+For example, at $X\ge2^{720}$, either $P>X^{1/20}$ or some ratio
+exceeds twenty. The proof leaves open whether a single small prime
+can account for most of the excess.
+
+The weighted average of $v_p(Y)/v_p(X)$ on $S$, with weights
+$v_p(X)\log p$, equals $10+\log E/\log P$. Keeping the unrounded
+logarithmic bounds gives [three inequalities](HighAverage.lean)
+for this average.
+
+| $X$ at least | Proven inequality | Weighted average |
+| ---: | ---: | ---: |
+| $2^{227}$ | $P<E$ | $>11$ |
+| $2^{484}$ | $P^2<E$ | $>12$ |
+| $2^{5324}$ | $P^3<E$ | $>13$ |
+
 ## Larger centers
 
 Under the additional assumption $Y\mid X^n$, the multiplicities saved
@@ -453,14 +580,15 @@ python3 -I build.py
     Three.BeneluxQuarticDefect Three.BeneluxEndpointSeven Three.BeneluxTenthWindow \
     Three.BeneluxTripleParity Three.BeneluxQuarticCandidate Three.BeneluxQuarticNineScan \
     Three.BeneluxLocatorHalf Three.BeneluxLocatorSeventh Three.BeneluxFifth \
-    Three.BeneluxThird Three.BeneluxBoundary Three.BeneluxTenCap
+    Three.BeneluxThird Three.BeneluxBoundary Three.BeneluxTenCap \
+    Three.BeneluxHighSigns Three.BeneluxHighParity
 )
 python3 -I match.py
 ~~~
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 41 theorems with
+over that checked `FourBound` environment. It compares 48 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

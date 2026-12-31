@@ -256,6 +256,21 @@ the argument and the remaining equality case.
 | $X\ge2^{606}$ | $>14$ |
 | $X\ge2^{4398}$ | $>15$ |
 
+Let $P$ be the [product of the full prime powers of $X$](Match/README.md#how-much-of-the-center-grows-tenfold)
+at every prime whose ratio is at least ten. Put
+$E=Y/\gcd(Y,X^{10})$. The corresponding part of $Y$ is exactly
+$P^{10}E$. Lean proves
+
+$$
+3\le P,\qquad P^5<2^{59}X,\qquad X^8<2^{1080}E^{13}.
+$$
+
+In particular, $X\ge2^{720}$ forces $E>\sqrt X$. If also $P^{20}\le X$,
+[some prime of $P$](Match/HighTrade.lean) has ratio greater than twenty.
+At $X\ge2^{5324}$ the [weighted average](Match/HighAverage.lean)
+over primes of $P$, with weights $v_p(X)\log p$, exceeds thirteen.
+The argument still allows a small $P$ if the ratios are large enough.
+
 [Each endpoint](Match/EndpointJumps.lean) has a prime with exponent
 ratio greater than seven. [At least one endpoint](three/README.md#eleventh-powers-at-the-two-endpoints)
 has a ratio greater than eleven. For $X\ge2^{1217}$, [at least one

@@ -48,6 +48,8 @@ def environment():
         three / "Three/BeneluxThird.olean",
         three / "Three/BeneluxBoundary.olean",
         three / "Three/BeneluxTenCap.olean",
+        three / "Three/BeneluxHighSigns.olean",
+        three / "Three/BeneluxHighParity.olean",
         four / "FourBound.olean",
     ]
     for path in required:

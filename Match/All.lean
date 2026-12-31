@@ -1,4 +1,5 @@
 import Match.TenDefect
+import Match.HighTrade
 import Match.FineEleven
 import Match.FineFourteen
 import Match.FineFifteen
