@@ -72,6 +72,9 @@ private def targets : List Name :=
    `match_orbit_radical, `match_two_orbits,
    `match_orbit_primitive, `match_orbit_pair,
    `match_orbit_cyclotomic,
+   `match_shared_triples, `match_repeated_gap,
+   `match_prime_gap, `match_prime_neutral,
+   `match_prime_cofactor, `match_two_40, `match_two_unique_40,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.

@@ -283,6 +283,13 @@ In particular, when $c=1$ and $X\ge2^{392}$, some prime other
 than $p$ has ratio greater than ten. This allows $L$ to have
 [any number of prime factors](Match/README.md#near-multiples-with-a-general-cofactor).
 
+**Whenever $Y/X=p^j$ is a prime power, there is a prime $r\ne p$
+occurring exactly once in both $X$ and $Y$.** This
+[theorem](Match/PrimeQuotient.lean) applies at every size and with
+any number of center primes. In particular $X=p^a L^m$ forces $m=1$,
+even for composite $L$. [The proof](Match/README.md#prime-power-quotients)
+combines upper estimates on the gap with finite checks in the Lean kernel.
+
 For a center $X=p^a q^m$ with distinct primes and positive exponents,
 [at least one prime is greater than 255](Match/TwoSmall.lean).
 **There is no all-dividing match if $q^m=t p^k\pm c$ for $k\ge1$
@@ -292,11 +299,16 @@ of the primes, including the case $q^m=p^k\pm1$.
 The [proof guide](Match/README.md#testing-two-prime-centers-by-remainders)
 explains the finite checks and the one exceptional center.
 
-Order the primes so that $p<q$. For $X\ge2^{58}$, [the quotient
-is $Y/X=p^j$](Match/TwoStructure.lean), $q>2^{23}$ and $m\le2$.
-There is [at most one larger partner](Match/TwoUnique.lean).
-For $X\ge2^{200}$, we have $m=1$, $q>2^{48}s$ and
-$2j\mid\gcd(\varphi(x),\varphi(x+2))$.
+Order the primes so that $p<q$. For $X\ge2^{40}$,
+[the larger prime occurs once](Match/README.md#how-often-the-larger-prime-can-occur)
+and there is at most one larger partner. More precisely,
+
+$$
+m=1,\qquad p^a<q,\qquad X^4<2^{59}q^5,\qquad q>2^{20},\qquad Y=Xp^j.
+$$
+
+For $X\ge2^{200}$, we also have [$q>2^{48}s$](Match/TwoStructure.lean)
+and $2j\mid\gcd(\varphi(x),\varphi(x+2))$.
 For $X\ge2^{324}$ the [stronger bound](Match/TwoPeriods.lean)
 $q>2^{98}s$ also holds.
 

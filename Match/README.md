@@ -778,6 +778,81 @@ forces $q=3$, $3\mid X$ and $x\equiv2\pmod4$.
 For $V=2^{m q^a}$ with $q$ an odd prime, either $m=2$ and $q=3$,
 or [$2^m-1$ has at least two distinct prime factors](../three/Three/BeneluxConcentratedOrderMersenne.lean).
 
+## Prime-power quotients
+
+**Suppose $V=Y/X=p^j$ for a prime $p$. Then some prime $r\ne p$
+has $v_r(X)=v_r(Y)=1$.** There is no lower bound on $X$ in
+[the theorem](PrimeQuotient.lean) and $X$ may have any number of
+prime divisors. In particular, if $X=p^e L^m$ then $m=1$, including
+when $L$ is composite. This concerns the entire quotient $V$.
+Concentration of the excess $E$ at $p$ alone still allows other
+primes to divide $V$.
+
+### Lower bounds on the multiplier
+
+The tenfold jump must occur at $p$, so $j\ge9$ and $p^2\mid s-2$.
+If $p=2$, then $8\mid X$ and $128\mid s-2$ by $sX^2=2p^j+s-2$.
+[The multiplier estimates](PrimeGapReduce.lean) are
+
+$$
+X<2^{200}\ \Longrightarrow\ s\ge2^{23},\qquad
+X<2^{307}\ \Longrightarrow\ s\ge2^{18}.
+$$
+
+For the first estimate suppose $s<2^{23}$. Then $p<2900$ and
+$2^{28}\le p^j<2^{423}$ since $X>1000$ and $s\ge1155$.
+For each $p$ and eligible $s$, the [test](SmallGapScan.lean)
+uses $s\mid 2(p^j-1)$. If $s$ fails to divide the product of these
+numerators over an interval of exponents, it discards the whole interval.
+For a single exponent it checks whether
+
+$$
+1+\frac{2(p^j-1)}s=X^2
+$$
+
+can be a square above $1000^2$. It discards $p^j=X^4$, since
+$Y=X^5$ contradicts the tenfold jump. Lean checks the
+[stopping bounds and residue filters](SmallGapSound.lean)
+and [every block of the calculation](SmallGapCheck.lean).
+The [interval lemma](SmallGapBlock.lean) combines the results for
+adjacent intervals using just their start and length. The 274 blocks
+for bases up to 47 compile in 18 separate files to limit peak memory.
+Above 47 the check includes every integer base through 2899, which
+avoids a primality test inside the calculation.
+
+For $2^{200}\le X<2^{307}$ and $s<2^{18}$ we have
+$p<512$ and $2^{400}\le p^j<2^{640}$. The
+[earlier test](RepeatedCofactorScan.lean) covers this range.
+Lean checks [its coverage](RepeatedCofactorSound.lean) and
+[its computation](RepeatedCofactorCheck.lean) separately.
+
+### Finding a prime that occurs once
+
+We first prove $y\ge3\cdot2^{72}$ and $y\ge5^{11}(x+2)$.
+For $X\ge2^{25}$ these follow from the gap equation. Below this
+cutoff $s\ge2^{23}$ gives the second inequality. If the first fails,
+$Y\le3\cdot2^{72}$, so $p^j<2^{64}$, $p<140$ and
+
+$$
+X\le\min\left(\sqrt{1+p^j/2^{22}},\frac{3\cdot2^{72}}{p^j}\right).
+$$
+
+A [second search](ShortCenterScan.lean) checks multiples of $p$
+up to this bound, using multiples of eight for $p=2$. It tests
+$X^2-1\mid2(p^j-1)$ and excludes $p^j\mid X^8$.
+[The coverage proof](ShortCenterSound.lean) and
+[the kernel calculation](ShortCenterCheck.lean) leave $X=4304$,
+which fails the [right endpoint test](DistanceException.lean).
+
+Now assume there is no prime $r\ne p$ occurring once in both centers.
+Every prime occurring once in $X$ would have to be $p$ and hence
+occur at least ten times in $Y$. If $X<2^{200}$, the
+[index 32 estimate](RepeatedCofactorSmall.lean) gives $s<2^{23}$.
+For $X\ge2^{200}$, the [index 50 estimate](RepeatedCofactor.lean)
+gives both $X<2^{307}$ and $s<2^{18}$. Each case contradicts one
+of the multiplier estimates. [PrimeNeutral.lean](PrimeNeutral.lean)
+combines the two arguments.
+
 ## Centers with two prime divisors
 
 Let $S$ be the product of primes occurring exactly once in $Y$.
@@ -841,32 +916,42 @@ in $X$ would have to be $p$, so it would have exponent at least six
 in $Y$. The spectral estimate with five repeated layers then gives
 $X<2^{54}$.
 
-Now let $p,q$ be distinct primes, $p^e\le q^m$ and $X\ge2^{58}$.
-If $m\ne1$, the [remaining range](RepeatedCofactorWindow.lean) is
+**If $X=p^e q^m\ge2^{40}$ with $p<q$ prime and $e,m>0$, then**
 
 $$
-m=2,\quad X<2^{200},\quad p^e<2^{11},\quad s<2^{23}<q.
+m=1,\qquad p^e<q,\qquad X^4<2^{59}q^5,\qquad q>2^{20},\qquad V=p^j.
 $$
 
-To see why [the cutoff $2^{200}$ works](RepeatedCofactorBound.lean),
-suppose $m\ge2$ and $X\ge2^{200}$. The
-[spectral estimate](RepeatedCofactorReduce.lean) then gives
-$X<2^{307}$ and $s<2^{18}$. Since $(p^e)^2\mid s-2$, we have $p<512$.
-For each base and multiplier the [finite test](RepeatedCofactorScan.lean)
-discards a whole interval of exponents $j$ if $s$ fails to divide
-the product of $2(p^j-1)$ over that interval. It checks whether
-$1+2(p^j-1)/s$ can be a square at least $2^{400}$ at the leaves.
-Lean checks [coverage](RepeatedCofactorSound.lean) and
-[the computation](RepeatedCofactorCheck.lean).
+In particular there is [at most one larger partner](PrimeQuotient.lean)
+from $2^{40}$ onward, by the divisibility argument above.
 
-In the remaining square case $2sV=(sX)^2-s(s-2)$ lies strictly between
-consecutive squares. Thus [an even $j$ rules out square $2s$ and an
-odd $j$ rules out square $2sp$](RepeatedCofactorObstruction.lean).
+To see this, suppose first that every prime of $X$ divides $V$.
+Each then divides $s-2$. Since $P^2\mid s-2$, each also divides
+$(s-2)/P$. Thus $3\operatorname{rad}(X)\le P\operatorname{rad}(X)\le s-2$.
+If every prime in $Y$ had exponent at least three, we could retain
+two repeated copies of each in the spectral comparison. The
+[resulting bound](SharedSupport.lean) would be $X<2^{40}$.
 
-These bounds let us [order the primes themselves](TwoStructure.lean).
-If $p<q$ and $X\ge2^{58}$ then $p^e\le q^m$, $q>2^{23}$ and $V=p^j$.
-Indeed the reverse ordering would require $e>1$. Applying the square
-case with the primes exchanged would give $q^m<2^{11}$ and $p>2^{23}$.
+Label the prime with the tenfold jump temporarily by $p$.
+If the other prime $q$ were repeated in $X$, there are two cases.
+
+* If $q\mid V$, both primes divide $V$ and reach exponent three
+  in $Y$, which was just excluded.
+* Otherwise $V$ is a power of $p$, and the
+  [prime occurring once](#prime-power-quotients) must be $q$.
+
+Thus the other prime occurs once. Its value exceeds the entire power
+of the jumping prime, since $(p^e)^5<2^{59}X$ and $p^e\ge q$ would
+give $X^3<2^{118}$. This proves that $p$ is the smaller prime.
+Multiplying the fifth-power bound by $q^5$ gives
+[the stated bound on $q$](PrimeCofactor.lean).
+
+Finally, if $q\mid V$ then every prime in $Y$ is repeated. Retaining
+one repeated copy gives [$s<3X$](RepeatedGap.lean). But $q>P$,
+$q\mid s-2$ and $P^2\mid s-2$, so $3X\le P^2q\le s-2$.
+This [last contradiction](PrimePure.lean) leaves $V=p^j$.
+In particular the earlier [square case](RepeatedCofactorWindow.lean)
+between $2^{58}$ and $2^{200}$ is excluded.
 
 ### Orders and the size of the remaining prime
 
@@ -1193,7 +1278,7 @@ python3 -I match.py
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 134 theorems with
+over that checked `FourBound` environment. It compares 141 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

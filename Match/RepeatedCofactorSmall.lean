@@ -52,15 +52,14 @@ private theorem paid_radical {X Y B : ℕ} (bp : 0<B) (bdiv : B∣X) (xp : 0<X) 
   linarith only [eq,t]
 
 variable {x y P q a z s : ℕ}
-theorem local_cost {B : ℕ} (bp : 0<B) (bdiv : B∣x+1) (lt : x<y)
+theorem local_cost_of_height {B : ℕ} (bp : 0<B) (bdiv : B∣x+1) (lt : x<y)
     (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
     (div : ∀ i<3, x+i∣y+i) (gap : 2*(y-x)=x*(x+1)*(x+2)*s)
-    (big : 2^25 ≤ x+1)
+    (lo : 3*2^72 ≤ y) (wide : 5^11*(x+2)≤y)
     (keep : ∀ p : ℕ, p.Prime → p∣x+1 → B.factorization p≠0 → 4≤(y+1).factorization p)
     (lift : ∀ p : ℕ, p.Prime → p∣x+1 → (x+1).factorization p=1 → 4≤(y+1).factorization p) :
     130569362187*log ((x:ℝ)+1) + 10157245789208*log s + 154789156815*log B ≤ 160990000000000 := by
-  obtain ⟨lo,wide⟩ := large_of_centre lt same div gap (by omega)
-  have hx : 0<x := by omega
+  have hx : 0<x := lt_of_lt_of_le (by decide) (gap_floor lt same div gap).1
   have ready : Row.Ready y (Thousand.catalog .n32).cut := ⟨le_trans (by decide) lo,lo⟩
   have upper := Rates.estimate ready localValid (rowTransfer.height.rows.six _ y ready)
   norm_num [Rates.fee,Rates.marked,localRates,Thousand.catalog,Thousand.shape32] at upper
@@ -72,6 +71,16 @@ theorem local_cost {B : ℕ} (bp : 0<B) (bdiv : B∣x+1) (lt : x<y)
   rcases FinePair.ends hx same wide with ⟨left,right⟩|⟨left,right⟩ <;>
     linarith only [left,right,upper,mid,mul,log_two_gt_d9,log_two_lt_d9,
       log_three_gt_d9,log_five_gt_d9]
+
+theorem local_cost {B : ℕ} (bp : 0<B) (bdiv : B∣x+1) (lt : x<y)
+    (same : ∀ i<3, (x+i).primeFactors=(y+i).primeFactors)
+    (div : ∀ i<3, x+i∣y+i) (gap : 2*(y-x)=x*(x+1)*(x+2)*s)
+    (big : 2^25 ≤ x+1)
+    (keep : ∀ p : ℕ, p.Prime → p∣x+1 → B.factorization p≠0 → 4≤(y+1).factorization p)
+    (lift : ∀ p : ℕ, p.Prime → p∣x+1 → (x+1).factorization p=1 → 4≤(y+1).factorization p) :
+    130569362187*log ((x:ℝ)+1) + 10157245789208*log s + 154789156815*log B ≤ 160990000000000 := by
+  obtain ⟨lo,wide⟩ := large_of_centre lt same div gap (by omega)
+  exact local_cost_of_height bp bdiv lt same div gap lo wide keep lift
 
 end RepeatedCofactor
 end ErdosWoods.Three

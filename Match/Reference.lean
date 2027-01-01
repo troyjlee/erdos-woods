@@ -847,6 +847,44 @@ def match_orbit_cyclotomic : Prop :=
     let C := (w^(ℓ^(a+1))-1)/(w^(ℓ^a)-1)
     ∃ r t : ℕ, r.Prime ∧ t.Prime ∧ r≠t ∧ r∣x ∧ t∣x+2 ∧ r*t∣C
 
+def match_shared_triples : Prop :=
+  ∀ {x y V : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1=(x+1)*V →
+    (∀ r : ℕ, r.Prime → r∣x+1 → r∣V) →
+    (∀ r : ℕ, r.Prime → r∣y+1 → 3≤(y+1).factorization r) → x+1<2^40
+
+def match_repeated_gap : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^40≤x+1 →
+    (∀ r : ℕ, r.Prime → r∣y+1 → 2≤(y+1).factorization r) → s<3*(x+1)
+
+def match_prime_gap : Prop :=
+  ∀ {x y p j s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^j → 2*(y-x)=x*(x+1)*(x+2)*s →
+    (x+1<2^200 → 2^23≤s) ∧ (x+1<2^307 → 2^18≤s) ∧
+    3*2^72≤y ∧ 5^11*(x+2)≤y
+
+def match_prime_neutral : Prop :=
+  ∀ {x y p j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^j →
+    ∃ r : ℕ, r.Prime ∧ r≠p ∧ (x+1).factorization r=1 ∧ (y+1).factorization r=1
+
+def match_prime_cofactor : Prop :=
+  ∀ {x y p j e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → y+1=(x+1)*p^j → x+1=p^e*q^m → m=1
+
+def match_two_40 : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^40≤x+1 → p.Prime → q.Prime → 0<e → 0<m →
+    x+1=p^e*q^m → p≤q →
+    m=1 ∧ p^e<q ∧ (x+1)^4<2^59*q^5 ∧ 2^20<q ∧ ∃ j : ℕ, y+1=(x+1)*p^j
+
+def match_two_unique_40 : Prop :=
+  ∀ {x y z p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → 2^40≤x+1 → p.Prime → q.Prime → 0<e → 0<m →
+    x+1=p^e*q^m → y=z
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

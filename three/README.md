@@ -829,10 +829,13 @@ The [two-prime exclusion](../Match/TwoDistance.lean) rules out
 $q^m=t p^k\pm c$ whenever $k\ge1$ and $t,c$ are positive odd integers
 with $tc\le15$, in either order of the primes. See the
 [finite checks](../Match/README.md#testing-two-prime-centers-by-remainders).
-For $p<q$ and $X\ge2^{58}$ there is at most
-[one larger partner](../Match/TwoUnique.lean), with $Y=Xp^j$.
+For $p<q$ and $X\ge2^{40}$ there is at most
+[one larger partner](../Match/PrimeQuotient.lean). We must have
+$m=1$, $q>2^{20}$ and $Y=Xp^j$. More generally, at any size,
+[$Y/X=p^j$ forces a prime other than $p$](../Match/README.md#prime-power-quotients)
+to occur exactly once in each center.
 For $X\ge2^{200}$ [we have](../Match/TwoStructure.lean)
-$m=1$, $q>2^{48}s$ and $2j\mid\gcd(\varphi(x),\varphi(x+2))$.
+$q>2^{48}s$ and $2j\mid\gcd(\varphi(x),\varphi(x+2))$.
 Then [every positive $k$ with $p^{2k}\equiv1\bmod q$](Three/BeneluxConcentrationOrbit.lean)
 satisfies $k>j$ and $2p^k>X^2q$.
 A [separate count](../Match/README.md#counting-all-dividing-pairs) limits
