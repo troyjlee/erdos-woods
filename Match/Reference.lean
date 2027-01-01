@@ -672,6 +672,181 @@ def square_endpoint_below_three : Prop :=
       (y+1).factorization p<3*(x+1).factorization p ∧
       (y+1).factorization q<3*(x+1).factorization q
 
+def match_remainder : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → p≠q → 0<e → 0<m → x+1=p^e*q^m →
+    let X := x+1
+    let hit := fun P : ℕ => P^45<2^147*X^13 ∧ ∃ i : ℕ, 3 ≤ i ∧
+      P^(5*(i+1))<2^147*X^13 ∧ (2*P^i%(X^2-1))∣2*X^2
+    1000<X ∧ (hit (p^e) ∨ hit (q^m))
+
+def match_two_base_bound : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m →
+    (x+1)^8<2^464*(max p q)^17
+
+def match_two_large_prime : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → p≠q → 0<e → 0<m → x+1=p^e*q^m →
+    256≤max p q
+
+def match_two_odd_distance : Prop :=
+  ∀ {x y p e q m k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → q.Prime → 0<e → 0<m → 0<k →
+    Odd t → Odd c → x+1=p^e*q^m → (q^m=t*p^k+c ∨ q^m+c=t*p^k) → 15<t*c
+
+def match_excess_ratio : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^25≤x+1 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    s^106*(x+1)^23<2^10192*E^106
+
+def match_concentration_short : Prop :=
+  ∀ {x y p e L k A b : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → x+1=p^e*L →
+    0<b → b≤(p^e)^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD ↑(p^k)] →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    2^392*(A*F)^5≤x+1 → ∃ s : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      p^k<s*A ∧ (s*p^e)^5<2^158*(x+1)^3
+
+def match_excess_near : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    x+1<2^392*(c^2*F)^5 ∨ (x+1)^2<2^158*((t+1)*c^2)^5
+
+def match_excess_near_bounded : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) → t<2^125 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    x+1<2^392*(c^2*F)^5
+
+def selected_cofactor_le_two : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^54≤x+1 → p.Prime → x+1=p^e*q^m →
+    10*(x+1).factorization p≤(y+1).factorization p → m≤2
+
+def selected_cofactor_one_200 : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^200≤x+1 → p.Prime → q.Prime → 0<e →
+    x+1=p^e*q^m → 10*(x+1).factorization p≤(y+1).factorization p → m=1
+
+def match_two_one_200 : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^200≤x+1 → p.Prime → q.Prime → 0<e →
+    x+1=p^e*q^m → p^e≤q^m → m=1
+
+def match_two_repeated : Prop :=
+  ∀ {x y p e q m s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^58≤x+1 → p.Prime → q.Prime → 0<e →
+    x+1=p^e*q^m → p^e≤q^m → m≠1 → 2*(y-x)=x*(x+1)*(x+2)*s →
+    m=2 ∧ x+1<2^200 ∧ p^e<2^11 ∧ s<2^23 ∧ 2^23<q
+
+def selected_square_parity : Prop :=
+  ∀ {x y s p e q j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^55≤x+1 → p.Prime → x+1=p^e*q^2 →
+    10*(x+1).factorization p≤(y+1).factorization p → y+1=(x+1)*p^j →
+    2*(y-x)=x*(x+1)*(x+2)*s →
+    (Even j → ¬IsSquare (2*s)) ∧ (Odd j → ¬IsSquare (2*s*p))
+
+def match_two_structure : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^58≤x+1 →
+    p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m → p≤q →
+    p^e≤q^m ∧ 2^23<q ∧ 10*(x+1).factorization p≤(y+1).factorization p ∧
+      (∃ j : ℕ, y+1=(x+1)*p^j) ∧
+      (m=1 ∨ (m=2 ∧ x+1<2^200 ∧ p^e<2^11))
+
+def match_two_order_200 : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^200≤x+1 →
+    p.Prime → q.Prime → 0<e → 0<m → x+1=p^e*q^m → p≤q →
+    m=1 ∧ ∃ s j : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      2^48*s<q ∧ y+1=(x+1)*p^j ∧ 2*j∣Nat.gcd x.totient (x+2).totient ∧
+      ∀ k : ℕ, 0<k → p^(2*k) ≡ 1 [MOD q] →
+        j<k ∧ q≤(s-2)*p^(k-j)+2 ∧ (x+1)^2*q<2*p^k
+
+def match_signed_order : Prop :=
+  ∀ {x y i k w j N B : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → x+k=N*B →
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    (2^79*B^5≤x+1 ∨ 2^211≤x+1 ∧ B≤P) →
+    (∀ d : ℕ, w^d ≡ 1 [MOD N] ↔ j∣d) ∧ (∀ d : ℕ, ¬N∣w^d+1) ∧ 2*j∣N.totient
+
+def match_orbit_totient : Prop :=
+  ∀ {x y w j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^79≤x+1 → y+1=(x+1)*w^j →
+    2*j∣Nat.gcd x.totient (x+2).totient
+
+def match_orbit_layer : Prop :=
+  ∀ {x y i k w j ℓ a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → ℓ.Prime → 0<a → ℓ^a∣j →
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    ∃ D : ℕ, D∣x+k ∧ x+1<2^79*(ℓ*D)^5 ∧ (2^211≤x+1 → P<ℓ*D) ∧
+      ∀ p : ℕ, p.Prime → p∣D → ℓ^a∣p-1
+
+def match_orbit_witness : Prop :=
+  ∀ {x y i k w j ℓ a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → 2^122≤x+1 → ℓ.Prime → 0<a → ℓ^a∣j →
+    ∃ r : ℕ, r.Prime ∧ r∣x+k ∧ ℓ^a∣r-1
+
+def match_orbit_support : Prop :=
+  ∀ {x y i k w j M : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → 2^122≤x+1 → M∣x+k →
+    (∀ r : ℕ, r.Prime → r∣x+k → r∣M) → (4∣x+k → 4∣M) →
+    (∀ d : ℕ, w^d ≡ 1 [MOD M] ↔ j∣d) ∧ (∀ d : ℕ, ¬M∣w^d+1) ∧ 2*j∣M.totient
+
+def match_orbit_radical : Prop :=
+  ∀ {x y i k w j : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → 2^122≤x+1 →
+    let M := (x+k).gcd (Nat.lcm 4 ((x+k).primeFactors.prod id))
+    orderOf (w:ZMod M)=j ∧ (∀ d : ℕ, ¬M∣w^d+1) ∧ 2*j∣M.totient
+
+def match_two_orbits : Prop :=
+  ∀ {x y p e q m : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^122≤x+1 → p.Prime → q.Prime → 0<e →
+    x+1=p^e*q^m → p^e≤q^m →
+    let L := x.gcd (Nat.lcm 4 (x.primeFactors.prod id))
+    let R := (x+2).gcd (Nat.lcm 4 ((x+2).primeFactors.prod id))
+    let j := orderOf (p:ZMod L)
+    y+1=(x+1)*p^j ∧ orderOf (p:ZMod R)=j ∧
+      2*j∣Nat.gcd L.totient R.totient ∧
+      (∀ d : ℕ, ¬L∣p^d+1 ∧ ¬R∣p^d+1) ∧
+      j∣Nat.gcd (x.primeFactors.lcm (fun r => r-1))
+        ((x+2).primeFactors.lcm (fun r => r-1))
+
+def match_orbit_primitive : Prop :=
+  ∀ {x y i k w j ℓ a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → i<3 → k<3 → (i+1=k ∨ k+1=i) →
+    y+i=(x+i)*w^j → 2^122≤x+1 → ℓ.Prime → 2<ℓ^a → ℓ^a∣j →
+    ∃ r : ℕ, r.Prime ∧ r∣x+k ∧ ℓ^a∣orderOf (w:ZMod r) ∧ orderOf (w:ZMod r)∣j
+
+def match_orbit_pair : Prop :=
+  ∀ {x y w ℓ a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^122≤x+1 → y+1=(x+1)*w^(ℓ^a) →
+    ℓ.Prime → 2<ℓ^a →
+    ∃ r t : ℕ, r.Prime ∧ t.Prime ∧ r∣x ∧ t∣x+2 ∧ r≠t ∧
+      orderOf (w:ZMod r)=ℓ^a ∧ orderOf (w:ZMod t)=ℓ^a
+
+def match_orbit_cyclotomic : Prop :=
+  ∀ {x y w ℓ a : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^122≤x+1 → y+1=(x+1)*w^(ℓ^(a+1)) →
+    ℓ.Prime → 2<ℓ^(a+1) →
+    let C := (w^(ℓ^(a+1))-1)/(w^(ℓ^a)-1)
+    ∃ r t : ℕ, r.Prime ∧ t.Prime ∧ r≠t ∧ r∣x ∧ t∣x+2 ∧ r*t∣C
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

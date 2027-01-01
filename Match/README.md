@@ -586,7 +586,7 @@ When $p^k\pm1$ is a prime power and $a,k$ are positive, the
 [two-prime argument below](#excluding-adjacent-prime-powers)
 rules out the match at every size.
 
-To prove the stronger bound, suppose $X\ge2^{454}F^5$.
+To prove the bound for sums and differences, suppose $X\ge2^{454}F^5$.
 The [height estimates above](ConcentrationScaled.lean) now give
 $D>1$, $s<2^7 D$ and $s^3<X^2$. The full power of $p$ in $V$
 is $p^{9v_p(X)}D$. Thus the same nonsquare argument gives a
@@ -602,6 +602,50 @@ Take $u=p^a$, $v=1$, $r=2a+k$. We have $L^2\equiv1\pmod{p^k}$.
 Since $D>1$, the power $p^a$ divides $P$, so $(p^a)^5<2^{59}X$.
 Combining this with $X\le 2p^ap^k$ and $X\ge2^{454}$ gives
 $X^2\le(p^k)^3$, as required.
+
+### Near multiples with a general cofactor
+
+Write $X=p^eL$ with $e\ge1$. The cofactor $L$ may have several prime
+divisors and may even contain further powers of $p$. If $L=t p^k\pm c$
+for integers $t,k\ge0$ and $c\ge1$, the [two alternatives](ExcessNear.lean)
+are
+
+$$
+X<2^{392}(c^2F)^5\qquad\text{or}\qquad
+X^2<2^{158}((t+1)c^2)^5.
+$$
+
+For $t<2^{125}$ the first bound always holds, since the second gives
+$X^2<2^{783}c^{10}$ and $F\ge1$. In particular, for $c=1$ and
+$X\ge2^{392}$ there must be some $q\ne p$ with $v_q(Y)>10v_q(X)$.
+This improves the preceding cutoff for $t=1$.
+
+To prove this, retain [nine repeated layers and the endpoint costs](ExcessCost.lean)
+in the spectral comparison. Combining with $X^4\le9E^2s^7$ gives
+[the estimate](ExcessRatio.lean)
+
+$$
+X\ge2^{25}\ \Longrightarrow\ s^{106}X^{23}<2^{10192}E^{106}.
+$$
+
+Suppose $0<b\le(p^e)^2$, $-A<a\le A$ and
+$bL^2\equiv a\pmod{p^k}$. The [short residue bound](ExcessShort.lean) is
+
+$$
+X\ge2^{392}(AF)^5\ \Longrightarrow\
+p^k<sA,\qquad (sp^e)^5<2^{158}X^3.
+$$
+
+Indeed, the lower bound on $E$ forces $D>1$. The estimate above
+gives $sA<3^7D$ since $2^{10192}\le(3^7)^{106}(2^{392})^{23}$.
+For $u=v_p(X)$ we have $p^u\ge3$, including when $p=2$ since then
+$8\mid X$. The full power of $p$ in $V$ is $p^{9u}D$. The
+[signed residue estimate](../three/Three/BeneluxConcentrationCofactor.lean)
+therefore gives $\min(p^k,p^{7u}D)<sA$, forcing $p^k<sA$.
+Also $p^e\mid P$, so the [joint bound](MultiplierNinth.lean) applies.
+Now take $b=1$ and $a=A=c^2$. If the first alternative fails,
+$L\le t p^k+c\le(t+1)sc^2$. Multiply by $p^e$ and use the joint
+bound to get the second alternative.
 
 ### Signed residues at several primes
 
@@ -788,6 +832,42 @@ bound on $p^e$. When $m\ge2$ we have $S=1$ and
 $\operatorname{rad}(X)\le2(p^e)^2\le2s$. Applying the same spectral
 estimate with these bounds would give $X^8<2^{481}$.
 
+### How often the larger prime can occur
+
+If $X=p^e q^m\ge2^{54}$ and $p$ has ratio at least ten,
+[then $m\le2$](RepeatedCofactorCube.lean). Here even a composite
+base $q$ is allowed. Otherwise each prime with exponent at most two
+in $X$ would have to be $p$, so it would have exponent at least six
+in $Y$. The spectral estimate with five repeated layers then gives
+$X<2^{54}$.
+
+Now let $p,q$ be distinct primes, $p^e\le q^m$ and $X\ge2^{58}$.
+If $m\ne1$, the [remaining range](RepeatedCofactorWindow.lean) is
+
+$$
+m=2,\quad X<2^{200},\quad p^e<2^{11},\quad s<2^{23}<q.
+$$
+
+To see why [the cutoff $2^{200}$ works](RepeatedCofactorBound.lean),
+suppose $m\ge2$ and $X\ge2^{200}$. The
+[spectral estimate](RepeatedCofactorReduce.lean) then gives
+$X<2^{307}$ and $s<2^{18}$. Since $(p^e)^2\mid s-2$, we have $p<512$.
+For each base and multiplier the [finite test](RepeatedCofactorScan.lean)
+discards a whole interval of exponents $j$ if $s$ fails to divide
+the product of $2(p^j-1)$ over that interval. It checks whether
+$1+2(p^j-1)/s$ can be a square at least $2^{400}$ at the leaves.
+Lean checks [coverage](RepeatedCofactorSound.lean) and
+[the computation](RepeatedCofactorCheck.lean).
+
+In the remaining square case $2sV=(sX)^2-s(s-2)$ lies strictly between
+consecutive squares. Thus [an even $j$ rules out square $2s$ and an
+odd $j$ rules out square $2sp$](RepeatedCofactorObstruction.lean).
+
+These bounds let us [order the primes themselves](TwoStructure.lean).
+If $p<q$ and $X\ge2^{58}$ then $p^e\le q^m$, $q>2^{23}$ and $V=p^j$.
+Indeed the reverse ordering would require $e>1$. Applying the square
+case with the primes exchanged would give $q^m<2^{11}$ and $p>2^{23}$.
+
 ### Orders and the size of the remaining prime
 
 For any number of center primes, $P^9 E\mid V$. Using this in the
@@ -801,31 +881,53 @@ X\ge2^{324}\ \Longrightarrow\ 2^{98}sP<X.
 $$
 
 Suppose the quotient at position $i$ is $w^j$. For an adjacent
-position $k$ write $x+k=NB$. If $X\ge2^{85}B^5$, or if
-$X\ge2^{260}$ and $B\le P$, then
-[the order of $w$ modulo $N$ is exactly $j$](PowerOrder.lean).
+position $k$ write $x+k=NB$. If $X\ge2^{79}B^5$, or if
+$X\ge2^{211}$ and $B\le P$, [the order theorem](OrbitOrders.lean) gives
+
+$$
+\operatorname{ord}_N(w)=j,\qquad w^d\not\equiv-1\pmod N\ (d\ge0),
+\qquad 2j\mid\varphi(N).
+$$
+
 Indeed the quotient is one modulo $N$. If a proper root $z$ is
 also one modulo $N$, write $z=1+Nu$ and $w^j=z^h$ with $h\ge2$.
 Let $b$ be the third entry. Expanding the gap equation
 $2z^h=2+sNBb$ modulo $N^2$ gives $2hu\equiv sBb\bmod N$.
 The [spacing lemma](PowerSpacing.lean) gives $2hu<sB$. Since
 $b=NB\pm1$ or $NB\pm2$, this is impossible for $N\ge3sB$.
+If any power represents $-1$ it must be the halfway power $z$.
+Writing $z+1=Nu$ then gives $4u+sBb\equiv0\bmod N$, again impossible
+since $4u<sB$. Thus [the subgroup generated by $w$](OrbitSign.lean)
+has even index.
 
-For $X=p^e q^m\ge2^{324}$, orient the primes by $p\le q$. We now
-know that $p^e<q$. If $m\ge2$, then $S=1$ and no exponent jumps
-from one to two. Thus [$m=1$](ConcentratedSupportSelected.lean).
-Combining the [endpoint orders](TwoOrders.lean) with the
-[prime and period bounds](TwoPeriods.lean) gives
+For $X\ge2^{122}$ these conclusions hold with the [reduced modulus](OrbitSupport.lean)
 
 $$
-X=p^e q,\quad q>2^{98}s,\quad
-Y=Xp^j,\quad j=\operatorname{ord}_{x}(p)=\operatorname{ord}_{x+2}(p).
+M(n)=\gcd(n,\operatorname{lcm}(4,\operatorname{rad}(n))),\qquad n=x+k.
 $$
 
-In particular $p^{\gcd(\varphi(x),\varphi(x+2))}\ge X^2$.
+For every prime power $\ell^a\mid j$, [some prime $r\mid n$](OrbitWitness.lean)
+satisfies $\ell^a\mid r-1$. When $\ell^a>2$ we can require
+[$\ell^a\mid\operatorname{ord}_r(w)$](OrbitPrimitive.lean).
+In particular, if $V=w^j$ with $j=\ell^a>2$, there are two distinct
+primes of order $j$, one dividing $x$ and the other dividing $x+2$.
+[Their product divides](OrbitCyclotomic.lean)
+$\Phi_j(w)=(w^j-1)/(w^{j/\ell}-1)$, so this value cannot be a prime power.
+
+For $X=p^e q^m\ge2^{122}$ and $p<q$, the
+[two reduced endpoint orders](OrbitRadical.lean) must agree. Either
+recovers $j$ and hence $Y=Xp^j$. From $X\ge2^{200}$ the
+[combined bounds](TwoStructure.lean) give
+
+$$
+X=p^e q,\quad q>2^{48}s,\quad 2j\mid\gcd(\varphi(x),\varphi(x+2)).
+$$
+
 For any positive $k$ with $p^{2k}\equiv1\bmod q$, the
 [period argument](../three/Three/BeneluxConcentrationOrbit.lean)
 gives $k>j$, $q\le(s-2)p^{k-j}+2$ and $2p^k>X^2q$.
+In particular $p^{\gcd(\varphi(x),\varphi(x+2))}\ge X^2$.
+For $X\ge2^{324}$ we also have [$q>2^{98}s$](TwoPeriods.lean).
 If $8s(s-2)^2\le q(p^e)^4$, [a second application](../three/Three/BeneluxConcentrationLong.lean)
 gives $20p^k>X^2 q^2$.
 
@@ -856,11 +958,64 @@ The congruence $(q^m)^2\equiv c^2\bmod p^k$ and the
 give $p^k<s c^2$. Thus $q^m\le t(sc^2-1)+c\le sA$.
 Apply the joint bounds to $X\le PsA$.
 
+### Testing two-prime centers by remainders
+
+For every $X=p^e q^m$ with distinct primes and $e,m>0$,
+[one prime must be at least 256](TwoSmall.lean).
+The proof works with the prime powers themselves. Write $H=p^e$,
+$Q=q^m$ and $V=p^a q^b$, choosing the order with $a\ge9e$.
+Since $X>1000$ and $V^5<T=2^{147}X^{13}$, we have $b<6m$.
+[Round up](PowerRemainder.lean) $b$ to $2dm$ with $1\le d\le3$
+and $a$ to $(i+2d)e$ with $i\ge3$. Then
+
+$$
+R=p^{(i+2d)e-a}q^{2dm-b}\mid HQ^2,\qquad
+VR=H^i X^{2d},\qquad 2R<X^2-1.
+$$
+
+Multiplying $2V\equiv2\pmod{X^2-1}$ by $R$ gives the
+[necessary conditions](RemainderNecessity.lean)
+
+$$
+H^{45}<T,\quad H^{5(i+1)}<T,\quad
+(2H^i\bmod (X^2-1))=2R\mid 2X^2.
+$$
+
+One remainder tests a whole interval of $a$ and removes $b$.
+If both primes were below 256, the bound
+$X^8<2^{464}\max(p,q)^{17}$ would give $X<2^{80}$ and hence
+$H<2^{27}$. Lean checks [every ordered pair of distinct primes below 256](RemainderRows.lean)
+and [the bounds for the search](RemainderSound.lean).
+
+### Odd multiples and odd offsets
+
+**If $q^m=t p^k\pm c$ with $k\ge1$ and $t,c$ positive and odd,
+[then $tc>15$](TwoDistance.lean).** No further size condition is needed.
+
+Suppose $tc\le15$. Parity forces one prime to be two, so the odd prime
+is at least 256. If $p^k<2c$ then $p<30$ and $q\le 2tc+c\le45$,
+which is impossible. The bound for prime powers near multiples now gives
+$X<2^{100}$. Both $p^k$ and $q^m$ are at most $X$, so any power of
+the odd prime involved has exponent at most twelve.
+
+For $p=2$, the [test](DistanceTest.lean) uses the entire value
+$q^m=t2^k\pm c$. For $q=2$, it checks exact $k$th roots of
+$(2^m\pm c)/t$ by binary search. In either direction the remainder
+test allows the tenfold jump at either prime. Lean checks
+[all 18 pairs $(t,c)$](DistanceRows.lean) and
+[coverage of both directions](DistanceSound.lean).
+
+One center needs [an endpoint check](DistanceException.lean).
+At $X=4304=2^4\cdot269$ the only possible quotient surviving the
+center congruence and size bounds is $V=2^{60}$. Then $2423\mid Y+1$
+but $2423\nmid X+1$, contradicting the support equality on the right.
+
 ### Excluding adjacent prime powers
 
 **There is no all-dividing match with $X=p^e q^m$ and
 $q^m=p^k\pm1$ for positive $e,m,k$.**
-Taking $t=c=1$ above gives $X<2^{79}$ and hence $e+k\le79$ because
+The earlier, independent calculation takes $t=c=1$. This gives
+$X<2^{79}$ and hence $e+k\le79$ because
 $X\ge p^{e+k-1}$. We also have $m\le79$.
 
 1. One prime is two. The [odd prime power](AdjacentOdd.lean) adjacent
@@ -1038,7 +1193,7 @@ python3 -I match.py
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 109 theorems with
+over that checked `FourBound` environment. It compares 134 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

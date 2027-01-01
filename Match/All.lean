@@ -1,5 +1,7 @@
 import Match.TenDefect
-import Match.TwoPeriods
+import Match.TwoStructure
+import Match.TwoDistance
+import Match.ExcessNear
 import Match.ConcentratedSupportTwo
 import Match.ConcentrationSigned
 import Match.ConcentratedSupportSplit

@@ -820,14 +820,20 @@ count pairs where one prime accounts for most of $E$. They also give
 explicit candidates for the larger partner and force a prime of $E$
 different from $p$ when $X$ has a sufficiently small residue up to
 sign and denominator modulo a large power of $p$.
-The [two-prime exclusion](../Match/Adjacent.lean) rules out
-$X=p^a q^m$ whenever $p,q$ are prime, $a,k,m$ are positive and
-$q^m=p^k\pm1$. The [size bound](../Match/TwoNearSharp.lean) gives
-$X<2^{79}$, and [the finite check](../Match/AdjacentCover.lean) covers
-all remaining exponents. For general $X=p^a q^m\ge2^{58}$ at most
-[one larger partner](../Match/TwoUnique.lean) is possible.
-If $X=p^a q$, $Y=Xp^j$ and $q\ge6s$ with distinct primes $p,q$,
-[every positive $k$ with $p^{2k}\equiv1\bmod q$](Three/BeneluxConcentrationOrbit.lean)
+For $X=p^a(t p^k\pm1)$ with $p$ prime, $a\ge1$ and $t<2^{125}$,
+[the cutoff for another prime](../Match/ExcessNear.lean) is $2^{392}$.
+
+For $X=p^a q^m$ with distinct primes and positive exponents,
+[at least one prime exceeds 255](../Match/TwoSmall.lean).
+The [two-prime exclusion](../Match/TwoDistance.lean) rules out
+$q^m=t p^k\pm c$ whenever $k\ge1$ and $t,c$ are positive odd integers
+with $tc\le15$, in either order of the primes. See the
+[finite checks](../Match/README.md#testing-two-prime-centers-by-remainders).
+For $p<q$ and $X\ge2^{58}$ there is at most
+[one larger partner](../Match/TwoUnique.lean), with $Y=Xp^j$.
+For $X\ge2^{200}$ [we have](../Match/TwoStructure.lean)
+$m=1$, $q>2^{48}s$ and $2j\mid\gcd(\varphi(x),\varphi(x+2))$.
+Then [every positive $k$ with $p^{2k}\equiv1\bmod q$](Three/BeneluxConcentrationOrbit.lean)
 satisfies $k>j$ and $2p^k>X^2q$.
 A [separate count](../Match/README.md#counting-all-dividing-pairs) limits
 the number of pairs below any given center cutoff without assumptions on

@@ -276,28 +276,29 @@ For the product $S$ of these primes, [Lean proves](Match/ConcentratedSupportBoun
 $X<2^{355}S^{10}$. If no prime goes from exponent one to two, the
 constant [drops to $2^{324}$](Match/ConcentratedSupportPower.lean).
 
-For $X=p^a(p^k\pm1)$ with $p$ prime and $a\ge1$, write
-$F=E/p^{v_p(E)}$. The [bound](Match/ConcentrationPowers.lean)
-$X<2^{454}F^5$ forces a prime other than $p$ to have ratio greater
-than ten once $X\ge2^{454}$.
+For $X=p^a L$ with $p$ prime and $a\ge1$, put $F=E/p^{v_p(E)}$.
+If $L=t p^k\pm c$ with $0\le t<2^{125}$ and $c\ge1$, then
+[Lean proves](Match/ExcessNear.lean) $X<2^{392}(c^2 F)^5$.
+In particular, when $c=1$ and $X\ge2^{392}$, some prime other
+than $p$ has ratio greater than ten. This allows $L$ to have
+[any number of prime factors](Match/README.md#near-multiples-with-a-general-cofactor).
 
-**There is no all-dividing match with**
-$X=p^a q^m$ **and** $q^m=p^k\pm1$ for primes $p,q$ and positive
-$a,m,k$. The [proof](Match/Adjacent.lean) first forces $X<2^{79}$
-and $a+k\le79$. A [kernel-checked finite calculation](Match/AdjacentScan.lean)
-then rules out both signs, including $3^2=2^3+1$.
+For a center $X=p^a q^m$ with distinct primes and positive exponents,
+[at least one prime is greater than 255](Match/TwoSmall.lean).
+**There is no all-dividing match if $q^m=t p^k\pm c$ for $k\ge1$
+and positive odd $t,c$ with $tc\le15$.** The
+[proof](Match/TwoDistance.lean) covers both signs and both orders
+of the primes, including the case $q^m=p^k\pm1$.
+The [proof guide](Match/README.md#testing-two-prime-centers-by-remainders)
+explains the finite checks and the one exceptional center.
 
-For a general center $X=p^a q^m\ge2^{58}$, order the factors so that
-$p^a\le q^m$. Then [$Y/X$ is a power of $p$](Match/TwoPure.lean), and
-[$X$ has at most one larger partner](Match/TwoUnique.lean) satisfying
-all three divisibilities and all three support equalities. For
-$X\ge2^{324}$ we also have $m=1$ and [$q>2^{98}s$](Match/TwoPeriods.lean).
-
-More generally, if $q^m=t p^k\pm c$ with $t,c\ge1$ and $2c\le p^k$,
-the [size bound](Match/TwoNearSharp.lean) is
-$X^2<2^{158}(tc^2+c-1)^5$. The
-[proof guide](Match/README.md#centers-with-two-prime-divisors)
-explains the order tests and the finite calculation.
+Order the primes so that $p<q$. For $X\ge2^{58}$, [the quotient
+is $Y/X=p^j$](Match/TwoStructure.lean), $q>2^{23}$ and $m\le2$.
+There is [at most one larger partner](Match/TwoUnique.lean).
+For $X\ge2^{200}$, we have $m=1$, $q>2^{48}s$ and
+$2j\mid\gcd(\varphi(x),\varphi(x+2))$.
+For $X\ge2^{324}$ the [stronger bound](Match/TwoPeriods.lean)
+$q>2^{98}s$ also holds.
 
 The [count for all-dividing pairs](Match/README.md#counting-all-dividing-pairs)
 allows the excess to be distributed arbitrarily. Below $X=2^n$ there

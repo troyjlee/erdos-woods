@@ -59,6 +59,19 @@ private def targets : List Name :=
    `square_endpoint_pure, `square_endpoint_pure_cut,
    `square_endpoint_cut, `square_endpoint_below_ten,
    `square_endpoint_below_three,
+   `match_remainder, `match_two_base_bound,
+   `match_two_large_prime, `match_two_odd_distance,
+   `match_excess_ratio, `match_concentration_short,
+   `match_excess_near, `match_excess_near_bounded,
+   `selected_cofactor_le_two, `selected_cofactor_one_200,
+   `match_two_one_200, `match_two_repeated,
+   `selected_square_parity, `match_two_structure,
+   `match_two_order_200, `match_signed_order,
+   `match_orbit_totient, `match_orbit_layer,
+   `match_orbit_witness, `match_orbit_support,
+   `match_orbit_radical, `match_two_orbits,
+   `match_orbit_primitive, `match_orbit_pair,
+   `match_orbit_cyclotomic,
    `match_center_steps, `endpoint_jumps, `SquareRate.rational_cap]
 
 /-- Collect types and bodies, including opaque proofs and mutual inductive blocks.
