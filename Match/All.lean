@@ -1,4 +1,10 @@
 import Match.TenDefect
+import Match.MixedWitness
+import Match.OrbitPacking
+import Match.SharedUnique
+import Match.StrictNear
+import Match.RadicalNear
+import Match.ThirteenJump
 import Match.PrimeQuotient
 import Match.TwoStructure
 import Match.TwoDistance

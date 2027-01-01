@@ -822,6 +822,11 @@ different from $p$ when $X$ has a sufficiently small residue up to
 sign and denominator modulo a large power of $p$.
 For $X=p^a(t p^k\pm1)$ with $p$ prime, $a\ge1$ and $t<2^{125}$,
 [the cutoff for another prime](../Match/ExcessNear.lean) is $2^{392}$.
+For $t<2^{55}$ the [stronger cutoff](../Match/StrictNear.lean) is $2^{217}$,
+and at $2^{235}$ the part of $E$ away from $p$ is at least 52.
+For arbitrary centers $X\ge2^{285}$ some prime has
+[ratio greater than thirteen](../Match/ThirteenJump.lean). At $X\ge2^{327}$
+[another prime occurs exactly once in both centers](../Match/MixedThreshold.lean).
 
 For $X=p^a q^m$ with distinct primes and positive exponents,
 [at least one prime exceeds 255](../Match/TwoSmall.lean).

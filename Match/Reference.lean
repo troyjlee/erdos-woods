@@ -885,6 +885,326 @@ def match_two_unique_40 : Prop :=
     (∀ i<3, x+i∣z+i) → 2^40≤x+1 → p.Prime → q.Prime → 0<e → 0<m →
     x+1=p^e*q^m → y=z
 
+def match_excess_weighted : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^25≤x+1 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    (x+1)^83 < 2^9038*E^125*P^33 ∧ s^39*(x+1)^11 < 2^3608*E^39*P^13
+
+def match_excess_split : Prop :=
+  ∀ {x y s g : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    g∣E → g∣P → s*g≤128*E ∨ (x+1)^2*g≤3*E*s^3
+
+def match_excess_dichotomy : Prop :=
+  ∀ {x y s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^49≤x+1 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    3*s≤128*E ∨ (x+1)^2≤E*s^3
+
+def match_excess_small_factor : Prop :=
+  ∀ {x y s B : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    0<B → B≤51 → 2^217*B^3≤x+1 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    s*B<3^7*E
+
+def match_weighted_short : Prop :=
+  ∀ {x y p e L k A b : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → x+1=p^e*L →
+    0<b → b≤(p^e)^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD ↑(p^k)] →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    let T := P/p^(P.factorization p)
+    2^1455*(A*F)^18*T^6≤(x+1)^5 →
+    ∃ s : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      p^k<s*A ∧ (s*p^e)^5<2^158*(x+1)^3
+
+def match_weighted_near : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    let T := P/p^(P.factorization p)
+    (x+1)^5<2^1455*(c^2*F)^18*T^6 ∨ (x+1)^2<2^158*((t+1)*c^2)^5
+
+def match_weighted_near_bounded : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) → t<2^84 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    let T := P/p^(P.factorization p)
+    (x+1)^5<2^1455*(c^2*F)^18*T^6
+
+def match_strict_short : Prop :=
+  ∀ {x y p e L k A b : ℕ} {a : ℤ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → x+1=p^e*L →
+    0<b → b≤(p^e)^2 → -(A:ℤ)<a → a≤A → (b:ℤ)*L^2 ≡ a [ZMOD ↑(p^k)] →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    A*F≤51 → 2^217*(A*F)^3≤x+1 →
+    ∃ s : ℕ, 1155≤s ∧ 2*(y-x)=x*(x+1)*(x+2)*s ∧
+      p^k<s*A ∧ (s*p^e)^5<2^158*(x+1)^3
+
+def match_strict_near : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    c^2*F≤51 → x+1<2^217*(c^2*F)^3 ∨ (x+1)^2<2^158*((t+1)*c^2)^5
+
+def match_strict_near_bounded : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) → t<2^55 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    c^2*F≤51 → x+1<2^217*(c^2*F)^3
+
+def match_weighted_away : Prop :=
+  ∀ {x y p e L k t c : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e → 0<c →
+    x+1=p^e*L → (L=t*p^k+c ∨ L+c=t*p^k) → t<2^84 → 2^1455*c^36≤(x+1)^5 →
+    ∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧ 10*(x+1).factorization q ≤ (y+1).factorization q
+
+def match_strict_away : Prop :=
+  ∀ {x y p e L k t : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 0<e →
+    x+1=p^e*L → (L=t*p^k+1 ∨ L+1=t*p^k) → t<2^55 → 2^217≤x+1 →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    (∃ q : ℕ, q.Prime ∧ q≠p ∧ q∣x+1 ∧ 10*(x+1).factorization q < (y+1).factorization q) ∧
+    (2^235≤x+1 → 52≤F)
+
+def match_thirteen_excess : Prop :=
+  ∀ {x y B : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 0<B → y+1∣B*(x+1)^13 → (x+1)^8<2^2280*B^25
+
+def match_thirteen_jump : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^285≤x+1 →
+    ∃ p : ℕ, p.Prime ∧ p∣x+1 ∧ 13*(x+1).factorization p < (y+1).factorization p
+
+def match_concentrated_thirteen : Prop :=
+  ∀ {x y p : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime →
+    let E := (y+1)/Nat.gcd (y+1) ((x+1)^10)
+    let F := E/p^(E.factorization p)
+    2^2280*F^25≤(x+1)^8 → 13*(x+1).factorization p < (y+1).factorization p
+
+def match_shared_unique : Prop :=
+  ∀ {x y z H D : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → 3≤H →
+    let X := x+1
+    let P := fun w : ℕ => ∏ q ∈ X.primeFactors.filter
+      (fun q => 10*X.factorization q ≤ (w+1).factorization q), q^(X.factorization q)
+    let E := fun w : ℕ => (w+1)/Nat.gcd (w+1) (X^10)
+    H∣P y → H∣P z → D∣E y → D∣E z →
+    let F := E y/D
+    let T := P y/H
+    (2^100*F≤H^10 ∨ 2^5338*F^54≤X ∨ 2^1320*F^15*T^4≤X) → y=z
+
+def match_concentrated_unique : Prop :=
+  ∀ {x y z p : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → p.Prime → p∣x+1 →
+    10*(x+1).factorization p≤(y+1).factorization p →
+    10*(x+1).factorization p≤(z+1).factorization p →
+    let X := x+1
+    let H := p^(X.factorization p)
+    let test := fun w : ℕ =>
+      let E := (w+1)/Nat.gcd (w+1) (X^10)
+      let F := E/p^(E.factorization p)
+      let P := ∏ q ∈ X.primeFactors.filter
+        (fun q => 10*X.factorization q ≤ (w+1).factorization q), q^(X.factorization q)
+      let T := P/H
+      2^100*F≤H^10 ∨ 2^5338*F^54≤X ∨ 2^1320*F^15*T^4≤X
+    test y → test z → y=z
+
+def match_simple_step : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    let L := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=1 ∧ (y+1).factorization p=2), p
+    x+1<2^311*(S^2*L)^5
+
+def match_double_step : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    let D := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=2 ∧ (y+1).factorization p=2), p
+    let L := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=1 ∧ (y+1).factorization p=2), p
+    x+1<2^58*(S^2*D*L)^2
+
+def match_double_product : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    let D := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=2 ∧ (y+1).factorization p=2), p
+    x+1<2^70*(S^2*D)^2
+
+def match_low_neutral : Prop :=
+  ∀ {x y V : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → y+1=(x+1)*V →
+    let L := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=1 ∧ (y+1).factorization p=2), p
+    (2^70≤x+1 ∨ 2^58*L^2≤x+1) →
+    ∃ r : ℕ, r.Prime ∧ r∣x+1 ∧ ¬r∣V ∧
+      (x+1).factorization r=(y+1).factorization r ∧ (y+1).factorization r≤2
+
+def match_simple_high : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    P^7<1155^7*S^2 ∧ P^4<2^53*S
+
+def match_simple_product_327 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    x+1<2^327*S^10
+
+def match_simple_neutral_327 : Prop :=
+  ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^327≤x+1 →
+    ∃ r : ℕ, r.Prime ∧ (x+1).factorization r=1 ∧ (y+1).factorization r=1
+
+def mixed_simple_cofactor : Prop :=
+  ∀ {x y p j W : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 2≤j →
+    y+1=(x+1)*(p^j*W) →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    let U := ∏ p ∈ W.primeFactors.filter (fun p => W.factorization p=1), p
+    x+1<2^311*(S^2*U)^5
+
+def mixed_simple_neutral : Prop :=
+  ∀ {x y p j W : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 2≤j →
+    y+1=(x+1)*(p^j*W) →
+    let U := ∏ p ∈ W.primeFactors.filter (fun p => W.factorization p=1), p
+    2^311*U^5≤x+1 →
+    ∃ r : ℕ, r.Prime ∧ ¬r∣p^j*W ∧ (x+1).factorization r=1 ∧ (y+1).factorization r=1
+
+def mixed_gap_cofactor : Prop :=
+  ∀ {x y p j W s : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 2≤j →
+    y+1=(x+1)*(p^j*W) → 2*(y-x)=x*(x+1)*(x+2)*s → 2^25≤x+1 →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    let U := ∏ p ∈ W.primeFactors.filter (fun p => W.factorization p=1), p
+    let L := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => (x+1).factorization p=1 ∧ (y+1).factorization p=2), p
+    let P := ∏ p ∈ (x+1).primeFactors.filter
+      (fun p => 10*(x+1).factorization p ≤ (y+1).factorization p), p^((x+1).factorization p)
+    S=1 → L∣U ∧ (x+1)^5<2^1553*L^23 ∧ s^5<2^122*L^2 ∧ s<2^38 ∧ P<1155
+
+def mixed_odd_step : Prop :=
+  ∀ {x y p j W : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → p.Prime → 2≤j →
+    y+1=(x+1)*(p^j*W) → 2^311≤x+1 →
+    let S := ∏ p ∈ (y+1).primeFactors.filter (fun p => (y+1).factorization p=1), p
+    S=1 → ∃ r : ℕ, r.Prime ∧ r≠p ∧ r≠2 ∧ (x+1).factorization r=1 ∧
+      (y+1).factorization r=2 ∧ W.factorization r=1
+
+def match_proper_factor : Prop :=
+  ∀ {x y i k z w : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    i<3 → k<3 → (i+1=k ∨ k+1=i) → y+i=(x+i)*(z*w) → 1<z → 1<w →
+    ¬z ≡ 1 [MOD x+k] ∧ ¬x+k∣z+1
+
+def match_mixed_first : Prop :=
+  ∀ {x y i k p j W : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    i<3 → k<3 → (i+1=k ∨ k+1=i) → y+i=(x+i)*(p^j*W) → 1<p → 1<W →
+    p^j*W ≡ 1 [MOD x+k] ∧
+    (∀ d : ℕ, d<j → ¬p^d*W ≡ 1 [MOD x+k] ∧ ¬x+k∣p^d*W+1) ∧
+    (∀ d : ℕ, 0<d → d≤j → ¬p^d ≡ 1 [MOD x+k] ∧ ¬x+k∣p^d+1)
+
+def match_factor_residue : Prop :=
+  ∀ {x y i k s A B C : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    i<3 → k<3 → (i+1=k ∨ k+1=i) → y+i=(x+i)*(A*C) → 0<A → 0<B → 1<C →
+    A≠B → A.Coprime B → (A ≡ B [MOD x+k] ∨ x+k∣A+B) → x+k<5*s*B^2
+
+def match_mixed_period : Prop :=
+  ∀ {x y i l s p j W k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    i<3 → l<3 → (i+1=l ∨ l+1=i) → y+i=(x+i)*(p^j*W) → 1<p → 0<j → 1<W →
+    p.Coprime W → 0<k → (p^k ≡ 1 [MOD x+l] ∨ x+l∣p^k+1) → x+l<5*s*(W^(k/j))^2
+
+def match_joint_period : Prop :=
+  ∀ {x y p j W k s : ℕ}, x<y → (∀ i<3, x+i∣y+i) → 2*(y-x)=x*(x+1)*(x+2)*s →
+    y+1=(x+1)*(p^j*W) → 1<p → 0<j → 1<W → p.Coprime W → 0<k →
+    (p^k ≡ 1 [MOD x.lcm (x+2)] ∨ x.lcm (x+2)∣p^k+1) →
+    (x+1)^2≤2*(s+2)*W^(k/j)+3
+
+def match_joint_long : Prop :=
+  ∀ {x y p j W k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    y+1=(x+1)*(p^j*W) → 1<p → 0<j → 1<W → p.Coprime W → 0<k →
+    (p^k ≡ 1 [MOD x.lcm (x+2)] ∨ x.lcm (x+2)∣p^k+1) → x+1<W^(k/j)
+
+def match_divisor_spacing : Prop :=
+  ∀ {x y V u v : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    y+1=(x+1)*V → u∣V → v∣V → u<v → v<V →
+    ¬u ≡ v [MOD x.lcm (x+2)] ∧ ¬x.lcm (x+2)∣u+v
+
+def match_divisor_product : Prop :=
+  ∀ {x y V a b : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    y+1=(x+1)*V → a∣V → b∣V → 1<a → b<V →
+    (a*b ≡ 1 [MOD x.lcm (x+2)] ∨ x.lcm (x+2)∣a*b+1) → a*b=V
+
+def match_short_power : Prop :=
+  ∀ {x y V p j k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    y+1=(x+1)*V → 1<p → p^j∣V → p^j<V → 0<k → k≤2*j →
+    (p^k ≡ 1 [MOD x.lcm (x+2)] ∨ x.lcm (x+2)∣p^k+1) → p^k=V
+
+def match_double_period : Prop :=
+  ∀ {x y p j W k : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    y+1=(x+1)*(p^j*W) → 1<p → 0<j → 1<W → p.Coprime W → 0<k →
+    (p^k ≡ 1 [MOD x.lcm (x+2)] ∨ x.lcm (x+2)∣p^k+1) → 2*j<k
+
+def match_common_divisor : Prop :=
+  ∀ {x y z V W d : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → x<z → (∀ i<3, (x+i).primeFactors=(z+i).primeFactors) →
+    (∀ i<3, x+i∣z+i) → 2^80≤x+1 →
+    y+1=(x+1)*V → z+1=(x+1)*W → d∣V → d∣W → 2*(x+1)≤7*d → y=z
+
+def match_carrier : Prop :=
+  ∀ {x y V : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
+    (∀ i<3, x+i∣y+i) → 2^80≤x+1 →
+    (x+1).primeFactors.card≤3 → y+1=(x+1)*V →
+    ∃ p ∈ (x+1).primeFactors, ∃ j : ℕ, p^j∣V ∧ x+1<2*p^j
+
+def match_three_fiber : Prop :=
+  ∀ {x : ℕ}, 2^80≤x+1 → (x+1).primeFactors.card≤3 → ∀ S : Finset ℕ,
+    (∀ y∈S, x<y ∧ (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) ∧
+      (∀ i<3, x+i∣y+i)) → S.card≤(x+1).primeFactors.card
+
 def match_center_steps : Prop :=
   ∀ {x y : ℕ}, x<y → (∀ i<3, (x+i).primeFactors=(y+i).primeFactors) →
     (∀ i<3, x+i∣y+i) →

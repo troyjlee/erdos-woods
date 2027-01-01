@@ -27,15 +27,17 @@ applies from the indicated value of $X$ onward.
 | $2^{47}$ | $>10$ | $>7$ | $>11$ |
 | $2^{85}$ | $>11$ | $>7$ | $>11$ |
 | $2^{128}$ | $>11$ | $>8$ | $>11$ |
-| $2^{394}$ | $>11$ | $>9$ | $>11$ |
+| $2^{285}$ | $>13$ | $>8$ | $>11$ |
+| $2^{394}$ | $>13$ | $>9$ | $>11$ |
 | $2^{606}$ | $>14$ | $>9$ | $>11$ |
 | $2^{905}$ | $>14$ | $>10$ | $>11$ |
 | $2^{1217}$ | $>14$ | $>10$ | $>17$ |
 | $2^{4398}$ | $>15$ | $>10$ | $>17$ |
 | $2^{22000}$ | $>15$ | $>11$ | $>17$ |
 
-[All.lean](All.lean) proves that a single center prime witnesses all
-applicable center bounds. [EndpointJumps.lean](EndpointJumps.lean)
+Take the prime given by [ThirteenJump.lean](ThirteenJump.lean) for
+$2^{285}\le X<2^{606}$ and by [All.lean](All.lean) elsewhere. In each
+range a single prime witnesses the applicable center bounds. [EndpointJumps.lean](EndpointJumps.lean)
 gives distinct witnesses at the two ends. The last column combines the
 [simultaneous eleventh-power exclusion](../three/Three/BeneluxEndpointEleven.lean)
 from the three-term project with [Height.lean](Height.lean).
@@ -520,6 +522,72 @@ for this average.
 | $2^{484}$ | $P^2<E$ | $>12$ |
 | $2^{5324}$ | $P^3<E$ | $>13$ |
 
+### Excess above the thirteenth power
+
+For any integer $B>0$ with $Y\mid B X^{13}$, the
+[thirteenth-power estimate](ThirteenJump.lean) gives
+
+$$
+X^8<2^{2280}B^{25}.
+$$
+
+Taking $B=1$ proves that some ratio exceeds thirteen for $X\ge2^{285}$.
+Taking $B=Y/\gcd(Y,X^{13})$ bounds the size of the excess above thirteen.
+For a given prime $p$, put $F=E/p^{v_p(E)}$. If $v_p(Y)\le13v_p(X)$,
+then $p^{v_p(E)}\mid X^3$, so $Y\mid F X^{13}$. Thus
+$X^8\ge2^{2280}F^{25}$ forces the ratio at $p$ itself above thirteen.
+
+Here is the [arithmetic argument](ThirteenExcess.lean). Set $t=s-2$.
+From $V\mid B X^{12}$ and $t\equiv s X^2\pmod V$ we get an integer
+$R=B t^6/V$. Since $2V\equiv2\pmod s$ and $t\equiv-2\pmod s$,
+
+$$
+2R\equiv128B\pmod s.
+$$
+
+Equality would give $64 V=t^6$, excluded by the
+[consecutive squares argument](../three/Three/BeneluxFourteenZero.lean).
+Consequently $s\le128B$ or $s\le2R$. In the first case,
+$sX^2\le3V\le3B s^6$ gives $X^2\le2^{37}B^6$. In the second,
+$s^2 X^2\le6VR\le6B s^6$, so $X^2\le6B s^4$.
+
+At $X\ge2^{25}$ the [nine-layer estimate](ExcessCost.lean) gives
+
+$$
+8104021345108\log s \le
+2707421172194\log X +820410560028\log E+160760000000000.
+$$
+
+The cap implies $E\mid P^3 B$. Cubing this divisibility and using
+$P^9E\mid V$ gives $E^4\le sX^2 B^3$. Substitute this in the
+logarithmic estimate and use $X^2\le6B s^4$ in the second case.
+Both cases give the claimed bound, which is immediate below $2^{25}$.
+
+### Keeping the repeated prime factors of X
+
+For $X\ge2^{25}$, [RadicalWeighted.lean](RadicalWeighted.lean) gives
+
+$$
+X^{83}<2^{9038}E^{125}P^{33},\qquad
+s^{39}X^{11}<2^{3608}E^{39}P^{13}.
+$$
+
+In the preceding logarithmic estimate one can
+[add to the left side](RadicalCost.lean) the nonnegative term
+$834376740208\log(X/\operatorname{rad} X)$.
+For $u=v_p(X)>0$ and $w=v_p(V)$ we have
+$v_p(s-2)\ge\min(w,2u)$. Below the tenfold threshold $w\le9u-1$.
+At or above it $v_p(P)=u$ and $v_p(E)=w-9u$. In either case
+
+$$
+v_p(Y)+1\le v_p(E)+v_p(P)+2u+4v_p(s-2).
+$$
+
+[Summing over the primes of $X$](RadicalShift.lean) gives
+$Y\operatorname{rad}X\le EP X^2(s-2)^4$. This bounds the extra
+term from below. Combining the result with $X^4\le9E^2s^7$ gives
+the two inequalities above.
+
 ## Concentration at one prime
 
 For a prime $p\mid X$ let $D=p^{v_p(E)}$ and $F=E/D$. Thus $F=1$
@@ -647,6 +715,76 @@ Now take $b=1$ and $a=A=c^2$. If the first alternative fails,
 $L\le t p^k+c\le(t+1)sc^2$. Multiply by $p^e$ and use the joint
 bound to get the second alternative.
 
+### Strict growth away from one prime
+
+**For $X=p^e(t p^k\pm1)$ with $e\ge1$, $t<2^{55}$ and $X\ge2^{217}$,
+there is a prime $q\ne p$ with $v_q(Y)>10v_q(X)$.**
+For $X\ge2^{235}$ the stronger conclusion $F\ge52$ holds.
+The [near-multiple theorem](StrictNear.lean) allows composite cofactors
+and also gives a bound with variable $c$.
+
+$$
+L=t p^k\pm c,\qquad c\ge1,\qquad c^2 F\le51
+\quad\Longrightarrow\quad
+X<2^{217}(c^2F)^3\quad\text{or}\quad X^2<2^{158}((t+1)c^2)^5.
+$$
+
+For $t<2^{55}$ the second alternative implies the first.
+For $c=1$ the first alternative contradicts $F=1$ once $X\ge2^{217}$.
+It contradicts $F\le51$ once $X\ge2^{235}$ since $51^3<2^{18}$.
+
+The new ingredient is a [dichotomy](SharedDichotomy.lean).
+
+$$
+X\ge2^{49}\quad\Longrightarrow\quad
+3s\le128E\quad\text{or}\quad X^2\le E s^3.
+$$
+
+Return to $V=ECG$, $N=h-\delta=C^2n$ and $RG=N^4$. For any
+$g\mid\gcd(E,P)$, [SharedExcess.lean](SharedExcess.lean) proves
+$sg\le128E$ or $X^2g\le3Es^3$. To see this, suppose $sg>128E$.
+Then $hg>4\delta^5E$ for either parity of $s$.
+If $R\ge\delta^4 EC$ we already have $R\ge Cg$.
+Otherwise $\delta^4EC=R+kh$ gives
+
+$$
+R+\delta k=\delta^4EC-k C^2n,\qquad Cg\mid R+\delta k.
+$$
+
+Here $g\mid C$ because $P\mid C$. Also $4\delta k<Cg$ by the lower
+bound on $hg$. Hence $3Cg\le4R$. Using $4hX^2\le9V$ and $RG=N^4$
+gives $X^2g\le3E h^3$. At $X\ge2^{49}$ the earlier size alternatives
+force $E>2$. Every prime of $E$ divides $P$, and even $P$ is divisible
+by eight, so $\gcd(E,P)\ge3$.
+
+Now use the same signed residue $bL^2\equiv a\pmod{p^k}$ as above.
+[StrictShort.lean](StrictShort.lean) proves
+
+$$
+AF\le51,\quad X\ge2^{217}(AF)^3
+\quad\Longrightarrow\quad sAF<3^7 E,\qquad p^k<sA.
+$$
+
+Indeed, $128\cdot51<3^8$ handles $3s\le128E$. For the other case
+substitute $X^2\le E s^3$ into the nine-layer estimate. In both cases
+$sA<3^7 D$ and the signed residue argument applies.
+
+### A bound depending on the other tenfold primes
+
+Write $T=P/p^{v_p(P)}$. Keeping $P$ in the estimates gives a second
+[short residue test](RadicalShort.lean). For the same $a,b,A$,
+
+$$
+2^{1455}(AF)^{18}T^6\le X^5\quad\Longrightarrow\quad p^k<sA.
+$$
+
+Thus for $L=t p^k\pm c$, $c\ge1$ and $t<2^{84}$,
+[RadicalNear.lean](RadicalNear.lean) gives
+$X^5<2^{1455}(c^2 F)^{18}T^6$. For $c=1$ this forces a second
+prime reaching **at least** tenfold growth when $X\ge2^{291}$.
+A prime whose ratio is exactly ten contributes to $T$ but contributes
+nothing to $F$. The distinction matters when $2^{55}\le t<2^{84}$.
+
 ### Signed residues at several primes
 
 Take any $R\mid P$ and write $X=R L_R$. Let $M,A,b$ be positive
@@ -765,6 +903,39 @@ recovers $s$ as soon as $s<p^h$. The
 [size estimates](ConcentrationHeights.lean) ensure this for a usable
 index among $i,j$.
 
+### Uniqueness from a shared divisor
+
+There are [stronger uniqueness tests](SharedUnique.lean) that do not
+require computing candidates. Fix $X$ and a prime $p\mid X$, and
+restrict attention to partners where $p$ reaches at least tenfold growth.
+Put $H=p^{v_p(X)}$, $T=P/H$, $F=E/p^{v_p(E)}$. Among partners satisfying
+at least one of the following conditions, there is at most one.
+
+$$
+2^{100}F\le H^{10},\qquad
+2^{5338}F^{54}\le X,\qquad
+2^{1320}F^{15}T^4\le X.
+$$
+
+When $F=1$, this gives uniqueness for $H\ge1024$ at any height, or
+for $X\ge2^{5338}$ at any $H$. If also $T=1$, $X\ge2^{1320}$ suffices.
+
+Here is the argument for two partners with quotients $V_1,V_2$ and
+multipliers $s_1,s_2$. The two identities $2V_i=2+s_i(X^2-1)$ give
+
+$$
+s_1+V_1s_2=s_2+V_2s_1.
+$$
+
+In fact we can take $H\ge3$ dividing both $P_i$, and $D$ dividing
+both $E_i$. Use $F=E_1/D$ and $T=P_1/H$. Then $H^9D$ divides both
+quotients. The [size estimates](SharedSize.lean) and
+[comparison](SharedCompare.lean) give $s_i<H^9 D$ for $i=1,2$ if
+any of the three tests holds for the first partner.
+Thus $s_1=s_2$, which determines the partner.
+In the single-prime application label the partners so that
+$v_p(E_1)\le v_p(E_2)$, and take $D=p^{v_p(E_1)}$.
+
 ### Restrictions on the whole quotient
 
 Assume now that $V=p^{q^a}$ with $p,q$ prime and $q$ odd.
@@ -777,6 +948,54 @@ forces $q=3$, $3\mid X$ and $x\equiv2\pmod4$.
 
 For $V=2^{m q^a}$ with $q$ an odd prime, either $m=2$ and $q=3$,
 or [$2^m-1$ has at least two distinct prime factors](../three/Three/BeneluxConcentratedOrderMersenne.lean).
+
+### Proper divisors and signed periods
+
+Assume $X\ge2^{80}$ and put $M=\operatorname{lcm}(x,x+2)$.
+[OrbitDivisors.lean](OrbitDivisors.lean) proves
+
+$$
+u\mid V,\qquad v\mid V,\qquad 0<u<v<V
+\quad\Longrightarrow\quad u\not\equiv \pm v\pmod M.
+$$
+
+Indeed $V\equiv1\pmod M$, $V\le1+sM$ and $(2s+2)^2+1<M$.
+Cancel $\gcd(u,v)$ in a putative signed congruence. The resulting
+coprime divisors $A>B$ would satisfy $AB\mid V$ and $A+B\ge M$.
+The [joint estimate](OrbitJointPeriod.lean) for $V=A C$, $C>1$,
+gives $M\le(s+2)B+1$, hence $B>2s+2$. Then
+$AB\ge B(A+B)/2>(s+1)M$, a contradiction.
+
+As a result, if $a,b\mid V$, $a>1$, $b<V$ and
+$ab\equiv\pm1\pmod M$, comparing $b$ with $V/a$ forces $ab=V$.
+For a mixed quotient $V=p^j W$ with $p>1$, $j>0$, $W>1$,
+$\gcd(p,W)=1$, any positive $k$ with $p^k\equiv\pm1\pmod M$ satisfies
+
+$$
+k>2j,\qquad W^{\lfloor k/j\rfloor}>X.
+$$
+
+The [first bound](OrbitDouble.lean) follows by writing $p^k$ as
+a product of two divisors of $p^j$ when $k\le2j$.
+For the [second](OrbitJointPeriod.lean), write $k=qj+r$ with
+$0\le r<j$. Then $p^r\equiv\pm W^q\pmod M$.
+The joint estimate yields $X^2\le2(s+2)W^q+3$.
+The [corresponding estimate at either endpoint](OrbitLong.lean)
+is $x+i<5s W^{2q}$ for a signed period modulo $x+i$, $i=0,2$.
+Also $j$ is the [first exponent](OrbitSignedFactor.lean) for which
+$p^j W\equiv\pm1$ at that endpoint.
+
+### Counting partners at a fixed center
+
+If $X\ge2^{80}$ and $X$ has at most three distinct primes,
+[OrbitPacking.lean](OrbitPacking.lean) bounds the number of larger
+partners by the number of these primes. Put $G=\gcd(V,X^2)$.
+Then $G\mid s-2$ and $V/G>X^2/2$. The integers $V/G$ and $X^2/G$
+are coprime, and $X^2/G>1$. Thus $V/G$ is supported on at most
+two primes. Some prime power in it exceeds $X/2$.
+Two partners using the same prime would share a divisor above
+$X/2$ in their quotients. The multiplier identity above then
+forces equality since $7s_i<2X$ for each partner.
 
 ## Prime-power quotients
 
@@ -852,6 +1071,41 @@ For $X\ge2^{200}$, the [index 50 estimate](RepeatedCofactor.lean)
 gives both $X<2^{307}$ and $s<2^{18}$. Each case contradicts one
 of the multiplier estimates. [PrimeNeutral.lean](PrimeNeutral.lean)
 combines the two arguments.
+
+## Unchanged primes for general quotients
+
+Write $S$ for the product of primes with $v_r(Y)=1$.
+Let $L_{12}$ and $L_{22}$ be the products of primes with
+$(v_r(X),v_r(Y))=(1,2)$ and $(2,2)$ respectively.
+The [valuation estimates](MixedValuations.lean) and
+[endpoint estimates](MixedEnds.lean) give the following bounds.
+
+| Quantity | Verified bound |
+| --- | --- |
+| $X$ | [$X<2^{327}S^{10}$](MixedThreshold.lean) |
+| $X$ | [$X<2^{311}(S^2 L_{12})^5$](MixedBounds.lean) |
+| $X$ | [$X<2^{70}(S^2 L_{22})^2$ and $X<2^{58}(S^2 L_{22} L_{12})^2$](MixedBounds.lean) |
+| $P$ | [$P^7<1155^7 S^2$ and $P^4<2^{53}S$](MixedHigh.lean) |
+
+Thus $X\ge2^{70}$ forces a prime whose exponent stays equal to
+one or two. At $X\ge2^{327}$ a prime of exponent one in both centers
+is compulsory. A key divisibility is $P^2 L_{12}\mid s-2$.
+Every prime of $L_{12}$ occurs exactly once in $V$.
+
+More specifically, if $V=p^j W$ with $p$ prime and $j\ge2$, let $U$
+be the product of primes occurring exactly once in $W$. Then
+$L_{12}\mid U$. At $X\ge2^{311}U^5$ some prime occurs
+[exactly once in both centers](MixedNeutral.lean).
+If $S=1$ and $X\ge2^{25}$, the
+[cofactor estimate](MixedCofactor.lean) gives
+
+$$
+X^5<2^{1553}L_{12}^{23},\qquad s^5<2^{122} L_{12}^2,\qquad
+s<2^{38},\qquad P<1155.
+$$
+
+For $S=1$ and $X\ge2^{311}$ an [odd prime](MixedWitness.lean)
+$r\ne p$ must have $(v_r(X),v_r(Y),v_r(W))=(1,2,1)$.
 
 ## Centers with two prime divisors
 
@@ -1278,7 +1532,7 @@ python3 -I match.py
 
 The first build checks the four-term project. The last command compiles
 the files here and [replays](../VerifyMatch.lean) the new declarations
-over that checked `FourBound` environment. It compares 141 theorems with
+over that checked `FourBound` environment. It compares 182 theorems with
 [independent statements](Reference.lean) and checks the dependency
 closure for unexpected axioms, partial definitions and unsafe code.
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.

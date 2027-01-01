@@ -253,6 +253,7 @@ the argument and the remaining equality case.
 | Any admissible $X$ | $\ge10$ |
 | $X\ge2^{47}$ | $>10$ |
 | $X\ge2^{85}$ | $>11$ |
+| $X\ge2^{285}$ | $>13$ |
 | $X\ge2^{606}$ | $>14$ |
 | $X\ge2^{4398}$ | $>15$ |
 
@@ -271,17 +272,34 @@ At $X\ge2^{5324}$ the [weighted average](Match/HighAverage.lean)
 over primes of $P$, with weights $v_p(X)\log p$, exceeds thirteen.
 The argument still allows a small $P$ if the ratios are large enough.
 
+The bound at $2^{285}$ comes from a [quantitative estimate](Match/ThirteenJump.lean).
+If $B>0$ and $Y\mid B X^{13}$, then $X^8<2^{2280} B^{25}$.
+This controls how much of $Y$ must lie above the thirteenth power even
+when the valuation ratios have no prescribed upper bound.
+
 A prime with exponent one in $Y$ also occurs exactly once in $X$.
-For the product $S$ of these primes, [Lean proves](Match/ConcentratedSupportBound.lean)
-$X<2^{355}S^{10}$. If no prime goes from exponent one to two, the
+For the product $S$ of these primes, [Lean proves](Match/MixedThreshold.lean)
+$X<2^{327}S^{10}$. If no prime goes from exponent one to two, the
 constant [drops to $2^{324}$](Match/ConcentratedSupportPower.lean).
+Already at $X\ge2^{70}$ some prime has the
+[same exponent one or two in both centers](Match/MixedNeutral.lean).
 
 For $X=p^a L$ with $p$ prime and $a\ge1$, put $F=E/p^{v_p(E)}$.
 If $L=t p^k\pm c$ with $0\le t<2^{125}$ and $c\ge1$, then
 [Lean proves](Match/ExcessNear.lean) $X<2^{392}(c^2 F)^5$.
-In particular, when $c=1$ and $X\ge2^{392}$, some prime other
-than $p$ has ratio greater than ten. This allows $L$ to have
-[any number of prime factors](Match/README.md#near-multiples-with-a-general-cofactor).
+For $c=1$ these [two ranges](Match/README.md#strict-growth-away-from-one-prime)
+force some $q\ne p$ with $v_q(Y)>10v_q(X)$, for any number of primes in $L$.
+
+| Range of $t$ | Sufficient size of $X$ |
+| ---: | ---: |
+| $t<2^{55}$ | [$2^{217}$](Match/StrictNear.lean) |
+| $t<2^{125}$ | [$2^{392}$](Match/ExcessNear.lean) |
+
+In the first range $X\ge2^{235}$ even forces $F\ge52$.
+For general $X$, if $F=1$ and $p$ reaches tenfold growth,
+[at most one larger partner](Match/SharedUnique.lean) is possible for
+fixed $X,p$ when $p^{v_p(X)}\ge1024$ or $X\ge2^{5338}$.
+These conditions leave the general all-dividing case open.
 
 **Whenever $Y/X=p^j$ is a prime power, there is a prime $r\ne p$
 occurring exactly once in both $X$ and $Y$.** This
@@ -289,6 +307,12 @@ occurring exactly once in both $X$ and $Y$.** This
 any number of center primes. In particular $X=p^a L^m$ forces $m=1$,
 even for composite $L$. [The proof](Match/README.md#prime-power-quotients)
 combines upper estimates on the gap with finite checks in the Lean kernel.
+
+If $X\ge2^{80}$, the [proper divisors of $V=Y/X$](Match/OrbitDivisors.lean)
+are pairwise distinct even up to sign modulo $\operatorname{lcm}(x,x+2)$.
+For $X$ with at most three distinct primes, the
+[number of larger partners](Match/OrbitPacking.lean) is at most the
+number of these primes at this height.
 
 For a center $X=p^a q^m$ with distinct primes and positive exponents,
 [at least one prime is greater than 255](Match/TwoSmall.lean).
